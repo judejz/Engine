@@ -18,15 +18,14 @@
 #include <cstdio>
 
 namespace DistributedDB {
-void DBDumpHelper::Dump(int fd, const char *format, ...)
-{
-    va_list argList;
-    va_start(argList, format);
+void DBDumpHelper::Dump(int fd, const char *format, ...) {
+  va_list argList;
+  va_start(argList, format);
 #if defined _WIN32
-    (void) fd;
+  (void)fd;
 #else
-    vdprintf(fd, format, argList);
+  vdprintf(fd, format, argList);
 #endif
-    va_end(argList);
+  va_end(argList);
 }
 } // namespace DistributedDB

@@ -15,9 +15,9 @@
 
 #include "builtins_segment_iterator.h"
 
-#include "ecmascript/intl/locale_helper.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/global_env.h"
+#include "ecmascript/intl/locale_helper.h"
 #include "ecmascript/js_intl.h"
 #include "ecmascript/js_locale.h"
 #include "ecmascript/js_object.h"
@@ -26,21 +26,22 @@
 
 namespace panda::ecmascript::builtins {
 // %SegmentIteratorPrototype%.next ( )
-JSTaggedValue BuiltinsSegmentIterator::Next(EcmaRuntimeCallInfo *argv)
-{
-    JSThread *thread = argv->GetThread();
-    BUILTINS_API_TRACE(thread, SegmentIterator, Next);
-    [[maybe_unused]] EcmaHandleScope scope(thread);
+JSTaggedValue BuiltinsSegmentIterator::Next(EcmaRuntimeCallInfo *argv) {
+  JSThread *thread = argv->GetThread();
+  BUILTINS_API_TRACE(thread, SegmentIterator, Next);
+  [[maybe_unused]] EcmaHandleScope scope(thread);
 
-    // 1. Let iterator be the this value.
-    JSHandle<JSTaggedValue> thisValue = GetThis(argv);
+  // 1. Let iterator be the this value.
+  JSHandle<JSTaggedValue> thisValue = GetThis(argv);
 
-    // 2. Perform ? RequireInternalSlot(iterator, [[IteratingSegmenter]]).
-    if (!thisValue->IsJSSegmentIterator()) {
-        THROW_TYPE_ERROR_AND_RETURN(thread, "this is not SegmentIterator object", JSTaggedValue::Exception());
-    }
+  // 2. Perform ? RequireInternalSlot(iterator, [[IteratingSegmenter]]).
+  if (!thisValue->IsJSSegmentIterator()) {
+    THROW_TYPE_ERROR_AND_RETURN(thread, "this is not SegmentIterator object",
+                                JSTaggedValue::Exception());
+  }
 
-    JSHandle<JSSegmentIterator> iterator = JSHandle<JSSegmentIterator>::Cast(thisValue);
-    return JSSegmentIterator::Next(thread, iterator);
+  JSHandle<JSSegmentIterator> iterator =
+      JSHandle<JSSegmentIterator>::Cast(thisValue);
+  return JSSegmentIterator::Next(thread, iterator);
 }
-}  // namespace panda::ecmascript::builtins
+} // namespace panda::ecmascript::builtins

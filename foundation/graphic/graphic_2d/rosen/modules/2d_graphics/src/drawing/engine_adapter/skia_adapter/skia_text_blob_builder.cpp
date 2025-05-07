@@ -18,6 +18,7 @@
 #include "skia_adapter/skia_convert_utils.h"
 #include "skia_adapter/skia_font.h"
 #include "skia_adapter/skia_text_blob.h"
+
 #include "utils/log.h"
 
 namespace OHOS {

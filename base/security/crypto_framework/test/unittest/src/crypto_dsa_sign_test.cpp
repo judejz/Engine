@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
+#include "securec.h"
 #include <gtest/gtest.h>
 #include <string>
-#include "securec.h"
 
 #include "asy_key_generator.h"
 #include "detailed_dsa_key_params.h"
@@ -29,19 +29,19 @@ using namespace testing::ext;
 namespace {
 class CryptoDsaSignTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 
-    static HcfKeyPair *dsa1024KeyPair_;
-    static HcfKeyPair *dsa2048KeyPair_;
-    static HcfKeyPair *dsa3072KeyPair_;
+  static HcfKeyPair *dsa1024KeyPair_;
+  static HcfKeyPair *dsa2048KeyPair_;
+  static HcfKeyPair *dsa3072KeyPair_;
 
-    static HcfKeyPair *dsaByCommSpecKeyPair_;
-    static HcfKeyPair *dsaByKeyPairSpecKeyPair_;
-    static HcfPubKey *dsaByKeyPairSpecPubKey_;
-    static HcfPriKey *dsaByKeyPairSpecPriKey_;
+  static HcfKeyPair *dsaByCommSpecKeyPair_;
+  static HcfKeyPair *dsaByKeyPairSpecKeyPair_;
+  static HcfPubKey *dsaByKeyPairSpecPubKey_;
+  static HcfPriKey *dsaByKeyPairSpecPriKey_;
 };
 
 constexpr uint32_t DSA2048_PRI_SIZE = 20;
@@ -58,13 +58,13 @@ static const char *g_algNameDSA = "DSA";
 static const bool IS_BIG_ENDIAN = IsBigEndian();
 
 static unsigned char g_dsa2048PrivBigE[] = {
-    0x32, 0x67, 0x92, 0xf6, 0xc4, 0xe2, 0xe2, 0xe8, 0xa0, 0x8b, 0x6b, 0x45,
-    0x0c, 0x8a, 0x76, 0xb0, 0xee, 0xcf, 0x91, 0xa7,
+    0x32, 0x67, 0x92, 0xf6, 0xc4, 0xe2, 0xe2, 0xe8, 0xa0, 0x8b,
+    0x6b, 0x45, 0x0c, 0x8a, 0x76, 0xb0, 0xee, 0xcf, 0x91, 0xa7,
 };
 
 static unsigned char g_dsa2048PrivLittleE[] = {
-    0xa7, 0x91, 0xcf, 0xee, 0xb0, 0x76, 0x8a, 0x0c, 0x45, 0x6b, 0x8b, 0xa0,
-    0xe8, 0xe2, 0xe2, 0xc4, 0xf6, 0x92, 0x67, 0x32,
+    0xa7, 0x91, 0xcf, 0xee, 0xb0, 0x76, 0x8a, 0x0c, 0x45, 0x6b,
+    0x8b, 0xa0, 0xe8, 0xe2, 0xe2, 0xc4, 0xf6, 0x92, 0x67, 0x32,
 };
 
 static unsigned char g_dsa2048PubBigE[] = {
@@ -168,13 +168,13 @@ static unsigned char g_dsa2048PLittleE[] = {
 };
 
 static unsigned char g_dsa2048QBigE[] = {
-    0x97, 0xE7, 0x33, 0x4D, 0xD3, 0x94, 0x3E, 0x0B, 0xDB, 0x62, 0x74, 0xC6,
-    0xA1, 0x08, 0xDD, 0x19, 0xA3, 0x75, 0x17, 0x1B,
+    0x97, 0xE7, 0x33, 0x4D, 0xD3, 0x94, 0x3E, 0x0B, 0xDB, 0x62,
+    0x74, 0xC6, 0xA1, 0x08, 0xDD, 0x19, 0xA3, 0x75, 0x17, 0x1B,
 };
 
 static unsigned char g_dsa2048QLittleE[] = {
-    0x1b, 0x17, 0x75, 0xa3, 0x19, 0xdd, 0x08, 0xa1, 0xc6, 0x74, 0x62, 0xdb,
-    0x0b, 0x3e, 0x94, 0xd3, 0x4d, 0x33, 0xe7, 0x97,
+    0x1b, 0x17, 0x75, 0xa3, 0x19, 0xdd, 0x08, 0xa1, 0xc6, 0x74,
+    0x62, 0xdb, 0x0b, 0x3e, 0x94, 0xd3, 0x4d, 0x33, 0xe7, 0x97,
 };
 
 static unsigned char g_dsa2048GBigE[] = {
@@ -227,34 +227,34 @@ static unsigned char g_dsa2048GLittleE[] = {
     0x59, 0x16, 0x78, 0x2c,
 };
 
-static HcfBigInteger sk_BN = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048PrivBigE : g_dsa2048PrivLittleE, .len = DSA2048_PRI_SIZE };
-static HcfBigInteger pk_BN = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048PubBigE : g_dsa2048PubLittleE, .len = DSA2048_PUB_SIZE };
-static HcfBigInteger p_BN = { .data = IS_BIG_ENDIAN ? g_dsa2048PBigE : g_dsa2048PLittleE, .len = DSA2048_P_SIZE };
-static HcfBigInteger q_BN = { .data = IS_BIG_ENDIAN ? g_dsa2048QBigE : g_dsa2048QLittleE, .len = DSA2048_Q_SIZE };
-static HcfBigInteger g_BN = { .data = IS_BIG_ENDIAN ? g_dsa2048GBigE : g_dsa2048GLittleE, .len = DSA2048_G_SIZE };
+static HcfBigInteger sk_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048PrivBigE
+                                                    : g_dsa2048PrivLittleE,
+                              .len = DSA2048_PRI_SIZE};
+static HcfBigInteger pk_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048PubBigE
+                                                    : g_dsa2048PubLittleE,
+                              .len = DSA2048_PUB_SIZE};
+static HcfBigInteger p_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048PBigE
+                                                   : g_dsa2048PLittleE,
+                             .len = DSA2048_P_SIZE};
+static HcfBigInteger q_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048QBigE
+                                                   : g_dsa2048QLittleE,
+                             .len = DSA2048_Q_SIZE};
+static HcfBigInteger g_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048GBigE
+                                                   : g_dsa2048GLittleE,
+                             .len = DSA2048_G_SIZE};
 
-static HcfAsyKeyParamsSpec asySpecComm = {
-    .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_COMMON_PARAMS_SPEC
-};
+static HcfAsyKeyParamsSpec asySpecComm = {.algName =
+                                              const_cast<char *>(g_algNameDSA),
+                                          .specType = HCF_COMMON_PARAMS_SPEC};
 static HcfAsyKeyParamsSpec asySpecKeyPair = {
-    .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_KEY_PAIR_SPEC
-};
+    .algName = const_cast<char *>(g_algNameDSA), .specType = HCF_KEY_PAIR_SPEC};
 
-static HcfDsaCommParamsSpec dsaCommonSpec = { .base = asySpecComm, .p = p_BN, .q = q_BN, .g = g_BN };
+static HcfDsaCommParamsSpec dsaCommonSpec = {
+    .base = asySpecComm, .p = p_BN, .q = q_BN, .g = g_BN};
 static HcfDsaKeyPairParamsSpec dsaKeyPairSpec = {
-    .base = {
-        .base = asySpecKeyPair,
-        .p = p_BN,
-        .q = q_BN,
-        .g = g_BN
-    },
+    .base = {.base = asySpecKeyPair, .p = p_BN, .q = q_BN, .g = g_BN},
     .pk = pk_BN,
-    .sk = sk_BN
-};
+    .sk = sk_BN};
 
 HcfKeyPair *CryptoDsaSignTest::dsa1024KeyPair_ = nullptr;
 HcfKeyPair *CryptoDsaSignTest::dsa2048KeyPair_ = nullptr;
@@ -264,1311 +264,1297 @@ HcfKeyPair *CryptoDsaSignTest::dsaByKeyPairSpecKeyPair_ = nullptr;
 HcfPriKey *CryptoDsaSignTest::dsaByKeyPairSpecPriKey_ = nullptr;
 HcfPubKey *CryptoDsaSignTest::dsaByKeyPairSpecPubKey_ = nullptr;
 
-static HcfResult GenerateDsa1024KeyPair(HcfKeyPair **returnKeyPair)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorCreate("DSA1024", &generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, nullptr, &keyPair);
-    HcfObjDestroy(generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    *returnKeyPair = keyPair;
-    return HCF_SUCCESS;
+static HcfResult GenerateDsa1024KeyPair(HcfKeyPair **returnKeyPair) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorCreate("DSA1024", &generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, nullptr, &keyPair);
+  HcfObjDestroy(generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
+  *returnKeyPair = keyPair;
+  return HCF_SUCCESS;
 }
 
-static HcfResult GenerateDsa2048KeyPair(HcfKeyPair **returnKeyPair)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorCreate("DSA2048", &generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, nullptr, &keyPair);
-    HcfObjDestroy(generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    *returnKeyPair = keyPair;
-    return HCF_SUCCESS;
+static HcfResult GenerateDsa2048KeyPair(HcfKeyPair **returnKeyPair) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorCreate("DSA2048", &generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, nullptr, &keyPair);
+  HcfObjDestroy(generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
+  *returnKeyPair = keyPair;
+  return HCF_SUCCESS;
 }
 
-static HcfResult GenerateDsa3072KeyPair(HcfKeyPair **returnKeyPair)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorCreate("DSA3072", &generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, nullptr, &keyPair);
-    HcfObjDestroy(generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    *returnKeyPair = keyPair;
-    return HCF_SUCCESS;
+static HcfResult GenerateDsa3072KeyPair(HcfKeyPair **returnKeyPair) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorCreate("DSA3072", &generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, nullptr, &keyPair);
+  HcfObjDestroy(generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
+  *returnKeyPair = keyPair;
+  return HCF_SUCCESS;
 }
 
-static HcfResult GenerateKeyPairByKeyPairSpec(HcfKeyPair **returnKeyPair)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
+static HcfResult GenerateKeyPairByKeyPairSpec(HcfKeyPair **returnKeyPair) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
 
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    *returnKeyPair = keyPair;
-    return HCF_SUCCESS;
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
+  *returnKeyPair = keyPair;
+  return HCF_SUCCESS;
 }
 
-static HcfResult GenerateKeyPairByCommonSpec(HcfKeyPair **returnKeyPair)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec),
-        &generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
+static HcfResult GenerateKeyPairByCommonSpec(HcfKeyPair **returnKeyPair) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
 
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    *returnKeyPair = keyPair;
-    return HCF_SUCCESS;
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
+  *returnKeyPair = keyPair;
+  return HCF_SUCCESS;
 }
 
-static HcfResult GeneratePubKeyByKeyPairSpec(HcfPubKey **returnPubKey)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
+static HcfResult GeneratePubKeyByKeyPairSpec(HcfPubKey **returnPubKey) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
 
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    *returnPubKey = pk;
-    return HCF_SUCCESS;
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
+  *returnPubKey = pk;
+  return HCF_SUCCESS;
 }
 
-static HcfResult GeneratePriKeyByKeyPairSpec(HcfPriKey **returnPriKey)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
+static HcfResult GeneratePriKeyByKeyPairSpec(HcfPriKey **returnPriKey) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
 
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    *returnPriKey = sk;
-    return HCF_SUCCESS;
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  if (ret != HCF_SUCCESS) {
+    return ret;
+  }
+  *returnPriKey = sk;
+  return HCF_SUCCESS;
 }
 
-void CryptoDsaSignTest::SetUpTestCase()
-{
-    HcfKeyPair *keyPair1024 = nullptr;
-    HcfKeyPair *keyPair2048 = nullptr;
-    HcfKeyPair *keyPair3072 = nullptr;
-    HcfKeyPair *keyPairByCommSpec = nullptr;
-    HcfKeyPair *keyPairByKeyPairSpec = nullptr;
-    HcfPubKey *pubKeyByKeyPairSpec = nullptr;
-    HcfPriKey *priKeyByKeyPairSpec = nullptr;
-    EXPECT_EQ(GenerateDsa1024KeyPair(&keyPair1024), HCF_SUCCESS);
-    EXPECT_EQ(GenerateDsa2048KeyPair(&keyPair2048), HCF_SUCCESS);
-    EXPECT_EQ(GenerateDsa3072KeyPair(&keyPair3072), HCF_SUCCESS);
-    EXPECT_EQ(GenerateKeyPairByKeyPairSpec(&keyPairByKeyPairSpec), HCF_SUCCESS);
-    EXPECT_EQ(GenerateKeyPairByCommonSpec(&keyPairByCommSpec), HCF_SUCCESS);
-    EXPECT_EQ(GeneratePriKeyByKeyPairSpec(&priKeyByKeyPairSpec), HCF_SUCCESS);
-    EXPECT_EQ(GeneratePubKeyByKeyPairSpec(&pubKeyByKeyPairSpec), HCF_SUCCESS);
-    dsa1024KeyPair_ = keyPair1024;
-    dsa2048KeyPair_ = keyPair2048;
-    dsa3072KeyPair_ = keyPair3072;
-    dsaByCommSpecKeyPair_ = keyPairByCommSpec;
-    dsaByKeyPairSpecKeyPair_ = keyPairByKeyPairSpec;
-    dsaByKeyPairSpecPriKey_ = priKeyByKeyPairSpec;
-    dsaByKeyPairSpecPubKey_ = pubKeyByKeyPairSpec;
+void CryptoDsaSignTest::SetUpTestCase() {
+  HcfKeyPair *keyPair1024 = nullptr;
+  HcfKeyPair *keyPair2048 = nullptr;
+  HcfKeyPair *keyPair3072 = nullptr;
+  HcfKeyPair *keyPairByCommSpec = nullptr;
+  HcfKeyPair *keyPairByKeyPairSpec = nullptr;
+  HcfPubKey *pubKeyByKeyPairSpec = nullptr;
+  HcfPriKey *priKeyByKeyPairSpec = nullptr;
+  EXPECT_EQ(GenerateDsa1024KeyPair(&keyPair1024), HCF_SUCCESS);
+  EXPECT_EQ(GenerateDsa2048KeyPair(&keyPair2048), HCF_SUCCESS);
+  EXPECT_EQ(GenerateDsa3072KeyPair(&keyPair3072), HCF_SUCCESS);
+  EXPECT_EQ(GenerateKeyPairByKeyPairSpec(&keyPairByKeyPairSpec), HCF_SUCCESS);
+  EXPECT_EQ(GenerateKeyPairByCommonSpec(&keyPairByCommSpec), HCF_SUCCESS);
+  EXPECT_EQ(GeneratePriKeyByKeyPairSpec(&priKeyByKeyPairSpec), HCF_SUCCESS);
+  EXPECT_EQ(GeneratePubKeyByKeyPairSpec(&pubKeyByKeyPairSpec), HCF_SUCCESS);
+  dsa1024KeyPair_ = keyPair1024;
+  dsa2048KeyPair_ = keyPair2048;
+  dsa3072KeyPair_ = keyPair3072;
+  dsaByCommSpecKeyPair_ = keyPairByCommSpec;
+  dsaByKeyPairSpecKeyPair_ = keyPairByKeyPairSpec;
+  dsaByKeyPairSpecPriKey_ = priKeyByKeyPairSpec;
+  dsaByKeyPairSpecPubKey_ = pubKeyByKeyPairSpec;
 }
 
-void CryptoDsaSignTest::TearDownTestCase()
-{
-    HcfObjDestroy(dsa1024KeyPair_);
-    HcfObjDestroy(dsa2048KeyPair_);
-    HcfObjDestroy(dsa3072KeyPair_);
-    HcfObjDestroy(dsaByKeyPairSpecKeyPair_);
-    HcfObjDestroy(dsaByCommSpecKeyPair_);
-    HcfObjDestroy(dsaByKeyPairSpecPriKey_);
-    HcfObjDestroy(dsaByKeyPairSpecPubKey_);
+void CryptoDsaSignTest::TearDownTestCase() {
+  HcfObjDestroy(dsa1024KeyPair_);
+  HcfObjDestroy(dsa2048KeyPair_);
+  HcfObjDestroy(dsa3072KeyPair_);
+  HcfObjDestroy(dsaByKeyPairSpecKeyPair_);
+  HcfObjDestroy(dsaByCommSpecKeyPair_);
+  HcfObjDestroy(dsaByKeyPairSpecPriKey_);
+  HcfObjDestroy(dsaByKeyPairSpecPubKey_);
 }
 
 void CryptoDsaSignTest::SetUp() {}
 void CryptoDsaSignTest::TearDown() {}
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest001, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest001, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    HcfObjDestroy(sign);
+  HcfObjDestroy(sign);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest101, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest101, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    const char *signClassName = sign->base.getClass();
-    HcfObjDestroy(sign);
-    ASSERT_STREQ(signClassName, g_hcfSignClass);
+  const char *signClassName = sign->base.getClass();
+  HcfObjDestroy(sign);
+  ASSERT_STREQ(signClassName, g_hcfSignClass);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest102, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest102, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    sign->base.destroy(&(sign->base));
+  sign->base.destroy(&(sign->base));
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest103, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest103, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    const char *alg = sign->getAlgoName(sign);
-    HcfObjDestroy(sign);
-    ASSERT_STREQ(alg, "DSA2048|NoHash");
+  const char *alg = sign->getAlgoName(sign);
+  HcfObjDestroy(sign);
+  ASSERT_STREQ(alg, "DSA2048|NoHash");
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest104, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest104, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->setSignSpecInt(sign, PSS_SALT_LEN_INT, 0);
-    HcfObjDestroy(sign);
-    ASSERT_EQ(ret, HCF_NOT_SUPPORT);
+  ret = sign->setSignSpecInt(sign, PSS_SALT_LEN_INT, 0);
+  HcfObjDestroy(sign);
+  ASSERT_EQ(ret, HCF_NOT_SUPPORT);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest105, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest105, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    int32_t returnInt;
-    ret = sign->getSignSpecInt(sign, PSS_SALT_LEN_INT, &returnInt);
-    HcfObjDestroy(sign);
-    ASSERT_EQ(ret, HCF_NOT_SUPPORT);
+  int32_t returnInt;
+  ret = sign->getSignSpecInt(sign, PSS_SALT_LEN_INT, &returnInt);
+  HcfObjDestroy(sign);
+  ASSERT_EQ(ret, HCF_NOT_SUPPORT);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest106, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest106, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    char *returnC = nullptr;
-    ret = sign->getSignSpecString(sign, PSS_MGF_NAME_STR, &returnC);
-    HcfObjDestroy(sign);
-    ASSERT_EQ(ret, HCF_NOT_SUPPORT);
+  char *returnC = nullptr;
+  ret = sign->getSignSpecString(sign, PSS_MGF_NAME_STR, &returnC);
+  HcfObjDestroy(sign);
+  ASSERT_EQ(ret, HCF_NOT_SUPPORT);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest107, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest107, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, &srcData, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, &srcData, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, &srcData, &signData), true);
+  EXPECT_EQ(verify->verify(verify, &srcData, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest108, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest108, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
 
-    HcfBlob extraSrcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_extrSrcMsg)),
-        .len = strlen(g_extrSrcMsg),
-    };
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, &extraSrcData, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    HcfObjDestroy(sign);
+  HcfBlob extraSrcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_extrSrcMsg)),
+      .len = strlen(g_extrSrcMsg),
+  };
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, &extraSrcData, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
 
-    EXPECT_EQ(verify->verify(verify, &extraSrcData, &signData), true);
+  EXPECT_EQ(verify->verify(verify, &extraSrcData, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest109, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA1", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest109, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA1", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA1", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA1", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest110, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA224", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest110, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA224", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA224", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA224", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest111, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA256", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest111, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA256", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA256", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA256", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest112, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA256", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest112, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA256", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob extraSrcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_extrSrcMsg)),
-        .len = strlen(g_extrSrcMsg),
-    };
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, &extraSrcData, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob extraSrcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_extrSrcMsg)),
+      .len = strlen(g_extrSrcMsg),
+  };
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, &extraSrcData, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA256", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA256", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, &extraSrcData, &signData), true);
+  EXPECT_EQ(verify->verify(verify, &extraSrcData, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest113, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA384", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest113, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA384", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA384", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA384", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest114, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA512", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest114, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA512", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsa2048KeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA512", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA512", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsa2048KeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest201, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest201, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, &srcData, &signData);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, &srcData, &signData);
 
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, &srcData, &signData), true);
+  EXPECT_EQ(verify->verify(verify, &srcData, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest202, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA1", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest202, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA1", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA1", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA1", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest203, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA224", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest203, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA224", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA224", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA224", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest204, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA256", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest204, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA256", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA256", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA256", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest205, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA384", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest205, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA384", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA384", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA384", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest206, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA512", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest206, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA512", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByCommSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA512", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA512", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByCommSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest207, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest207, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, &srcData, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, &srcData, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, &srcData, &signData), true);
+  EXPECT_EQ(verify->verify(verify, &srcData, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest208, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA1", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest208, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA1", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA1", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA1", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest209, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA224", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest209, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA224", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA224", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA224", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest210, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA256", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest210, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA256", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA256", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA256", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest211, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA384", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest211, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA384", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA384", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA384", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest212, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA512", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest212, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA512", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecKeyPair_->priKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA512", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA512", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecKeyPair_->pubKey);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest213, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest213, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|NoHash", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, &srcData, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, &srcData, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, &srcData, &signData), true);
+  EXPECT_EQ(verify->verify(verify, &srcData, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest214, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA1", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest214, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA1", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA1", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA1", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest215, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA224", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest215, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA224", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA224", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA224", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest216, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA256", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest216, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA256", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA256", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA256", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest217, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA384", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest217, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA384", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA384", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA384", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
 
-HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest218, TestSize.Level0)
-{
-    HcfSign *sign = nullptr;
-    HcfResult ret = HcfSignCreate("DSA2048|SHA512", &sign);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sign, nullptr);
+HWTEST_F(CryptoDsaSignTest, CryptoDsaSignTest218, TestSize.Level0) {
+  HcfSign *sign = nullptr;
+  HcfResult ret = HcfSignCreate("DSA2048|SHA512", &sign);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sign, nullptr);
 
-    ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = sign->init(sign, nullptr, dsaByKeyPairSpecPriKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob srcData = {
-        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
-        .len = strlen(g_signSrcMsg),
-    };
-    ret = sign->update(sign, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  HcfBlob srcData = {
+      .data = const_cast<uint8_t *>(
+          reinterpret_cast<const uint8_t *>(g_signSrcMsg)),
+      .len = strlen(g_signSrcMsg),
+  };
+  ret = sign->update(sign, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob signData = { .data = nullptr, .len = 0 };
-    ret = sign->sign(sign, nullptr, &signData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(signData.data, nullptr);
-    EXPECT_NE(signData.len, 0);
-    HcfObjDestroy(sign);
+  HcfBlob signData = {.data = nullptr, .len = 0};
+  ret = sign->sign(sign, nullptr, &signData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(signData.data, nullptr);
+  EXPECT_NE(signData.len, 0);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    ret = HcfVerifyCreate("DSA2048|SHA512", &verify);
-    EXPECT_EQ(ret, HCF_SUCCESS);
-    EXPECT_NE(verify, nullptr);
+  HcfVerify *verify = nullptr;
+  ret = HcfVerifyCreate("DSA2048|SHA512", &verify);
+  EXPECT_EQ(ret, HCF_SUCCESS);
+  EXPECT_NE(verify, nullptr);
 
-    ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->init(verify, nullptr, dsaByKeyPairSpecPubKey_);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    ret = verify->update(verify, &srcData);
-    EXPECT_EQ(ret, HCF_SUCCESS);
+  ret = verify->update(verify, &srcData);
+  EXPECT_EQ(ret, HCF_SUCCESS);
 
-    EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
+  EXPECT_EQ(verify->verify(verify, nullptr, &signData), true);
 
-    HcfObjDestroy(verify);
-    HcfFree(signData.data);
+  HcfObjDestroy(verify);
+  HcfFree(signData.data);
 }
-}
+} // namespace

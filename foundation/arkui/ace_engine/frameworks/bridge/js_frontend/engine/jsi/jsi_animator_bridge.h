@@ -84,8 +84,8 @@ private:
 class JsiAnimatorTaskCreate : public AnimatorBridgeTask {
     DECLARE_ACE_TYPE(JsiAnimatorTaskCreate, AnimatorBridgeTask)
 public:
-    JsiAnimatorTaskCreate(shared_ptr<JsRuntime> runtime,
-        const RefPtr<JsiAnimatorBridge>& bridge, const std::string& param);
+    JsiAnimatorTaskCreate(
+        shared_ptr<JsRuntime> runtime, const RefPtr<JsiAnimatorBridge>& bridge, const std::string& param);
     ~JsiAnimatorTaskCreate() override = default;
     void AnimatorBridgeTaskFunc(const RefPtr<JsAcePage>& page, int32_t bridgeId) override;
 

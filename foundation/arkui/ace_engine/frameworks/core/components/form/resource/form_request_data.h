@@ -46,8 +46,8 @@ struct RequestFormInfo {
     std::string ToString() const
     {
         std::stringstream paramStream;
-        paramStream << bundleName << abilityName << moduleName << cardName << dimension << renderingMode
-            << index << temporary << shape;
+        paramStream << bundleName << abilityName << moduleName << cardName << dimension << renderingMode << index
+                    << temporary << shape;
         if (wantWrap) {
             paramStream << wantWrap->ToString();
         }

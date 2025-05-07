@@ -16,7 +16,6 @@
 
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
-
 #include "napi_web_net_errorcode.h"
 
 namespace OHOS {
@@ -32,15 +31,13 @@ EXTERN_C_END
 /*
  * module define
  */
-static napi_module _module = {
-    .nm_version = 1,
+static napi_module _module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = WebNetErrorCodeExport,
     .nm_modname = "web.netErrorList",
-    .nm_priv = ((void *)0),
-    .reserved = {0}
-};
+    .nm_priv = ((void*)0),
+    .reserved = { 0 } };
 
 /*
  * module register
@@ -50,4 +47,4 @@ extern "C" __attribute__((constructor)) void Register()
     napi_module_register(&_module);
 }
 } // namespace NWeb
-} // namesapce OHOS
+} // namespace OHOS

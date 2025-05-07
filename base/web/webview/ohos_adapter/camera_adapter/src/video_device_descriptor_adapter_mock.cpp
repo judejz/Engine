@@ -52,32 +52,18 @@ std::vector<std::shared_ptr<FormatAdapter>> VideoDeviceDescriptorAdapterImpl::Ge
     return std::vector<std::shared_ptr<FormatAdapter>>();
 }
 
-void VideoDeviceDescriptorAdapterImpl::SetDisplayName(std::string name)
-{
-}
+void VideoDeviceDescriptorAdapterImpl::SetDisplayName(std::string name) {}
 
-void VideoDeviceDescriptorAdapterImpl::SetDeviceId(std::string deviceId)
-{
-}
+void VideoDeviceDescriptorAdapterImpl::SetDeviceId(std::string deviceId) {}
 
-void VideoDeviceDescriptorAdapterImpl::SetModelId(std::string modelId)
-{
-}
+void VideoDeviceDescriptorAdapterImpl::SetModelId(std::string modelId) {}
 
-void VideoDeviceDescriptorAdapterImpl::SetControlSupport(std::shared_ptr<VideoControlSupportAdapter> support)
-{
-}
+void VideoDeviceDescriptorAdapterImpl::SetControlSupport(std::shared_ptr<VideoControlSupportAdapter> support) {}
 
-void VideoDeviceDescriptorAdapterImpl::SetTransportType(VideoTransportType type)
-{
-}
+void VideoDeviceDescriptorAdapterImpl::SetTransportType(VideoTransportType type) {}
 
-void VideoDeviceDescriptorAdapterImpl::SetFacingMode(VideoFacingModeAdapter facing)
-{
-}
+void VideoDeviceDescriptorAdapterImpl::SetFacingMode(VideoFacingModeAdapter facing) {}
 
-void VideoDeviceDescriptorAdapterImpl::SetSupportCaptureFormats(std::vector<std::shared_ptr<FormatAdapter>> formats)
-{
-}
+void VideoDeviceDescriptorAdapterImpl::SetSupportCaptureFormats(std::vector<std::shared_ptr<FormatAdapter>> formats) {}
 
 } // namespace OHOS::NWeb

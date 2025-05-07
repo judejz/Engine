@@ -52,9 +52,8 @@ public:
      * @param indices      Index data pointer.
      * @return             Returns true if MakeCopy succeed.
      */
-    bool MakeCopy(VertexMode mode,
-        int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[],
-        int indexCount, const uint16_t indices[]);
+    bool MakeCopy(VertexMode mode, int vertexCount, const Point positions[], const Point texs[],
+        const ColorQuad colors[], int indexCount, const uint16_t indices[]);
 
     /**
      * @brief Make a copy from vertices data.
@@ -65,8 +64,8 @@ public:
      * @param colors       Color data pointer.
      * @return             Returns true if MakeCopy succeed.
      */
-    bool MakeCopy(VertexMode mode,
-        int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[]);
+    bool MakeCopy(
+        VertexMode mode, int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[]);
 
     /**
      * @brief Get the adaptation layer instance, called in the adaptation layer.

@@ -20,9 +20,7 @@
 
 namespace OHOS::Ace::Framework {
 
-JSRenderingContextSettings::JSRenderingContextSettings()
-{
-}
+JSRenderingContextSettings::JSRenderingContextSettings() {}
 
 void JSRenderingContextSettings::Constructor(const JSCallbackInfo& args)
 {
@@ -51,8 +49,8 @@ void JSRenderingContextSettings::Destructor(JSRenderingContextSettings* controll
 void JSRenderingContextSettings::JSBind(BindingTarget globalObj)
 {
     JSClass<JSRenderingContextSettings>::Declare("RenderingContextSettings");
-    JSClass<JSRenderingContextSettings>::Bind(globalObj, JSRenderingContextSettings::Constructor,
-        JSRenderingContextSettings::Destructor);
+    JSClass<JSRenderingContextSettings>::Bind(
+        globalObj, JSRenderingContextSettings::Constructor, JSRenderingContextSettings::Destructor);
 }
 
 } // namespace OHOS::Ace::Framework

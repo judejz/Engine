@@ -22,10 +22,10 @@
 #include "ecmascript/compiler/aot_file/an_file_data_manager.h"
 #include "ecmascript/compiler/aot_file/an_file_info.h"
 #include "ecmascript/compiler/aot_file/aot_file_info.h"
-#include "ecmascript/compiler/aot_snapshot/snapshot_constantpool_data.h"
 #include "ecmascript/compiler/aot_file/binary_buffer_parser.h"
 #include "ecmascript/compiler/aot_file/module_section_des.h"
 #include "ecmascript/compiler/aot_file/stub_file_info.h"
+#include "ecmascript/compiler/aot_snapshot/snapshot_constantpool_data.h"
 #include "ecmascript/compiler/binary_section.h"
 #include "ecmascript/deoptimizer/calleeReg.h"
 #include "ecmascript/js_function.h"
@@ -54,168 +54,180 @@ class JSThread;
  */
 class AOTLiteralInfo : public TaggedArray {
 public:
-    static constexpr size_t NO_FUNC_ENTRY_VALUE = -1;
-    static constexpr size_t AOT_CHC_INDEX = 1;
-    static constexpr size_t AOT_IHC_INDEX = 2;
-    static constexpr size_t LITERAL_TYPE_INDEX = 3;
-    static constexpr size_t RESERVED_LENGTH = LITERAL_TYPE_INDEX;
+  static constexpr size_t NO_FUNC_ENTRY_VALUE = -1;
+  static constexpr size_t AOT_CHC_INDEX = 1;
+  static constexpr size_t AOT_IHC_INDEX = 2;
+  static constexpr size_t LITERAL_TYPE_INDEX = 3;
+  static constexpr size_t RESERVED_LENGTH = LITERAL_TYPE_INDEX;
 
-    static constexpr int32_t METHOD_LITERAL_TYPE = 1;
-    static constexpr int32_t INVALID_LITERAL_TYPE = 0;
+  static constexpr int32_t METHOD_LITERAL_TYPE = 1;
+  static constexpr int32_t INVALID_LITERAL_TYPE = 0;
 
-    static AOTLiteralInfo *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsTaggedArray());
-        return static_cast<AOTLiteralInfo *>(object);
-    }
+  static AOTLiteralInfo *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsTaggedArray());
+    return static_cast<AOTLiteralInfo *>(object);
+  }
 
-    static size_t ComputeSize(uint32_t cacheSize)
-    {
-        return TaggedArray::ComputeSize(JSTaggedValue::TaggedTypeSize(), cacheSize + RESERVED_LENGTH);
-    }
+  static size_t ComputeSize(uint32_t cacheSize) {
+    return TaggedArray::ComputeSize(JSTaggedValue::TaggedTypeSize(),
+                                    cacheSize + RESERVED_LENGTH);
+  }
 
-    inline void InitializeWithSpecialValue(JSTaggedValue initValue, uint32_t capacity, uint32_t extraLength = 0)
-    {
-        TaggedArray::InitializeWithSpecialValue(initValue, capacity + RESERVED_LENGTH, extraLength);
-        SetIhc(JSTaggedValue::Undefined());
-        SetChc(JSTaggedValue::Undefined());
-        SetLiteralType(JSTaggedValue(INVALID_LITERAL_TYPE));
-    }
+  inline void InitializeWithSpecialValue(JSTaggedValue initValue,
+                                         uint32_t capacity,
+                                         uint32_t extraLength = 0) {
+    TaggedArray::InitializeWithSpecialValue(
+        initValue, capacity + RESERVED_LENGTH, extraLength);
+    SetIhc(JSTaggedValue::Undefined());
+    SetChc(JSTaggedValue::Undefined());
+    SetLiteralType(JSTaggedValue(INVALID_LITERAL_TYPE));
+  }
 
-    inline uint32_t GetCacheLength() const
-    {
-        return GetLength() - RESERVED_LENGTH;
-    }
+  inline uint32_t GetCacheLength() const {
+    return GetLength() - RESERVED_LENGTH;
+  }
 
-    inline void SetIhc(JSTaggedValue value)
-    {
-        Barriers::SetPrimitive(GetData(), GetIhcOffset(), value.GetRawData());
-    }
+  inline void SetIhc(JSTaggedValue value) {
+    Barriers::SetPrimitive(GetData(), GetIhcOffset(), value.GetRawData());
+  }
 
-    inline JSTaggedValue GetIhc() const
-    {
-        return JSTaggedValue(Barriers::GetValue<JSTaggedType>(GetData(), GetIhcOffset()));
-    }
+  inline JSTaggedValue GetIhc() const {
+    return JSTaggedValue(
+        Barriers::GetValue<JSTaggedType>(GetData(), GetIhcOffset()));
+  }
 
-    inline void SetChc(JSTaggedValue value)
-    {
-        Barriers::SetPrimitive(GetData(), GetChcOffset(), value.GetRawData());
-    }
+  inline void SetChc(JSTaggedValue value) {
+    Barriers::SetPrimitive(GetData(), GetChcOffset(), value.GetRawData());
+  }
 
-    inline JSTaggedValue GetChc() const
-    {
-        return JSTaggedValue(Barriers::GetValue<JSTaggedType>(GetData(), GetChcOffset()));
-    }
+  inline JSTaggedValue GetChc() const {
+    return JSTaggedValue(
+        Barriers::GetValue<JSTaggedType>(GetData(), GetChcOffset()));
+  }
 
-    inline void SetLiteralType(JSTaggedValue value)
-    {
-        Barriers::SetPrimitive(GetData(), GetLiteralTypeOffset(), value.GetRawData());
-    }
+  inline void SetLiteralType(JSTaggedValue value) {
+    Barriers::SetPrimitive(GetData(), GetLiteralTypeOffset(),
+                           value.GetRawData());
+  }
 
-    inline int GetLiteralType() const
-    {
-        return JSTaggedValue(Barriers::GetValue<JSTaggedType>(GetData(), GetLiteralTypeOffset())).GetInt();
-    }
+  inline int GetLiteralType() const {
+    return JSTaggedValue(Barriers::GetValue<JSTaggedType>(
+                             GetData(), GetLiteralTypeOffset()))
+        .GetInt();
+  }
 
-    inline void SetObjectToCache(JSThread *thread, uint32_t index, JSTaggedValue value)
-    {
-        Set(thread, index, value);
-    }
+  inline void SetObjectToCache(JSThread *thread, uint32_t index,
+                               JSTaggedValue value) {
+    Set(thread, index, value);
+  }
 
-    inline JSTaggedValue GetObjectFromCache(uint32_t index) const
-    {
-        return Get(index);
-    }
+  inline JSTaggedValue GetObjectFromCache(uint32_t index) const {
+    return Get(index);
+  }
+
 private:
+  inline size_t GetIhcOffset() const {
+    return JSTaggedValue::TaggedTypeSize() * (GetLength() - AOT_IHC_INDEX);
+  }
 
-    inline size_t GetIhcOffset() const
-    {
-        return JSTaggedValue::TaggedTypeSize() * (GetLength() - AOT_IHC_INDEX);
-    }
+  inline size_t GetChcOffset() const {
+    return JSTaggedValue::TaggedTypeSize() * (GetLength() - AOT_CHC_INDEX);
+  }
 
-    inline size_t GetChcOffset() const
-    {
-        return JSTaggedValue::TaggedTypeSize() * (GetLength() - AOT_CHC_INDEX);
-    }
-
-    inline size_t GetLiteralTypeOffset() const
-    {
-        return JSTaggedValue::TaggedTypeSize() * (GetLength() - LITERAL_TYPE_INDEX);
-    }
+  inline size_t GetLiteralTypeOffset() const {
+    return JSTaggedValue::TaggedTypeSize() * (GetLength() - LITERAL_TYPE_INDEX);
+  }
 };
 
 class AOTFileManager {
 public:
-    explicit AOTFileManager(EcmaVM *vm);
-    virtual ~AOTFileManager();
+  explicit AOTFileManager(EcmaVM *vm);
+  virtual ~AOTFileManager();
 
-    static constexpr char FILE_EXTENSION_AN[] = ".an";
-    static constexpr char FILE_EXTENSION_AI[] = ".ai";
-    static constexpr uint32_t STUB_FILE_INDEX = 1;
+  static constexpr char FILE_EXTENSION_AN[] = ".an";
+  static constexpr char FILE_EXTENSION_AI[] = ".ai";
+  static constexpr uint32_t STUB_FILE_INDEX = 1;
 
 #if defined(CROSS_PLATFORM) && defined(ANDROID_PLATFORM)
-    static void SetJsAotReader(JsAotReaderCallback cb);
-    static JsAotReaderCallback GetJsAotReader();
+  static void SetJsAotReader(JsAotReaderCallback cb);
+  static JsAotReaderCallback GetJsAotReader();
 #endif
-    void LoadStubFile(const std::string &fileName);
-    static bool LoadAnFile(const std::string &fileName);
-    static AOTFileInfo::CallSiteInfo CalCallSiteInfo(uintptr_t retAddr);
-    static bool TryReadLock();
-    static bool InsideStub(uintptr_t pc);
-    static bool InsideAOT(uintptr_t pc);
-    static bool AOTFileExist(const std::string &aotFileName, const std::string &extension);
-    bool IsEnableAOT() const;
-    void Iterate(const RootVisitor &v);
+  void LoadStubFile(const std::string &fileName);
+  static bool LoadAnFile(const std::string &fileName);
+  static AOTFileInfo::CallSiteInfo CalCallSiteInfo(uintptr_t retAddr);
+  static bool TryReadLock();
+  static bool InsideStub(uintptr_t pc);
+  static bool InsideAOT(uintptr_t pc);
+  static bool AOTFileExist(const std::string &aotFileName,
+                           const std::string &extension);
+  bool IsEnableAOT() const;
+  void Iterate(const RootVisitor &v);
 
-    const std::shared_ptr<AnFileInfo> GetAnFileInfo(const JSPandaFile *jsPandaFile) const;
-    bool IsLoadMain(const JSPandaFile *jsPandaFile, const CString &entry) const;
-    uint32_t GetFileIndex(uint32_t anFileInfoIndex, CString abcNormalizedName) const;
-    std::list<CString> GetPandaFiles(uint32_t aotFileInfoIndex);
-    uint32_t GetAnFileIndex(const JSPandaFile *jsPandaFile) const;
-    void BindPreloadedPandaFilesInAotFile(const std::string &moduleName);
-    bool HasPandaFile(uint32_t aotFileInfoIndex, const CString &abcNormalizedName) const;
-    void BindPandaFileInAotFile(const std::string &aotFileBaseName, JSPandaFile *jsPandaFile) const;
-    void SetAOTMainFuncEntry(JSHandle<JSFunction> mainFunc, const JSPandaFile *jsPandaFile,
-                             std::string_view entryPoint);
-    void SetAOTFuncEntry(const JSPandaFile *jsPandaFile, JSFunction *function,
-                         Method *method, uint32_t entryIndex = 0, bool *canFastCall = nullptr);
-    bool LoadAiFile([[maybe_unused]] const std::string &filename);
-    bool LoadAiFile(const JSPandaFile *jsPandaFile);
-    kungfu::ArkStackMapParser* GetStackMapParser() const;
-    static JSTaggedValue GetAbsolutePath(JSThread *thread, JSTaggedValue relativePathVal);
-    static bool GetAbsolutePath(const CString &relativePathCstr, CString &absPathCstr);
-    static bool RewriteDataSection(uintptr_t dataSec, size_t size, uintptr_t newData, size_t newSize);
-    void ParseDeserializedData(const CString &snapshotFileName, JSTaggedValue deserializedData);
-    JSHandle<JSTaggedValue> GetDeserializedConstantPool(const JSPandaFile *jsPandaFile, int32_t cpID);
-    const Heap *GetHeap();
+  const std::shared_ptr<AnFileInfo>
+  GetAnFileInfo(const JSPandaFile *jsPandaFile) const;
+  bool IsLoadMain(const JSPandaFile *jsPandaFile, const CString &entry) const;
+  uint32_t GetFileIndex(uint32_t anFileInfoIndex,
+                        CString abcNormalizedName) const;
+  std::list<CString> GetPandaFiles(uint32_t aotFileInfoIndex);
+  uint32_t GetAnFileIndex(const JSPandaFile *jsPandaFile) const;
+  void BindPreloadedPandaFilesInAotFile(const std::string &moduleName);
+  bool HasPandaFile(uint32_t aotFileInfoIndex,
+                    const CString &abcNormalizedName) const;
+  void BindPandaFileInAotFile(const std::string &aotFileBaseName,
+                              JSPandaFile *jsPandaFile) const;
+  void SetAOTMainFuncEntry(JSHandle<JSFunction> mainFunc,
+                           const JSPandaFile *jsPandaFile,
+                           std::string_view entryPoint);
+  void SetAOTFuncEntry(const JSPandaFile *jsPandaFile, JSFunction *function,
+                       Method *method, uint32_t entryIndex = 0,
+                       bool *canFastCall = nullptr);
+  bool LoadAiFile([[maybe_unused]] const std::string &filename);
+  bool LoadAiFile(const JSPandaFile *jsPandaFile);
+  kungfu::ArkStackMapParser *GetStackMapParser() const;
+  static JSTaggedValue GetAbsolutePath(JSThread *thread,
+                                       JSTaggedValue relativePathVal);
+  static bool GetAbsolutePath(const CString &relativePathCstr,
+                              CString &absPathCstr);
+  static bool RewriteDataSection(uintptr_t dataSec, size_t size,
+                                 uintptr_t newData, size_t newSize);
+  void ParseDeserializedData(const CString &snapshotFileName,
+                             JSTaggedValue deserializedData);
+  JSHandle<JSTaggedValue>
+  GetDeserializedConstantPool(const JSPandaFile *jsPandaFile, int32_t cpID);
+  const Heap *GetHeap();
 
-    static void DumpAOTInfo() DUMP_API_ATTR;
+  static void DumpAOTInfo() DUMP_API_ATTR;
 
 private:
-    using MultiConstantPoolMap = CMap<int32_t, JSTaggedValue>; // key: constpool id, value: constantpool
+  using MultiConstantPoolMap =
+      CMap<int32_t, JSTaggedValue>; // key: constpool id, value: constantpool
 
-    struct PandaCpInfo {
-        uint32_t fileIndex_;
-        MultiConstantPoolMap multiCpsMap_;
-    };
-    using FileNameToMultiConstantPoolMap = CMap<CString, PandaCpInfo>;
-    using AIDatum = CUnorderedMap<uint32_t, FileNameToMultiConstantPoolMap>; // key: ai file index
+  struct PandaCpInfo {
+    uint32_t fileIndex_;
+    MultiConstantPoolMap multiCpsMap_;
+  };
+  using FileNameToMultiConstantPoolMap = CMap<CString, PandaCpInfo>;
+  using AIDatum =
+      CUnorderedMap<uint32_t,
+                    FileNameToMultiConstantPoolMap>; // key: ai file index
 
-    static void PrintAOTEntry(const JSPandaFile *file, const Method *method, uintptr_t entry);
-    void InitializeStubEntries(const std::vector<AnFileInfo::FuncEntryDes>& stubs);
-    static void AdjustBCStubAndDebuggerStubEntries(JSThread *thread,
-                                                   const std::vector<AOTFileInfo::FuncEntryDes> &stubs,
-                                                   const AsmInterParsedOption &asmInterOpt);
-    EcmaVM *vm_ {nullptr};
-    ObjectFactory *factory_ {nullptr};
-    AIDatum aiDatum_ {};
-    kungfu::ArkStackMapParser *arkStackMapParser_ {nullptr};
+  static void PrintAOTEntry(const JSPandaFile *file, const Method *method,
+                            uintptr_t entry);
+  void
+  InitializeStubEntries(const std::vector<AnFileInfo::FuncEntryDes> &stubs);
+  static void AdjustBCStubAndDebuggerStubEntries(
+      JSThread *thread, const std::vector<AOTFileInfo::FuncEntryDes> &stubs,
+      const AsmInterParsedOption &asmInterOpt);
+  EcmaVM *vm_{nullptr};
+  ObjectFactory *factory_{nullptr};
+  AIDatum aiDatum_{};
+  kungfu::ArkStackMapParser *arkStackMapParser_{nullptr};
 #if defined(CROSS_PLATFORM) && defined(ANDROID_PLATFORM)
-    static JsAotReaderCallback jsAotReader_;
+  static JsAotReaderCallback jsAotReader_;
 #endif
 
-    friend class AnFileInfo;
-    friend class StubFileInfo;
+  friend class AnFileInfo;
+  friend class StubFileInfo;
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 #endif // ECMASCRIPT_COMPILER_AOT_FILE_AOT_FILE_MANAGER_H

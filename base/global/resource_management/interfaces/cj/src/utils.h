@@ -24,6 +24,6 @@
 
 class FFI_EXPORT Utils {
 public:
-    static char* MallocCString(const std::string& origin);
+  static char *MallocCString(const std::string &origin);
 };
 #endif // OHOS_ACE_FRAMEWORK_UTILS_H

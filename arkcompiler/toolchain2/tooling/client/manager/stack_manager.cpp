@@ -18,50 +18,49 @@
 #include "tooling/client/session/session.h"
 
 namespace OHOS::ArkCompiler::Toolchain {
-void StackManager::SetCallFrames(std::map<int32_t, std::unique_ptr<CallFrame>> callFrames)
-{
-    for (auto &callFrame : callFrames) {
-        callFrames_[callFrame.first] = std::move(callFrame.second);
-    }
+void StackManager::SetCallFrames(
+    std::map<int32_t, std::unique_ptr<CallFrame>> callFrames) {
+  for (auto &callFrame : callFrames) {
+    callFrames_[callFrame.first] = std::move(callFrame.second);
+  }
 }
 
-void StackManager::ShowCallFrames()
-{
-    std::cout << std::endl;
-    for (const auto &callFrame : callFrames_) {
-        if (callFrame.second->GetFunctionName().empty()) {
-            callFrame.second->SetFunctionName("<anonymous function>");
-        }
-        std::cout << callFrame.first << ". " << callFrame.second->GetFunctionName() << "(), "
-                  << callFrame.second->GetUrl() << ": " << callFrame.second->GetLocation()->GetLine() << std::endl;
+void StackManager::ShowCallFrames() {
+  std::cout << std::endl;
+  for (const auto &callFrame : callFrames_) {
+    if (callFrame.second->GetFunctionName().empty()) {
+      callFrame.second->SetFunctionName("<anonymous function>");
     }
+    std::cout << callFrame.first << ". " << callFrame.second->GetFunctionName()
+              << "(), " << callFrame.second->GetUrl() << ": "
+              << callFrame.second->GetLocation()->GetLine() << std::endl;
+  }
 }
 
-std::map<int32_t, std::map<int32_t, std::string>> StackManager::GetScopeChainInfo()
-{
-    std::map<int32_t, std::map<int32_t, std::string>> scopeInfos;
-    for (const auto &callFram : callFrames_) {
-        int32_t callFramId = callFram.second->GetCallFrameId();
-        for (const auto &scope : *(callFram.second->GetScopeChain())) {
-            scopeInfos[callFramId][scope->GetObject()->GetObjectId()] = scope->GetType();
-        }
+std::map<int32_t, std::map<int32_t, std::string>>
+StackManager::GetScopeChainInfo() {
+  std::map<int32_t, std::map<int32_t, std::string>> scopeInfos;
+  for (const auto &callFram : callFrames_) {
+    int32_t callFramId = callFram.second->GetCallFrameId();
+    for (const auto &scope : *(callFram.second->GetScopeChain())) {
+      scopeInfos[callFramId][scope->GetObject()->GetObjectId()] =
+          scope->GetType();
     }
-    return scopeInfos;
+  }
+  return scopeInfos;
 }
 
-void StackManager::ClearCallFrame()
-{
-    callFrames_.clear();
-}
+void StackManager::ClearCallFrame() { callFrames_.clear(); }
 
-void StackManager::PrintScopeChainInfo(const std::map<int32_t, std::map<int32_t, std::string>>& scopeInfos)
-{
-    for (const auto& [callFrameId, scopes] : scopeInfos) {
-        std::cout << "CallFrame ID: " << callFrameId << std::endl;
-        for (const auto& [objectId, type] : scopes) {
-            std::cout << "  Object ID: " << objectId << ", Type: " << type << std::endl;
-        }
-        std::cout << "-----------------------" << std::endl;
+void StackManager::PrintScopeChainInfo(
+    const std::map<int32_t, std::map<int32_t, std::string>> &scopeInfos) {
+  for (const auto &[callFrameId, scopes] : scopeInfos) {
+    std::cout << "CallFrame ID: " << callFrameId << std::endl;
+    for (const auto &[objectId, type] : scopes) {
+      std::cout << "  Object ID: " << objectId << ", Type: " << type
+                << std::endl;
     }
+    std::cout << "-----------------------" << std::endl;
+  }
 }
-}
+} // namespace OHOS::ArkCompiler::Toolchain

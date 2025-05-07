@@ -21,14 +21,19 @@
 namespace OHOS {
 namespace Global {
 namespace Resource {
-void ReportInitResourceManagerFail(const std::string& bundleName, const std::string& errMsg);
+void ReportInitResourceManagerFail(const std::string &bundleName,
+                                   const std::string &errMsg);
 
-void ReportGetResourceByIdFail(int32_t resId, const std::string& result, const std::string& errMsg);
+void ReportGetResourceByIdFail(int32_t resId, const std::string &result,
+                               const std::string &errMsg);
 
-void ReportGetResourceByNameFail(const std::string& resName, const std::string& result, const std::string& errMsg);
+void ReportGetResourceByNameFail(const std::string &resName,
+                                 const std::string &result,
+                                 const std::string &errMsg);
 
-void ReportAddResourcePathFail(const char* resourcePath, const std::string& errMsg);
-} // Resource
-} // Global
-} // OHOS
+void ReportAddResourcePathFail(const char *resourcePath,
+                               const std::string &errMsg);
+} // namespace Resource
+} // namespace Global
+} // namespace OHOS
 #endif // OHOS_RESOURCE_MANAGER_DFX_HISYSEVENT_ADAPTER_H

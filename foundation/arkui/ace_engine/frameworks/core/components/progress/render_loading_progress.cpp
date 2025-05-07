@@ -106,8 +106,8 @@ void RenderLoadingProgress::UpdateRingAnimation()
 
 void RenderLoadingProgress::UpdateCometAnimation()
 {
-    auto cometMoveStart = AceType::MakeRefPtr<CurveAnimation<float>>(MOVE_START, MOVE_END,
-        AceType::MakeRefPtr<CubicCurve>(0.6f, 0.2f, 1.0f, 1.0f));
+    auto cometMoveStart = AceType::MakeRefPtr<CurveAnimation<float>>(
+        MOVE_START, MOVE_END, AceType::MakeRefPtr<CubicCurve>(0.6f, 0.2f, 1.0f, 1.0f));
     cometMoveStart->AddListener([weak = AceType::WeakClaim(this)](double value) {
         auto loading = weak.Upgrade();
         if (loading) {
@@ -408,16 +408,15 @@ void RenderLoadingProgress::CalculateValue(int32_t start, int32_t end, double pe
         ringBgWidth_ = NormalizeToPx(MODE_RING_BG_WIDTH[start]);
         ringBgBlurRadius_ = NormalizeToPx(MODE_RING_BG_BLUR_RADIUS[start]);
     } else {
-        ringWidth_ = NormalizeToPx(MODE_RING_WIDTH[start] +
-            (MODE_RING_WIDTH[end] - MODE_RING_WIDTH[start]) * percent);
-        cometRadius_ = NormalizeToPx(MODE_COMET_RADIUS[start] +
-            (MODE_COMET_RADIUS[end] - MODE_COMET_RADIUS[start]) * percent);
-        ringBlurRadius_ = NormalizeToPx(MODE_RING_BLUR_RADIUS[start] +
-            (MODE_RING_BLUR_RADIUS[end] - MODE_RING_BLUR_RADIUS[start]) * percent);
-        ringBgWidth_ = NormalizeToPx(MODE_RING_BG_WIDTH[start] +
-            (MODE_RING_BG_WIDTH[end] - MODE_RING_BG_WIDTH[start]) * percent);
+        ringWidth_ = NormalizeToPx(MODE_RING_WIDTH[start] + (MODE_RING_WIDTH[end] - MODE_RING_WIDTH[start]) * percent);
+        cometRadius_ =
+            NormalizeToPx(MODE_COMET_RADIUS[start] + (MODE_COMET_RADIUS[end] - MODE_COMET_RADIUS[start]) * percent);
+        ringBlurRadius_ = NormalizeToPx(
+            MODE_RING_BLUR_RADIUS[start] + (MODE_RING_BLUR_RADIUS[end] - MODE_RING_BLUR_RADIUS[start]) * percent);
+        ringBgWidth_ =
+            NormalizeToPx(MODE_RING_BG_WIDTH[start] + (MODE_RING_BG_WIDTH[end] - MODE_RING_BG_WIDTH[start]) * percent);
         ringBgBlurRadius_ = NormalizeToPx(MODE_RING_BG_BLUR_RADIUS[start] +
-            (MODE_RING_BG_BLUR_RADIUS[end] - MODE_RING_BG_BLUR_RADIUS[start]) * percent);
+                                          (MODE_RING_BG_BLUR_RADIUS[end] - MODE_RING_BG_BLUR_RADIUS[start]) * percent);
     }
 }
 

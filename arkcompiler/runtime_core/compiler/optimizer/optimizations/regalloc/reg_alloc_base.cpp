@@ -26,10 +26,7 @@
 
 namespace panda::compiler {
 
-RegAllocBase::RegAllocBase(Graph *graph)
-    : RegAllocBase(graph, 0, 0, MAX_NUM_STACK_SLOTS)
-{
-}
+RegAllocBase::RegAllocBase(Graph *graph) : RegAllocBase(graph, 0, 0, MAX_NUM_STACK_SLOTS) {}
 
 RegAllocBase::RegAllocBase(Graph *graph, const RegMask &reg_mask, const VRegMask &vreg_mask, size_t slots_count)
     : Optimization(graph),

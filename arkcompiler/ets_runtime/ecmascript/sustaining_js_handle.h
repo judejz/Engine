@@ -17,55 +17,51 @@
 #define ECMASCRIPT_SUSTAINING_JS_HANDLE_H
 
 #include "ecmascript/common.h"
-#include "ecmascript/platform/mutex.h"
 #include "ecmascript/ecma_vm.h"
+#include "ecmascript/platform/mutex.h"
 
 namespace panda::ecmascript {
 
 class SustainingJSHandle {
 public:
-    SustainingJSHandle(EcmaVM *vm);
-    ~SustainingJSHandle();
-    template <typename T>
-    JSHandle<T> NewHandle(JSHandle<T> value)
-    {
-        return JSHandle<T>(GetJsHandleSlot(value.GetTaggedType()));
-    }
+  SustainingJSHandle(EcmaVM *vm);
+  ~SustainingJSHandle();
+  template <typename T> JSHandle<T> NewHandle(JSHandle<T> value) {
+    return JSHandle<T>(GetJsHandleSlot(value.GetTaggedType()));
+  }
 
-    template <typename T>
-    JSHandle<T> NewHandle(JSTaggedType value)
-    {
-        return JSHandle<T>(GetJsHandleSlot(value));
-    }
+  template <typename T> JSHandle<T> NewHandle(JSTaggedType value) {
+    return JSHandle<T>(GetJsHandleSlot(value));
+  }
 
-    void Iterate(const RootRangeVisitor &rv);
+  void Iterate(const RootRangeVisitor &rv);
 
 private:
-    uintptr_t GetJsHandleSlot(JSTaggedType value);
-    uintptr_t Expand();
+  uintptr_t GetJsHandleSlot(JSTaggedType value);
+  uintptr_t Expand();
 
-    EcmaVM *vm_ { nullptr };
+  EcmaVM *vm_{nullptr};
 
-    JSTaggedType *blockNext_ { nullptr };
-    JSTaggedType *blockLimit_ { nullptr };
-    SustainingJSHandle *pre_ { nullptr };
-    SustainingJSHandle *next_ { nullptr };
-    EcmaContext *context_ { nullptr };
+  JSTaggedType *blockNext_{nullptr};
+  JSTaggedType *blockLimit_{nullptr};
+  SustainingJSHandle *pre_{nullptr};
+  SustainingJSHandle *next_{nullptr};
+  EcmaContext *context_{nullptr};
 
-    static constexpr uint32_t BLOCK_SIZE = 256L;
-    std::vector<std::array<JSTaggedType, BLOCK_SIZE>*> handleBlocks_;
-    friend class SustainingJSHandleList;
+  static constexpr uint32_t BLOCK_SIZE = 256L;
+  std::vector<std::array<JSTaggedType, BLOCK_SIZE> *> handleBlocks_;
+  friend class SustainingJSHandleList;
 };
 
 class SustainingJSHandleList {
 public:
-    void AddSustainingJSHandle(SustainingJSHandle *sustainingJSHandle);
-    void RemoveSustainingJSHandle(SustainingJSHandle *sustainingJSHandle);
-    void Iterate(const RootRangeVisitor &rv);
+  void AddSustainingJSHandle(SustainingJSHandle *sustainingJSHandle);
+  void RemoveSustainingJSHandle(SustainingJSHandle *sustainingJSHandle);
+  void Iterate(const RootRangeVisitor &rv);
 
 private:
-    SustainingJSHandle *listHead_ { nullptr };
-    Mutex mutex_;
+  SustainingJSHandle *listHead_{nullptr};
+  Mutex mutex_;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_SUSTAINING_JS_HANDLE_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_SUSTAINING_JS_HANDLE_H

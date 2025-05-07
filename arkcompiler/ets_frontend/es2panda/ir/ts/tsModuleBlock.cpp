@@ -20,33 +20,30 @@
 
 namespace panda::es2panda::ir {
 
-void TSModuleBlock::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : statements_) {
-        cb(it);
-    }
+void TSModuleBlock::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : statements_) {
+    cb(it);
+  }
 }
 
-void TSModuleBlock::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSModuleBlock"}, {"body", statements_}});
+void TSModuleBlock::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSModuleBlock"}, {"body", statements_}});
 }
 
 void TSModuleBlock::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSModuleBlock::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSModuleBlock::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSModuleBlock::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    UpdateForMultipleTransformedStatements(cb, statements_);
+void TSModuleBlock::UpdateSelf(const NodeUpdater &cb,
+                               [[maybe_unused]] binder::Binder *binder) {
+  UpdateForMultipleTransformedStatements(cb, statements_);
 }
 
-void TSModuleBlock::AddStatementInFront(Statement *statement)
-{
-    statements_.insert(statements_.begin(), statement);
+void TSModuleBlock::AddStatementInFront(Statement *statement) {
+  statements_.insert(statements_.begin(), statement);
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

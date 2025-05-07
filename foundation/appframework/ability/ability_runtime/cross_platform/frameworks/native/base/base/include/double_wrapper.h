@@ -22,25 +22,23 @@ namespace OHOS {
 namespace AAFwk {
 class Double final : public Object, public IDouble {
 public:
-    inline Double(double value) : value_(value)
-    {}
+    inline Double(double value) : value_(value) {}
 
-    inline ~Double()
-    {}
+    inline ~Double() {}
 
     IINTERFACE_DECL();
 
-    ErrCode GetValue(double &value) override; /* [out] */
+    ErrCode GetValue(double& value) override; /* [out] */
 
-    bool Equals(IObject &other) override; /* [in] */
+    bool Equals(IObject& other) override; /* [in] */
 
     std::string ToString() override;
 
     static sptr<IDouble> Box(double value); /* [in] */
 
-    static double Unbox(IDouble *object); /* [in] */
+    static double Unbox(IDouble* object); /* [in] */
 
-    static sptr<IDouble> Parse(const std::string &str); /* [in] */
+    static sptr<IDouble> Parse(const std::string& str); /* [in] */
 
 public:
     static constexpr char SIGNATURE = 'D';
@@ -48,6 +46,6 @@ public:
 private:
     double value_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_DOUBLE_WRAPPER_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_DOUBLE_WRAPPER_H

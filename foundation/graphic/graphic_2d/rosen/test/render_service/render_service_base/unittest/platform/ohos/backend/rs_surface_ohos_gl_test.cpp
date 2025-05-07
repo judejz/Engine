@@ -183,7 +183,7 @@ HWTEST_F(RSSurfaceOhosGlTest, ResetBufferAge002, TestSize.Level1)
 #endif
     rsSurface.ResetBufferAge();
     EXPECT_EQ(rsSurface.mEglSurface, EGL_NO_SURFACE);
-    
+
     {
         sptr<IConsumerSurface> cSurface = IConsumerSurface::Create("DisplayNode");
         ASSERT_TRUE(cSurface != nullptr);

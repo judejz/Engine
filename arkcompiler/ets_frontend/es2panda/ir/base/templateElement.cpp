@@ -24,21 +24,21 @@ namespace panda::es2panda::ir {
 
 void TemplateElement::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void TemplateElement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({
-        {"type", "TemplateElement"},
-        {"value", {{"raw", raw_}, {"cooked", cooked_}}},
-    });
+void TemplateElement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({
+      {"type", "TemplateElement"},
+      {"value", {{"raw", raw_}, {"cooked", cooked_}}},
+  });
 }
 
 void TemplateElement::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TemplateElement::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TemplateElement::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TemplateElement::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void TemplateElement::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

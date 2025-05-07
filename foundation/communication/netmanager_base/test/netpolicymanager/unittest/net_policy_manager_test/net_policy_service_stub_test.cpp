@@ -148,7 +148,7 @@ public:
         return 0;
     }
 
-    int32_t GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave& policy) override
+    int32_t GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave &policy) override
     {
         return 0;
     }
@@ -174,9 +174,9 @@ public:
         if (itFunc != memberFuncMap_.end()) {
             auto requestFunc = itFunc->second;
             if (requestFunc != nullptr) {
-                auto task = ffrtQueue_.submit_h([this, &data, &reply, &requestFunc, &result]() {
-                    result = (this->*requestFunc)(data, reply);
-                }, ffrt::task_attr().name("FfrtOnRemoteRequest"));
+                auto task = ffrtQueue_.submit_h(
+                    [this, &data, &reply, &requestFunc, &result]() { result = (this->*requestFunc)(data, reply); },
+                    ffrt::task_attr().name("FfrtOnRemoteRequest"));
                 ffrtQueue_.wait(task);
                 return result;
             }
@@ -584,8 +584,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnFactoryResetPoliciesTest001, TestSize.Level
     data.WriteBool(true);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(
-        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_FACTORYRESET_POLICIES), data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_FACTORYRESET_POLICIES),
+                                             data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 

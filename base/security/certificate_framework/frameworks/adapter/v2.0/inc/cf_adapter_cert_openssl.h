@@ -23,8 +23,8 @@
 #define ASN1_TAG_TYPE_SEQ 0x30
 
 typedef struct {
-    CfBase base; /* type verify for cert object */
-    X509 *x509Cert;
+  CfBase base; /* type verify for cert object */
+  X509 *x509Cert;
 } CfOpensslCertObj;
 
 #ifdef __cplusplus
@@ -37,7 +37,8 @@ void CfOpensslDestoryCert(CfBase **object);
 
 int32_t CfOpensslVerifyCert(const CfBase *certObj, const CfBlob *pubKey);
 
-int32_t CfOpensslGetCertItem(const CfBase *object, CfItemId id, CfBlob *outBlob);
+int32_t CfOpensslGetCertItem(const CfBase *object, CfItemId id,
+                             CfBlob *outBlob);
 
 #ifdef __cplusplus
 }

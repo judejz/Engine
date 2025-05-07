@@ -193,7 +193,7 @@ void DialogPattern::HandleClick(const GestureEvent& info)
         // close dialog if clicked outside content rect
         auto&& clickPosition = info.GetGlobalLocation();
         if (!contentRect.IsInRegion(
-            PointF(clickPosition.GetX() - globalOffset.GetX(), clickPosition.GetY() - globalOffset.GetY()))) {
+                PointF(clickPosition.GetX() - globalOffset.GetX(), clickPosition.GetY() - globalOffset.GetY()))) {
             auto pipeline = PipelineContext::GetCurrentContext();
             CHECK_NULL_VOID(pipeline);
             auto overlayManager = pipeline->GetOverlayManager();
@@ -429,7 +429,7 @@ void DialogPattern::BuildChild(const DialogProperties& props)
     contentColumn->MountToParent(dialog);
     UpdateTextFontScale();
     if (isSuitableForElderly_ && NeedsButtonDirectionChange(props.buttons)) {
-        //remove buttonContainer when Button text is too long
+        // remove buttonContainer when Button text is too long
         contentColumn->RemoveChild(buttonContainer_);
         auto buttonContainerNew = BuildButtons(props.buttons, DialogButtonDirection::VERTICAL);
         buttonContainerNew->MountToParent(contentColumn);

@@ -30,38 +30,42 @@
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
-const std::string_view PRIVATE_KEY_PEM = "/data/ClientCert/client_rsa_private.pem.unsecure";
+const std::string_view PRIVATE_KEY_PEM =
+    "/data/ClientCert/client_rsa_private.pem.unsecure";
 const std::string_view CA_DER = "/data/ClientCert/ca.crt";
 const std::string_view CLIENT_CRT = "/data/ClientCert/client.crt";
 const std::string_view IP_ADDRESS = "/data/Ip/address.txt";
 const std::string_view PORT = "/data/Ip/port.txt";
-const std::string_view PRIVATE_KEY_PEM_CHAIN = "/data/ClientCertChain/privekey.pem.unsecure";
+const std::string_view PRIVATE_KEY_PEM_CHAIN =
+    "/data/ClientCertChain/privekey.pem.unsecure";
 const std::string_view CA_PATH_CHAIN = "/data/ClientCertChain/cacert.crt";
-const std::string_view MID_CA_PATH_CHAIN = "/data/ClientCertChain/caMidcert.crt";
-const std::string_view CLIENT_CRT_CHAIN = "/data/ClientCertChain/secondServer.crt";
+const std::string_view MID_CA_PATH_CHAIN =
+    "/data/ClientCertChain/caMidcert.crt";
+const std::string_view CLIENT_CRT_CHAIN =
+    "/data/ClientCertChain/secondServer.crt";
 const std::string_view ROOT_CA_PATH_CHAIN = "/data/ClientCertChain/RootCa.pem";
 const std::string_view MID_CA_CHAIN = "/data/ClientCertChain/MidCa.pem";
 
 class TlsUtilsTest {
 public:
-    TlsUtilsTest();
-    ~TlsUtilsTest();
+  TlsUtilsTest();
+  ~TlsUtilsTest();
 
-    static std::string ChangeToFile(const std::string_view fileName);
-    static std::string GetIp(std::string ip);
-    static bool CheckCaFileExistence(const char *function);
-    static bool CheckCaPathChainExistence(const char *function);
+  static std::string ChangeToFile(const std::string_view fileName);
+  static std::string GetIp(std::string ip);
+  static bool CheckCaFileExistence(const char *function);
+  static bool CheckCaPathChainExistence(const char *function);
 };
 
 class TlsSocketTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
+  static void SetUpTestCase() {}
 
-    static void TearDownTestCase() {}
+  static void TearDownTestCase() {}
 
-    virtual void SetUp() {}
+  virtual void SetUp() {}
 
-    virtual void TearDown() {}
+  virtual void TearDown() {}
 };
 } // namespace TlsSocket
 } // namespace NetStack

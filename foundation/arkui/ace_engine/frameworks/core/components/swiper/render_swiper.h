@@ -35,9 +35,9 @@
 #include "core/components/common/rotation/rotation_node.h"
 #include "core/components/flex/flex_component.h"
 #include "core/components/flex/render_flex.h"
+#include "core/components/swiper/swiper_component.h"
 #include "core/components/text/render_text.h"
 #include "core/components/text/text_component.h"
-#include "core/components/swiper/swiper_component.h"
 #include "core/gestures/click_recognizer.h"
 #include "core/gestures/drag_recognizer.h"
 #include "core/gestures/raw_recognizer.h"
@@ -72,9 +72,9 @@ struct SwiperIndicatorData {
 };
 
 struct IndicatorOffsetInfo {
-    double focusStart; // start of focus
-    double focusEnd;   // end of focus
-    Offset center; // circle center of point
+    double focusStart;    // start of focus
+    double focusEnd;      // end of focus
+    Offset center;        // circle center of point
     Offset animationMove; // move offset of animation
 };
 
@@ -85,11 +85,7 @@ enum class SpringStatus {
 };
 
 // swiper contains content and indicator, their operations are mutually exclusive.
-enum class TouchContentType {
-    TOUCH_NONE = 0,
-    TOUCH_CONTENT,
-    TOUCH_INDICATOR
-};
+enum class TouchContentType { TOUCH_NONE = 0, TOUCH_CONTENT, TOUCH_INDICATOR };
 
 enum class RotationStatus {
     ROTATION_START = 0,
@@ -324,6 +320,7 @@ public:
     bool RefuseUpdatePosition(int32_t index);
     void OnPaintFinish() override;
     std::string ProvideRestoreInfo() override;
+
 protected:
     struct IndicatorProperties final {
         IndicatorProperties(const Offset& normalPaddingStart, const Offset& normalPaddingEnd,
@@ -399,10 +396,10 @@ protected:
     bool indicatorIsFocus_ = false;
 
     // indicator dynamic offset info used by canvas
-    double animationDirect_ = 1.0; // 1.0 or -1.0
-    double indicatorHeadOffset_ = 0.0; // [0.0, 1.0)
-    double indicatorTailOffset_ = 0.0; // [0.0, 1.0)
-    double indicatorPointOffset_ = 0.0; // [0.0, 1.0)
+    double animationDirect_ = 1.0;           // 1.0 or -1.0
+    double indicatorHeadOffset_ = 0.0;       // [0.0, 1.0)
+    double indicatorTailOffset_ = 0.0;       // [0.0, 1.0)
+    double indicatorPointOffset_ = 0.0;      // [0.0, 1.0)
     double indicatorSwitchTailOffset_ = 0.0; // [0.0, 1.0)
     double opacityValue_ = 0.0;
     double focusStretchMaxTime_ = 0.0; // the time of focus indicator stretch longest in range [0.0, 1.0]
@@ -417,8 +414,8 @@ private:
     // for handle drag event
     void OnTouchTestHit(
         const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    void StartSpringMotion(double mainPosition, double mainVelocity,
-        const ExtentPair& extent, const ExtentPair& initExtent);
+    void StartSpringMotion(
+        double mainPosition, double mainVelocity, const ExtentPair& extent, const ExtentPair& initExtent);
     void HandleTouchDown(const TouchEventInfo& info);
     void HandleTouchUp(const TouchEventInfo& info);
     void HandleTouchMove(const TouchEventInfo& info);
@@ -505,7 +502,7 @@ private:
         if (!loop_) {
             if (nextIndex_ == 0) {
                 margin = needReverse_ ? nextMargin_ + prevMargin_ : 0;
-            } else  if (nextIndex_ == itemCount_ - 1) {
+            } else if (nextIndex_ == itemCount_ - 1) {
                 margin = needReverse_ ? 0 : nextMargin_ + prevMargin_;
             }
         }

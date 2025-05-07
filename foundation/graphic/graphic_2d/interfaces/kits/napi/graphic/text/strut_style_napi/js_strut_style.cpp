@@ -14,17 +14,18 @@
  */
 
 #include "js_strut_style.h"
+
 #include "log_wrapper.h"
 
 namespace OHOS::Rosen {
 thread_local napi_ref JsStrutStyleManager::constructor_ = nullptr;
 const std::string CLASS_NAME = "StrutStyle";
 
-void JsStrutStyleManager::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsStrutStyleManager::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsStrutStyleManager *napi = reinterpret_cast<JsStrutStyleManager *>(nativeObject);
+        JsStrutStyleManager* napi = reinterpret_cast<JsStrutStyleManager*>(nativeObject);
         delete napi;
     }
 }
@@ -35,8 +36,8 @@ napi_value JsStrutStyleManager::Init(napi_env env, napi_value exportObj)
         DECLARE_NAPI_STATIC_FUNCTION("isStrutStyleEqual", IsStrutStyleEqual),
     };
 
-    napi_status status = napi_define_properties(env, exportObj, sizeof(descriptors) / sizeof(napi_property_descriptor),
-        descriptors);
+    napi_status status =
+        napi_define_properties(env, exportObj, sizeof(descriptors) / sizeof(napi_property_descriptor), descriptors);
     if (status != napi_ok) {
         return nullptr;
     }
@@ -46,7 +47,7 @@ napi_value JsStrutStyleManager::Init(napi_env env, napi_value exportObj)
 napi_value JsStrutStyleManager::IsStrutStyleEqual(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_TWO;
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_TWO) {
         TEXT_LOGE("JsStrutStyleManager::IsStrutStyleEqual Argc is invalid: %{public}zu", argc);

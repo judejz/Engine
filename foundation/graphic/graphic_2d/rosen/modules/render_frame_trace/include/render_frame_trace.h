@@ -40,12 +40,14 @@ public:
     virtual bool RenderFrameTraceIsOpen();
     virtual bool RenderFrameTraceOpen();
     virtual bool RenderFrameTraceClose();
+
 protected:
     static void RegisterImpl(RenderFrameTrace* implInstance)
     {
         implInstance_ = implInstance;
     }
     RenderFrameTrace() = default;
+
 private:
     static RenderFrameTrace* implInstance_;
 };

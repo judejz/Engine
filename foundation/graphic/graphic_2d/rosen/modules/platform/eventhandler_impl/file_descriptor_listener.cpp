@@ -17,16 +17,12 @@
 
 namespace OHOS {
 namespace AppExecFwk {
-void FileDescriptorListener::OnReadable(int32_t)
-{}
+void FileDescriptorListener::OnReadable(int32_t) {}
 
-void FileDescriptorListener::OnWritable(int32_t)
-{}
+void FileDescriptorListener::OnWritable(int32_t) {}
 
-void FileDescriptorListener::OnShutdown(int32_t)
-{}
+void FileDescriptorListener::OnShutdown(int32_t) {}
 
-void FileDescriptorListener::OnException(int32_t)
-{}
-}  // namespace AppExecFwk
-}  // namespace OHOS
+void FileDescriptorListener::OnException(int32_t) {}
+} // namespace AppExecFwk
+} // namespace OHOS

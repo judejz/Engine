@@ -22,37 +22,39 @@
 
 namespace panda::ecmascript {
 
-template<TriggerGCType gcType, GCReason gcReason>
-void TriggerConcurrentMarkTaskRunner()
-{
-    SharedHeap::GetInstance()->StartConcurrentMarking(gcType, gcReason);
+template <TriggerGCType gcType, GCReason gcReason>
+void TriggerConcurrentMarkTaskRunner() {
+  SharedHeap::GetInstance()->StartConcurrentMarking(gcType, gcReason);
 }
 
-template<TriggerGCType gcType, GCReason gcReason>
-TriggerConcurrentMarkTask<gcType, gcReason>::TriggerConcurrentMarkTask(JSThread *thread)
-    : DaemonTask(thread, DaemonTaskType::TRIGGER_CONCURRENT_MARK, DaemonTaskGroup::GC_GROUP,
+template <TriggerGCType gcType, GCReason gcReason>
+TriggerConcurrentMarkTask<gcType, gcReason>::TriggerConcurrentMarkTask(
+    JSThread *thread)
+    : DaemonTask(thread, DaemonTaskType::TRIGGER_CONCURRENT_MARK,
+                 DaemonTaskGroup::GC_GROUP,
                  &TriggerConcurrentMarkTaskRunner<gcType, gcReason>) {}
 
-template<TriggerGCType gcType, GCReason gcReason>
-void TriggerCollectGarbageTaskRunner()
-{
-    SharedHeap::GetInstance()->DaemonCollectGarbage(gcType, gcReason);
+template <TriggerGCType gcType, GCReason gcReason>
+void TriggerCollectGarbageTaskRunner() {
+  SharedHeap::GetInstance()->DaemonCollectGarbage(gcType, gcReason);
 }
 
-template<TriggerGCType gcType, GCReason gcReason>
-TriggerCollectGarbageTask<gcType, gcReason>::TriggerCollectGarbageTask(JSThread *thread)
-    : DaemonTask(thread, DaemonTaskType::TRIGGER_COLLECT_GARBAGE, DaemonTaskGroup::GC_GROUP,
+template <TriggerGCType gcType, GCReason gcReason>
+TriggerCollectGarbageTask<gcType, gcReason>::TriggerCollectGarbageTask(
+    JSThread *thread)
+    : DaemonTask(thread, DaemonTaskType::TRIGGER_COLLECT_GARBAGE,
+                 DaemonTaskGroup::GC_GROUP,
                  &TriggerCollectGarbageTaskRunner<gcType, gcReason>) {}
 
-inline void TerminateDaemonTaskRunner()
-{
-    DaemonThread *thread = DaemonThread::GetInstance();
-    thread->MarkTerminate();
-    thread->FinishRunningTask();
+inline void TerminateDaemonTaskRunner() {
+  DaemonThread *thread = DaemonThread::GetInstance();
+  thread->MarkTerminate();
+  thread->FinishRunningTask();
 }
 
 inline TerminateDaemonTask::TerminateDaemonTask(JSThread *thread)
-    : DaemonTask(thread, DaemonTaskType::TERMINATE_DAEMON, DaemonTaskGroup::TERMINATE_GROUP,
-                 &TerminateDaemonTaskRunner) {}
-}  // namespace panda::ecmascript
-#endif //ECMASCRIPT_DAEMON_TASK_INL_H
+    : DaemonTask(thread, DaemonTaskType::TERMINATE_DAEMON,
+                 DaemonTaskGroup::TERMINATE_GROUP, &TerminateDaemonTaskRunner) {
+}
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_DAEMON_TASK_INL_H

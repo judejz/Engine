@@ -49,51 +49,49 @@ static const std::map<int32_t, const std::string> HTTP_ERR_MAP = {
     {HTTP_RECV_ERROR, "Failure when receiving data from the peer"},
     {HTTP_SSL_CERTPROBLEM, "Problem with the local SSL certificate"},
     {HTTP_SSL_CIPHER, "Couldn't use specified SSL cipher"},
-    {HTTP_PEER_FAILED_VERIFICATION, "SSL peer certificate or SSH remote key was not OK"},
-    {HTTP_BAD_CONTENT_ENCODING, "Unrecognized or bad HTTP Content or Transfer-Encoding"},
+    {HTTP_PEER_FAILED_VERIFICATION,
+     "SSL peer certificate or SSH remote key was not OK"},
+    {HTTP_BAD_CONTENT_ENCODING,
+     "Unrecognized or bad HTTP Content or Transfer-Encoding"},
     {HTTP_FILESIZE_EXCEEDED, "Maximum file size exceeded"},
     {HTTP_REMOTE_DISK_FULL, "Disk full or allocation exceeded"},
     {HTTP_REMOTE_FILE_EXISTS, "Remote file already exists"},
-    {HTTP_SSL_CACERT_BADFILE, "Problem with the SSL CA cert (path? access rights?)"},
+    {HTTP_SSL_CACERT_BADFILE,
+     "Problem with the SSL CA cert (path? access rights?)"},
     {HTTP_REMOTE_FILE_NOT_FOUND, "Remote file not found"},
     {HTTP_AUTH_ERROR, "An authentication function returned an error"},
-    {HTTP_SSL_PINNEDPUBKEYNOTMATCH, "Specified pinned public key did not match"},
+    {HTTP_SSL_PINNEDPUBKEYNOTMATCH,
+     "Specified pinned public key did not match"},
     {HTTP_UNKNOWN_OTHER_ERROR, "Unknown Other Error"},
 };
 
-const std::string &HttpClientError::GetErrorMessage() const
-{
-    auto err = errorCode_;
-    if (HTTP_ERR_MAP.find(err) == HTTP_ERR_MAP.end()) {
-        err = HTTP_UNKNOWN_OTHER_ERROR;
+const std::string &HttpClientError::GetErrorMessage() const {
+  auto err = errorCode_;
+  if (HTTP_ERR_MAP.find(err) == HTTP_ERR_MAP.end()) {
+    err = HTTP_UNKNOWN_OTHER_ERROR;
+  }
+
+  return HTTP_ERR_MAP.find(err)->second;
+}
+
+void HttpClientError::SetErrorCode(HttpErrorCode code) { errorCode_ = code; }
+
+HttpErrorCode HttpClientError::GetErrorCode() const { return errorCode_; }
+
+void HttpClientError::SetCURLResult(CURLcode result) {
+  HttpErrorCode err = HTTP_UNKNOWN_OTHER_ERROR;
+  if (result > CURLE_OK) {
+    if (HTTP_ERR_MAP.find(result + HTTP_ERROR_CODE_BASE) !=
+        HTTP_ERR_MAP.end()) {
+      err = static_cast<HttpErrorCode>(result + HTTP_ERROR_CODE_BASE);
     }
+  } else {
+    err = HTTP_NONE_ERR;
+  }
 
-    return HTTP_ERR_MAP.find(err)->second;
-}
-
-void HttpClientError::SetErrorCode(HttpErrorCode code)
-{
-    errorCode_ = code;
-}
-
-HttpErrorCode HttpClientError::GetErrorCode() const
-{
-    return errorCode_;
-}
-
-void HttpClientError::SetCURLResult(CURLcode result)
-{
-    HttpErrorCode err = HTTP_UNKNOWN_OTHER_ERROR;
-    if (result > CURLE_OK) {
-        if (HTTP_ERR_MAP.find(result + HTTP_ERROR_CODE_BASE) != HTTP_ERR_MAP.end()) {
-            err = static_cast<HttpErrorCode>(result + HTTP_ERROR_CODE_BASE);
-        }
-    } else {
-        err = HTTP_NONE_ERR;
-    }
-
-    NETSTACK_LOGD("HttpClientError::SetCURLResult: result=%d, err=%d", result, err);
-    SetErrorCode(err);
+  NETSTACK_LOGD("HttpClientError::SetCURLResult: result=%d, err=%d", result,
+                err);
+  SetErrorCode(err);
 }
 } // namespace HttpClient
 } // namespace NetStack

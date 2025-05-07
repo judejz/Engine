@@ -14,10 +14,9 @@
  */
 
 #include <gtest/gtest.h>
-
 #include <memory>
-#include "egl_blob_cache.h"
 
+#include "egl_blob_cache.h"
 #include "egl_defs.h"
 
 using namespace testing;
@@ -43,7 +42,6 @@ HWTEST_F(EglBlobTest, EglBlobInit001, Level1)
     ASSERT_NE(ret, nullptr);
 }
 
-
 /**
  * @tc.name: EglBlobInit002
  * @tc.desc:
@@ -54,22 +52,22 @@ HWTEST_F(EglBlobTest, EglBlobInit002, Level1)
     BlobCache* ret = BlobCache::Get();
     ASSERT_NE(ret, nullptr);
 
-    void *a = malloc(4);
-    void *b = malloc(4);
+    void* a = malloc(4);
+    void* b = malloc(4);
     int* intPtr = static_cast<int*>(a);
     int* intPtr2 = static_cast<int*>(b);
     *intPtr = 1;
     *intPtr2 = 2;
     const void* key = static_cast<const void*>(a);
-    void *value = static_cast<void*>(b);
-    int d = *static_cast<int *>(value);
+    void* value = static_cast<void*>(b);
+    int d = *static_cast<int*>(value);
     ASSERT_EQ(d, 2);
     EGLsizeiANDROID keysize = 4;
     EGLsizeiANDROID valuesize = 4;
-    void *value2 = malloc(4);
+    void* value2 = malloc(4);
     BlobCache::SetBlobFunc(key, keysize, value, valuesize);
     BlobCache::GetBlobFunc(key, keysize, value2, valuesize);
-    int c = *static_cast<int *>(value2);
+    int c = *static_cast<int*>(value2);
     ASSERT_EQ(c, 2);
 }
 
@@ -83,23 +81,23 @@ HWTEST_F(EglBlobTest, EglBlobInit003, Level1)
     BlobCache* ret = BlobCache::Get();
     ASSERT_NE(ret, nullptr);
 
-    void *a = malloc(4);
-    void *b = malloc(4);
+    void* a = malloc(4);
+    void* b = malloc(4);
     int* intPtr = static_cast<int*>(a);
     int* intPtr2 = static_cast<int*>(b);
     *intPtr = 1;
     *intPtr2 = 2;
     const void* key = static_cast<const void*>(a);
-    void *value = static_cast<void*>(b);
-    int d = *static_cast<int *>(value);
+    void* value = static_cast<void*>(b);
+    int d = *static_cast<int*>(value);
     ASSERT_EQ(d, 2);
     EGLsizeiANDROID keysize = 4;
     EGLsizeiANDROID valuesize = 4;
     EGLsizeiANDROID valuesize2 = 3;
-    void *value2 = malloc(4);
+    void* value2 = malloc(4);
     BlobCache::SetBlobFunc(key, keysize, value, valuesize);
     BlobCache::GetBlobFunc(key, keysize, value2, valuesize2);
-    int c = *static_cast<int *>(value2);
+    int c = *static_cast<int*>(value2);
     ASSERT_EQ(c, 0);
 }
 
@@ -113,22 +111,22 @@ HWTEST_F(EglBlobTest, EglBlobInit004, Level1)
     BlobCache* ret = BlobCache::Get();
     ASSERT_NE(ret, nullptr);
 
-    void *a = malloc(4);
-    void *b = malloc(4);
+    void* a = malloc(4);
+    void* b = malloc(4);
     int* intPtr = static_cast<int*>(a);
     int* intPtr2 = static_cast<int*>(b);
     *intPtr = 1;
     *intPtr2 = 2;
     const void* key = static_cast<const void*>(a);
-    void *value = static_cast<void*>(b);
-    int d = *static_cast<int *>(value);
+    void* value = static_cast<void*>(b);
+    int d = *static_cast<int*>(value);
     ASSERT_EQ(d, 2);
     EGLsizeiANDROID keysize = -1;
     EGLsizeiANDROID valuesize = -1;
-    void *value2 = malloc(4);
+    void* value2 = malloc(4);
     BlobCache::SetBlobFunc(key, keysize, value, valuesize);
     BlobCache::GetBlobFunc(key, keysize, value2, valuesize);
-    int c = *static_cast<int *>(value2);
+    int c = *static_cast<int*>(value2);
     ASSERT_EQ(c, 0);
 }
 
@@ -142,22 +140,22 @@ HWTEST_F(EglBlobTest, EglBlobInit005, Level1)
     BlobCache* ret = BlobCache::Get();
     ASSERT_NE(ret, nullptr);
 
-    void *a = malloc(4);
-    void *b = malloc(4);
+    void* a = malloc(4);
+    void* b = malloc(4);
     int* intPtr = static_cast<int*>(a);
     int* intPtr2 = static_cast<int*>(b);
     *intPtr = 1;
     *intPtr2 = 2;
     const void* key = static_cast<const void*>(a);
-    void *value = static_cast<void*>(b);
-    int d = *static_cast<int *>(value);
+    void* value = static_cast<void*>(b);
+    int d = *static_cast<int*>(value);
     ASSERT_EQ(d, 2);
     EGLsizeiANDROID keysize = 4;
     EGLsizeiANDROID valuesize = 4;
-    void *value2 = malloc(4);
+    void* value2 = malloc(4);
     BlobCache::SetBlobFunc(key, keysize, value, valuesize);
     EGLsizeiANDROID retnum = BlobCache::GetBlobFunc(key, keysize, value2, valuesize);
     ASSERT_EQ(retnum, 4);
 }
 
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

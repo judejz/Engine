@@ -37,9 +37,8 @@ class PandaFunctionData;
 // NOLINTNEXTLINE(cppcoreguidelines-special-member-functions, hicpp-special-member-functions)
 class ArkJSValue final : public JsValue {
 public:
-    ArkJSValue(const shared_ptr<ArkJSRuntime> &runtime, Local<JSValueRef> value) : value_(runtime->GetEcmaVm(), value)
-    {
-    }
+    ArkJSValue(const shared_ptr<ArkJSRuntime>& runtime, Local<JSValueRef> value) : value_(runtime->GetEcmaVm(), value)
+    {}
     ~ArkJSValue() override
     {
         value_.FreeGlobalHandleAddr();
@@ -63,45 +62,45 @@ public:
     bool IsException(shared_ptr<JsRuntime> runtime) override;
 
     shared_ptr<JsValue> Call(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-                             std::vector<shared_ptr<JsValue>> argv, int32_t argc) override;
+        std::vector<shared_ptr<JsValue>> argv, int32_t argc) override;
 
-    bool GetPropertyNames(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> &propName, int32_t &len) override;
-    bool GetEnumerablePropertyNames(shared_ptr<JsRuntime> runtime,
-                                    shared_ptr<JsValue> &propName, int32_t &len) override;
+    bool GetPropertyNames(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue>& propName, int32_t& len) override;
+    bool GetEnumerablePropertyNames(
+        shared_ptr<JsRuntime> runtime, shared_ptr<JsValue>& propName, int32_t& len) override;
     shared_ptr<JsValue> GetProperty(shared_ptr<JsRuntime> runtime, int32_t idx) override;
-    shared_ptr<JsValue> GetProperty(shared_ptr<JsRuntime> runtime, const std::string &name) override;
-    shared_ptr<JsValue> GetProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name) override;
+    shared_ptr<JsValue> GetProperty(shared_ptr<JsRuntime> runtime, const std::string& name) override;
+    shared_ptr<JsValue> GetProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name) override;
 
-    bool SetProperty(shared_ptr<JsRuntime> runtime, const std::string &name, const shared_ptr<JsValue> &value) override;
-    bool SetProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name,
-                     const shared_ptr<JsValue> &value) override;
-    bool SetAccessorProperty(shared_ptr<JsRuntime> runtime, const std::string &name, const shared_ptr<JsValue> &getter,
-                             const shared_ptr<JsValue> &setter) override;
-    bool SetAccessorProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name,
-                             const shared_ptr<JsValue> &getter, const shared_ptr<JsValue> &setter) override;
+    bool SetProperty(shared_ptr<JsRuntime> runtime, const std::string& name, const shared_ptr<JsValue>& value) override;
+    bool SetProperty(
+        shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name, const shared_ptr<JsValue>& value) override;
+    bool SetAccessorProperty(shared_ptr<JsRuntime> runtime, const std::string& name, const shared_ptr<JsValue>& getter,
+        const shared_ptr<JsValue>& setter) override;
+    bool SetAccessorProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name,
+        const shared_ptr<JsValue>& getter, const shared_ptr<JsValue>& setter) override;
 
-    bool HasProperty(shared_ptr<JsRuntime> runtime, const std::string &name) override;
-    bool HasProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name) override;
+    bool HasProperty(shared_ptr<JsRuntime> runtime, const std::string& name) override;
+    bool HasProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name) override;
 
     int32_t GetArrayLength(shared_ptr<JsRuntime> runtime) override;
     shared_ptr<JsValue> GetElement(shared_ptr<JsRuntime> runtime, int32_t idx) override;
     std::string GetJsonString(const shared_ptr<JsRuntime>& runtime) override;
 
-    Local<JSValueRef> GetValue(const shared_ptr<ArkJSRuntime> &runtime)
+    Local<JSValueRef> GetValue(const shared_ptr<ArkJSRuntime>& runtime)
     {
         return value_.ToLocal(runtime->GetEcmaVm());
     }
 
-    void SetValue(const shared_ptr<ArkJSRuntime> &runtime, const Local<JSValueRef> &value)
+    void SetValue(const shared_ptr<ArkJSRuntime>& runtime, const Local<JSValueRef>& value)
     {
         value_ = Global<JSValueRef>(runtime->GetEcmaVm(), value);
     }
 
 private:
-    bool CheckException(const shared_ptr<ArkJSRuntime> &runtime, const Local<JSValueRef> &value) const;
-    bool CheckException(const shared_ptr<ArkJSRuntime> &runtime) const;
+    bool CheckException(const shared_ptr<ArkJSRuntime>& runtime, const Local<JSValueRef>& value) const;
+    bool CheckException(const shared_ptr<ArkJSRuntime>& runtime) const;
 
     Global<JSValueRef> value_ {};
 };
-}  // namespace OHOS::Ace::Framework
-#endif  // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_ENGINE_JSI_ARK_JS_VALUE_H
+} // namespace OHOS::Ace::Framework
+#endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_ENGINE_JSI_ARK_JS_VALUE_H

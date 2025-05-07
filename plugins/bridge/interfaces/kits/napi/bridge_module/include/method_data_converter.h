@@ -16,8 +16,8 @@
 #ifndef PLUGINS_BRIDGE_METHOD_DATA_CONVERTER_H
 #define PLUGINS_BRIDGE_METHOD_DATA_CONVERTER_H
 
-#include "napi/native_api.h"
 #include "codecable_value.h"
+#include "napi/native_api.h"
 
 namespace OHOS::Plugin::Bridge {
 class MethodDataConverter {
@@ -27,7 +27,7 @@ public:
 
     static CodecableValue ConvertToCodecableValue(napi_env env, napi_value value);
     static CodecableValue ConvertToCodecableValue(napi_env env, const size_t& argc, const napi_value* argv);
-    
+
     static napi_value ConvertToNapiValue(napi_env env, const CodecableValue& value);
     static void ConvertToNapiValues(napi_env env, const CodecableValue& value, size_t& argc, napi_value* argv);
 

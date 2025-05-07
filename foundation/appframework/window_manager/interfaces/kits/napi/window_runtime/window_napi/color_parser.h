@@ -22,14 +22,14 @@ namespace OHOS {
 namespace Rosen {
 class ColorParser {
 public:
-    static bool Parse(const std::string& colorStr, uint32_t& colorValue);
+  static bool Parse(const std::string &colorStr, uint32_t &colorValue);
 
 private:
-    static bool IsValidHexString(const std::string& colorStr);
+  static bool IsValidHexString(const std::string &colorStr);
 
-    ColorParser() = default;
-    ~ColorParser() = default;
+  ColorParser() = default;
+  ~ColorParser() = default;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // OHOS_ROSEN_COLOR_PARSER_H

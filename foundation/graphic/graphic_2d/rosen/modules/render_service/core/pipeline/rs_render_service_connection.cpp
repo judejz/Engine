@@ -14,14 +14,17 @@
  */
 
 #include "rs_render_service_connection.h"
+
 #include <string>
 
 #include "frame_report.h"
 #include "hgm_command.h"
 #include "hgm_core.h"
 #include "hgm_frame_rate_manager.h"
+#include "include/gpu/GrDirectContext.h"
 #include "luminance/rs_luminance_control.h"
 #include "offscreen_render/rs_offscreen_render_thread.h"
+#include "pixel_map_from_surface.h"
 #include "rs_main_thread.h"
 #include "rs_trace.h"
 #include "system/rs_system_parameters.h"
@@ -29,7 +32,6 @@
 #include "command/rs_surface_node_command.h"
 #include "common/rs_background_thread.h"
 #include "drawable/rs_canvas_drawing_render_node_drawable.h"
-#include "include/gpu/GrDirectContext.h"
 #include "pipeline/parallel_render/rs_sub_thread_manager.h"
 #include "pipeline/rs_canvas_drawing_render_node.h"
 #include "pipeline/rs_realtime_refresh_rate_manager.h"
@@ -40,13 +42,12 @@
 #include "pipeline/rs_surface_buffer_callback_manager.h"
 #include "pipeline/rs_surface_capture_task.h"
 #include "pipeline/rs_surface_capture_task_parallel.h"
-#include "pipeline/rs_ui_capture_task_parallel.h"
 #include "pipeline/rs_surface_render_node.h"
 #include "pipeline/rs_task_dispatcher.h"
+#include "pipeline/rs_ui_capture_task_parallel.h"
 #include "pipeline/rs_uifirst_manager.h"
 #include "pipeline/rs_uni_render_judgement.h"
 #include "pipeline/rs_uni_ui_capture.h"
-#include "pixel_map_from_surface.h"
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 #include "platform/ohos/rs_jank_stats.h"
@@ -65,25 +66,16 @@ namespace Rosen {
 namespace {
 constexpr int SLEEP_TIME_US = 1000;
 const std::string REGISTER_NODE = "RegisterNode";
-}
+} // namespace
 // we guarantee that when constructing this object,
 // all these pointers are valid, so will not check them.
-RSRenderServiceConnection::RSRenderServiceConnection(
-    pid_t remotePid,
-    wptr<RSRenderService> renderService,
-    RSMainThread* mainThread,
-    sptr<RSScreenManager> screenManager,
-    sptr<IRemoteObject> token,
+RSRenderServiceConnection::RSRenderServiceConnection(pid_t remotePid, wptr<RSRenderService> renderService,
+    RSMainThread* mainThread, sptr<RSScreenManager> screenManager, sptr<IRemoteObject> token,
     sptr<VSyncDistributor> distributor)
-    : remotePid_(remotePid),
-      renderService_(renderService),
-      mainThread_(mainThread),
-      renderThread_(RSUniRenderThread::Instance()),
-      screenManager_(screenManager),
-      token_(token),
+    : remotePid_(remotePid), renderService_(renderService), mainThread_(mainThread),
+      renderThread_(RSUniRenderThread::Instance()), screenManager_(screenManager), token_(token),
       connDeathRecipient_(new RSConnectionDeathRecipient(this)),
-      ApplicationDeathRecipient_(new RSApplicationRenderThreadDeathRecipient(this)),
-      appVSyncDistributor_(distributor)
+      ApplicationDeathRecipient_(new RSApplicationRenderThreadDeathRecipient(this)), appVSyncDistributor_(distributor)
 {
     if (!token_->AddDeathRecipient(connDeathRecipient_)) {
         RS_LOGW("RSRenderServiceConnection: Failed to set death recipient.");
@@ -141,17 +133,18 @@ void RSRenderServiceConnection::CleanAll(bool toDelete) noexcept
         return;
     }
     RS_LOGD("RSRenderServiceConnection::CleanAll() start.");
-    mainThread_->ScheduleTask(
-        [weakThis = wptr<RSRenderServiceConnection>(this)]() {
+    mainThread_
+        ->ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this)]() {
             sptr<RSRenderServiceConnection> connection = weakThis.promote();
             if (!connection) {
                 return;
             }
             RS_TRACE_NAME_FMT("CleanVirtualScreens %d", connection->remotePid_);
             connection->CleanVirtualScreens();
-        }).wait();
-    mainThread_->ScheduleTask(
-        [weakThis = wptr<RSRenderServiceConnection>(this)]() {
+        })
+        .wait();
+    mainThread_
+        ->ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this)]() {
             sptr<RSRenderServiceConnection> connection = weakThis.promote();
             if (!connection) {
                 return;
@@ -159,27 +152,30 @@ void RSRenderServiceConnection::CleanAll(bool toDelete) noexcept
             RS_TRACE_NAME_FMT("CleanRenderNodes %d", connection->remotePid_);
             connection->CleanRenderNodes();
             connection->CleanFrameRateLinkers();
-        }).wait();
-    mainThread_->ScheduleTask(
-        [weakThis = wptr<RSRenderServiceConnection>(this)]() {
+        })
+        .wait();
+    mainThread_
+        ->ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this)]() {
             sptr<RSRenderServiceConnection> connection = weakThis.promote();
             if (!connection) {
                 return;
             }
             RS_TRACE_NAME_FMT("ClearTransactionDataPidInfo %d", connection->remotePid_);
             connection->mainThread_->ClearTransactionDataPidInfo(connection->remotePid_);
-        }).wait();
-    mainThread_->ScheduleTask(
-        [weakThis = wptr<RSRenderServiceConnection>(this)]() {
+        })
+        .wait();
+    mainThread_
+        ->ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this)]() {
             sptr<RSRenderServiceConnection> connection = weakThis.promote();
             if (!connection) {
                 return;
             }
             RS_TRACE_NAME_FMT("CleanHgmEvent %d", connection->remotePid_);
             connection->mainThread_->GetFrameRateMgr()->CleanVote(connection->remotePid_);
-        }).wait();
-    mainThread_->ScheduleTask(
-        [weakThis = wptr<RSRenderServiceConnection>(this)]() {
+        })
+        .wait();
+    mainThread_
+        ->ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this)]() {
             sptr<RSRenderServiceConnection> connection = weakThis.promote();
             if (!connection) {
                 return;
@@ -189,7 +185,8 @@ void RSRenderServiceConnection::CleanAll(bool toDelete) noexcept
             connection->mainThread_->UnRegisterOcclusionChangeCallback(connection->remotePid_);
             connection->mainThread_->ClearSurfaceOcclusionChangeCallback(connection->remotePid_);
             connection->mainThread_->UnRegisterUIExtensionCallback(connection->remotePid_);
-        }).wait();
+        })
+        .wait();
     RSSurfaceBufferCallbackManager::Instance().UnregisterSurfaceBufferCallback(remotePid_);
     RSTypefaceCache::Instance().RemoveDrawingTypefacesByPid(remotePid_);
     {
@@ -209,10 +206,9 @@ void RSRenderServiceConnection::CleanAll(bool toDelete) noexcept
     RS_LOGD("RSRenderServiceConnection::CleanAll() end.");
 }
 
-RSRenderServiceConnection::RSConnectionDeathRecipient::RSConnectionDeathRecipient(
-    wptr<RSRenderServiceConnection> conn) : conn_(conn)
-{
-}
+RSRenderServiceConnection::RSConnectionDeathRecipient::RSConnectionDeathRecipient(wptr<RSRenderServiceConnection> conn)
+    : conn_(conn)
+{}
 
 void RSRenderServiceConnection::RSConnectionDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& token)
 {
@@ -237,7 +233,8 @@ void RSRenderServiceConnection::RSConnectionDeathRecipient::OnRemoteDied(const w
 }
 
 RSRenderServiceConnection::RSApplicationRenderThreadDeathRecipient::RSApplicationRenderThreadDeathRecipient(
-    wptr<RSRenderServiceConnection> conn) : conn_(conn)
+    wptr<RSRenderServiceConnection> conn)
+    : conn_(conn)
 {}
 
 void RSRenderServiceConnection::RSApplicationRenderThreadDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& token)
@@ -251,7 +248,7 @@ void RSRenderServiceConnection::RSApplicationRenderThreadDeathRecipient::OnRemot
     auto rsConn = conn_.promote();
     if (rsConn == nullptr) {
         RS_LOGW("RSApplicationRenderThreadDeathRecipient::OnRemoteDied: "
-            "RSRenderServiceConnection was dead, do nothing.");
+                "RSRenderServiceConnection was dead, do nothing.");
         return;
     }
 
@@ -280,12 +277,14 @@ void RSRenderServiceConnection::ExecuteSynchronousTask(const std::shared_ptr<RSS
         return;
     }
     std::chrono::nanoseconds span(task->GetTimeout());
-    mainThread_->ScheduleTask([task, mainThread = mainThread_] {
-        if (task == nullptr || mainThread == nullptr) {
-            return;
-        }
-        task->Process(mainThread->GetContext());
-    }).wait_for(span);
+    mainThread_
+        ->ScheduleTask([task, mainThread = mainThread_] {
+            if (task == nullptr || mainThread == nullptr) {
+                return;
+            }
+            task->Process(mainThread->GetContext());
+        })
+        .wait_for(span);
 }
 
 bool RSRenderServiceConnection::GetUniRenderEnabled()
@@ -332,18 +331,19 @@ sptr<Surface> RSRenderServiceConnection::CreateNodeAndSurface(const RSSurfaceRen
         return nullptr;
     }
     const std::string& surfaceName = surface->GetName();
-    RS_LOGI("RsDebug RSRenderService::CreateNodeAndSurface node" \
-        "id:%{public}" PRIu64 " name:%{public}s bundleName:%{public}s surface id:%{public}" PRIu64 " name:%{public}s",
-        node->GetId(), node->GetName().c_str(), node->GetBundleName().c_str(),
-        surface->GetUniqueId(), surfaceName.c_str());
+    RS_LOGI("RsDebug RSRenderService::CreateNodeAndSurface node"
+            "id:%{public}" PRIu64 " name:%{public}s bundleName:%{public}s surface id:%{public}" PRIu64
+            " name:%{public}s",
+        node->GetId(), node->GetName().c_str(), node->GetBundleName().c_str(), surface->GetUniqueId(),
+        surfaceName.c_str());
     auto defaultUsage = surface->GetDefaultUsage();
     surface->SetDefaultUsage(defaultUsage | BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_HW_COMPOSER);
     node->GetRSSurfaceHandler()->SetConsumer(surface);
     RSMainThread* mainThread = mainThread_;
     std::function<void()> registerNode = [node, mainThread]() -> void {
         if (auto preNode = mainThread->GetContext().GetNodeMap().GetRenderNode(node->GetId())) {
-            RS_LOGE("CreateNodeAndSurface same id node:%{public}" PRIu64 ", type:%d",
-                node->GetId(), preNode->GetType());
+            RS_LOGE(
+                "CreateNodeAndSurface same id node:%{public}" PRIu64 ", type:%d", node->GetId(), preNode->GetType());
             usleep(SLEEP_TIME_US);
         }
         mainThread->GetContext().GetMutableNodeMap().RegisterRenderNode(node);
@@ -365,27 +365,26 @@ sptr<Surface> RSRenderServiceConnection::CreateNodeAndSurface(const RSSurfaceRen
     return pSurface;
 }
 
-
-sptr<IVSyncConnection> RSRenderServiceConnection::CreateVSyncConnection(const std::string& name,
-                                                                        const sptr<VSyncIConnectionToken>& token,
-                                                                        uint64_t id,
-                                                                        NodeId windowNodeId)
+sptr<IVSyncConnection> RSRenderServiceConnection::CreateVSyncConnection(
+    const std::string& name, const sptr<VSyncIConnectionToken>& token, uint64_t id, NodeId windowNodeId)
 {
     if (!mainThread_) {
         return nullptr;
     }
     sptr<VSyncConnection> conn = new VSyncConnection(appVSyncDistributor_, name, token->AsObject(), 0, windowNodeId);
     if (ExtractPid(id) == remotePid_) {
-        mainThread_->ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this), id]() {
-            sptr<RSRenderServiceConnection> connection = weakThis.promote();
-            if (!connection) {
-                return;
-            }
-            auto linker = std::make_shared<RSRenderFrameRateLinker>(id);
-            auto& context = connection->mainThread_->GetContext();
-            auto& frameRateLinkerMap = context.GetMutableFrameRateLinkerMap();
-            frameRateLinkerMap.RegisterFrameRateLinker(linker);
-        }).wait();
+        mainThread_
+            ->ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this), id]() {
+                sptr<RSRenderServiceConnection> connection = weakThis.promote();
+                if (!connection) {
+                    return;
+                }
+                auto linker = std::make_shared<RSRenderFrameRateLinker>(id);
+                auto& context = connection->mainThread_->GetContext();
+                auto& frameRateLinkerMap = context.GetMutableFrameRateLinkerMap();
+                frameRateLinkerMap.RegisterFrameRateLinker(linker);
+            })
+            .wait();
         conn->id_ = id;
     }
     auto ret = appVSyncDistributor_->AddConnection(conn, windowNodeId);
@@ -395,8 +394,8 @@ sptr<IVSyncConnection> RSRenderServiceConnection::CreateVSyncConnection(const st
     return conn;
 }
 
-std::shared_ptr<Media::PixelMap> RSRenderServiceConnection::CreatePixelMapFromSurface(sptr<Surface> surface,
-    const Rect &srcRect)
+std::shared_ptr<Media::PixelMap> RSRenderServiceConnection::CreatePixelMapFromSurface(
+    sptr<Surface> surface, const Rect& srcRect)
 {
     OHOS::Media::Rect rect = {
         .left = srcRect.x,
@@ -405,24 +404,21 @@ std::shared_ptr<Media::PixelMap> RSRenderServiceConnection::CreatePixelMapFromSu
         .height = srcRect.h,
     };
     std::shared_ptr<Media::PixelMap> pixelmap = nullptr;
-    RSBackgroundThread::Instance().PostSyncTask([surface, rect, &pixelmap]() {
-        pixelmap = OHOS::Rosen::CreatePixelMapFromSurface(surface, rect);
-    });
+    RSBackgroundThread::Instance().PostSyncTask(
+        [surface, rect, &pixelmap]() { pixelmap = OHOS::Rosen::CreatePixelMapFromSurface(surface, rect); });
     return pixelmap;
 }
 
 int32_t RSRenderServiceConnection::SetFocusAppInfo(
-    int32_t pid, int32_t uid, const std::string &bundleName, const std::string &abilityName, uint64_t focusNodeId)
+    int32_t pid, int32_t uid, const std::string& bundleName, const std::string& abilityName, uint64_t focusNodeId)
 {
     if (mainThread_ == nullptr) {
         return INVALID_ARGUMENTS;
     }
-    mainThread_->ScheduleTask(
-        [pid, uid, bundleName, abilityName, focusNodeId, mainThread = mainThread_]() {
-            // don't use 'this' to get mainThread poninter
-            mainThread->SetFocusAppInfo(pid, uid, bundleName, abilityName, focusNodeId);
-        }
-    );
+    mainThread_->ScheduleTask([pid, uid, bundleName, abilityName, focusNodeId, mainThread = mainThread_]() {
+        // don't use 'this' to get mainThread poninter
+        mainThread->SetFocusAppInfo(pid, uid, bundleName, abilityName, focusNodeId);
+    });
     return SUCCESS;
 }
 
@@ -454,21 +450,15 @@ std::vector<ScreenId> RSRenderServiceConnection::GetAllScreenIds()
     return screenManager_->GetAllScreenIds();
 }
 
-ScreenId RSRenderServiceConnection::CreateVirtualScreen(
-    const std::string &name,
-    uint32_t width,
-    uint32_t height,
-    sptr<Surface> surface,
-    ScreenId mirrorId,
-    int32_t flags,
-    std::vector<NodeId> whiteList)
+ScreenId RSRenderServiceConnection::CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height,
+    sptr<Surface> surface, ScreenId mirrorId, int32_t flags, std::vector<NodeId> whiteList)
 {
     if (!screenManager_) {
         return StatusCode::SCREEN_NOT_FOUND;
     }
     std::lock_guard<std::mutex> lock(mutex_);
-    auto newVirtualScreenId = screenManager_->CreateVirtualScreen(
-        name, width, height, surface, mirrorId, flags, whiteList);
+    auto newVirtualScreenId =
+        screenManager_->CreateVirtualScreen(name, width, height, surface, mirrorId, flags, whiteList);
     virtualScreenIds_.insert(newVirtualScreenId);
     if (surface != nullptr) {
         EventInfo event = { "VOTER_VIRTUALDISPLAY", ADD_VOTE, OLED_60_HZ, OLED_60_HZ, name };
@@ -490,8 +480,7 @@ int32_t RSRenderServiceConnection::SetVirtualScreenBlackList(ScreenId id, std::v
 }
 
 int32_t RSRenderServiceConnection::SetVirtualScreenSecurityExemptionList(
-    ScreenId id,
-    const std::vector<NodeId>& securityExemptionList)
+    ScreenId id, const std::vector<NodeId>& securityExemptionList)
 {
     if (!screenManager_) {
         return StatusCode::SCREEN_NOT_FOUND;
@@ -559,22 +548,21 @@ void RSRenderServiceConnection::SetScreenActiveMode(ScreenId id, uint32_t modeId
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { screenManager_->SetScreenActiveMode(id, modeId); }).wait();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { screenManager_->SetScreenActiveMode(id, modeId); })
+            .wait();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { screenManager_->SetScreenActiveMode(id, modeId); }).wait();
+        return mainThread_->ScheduleTask([=]() { screenManager_->SetScreenActiveMode(id, modeId); }).wait();
     }
 }
 
 void RSRenderServiceConnection::SetScreenRefreshRate(ScreenId id, int32_t sceneId, int32_t rate)
 {
     ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, "RSRenderService::SetScreenRefreshRate");
-    auto &hgmCore = OHOS::Rosen::HgmCore::Instance();
+    auto& hgmCore = OHOS::Rosen::HgmCore::Instance();
     int32_t setResult = hgmCore.SetScreenRefreshRate(id, sceneId, rate);
     if (setResult != 0) {
-        RS_LOGW("SetScreenRefreshRate request of screen %{public}" PRIu64 " of rate %{public}d is refused",
-            id, rate);
+        RS_LOGW("SetScreenRefreshRate request of screen %{public}" PRIu64 " of rate %{public}d is refused", id, rate);
         return;
     }
     ROSEN_TRACE_END(HITRACE_TAG_GRAPHIC_AGP);
@@ -586,7 +574,7 @@ void RSRenderServiceConnection::SetRefreshRateMode(int32_t refreshRateMode)
         return;
     }
     ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, "RSRenderService::SetRefreshRateMode");
-    auto &hgmCore = OHOS::Rosen::HgmCore::Instance();
+    auto& hgmCore = OHOS::Rosen::HgmCore::Instance();
     int32_t setResult = hgmCore.SetRefreshRateMode(refreshRateMode);
     RSSystemProperties::SetHgmRefreshRateModesEnabled(std::to_string(refreshRateMode));
     if (setResult != 0) {
@@ -595,14 +583,14 @@ void RSRenderServiceConnection::SetRefreshRateMode(int32_t refreshRateMode)
     ROSEN_TRACE_END(HITRACE_TAG_GRAPHIC_AGP);
 }
 
-void RSRenderServiceConnection::SyncFrameRateRange(FrameRateLinkerId id,
-    const FrameRateRange& range, int32_t animatorExpectedFrameRate)
+void RSRenderServiceConnection::SyncFrameRateRange(
+    FrameRateLinkerId id, const FrameRateRange& range, int32_t animatorExpectedFrameRate)
 {
     if (!mainThread_) {
         return;
     }
-    mainThread_->ScheduleTask(
-        [weakThis = wptr<RSRenderServiceConnection>(this), id, &range, animatorExpectedFrameRate]() {
+    mainThread_
+        ->ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this), id, &range, animatorExpectedFrameRate]() {
             sptr<RSRenderServiceConnection> connection = weakThis.promote();
             if (!connection) {
                 return;
@@ -616,23 +604,25 @@ void RSRenderServiceConnection::SyncFrameRateRange(FrameRateLinkerId id,
             }
             linker->SetExpectedRange(range);
             linker->SetAnimatorExpectedFrameRate(animatorExpectedFrameRate);
-        }).wait();
+        })
+        .wait();
 }
 
 uint32_t RSRenderServiceConnection::GetScreenCurrentRefreshRate(ScreenId id)
 {
-    auto &hgmCore = OHOS::Rosen::HgmCore::Instance();
+    auto& hgmCore = OHOS::Rosen::HgmCore::Instance();
     uint32_t rate = hgmCore.GetScreenCurrentRefreshRate(id);
     if (rate == 0) {
         RS_LOGW("GetScreenCurrentRefreshRate failed to get current refreshrate of"
-            " screen : %{public}" PRIu64 "", id);
+                " screen : %{public}" PRIu64 "",
+            id);
     }
     return rate;
 }
 
 std::vector<int32_t> RSRenderServiceConnection::GetScreenSupportedRefreshRates(ScreenId id)
 {
-    auto &hgmCore = OHOS::Rosen::HgmCore::Instance();
+    auto& hgmCore = OHOS::Rosen::HgmCore::Instance();
     std::vector<int32_t> rates = hgmCore.GetScreenComponentRefreshRates(id);
     return rates;
 }
@@ -661,18 +651,22 @@ std::string RSRenderServiceConnection::GetRefreshInfo(pid_t pid)
     std::string dumpString;
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        RSHardwareThread::Instance().ScheduleTask(
-            [this, &dumpString, &surfaceName]() { return screenManager_->FpsDump(dumpString, surfaceName); }).wait();
+        RSHardwareThread::Instance()
+            .ScheduleTask(
+                [this, &dumpString, &surfaceName]() { return screenManager_->FpsDump(dumpString, surfaceName); })
+            .wait();
     } else {
-        mainThread_->ScheduleTask(
-            [this, &dumpString, &surfaceName]() { return screenManager_->FpsDump(dumpString, surfaceName); }).wait();
+        mainThread_
+            ->ScheduleTask(
+                [this, &dumpString, &surfaceName]() { return screenManager_->FpsDump(dumpString, surfaceName); })
+            .wait();
     }
     return dumpString;
 }
 
 int32_t RSRenderServiceConnection::GetCurrentRefreshRateMode()
 {
-    auto &hgmCore = OHOS::Rosen::HgmCore::Instance();
+    auto& hgmCore = OHOS::Rosen::HgmCore::Instance();
     int32_t refreshRateMode = hgmCore.GetCurrentRefreshRateMode();
     return refreshRateMode;
 }
@@ -684,11 +678,13 @@ int32_t RSRenderServiceConnection::SetVirtualScreenResolution(ScreenId id, uint3
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->SetVirtualScreenResolution(id, width, height); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->SetVirtualScreenResolution(id, width, height); })
+            .get();
     } else {
         return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->SetVirtualScreenResolution(id, width, height); }).get();
+                              [=]() { return screenManager_->SetVirtualScreenResolution(id, width, height); })
+            .get();
     }
 }
 
@@ -696,15 +692,13 @@ void RSRenderServiceConnection::MarkPowerOffNeedProcessOneFrame()
 {
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        renderThread_.PostTask(
-            [weakThis = wptr<RSRenderServiceConnection>(this)]() {
-                sptr<RSRenderServiceConnection> connection = weakThis.promote();
-                if (!connection) {
-                    return;
-                }
-                connection->screenManager_->MarkPowerOffNeedProcessOneFrame();
+        renderThread_.PostTask([weakThis = wptr<RSRenderServiceConnection>(this)]() {
+            sptr<RSRenderServiceConnection> connection = weakThis.promote();
+            if (!connection) {
+                return;
             }
-        );
+            connection->screenManager_->MarkPowerOffNeedProcessOneFrame();
+        });
     }
 }
 
@@ -712,15 +706,13 @@ void RSRenderServiceConnection::DisablePowerOffRenderControl(ScreenId id)
 {
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        renderThread_.PostTask(
-            [weakThis = wptr<RSRenderServiceConnection>(this), id]() {
-                sptr<RSRenderServiceConnection> connection = weakThis.promote();
-                if (!connection) {
-                    return;
-                }
-                connection->screenManager_->DisablePowerOffRenderControl(id);
+        renderThread_.PostTask([weakThis = wptr<RSRenderServiceConnection>(this), id]() {
+            sptr<RSRenderServiceConnection> connection = weakThis.promote();
+            if (!connection) {
+                return;
             }
-        );
+            connection->screenManager_->DisablePowerOffRenderControl(id);
+        });
     }
 }
 
@@ -731,14 +723,12 @@ void RSRenderServiceConnection::SetScreenPowerStatus(ScreenId id, ScreenPowerSta
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        RSHardwareThread::Instance().ScheduleTask(
-            [=]() { screenManager_->SetScreenPowerStatus(id, status); }).wait();
+        RSHardwareThread::Instance().ScheduleTask([=]() { screenManager_->SetScreenPowerStatus(id, status); }).wait();
         mainThread_->SetDiscardJankFrames(true);
         renderThread_.SetDiscardJankFrames(true);
         OHOS::Rosen::HgmCore::Instance().NotifyScreenPowerStatus(id, status);
     } else {
-        mainThread_->ScheduleTask(
-            [=]() { screenManager_->SetScreenPowerStatus(id, status); }).wait();
+        mainThread_->ScheduleTask([=]() { screenManager_->SetScreenPowerStatus(id, status); }).wait();
     }
 }
 
@@ -771,12 +761,13 @@ void TakeSurfaceCaptureForUiParallel(
     }
 }
 
-void TakeSurfaceCaptureForUIWithUni(NodeId id, sptr<RSISurfaceCaptureCallback> callback,
-    const RSSurfaceCaptureConfig& captureConfig)
+void TakeSurfaceCaptureForUIWithUni(
+    NodeId id, sptr<RSISurfaceCaptureCallback> callback, const RSSurfaceCaptureConfig& captureConfig)
 {
     std::function<void()> offscreenRenderTask = [id, callback, captureConfig]() -> void {
         RS_LOGD("RSRenderService::TakeSurfaceCaptureForUIWithUni callback->OnOffscreenRender"
-            " nodeId:[%{public}" PRIu64 "]", id);
+                " nodeId:[%{public}" PRIu64 "]",
+            id);
         ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, "RSRenderService::TakeSurfaceCaptureForUIWithUni");
         std::shared_ptr<RSUniUICapture> rsUniUICapture = std::make_shared<RSUniUICapture>(id, captureConfig);
         std::shared_ptr<Media::PixelMap> pixelmap = rsUniUICapture->TakeLocalCapture();
@@ -795,7 +786,7 @@ void TakeSurfaceCaptureForUIWithUni(NodeId id, sptr<RSISurfaceCaptureCallback> c
         node->SetCommandExecuted(false);
     }
 }
-}
+} // namespace
 
 void RSRenderServiceConnection::TakeSurfaceCapture(NodeId id, sptr<RSISurfaceCaptureCallback> callback,
     const RSSurfaceCaptureConfig& captureConfig, RSSurfaceCapturePermissions permissions)
@@ -803,10 +794,9 @@ void RSRenderServiceConnection::TakeSurfaceCapture(NodeId id, sptr<RSISurfaceCap
     if (!mainThread_) {
         return;
     }
-    std::function<void()> captureTask = [id, callback, captureConfig,
-        screenCapturePermission = permissions.screenCapturePermission,
-        isSystemCalling = permissions.isSystemCalling,
-        selfCapture = permissions.selfCapture]() -> void {
+    std::function<void()> captureTask =
+        [id, callback, captureConfig, screenCapturePermission = permissions.screenCapturePermission,
+            isSystemCalling = permissions.isSystemCalling, selfCapture = permissions.selfCapture]() -> void {
         if (captureConfig.captureType == SurfaceCaptureType::UICAPTURE) {
             // When the isSync flag in captureConfig is true, UI capture processes commands before capture.
             // When the isSync flag in captureConfig is false, UI capture will check null node independently.
@@ -837,17 +827,17 @@ void RSRenderServiceConnection::TakeSurfaceCapture(NodeId id, sptr<RSISurfaceCap
         if ((node->GetType() == RSRenderNodeType::DISPLAY_NODE && !displayCaptureHasPermission) ||
             (node->GetType() == RSRenderNodeType::SURFACE_NODE && !surfaceCaptureHasPermission)) {
             RS_LOGE("RSRenderServiceConnection::TakeSurfaceCapture failed, node type: %{public}u, "
-                "screenCapturePermission: %{public}u, isSystemCalling: %{public}u, selfCapture: %{public}u",
+                    "screenCapturePermission: %{public}u, isSystemCalling: %{public}u, selfCapture: %{public}u",
                 node->GetType(), screenCapturePermission, isSystemCalling, selfCapture);
             callback->OnSurfaceCapture(id, nullptr);
             return;
         }
         auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
         if (RSSystemParameters::GetRsSurfaceCaptureType() ==
-            RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD ||
+                RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD ||
             renderType == UniRenderEnabledType::UNI_RENDER_DISABLED) {
-            auto isProcOnBgThread = (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) ?
-                !node->IsOnTheTree() : false;
+            auto isProcOnBgThread =
+                (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) ? !node->IsOnTheTree() : false;
             std::function<void()> captureTaskInner = [id, callback, captureConfig, isProcOnBgThread]() -> void {
                 RS_LOGD("RSRenderService::TakeSurfaceCapture captureTaskInner nodeId:[%{public}" PRIu64 "]", id);
                 ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, "RSRenderService::TakeSurfaceCapture");
@@ -889,9 +879,7 @@ void RSRenderServiceConnection::RegisterApplicationAgent(uint32_t pid, sptr<IApp
 
 void RSRenderServiceConnection::UnRegisterApplicationAgent(sptr<IApplicationAgent> app)
 {
-    auto captureTask = [=]() -> void {
-        RSMainThread::Instance()->UnRegisterApplicationAgent(app);
-    };
+    auto captureTask = [=]() -> void { RSMainThread::Instance()->UnRegisterApplicationAgent(app); };
     RSMainThread::Instance()->ScheduleTask(captureTask).wait();
 }
 
@@ -913,11 +901,13 @@ RSScreenModeInfo RSRenderServiceConnection::GetScreenActiveMode(ScreenId id)
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        RSHardwareThread::Instance().ScheduleTask(
-            [=, &screenModeInfo]() { return screenManager_->GetScreenActiveMode(id, screenModeInfo); }).wait();
+        RSHardwareThread::Instance()
+            .ScheduleTask([=, &screenModeInfo]() { return screenManager_->GetScreenActiveMode(id, screenModeInfo); })
+            .wait();
     } else {
-        mainThread_->ScheduleTask(
-            [=, &screenModeInfo]() { return screenManager_->GetScreenActiveMode(id, screenModeInfo); }).wait();
+        mainThread_
+            ->ScheduleTask([=, &screenModeInfo]() { return screenManager_->GetScreenActiveMode(id, screenModeInfo); })
+            .wait();
     }
     return screenModeInfo;
 }
@@ -937,11 +927,13 @@ MemoryGraphic RSRenderServiceConnection::GetMemoryGraphic(int pid)
     }
     if (GetUniRenderEnabled()) {
         RSMainThread* mainThread = mainThread_;
-        mainThread_->ScheduleTask([mainThread, &pid, &memoryGraphic]() {
-            if (RSMainThread::Instance()->GetContext().GetNodeMap().ContainPid(pid)) {
-                mainThread->CountMem(pid, memoryGraphic);
-            }
-        }).wait();
+        mainThread_
+            ->ScheduleTask([mainThread, &pid, &memoryGraphic]() {
+                if (RSMainThread::Instance()->GetContext().GetNodeMap().ContainPid(pid)) {
+                    mainThread->CountMem(pid, memoryGraphic);
+                }
+            })
+            .wait();
         return memoryGraphic;
     } else {
         return memoryGraphic;
@@ -955,14 +947,15 @@ std::vector<MemoryGraphic> RSRenderServiceConnection::GetMemoryGraphics()
         return memoryGraphics;
     }
     if (GetUniRenderEnabled()) {
-        mainThread_->ScheduleTask(
-            [weakThis = wptr<RSRenderServiceConnection>(this), &memoryGraphics]() {
+        mainThread_
+            ->ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this), &memoryGraphics]() {
                 sptr<RSRenderServiceConnection> connection = weakThis.promote();
                 if (!connection) {
                     return;
                 }
                 return connection->mainThread_->CountMem(memoryGraphics);
-            }).wait();
+            })
+            .wait();
         return memoryGraphics;
     } else {
         return memoryGraphics;
@@ -977,11 +970,11 @@ std::vector<RSScreenModeInfo> RSRenderServiceConnection::GetScreenSupportedModes
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->GetScreenSupportedModes(id); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->GetScreenSupportedModes(id); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->GetScreenSupportedModes(id); }).get();
+        return mainThread_->ScheduleTask([=]() { return screenManager_->GetScreenSupportedModes(id); }).get();
     }
 }
 
@@ -993,11 +986,11 @@ RSScreenCapability RSRenderServiceConnection::GetScreenCapability(ScreenId id)
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->GetScreenCapability(id); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->GetScreenCapability(id); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->GetScreenCapability(id); }).get();
+        return mainThread_->ScheduleTask([=]() { return screenManager_->GetScreenCapability(id); }).get();
     }
 }
 
@@ -1008,11 +1001,11 @@ ScreenPowerStatus RSRenderServiceConnection::GetScreenPowerStatus(ScreenId id)
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->GetScreenPowerStatus(id); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->GetScreenPowerStatus(id); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->GetScreenPowerStatus(id); }).get();
+        return mainThread_->ScheduleTask([=]() { return screenManager_->GetScreenPowerStatus(id); }).get();
     }
 }
 
@@ -1024,11 +1017,9 @@ RSScreenData RSRenderServiceConnection::GetScreenData(ScreenId id)
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->GetScreenData(id); }).get();
+        return RSHardwareThread::Instance().ScheduleTask([=]() { return screenManager_->GetScreenData(id); }).get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->GetScreenData(id); }).get();
+        return mainThread_->ScheduleTask([=]() { return screenManager_->GetScreenData(id); }).get();
     }
 }
 
@@ -1039,11 +1030,11 @@ int32_t RSRenderServiceConnection::GetScreenBacklight(ScreenId id)
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->GetScreenBacklight(id); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->GetScreenBacklight(id); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->GetScreenBacklight(id); }).get();
+        return mainThread_->ScheduleTask([=]() { return screenManager_->GetScreenBacklight(id); }).get();
     }
 }
 
@@ -1073,28 +1064,25 @@ void RSRenderServiceConnection::SetScreenBacklight(ScreenId id, uint32_t level)
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
         screenManager_->SetScreenBacklight(id, level);
     } else {
-        mainThread_->ScheduleTask(
-            [=]() { screenManager_->SetScreenBacklight(id, level); }).wait();
+        mainThread_->ScheduleTask([=]() { screenManager_->SetScreenBacklight(id, level); }).wait();
     }
 }
 
-void RSRenderServiceConnection::RegisterBufferClearListener(
-    NodeId id, sptr<RSIBufferClearCallback> callback)
+void RSRenderServiceConnection::RegisterBufferClearListener(NodeId id, sptr<RSIBufferClearCallback> callback)
 {
     if (!mainThread_) {
         return;
     }
-    auto registerBufferClearListener =
-        [id, callback, weakThis = wptr<RSRenderServiceConnection>(this)]() -> bool {
-            sptr<RSRenderServiceConnection> connection = weakThis.promote();
-            if (!connection) {
-                return false;
-            }
-            if (auto node = connection->mainThread_->GetContext().GetNodeMap().GetRenderNode<RSSurfaceRenderNode>(id)) {
-                node->RegisterBufferClearListener(callback);
-                return true;
-            }
+    auto registerBufferClearListener = [id, callback, weakThis = wptr<RSRenderServiceConnection>(this)]() -> bool {
+        sptr<RSRenderServiceConnection> connection = weakThis.promote();
+        if (!connection) {
             return false;
+        }
+        if (auto node = connection->mainThread_->GetContext().GetNodeMap().GetRenderNode<RSSurfaceRenderNode>(id)) {
+            node->RegisterBufferClearListener(callback);
+            return true;
+        }
+        return false;
     };
     if (!registerBufferClearListener()) {
         mainThread_->PostTask(registerBufferClearListener);
@@ -1107,17 +1095,17 @@ void RSRenderServiceConnection::RegisterBufferAvailableListener(
     if (!mainThread_) {
         return;
     }
-    auto registerBufferAvailableListener =
-        [id, callback, isFromRenderThread, weakThis = wptr<RSRenderServiceConnection>(this)]() -> bool {
-            sptr<RSRenderServiceConnection> connection = weakThis.promote();
-            if (!connection) {
-                return false;
-            }
-            if (auto node = connection->mainThread_->GetContext().GetNodeMap().GetRenderNode<RSSurfaceRenderNode>(id)) {
-                node->RegisterBufferAvailableListener(callback, isFromRenderThread);
-                return true;
-            }
+    auto registerBufferAvailableListener = [id, callback, isFromRenderThread,
+                                               weakThis = wptr<RSRenderServiceConnection>(this)]() -> bool {
+        sptr<RSRenderServiceConnection> connection = weakThis.promote();
+        if (!connection) {
             return false;
+        }
+        if (auto node = connection->mainThread_->GetContext().GetNodeMap().GetRenderNode<RSSurfaceRenderNode>(id)) {
+            node->RegisterBufferAvailableListener(callback, isFromRenderThread);
+            return true;
+        }
+        return false;
     };
     if (!registerBufferAvailableListener()) {
         RS_LOGD("RegisterBufferAvailableListener: node not found, post task to retry");
@@ -1132,11 +1120,13 @@ int32_t RSRenderServiceConnection::GetScreenSupportedColorGamuts(ScreenId id, st
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=, &mode]() { return screenManager_->GetScreenSupportedColorGamuts(id, mode); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=, &mode]() { return screenManager_->GetScreenSupportedColorGamuts(id, mode); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=, &mode]() { return screenManager_->GetScreenSupportedColorGamuts(id, mode); }).get();
+        return mainThread_
+            ->ScheduleTask([=, &mode]() { return screenManager_->GetScreenSupportedColorGamuts(id, mode); })
+            .get();
     }
 }
 
@@ -1147,11 +1137,13 @@ int32_t RSRenderServiceConnection::GetScreenSupportedMetaDataKeys(ScreenId id, s
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=, &keys]() { return screenManager_->GetScreenSupportedMetaDataKeys(id, keys); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=, &keys]() { return screenManager_->GetScreenSupportedMetaDataKeys(id, keys); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=, &keys]() { return screenManager_->GetScreenSupportedMetaDataKeys(id, keys); }).get();
+        return mainThread_
+            ->ScheduleTask([=, &keys]() { return screenManager_->GetScreenSupportedMetaDataKeys(id, keys); })
+            .get();
     }
 }
 
@@ -1162,11 +1154,11 @@ int32_t RSRenderServiceConnection::GetScreenColorGamut(ScreenId id, ScreenColorG
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=, &mode]() { return screenManager_->GetScreenColorGamut(id, mode); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=, &mode]() { return screenManager_->GetScreenColorGamut(id, mode); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=, &mode]() { return screenManager_->GetScreenColorGamut(id, mode); }).get();
+        return mainThread_->ScheduleTask([=, &mode]() { return screenManager_->GetScreenColorGamut(id, mode); }).get();
     }
 }
 
@@ -1177,11 +1169,11 @@ int32_t RSRenderServiceConnection::SetScreenColorGamut(ScreenId id, int32_t mode
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->SetScreenColorGamut(id, modeIdx); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->SetScreenColorGamut(id, modeIdx); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->SetScreenColorGamut(id, modeIdx); }).get();
+        return mainThread_->ScheduleTask([=]() { return screenManager_->SetScreenColorGamut(id, modeIdx); }).get();
     }
 }
 
@@ -1192,11 +1184,11 @@ int32_t RSRenderServiceConnection::SetScreenGamutMap(ScreenId id, ScreenGamutMap
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->SetScreenGamutMap(id, mode); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->SetScreenGamutMap(id, mode); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->SetScreenGamutMap(id, mode); }).get();
+        return mainThread_->ScheduleTask([=]() { return screenManager_->SetScreenGamutMap(id, mode); }).get();
     }
 }
 
@@ -1252,11 +1244,11 @@ int32_t RSRenderServiceConnection::GetScreenGamutMap(ScreenId id, ScreenGamutMap
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=, &mode]() { return screenManager_->GetScreenGamutMap(id, mode); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=, &mode]() { return screenManager_->GetScreenGamutMap(id, mode); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=, &mode]() { return screenManager_->GetScreenGamutMap(id, mode); }).get();
+        return mainThread_->ScheduleTask([=, &mode]() { return screenManager_->GetScreenGamutMap(id, mode); }).get();
     }
 }
 
@@ -1276,11 +1268,13 @@ int32_t RSRenderServiceConnection::GetPixelFormat(ScreenId id, GraphicPixelForma
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=, &pixelFormat]() { return screenManager_->GetPixelFormat(id, pixelFormat); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=, &pixelFormat]() { return screenManager_->GetPixelFormat(id, pixelFormat); })
+            .get();
     } else {
         return mainThread_->ScheduleTask(
-            [=, &pixelFormat]() { return screenManager_->GetPixelFormat(id, pixelFormat); }).get();
+                              [=, &pixelFormat]() { return screenManager_->GetPixelFormat(id, pixelFormat); })
+            .get();
     }
 }
 
@@ -1291,11 +1285,11 @@ int32_t RSRenderServiceConnection::SetPixelFormat(ScreenId id, GraphicPixelForma
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->SetPixelFormat(id, pixelFormat); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->SetPixelFormat(id, pixelFormat); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->SetPixelFormat(id, pixelFormat); }).get();
+        return mainThread_->ScheduleTask([=]() { return screenManager_->SetPixelFormat(id, pixelFormat); }).get();
     }
 }
 
@@ -1306,11 +1300,13 @@ int32_t RSRenderServiceConnection::GetScreenSupportedHDRFormats(ScreenId id, std
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=, &hdrFormats]() { return screenManager_->GetScreenSupportedHDRFormats(id, hdrFormats); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=, &hdrFormats]() { return screenManager_->GetScreenSupportedHDRFormats(id, hdrFormats); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=, &hdrFormats]() { return screenManager_->GetScreenSupportedHDRFormats(id, hdrFormats); }).get();
+        return mainThread_
+            ->ScheduleTask([=, &hdrFormats]() { return screenManager_->GetScreenSupportedHDRFormats(id, hdrFormats); })
+            .get();
     }
 }
 
@@ -1321,11 +1317,13 @@ int32_t RSRenderServiceConnection::GetScreenHDRFormat(ScreenId id, ScreenHDRForm
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=, &hdrFormat]() { return screenManager_->GetScreenHDRFormat(id, hdrFormat); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=, &hdrFormat]() { return screenManager_->GetScreenHDRFormat(id, hdrFormat); })
+            .get();
     } else {
         return mainThread_->ScheduleTask(
-            [=, &hdrFormat]() { return screenManager_->GetScreenHDRFormat(id, hdrFormat); }).get();
+                              [=, &hdrFormat]() { return screenManager_->GetScreenHDRFormat(id, hdrFormat); })
+            .get();
     }
 }
 
@@ -1336,11 +1334,11 @@ int32_t RSRenderServiceConnection::SetScreenHDRFormat(ScreenId id, int32_t modeI
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->SetScreenHDRFormat(id, modeIdx); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->SetScreenHDRFormat(id, modeIdx); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->SetScreenHDRFormat(id, modeIdx); }).get();
+        return mainThread_->ScheduleTask([=]() { return screenManager_->SetScreenHDRFormat(id, modeIdx); }).get();
     }
 }
 
@@ -1352,11 +1350,15 @@ int32_t RSRenderServiceConnection::GetScreenSupportedColorSpaces(
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=, &colorSpaces]() { return screenManager_->GetScreenSupportedColorSpaces(id, colorSpaces); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask(
+                [=, &colorSpaces]() { return screenManager_->GetScreenSupportedColorSpaces(id, colorSpaces); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=, &colorSpaces]() { return screenManager_->GetScreenSupportedColorSpaces(id, colorSpaces); }).get();
+        return mainThread_
+            ->ScheduleTask(
+                [=, &colorSpaces]() { return screenManager_->GetScreenSupportedColorSpaces(id, colorSpaces); })
+            .get();
     }
 }
 
@@ -1367,11 +1369,13 @@ int32_t RSRenderServiceConnection::GetScreenColorSpace(ScreenId id, GraphicCM_Co
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=, &colorSpace]() { return screenManager_->GetScreenColorSpace(id, colorSpace); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=, &colorSpace]() { return screenManager_->GetScreenColorSpace(id, colorSpace); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=, &colorSpace]() { return screenManager_->GetScreenColorSpace(id, colorSpace); }).get();
+        return mainThread_
+            ->ScheduleTask([=, &colorSpace]() { return screenManager_->GetScreenColorSpace(id, colorSpace); })
+            .get();
     }
 }
 
@@ -1382,11 +1386,11 @@ int32_t RSRenderServiceConnection::SetScreenColorSpace(ScreenId id, GraphicCM_Co
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->SetScreenColorSpace(id, colorSpace); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->SetScreenColorSpace(id, colorSpace); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->SetScreenColorSpace(id, colorSpace); }).get();
+        return mainThread_->ScheduleTask([=]() { return screenManager_->SetScreenColorSpace(id, colorSpace); }).get();
     }
 }
 
@@ -1424,7 +1428,7 @@ bool RSRenderServiceConnection::GetBitmap(NodeId id, Drawing::Bitmap& bitmap)
         auto drawableNode = DrawableV2::RSRenderNodeDrawableAdapter::OnGenerate(node);
         auto getDrawableBitmapTask = [drawableNode, &bitmap, grContext, &result]() {
             bitmap = std::static_pointer_cast<DrawableV2::RSCanvasDrawingRenderNodeDrawable>(drawableNode)
-                ->GetBitmap(grContext);
+                         ->GetBitmap(grContext);
             result.set_value(!bitmap.IsEmpty());
         };
         renderThread->PostTask(getDrawableBitmapTask);
@@ -1462,8 +1466,8 @@ bool RSRenderServiceConnection::GetPixelmap(NodeId id, const std::shared_ptr<Med
             tid = std::static_pointer_cast<DrawableV2::RSCanvasDrawingRenderNodeDrawable>(drawableNode)->GetTid();
         }
         auto getDrawablePixelmapTask = [drawableNode, &pixelmap, rect, &result, tid, drawCmdList]() {
-            result.set_value(std::static_pointer_cast<DrawableV2::RSCanvasDrawingRenderNodeDrawable>(drawableNode)->
-                GetPixelmap(pixelmap, rect, tid, drawCmdList));
+            result.set_value(std::static_pointer_cast<DrawableV2::RSCanvasDrawingRenderNodeDrawable>(drawableNode)
+                                 ->GetPixelmap(pixelmap, rect, tid, drawCmdList));
         };
         if (!node->IsOnTheTree()) {
             node->ClearOp();
@@ -1485,8 +1489,7 @@ bool RSRenderServiceConnection::GetPixelmap(NodeId id, const std::shared_ptr<Med
     return future.get();
 }
 
-bool RSRenderServiceConnection::RegisterTypeface(uint64_t globalUniqueId,
-    std::shared_ptr<Drawing::Typeface>& typeface)
+bool RSRenderServiceConnection::RegisterTypeface(uint64_t globalUniqueId, std::shared_ptr<Drawing::Typeface>& typeface)
 {
     RS_LOGD("RSRenderServiceConnection::RegisterTypeface: pid[%{public}d] register typeface[%{public}u]",
         RSTypefaceCache::GetTypefacePid(globalUniqueId), RSTypefaceCache::GetTypefaceId(globalUniqueId));
@@ -1509,11 +1512,13 @@ int32_t RSRenderServiceConnection::SetScreenSkipFrameInterval(ScreenId id, uint3
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [=]() { return screenManager_->SetScreenSkipFrameInterval(id, skipFrameInterval); }).get();
+        return RSHardwareThread::Instance()
+            .ScheduleTask([=]() { return screenManager_->SetScreenSkipFrameInterval(id, skipFrameInterval); })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [=]() { return screenManager_->SetScreenSkipFrameInterval(id, skipFrameInterval); }).get();
+        return mainThread_
+            ->ScheduleTask([=]() { return screenManager_->SetScreenSkipFrameInterval(id, skipFrameInterval); })
+            .get();
     }
 }
 
@@ -1568,8 +1573,7 @@ int32_t RSRenderServiceConnection::RegisterHgmConfigChangeCallback(sptr<RSIHgmCo
     return StatusCode::SUCCESS;
 }
 
-int32_t RSRenderServiceConnection::RegisterHgmRefreshRateModeChangeCallback(
-    sptr<RSIHgmConfigChangeCallback> callback)
+int32_t RSRenderServiceConnection::RegisterHgmRefreshRateModeChangeCallback(sptr<RSIHgmConfigChangeCallback> callback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!callback) {
@@ -1581,8 +1585,7 @@ int32_t RSRenderServiceConnection::RegisterHgmRefreshRateModeChangeCallback(
     return StatusCode::SUCCESS;
 }
 
-int32_t RSRenderServiceConnection::RegisterHgmRefreshRateUpdateCallback(
-    sptr<RSIHgmConfigChangeCallback> callback)
+int32_t RSRenderServiceConnection::RegisterHgmRefreshRateUpdateCallback(sptr<RSIHgmConfigChangeCallback> callback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
 
@@ -1615,7 +1618,7 @@ bool RSRenderServiceConnection::SetSystemAnimatedScenes(SystemAnimatedScenes sys
     return mainThread_->SetSystemAnimatedScenes(systemAnimatedScenes);
 }
 
-void RSRenderServiceConnection::ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow)
+void RSRenderServiceConnection::ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool isShow)
 {
     if (!mainThread_) {
         return;
@@ -1637,25 +1640,25 @@ int32_t RSRenderServiceConnection::ResizeVirtualScreen(ScreenId id, uint32_t wid
     }
     auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
     if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-        return RSHardwareThread::Instance().ScheduleTask(
-            [weakThis = wptr<RSRenderServiceConnection>(this), id, width, height]() -> int32_t {
+        return RSHardwareThread::Instance()
+            .ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this), id, width, height]() -> int32_t {
                 sptr<RSRenderServiceConnection> connection = weakThis.promote();
                 if (!connection) {
                     return RS_CONNECTION_ERROR;
                 }
                 return connection->screenManager_->ResizeVirtualScreen(id, width, height);
-            }
-        ).get();
+            })
+            .get();
     } else {
-        return mainThread_->ScheduleTask(
-            [weakThis = wptr<RSRenderServiceConnection>(this), id, width, height]() -> int32_t {
+        return mainThread_
+            ->ScheduleTask([weakThis = wptr<RSRenderServiceConnection>(this), id, width, height]() -> int32_t {
                 sptr<RSRenderServiceConnection> connection = weakThis.promote();
                 if (!connection) {
                     return RS_CONNECTION_ERROR;
                 }
                 return connection->screenManager_->ResizeVirtualScreen(id, width, height);
-            }
-        ).get();
+            })
+            .get();
     }
 }
 
@@ -1711,7 +1714,7 @@ void RSRenderServiceConnection::NotifyTouchEvent(int32_t touchStatus, int32_t to
 
 void RSRenderServiceConnection::NotifyDynamicModeEvent(bool enableDynamicModeEvent)
 {
-    HgmTaskHandleThread::Instance().PostTask([enableDynamicModeEvent] () {
+    HgmTaskHandleThread::Instance().PostTask([enableDynamicModeEvent]() {
         auto frameRateMgr = HgmCore::Instance().GetFrameRateMgr();
         if (frameRateMgr == nullptr) {
             RS_LOGW("RSRenderServiceConnection::NotifyDynamicModeEvent: frameRateMgr is nullptr.");
@@ -1723,18 +1726,14 @@ void RSRenderServiceConnection::NotifyDynamicModeEvent(bool enableDynamicModeEve
 
 void RSRenderServiceConnection::ReportEventResponse(DataBaseRs info)
 {
-    auto task = [info]() -> void {
-        RSJankStats::GetInstance().SetReportEventResponse(info);
-    };
+    auto task = [info]() -> void { RSJankStats::GetInstance().SetReportEventResponse(info); };
     renderThread_.PostTask(task);
     RSUifirstManager::Instance().OnProcessEventResponse(info);
 }
 
 void RSRenderServiceConnection::ReportEventComplete(DataBaseRs info)
 {
-    auto task = [info]() -> void {
-        RSJankStats::GetInstance().SetReportEventComplete(info);
-    };
+    auto task = [info]() -> void { RSJankStats::GetInstance().SetReportEventComplete(info); };
     renderThread_.PostTask(task);
     RSUifirstManager::Instance().OnProcessEventComplete(info);
 }
@@ -1781,9 +1780,7 @@ void RSRenderServiceConnection::SetCacheEnabledForRotation(bool isEnabled)
     if (!mainThread_) {
         return;
     }
-    auto task = [isEnabled]() {
-        RSSystemProperties::SetCacheEnabledForRotation(isEnabled);
-    };
+    auto task = [isEnabled]() { RSSystemProperties::SetCacheEnabledForRotation(isEnabled); };
     mainThread_->PostTask(task);
 }
 
@@ -1878,8 +1875,8 @@ int32_t RSRenderServiceConnection::RegisterUIExtensionCallback(uint64_t userId, 
     return StatusCode::SUCCESS;
 }
 
-void RSRenderServiceConnection::RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
-    sptr<RSISurfaceBufferCallback> callback)
+void RSRenderServiceConnection::RegisterSurfaceBufferCallback(
+    pid_t pid, uint64_t uid, sptr<RSISurfaceBufferCallback> callback)
 {
     RSSurfaceBufferCallbackManager::Instance().RegisterSurfaceBufferCallback(pid, uid, callback);
 }

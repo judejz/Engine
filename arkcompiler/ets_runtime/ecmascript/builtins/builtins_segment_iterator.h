@@ -21,8 +21,8 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsSegmentIterator : public base::BuiltinsBase {
 public:
-    // 18.6.2(1) %SegmentIteratorPrototype%.next ( )
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  // 18.6.2(1) %SegmentIteratorPrototype%.next ( )
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_SEGMENT_ITERATOR_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_SEGMENT_ITERATOR_H

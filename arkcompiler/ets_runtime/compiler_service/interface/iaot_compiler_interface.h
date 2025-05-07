@@ -16,11 +16,11 @@
 #ifndef OHOS_ARKCOMPILER_IAOTCOMPILER_INTERFACE_H
 #define OHOS_ARKCOMPILER_IAOTCOMPILER_INTERFACE_H
 
-#include <vector>
-#include <unordered_map>
-#include <string_ex.h>
 #include <cstdint>
 #include <iremote_broker.h>
+#include <string_ex.h>
+#include <unordered_map>
+#include <vector>
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wgnu-zero-variadic-macro-arguments"
 #elif defined(__GNUC__)
@@ -30,19 +30,20 @@
 namespace OHOS::ArkCompiler {
 class IAotCompilerInterface : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.ArkCompiler.IAotCompilerInterface");
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.ArkCompiler.IAotCompilerInterface");
 
-    virtual ErrCode AotCompiler(
-        const std::unordered_map<std::string, std::string>& argsMap,
-        std::vector<int16_t>& sigData) = 0;
+  virtual ErrCode
+  AotCompiler(const std::unordered_map<std::string, std::string> &argsMap,
+              std::vector<int16_t> &sigData) = 0;
 
-    virtual ErrCode StopAotCompiler() = 0;
-    virtual ErrCode GetAOTVersion(std::string& sigData) = 0;
-    virtual ErrCode NeedReCompile(const std::string& argsString, bool& sigData) = 0;
+  virtual ErrCode StopAotCompiler() = 0;
+  virtual ErrCode GetAOTVersion(std::string &sigData) = 0;
+  virtual ErrCode NeedReCompile(const std::string &argsString,
+                                bool &sigData) = 0;
+
 protected:
-    const unsigned long vectorMaxSize = 102400;
-    const unsigned long mapMaxSize = 102400;
+  const unsigned long vectorMaxSize = 102400;
+  const unsigned long mapMaxSize = 102400;
 };
 } // namespace OHOS::ArkCompiler
 #endif // OHOS_ARKCOMPILER_IAOTCOMPILER_INTERFACE_H
-

@@ -65,7 +65,7 @@ auto is_in_set = [](unsigned a, unsigned b) {
 const unsigned DEFAULT_CAPACITY2 = 5;
 const unsigned DEFAULT_EDGES2 = 6;
 ::std::pair<unsigned, unsigned> TEST_EDGES2[DEFAULT_EDGES2] = {{0, 1}, {1, 2}, {2, 0}, {0, 3}, {2, 3}, {3, 4}};
-}
+}  // namespace
 
 /**
  * @tc.name: regalloc_test_001
@@ -78,7 +78,7 @@ HWTEST_F(RegallocTest, regalloc_test_001, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -117,7 +117,7 @@ HWTEST_F(RegallocTest, regalloc_test_002, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -145,7 +145,7 @@ HWTEST_F(RegallocTest, regalloc_test_003, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -180,7 +180,7 @@ HWTEST_F(RegallocTest, regalloc_test_004, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -214,7 +214,7 @@ HWTEST_F(RegallocTest, regalloc_test_005, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func5";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -239,7 +239,7 @@ HWTEST_F(RegallocTest, regalloc_test_006, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -273,7 +273,7 @@ HWTEST_F(RegallocTest, regalloc_test_007, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -318,7 +318,7 @@ HWTEST_F(RegallocTest, regalloc_test_008, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -350,7 +350,7 @@ HWTEST_F(RegallocTest, regalloc_test_009, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -385,7 +385,7 @@ HWTEST_F(RegallocTest, regalloc_test_010, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -431,7 +431,7 @@ HWTEST_F(RegallocTest, regalloc_test_011, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -440,16 +440,17 @@ HWTEST_F(RegallocTest, regalloc_test_011, TestSize.Level1)
         const unsigned DEFAULT_CAPACITY = 11;
         const unsigned DEFAULT_EDGES1 = 12;
         const unsigned DEFAULT_EDGES2 = 4;
-        ::std::pair<unsigned, unsigned> test_edges1[DEFAULT_EDGES1] = {{0, 1}, {1, 2}, {2, 0}, {0, 3}, {2, 3},  {3, 4},
-                                                                      {6, 5}, {5, 7}, {6, 7}, {9, 8}, {9, 10}, {8, 10}};
+        ::std::pair<unsigned, unsigned> test_edges1[DEFAULT_EDGES1] = {
+            {0, 1}, {1, 2}, {2, 0}, {0, 3}, {2, 3}, {3, 4}, {6, 5}, {5, 7}, {6, 7}, {9, 8}, {9, 10}, {8, 10}};
         ::std::pair<unsigned, unsigned> test_edges2[DEFAULT_EDGES2] = {{3, 6}, {6, 9}, {2, 5}, {7, 8}};
         InterferenceGraph gr(graph->GetAllocator());
         gr.Reserve(DEFAULT_CAPACITY);
 
-        std::string name = "test:main" ;
-        std::string test_data = "Nodes: 0\n\n\n"
-                                "graph test_main {\n"
-                                "node [colorscheme=spectral9]\n}\n";
+        std::string name = "test:main";
+        std::string test_data =
+            "Nodes: 0\n\n\n"
+            "graph test_main {\n"
+            "node [colorscheme=spectral9]\n}\n";
         std::stringstream data;
         gr.Dump(name, false, data);
         EXPECT_EQ(data.str(), test_data);
@@ -549,44 +550,46 @@ HWTEST_F(RegallocTest, regalloc_test_011, TestSize.Level1)
         nd9->Assign(&lifeInter);
         nd10->Assign(&lifeInter);
 
-        test_data = "Nodes: 0\n\n\n"
-                    "graph test_main {\n"
-                        "node [colorscheme=spectral9]\n"
-                    "}\n"
-                    "Nodes: 11\n\n\n"
-                    "graph test_main {\n"
-                        "node [colorscheme=spectral9]\n"
-                        "0 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "1 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "2 [color=2, xlabel=\"2\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "3 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "4 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "5 [color=2, xlabel=\"2\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "6 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "7 [color=0, xlabel=\"255\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "8 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "9 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "10 [color=2, xlabel=\"2\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "1--0\n2--0\n2--1\n3--0\n3--2\n4--3\n6--5\n7--5\n7--6\n9--8\n10--8\n10--9\n}\n";
+        test_data =
+            "Nodes: 0\n\n\n"
+            "graph test_main {\n"
+            "node [colorscheme=spectral9]\n"
+            "}\n"
+            "Nodes: 11\n\n\n"
+            "graph test_main {\n"
+            "node [colorscheme=spectral9]\n"
+            "0 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "1 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "2 [color=2, xlabel=\"2\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "3 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "4 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "5 [color=2, xlabel=\"2\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "6 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "7 [color=0, xlabel=\"255\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "8 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "9 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "10 [color=2, xlabel=\"2\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "1--0\n2--0\n2--1\n3--0\n3--2\n4--3\n6--5\n7--5\n7--6\n9--8\n10--8\n10--9\n}\n";
         data.clear();
         gr.Dump(name, false, data);
         EXPECT_EQ(data.str(), test_data);
         data.str("");
         nd10->SetFixedColor(1, true);
-        test_data = "Nodes: 11\n\n\n"
-                    "graph test_main {\n"
-                        "node [colorscheme=spectral9]\n"
-                        "0 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "1 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "2 [color=2, xlabel=\"2\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "3 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "4 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "5 [color=2, xlabel=\"2\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "6 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "7 [color=0, xlabel=\"255\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
-                        "8 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"hexagon\"]\n"
-                        "9 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"hexagon\"]\n"
-                        "1--0\n2--0\n2--1\n3--0\n3--2\n4--3\n6--5\n7--5\n7--6\n9--8\n}\n";
+        test_data =
+            "Nodes: 11\n\n\n"
+            "graph test_main {\n"
+            "node [colorscheme=spectral9]\n"
+            "0 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "1 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "2 [color=2, xlabel=\"2\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "3 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "4 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "5 [color=2, xlabel=\"2\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "6 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "7 [color=0, xlabel=\"255\", tooltip=\"[10:100) {inst v31}\", shape=\"ellipse\"]\n"
+            "8 [color=0, xlabel=\"0\", tooltip=\"[10:100) {inst v31}\", shape=\"hexagon\"]\n"
+            "9 [color=1, xlabel=\"1\", tooltip=\"[10:100) {inst v31}\", shape=\"hexagon\"]\n"
+            "1--0\n2--0\n2--1\n3--0\n3--2\n4--3\n6--5\n7--5\n7--6\n9--8\n}\n";
         data.clear();
         gr.Dump(name, true, data);
         EXPECT_EQ(data.str(), test_data);
@@ -610,7 +613,7 @@ HWTEST_F(RegallocTest, regalloc_test_012, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func4";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -632,7 +635,7 @@ HWTEST_F(RegallocTest, regalloc_test_013, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -663,7 +666,7 @@ HWTEST_F(RegallocTest, regalloc_test_014, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func4";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -690,43 +693,44 @@ HWTEST_F(RegallocTest, regalloc_test_014, TestSize.Level1)
         EXPECT_TRUE(map.IsRegAvailable(0, Arch::AARCH32));
         EXPECT_TRUE(map.IsRegAvailable(0, Arch::AARCH64));
 
-        Register reg = 65; // 65: Random Numbers
+        Register reg = 65;  // 65: Random Numbers
         EXPECT_FALSE(map.IsRegAvailable(reg, Arch::AARCH32));
 
-        std::string test_data = "Regalloc -> Codegen\n"
-                                "r0 -> r2\n"
-                                "r1 -> r3\n"
-                                "r2 -> r4\n"
-                                "r3 -> r5\n"
-                                "r4 -> r6\n"
-                                "r5 -> r7\n"
-                                "r6 -> r8\n"
-                                "r7 -> r9\n"
-                                "r8 -> r10\n"
-                                "r9 -> r11\n"
-                                "r10 -> r12\n"
-                                "r11 -> r13\n"
-                                "r12 -> r14\n"
-                                "r13 -> r15\n"
-                                "r14 -> r16\n"
-                                "r15 -> r17\n"
-                                "r16 -> r18\n"
-                                "r17 -> r19\n"
-                                "r18 -> r20\n"
-                                "r19 -> r21\n"
-                                "r20 -> r22\n"
-                                "r21 -> r23\n"
-                                "r22 -> r24\n"
-                                "r23 -> r25\n"
-                                "r24 -> r26\n"
-                                "r25 -> r27\n"
-                                "r26 -> r28\n"
-                                "r27 -> r29\n"
-                                "r28 -> r30\n"
-                                "r29 -> r31\n"
-                                "r30 -> r1\n"
-                                "Unavailable for RA:\n"
-                                "r31 -> r0\n";
+        std::string test_data =
+            "Regalloc -> Codegen\n"
+            "r0 -> r2\n"
+            "r1 -> r3\n"
+            "r2 -> r4\n"
+            "r3 -> r5\n"
+            "r4 -> r6\n"
+            "r5 -> r7\n"
+            "r6 -> r8\n"
+            "r7 -> r9\n"
+            "r8 -> r10\n"
+            "r9 -> r11\n"
+            "r10 -> r12\n"
+            "r11 -> r13\n"
+            "r12 -> r14\n"
+            "r13 -> r15\n"
+            "r14 -> r16\n"
+            "r15 -> r17\n"
+            "r16 -> r18\n"
+            "r17 -> r19\n"
+            "r18 -> r20\n"
+            "r19 -> r21\n"
+            "r20 -> r22\n"
+            "r21 -> r23\n"
+            "r22 -> r24\n"
+            "r23 -> r25\n"
+            "r24 -> r26\n"
+            "r25 -> r27\n"
+            "r26 -> r28\n"
+            "r27 -> r29\n"
+            "r28 -> r30\n"
+            "r29 -> r31\n"
+            "r30 -> r1\n"
+            "Unavailable for RA:\n"
+            "r31 -> r0\n";
         std::stringstream data;
         EXPECT_EQ(map.CodegenToRegallocReg(0), 31);
         map.Dump(&data);
@@ -747,7 +751,7 @@ HWTEST_F(RegallocTest, regalloc_test_015, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func5";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -781,7 +785,7 @@ HWTEST_F(RegallocTest, regalloc_test_016, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func4";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -851,8 +855,7 @@ HWTEST_F(RegallocTest, regalloc_test_017, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "cleanUpTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph,
-        std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -860,7 +863,7 @@ HWTEST_F(RegallocTest, regalloc_test_017, TestSize.Level1)
         EXPECT_TRUE(graph->RunPass<LivenessAnalyzer>());
         auto liven = &graph->GetAnalysis<LivenessAnalyzer>();
         int32_t reg = 0;
-        int32_t index = 0; // index: mark opcode
+        int32_t index = 0;  // index: mark opcode
         int32_t index1 = 2;
         int32_t index2 = 3;
         for (const auto &block : graph->GetVectorBlocks()) {
@@ -907,7 +910,7 @@ HWTEST_F(RegallocTest, regalloc_test_018, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func5";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -957,7 +960,7 @@ HWTEST_F(RegallocTest, regalloc_test_019, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTryTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -995,7 +998,7 @@ HWTEST_F(RegallocTest, regalloc_test_020, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func5";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -1070,11 +1073,10 @@ HWTEST_F(RegallocTest, regalloc_test_021, TestSize.Level1)
             ArenaAllocator allocator {SpaceType::SPACE_TYPE_COMPILER};
             ArenaAllocator local_allocator {SpaceType::SPACE_TYPE_COMPILER, nullptr, true};
 
-            auto method_ptr = reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(
-                mda.GetMethodId().GetOffset());
+            auto method_ptr = reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(mda.GetMethodId().GetOffset());
             panda::BytecodeOptimizerRuntimeAdapter adapter(mda.GetPandaFile());
-            auto *graph = allocator.New<Graph>(&allocator, &local_allocator, Arch::AARCH32, method_ptr, &adapter,
-                                               false, nullptr, true, true);
+            auto *graph = allocator.New<Graph>(&allocator, &local_allocator, Arch::AARCH32, method_ptr, &adapter, false,
+                                               nullptr, true, true);
             graph->RunPass<panda::compiler::IrBuilder>();
 
             auto method_name = std::string(utf::Mutf8AsCString(pfile->GetStringData(mda.GetNameId()).data));

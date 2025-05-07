@@ -31,8 +31,8 @@ class SideBarAnimation : public AceType {
     DECLARE_ACE_TYPE(SideBarAnimation, AceType);
 
 public:
-    SideBarAnimation(const WeakPtr<PipelineContext>& context, double start, double end, int delay,
-        int duration, const RefPtr<Curve>& curve, AnimationCallback&& callback);
+    SideBarAnimation(const WeakPtr<PipelineContext>& context, double start, double end, int delay, int duration,
+        const RefPtr<Curve>& curve, AnimationCallback&& callback);
     ~SideBarAnimation() override = default;
 
     void Play();
@@ -112,6 +112,6 @@ private:
     SideBarPosition sidebarpositon_ = SideBarPosition::START;
 };
 
-}
+} // namespace OHOS::Ace
 
 #endif

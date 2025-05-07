@@ -26,10 +26,10 @@
 #endif
 #endif
 
-#include <memory>
-#include <string>
 #include "buffer/avbuffer_common.h"
 #include "refbase.h"
+#include <memory>
+#include <string>
 
 namespace OHOS {
 struct BufferRequestConfig;
@@ -41,75 +41,81 @@ namespace Media {
  */
 class __attribute__((visibility("default"))) AVAllocator {
 public:
-    virtual ~AVAllocator() = default;
-    /**
-     * @brief Get the memory's type set by the creator, refer to {@link MemoryType}
-     * @return the memory's type.
-     * @since 4.1
-     */
-    virtual MemoryType GetMemoryType() = 0;
+  virtual ~AVAllocator() = default;
+  /**
+   * @brief Get the memory's type set by the creator, refer to {@link
+   * MemoryType}
+   * @return the memory's type.
+   * @since 4.1
+   */
+  virtual MemoryType GetMemoryType() = 0;
 
-    /**
-     * @brief Allocate a memory.
-     * @param capacity The capacity of the memory to be allocated.
-     * @return The pointer of the allocated buffer. When memory's type is {@link SHARED_MEMORY} returns the file
-     * descriptor of allocated memory.
-     * @since 4.1
-     */
-    virtual void *Alloc(int32_t capacity) = 0;
+  /**
+   * @brief Allocate a memory.
+   * @param capacity The capacity of the memory to be allocated.
+   * @return The pointer of the allocated buffer. When memory's type is {@link
+   * SHARED_MEMORY} returns the file descriptor of allocated memory.
+   * @since 4.1
+   */
+  virtual void *Alloc(int32_t capacity) = 0;
 
-    /**
-     * @brief Free a memory.
-     * @param ptr The pointer of the allocated buffer. When memory's type is {@link SHARED_MEMORY} the parameter is the
-     * file descriptor of allocated memory.
-     * @return Whether the free was successful.
-     * @since 4.1
-     */
-    virtual bool Free(void *ptr) = 0;
+  /**
+   * @brief Free a memory.
+   * @param ptr The pointer of the allocated buffer. When memory's type is
+   * {@link SHARED_MEMORY} the parameter is the file descriptor of allocated
+   * memory.
+   * @return Whether the free was successful.
+   * @since 4.1
+   */
+  virtual bool Free(void *ptr) = 0;
 
 protected:
-    AVAllocator(){};
+  AVAllocator(){};
 };
 
 class __attribute__((visibility("default"))) AVAllocatorFactory {
 public:
-    /**
-     * @brief Create the allocator of CPU buffer.
-     * @return The allocator that allocate CPU buffer.
-     * @since 4.1
-     */
-    static std::shared_ptr<AVAllocator> CreateVirtualAllocator();
+  /**
+   * @brief Create the allocator of CPU buffer.
+   * @return The allocator that allocate CPU buffer.
+   * @since 4.1
+   */
+  static std::shared_ptr<AVAllocator> CreateVirtualAllocator();
 
-    /**
-     * @brief Create the allocator of shared memory.
-     * @param memFlag Set the memory's flags, refer to {@link MemoryFlag}.
-     * @return The allocator that allocate shared memory.
-     * @since 4.1
-     */
-    static std::shared_ptr<AVAllocator> CreateSharedAllocator(MemoryFlag memFlag);
+  /**
+   * @brief Create the allocator of shared memory.
+   * @param memFlag Set the memory's flags, refer to {@link MemoryFlag}.
+   * @return The allocator that allocate shared memory.
+   * @since 4.1
+   */
+  static std::shared_ptr<AVAllocator> CreateSharedAllocator(MemoryFlag memFlag);
 
-    /**
-     * @brief Create the allocator of surface buffer, refer to {@link SurfaceBuffer}.
-     * @param config Set the config of the surface buffer, refer to {@link BufferRequestConfig}.
-     * @return The allocator that allocate surface buffer.
-     * @since 4.1
-     */
-    static std::shared_ptr<AVAllocator> CreateSurfaceAllocator(const struct BufferRequestConfig &configs);
+  /**
+   * @brief Create the allocator of surface buffer, refer to {@link
+   * SurfaceBuffer}.
+   * @param config Set the config of the surface buffer, refer to {@link
+   * BufferRequestConfig}.
+   * @return The allocator that allocate surface buffer.
+   * @since 4.1
+   */
+  static std::shared_ptr<AVAllocator>
+  CreateSurfaceAllocator(const struct BufferRequestConfig &configs);
 
-    /**
-     * @brief Create the allocator of DMA buffer.
-     * @param fd The file descriptor obtained from allocated DMA buffer.
-     * @param capacity The capacity obtained from allocated DMA buffer.
-     * @param memFlag Set the memory's flags, refer to {@link MemoryFlag}.
-     * @return The allocator that allocate DMA buffer.
-     * @since 4.1
-     */
-    static std::shared_ptr<AVAllocator> CreateHardwareAllocator(int32_t fd, int32_t capacity, MemoryFlag memFlag,
-                                                                bool isSecure = false);
+  /**
+   * @brief Create the allocator of DMA buffer.
+   * @param fd The file descriptor obtained from allocated DMA buffer.
+   * @param capacity The capacity obtained from allocated DMA buffer.
+   * @param memFlag Set the memory's flags, refer to {@link MemoryFlag}.
+   * @return The allocator that allocate DMA buffer.
+   * @since 4.1
+   */
+  static std::shared_ptr<AVAllocator>
+  CreateHardwareAllocator(int32_t fd, int32_t capacity, MemoryFlag memFlag,
+                          bool isSecure = false);
 
 private:
-    AVAllocatorFactory() = default;
-    ~AVAllocatorFactory() = default;
+  AVAllocatorFactory() = default;
+  ~AVAllocatorFactory() = default;
 };
 } // namespace Media
 } // namespace OHOS

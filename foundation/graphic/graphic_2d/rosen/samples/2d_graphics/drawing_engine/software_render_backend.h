@@ -15,10 +15,9 @@
 
 #ifndef SOFTWARE_RENDER_BACKEND_H
 #define SOFTWARE_RENDER_BACKEND_H
-#include "interface_render_backend.h"
-
 #include "include/core/SkCanvas.h"
 #include "include/core/SkImageInfo.h"
+#include "interface_render_backend.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -37,10 +36,14 @@ public:
     void Destroy() override {};
     void RenderFrame() override {};
     SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
-    Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) override {return nullptr;}
+    Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) override
+    {
+        return nullptr;
+    }
+
 protected:
     std::shared_ptr<SkCanvas> skCanvas_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

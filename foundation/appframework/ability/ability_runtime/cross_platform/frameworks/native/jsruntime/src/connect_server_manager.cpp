@@ -17,6 +17,7 @@
 
 #include <dlfcn.h>
 #include <unistd.h>
+
 #include "connect_inspector.h"
 #include "hilog.h"
 
@@ -42,7 +43,7 @@ std::string GetInstanceMapMessage(const std::string& messageType, int32_t instan
     message.append("}");
     return message;
 }
-}
+} // namespace
 using namespace OHOS::ArkCompiler;
 using StartServer = void (*)(const std::string&);
 using SendMessage = void (*)(const std::string&);
@@ -50,8 +51,8 @@ using SendLayoutMessage = void (*)(const std::string&);
 using StopServer = void (*)(const std::string&);
 using StoreMessage = void (*)(int32_t, const std::string&);
 using StoreInspectorInfo = void (*)(const std::string&, const std::string&);
-using SetSwitchCallBack = void (*)(const std::function<void(bool)> &setStatus,
-    const std::function<void(int32_t)> &createLayoutInfo, int32_t instanceId);
+using SetSwitchCallBack = void (*)(const std::function<void(bool)>& setStatus,
+    const std::function<void(int32_t)>& createLayoutInfo, int32_t instanceId);
 using RemoveMessage = void (*)(int32_t);
 using WaitForConnection = bool (*)();
 
@@ -126,7 +127,7 @@ void ConnectServerManager::StartConnectServer(const std::string& bundleName)
 #else
     auto startServer = reinterpret_cast<StartServer>(&ArkCompiler::Toolchain::StartServer);
 #endif // IOS_PLATFORM
-    if (startServer == nullptr|| !InitFunc()) {
+    if (startServer == nullptr || !InitFunc()) {
         HILOG_ERROR("ConnectServerManager::StartConnectServer failed to find symbol 'StartServer'");
         return;
     }
@@ -178,8 +179,7 @@ bool ConnectServerManager::AddInstance(int32_t instanceId, const std::string& in
         }
     }
 
-    auto setSwitchCallBack = reinterpret_cast<SetSwitchCallBack>(
-        dlsym(handlerConnectServerSo_, "SetSwitchCallBack"));
+    auto setSwitchCallBack = reinterpret_cast<SetSwitchCallBack>(dlsym(handlerConnectServerSo_, "SetSwitchCallBack"));
     if (setSwitchCallBack == nullptr) {
         HILOG_ERROR("ConnectServerManager::AddInstance failed to find symbol 'setSwitchCallBack'");
         return false;
@@ -191,8 +191,8 @@ bool ConnectServerManager::AddInstance(int32_t instanceId, const std::string& in
     std::string message = GetInstanceMapMessage("addInstance", instanceId, instanceName);
 
     if (!g_waitForConnection()) { // g_waitForConnection : the res means the connection state of the connect server
-        g_sendMessage(message); // if connected, message will be sent immediately.
-    } else { // if not connected, message will be stored and sent later when "connected" coming.
+        g_sendMessage(message);   // if connected, message will be sent immediately.
+    } else {                      // if not connected, message will be stored and sent later when "connected" coming.
         g_storeMessage(instanceId, message);
     }
     g_setSwitchCallBack([this](bool status) { setStatus_(status); },

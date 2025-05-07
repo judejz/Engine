@@ -30,16 +30,7 @@ enum class SeekMode {
 };
 
 // video playback status
-enum class PlaybackStatus {
-    ERROR = 0,
-    IDLE,
-    PREPARED,
-    STARTED,
-    PAUSED,
-    STOPPED,
-    PLAYBACK_COMPLETE,
-    NONE
-};
+enum class PlaybackStatus { ERROR = 0, IDLE, PREPARED, STARTED, PAUSED, STOPPED, PLAYBACK_COMPLETE, NONE };
 
 // video playback speed
 enum class PlaybackSpeed {

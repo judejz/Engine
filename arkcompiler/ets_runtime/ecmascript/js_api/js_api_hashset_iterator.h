@@ -23,36 +23,41 @@
 namespace panda::ecmascript {
 class JSAPIHashSetIterator : public JSObject {
 public:
-    static JSAPIHashSetIterator *Cast(TaggedObject *obj)
-    {
-        ASSERT(JSTaggedValue(obj).IsJSAPIHashSetIterator());
-        return static_cast<JSAPIHashSetIterator *>(obj);
-    }
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
-    static JSHandle<JSTaggedValue> CreateHashSetIterator(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
-                                                         IterationKind kind);
-    static JSHandle<JSTaggedValue> GetCurrentNode(JSThread *thread, JSHandle<JSAPIHashSetIterator> &iter,
-                                                  JSMutableHandle<TaggedQueue> &queue,
-                                                  JSHandle<TaggedHashArray> &tableArr);
-    static JSHandle<JSTaggedValue> FastGetCurrentNode(JSThread *thread, JSHandle<JSAPIHashSetIterator> &iter,
-                                                      JSMutableHandle<TaggedQueue> &queue,
-                                                      JSHandle<TaggedHashArray> &tableArr);
+  static JSAPIHashSetIterator *Cast(TaggedObject *obj) {
+    ASSERT(JSTaggedValue(obj).IsJSAPIHashSetIterator());
+    return static_cast<JSAPIHashSetIterator *>(obj);
+  }
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSHandle<JSTaggedValue>
+  CreateHashSetIterator(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
+                        IterationKind kind);
+  static JSHandle<JSTaggedValue>
+  GetCurrentNode(JSThread *thread, JSHandle<JSAPIHashSetIterator> &iter,
+                 JSMutableHandle<TaggedQueue> &queue,
+                 JSHandle<TaggedHashArray> &tableArr);
+  static JSHandle<JSTaggedValue>
+  FastGetCurrentNode(JSThread *thread, JSHandle<JSAPIHashSetIterator> &iter,
+                     JSMutableHandle<TaggedQueue> &queue,
+                     JSHandle<TaggedHashArray> &tableArr);
 
-    static constexpr size_t ITERATED_HASHSET_OFFSET = JSObject::SIZE;
-    ACCESSORS(IteratedHashSet, ITERATED_HASHSET_OFFSET, TAGGED_QUEUE_OFFSET);
-    ACCESSORS(TaggedQueue, TAGGED_QUEUE_OFFSET, CURRENT_NODE_RESULT);
-    ACCESSORS(CurrentNodeResult, CURRENT_NODE_RESULT, NEXT_INDEX_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET, TABLE_INDEX_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(TableIndex, uint32_t, TABLE_INDEX_OFFSET, BIT_FIELD_OFFSET)
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t ITERATED_HASHSET_OFFSET = JSObject::SIZE;
+  ACCESSORS(IteratedHashSet, ITERATED_HASHSET_OFFSET, TAGGED_QUEUE_OFFSET);
+  ACCESSORS(TaggedQueue, TAGGED_QUEUE_OFFSET, CURRENT_NODE_RESULT);
+  ACCESSORS(CurrentNodeResult, CURRENT_NODE_RESULT, NEXT_INDEX_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET,
+                            TABLE_INDEX_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(TableIndex, uint32_t, TABLE_INDEX_OFFSET,
+                            BIT_FIELD_OFFSET)
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    // define BitField
-    static constexpr size_t ITERATION_KIND_BITS = 2;
-    FIRST_BIT_FIELD(BitField, IterationKind, IterationKind, ITERATION_KIND_BITS)
+  // define BitField
+  static constexpr size_t ITERATION_KIND_BITS = 2;
+  FIRST_BIT_FIELD(BitField, IterationKind, IterationKind, ITERATION_KIND_BITS)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_HASHSET_OFFSET, NEXT_INDEX_OFFSET)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_HASHSET_OFFSET,
+                                  NEXT_INDEX_OFFSET)
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JS_API_JS_API_HASHSET_ITERATOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JS_API_JS_API_HASHSET_ITERATOR_H

@@ -21,7 +21,7 @@
 
 typedef struct HcfBlob HcfBlob;
 struct HcfBlob {
-    uint8_t *data;
+    uint8_t* data;
     size_t len;
 };
 
@@ -34,8 +34,8 @@ enum EncodingFormat {
 extern "C" {
 #endif
 
-void HcfBlobDataFree(HcfBlob *blob);
-void HcfBlobDataClearAndFree(HcfBlob *blob);
+void HcfBlobDataFree(HcfBlob* blob);
+void HcfBlobDataClearAndFree(HcfBlob* blob);
 
 #ifdef __cplusplus
 }

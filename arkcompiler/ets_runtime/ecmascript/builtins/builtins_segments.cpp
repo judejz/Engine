@@ -15,9 +15,9 @@
 
 #include "builtins_segments.h"
 
-#include "ecmascript/intl/locale_helper.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/global_env.h"
+#include "ecmascript/intl/locale_helper.h"
 #include "ecmascript/js_intl.h"
 #include "ecmascript/js_locale.h"
 #include "ecmascript/js_object.h"
@@ -27,47 +27,49 @@
 
 namespace panda::ecmascript::builtins {
 // %SegmentsPrototype%.containing ( index )
-JSTaggedValue BuiltinsSegments::Containing(EcmaRuntimeCallInfo *argv)
-{
-    JSThread *thread = argv->GetThread();
-    BUILTINS_API_TRACE(thread, Segments, Containing);
-    [[maybe_unused]] EcmaHandleScope scope(thread);
+JSTaggedValue BuiltinsSegments::Containing(EcmaRuntimeCallInfo *argv) {
+  JSThread *thread = argv->GetThread();
+  BUILTINS_API_TRACE(thread, Segments, Containing);
+  [[maybe_unused]] EcmaHandleScope scope(thread);
 
-    // 1. Let segments be the this value.
-    JSHandle<JSTaggedValue> thisValue = GetThis(argv);
+  // 1. Let segments be the this value.
+  JSHandle<JSTaggedValue> thisValue = GetThis(argv);
 
-    // 2. Perform ? RequireInternalSlot(segments, [[SegmentsSegmenter]]).
-    if (!thisValue->IsJSSegments()) {
-        THROW_TYPE_ERROR_AND_RETURN(thread, "this is not Segments object", JSTaggedValue::Exception());
-    }
+  // 2. Perform ? RequireInternalSlot(segments, [[SegmentsSegmenter]]).
+  if (!thisValue->IsJSSegments()) {
+    THROW_TYPE_ERROR_AND_RETURN(thread, "this is not Segments object",
+                                JSTaggedValue::Exception());
+  }
 
-    // 6. Let n be ? ToIntegerOrInfinity(index).
-    JSHandle<JSTaggedValue> indexTag = GetCallArg(argv, 0);
-    JSTaggedNumber indexVal = JSTaggedValue::ToInteger(thread, indexTag);
-    RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
-    JSHandle<JSSegments> segments = JSHandle<JSSegments>::Cast(thisValue);
-    return JSSegments::Containing(thread, segments, indexVal.GetNumber());
+  // 6. Let n be ? ToIntegerOrInfinity(index).
+  JSHandle<JSTaggedValue> indexTag = GetCallArg(argv, 0);
+  JSTaggedNumber indexVal = JSTaggedValue::ToInteger(thread, indexTag);
+  RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
+  JSHandle<JSSegments> segments = JSHandle<JSSegments>::Cast(thisValue);
+  return JSSegments::Containing(thread, segments, indexVal.GetNumber());
 }
 
 // %SegmentsPrototype% [ @@iterator ] ( )
-JSTaggedValue BuiltinsSegments::GetSegmentIterator(EcmaRuntimeCallInfo *argv)
-{
-    JSThread *thread = argv->GetThread();
-    BUILTINS_API_TRACE(thread, Segments, GetSegmentIterator);
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    // 1. Let segments be the this value.
-    JSHandle<JSTaggedValue> thisValue = GetThis(argv);
+JSTaggedValue BuiltinsSegments::GetSegmentIterator(EcmaRuntimeCallInfo *argv) {
+  JSThread *thread = argv->GetThread();
+  BUILTINS_API_TRACE(thread, Segments, GetSegmentIterator);
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  // 1. Let segments be the this value.
+  JSHandle<JSTaggedValue> thisValue = GetThis(argv);
 
-    // 2. Perform ? RequireInternalSlot(segments, [[SegmentsSegmenter]]).
-    if (!thisValue->IsJSSegments()) {
-        THROW_TYPE_ERROR_AND_RETURN(thread, "this is not Segments object", JSTaggedValue::Exception());
-    }
-    JSHandle<JSSegments> segments = JSHandle<JSSegments>::Cast(thisValue);
-    // 3. Let segmenter be segments.[[SegmentsSegmenter]].
-    // 4. Let string be segments.[[SegmentsString]].
-    JSHandle<EcmaString> string(thread, segments->GetSegmentsString());
-    // 5. Return ! CreateSegmentIterator(segmenter, string).
-    return JSSegmentIterator::CreateSegmentIterator(thread, segments->GetIcuBreakIterator(), string,
-                                                    segments->GetGranularity()).GetTaggedValue();
+  // 2. Perform ? RequireInternalSlot(segments, [[SegmentsSegmenter]]).
+  if (!thisValue->IsJSSegments()) {
+    THROW_TYPE_ERROR_AND_RETURN(thread, "this is not Segments object",
+                                JSTaggedValue::Exception());
+  }
+  JSHandle<JSSegments> segments = JSHandle<JSSegments>::Cast(thisValue);
+  // 3. Let segmenter be segments.[[SegmentsSegmenter]].
+  // 4. Let string be segments.[[SegmentsString]].
+  JSHandle<EcmaString> string(thread, segments->GetSegmentsString());
+  // 5. Return ! CreateSegmentIterator(segmenter, string).
+  return JSSegmentIterator::CreateSegmentIterator(
+             thread, segments->GetIcuBreakIterator(), string,
+             segments->GetGranularity())
+      .GetTaggedValue();
 }
-}  // namespace panda::ecmascript::builtins
+} // namespace panda::ecmascript::builtins

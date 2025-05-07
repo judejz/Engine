@@ -19,8 +19,9 @@
 #include <EGL/egl.h>
 #include <surface.h>
 
-#include "common/rs_rect.h"
 #include "include/core/SkSurface.h"
+
+#include "common/rs_rect.h"
 
 #ifdef RS_ENABLE_VK
 #include <vulkan_window.h>
@@ -121,6 +122,6 @@ typedef struct RSRenderSurfaceFrame {
     std::shared_ptr<VulkanState> vulkanState;
 #endif
 } RSRenderSurfaceFrame;
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

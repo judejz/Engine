@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-#include <string>
 #include "ecmascript/global_env.h"
 #include "ecmascript/js_handle.h"
 #include "ecmascript/js_object-inl.h"
@@ -21,58 +20,58 @@
 #include "ecmascript/object_factory.h"
 #include "ecmascript/tagged_node.h"
 #include "ecmascript/tests/test_helper.h"
+#include <string>
 
 using namespace panda;
 using namespace panda::ecmascript;
 namespace panda::test {
 class LinkedNodeTest : public BaseTestWithScope<false> {
 public:
-    JSHandle<GlobalEnv> GetGlobalEnv()
-    {
-        EcmaVM *ecma = thread->GetEcmaVM();
-        return ecma->GetGlobalEnv();
-    }
-    uint32_t NODE_NUMBERS = 8;
+  JSHandle<GlobalEnv> GetGlobalEnv() {
+    EcmaVM *ecma = thread->GetEcmaVM();
+    return ecma->GetGlobalEnv();
+  }
+  uint32_t NODE_NUMBERS = 8;
 
 protected:
-    JSHandle<LinkedNode> CreateLinkedList()
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        JSMutableHandle<JSTaggedValue> key(thread, JSTaggedValue::Undefined());
-        JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
-        std::string myKey("mykey");
-        std::string myValue("myvalue");
-        JSHandle<LinkedNode> head(thread, JSTaggedValue::Hole());
-        for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
-            std::string iKey = myKey + std::to_string(i);
-            std::string iValue = myValue + std::to_string(i);
-            key.Update(factory->NewFromStdString(iKey).GetTaggedValue());
-            value.Update(factory->NewFromStdString(iValue).GetTaggedValue());
-            int hash = TaggedNode::Hash(thread, key.GetTaggedValue());
-            head = factory->NewLinkedNode(hash, key, value, head);
-        }
-        return head;
+  JSHandle<LinkedNode> CreateLinkedList() {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    JSMutableHandle<JSTaggedValue> key(thread, JSTaggedValue::Undefined());
+    JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
+    std::string myKey("mykey");
+    std::string myValue("myvalue");
+    JSHandle<LinkedNode> head(thread, JSTaggedValue::Hole());
+    for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
+      std::string iKey = myKey + std::to_string(i);
+      std::string iValue = myValue + std::to_string(i);
+      key.Update(factory->NewFromStdString(iKey).GetTaggedValue());
+      value.Update(factory->NewFromStdString(iValue).GetTaggedValue());
+      int hash = TaggedNode::Hash(thread, key.GetTaggedValue());
+      head = factory->NewLinkedNode(hash, key, value, head);
     }
+    return head;
+  }
 };
 
-HWTEST_F_L0(LinkedNodeTest, LinkedNodeCreate)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    std::string k("testKey");
-    std::string v("testValue");
-    JSHandle<JSTaggedValue> key(thread, factory->NewFromStdString(k).GetTaggedValue());
-    JSHandle<JSTaggedValue> value(thread, factory->NewFromStdString(v).GetTaggedValue());
-    int hash = TaggedNode::Hash(thread, factory->NewFromStdString(k).GetTaggedValue());
-    JSHandle<LinkedNode> hole(thread, JSTaggedValue::Hole());
-    JSHandle<LinkedNode> newNode = factory->NewLinkedNode(hash, key, value, hole);
-    EXPECT_TRUE(!newNode.GetTaggedValue().IsHole());
-    EXPECT_TRUE(newNode.GetTaggedValue().IsLinkedNode());
+HWTEST_F_L0(LinkedNodeTest, LinkedNodeCreate) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  std::string k("testKey");
+  std::string v("testValue");
+  JSHandle<JSTaggedValue> key(thread,
+                              factory->NewFromStdString(k).GetTaggedValue());
+  JSHandle<JSTaggedValue> value(thread,
+                                factory->NewFromStdString(v).GetTaggedValue());
+  int hash =
+      TaggedNode::Hash(thread, factory->NewFromStdString(k).GetTaggedValue());
+  JSHandle<LinkedNode> hole(thread, JSTaggedValue::Hole());
+  JSHandle<LinkedNode> newNode = factory->NewLinkedNode(hash, key, value, hole);
+  EXPECT_TRUE(!newNode.GetTaggedValue().IsHole());
+  EXPECT_TRUE(newNode.GetTaggedValue().IsLinkedNode());
 }
 
-HWTEST_F_L0(LinkedNodeTest, Treeify)
-{
-    JSHandle<LinkedNode> head = CreateLinkedList();
-    JSHandle<RBTreeNode> root = LinkedNode::Treeing(thread, head);
-    EXPECT_EQ(root->GetCount(), NODE_NUMBERS);
+HWTEST_F_L0(LinkedNodeTest, Treeify) {
+  JSHandle<LinkedNode> head = CreateLinkedList();
+  JSHandle<RBTreeNode> root = LinkedNode::Treeing(thread, head);
+  EXPECT_EQ(root->GetCount(), NODE_NUMBERS);
 }
-}
+} // namespace panda::test

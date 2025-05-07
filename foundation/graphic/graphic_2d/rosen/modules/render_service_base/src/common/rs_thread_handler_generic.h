@@ -18,8 +18,9 @@
 
 #include <functional>
 
-#include "common/rs_thread_handler.h"
 #include "rs_thread_looper_impl.h"
+
+#include "common/rs_thread_handler.h"
 
 namespace OHOS {
 namespace Rosen {

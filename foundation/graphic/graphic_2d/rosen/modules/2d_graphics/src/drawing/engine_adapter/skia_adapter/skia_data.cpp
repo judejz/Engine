@@ -16,6 +16,7 @@
 #include "skia_data.h"
 
 #include "include/core/SkImageInfo.h"
+
 #include "utils/data.h"
 #include "utils/log.h"
 
@@ -128,6 +129,6 @@ std::shared_ptr<Data> SkiaData::Serialize() const
     return nullptr;
 #endif
 }
-} // Drawing
-} // Rosen
-} // OHOS
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS

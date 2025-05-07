@@ -20,12 +20,12 @@
 #include "irender_scheduler.h"
 #include "surface.h"
 
-namespace OHOS{
-namespace NWeb{
+namespace OHOS {
+namespace NWeb {
 /**
  * @class IBrowser
  * Ipc interface of render process to app mgr service
-*/
+ */
 class IBrowser : public IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"ohos.appexecfwk.Browser");

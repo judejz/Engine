@@ -18,14 +18,15 @@
 #include <algorithm>
 #include <vector>
 
-#include "log.h"
-#include "java/jni/photo_plugin_jni.h"
-#include "java/jni/photo_cursor_jni.h"
 #include "datashare_predicates.h"
+#include "java/jni/photo_cursor_jni.h"
+#include "java/jni/photo_plugin_jni.h"
+#include "log.h"
 #include "rdb_predicates.h"
-#include "plugins/file/photo_access_helper/napi/photo/include/media_column.h"
-#include "plugins/file/photo_access_helper/napi/base/include/rdb_utils.h"
+
 #include "plugins/file/photo_access_helper/napi/album/include/photo_album_column.h"
+#include "plugins/file/photo_access_helper/napi/base/include/rdb_utils.h"
+#include "plugins/file/photo_access_helper/napi/photo/include/media_column.h"
 #include "plugins/file/photo_access_helper/napi/photo/include/medialibrary_errno.h"
 
 using namespace std;
@@ -45,10 +46,10 @@ static const std::map<std::string, std::string> PHOTO_COLUMN_MAP = {
     { "sum", "sum(media_type)" },
 };
 
-static void ChangeArgsToString(const std::vector<NativeRdb::ValueObject> &values, std::vector<std::string> &args)
+static void ChangeArgsToString(const std::vector<NativeRdb::ValueObject>& values, std::vector<std::string>& args)
 {
     for (size_t i = 0; i < values.size(); i++) {
-        const auto &arg = values[i];
+        const auto& arg = values[i];
         std::string str;
         arg.GetString(str);
         auto it = PHOTO_COLUMN_MAP.find(str);
@@ -61,10 +62,10 @@ static void ChangeArgsToString(const std::vector<NativeRdb::ValueObject> &values
     }
 }
 
-static void ChangeColumnToAndroid(const std::vector<std::string> &columns, std::vector<std::string> &androidColumns)
+static void ChangeColumnToAndroid(const std::vector<std::string>& columns, std::vector<std::string>& androidColumns)
 {
     for (size_t i = 0; i < columns.size(); i++) {
-        const auto &arg = columns[i];
+        const auto& arg = columns[i];
         auto it = PHOTO_COLUMN_MAP.find(arg);
         if (it != PHOTO_COLUMN_MAP.end()) {
             std::string androidColumnName = it->second;
@@ -75,12 +76,12 @@ static void ChangeColumnToAndroid(const std::vector<std::string> &columns, std::
     }
 }
 
-static void AddAndroidPredicates(DataShare::DataSharePredicates &predicates)
+static void AddAndroidPredicates(DataShare::DataSharePredicates& predicates)
 {
     bool isContainMediaType = false;
     std::vector<DataShare::OperationItem> operations;
-    auto &items = predicates.GetOperationList();
-    for (auto &item : items) {
+    auto& items = predicates.GetOperationList();
+    for (auto& item : items) {
         if (item.singleParams.empty()) {
             operations.push_back(item);
             continue;
@@ -89,7 +90,7 @@ static void AddAndroidPredicates(DataShare::DataSharePredicates &predicates)
             isContainMediaType = true;
             double compare = 2.0;
             if (fabs(static_cast<double>(item.GetSingle(1)) - compare) < 1e-6) {
-                operations.push_back({ item.operation, { MediaColumn::MEDIA_TYPE, static_cast<int>(3)}});
+                operations.push_back({ item.operation, { MediaColumn::MEDIA_TYPE, static_cast<int>(3) } });
             } else {
                 operations.push_back(item);
             }
@@ -98,7 +99,7 @@ static void AddAndroidPredicates(DataShare::DataSharePredicates &predicates)
         operations.push_back(item);
     }
     if (!isContainMediaType) {
-        std::vector<std::string> whereArgs = {"1", "3"};
+        std::vector<std::string> whereArgs = { "1", "3" };
         predicates.In(PhotoColumn::MEDIA_TYPE, whereArgs);
     } else {
         predicates = DataShare::DataSharePredicates(move(operations));
@@ -109,8 +110,8 @@ static std::string changeStringToAndroidString(std::string predicatesString)
 {
     for (auto it = PHOTO_COLUMN_MAP.begin(); it != PHOTO_COLUMN_MAP.end(); it++) {
         size_t pos = predicatesString.find(it->first);
-        if (pos != std::string::npos && (pos == 0 ||
-            predicatesString.at(pos - 1) == ' ' || predicatesString.at(pos - 1) == ',')) {
+        if (pos != std::string::npos &&
+            (pos == 0 || predicatesString.at(pos - 1) == ' ' || predicatesString.at(pos - 1) == ',')) {
             predicatesString.replace(pos, it->first.length(), it->second);
         }
     }
@@ -122,13 +123,13 @@ std::shared_ptr<PhotoClient> PhotoClient::GetInstance()
     return std::make_shared<PhotoClientImpl>();
 }
 
-void PhotoClientImpl::startPhotoPicker(std::string &type)
+void PhotoClientImpl::startPhotoPicker(std::string& type)
 {
     OHOS::Plugin::PhotoPluginJni::startPhotoPicker(type);
 }
 
-std::shared_ptr<ResultSet> PhotoClientImpl::QueryAlbum(DataShare::DataSharePredicates &predicates,
-    std::vector<std::string> &columns, int &errCode)
+std::shared_ptr<ResultSet> PhotoClientImpl::QueryAlbum(
+    DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode)
 {
     if (!OHOS::Plugin::PhotoPluginJni::checkPermission()) {
         errCode = Media::E_PERMISSION_DENIED;
@@ -155,8 +156,8 @@ std::shared_ptr<ResultSet> PhotoClientImpl::QueryAlbum(DataShare::DataSharePredi
     return OHOS::Plugin::PhotoPluginJni::queryAlbum(rdbPredicates, args, androidColumns);
 }
 
-std::shared_ptr<ResultSet> PhotoClientImpl::Query(DataShare::DataSharePredicates &predicates,
-    std::vector<std::string> &columns, int &errCode)
+std::shared_ptr<ResultSet> PhotoClientImpl::Query(
+    DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode)
 {
     if (!OHOS::Plugin::PhotoPluginJni::checkPermission()) {
         errCode = Media::E_PERMISSION_DENIED;
@@ -180,10 +181,9 @@ std::shared_ptr<ResultSet> PhotoClientImpl::Query(DataShare::DataSharePredicates
     return OHOS::Plugin::PhotoPluginJni::queryPhoto(rdbPredicates, args, androidColumns);
 }
 
-int PhotoClientImpl::Update(std::string &uri, const std::string &predicates,
-    const std::string &value)
+int PhotoClientImpl::Update(std::string& uri, const std::string& predicates, const std::string& value)
 {
     return 0;
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

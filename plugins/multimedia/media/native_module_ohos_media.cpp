@@ -14,16 +14,17 @@
  */
 
 #include "native_module_ohos_media.h"
+
 #include "media_log.h"
 #ifdef ANDROID_PLATFORM
-#include "player_jni.h"
-#include "recorder_jni.h"
 #include "avmetadatahelper_jni.h"
+#include "player_jni.h"
 #include "plugin_utils.h"
+#include "recorder_jni.h"
 #endif
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "JSMediaModule"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "JSMediaModule" };
 }
 
 /*
@@ -52,15 +53,13 @@ static napi_value Export(napi_env env, napi_value exports)
 /*
  * module define
  */
-static napi_module g_module = {
-    .nm_version = 1,
+static napi_module g_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Export,
     .nm_modname = "multimedia.media",
     .nm_priv = (reinterpret_cast<void*>(0)),
-    .reserved = {0}
-};
+    .reserved = { 0 } };
 
 #ifdef ANDROID_PLATFORM
 static void MediaJniRegister()

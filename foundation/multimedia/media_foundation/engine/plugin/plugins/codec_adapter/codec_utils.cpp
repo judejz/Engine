@@ -17,11 +17,11 @@
 #define HST_LOG_TAG "CodecUtils"
 
 #include "codec_utils.h"
-#include <map>
+#include "OMX_Core.h"
 #include "display_type.h"
 #include "foundation/log.h"
 #include "hdf_base.h"
-#include "OMX_Core.h"
+#include <map>
 
 namespace OHOS {
 namespace Media {
@@ -47,7 +47,8 @@ const static std::map<HDF_STATUS, std::string> hdfStatusMap = {
     {HDF_STATUS::HDF_PAL_ERR_INNER, "HDF_PAL_ERR_INNER"},
     {HDF_STATUS::HDF_DEV_ERR_NO_MEMORY, "HDF_DEV_ERR_NO_MEMORY"},
     {HDF_STATUS::HDF_DEV_ERR_NO_DEVICE, "HDF_DEV_ERR_NO_DEVICE"},
-    {HDF_STATUS::HDF_DEV_ERR_NO_DEVICE_SERVICE, "HDF_DEV_ERR_NO_DEVICE_SERVICE"},
+    {HDF_STATUS::HDF_DEV_ERR_NO_DEVICE_SERVICE,
+     "HDF_DEV_ERR_NO_DEVICE_SERVICE"},
     {HDF_STATUS::HDF_DEV_ERR_DEV_INIT_FAIL, "HDF_DEV_ERR_DEV_INIT_FAIL"},
     {HDF_STATUS::HDF_DEV_ERR_PUBLISH_FAIL, "HDF_DEV_ERR_PUBLISH_FAIL"},
     {HDF_STATUS::HDF_DEV_ERR_ATTACHDEV_FAIL, "HDF_DEV_ERR_ATTACHDEV_FAIL"},
@@ -78,9 +79,12 @@ const static std::map<OMX_ERRORTYPE, std::string> omxErrorTypeMap = {
     {OMX_ErrorTimeout, "OMX_ErrorTimeout"},
     {OMX_ErrorSameState, "OMX_ErrorSameState"},
     {OMX_ErrorResourcesPreempted, "OMX_ErrorResourcesPreempted"},
-    {OMX_ErrorPortUnresponsiveDuringAllocation, "OMX_ErrorPortUnresponsiveDuringAllocation"},
-    {OMX_ErrorPortUnresponsiveDuringDeallocation, "OMX_ErrorPortUnresponsiveDuringDeallocation"},
-    {OMX_ErrorPortUnresponsiveDuringStop, "OMX_ErrorPortUnresponsiveDuringStop"},
+    {OMX_ErrorPortUnresponsiveDuringAllocation,
+     "OMX_ErrorPortUnresponsiveDuringAllocation"},
+    {OMX_ErrorPortUnresponsiveDuringDeallocation,
+     "OMX_ErrorPortUnresponsiveDuringDeallocation"},
+    {OMX_ErrorPortUnresponsiveDuringStop,
+     "OMX_ErrorPortUnresponsiveDuringStop"},
     {OMX_ErrorIncorrectStateTransition, "OMX_ErrorIncorrectStateTransition"},
     {OMX_ErrorIncorrectStateOperation, "OMX_ErrorIncorrectStateOperation"},
     {OMX_ErrorUnsupportedSetting, "OMX_ErrorUnsupportedSetting"},
@@ -88,7 +92,8 @@ const static std::map<OMX_ERRORTYPE, std::string> omxErrorTypeMap = {
     {OMX_ErrorBadPortIndex, "OMX_ErrorBadPortIndex"},
     {OMX_ErrorPortUnpopulated, "OMX_ErrorPortUnpopulated"},
     {OMX_ErrorComponentSuspended, "OMX_ErrorComponentSuspended"},
-    {OMX_ErrorDynamicResourcesUnavailable, "OMX_ErrorDynamicResourcesUnavailable"},
+    {OMX_ErrorDynamicResourcesUnavailable,
+     "OMX_ErrorDynamicResourcesUnavailable"},
     {OMX_ErrorMbErrorsInFrame, "OMX_ErrorMbErrorsInFrame"},
     {OMX_ErrorFormatNotDetected, "OMX_ErrorFormatNotDetected"},
     {OMX_ErrorContentPipeOpenFailed, "OMX_ErrorContentPipeOpenFailed"},
@@ -108,74 +113,70 @@ const static std::pair<int32_t, Status> retStatusMap[] = {
     {HDF_ERR_MALLOC_FAIL, Status::ERROR_NO_MEMORY},
 };
 
-std::string HdfStatus2String(int32_t status)
-{
-    auto it = hdfStatusMap.find(static_cast<HDF_STATUS>(status));
-    if (it != hdfStatusMap.end()) {
-        return it->second;
-    }
-    MEDIA_LOG_E("Not find value: " PUBLIC_LOG_D32 " in hdfStatusMap", status);
-    return "null";
+std::string HdfStatus2String(int32_t status) {
+  auto it = hdfStatusMap.find(static_cast<HDF_STATUS>(status));
+  if (it != hdfStatusMap.end()) {
+    return it->second;
+  }
+  MEDIA_LOG_E("Not find value: " PUBLIC_LOG_D32 " in hdfStatusMap", status);
+  return "null";
 }
 
-std::string OmxErrorType2String(uint32_t errorType)
-{
-    auto it = omxErrorTypeMap.find(static_cast<OMX_ERRORTYPE>(errorType));
-    if (it != omxErrorTypeMap.end()) {
-        return it->second;
-    }
-    MEDIA_LOG_E("Not find value: " PUBLIC_LOG_U32 " in omxErrorTypeMap", errorType);
-    return omxErrorTypeMap.at(OMX_ErrorNone);
+std::string OmxErrorType2String(uint32_t errorType) {
+  auto it = omxErrorTypeMap.find(static_cast<OMX_ERRORTYPE>(errorType));
+  if (it != omxErrorTypeMap.end()) {
+    return it->second;
+  }
+  MEDIA_LOG_E("Not find value: " PUBLIC_LOG_U32 " in omxErrorTypeMap",
+              errorType);
+  return omxErrorTypeMap.at(OMX_ErrorNone);
 }
 
-template<typename T, typename U>
-bool TranslatesByMap(const T& t, U& u, const std::pair<T, U>* transMap, size_t mapSize)
-{
-    for (size_t cnt = 0; cnt < mapSize; cnt++) {
-        if (t == transMap[cnt].first) {
-            u = transMap[cnt].second;
-            return true;
-        }
+template <typename T, typename U>
+bool TranslatesByMap(const T &t, U &u, const std::pair<T, U> *transMap,
+                     size_t mapSize) {
+  for (size_t cnt = 0; cnt < mapSize; cnt++) {
+    if (t == transMap[cnt].first) {
+      u = transMap[cnt].second;
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
-Status TransHdiRetVal2Status(const int32_t& ret)
-{
-    Status status = Status::ERROR_UNKNOWN;
-    TranslatesByMap(ret, status, retStatusMap, sizeof(retStatusMap) / sizeof(retStatusMap[0]));
-    return status;
+Status TransHdiRetVal2Status(const int32_t &ret) {
+  Status status = Status::ERROR_UNKNOWN;
+  TranslatesByMap(ret, status, retStatusMap,
+                  sizeof(retStatusMap) / sizeof(retStatusMap[0]));
+  return status;
 }
 
-uint32_t Translate2omxFlagSet(uint64_t pluginFlags)
-{
-    uint32_t ret = 0;
-    if (pluginFlags == BUFFER_FLAG_EOS) {
-        ret = OMX_BUFFERFLAG_EOS;
-    }
-    return ret;
+uint32_t Translate2omxFlagSet(uint64_t pluginFlags) {
+  uint32_t ret = 0;
+  if (pluginFlags == BUFFER_FLAG_EOS) {
+    ret = OMX_BUFFERFLAG_EOS;
+  }
+  return ret;
 }
 
-uint64_t Translate2PluginFlagSet(uint32_t omxBufFlag)
-{
-    uint64_t ret = 0;
-    if (omxBufFlag == OMX_BUFFERFLAG_EOS) {
-        ret = BUFFER_FLAG_EOS;
-    }
-    return ret;
+uint64_t Translate2PluginFlagSet(uint32_t omxBufFlag) {
+  uint64_t ret = 0;
+  if (omxBufFlag == OMX_BUFFERFLAG_EOS) {
+    ret = BUFFER_FLAG_EOS;
+  }
+  return ret;
 }
 
 static const std::map<std::string, OMX_VIDEO_CODINGTYPE> compressHstOmx = {
     {MEDIA_MIME_VIDEO_H264, OMX_VIDEO_CodingAVC},
-    {MEDIA_MIME_VIDEO_H265, static_cast<OMX_VIDEO_CODINGTYPE>(CODEC_OMX_VIDEO_CodingHEVC)}
-};
+    {MEDIA_MIME_VIDEO_H265,
+     static_cast<OMX_VIDEO_CODINGTYPE>(CODEC_OMX_VIDEO_CodingHEVC)}};
 
-OMX_VIDEO_CODINGTYPE CodingTypeHstToHdi(const std::string& format)
-{
-    if (compressHstOmx.find(format) != compressHstOmx.end()) {
-        return compressHstOmx.at(format);
-    }
-    return OMX_VIDEO_CodingUnused;
+OMX_VIDEO_CODINGTYPE CodingTypeHstToHdi(const std::string &format) {
+  if (compressHstOmx.find(format) != compressHstOmx.end()) {
+    return compressHstOmx.at(format);
+  }
+  return OMX_VIDEO_CodingUnused;
 }
 
 static const std::map<VideoPixelFormat, OMX_COLOR_FORMATTYPE> formatHstOmx = {
@@ -186,13 +187,13 @@ static const std::map<VideoPixelFormat, OMX_COLOR_FORMATTYPE> formatHstOmx = {
     {VideoPixelFormat::YUV420P, OMX_COLOR_FormatYUV420Planar},
 };
 
-OMX_COLOR_FORMATTYPE FormatHstToOmx(const VideoPixelFormat format)
-{
-    if (formatHstOmx.find(format) != formatHstOmx.end()) {
-        return formatHstOmx.at(format);
-    }
-    MEDIA_LOG_W("Unknow VideoPixelFormat: " PUBLIC_LOG_U32, static_cast<uint32_t>(format));
-    return OMX_COLOR_FormatUnused;
+OMX_COLOR_FORMATTYPE FormatHstToOmx(const VideoPixelFormat format) {
+  if (formatHstOmx.find(format) != formatHstOmx.end()) {
+    return formatHstOmx.at(format);
+  }
+  MEDIA_LOG_W("Unknow VideoPixelFormat: " PUBLIC_LOG_U32,
+              static_cast<uint32_t>(format));
+  return OMX_COLOR_FormatUnused;
 }
 
 static const std::map<OMX_STATETYPE, std::string> omxStateMap = {
@@ -208,34 +209,32 @@ static const std::map<OMX_STATETYPE, std::string> omxStateMap = {
     {OMX_StateMax, "OMX_StateMax"},
 };
 
-std::string OmxStateToString(OMX_STATETYPE state)
-{
-    auto iter = omxStateMap.find(state);
-    if (iter != omxStateMap.end()) {
-        return iter->second;
-    }
-    MEDIA_LOG_W("Not find value, maybe update the map");
-    return "null";
+std::string OmxStateToString(OMX_STATETYPE state) {
+  auto iter = omxStateMap.find(state);
+  if (iter != omxStateMap.end()) {
+    return iter->second;
+  }
+  MEDIA_LOG_W("Not find value, maybe update the map");
+  return "null";
 }
 
-uint32_t GetOmxBufferType(const MemoryType& bufMemType, bool isInput)
-{
-    uint32_t bufferType;
-    switch (bufMemType) {
-        case MemoryType::SHARE_MEMORY:
-            bufferType = CODEC_BUFFER_TYPE_AVSHARE_MEM_FD;
-            break;
-        case MemoryType::SURFACE_BUFFER:
-            bufferType = CODEC_BUFFER_TYPE_HANDLE;
-            if (isInput) {
-                bufferType = CODEC_BUFFER_TYPE_DYNAMIC_HANDLE;
-            }
-            break;
-        default:
-            bufferType = CODEC_BUFFER_TYPE_INVALID;
-            MEDIA_LOG_E("MemoryType Error");
+uint32_t GetOmxBufferType(const MemoryType &bufMemType, bool isInput) {
+  uint32_t bufferType;
+  switch (bufMemType) {
+  case MemoryType::SHARE_MEMORY:
+    bufferType = CODEC_BUFFER_TYPE_AVSHARE_MEM_FD;
+    break;
+  case MemoryType::SURFACE_BUFFER:
+    bufferType = CODEC_BUFFER_TYPE_HANDLE;
+    if (isInput) {
+      bufferType = CODEC_BUFFER_TYPE_DYNAMIC_HANDLE;
     }
-    return bufferType;
+    break;
+  default:
+    bufferType = CODEC_BUFFER_TYPE_INVALID;
+    MEDIA_LOG_E("MemoryType Error");
+  }
+  return bufferType;
 }
 } // namespace CodecAdapter
 } // namespace Plugin

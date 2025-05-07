@@ -26,8 +26,8 @@ public:
     void Create(const RefPtr<VideoControllerV2>& videoController) override;
     void SetSrc(const std::string& src) override;
     void SetProgressRate(double progressRate) override;
-    void SetPosterSourceInfo(const std::string& posterUrl, const std::string &bundleName,
-        const std::string &moduleName) override;
+    void SetPosterSourceInfo(
+        const std::string& posterUrl, const std::string& bundleName, const std::string& moduleName) override;
     void SetPosterSourceByPixelMap(RefPtr<PixelMap>& pixMap) override;
     void SetMuted(bool muted) override;
     void SetAutoPlay(bool autoPlay) override;
@@ -47,12 +47,13 @@ public:
     void SetOnStop(VideoEventFunc&& onStop) override;
     void EnableAnalyzer(bool enable) override;
     void SetImageAnalyzerConfig(void* config) override;
-    void SetImageAIOptions(void *options) override;
+    void SetImageAIOptions(void* options) override;
     static void SetAutoPlay(FrameNode* frameNode, bool autoPlay);
     static void SetControls(FrameNode* frameNode, bool controls);
     static void SetObjectFit(FrameNode* frameNode, ImageFit objectFit);
     static void SetLoop(FrameNode* frameNode, bool loop);
     static void SetMuted(FrameNode* frameNode, bool muted);
+
 private:
     void AddDragFrameNodeToManager() const;
 };

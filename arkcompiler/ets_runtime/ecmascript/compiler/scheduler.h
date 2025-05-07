@@ -21,36 +21,43 @@
 namespace panda::ecmascript::kungfu {
 class Scheduler {
 public:
-    using ControlFlowGraph = std::vector<std::vector<GateRef>>;
+  using ControlFlowGraph = std::vector<std::vector<GateRef>>;
 
-    static void CalculateDominatorTree(const Circuit *circuit, std::vector<GateRef>& bbGatesList,
-                                       std::unordered_map<GateRef, size_t> &bbGatesAddrToIdx,
-                                       std::vector<size_t> &immDom);
+  static void
+  CalculateDominatorTree(const Circuit *circuit,
+                         std::vector<GateRef> &bbGatesList,
+                         std::unordered_map<GateRef, size_t> &bbGatesAddrToIdx,
+                         std::vector<size_t> &immDom);
 
-    static void Run(const Circuit *circuit, ControlFlowGraph &result,
-                    [[maybe_unused]] const std::string& methodName = "", bool enableLog = false);
+  static void Run(const Circuit *circuit, ControlFlowGraph &result,
+                  [[maybe_unused]] const std::string &methodName = "",
+                  bool enableLog = false);
 
-    static bool CalculateSchedulingUpperBound(const Circuit *circuit,
-                                              const std::unordered_map<GateRef, size_t> &bbGatesAddrToIdx,
-                                              const std::function<bool(size_t, size_t)> &isAncestor,
-                                              const std::vector<GateRef> &schedulableGatesList,
-                                              std::unordered_map<GateRef, size_t> &upperBound);
+  static bool CalculateSchedulingUpperBound(
+      const Circuit *circuit,
+      const std::unordered_map<GateRef, size_t> &bbGatesAddrToIdx,
+      const std::function<bool(size_t, size_t)> &isAncestor,
+      const std::vector<GateRef> &schedulableGatesList,
+      std::unordered_map<GateRef, size_t> &upperBound);
 
-    static void CalculateSchedulingLowerBound(const Circuit *circuit,
-                                              const std::unordered_map<GateRef, size_t> &bbGatesAddrToIdx,
-                                              const std::function<size_t(size_t, size_t)> &lowestCommonAncestor,
-                                              std::unordered_map<GateRef, size_t> &lowerBound,
-                                              std::vector<GateRef> *order = nullptr);
+  static void CalculateSchedulingLowerBound(
+      const Circuit *circuit,
+      const std::unordered_map<GateRef, size_t> &bbGatesAddrToIdx,
+      const std::function<size_t(size_t, size_t)> &lowestCommonAncestor,
+      std::unordered_map<GateRef, size_t> &lowerBound,
+      std::vector<GateRef> *order = nullptr);
 
-    static void Print(const ControlFlowGraph *cfg, const Circuit *circuit);
+  static void Print(const ControlFlowGraph *cfg, const Circuit *circuit);
 
 private:
-    static void PrintUpperBoundError(const Circuit *circuit, GateRef curGate,
-                                     GateRef predUpperBound, GateRef curUpperBound);
-    static void CalculateFixedGatesList(const Circuit *circuit,
-                                        const std::unordered_map<GateRef, size_t> &bbGatesAddrToIdx,
-                                        std::vector<GateRef> &bbAndFixedGatesList);
+  static void PrintUpperBoundError(const Circuit *circuit, GateRef curGate,
+                                   GateRef predUpperBound,
+                                   GateRef curUpperBound);
+  static void CalculateFixedGatesList(
+      const Circuit *circuit,
+      const std::unordered_map<GateRef, size_t> &bbGatesAddrToIdx,
+      std::vector<GateRef> &bbAndFixedGatesList);
 };
-};  // namespace panda::ecmascript::kungfu
+}; // namespace panda::ecmascript::kungfu
 
-#endif  // ECMASCRIPT_COMPILER_SCHEDULER_H
+#endif // ECMASCRIPT_COMPILER_SCHEDULER_H

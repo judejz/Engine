@@ -46,6 +46,7 @@ public:
     {
         return GetContentElement<TabContentItemElement>(TabContentItemElement::TypeId());
     }
+
 private:
     RefPtr<TabContentItemElement> GetTabContentItemElement() const;
 };

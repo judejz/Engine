@@ -224,15 +224,15 @@ static const std::array<RSPropertyDrawable::DrawableGenerator, LUT_SIZE> g_drawa
     nullptr,                                                 // RESTORE_FRAME
 
     // FG properties in Bounds clip
-    nullptr,                                      // FG_SAVE_BOUNDS
-    nullptr,                                      // EXTRA_CLIP_TO_BOUNDS
-    RSBinarizationDrawable::Generate,             // BINARIZATION,
-    RSColorFilterDrawable::Generate,              // COLOR_FILTER
-    RSDynamicDimDrawable::Generate,               // DYNAMIC_DIM
-    RSLightUpEffectDrawable::Generate,            // LIGHT_UP_EFFECT
-    RSCompositingFilterDrawable::Generate,        // COMPOSITING_FILTER
-    RSForegroundColorDrawable::Generate,          // FOREGROUND_COLOR
-    nullptr,                                      // FG_RESTORE_BOUNDS
+    nullptr,                               // FG_SAVE_BOUNDS
+    nullptr,                               // EXTRA_CLIP_TO_BOUNDS
+    RSBinarizationDrawable::Generate,      // BINARIZATION,
+    RSColorFilterDrawable::Generate,       // COLOR_FILTER
+    RSDynamicDimDrawable::Generate,        // DYNAMIC_DIM
+    RSLightUpEffectDrawable::Generate,     // LIGHT_UP_EFFECT
+    RSCompositingFilterDrawable::Generate, // COMPOSITING_FILTER
+    RSForegroundColorDrawable::Generate,   // FOREGROUND_COLOR
+    nullptr,                               // FG_RESTORE_BOUNDS
 
     // No clip (unless ClipToBounds is set)
     RSPointLightDrawable::Generate,                       // POINT_LIGHT
@@ -241,20 +241,20 @@ static const std::array<RSPropertyDrawable::DrawableGenerator, LUT_SIZE> g_drawa
     RSParticleDrawable::Generate,                         // PARTICLE_EFFECT
     RSPixelStretchDrawable::Generate,                     // PIXEL_STRETCH
 
-    BlendRestoreDrawableGenerate,                   // RESTORE_BLEND
-    RSForegroundFilterRestoreDrawable::Generate,    // RESTORE_FOREGROUND_FILTER
-    nullptr,                                        // RESTORE_ALL
+    BlendRestoreDrawableGenerate,                // RESTORE_BLEND
+    RSForegroundFilterRestoreDrawable::Generate, // RESTORE_FOREGROUND_FILTER
+    nullptr,                                     // RESTORE_ALL
 };
 
 enum DrawableVecStatus : uint8_t {
-    CLIP_TO_BOUNDS          = 1 << 0,
-    BG_BOUNDS_PROPERTY      = 1 << 1,
-    FG_BOUNDS_PROPERTY      = 1 << 2,
-    CLIP_TO_FRAME           = 1 << 3,
-    FRAME_PROPERTY          = 1 << 4,
-    HAS_CHILDREN            = 1 << 5,
-    BOUNDS_MASK             = CLIP_TO_BOUNDS | BG_BOUNDS_PROPERTY | FG_BOUNDS_PROPERTY,
-    FRAME_MASK              = CLIP_TO_FRAME | FRAME_PROPERTY | HAS_CHILDREN,
+    CLIP_TO_BOUNDS = 1 << 0,
+    BG_BOUNDS_PROPERTY = 1 << 1,
+    FG_BOUNDS_PROPERTY = 1 << 2,
+    CLIP_TO_FRAME = 1 << 3,
+    FRAME_PROPERTY = 1 << 4,
+    HAS_CHILDREN = 1 << 5,
+    BOUNDS_MASK = CLIP_TO_BOUNDS | BG_BOUNDS_PROPERTY | FG_BOUNDS_PROPERTY,
+    FRAME_MASK = CLIP_TO_FRAME | FRAME_PROPERTY | HAS_CHILDREN,
 };
 } // namespace
 
@@ -367,15 +367,15 @@ uint8_t CalculateDrawableVecStatus(RSRenderContent& content, const RSPropertyDra
     }
 
     if (HasPropertyDrawableInRange(
-        drawableVec, RSPropertyDrawableSlot::BG_PROPERTIES_BEGIN, RSPropertyDrawableSlot::BG_PROPERTIES_END)) {
+            drawableVec, RSPropertyDrawableSlot::BG_PROPERTIES_BEGIN, RSPropertyDrawableSlot::BG_PROPERTIES_END)) {
         result |= DrawableVecStatus::BG_BOUNDS_PROPERTY;
     }
     if (HasPropertyDrawableInRange(
-        drawableVec, RSPropertyDrawableSlot::FG_PROPERTIES_BEGIN, RSPropertyDrawableSlot::FG_PROPERTIES_END)) {
+            drawableVec, RSPropertyDrawableSlot::FG_PROPERTIES_BEGIN, RSPropertyDrawableSlot::FG_PROPERTIES_END)) {
         result |= DrawableVecStatus::FG_BOUNDS_PROPERTY;
     }
     if (HasPropertyDrawableInRange(drawableVec, RSPropertyDrawableSlot::CONTENT_PROPERTIES_BEGIN,
-        RSPropertyDrawableSlot::CONTENT_PROPERTIES_END)) {
+            RSPropertyDrawableSlot::CONTENT_PROPERTIES_END)) {
         result |= DrawableVecStatus::FRAME_PROPERTY;
     }
 
@@ -464,8 +464,8 @@ void OptimizeFrameSaveRestore(RSRenderContent& content, RSPropertyDrawable::Draw
     // PLANNING: if both clipToFrame and clipToBounds are set, and frame == bounds, we don't need an extra clip
     if (flags & DrawableVecStatus::FRAME_PROPERTY) {
         // save/restore
-        SaveRestoreHelper(drawableVec, RSPropertyDrawableSlot::SAVE_FRAME,
-            RSPropertyDrawableSlot::RESTORE_FRAME, RSPaintFilterCanvas::kCanvas);
+        SaveRestoreHelper(drawableVec, RSPropertyDrawableSlot::SAVE_FRAME, RSPropertyDrawableSlot::RESTORE_FRAME,
+            RSPaintFilterCanvas::kCanvas);
     } else {
         // no need to save/clip/restore
     }

@@ -22,42 +22,30 @@ namespace panda::es2panda::checker {
 
 class TypeParameter : public Type {
 public:
-    TypeParameter(Type *constraint, Type *defaultType)
-        : Type(TypeFlag::TYPE_PARAMETER), constraint_(constraint), default_(defaultType)
-    {
-    }
+  TypeParameter(Type *constraint, Type *defaultType)
+      : Type(TypeFlag::TYPE_PARAMETER), constraint_(constraint),
+        default_(defaultType) {}
 
-    const Type *ConstraintType() const
-    {
-        return constraint_;
-    }
+  const Type *ConstraintType() const { return constraint_; }
 
-    Type *DefaultType()
-    {
-        return default_;
-    }
+  Type *DefaultType() { return default_; }
 
-    Type **DefaultTypeRef()
-    {
-        return &default_;
-    }
+  Type **DefaultTypeRef() { return &default_; }
 
-    void SetDefaultType(Type *type)
-    {
-        default_ = type;
-    }
+  void SetDefaultType(Type *type) { default_ = type; }
 
-    void ToString(std::stringstream &ss) const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 
 private:
-    Type *constraint_;
-    Type *default_;
+  Type *constraint_;
+  Type *default_;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_UNDEFINED_TYPE_H */

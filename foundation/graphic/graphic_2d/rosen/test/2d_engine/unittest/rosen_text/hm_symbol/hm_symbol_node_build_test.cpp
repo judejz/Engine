@@ -14,8 +14,8 @@
  */
 
 #include "gtest/gtest.h"
-#include "txt/text_style.h"
 #include "symbol_engine/hm_symbol_node_build.h"
+#include "txt/text_style.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -27,68 +27,43 @@ class OHHmSymbolNodeBuildTest : public testing::Test {
 public:
     static bool SetSymbolAnimationOne(const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig);
     static bool SetSymbolAnimationTwo(const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig);
-    std::vector<std::vector<size_t>> layers_ = {{0}, {1}}; // this two layers
-    Drawing::DrawingAnimationSetting animationSettingOne_ = {
-        // animationTypes
-        {
-            Drawing::DrawingAnimationType::SCALE_TYPE,
-            Drawing::DrawingAnimationType::APPEAR_TYPE,
-            Drawing::DrawingAnimationType::DISAPPEAR_TYPE,
-            Drawing::DrawingAnimationType::BOUNCE_TYPE
-        },
+    std::vector<std::vector<size_t>> layers_ = { { 0 }, { 1 } }; // this two layers
+    Drawing::DrawingAnimationSetting animationSettingOne_ = {    // animationTypes
+        { Drawing::DrawingAnimationType::SCALE_TYPE, Drawing::DrawingAnimationType::APPEAR_TYPE,
+            Drawing::DrawingAnimationType::DISAPPEAR_TYPE, Drawing::DrawingAnimationType::BOUNCE_TYPE },
         // groupSettings
-        {
-            // {0, 1}: layerIndes, 0: animationIndex
-            {{{{0, 1}}}, 0}
-        }
+        { // {0, 1}: layerIndes, 0: animationIndex
+            { { { { 0, 1 } } }, 0 } }
     };
-    Drawing::DrawingAnimationSetting animationSettingTwo_ = {
-        // animationTypes
-        {
-            Drawing::DrawingAnimationType::SCALE_TYPE,
-            Drawing::DrawingAnimationType::VARIABLE_COLOR_TYPE
-        },
+    Drawing::DrawingAnimationSetting animationSettingTwo_ = { // animationTypes
+        { Drawing::DrawingAnimationType::SCALE_TYPE, Drawing::DrawingAnimationType::VARIABLE_COLOR_TYPE },
         // groupSettings
-        {
-            // {0} {1}: layerIndes, 0 1: animationIndex
-            {{{{0}}}, 0}, {{{{1}}}, 1}
-        }
+        { // {0} {1}: layerIndes, 0 1: animationIndex
+            { { { { 0 } } }, 0 }, { { { { 1 } } }, 1 } }
     };
-    Drawing::DrawingAnimationSetting animationSettingOneMask_ = {
-        // animationTypes
-        {
-            Drawing::DrawingAnimationType::SCALE_TYPE,
-            Drawing::DrawingAnimationType::VARIABLE_COLOR_TYPE,
-            Drawing::DrawingAnimationType::BOUNCE_TYPE
-        },
+    Drawing::DrawingAnimationSetting animationSettingOneMask_ = { // animationTypes
+        { Drawing::DrawingAnimationType::SCALE_TYPE, Drawing::DrawingAnimationType::VARIABLE_COLOR_TYPE,
+            Drawing::DrawingAnimationType::BOUNCE_TYPE },
         // groupSettings
-        {
-            // {0, 2}: layerIndes, {1, 3}: maskIndexes 0: animationIndex
-            {{{{0, 2}, {1, 3}}}, 0}
-        }
+        { // {0, 2}: layerIndes, {1, 3}: maskIndexes 0: animationIndex
+            { { { { 0, 2 }, { 1, 3 } } }, 0 } }
     };
-    Drawing::DrawingAnimationSetting animationSettingMaskLayer_ = {
-        // animationTypes
-        {
-            Drawing::DrawingAnimationType::SCALE_TYPE,
-            Drawing::DrawingAnimationType::VARIABLE_COLOR_TYPE,
-            Drawing::DrawingAnimationType::BOUNCE_TYPE
-        },
+    Drawing::DrawingAnimationSetting animationSettingMaskLayer_ = { // animationTypes
+        { Drawing::DrawingAnimationType::SCALE_TYPE, Drawing::DrawingAnimationType::VARIABLE_COLOR_TYPE,
+            Drawing::DrawingAnimationType::BOUNCE_TYPE },
         // groupSettings
-        {
-            // {0} {}: layerIndes, {1, 2}: maskIndexes 0 1: animationIndex
-            {{{{0}}}, 0}, {{{{}, {1, 2}}}, 1}
-        }
+        { // {0} {}: layerIndes, {1, 2}: maskIndexes 0 1: animationIndex
+            { { { { 0 } } }, 0 }, { { { {}, { 1, 2 } } }, 1 } }
     };
 
     // the {0, 1} is layerIndexes of one group
-    std::vector<Drawing::DrawingRenderGroup> renderGroupsOne_ = {{{{{0, 1}}}}};
+    std::vector<Drawing::DrawingRenderGroup> renderGroupsOne_ = { { { { { 0, 1 } } } } };
     // the {0, 2} is layerIndexes, {1, 3} is maskIndexes of one group
-    std::vector<Drawing::DrawingRenderGroup> renderGroupsOneMask_ = {{{{{0, 2}, {1, 3}}}}};
+    std::vector<Drawing::DrawingRenderGroup> renderGroupsOneMask_ = { { { { { 0, 2 }, { 1, 3 } } } } };
     // the {0} {1} is layerIndexes of two group
-    std::vector<Drawing::DrawingRenderGroup> renderGroupsTwo_ = {{{{{0}}}}, {{{{1}}}}};
+    std::vector<Drawing::DrawingRenderGroup> renderGroupsTwo_ = { { { { { 0 } } } }, { { { { 1 } } } } };
     // the {0},{} is layerIndexes  {1, 2}is maskIndexes of two group
-    std::vector<Drawing::DrawingRenderGroup> renderGroupsMaskLayer_ = {{{{{0}}}}, {{{{}, {1, 2}}}}};
+    std::vector<Drawing::DrawingRenderGroup> renderGroupsMaskLayer_ = { { { { { 0 } } } }, { { { {}, { 1, 2 } } } } };
 };
 
 bool OHHmSymbolNodeBuildTest::SetSymbolAnimationOne(
@@ -126,7 +101,7 @@ bool OHHmSymbolNodeBuildTest::SetSymbolAnimationTwo(
  */
 HWTEST_F(OHHmSymbolNodeBuildTest, SymbolNodeBuild001, TestSize.Level1)
 {
-    std::pair<float, float> offset = {100, 100}; // 100, 100 is the offset
+    std::pair<float, float> offset = { 100, 100 }; // 100, 100 is the offset
     RSAnimationSetting animationSetting;
     RSHMSymbolData symbol;
     RSEffectStrategy effectMode = RSEffectStrategy::SCALE;
@@ -140,9 +115,9 @@ HWTEST_F(OHHmSymbolNodeBuildTest, SymbolNodeBuild001, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw001, TestSize.Level1)
 {
-    std::pair<float, float> offset = {100, 100}; // 100, 100 is the offset
+    std::pair<float, float> offset = { 100, 100 }; // 100, 100 is the offset
     RSPath path;
-    path.AddCircle(100, 100, 40); // 100 x, 100, 40 radius
+    path.AddCircle(100, 100, 40);                                        // 100 x, 100, 40 radius
     path.AddCircle(100, 100, 30, Drawing::PathDirection::CCW_DIRECTION); // 100 x, 100, 30 radius
     RSHMSymbolData symbol;
     symbol.path_ = path;
@@ -165,9 +140,9 @@ HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw001, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw002, TestSize.Level1)
 {
-    std::pair<float, float> offset = {100, 100}; // 100, 100 is the offset
+    std::pair<float, float> offset = { 100, 100 }; // 100, 100 is the offset
     RSPath path;
-    path.AddCircle(100, 100, 50); // 100 x, 100, 50 radius
+    path.AddCircle(100, 100, 50);                                        // 100 x, 100, 50 radius
     path.AddCircle(100, 100, 30, Drawing::PathDirection::CCW_DIRECTION); // 100 x, 100, 30 radius
     RSHMSymbolData symbol;
     symbol.path_ = path;
@@ -190,7 +165,7 @@ HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw002, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw003, TestSize.Level1)
 {
-    std::pair<float, float> offset = {100, 100}; // 100, 100 is the offset
+    std::pair<float, float> offset = { 100, 100 }; // 100, 100 is the offset
     RSPath path;
     path.AddCircle(100, 100, 65); // 100 x, 100, 40 radius
     path.AddCircle(100, 100, 45); // 100 x, 100, 30 radius
@@ -215,9 +190,9 @@ HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw003, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw004, TestSize.Level1)
 {
-    std::pair<float, float> offset = {100, 100}; // 100, 100 is the offset
+    std::pair<float, float> offset = { 100, 100 }; // 100, 100 is the offset
     RSPath path;
-    path.AddCircle(100, 100, 50); // 100 x, 100, 50 radius
+    path.AddCircle(100, 100, 50);                                        // 100 x, 100, 50 radius
     path.AddCircle(100, 100, 30, Drawing::PathDirection::CCW_DIRECTION); // 100 x, 100, 30 radius
     RSHMSymbolData symbol;
     symbol.path_ = path;
@@ -240,9 +215,9 @@ HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw004, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw005, TestSize.Level1)
 {
-    std::pair<float, float> offset = {100, 100}; // 100, 100 is the offset
+    std::pair<float, float> offset = { 100, 100 }; // 100, 100 is the offset
     RSPath path;
-    path.AddCircle(100, 100, 50); // 100 x, 100, 50 radius
+    path.AddCircle(100, 100, 50);                                        // 100 x, 100, 50 radius
     path.AddCircle(100, 100, 30, Drawing::PathDirection::CCW_DIRECTION); // 100 x, 100, 30 radius
     RSHMSymbolData symbol;
     symbol.path_ = path;
@@ -264,7 +239,7 @@ HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw005, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw006, TestSize.Level1)
 {
-    std::pair<float, float> offset = {100, 100}; // 100, 100 is the offset
+    std::pair<float, float> offset = { 100, 100 }; // 100, 100 is the offset
     RSPath path;
     path.AddCircle(100, 100, 65); // 100 x, 100, 40 radius
     path.AddCircle(100, 100, 45); // 100 x, 100, 30 radius
@@ -289,8 +264,7 @@ HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw006, TestSize.Level1)
     EXPECT_EQ(result1, true);
 
     // test animationFunc is nullptr
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>
-        animationFunc = nullptr;
+    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc = nullptr;
     symbolNode.SetAnimation(animationFunc);
     int result2 = symbolNode.DecomposeSymbolAndDraw();
     EXPECT_EQ(result2, false);
@@ -303,9 +277,9 @@ HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw006, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw007, TestSize.Level1)
 {
-    std::pair<double, double> offset = {100, 100}; // 100, 100 is the offset
+    std::pair<double, double> offset = { 100, 100 }; // 100, 100 is the offset
     RSPath path;
-    path.AddCircle(100, 100, 50); // 100 x, 100, 50 radius
+    path.AddCircle(100, 100, 50);                                        // 100 x, 100, 50 radius
     path.AddCircle(100, 100, 30, Drawing::PathDirection::CCW_DIRECTION); // 100 x, 100, 30 radius
     RSHMSymbolData symbol;
     symbol.path_ = path;
@@ -326,7 +300,7 @@ HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw007, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolNodeBuildTest, ClearAnimation001, TestSize.Level1)
 {
-    std::pair<float, float> offset = {100, 100}; // 100, 100 is the offset
+    std::pair<float, float> offset = { 100, 100 }; // 100, 100 is the offset
     RSHMSymbolData symbol;
 
     RSEffectStrategy effectMode = RSEffectStrategy::NONE;

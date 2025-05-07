@@ -15,8 +15,8 @@
 #ifndef NET_FIREWALL_TYPES_H
 #define NET_FIREWALL_TYPES_H
 
-#include <linux/types.h>
 #include <linux/bpf.h>
+#include <linux/types.h>
 #include <sys/socket.h>
 
 #ifdef __cplusplus
@@ -117,7 +117,6 @@ struct match_tuple {
     __u16 rst;
 };
 
-
 struct event {
     enum event_type type;
     union {
@@ -147,13 +146,13 @@ typedef enum {
 } default_action_key;
 
 struct ipv4_lpm_key {
-        __u32 prefixlen;
-        ip4_key data;
+    __u32 prefixlen;
+    ip4_key data;
 };
 
 struct ipv6_lpm_key {
-        __u32 prefixlen;
-        ip6_key data;
+    __u32 prefixlen;
+    ip6_key data;
 };
 
 #endif // NET_FIREWALL_TYPES_H

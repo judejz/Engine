@@ -14,11 +14,11 @@
  */
 #include "core/interfaces/native/node/checkboxgroup_modifier.h"
 
-#include "core/pipeline/base/element_register.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_abstract.h"
-#include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/checkboxgroup/checkboxgroup_model_ng.h"
+#include "core/pipeline/base/element_register.h"
 #include "frameworks/core/components/checkable/checkable_theme.h"
 
 namespace OHOS::Ace::NG {
@@ -77,12 +77,11 @@ void ResetCheckboxGroupSelectAll(ArkUINodeHandle node)
 
 void SetCheckboxGroupWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
-        ViewAbstract::SetWidth(
-            frameNode, CalcLength(CalcLength(std::string(calcValue))));
+        ViewAbstract::SetWidth(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
         ViewAbstract::SetWidth(frameNode, CalcLength(value, unitEnum));
     }
@@ -97,12 +96,11 @@ void ResetCheckboxGroupWidth(ArkUINodeHandle node)
 
 void SetCheckboxGroupHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
-        ViewAbstract::SetHeight(
-            frameNode, CalcLength(CalcLength(std::string(calcValue))));
+        ViewAbstract::SetHeight(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
         ViewAbstract::SetHeight(frameNode, CalcLength(value, unitEnum));
     }
@@ -163,22 +161,22 @@ void ResetCheckboxGroupStyle(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUICheckboxGroupModifier* GetCheckboxGroupModifier()
 {
-    static const ArkUICheckboxGroupModifier modifier = { SetCheckboxGroupSelectedColor,
-        ResetCheckboxGroupSelectedColor, SetCheckboxGroupUnSelectedColor, ResetCheckboxGroupUnSelectedColor,
-        SetCheckboxGroupSelectAll, ResetCheckboxGroupSelectAll, SetCheckboxGroupWidth, ResetCheckboxGroupWidth,
-        SetCheckboxGroupHeight, ResetCheckboxGroupHeight, SetCheckboxGroupMark, ResetCheckboxGroupMark,
-        SetCheckboxGroupStyle, ResetCheckboxGroupStyle };
+    static const ArkUICheckboxGroupModifier modifier = { SetCheckboxGroupSelectedColor, ResetCheckboxGroupSelectedColor,
+        SetCheckboxGroupUnSelectedColor, ResetCheckboxGroupUnSelectedColor, SetCheckboxGroupSelectAll,
+        ResetCheckboxGroupSelectAll, SetCheckboxGroupWidth, ResetCheckboxGroupWidth, SetCheckboxGroupHeight,
+        ResetCheckboxGroupHeight, SetCheckboxGroupMark, ResetCheckboxGroupMark, SetCheckboxGroupStyle,
+        ResetCheckboxGroupStyle };
     return &modifier;
 }
 
 const CJUICheckboxGroupModifier* GetCJUICheckboxGroupModifier()
 {
-    static const CJUICheckboxGroupModifier modifier = { SetCheckboxGroupSelectedColor,
-        ResetCheckboxGroupSelectedColor, SetCheckboxGroupUnSelectedColor, ResetCheckboxGroupUnSelectedColor,
-        SetCheckboxGroupSelectAll, ResetCheckboxGroupSelectAll, SetCheckboxGroupWidth, ResetCheckboxGroupWidth,
-        SetCheckboxGroupHeight, ResetCheckboxGroupHeight, SetCheckboxGroupMark, ResetCheckboxGroupMark,
-        SetCheckboxGroupStyle, ResetCheckboxGroupStyle };
+    static const CJUICheckboxGroupModifier modifier = { SetCheckboxGroupSelectedColor, ResetCheckboxGroupSelectedColor,
+        SetCheckboxGroupUnSelectedColor, ResetCheckboxGroupUnSelectedColor, SetCheckboxGroupSelectAll,
+        ResetCheckboxGroupSelectAll, SetCheckboxGroupWidth, ResetCheckboxGroupWidth, SetCheckboxGroupHeight,
+        ResetCheckboxGroupHeight, SetCheckboxGroupMark, ResetCheckboxGroupMark, SetCheckboxGroupStyle,
+        ResetCheckboxGroupStyle };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

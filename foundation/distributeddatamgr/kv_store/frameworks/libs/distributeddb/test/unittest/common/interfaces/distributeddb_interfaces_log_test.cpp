@@ -26,59 +26,52 @@ using namespace std;
 
 class DistributedDBInterfacesLogTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp() override;
+  void TearDown() override;
+
 protected:
 };
 
-void DistributedDBInterfacesLogTest::SetUpTestCase(void)
-{
-}
+void DistributedDBInterfacesLogTest::SetUpTestCase(void) {}
 
-void DistributedDBInterfacesLogTest::TearDownTestCase(void)
-{
-}
+void DistributedDBInterfacesLogTest::TearDownTestCase(void) {}
 
-void DistributedDBInterfacesLogTest::SetUp()
-{
-}
+void DistributedDBInterfacesLogTest::SetUp() {}
 
-void DistributedDBInterfacesLogTest::TearDown()
-{
+void DistributedDBInterfacesLogTest::TearDown() {}
+
+/**
+ * @tc.name: DBFactoryTest001
+ * @tc.desc: check table manager with mode
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
+HWTEST_F(DistributedDBInterfacesLogTest, DBFactoryTest001, TestSize.Level1) {
+  DistributedTableMode mode = DistributedTableMode::COLLABORATION;
+  TableSyncType tableSyncType = TableSyncType::DEVICE_COOPERATION;
+  auto tableManager =
+      LogTableManagerFactory::GetTableManager(mode, tableSyncType);
+  EXPECT_TRUE(tableManager != nullptr);
 }
 
 /**
-  * @tc.name: DBFactoryTest001
-  * @tc.desc: check table manager with mode
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
-HWTEST_F(DistributedDBInterfacesLogTest, DBFactoryTest001, TestSize.Level1)
-{
-    DistributedTableMode mode = DistributedTableMode::COLLABORATION;
-    TableSyncType tableSyncType = TableSyncType::DEVICE_COOPERATION;
-    auto tableManager = LogTableManagerFactory::GetTableManager(mode, tableSyncType);
-    EXPECT_TRUE(tableManager != nullptr);
-}
-
-/**
-  * @tc.name: DeviceLogTest001
-  * @tc.desc: Calc primary key hash
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
-HWTEST_F(DistributedDBInterfacesLogTest, DeviceLogTest001, TestSize.Level1)
-{
-    string key1 = "NEW.";
-    TableInfo tableInfo;
-    tableInfo.SetPrimaryKey("key2", 1);
-    tableInfo.SetPrimaryKey("key3", 2);
-    string key4 = "hashKey";
-    SplitDeviceLogTableManager manager;
-    string value = manager.CalcPrimaryKeyHash(key1, tableInfo, key4);
-    EXPECT_EQ(value, "calc_hash(calc_hash(NEW.'key2', 0)||calc_hash(NEW.'key3', 0), 0)");
+ * @tc.name: DeviceLogTest001
+ * @tc.desc: Calc primary key hash
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
+HWTEST_F(DistributedDBInterfacesLogTest, DeviceLogTest001, TestSize.Level1) {
+  string key1 = "NEW.";
+  TableInfo tableInfo;
+  tableInfo.SetPrimaryKey("key2", 1);
+  tableInfo.SetPrimaryKey("key3", 2);
+  string key4 = "hashKey";
+  SplitDeviceLogTableManager manager;
+  string value = manager.CalcPrimaryKeyHash(key1, tableInfo, key4);
+  EXPECT_EQ(value,
+            "calc_hash(calc_hash(NEW.'key2', 0)||calc_hash(NEW.'key3', 0), 0)");
 }

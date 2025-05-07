@@ -33,8 +33,8 @@ public:
     bool IsValid() const override;
     std::string GetDescription() override;
     Drawing::Brush GetBrush(const std::shared_ptr<Drawing::Image>& image) const;
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
+    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const Drawing::Rect& src,
+        const Drawing::Rect& dst) const override;
     void PreProcess(std::shared_ptr<Drawing::Image> image) override {};
     void PostProcess(Drawing::Canvas& canvas) override {};
     float GetSpherizeDegree() const;

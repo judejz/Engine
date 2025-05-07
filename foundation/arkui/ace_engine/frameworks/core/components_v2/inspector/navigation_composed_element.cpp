@@ -26,44 +26,33 @@ namespace {
 
 const std::unordered_map<std::string, std::function<std::string(const NavigationComposedElement&)>>
     CREATE_JSON_STRING_MAP {
-        { "title",
-            [](const NavigationComposedElement& inspector) { return inspector.GetNavigationTitle(); } },
-        { "subTitle",
-            [](const NavigationComposedElement& inspector) { return inspector.GetNavigationSubTitle(); } },
+        { "title", [](const NavigationComposedElement& inspector) { return inspector.GetNavigationTitle(); } },
+        { "subTitle", [](const NavigationComposedElement& inspector) { return inspector.GetNavigationSubTitle(); } },
         { "titleMode",
             [](const NavigationComposedElement& inspector) { return inspector.GetNavigationSubTitleMode(); } },
-        { "toolBar",
-            [](const NavigationComposedElement& inspector) { return inspector.GetNavigationToolBar(); } },
+        { "toolBar", [](const NavigationComposedElement& inspector) { return inspector.GetNavigationToolBar(); } },
     };
 
-const std::unordered_map<std::string, std::function<bool(const NavigationComposedElement&)>>
-    CREATE_JSON_BOOL_MAP {
-        { "hideBackButton",
-            [](const NavigationComposedElement& inspector) { return inspector.GetHideNavigationBackButton(); } },
-        { "hideTitleBar",
-            [](const NavigationComposedElement& inspector) { return inspector.GetHideNavigationBar(); } },
-        { "hideToolBar",
-            [](const NavigationComposedElement& inspector) { return inspector.GetNavigationHideToolBar(); } }
-    };
-
-using JsonFuncType = std::function<std::unique_ptr<JsonValue>(const NavigationComposedElement&)>;
-const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_VALUE_MAP {
-    { "menus", [](const NavigationComposedElement& inspector) { return inspector.GetMenus(); } }
+const std::unordered_map<std::string, std::function<bool(const NavigationComposedElement&)>> CREATE_JSON_BOOL_MAP {
+    { "hideBackButton",
+        [](const NavigationComposedElement& inspector) { return inspector.GetHideNavigationBackButton(); } },
+    { "hideTitleBar", [](const NavigationComposedElement& inspector) { return inspector.GetHideNavigationBar(); } },
+    { "hideToolBar", [](const NavigationComposedElement& inspector) { return inspector.GetNavigationHideToolBar(); } }
 };
 
-}
+using JsonFuncType = std::function<std::unique_ptr<JsonValue>(const NavigationComposedElement&)>;
+const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_VALUE_MAP { { "menus",
+    [](const NavigationComposedElement& inspector) { return inspector.GetMenus(); } } };
+
+} // namespace
 
 void NavigationComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("navigationTitle: ").append(GetNavigationTitle()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("navigationSubTitle: ").append(GetNavigationSubTitle()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("navigationSubTitleMode: ").append(GetNavigationSubTitleMode()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("navigationToolBar: ").append(GetNavigationToolBar()));
+    DumpLog::GetInstance().AddDesc(std::string("navigationTitle: ").append(GetNavigationTitle()));
+    DumpLog::GetInstance().AddDesc(std::string("navigationSubTitle: ").append(GetNavigationSubTitle()));
+    DumpLog::GetInstance().AddDesc(std::string("navigationSubTitleMode: ").append(GetNavigationSubTitleMode()));
+    DumpLog::GetInstance().AddDesc(std::string("navigationToolBar: ").append(GetNavigationToolBar()));
     DumpLog::GetInstance().AddDesc(
         std::string("hideNavigationBackButton: ").append(GetHideNavigationBackButton() ? "true" : "false"));
     DumpLog::GetInstance().AddDesc(

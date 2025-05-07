@@ -26,7 +26,6 @@
 
 namespace OHOS::Ace::V2 {
 
-
 using DeepRenderFunc = std::function<RefPtr<Component>()>;
 
 class ACE_EXPORT ListItemComponent : public SoleChildComponent {

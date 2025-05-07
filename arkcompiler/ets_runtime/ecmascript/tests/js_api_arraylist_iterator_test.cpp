@@ -14,12 +14,12 @@
  */
 
 #include "ecmascript/containers/containers_private.h"
-#include "ecmascript/ecma_vm.h"
 #include "ecmascript/ecma_runtime_call_info.h"
-#include "ecmascript/js_tagged_value.h"
+#include "ecmascript/ecma_vm.h"
+#include "ecmascript/global_env.h"
 #include "ecmascript/js_api/js_api_arraylist.h"
 #include "ecmascript/js_api/js_api_arraylist_iterator.h"
-#include "ecmascript/global_env.h"
+#include "ecmascript/js_tagged_value.h"
 #include "ecmascript/object_factory.h"
 #include "ecmascript/tests/ecma_test_common.h"
 
@@ -27,12 +27,11 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace panda::test {
-class JSAPIArrayListIteratorTest :  public BaseTestWithScope<false> {
+class JSAPIArrayListIteratorTest : public BaseTestWithScope<false> {
 protected:
-    JSAPIArrayList *CreateArrayList()
-    {
-        return EcmaContainerCommon::CreateArrayList(thread);
-    }
+  JSAPIArrayList *CreateArrayList() {
+    return EcmaContainerCommon::CreateArrayList(thread);
+  }
 };
 
 /**
@@ -41,49 +40,57 @@ protected:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIArrayListIteratorTest, Next)
-{
-    JSHandle<JSAPIArrayList> arrayList(thread, CreateArrayList());
-    uint32_t elementsNum = 256;
-    for (uint32_t i = 0; i < elementsNum; i++) {
-        JSHandle<JSTaggedValue> value(thread, JSTaggedValue(i));
-        JSAPIArrayList::Add(thread, arrayList, value);
-    }
-    JSHandle<JSAPIArrayListIterator> arrayListIterator(thread, JSAPIArrayList::GetIteratorObj(thread, arrayList));
-    JSHandle<JSTaggedValue> valueStr = thread->GlobalConstants()->GetHandledValueString();
-    uint32_t capacity = JSAPIArrayList::GetCapacity(thread, arrayList);
-    for (uint32_t i = 0; i < capacity; i++) {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(arrayListIterator.GetTaggedValue());
+HWTEST_F_L0(JSAPIArrayListIteratorTest, Next) {
+  JSHandle<JSAPIArrayList> arrayList(thread, CreateArrayList());
+  uint32_t elementsNum = 256;
+  for (uint32_t i = 0; i < elementsNum; i++) {
+    JSHandle<JSTaggedValue> value(thread, JSTaggedValue(i));
+    JSAPIArrayList::Add(thread, arrayList, value);
+  }
+  JSHandle<JSAPIArrayListIterator> arrayListIterator(
+      thread, JSAPIArrayList::GetIteratorObj(thread, arrayList));
+  JSHandle<JSTaggedValue> valueStr =
+      thread->GlobalConstants()->GetHandledValueString();
+  uint32_t capacity = JSAPIArrayList::GetCapacity(thread, arrayList);
+  for (uint32_t i = 0; i < capacity; i++) {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(arrayListIterator.GetTaggedValue());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIArrayListIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIArrayListIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
 
-        JSHandle<JSObject> resultObj(thread, result);
-        if (i < elementsNum) {
-            EXPECT_EQ(arrayListIterator->GetNextIndex(), i + 1U);
-            EXPECT_EQ((JSObject::GetProperty(thread, resultObj, valueStr).GetValue()).GetTaggedValue(),
+    JSHandle<JSObject> resultObj(thread, result);
+    if (i < elementsNum) {
+      EXPECT_EQ(arrayListIterator->GetNextIndex(), i + 1U);
+      EXPECT_EQ((JSObject::GetProperty(thread, resultObj, valueStr).GetValue())
+                    .GetTaggedValue(),
                 JSTaggedValue(i));
-        } else {
-            EXPECT_EQ(arrayListIterator->GetIteratedArrayList(), JSTaggedValue::Undefined());
-            EXPECT_EQ((JSObject::GetProperty(thread, resultObj, valueStr).GetValue()).GetTaggedValue(),
+    } else {
+      EXPECT_EQ(arrayListIterator->GetIteratedArrayList(),
                 JSTaggedValue::Undefined());
-        }
+      EXPECT_EQ((JSObject::GetProperty(thread, resultObj, valueStr).GetValue())
+                    .GetTaggedValue(),
+                JSTaggedValue::Undefined());
     }
+  }
 
-    // test Next exception
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  // test Next exception
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIArrayListIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        EXPECT_EXCEPTION();
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIArrayListIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    EXPECT_EXCEPTION();
+  }
 }
 } // namespace panda::test

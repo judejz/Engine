@@ -16,8 +16,8 @@
 #ifndef HILOG_BASE_H
 #define HILOG_BASE_H
 
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #define SOCKET_FILE_DIR "/dev/unix/socket/"
 #define INPUT_SOCKET_NAME "hilogInput"
@@ -29,18 +29,18 @@
  * header of log message from libhilog to hilogd
  */
 typedef struct __attribute__((__packed__)) {
-    uint16_t len;
-    uint16_t version : 3;
-    uint16_t type : 4; /* APP,CORE,INIT,SEC etc */
-    uint16_t level : 3;
-    uint16_t tagLen : 6; /* include '\0' */
-    uint32_t tv_sec;
-    uint32_t tv_nsec;
-    uint32_t mono_sec;
-    uint32_t pid;
-    uint32_t tid;
-    uint32_t domain;
-    char tag[]; /* shall be end with '\0' */
+  uint16_t len;
+  uint16_t version : 3;
+  uint16_t type : 4; /* APP,CORE,INIT,SEC etc */
+  uint16_t level : 3;
+  uint16_t tagLen : 6; /* include '\0' */
+  uint32_t tv_sec;
+  uint32_t tv_nsec;
+  uint32_t mono_sec;
+  uint32_t pid;
+  uint32_t tid;
+  uint32_t domain;
+  char tag[]; /* shall be end with '\0' */
 } HilogMsg;
 
 #if defined(__GNUC__) && (__GNUC__ >= 4)

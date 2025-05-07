@@ -1461,7 +1461,7 @@ HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest049, TestSize.Level1)
     std::set<std::string> allowDrop = { NODE_TAG };
     frameNode->SetAllowDrop(allowDrop);
 
-     /**
+    /**
      * @tc.steps: step3. call UpdateDragAllowDrop with frameNode and copy.
      * @tc.expected: dragDropManager->summaryMap_.empty() return a true value.
      */
@@ -1985,11 +1985,11 @@ HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest065, TestSize.Level1)
 }
 
 /**
-* @tc.name: DragDropManagerTest066
-* @tc.desc: Test FindDragFrameNodeByPosition and FindTargetDropNode
-* @tc.type: FUNC
-* @tc.author:
-*/
+ * @tc.name: DragDropManagerTest066
+ * @tc.desc: Test FindDragFrameNodeByPosition and FindTargetDropNode
+ * @tc.type: FUNC
+ * @tc.author:
+ */
 HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest066, TestSize.Level1)
 {
     auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
@@ -2017,11 +2017,11 @@ HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest066, TestSize.Level1)
 }
 
 /**
-* @tc.name: DragDropManagerTest067
-* @tc.desc: Test UpdateDragAllowDrop
-* @tc.type: FUNC
-* @tc.author:
-*/
+ * @tc.name: DragDropManagerTest067
+ * @tc.desc: Test UpdateDragAllowDrop
+ * @tc.type: FUNC
+ * @tc.author:
+ */
 HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest067, TestSize.Level1)
 {
     auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
@@ -2045,11 +2045,11 @@ HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest067, TestSize.Level1)
 }
 
 /**
-* @tc.name: DragDropManagerTest068
-* @tc.desc: Test PrintDragFrameNode
-* @tc.type: FUNC
-* @tc.author:
-*/
+ * @tc.name: DragDropManagerTest068
+ * @tc.desc: Test PrintDragFrameNode
+ * @tc.type: FUNC
+ * @tc.author:
+ */
 HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest068, TestSize.Level1)
 {
     /**
@@ -2072,11 +2072,11 @@ HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest068, TestSize.Level1)
 }
 
 /**
-* @tc.name: DragDropManagerTest069
-* @tc.desc: Test PrintGridDragFrameNode
-* @tc.type: FUNC
-* @tc.author:
-*/
+ * @tc.name: DragDropManagerTest069
+ * @tc.desc: Test PrintGridDragFrameNode
+ * @tc.type: FUNC
+ * @tc.author:
+ */
 HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest069, TestSize.Level1)
 {
     /**
@@ -2105,11 +2105,11 @@ HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest069, TestSize.Level1)
 }
 
 /**
-* @tc.name: DragDropManagerTest070
-* @tc.desc: Test TransDragWindowToDragFwk
-* @tc.type: FUNC
-* @tc.author:
-*/
+ * @tc.name: DragDropManagerTest070
+ * @tc.desc: Test TransDragWindowToDragFwk
+ * @tc.type: FUNC
+ * @tc.author:
+ */
 HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest070, TestSize.Level1)
 {
     /**
@@ -2128,11 +2128,11 @@ HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest070, TestSize.Level1)
 }
 
 /**
-* @tc.name: DragDropManagerTest071
-* @tc.desc: Test ReachMoveLimit and isTimeLimited and isDistanceLimited
-* @tc.type: FUNC
-* @tc.author:
-*/
+ * @tc.name: DragDropManagerTest071
+ * @tc.desc: Test ReachMoveLimit and isTimeLimited and isDistanceLimited
+ * @tc.type: FUNC
+ * @tc.author:
+ */
 HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest071, TestSize.Level1)
 {
     /**
@@ -2164,11 +2164,11 @@ HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest071, TestSize.Level1)
 }
 
 /**
-* @tc.name: DragDropManagerTest072
-* @tc.desc: Test ReachMoveLimit and isTimeLimited and isDistanceLimited
-* @tc.type: FUNC
-* @tc.author:
-*/
+ * @tc.name: DragDropManagerTest072
+ * @tc.desc: Test ReachMoveLimit and isTimeLimited and isDistanceLimited
+ * @tc.type: FUNC
+ * @tc.author:
+ */
 HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest072, TestSize.Level1)
 {
     /**
@@ -2194,11 +2194,11 @@ HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest072, TestSize.Level1)
 }
 
 /**
-* @tc.name: DragDropManagerTest073
-* @tc.desc: Test DoDropAction
-* @tc.type: FUNC
-* @tc.author:
-*/
+ * @tc.name: DragDropManagerTest073
+ * @tc.desc: Test DoDropAction
+ * @tc.type: FUNC
+ * @tc.author:
+ */
 HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest073, TestSize.Level1)
 {
     /**
@@ -2219,11 +2219,11 @@ HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest073, TestSize.Level1)
 }
 
 /**
-* @tc.name: DragDropManagerTest074
-* @tc.desc: Test DoDropAction
-* @tc.type: FUNC
-* @tc.author:
-*/
+ * @tc.name: DragDropManagerTest074
+ * @tc.desc: Test DoDropAction
+ * @tc.type: FUNC
+ * @tc.author:
+ */
 HWTEST_F(DragDropManagerTestNgNew, DragDropManagerTest074, TestSize.Level1)
 {
     /**

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "plugin/common/any.h"
+#include "gtest/gtest.h"
 #define private public
 #define protected public
 #define UNIT_TEST 1
@@ -29,42 +29,37 @@ using namespace testing::ext;
 namespace OHOS::Media::Test {
 class BufferPoolTest : public ::testing::Test {
 public:
-    void SetUp() override
-    {
-        pool = std::make_shared<BufferPool<AVBuffer>>(DEFAULT_POOL_SIZE);
-        pool->Init();
-    }
+  void SetUp() override {
+    pool = std::make_shared<BufferPool<AVBuffer>>(DEFAULT_POOL_SIZE);
+    pool->Init();
+  }
 
-    void TearDown() override
-    {
-    }
+  void TearDown() override {}
 
-    std::shared_ptr<BufferPool<AVBuffer>> pool;
+  std::shared_ptr<BufferPool<AVBuffer>> pool;
 };
 
-HWTEST_F(BufferPoolTest, buffer_pool_init_buffer, TestSize.Level1)
-{
-    EXPECT_EQ(DEFAULT_POOL_SIZE, pool->Size());
+HWTEST_F(BufferPoolTest, buffer_pool_init_buffer, TestSize.Level1) {
+  EXPECT_EQ(DEFAULT_POOL_SIZE, pool->Size());
 }
 
-HWTEST_F(BufferPoolTest, buffer_pool_recycle_succ, TestSize.Level1)
-{
-    EXPECT_EQ(DEFAULT_POOL_SIZE, pool->Size());
-    auto buffPtr = pool->AllocateBuffer();
-    EXPECT_EQ(DEFAULT_POOL_SIZE - 1, pool->Size());
-    buffPtr.reset();
-    EXPECT_EQ(DEFAULT_POOL_SIZE, pool->Size());
+HWTEST_F(BufferPoolTest, buffer_pool_recycle_succ, TestSize.Level1) {
+  EXPECT_EQ(DEFAULT_POOL_SIZE, pool->Size());
+  auto buffPtr = pool->AllocateBuffer();
+  EXPECT_EQ(DEFAULT_POOL_SIZE - 1, pool->Size());
+  buffPtr.reset();
+  EXPECT_EQ(DEFAULT_POOL_SIZE, pool->Size());
 }
 
-HWTEST_F(BufferPoolTest, buffer_pool_return_nullptr_after_buffer_exhausted, TestSize.Level1)
-{
-    EXPECT_EQ(DEFAULT_POOL_SIZE, pool->Size());
-    std::vector<std::shared_ptr<AVBuffer>> buffers;
-    buffers.reserve(DEFAULT_POOL_SIZE);
-    for (size_t i = 0; i < DEFAULT_POOL_SIZE; ++i) {
-        buffers.emplace_back(pool->AllocateBuffer());
-    }
-    EXPECT_EQ(true, pool->Empty());
-    EXPECT_EQ(nullptr, pool->AllocateBufferNonBlocking());
+HWTEST_F(BufferPoolTest, buffer_pool_return_nullptr_after_buffer_exhausted,
+         TestSize.Level1) {
+  EXPECT_EQ(DEFAULT_POOL_SIZE, pool->Size());
+  std::vector<std::shared_ptr<AVBuffer>> buffers;
+  buffers.reserve(DEFAULT_POOL_SIZE);
+  for (size_t i = 0; i < DEFAULT_POOL_SIZE; ++i) {
+    buffers.emplace_back(pool->AllocateBuffer());
+  }
+  EXPECT_EQ(true, pool->Empty());
+  EXPECT_EQ(nullptr, pool->AllocateBufferNonBlocking());
 }
-} // namespace
+} // namespace OHOS::Media::Test

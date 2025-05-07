@@ -1103,8 +1103,7 @@ public:
      * @brief web send key event.
      */
     /*--ark web()--*/
-    bool WebSendKeyEvent(int32_t keyCode, int32_t keyAction,
-                         const ArkWebInt32Vector& pressedCodes) override;
+    bool WebSendKeyEvent(int32_t keyCode, int32_t keyAction, const ArkWebInt32Vector& pressedCodes) override;
 
     /**
      * @brief Notify that system configuration changed.
@@ -1112,8 +1111,7 @@ public:
      * @param configuration system configuration.
      */
     /*--ark web()--*/
-    void OnConfigurationUpdated(
-        ArkWebRefPtr<ArkWebSystemConfiguration> configuration) override;
+    void OnConfigurationUpdated(ArkWebRefPtr<ArkWebSystemConfiguration> configuration) override;
 
     /**
      * @brief Enable the ability to block Ads, default disabled.
@@ -1153,8 +1151,7 @@ public:
      * @param callback will convert spanstring to html.
      */
     /*--ark web()--*/
-    void PutSpanstringConvertHtmlCallback(
-        ArkWebRefPtr<ArkWebSpanstringConvertHtmlCallback> callback) override;
+    void PutSpanstringConvertHtmlCallback(ArkWebRefPtr<ArkWebSpanstringConvertHtmlCallback> callback) override;
 
     /**
      * @brief Get Web page snapshot
@@ -1167,18 +1164,14 @@ public:
      * @return ture if succuess request snapshot to renderer.
      */
     /*--ark web()--*/
-    bool WebPageSnapshot(const char* id,
-                         int type,
-                         int width,
-                         int height,
-                         const WebSnapshotCallback callback) override;
+    bool WebPageSnapshot(const char* id, int type, int width, int height, const WebSnapshotCallback callback) override;
 
     /**
      * @brief Set grant file access dirs.
      */
     /*--ark web()--*/
-    void SetPathAllowingUniversalAccess(const ArkWebStringVector& dirs,
-        const ArkWebStringVector& moduleName, ArkWebString& errorPath) override;
+    void SetPathAllowingUniversalAccess(
+        const ArkWebStringVector& dirs, const ArkWebStringVector& moduleName, ArkWebString& errorPath) override;
 
     /**
      * @brief Execute an accessibility action on an accessibility node in the
@@ -1189,8 +1182,7 @@ public:
      * @param actionArguments Data related to the current action.
      */
     /*--ark web()--*/
-    void PerformAction(int64_t accessibility_id, uint32_t action,
-        const ArkWebStringMap& actionArguments) override;
+    void PerformAction(int64_t accessibility_id, uint32_t action, const ArkWebStringMap& actionArguments) override;
 
     /**
      * Scroll to the position.
@@ -1216,11 +1208,8 @@ public:
      * @brief Send mouse wheel event.
      */
     /*--ark web()--*/
-    void WebSendMouseWheelEvent(double x,
-                                double y,
-                                double delta_x,
-                                double delta_y,
-                                const ArkWebInt32Vector& pressedCodes) override;
+    void WebSendMouseWheelEvent(
+        double x, double y, double delta_x, double delta_y, const ArkWebInt32Vector& pressedCodes) override;
 
     /**
      * @brief Send touchpad fling event.
@@ -1232,11 +1221,8 @@ public:
      * @param pressedCodes pressed codes.
      */
     /*--ark web()--*/
-    void WebSendTouchpadFlingEvent(double x,
-                                   double y,
-                                   double vx,
-                                   double vy,
-                                   const ArkWebInt32Vector& pressedCodes) override;
+    void WebSendTouchpadFlingEvent(
+        double x, double y, double vx, double vy, const ArkWebInt32Vector& pressedCodes) override;
 
     /**
      * @brief Set url trust list with error message.
@@ -1313,7 +1299,7 @@ public:
      * @param delta_x horizontal offset.
      * @param delta_y vertical offset.
      * @return false if web is focused.
-    */
+     */
     /*--ark web()--*/
     bool ScrollByWithResult(float delta_x, float delta_y) override;
 
@@ -1329,6 +1315,7 @@ public:
      */
     /*--ark web()--*/
     void SetSurfaceDensity(const double& density) override;
+
 private:
     std::shared_ptr<OHOS::NWeb::NWeb> nweb_nweb_;
 };

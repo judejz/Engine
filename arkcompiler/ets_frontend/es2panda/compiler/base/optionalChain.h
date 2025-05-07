@@ -16,8 +16,8 @@
 #ifndef ES2PANDA_COMPILER_BASE_OPTIONAL_CHAIN_H
 #define ES2PANDA_COMPILER_BASE_OPTIONAL_CHAIN_H
 
-#include <ir/irnode.h>
 #include <ir/expression.h>
+#include <ir/irnode.h>
 
 namespace panda::es2panda::compiler {
 class PandaGen;
@@ -25,21 +25,21 @@ class Label;
 
 class OptionalChain {
 public:
-    explicit OptionalChain(PandaGen *pg, const ir::AstNode *node);
-    ~OptionalChain();
+  explicit OptionalChain(PandaGen *pg, const ir::AstNode *node);
+  ~OptionalChain();
 
-    void CheckNullish(bool optional, compiler::VReg obj);
+  void CheckNullish(bool optional, compiler::VReg obj);
 
-    NO_COPY_SEMANTIC(OptionalChain);
-    NO_MOVE_SEMANTIC(OptionalChain);
+  NO_COPY_SEMANTIC(OptionalChain);
+  NO_MOVE_SEMANTIC(OptionalChain);
 
 private:
-    void InitThisVRegForCallExpression();
+  void InitThisVRegForCallExpression();
 
-    PandaGen *pg_ {};
-    const ir::AstNode *node_ {};
-    Label *label_ {};
-    OptionalChain *prev_ {};
+  PandaGen *pg_{};
+  const ir::AstNode *node_{};
+  Label *label_{};
+  OptionalChain *prev_{};
 };
 } // namespace panda::es2panda::compiler
 

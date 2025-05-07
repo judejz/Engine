@@ -30,34 +30,36 @@ using PtJson = panda::ecmascript::tooling::PtJson;
 using Result = panda::ecmascript::tooling::Result;
 class WatchManager {
 public:
-    explicit WatchManager(uint32_t sessionId);
-    ~WatchManager() = default;
+  explicit WatchManager(uint32_t sessionId);
+  ~WatchManager() = default;
 
-    void SendRequestWatch(const int32_t &watchInfoIndex, const std::string &callFrameId);
-    void GetPropertiesCommand(const int32_t &watchInfoIndex, const std::string &objectId);
-    void RequestWatchInfo(const std::unique_ptr<PtJson> &json);
-    void AddWatchInfo(const std::string& watchInfo);
+  void SendRequestWatch(const int32_t &watchInfoIndex,
+                        const std::string &callFrameId);
+  void GetPropertiesCommand(const int32_t &watchInfoIndex,
+                            const std::string &objectId);
+  void RequestWatchInfo(const std::unique_ptr<PtJson> &json);
+  void AddWatchInfo(const std::string &watchInfo);
 
-    bool GetDebugState();
-    void DebugFalseState();
-    void DebugTrueState();
-    bool HandleWatchResult(const std::unique_ptr<PtJson> &json, int32_t id);
-    bool ShowWatchResult(const std::unique_ptr<PtJson> &result, int32_t id);
-    void OutputWatchResult(const std::unique_ptr<PtJson> &watchResult);
-    bool ShowWatchResult2(const int &id, const std::unique_ptr<PtJson> &result);
-    std::string GetCallFrameId();
-    int GetWatchInfoSize();
-    void SetWatchInfoMap(const int &id, const int &index);
+  bool GetDebugState();
+  void DebugFalseState();
+  void DebugTrueState();
+  bool HandleWatchResult(const std::unique_ptr<PtJson> &json, int32_t id);
+  bool ShowWatchResult(const std::unique_ptr<PtJson> &result, int32_t id);
+  void OutputWatchResult(const std::unique_ptr<PtJson> &watchResult);
+  bool ShowWatchResult2(const int &id, const std::unique_ptr<PtJson> &result);
+  std::string GetCallFrameId();
+  int GetWatchInfoSize();
+  void SetWatchInfoMap(const int &id, const int &index);
 
 private:
-    [[maybe_unused]] int32_t sessionId_;
-    std::vector<std::string> watchInfoList_;
-    std::unordered_map<int, int> watchInfoMap_;
-    bool IsDebug_ = false;
-    std::string callFrameId_;
-    RuntimeClient runtimeClient_;
-    int inputRowFlag_ = 0;
-    bool isShowWatchInfo_ = true;
+  [[maybe_unused]] int32_t sessionId_;
+  std::vector<std::string> watchInfoList_;
+  std::unordered_map<int, int> watchInfoMap_;
+  bool IsDebug_ = false;
+  std::string callFrameId_;
+  RuntimeClient runtimeClient_;
+  int inputRowFlag_ = 0;
+  bool isShowWatchInfo_ = true;
 };
-} // OHOS::ArkCompiler::Toolchain
+} // namespace OHOS::ArkCompiler::Toolchain
 #endif

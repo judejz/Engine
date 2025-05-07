@@ -128,8 +128,8 @@ private:
 
     static napi_value StoreWebArchive(napi_env env, napi_callback_info info);
 
-    static napi_value StoreWebArchiveInternal(napi_env env, napi_callback_info info,
-        const std::string &baseName, bool autoName);
+    static napi_value StoreWebArchiveInternal(
+        napi_env env, napi_callback_info info, const std::string& baseName, bool autoName);
 
     static napi_value CreateWebMessagePorts(napi_env env, napi_callback_info info);
 
@@ -174,13 +174,13 @@ private:
 
     static napi_value RunJS(napi_env env, napi_callback_info info, bool extention);
 
-    static napi_value RunJavaScriptInternal(napi_env env, napi_callback_info info,
-        const std::string &script, bool extention);
+    static napi_value RunJavaScriptInternal(
+        napi_env env, napi_callback_info info, const std::string& script, bool extention);
 
     static ErrCode ConstructFlowbuf(napi_env env, napi_value argv, int& fd, size_t& scriptLength);
 
-    static napi_value RunJSBackToOriginal(napi_env env, napi_callback_info info,
-        bool extention, napi_value argv, napi_value result);
+    static napi_value RunJSBackToOriginal(
+        napi_env env, napi_callback_info info, bool extention, napi_value argv, napi_value result);
 
     static napi_value RunJavaScriptInternalExt(napi_env env, napi_callback_info info, bool extention);
 
@@ -261,26 +261,19 @@ private:
 
     static napi_value ClearWebSchemeHandler(napi_env env, napi_callback_info info);
 
-    static napi_value SetServiceWorkerWebSchemeHandler(
-        napi_env env, napi_callback_info info);
+    static napi_value SetServiceWorkerWebSchemeHandler(napi_env env, napi_callback_info info);
 
-    static napi_value ClearServiceWorkerWebSchemeHandler(
-        napi_env env, napi_callback_info info);
+    static napi_value ClearServiceWorkerWebSchemeHandler(napi_env env, napi_callback_info info);
 
-    static napi_value EnableIntelligentTrackingPrevention(
-        napi_env env, napi_callback_info info);
+    static napi_value EnableIntelligentTrackingPrevention(napi_env env, napi_callback_info info);
 
-    static napi_value IsIntelligentTrackingPreventionEnabled(
-        napi_env env, napi_callback_info info);
+    static napi_value IsIntelligentTrackingPreventionEnabled(napi_env env, napi_callback_info info);
 
-    static napi_value AddIntelligentTrackingPreventionBypassingList(
-        napi_env env, napi_callback_info info);
+    static napi_value AddIntelligentTrackingPreventionBypassingList(napi_env env, napi_callback_info info);
 
-    static napi_value RemoveIntelligentTrackingPreventionBypassingList(
-        napi_env env, napi_callback_info info);
+    static napi_value RemoveIntelligentTrackingPreventionBypassingList(napi_env env, napi_callback_info info);
 
-    static napi_value ClearIntelligentTrackingPreventionBypassingList(
-        napi_env env, napi_callback_info info);
+    static napi_value ClearIntelligentTrackingPreventionBypassingList(napi_env env, napi_callback_info info);
 
     static napi_value GetLastJavascriptProxyCallingFrameUrl(napi_env env, napi_callback_info info);
 
@@ -318,13 +311,9 @@ private:
 
     static napi_value InjectOfflineResources(napi_env env, napi_callback_info info);
 
-    static void AddResourcesToMemoryCache(napi_env env,
-                                          napi_callback_info info,
-                                          napi_value& resourcesList);
+    static void AddResourcesToMemoryCache(napi_env env, napi_callback_info info, napi_value& resourcesList);
 
-    static void AddResourceItemToMemoryCache(napi_env env,
-                                             napi_callback_info info,
-                                             OfflineResourceValue resourceValue);
+    static void AddResourceItemToMemoryCache(napi_env env, napi_callback_info info, OfflineResourceValue resourceValue);
 
     static napi_value SetHostIP(napi_env env, napi_callback_info info);
 
@@ -371,7 +360,7 @@ private:
     napi_env env_;
     napi_ref callback_;
     bool extention_;
-    static void UvWebMessageOnReceiveValueCallback(uv_work_t *work, int status);
+    static void UvWebMessageOnReceiveValueCallback(uv_work_t* work, int status);
 };
 
 class NapiWebMessageExt {

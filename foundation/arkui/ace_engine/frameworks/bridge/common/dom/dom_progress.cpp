@@ -23,7 +23,6 @@
 
 namespace OHOS::Ace::Framework {
 
-
 bool IsGradient(const std::string& value)
 {
     auto gradientJson = JsonUtil::ParseJsonString(value);
@@ -139,9 +138,7 @@ bool DOMProgress::SetSpecializedStyle(const std::pair<std::string, std::string>&
                 progress.backgroundColor_.second = true;
             } },
         { DOM_PROGRESS_BUBBLE_RADIUS,
-            [](const std::string& val, DOMProgress& progress) {
-                progress.diameter_ = progress.ParseDimension(val);
-            } },
+            [](const std::string& val, DOMProgress& progress) { progress.diameter_ = progress.ParseDimension(val); } },
         { DOM_CENTER_X,
             [](const std::string& val, DOMProgress& progress) {
                 progress.centerX_.first = StringToDouble(val);

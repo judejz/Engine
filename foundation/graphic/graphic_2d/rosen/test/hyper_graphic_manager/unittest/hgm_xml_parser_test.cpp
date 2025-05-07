@@ -48,11 +48,14 @@ HWTEST_F(HgmXmlParserTest, LoadConfiguration, Function | SmallTest | Level1)
 {
     std::unique_ptr<XMLParser> parser = std::make_unique<XMLParser>();
 
-    PART("CaseDescription") {
-        STEP("1. get an xml parser") {
+    PART("CaseDescription")
+    {
+        STEP("1. get an xml parser")
+        {
             STEP_ASSERT_NE(parser, nullptr);
         }
-        STEP("2. check the result of configuration") {
+        STEP("2. check the result of configuration")
+        {
             int32_t load = parser->LoadConfiguration(CONFIG);
             STEP_ASSERT_GE(load, 0);
         }

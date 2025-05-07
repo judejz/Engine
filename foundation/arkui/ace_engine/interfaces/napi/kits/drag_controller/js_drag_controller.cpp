@@ -27,6 +27,7 @@
 #include "node_api.h"
 
 #if defined(ENABLE_DRAG_FRAMEWORK) && defined(PIXEL_MAP_SUPPORTED)
+#include "drag_preview.h"
 #include "jsnapi.h"
 #include "pixel_map.h"
 #include "pixel_map_napi.h"
@@ -46,9 +47,8 @@
 #include "core/components/common/layout/grid_system_manager.h"
 #include "core/components_ng/manager/drag_drop/drag_drop_func_wrapper.h"
 #include "core/event/ace_events.h"
-#include "frameworks/bridge/common/utils/engine_helper.h"
 #include "frameworks/base/json/json_util.h"
-#include "drag_preview.h"
+#include "frameworks/bridge/common/utils/engine_helper.h"
 #endif
 namespace OHOS::Ace::Napi {
 class DragAction;
@@ -107,7 +107,7 @@ struct DragControllerAsyncCtx {
     DragState dragState = DragState::PENDING;
     DimensionOffset touchPoint = DimensionOffset(0.0_vp, 0.0_vp);
     bool hasTouchPoint = false;
-    DragAction *dragAction = nullptr;
+    DragAction* dragAction = nullptr;
     NG::DragPreviewOption dragPreviewOption;
     ~DragControllerAsyncCtx();
 };
@@ -118,7 +118,7 @@ void OnComplete(DragControllerAsyncCtx* asyncCtx);
 bool GetPixelMapByCustom(DragControllerAsyncCtx* asyncCtx);
 bool GetPixelMapArrayByCustom(DragControllerAsyncCtx* asyncCtx, napi_value customBuilder, int arrayLength);
 ParameterType getParameterType(DragControllerAsyncCtx* asyncCtx);
-void SetMouseDragMonitorState(DragControllerAsyncCtx *asyncCtx, bool state);
+void SetMouseDragMonitorState(DragControllerAsyncCtx* asyncCtx, bool state);
 
 class DragAction {
 public:
@@ -348,7 +348,7 @@ private:
         return dragAction;
     }
 
-    void StartDragInternal(DragControllerAsyncCtx *dragCtx)
+    void StartDragInternal(DragControllerAsyncCtx* dragCtx)
     {
         CHECK_NULL_VOID(dragCtx);
         ParameterType parameterType = getParameterType(dragCtx);
@@ -357,7 +357,7 @@ private:
             OnMultipleComplete(dragCtx);
         } else if (parameterType == ParameterType::MIX) {
             int32_t arrayLenth = static_cast<int32_t>(dragCtx->customBuilderList.size());
-            for (auto customBuilderValue: dragCtx->customBuilderList) {
+            for (auto customBuilderValue : dragCtx->customBuilderList) {
                 napi_value cb = nullptr;
                 napi_get_reference_value(dragCtx->env, customBuilderValue, &cb);
                 GetPixelMapArrayByCustom(dragCtx, cb, arrayLenth);
@@ -506,8 +506,7 @@ void GetCallBackDataForJs(DragControllerAsyncCtx* asyncCtx, const DragNotifyMsg&
     napi_get_named_property(asyncCtx->env, globalObj, "DragEvent", &customDragEvent);
     napi_status status = napi_new_instance(asyncCtx->env, customDragEvent, 0, nullptr, &eventNapi);
     if (status != napi_ok) {
-        TAG_LOGE(AceLogTag::ACE_DRAG,
-            "create new instance dragEvent failed, return value is %{public}d", status);
+        TAG_LOGE(AceLogTag::ACE_DRAG, "create new instance dragEvent failed, return value is %{public}d", status);
         napi_close_handle_scope(asyncCtx->env, scope);
         return;
     }
@@ -543,7 +542,7 @@ void GetCallBackDataForJs(DragControllerAsyncCtx* asyncCtx, const DragNotifyMsg&
     napi_close_handle_scope(asyncCtx->env, scope);
 }
 
-void SetMouseDragMonitorState(DragControllerAsyncCtx *asyncCtx, bool state)
+void SetMouseDragMonitorState(DragControllerAsyncCtx* asyncCtx, bool state)
 {
     if (asyncCtx->sourceType != SOURCE_TYPE_MOUSE) {
         return;
@@ -557,8 +556,7 @@ void SetMouseDragMonitorState(DragControllerAsyncCtx *asyncCtx, bool state)
     TAG_LOGI(AceLogTag::ACE_DRAG, "Set mouse drag monitor state %{public}d success", state);
 }
 
-void HandleSuccess(DragControllerAsyncCtx* asyncCtx, const DragNotifyMsg& dragNotifyMsg,
-    const DragStatus dragStatus)
+void HandleSuccess(DragControllerAsyncCtx* asyncCtx, const DragNotifyMsg& dragNotifyMsg, const DragStatus dragStatus)
 {
     TAG_LOGI(AceLogTag::ACE_DRAG, "drag notify message result is %{public}d.", dragNotifyMsg.result);
     CHECK_NULL_VOID(asyncCtx);
@@ -654,12 +652,11 @@ void HandleOnDragStart(DragControllerAsyncCtx* asyncCtx)
         TaskExecutor::TaskType::UI, "ArkUIDragHandleDragEventStart", PriorityType::VIP);
 }
 
-void GetShadowInfoArray(DragControllerAsyncCtx* asyncCtx,
-    std::vector<Msdp::DeviceStatus::ShadowInfo>& shadowInfos)
+void GetShadowInfoArray(DragControllerAsyncCtx* asyncCtx, std::vector<Msdp::DeviceStatus::ShadowInfo>& shadowInfos)
 {
     std::set<Media::PixelMap*> scaledPixelMaps;
     auto minScaleWidth = NG::DragDropFuncWrapper::GetScaleWidth(asyncCtx->instanceId);
-    for (const auto& pixelMap: asyncCtx->pixelMapList) {
+    for (const auto& pixelMap : asyncCtx->pixelMapList) {
         double scale = 1.0;
         if (!scaledPixelMaps.count(pixelMap.get())) {
             if (pixelMap->GetWidth() > minScaleWidth && asyncCtx->dragPreviewOption.isScaleEnabled) {
@@ -677,7 +674,7 @@ void GetShadowInfoArray(DragControllerAsyncCtx* asyncCtx,
             x = -width * PIXELMAP_WIDTH_RATE;
             y = -height * PIXELMAP_HEIGHT_RATE;
         }
-        Msdp::DeviceStatus::ShadowInfo shadowInfo { pixelMap, -x, -y  };
+        Msdp::DeviceStatus::ShadowInfo shadowInfo { pixelMap, -x, -y };
         shadowInfos.push_back(shadowInfo);
     }
 }
@@ -750,8 +747,8 @@ void EnvelopedDragData(DragControllerAsyncCtx* asyncCtx, std::optional<Msdp::Dev
     arkExtraInfoJson->Put("dip_scale", asyncCtx->dipScale);
     NG::DragDropFuncWrapper::UpdateExtraInfo(arkExtraInfoJson, asyncCtx->dragPreviewOption);
     dragData = { shadowInfos, {}, udKey, asyncCtx->extraParams, arkExtraInfoJson->ToString(), asyncCtx->sourceType,
-        recordSize, pointerId, asyncCtx->globalX, asyncCtx->globalY,
-        asyncCtx->displayId, windowId, true, false, summary };
+        recordSize, pointerId, asyncCtx->globalX, asyncCtx->globalY, asyncCtx->displayId, windowId, true, false,
+        summary };
 }
 
 void StartDragService(DragControllerAsyncCtx* asyncCtx)
@@ -765,13 +762,12 @@ void StartDragService(DragControllerAsyncCtx* asyncCtx)
         napi_close_handle_scope(asyncCtx->env, scope);
         return;
     }
-    OnDragCallback callback = [asyncCtx](const DragNotifyMsg& dragNotifyMsg) {
-        HandleDragEnd(asyncCtx, dragNotifyMsg);
-    };
+    OnDragCallback callback = [asyncCtx](
+                                  const DragNotifyMsg& dragNotifyMsg) { HandleDragEnd(asyncCtx, dragNotifyMsg); };
     NG::DragDropFuncWrapper::SetDraggingPointerAndPressedState(asyncCtx->pointerId, asyncCtx->instanceId);
     NG::DragDropFuncWrapper::SetExtraInfo(asyncCtx->instanceId, asyncCtx->extraParams);
-    int32_t ret = Msdp::DeviceStatus::InteractionManager::GetInstance()->StartDrag(dragData.value(),
-        std::make_shared<OHOS::Ace::StartDragListenerImpl>(callback));
+    int32_t ret = Msdp::DeviceStatus::InteractionManager::GetInstance()->StartDrag(
+        dragData.value(), std::make_shared<OHOS::Ace::StartDragListenerImpl>(callback));
     if (ret != 0) {
         napi_handle_scope scope = nullptr;
         napi_open_handle_scope(asyncCtx->env, &scope);
@@ -914,8 +910,8 @@ void OnComplete(DragControllerAsyncCtx* asyncCtx)
                 HandleSuccess(asyncCtx, dragNotifyMsg, DragStatus::ENDED);
             };
             NG::DragDropFuncWrapper::SetDraggingPointerAndPressedState(asyncCtx->pointerId, asyncCtx->instanceId);
-            int32_t ret = Msdp::DeviceStatus::InteractionManager::GetInstance()->StartDrag(dragData,
-                std::make_shared<OHOS::Ace::StartDragListenerImpl>(callback));
+            int32_t ret = Msdp::DeviceStatus::InteractionManager::GetInstance()->StartDrag(
+                dragData, std::make_shared<OHOS::Ace::StartDragListenerImpl>(callback));
             if (ret != 0) {
                 napi_handle_scope scope = nullptr;
                 napi_open_handle_scope(asyncCtx->env, &scope);
@@ -1023,7 +1019,7 @@ bool GetPixelMapByCustom(DragControllerAsyncCtx* asyncCtx)
         return false;
     }
     auto callback = [asyncCtx](std::shared_ptr<Media::PixelMap> pixelMap, int32_t errCode,
-        std::function<void()> finishCallback) {
+                        std::function<void()> finishCallback) {
         CHECK_NULL_VOID(asyncCtx);
         auto container = AceEngine::Get().GetContainer(asyncCtx->instanceId);
         CHECK_NULL_VOID(container);
@@ -1061,8 +1057,8 @@ bool GetPixelMapArrayByCustom(DragControllerAsyncCtx* asyncCtx, napi_value custo
         napi_close_escapable_handle_scope(asyncCtx->env, scope);
         return false;
     }
-    auto callback = [asyncCtx, arrayLength](
-        std::shared_ptr<Media::PixelMap> pixelMap, int32_t errCode, std::function<void()> finishCallback) {
+    auto callback = [asyncCtx, arrayLength](std::shared_ptr<Media::PixelMap> pixelMap, int32_t errCode,
+                        std::function<void()> finishCallback) {
         CHECK_NULL_VOID(asyncCtx);
         auto container = AceEngine::Get().GetContainer(asyncCtx->instanceId);
         CHECK_NULL_VOID(container);
@@ -1190,7 +1186,7 @@ bool ParseDragParam(DragControllerAsyncCtx* asyncCtx, std::string& errMsg)
         errMsg = "The type of first parameter is incorrect.";
         return false;
     }
-    
+
     bool isArray = false;
     napi_is_array(asyncCtx->env, asyncCtx->argv[0], &isArray);
     if (isArray) {
@@ -1224,33 +1220,30 @@ bool ApplyPreviewOptionsFromModifier(
         return false;
     }
 
-    auto applyOnNodeSync =
-        [modifierObj, globalFunc, asyncCtx](WeakPtr<NG::FrameNode> frameNode) {
-            // convert nodeptr to js value
-            auto nodePtr = frameNode.Upgrade();
-            const size_t size = 64; // fake size for gc
-            napi_value nodeJsValue = nullptr;
-            napi_create_external_with_size(
-                asyncCtx->env, static_cast<void*>(AceType::RawPtr(nodePtr)),
-                [](napi_env env, void* data, void* hint) {}, static_cast<void*>(AceType::RawPtr(nodePtr)),
-                &nodeJsValue, size);
-            if (nodeJsValue == nullptr) {
-                return;
-            }
-            // apply modifier
-            napi_value ret;
-            napi_value params[2];
-            params[0] = modifierObj;
-            params[1] = nodeJsValue;
-            napi_call_function(asyncCtx->env, nullptr, globalFunc, 2, params, &ret);
-        };
+    auto applyOnNodeSync = [modifierObj, globalFunc, asyncCtx](WeakPtr<NG::FrameNode> frameNode) {
+        // convert nodeptr to js value
+        auto nodePtr = frameNode.Upgrade();
+        const size_t size = 64; // fake size for gc
+        napi_value nodeJsValue = nullptr;
+        napi_create_external_with_size(
+            asyncCtx->env, static_cast<void*>(AceType::RawPtr(nodePtr)), [](napi_env env, void* data, void* hint) {},
+            static_cast<void*>(AceType::RawPtr(nodePtr)), &nodeJsValue, size);
+        if (nodeJsValue == nullptr) {
+            return;
+        }
+        // apply modifier
+        napi_value ret;
+        napi_value params[2];
+        params[0] = modifierObj;
+        params[1] = nodeJsValue;
+        napi_call_function(asyncCtx->env, nullptr, globalFunc, 2, params, &ret);
+    };
 
     NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
     return true;
 }
 
-bool GetNamedPropertyModifier(
-    DragControllerAsyncCtx* asyncCtx, napi_value previewOptionsNApi, std::string& errMsg)
+bool GetNamedPropertyModifier(DragControllerAsyncCtx* asyncCtx, napi_value previewOptionsNApi, std::string& errMsg)
 {
     napi_value modifierObj = nullptr;
     napi_get_named_property(asyncCtx->env, previewOptionsNApi, "modifier", &modifierObj);
@@ -1261,8 +1254,7 @@ bool GetNamedPropertyModifier(
     return true;
 }
 
-bool SetDragPreviewOptionMode(DragControllerAsyncCtx* asyncCtx, napi_value& modeNApi,
-    std::string& errMsg, bool& isAuto)
+bool SetDragPreviewOptionMode(DragControllerAsyncCtx* asyncCtx, napi_value& modeNApi, std::string& errMsg, bool& isAuto)
 {
     napi_valuetype valueType = napi_undefined;
     napi_typeof(asyncCtx->env, modeNApi, &valueType);
@@ -1336,8 +1328,7 @@ void GetCurrentDipScale(DragControllerAsyncCtx* asyncCtx)
     asyncCtx->dipScale = pipeline->GetDipScale();
 }
 
-bool ParsePreviewOptions(
-    DragControllerAsyncCtx* asyncCtx, napi_valuetype& valueType, std::string& errMsg)
+bool ParsePreviewOptions(DragControllerAsyncCtx* asyncCtx, napi_valuetype& valueType, std::string& errMsg)
 {
     CHECK_NULL_RETURN(asyncCtx, false);
     napi_handle_scope scope = nullptr;
@@ -1496,7 +1487,7 @@ ParameterType getParameterType(DragControllerAsyncCtx* asyncCtx)
     }
 }
 
-bool ConfirmCurPointerEventInfo(DragControllerAsyncCtx *asyncCtx, const RefPtr<Container>& container)
+bool ConfirmCurPointerEventInfo(DragControllerAsyncCtx* asyncCtx, const RefPtr<Container>& container)
 {
     CHECK_NULL_RETURN(asyncCtx, false);
     CHECK_NULL_RETURN(container, false);
@@ -1520,8 +1511,7 @@ bool ConfirmCurPointerEventInfo(DragControllerAsyncCtx *asyncCtx, const RefPtr<C
                     napi_open_handle_scope(asyncCtx->env, &scope);
                     HandleFail(asyncCtx, ERROR_CODE_INTERNAL_ERROR, "drag state error, stop drag.");
                     napi_close_handle_scope(asyncCtx->env, scope);
-                    TAG_LOGI(AceLogTag::ACE_DRAG,
-                        "drag state is reject, stop drag, windowId is %{public}d.", windowId);
+                    TAG_LOGI(AceLogTag::ACE_DRAG, "drag state is reject, stop drag, windowId is %{public}d.", windowId);
                     Msdp::DeviceStatus::DragDropResult dropResult { Msdp::DeviceStatus::DragResult::DRAG_CANCEL, false,
                         windowId, Msdp::DeviceStatus::DragBehavior::UNKNOWN };
                     Msdp::DeviceStatus::InteractionManager::GetInstance()->StopDrag(dropResult);
@@ -1531,9 +1521,8 @@ bool ConfirmCurPointerEventInfo(DragControllerAsyncCtx *asyncCtx, const RefPtr<C
         }
     };
     int32_t sourceTool = -1;
-    bool getPointSuccess = container->GetCurPointerEventInfo(
-        asyncCtx->pointerId, asyncCtx->globalX, asyncCtx->globalY, asyncCtx->sourceType,
-        sourceTool, std::move(stopDragCallback));
+    bool getPointSuccess = container->GetCurPointerEventInfo(asyncCtx->pointerId, asyncCtx->globalX, asyncCtx->globalY,
+        asyncCtx->sourceType, sourceTool, std::move(stopDragCallback));
     if (asyncCtx->sourceType == SOURCE_TYPE_MOUSE) {
         asyncCtx->pointerId = MOUSE_POINTER_ID;
     } else if (asyncCtx->sourceType == SOURCE_TYPE_TOUCH && sourceTool == SOURCE_TOOL_PEN) {
@@ -1750,7 +1739,7 @@ static napi_value DragControllerExport(napi_env env, napi_value exports)
         DECLARE_NAPI_PROPERTY("DragPreview", classDragPreview),
     };
     NAPI_CALL(env, napi_define_properties(
-        env, exports, sizeof(dragControllerDesc) / sizeof(dragControllerDesc[0]), dragControllerDesc));
+                       env, exports, sizeof(dragControllerDesc) / sizeof(dragControllerDesc[0]), dragControllerDesc));
     return exports;
 }
 

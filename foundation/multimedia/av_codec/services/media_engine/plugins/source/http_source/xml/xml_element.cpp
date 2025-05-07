@@ -19,110 +19,96 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-XmlElement::XmlElement(xmlNodePtr xmlNode)
-{
-    xmlNodePtr_ = xmlNode;
-}
+XmlElement::XmlElement(xmlNodePtr xmlNode) { xmlNodePtr_ = xmlNode; }
 
-std::shared_ptr<XmlElement> XmlElement::GetParent()
-{
-    if (xmlNodePtr_ != nullptr) {
-        xmlNodePtr parent = xmlNodePtr_->parent;
-        if (parent != nullptr) {
-            return std::make_shared<XmlElement>(parent);
-        }
+std::shared_ptr<XmlElement> XmlElement::GetParent() {
+  if (xmlNodePtr_ != nullptr) {
+    xmlNodePtr parent = xmlNodePtr_->parent;
+    if (parent != nullptr) {
+      return std::make_shared<XmlElement>(parent);
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-std::shared_ptr<XmlElement> XmlElement::GetChild()
-{
-    if (xmlNodePtr_ != nullptr) {
-        xmlNodePtr children = xmlNodePtr_->children;
-        if (children != nullptr) {
-            return std::make_shared<XmlElement>(children);
-        }
+std::shared_ptr<XmlElement> XmlElement::GetChild() {
+  if (xmlNodePtr_ != nullptr) {
+    xmlNodePtr children = xmlNodePtr_->children;
+    if (children != nullptr) {
+      return std::make_shared<XmlElement>(children);
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-std::shared_ptr<XmlElement> XmlElement::GetSiblingPrev()
-{
-    if (xmlNodePtr_ != nullptr) {
-        xmlNodePtr prev = xmlNodePtr_->prev;
-        if (prev != nullptr) {
-            return std::make_shared<XmlElement>(prev);
-        }
+std::shared_ptr<XmlElement> XmlElement::GetSiblingPrev() {
+  if (xmlNodePtr_ != nullptr) {
+    xmlNodePtr prev = xmlNodePtr_->prev;
+    if (prev != nullptr) {
+      return std::make_shared<XmlElement>(prev);
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-std::shared_ptr<XmlElement> XmlElement::GetSiblingNext()
-{
-    if (xmlNodePtr_ != nullptr) {
-        xmlNodePtr next = xmlNodePtr_->next;
-        if (next != nullptr) {
-            return std::make_shared<XmlElement>(next);
-        }
+std::shared_ptr<XmlElement> XmlElement::GetSiblingNext() {
+  if (xmlNodePtr_ != nullptr) {
+    xmlNodePtr next = xmlNodePtr_->next;
+    if (next != nullptr) {
+      return std::make_shared<XmlElement>(next);
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-std::shared_ptr<XmlElement> XmlElement::GetLast()
-{
-    if (xmlNodePtr_ != nullptr) {
-        xmlNodePtr last = xmlNodePtr_->last;
-        if (last != nullptr) {
-            return std::make_shared<XmlElement>(last);
-        }
+std::shared_ptr<XmlElement> XmlElement::GetLast() {
+  if (xmlNodePtr_ != nullptr) {
+    xmlNodePtr last = xmlNodePtr_->last;
+    if (last != nullptr) {
+      return std::make_shared<XmlElement>(last);
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-xmlNodePtr XmlElement::GetXmlNode()
-{
-    return xmlNodePtr_;
-}
+xmlNodePtr XmlElement::GetXmlNode() { return xmlNodePtr_; }
 
-std::string XmlElement::GetName()
-{
-    if (xmlNodePtr_ != nullptr) {
-        const xmlChar *name = xmlNodePtr_->name;
-        if (name != nullptr) {
-            std::string nameValue(reinterpret_cast<const char *>(name));
-            return nameValue;
-        }
+std::string XmlElement::GetName() {
+  if (xmlNodePtr_ != nullptr) {
+    const xmlChar *name = xmlNodePtr_->name;
+    if (name != nullptr) {
+      std::string nameValue(reinterpret_cast<const char *>(name));
+      return nameValue;
     }
-    return "";
+  }
+  return "";
 }
 
-std::string XmlElement::GetText()
-{
-    if (xmlNodePtr_ != nullptr) {
-        xmlChar *content = xmlNodeGetContent(xmlNodePtr_);
-        if (content != nullptr) {
-            std::string contentValue(reinterpret_cast<char *>(content));
-            return contentValue;
-        }
+std::string XmlElement::GetText() {
+  if (xmlNodePtr_ != nullptr) {
+    xmlChar *content = xmlNodeGetContent(xmlNodePtr_);
+    if (content != nullptr) {
+      std::string contentValue(reinterpret_cast<char *>(content));
+      return contentValue;
     }
-    return "";
+  }
+  return "";
 }
 
-std::string XmlElement::GetAttribute(const std::string &attrName)
-{
-    if (xmlNodePtr_ != nullptr && !attrName.empty()) {
-        if (xmlHasProp(xmlNodePtr_, BAD_CAST attrName.c_str())) {
-            xmlChar *attr = xmlGetProp(xmlNodePtr_, BAD_CAST attrName.c_str());
-            if (attr != nullptr) {
-                std::string attrValue(reinterpret_cast<char *>(attr));
-                xmlFree(attr);
-                return attrValue;
-            }
-        }
+std::string XmlElement::GetAttribute(const std::string &attrName) {
+  if (xmlNodePtr_ != nullptr && !attrName.empty()) {
+    if (xmlHasProp(xmlNodePtr_, BAD_CAST attrName.c_str())) {
+      xmlChar *attr = xmlGetProp(xmlNodePtr_, BAD_CAST attrName.c_str());
+      if (attr != nullptr) {
+        std::string attrValue(reinterpret_cast<char *>(attr));
+        xmlFree(attr);
+        return attrValue;
+      }
     }
-    return "";
+  }
+  return "";
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

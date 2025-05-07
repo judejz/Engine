@@ -18,90 +18,87 @@
 #include "compiler/base/condition.h"
 #include "compiler/core/pandagen.h"
 #include "ir/astDump.h"
-#include "ir/statements/blockStatement.h"
 #include "ir/expression.h"
+#include "ir/statements/blockStatement.h"
 #include "typescript/checker.h"
 
 namespace panda::es2panda::ir {
 
-void IfStatement::Iterate(const NodeTraverser &cb) const
-{
-    cb(test_);
-    cb(consequent_);
+void IfStatement::Iterate(const NodeTraverser &cb) const {
+  cb(test_);
+  cb(consequent_);
 
-    if (alternate_) {
-        cb(alternate_);
-    }
+  if (alternate_) {
+    cb(alternate_);
+  }
 }
 
-void IfStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "IfStatement"},
-                 {"test", test_},
-                 {"consequent", consequent_},
-                 {"alternate", AstDumper::Nullable(alternate_)}});
+void IfStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "IfStatement"},
+               {"test", test_},
+               {"consequent", consequent_},
+               {"alternate", AstDumper::Nullable(alternate_)}});
 }
 
-void IfStatement::Compile(compiler::PandaGen *pg) const
-{
-    auto *consequentEnd = pg->AllocLabel();
-    compiler::Label *statementEnd = consequentEnd;
+void IfStatement::Compile(compiler::PandaGen *pg) const {
+  auto *consequentEnd = pg->AllocLabel();
+  compiler::Label *statementEnd = consequentEnd;
 
-    compiler::Condition::Compile(pg, test_, consequentEnd);
-    consequent_->Compile(pg);
+  compiler::Condition::Compile(pg, test_, consequentEnd);
+  consequent_->Compile(pg);
 
-    if (alternate_) {
-        statementEnd = pg->AllocLabel();
-        pg->Branch(pg->Insns().back()->Node(), statementEnd);
+  if (alternate_) {
+    statementEnd = pg->AllocLabel();
+    pg->Branch(pg->Insns().back()->Node(), statementEnd);
 
-        pg->SetLabel(this, consequentEnd);
-        alternate_->Compile(pg);
-    }
+    pg->SetLabel(this, consequentEnd);
+    alternate_->Compile(pg);
+  }
 
-    pg->SetLabel(this, statementEnd);
+  pg->SetLabel(this, statementEnd);
 }
 
-checker::Type *IfStatement::Check(checker::Checker *checker) const
-{
-    checker::Type *testType = test_->Check(checker);
-    checker->CheckTruthinessOfType(testType, Start());
-    checker->CheckTestingKnownTruthyCallableOrAwaitableType(test_, testType, consequent_);
+checker::Type *IfStatement::Check(checker::Checker *checker) const {
+  checker::Type *testType = test_->Check(checker);
+  checker->CheckTruthinessOfType(testType, Start());
+  checker->CheckTestingKnownTruthyCallableOrAwaitableType(test_, testType,
+                                                          consequent_);
 
-    consequent_->Check(checker);
+  consequent_->Check(checker);
 
-    if (alternate_) {
-        alternate_->Check(checker);
-    }
+  if (alternate_) {
+    alternate_->Check(checker);
+  }
 
-    return nullptr;
+  return nullptr;
 }
 
-void IfStatement::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder)
-{
-    test_ = std::get<ir::AstNode *>(cb(test_))->AsExpression();
-    consequent_ = UpdateIfStatementChildStatement(cb, binder, consequent_);
+void IfStatement::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) {
+  test_ = std::get<ir::AstNode *>(cb(test_))->AsExpression();
+  consequent_ = UpdateIfStatementChildStatement(cb, binder, consequent_);
 
-    if (alternate_) {
-        alternate_ = UpdateIfStatementChildStatement(cb, binder, alternate_);
-    }
+  if (alternate_) {
+    alternate_ = UpdateIfStatementChildStatement(cb, binder, alternate_);
+  }
 }
 
-Statement *IfStatement::UpdateIfStatementChildStatement(const NodeUpdater &cb,
-                                                        const binder::Binder *binder,
-                                                        Statement *statement) const
-{
-    auto newStatement = cb(statement);
-    if (std::holds_alternative<ir::AstNode *>(newStatement)) {
-        return std::get<ir::AstNode *>(newStatement)->AsStatement();
-    }
+Statement *
+IfStatement::UpdateIfStatementChildStatement(const NodeUpdater &cb,
+                                             const binder::Binder *binder,
+                                             Statement *statement) const {
+  auto newStatement = cb(statement);
+  if (std::holds_alternative<ir::AstNode *>(newStatement)) {
+    return std::get<ir::AstNode *>(newStatement)->AsStatement();
+  }
 
-    ASSERT(std::holds_alternative<std::vector<ir::AstNode *>>(newStatement));
-    ArenaVector<ir::Statement *> statements(binder->Allocator()->Adapter());
-    auto newStatements = std::get<std::vector<ir::AstNode *>>(newStatement);
-    for (auto *it : newStatements) {
-        statements.push_back(it->AsStatement());
-    }
-    return binder->Allocator()->New<ir::BlockStatement>(nullptr, std::move(statements));
+  ASSERT(std::holds_alternative<std::vector<ir::AstNode *>>(newStatement));
+  ArenaVector<ir::Statement *> statements(binder->Allocator()->Adapter());
+  auto newStatements = std::get<std::vector<ir::AstNode *>>(newStatement);
+  for (auto *it : newStatements) {
+    statements.push_back(it->AsStatement());
+  }
+  return binder->Allocator()->New<ir::BlockStatement>(nullptr,
+                                                      std::move(statements));
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

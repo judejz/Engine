@@ -45,11 +45,14 @@ void FrameCollectorTest::TearDown() {}
  */
 HWTEST_F(FrameCollectorTest, Singleton, Function | SmallTest | Level4)
 {
-    PART("CaseDescription") {
-        STEP("1. call GetInstance twice") {
-            auto &instance1 = FrameCollector::GetInstance();
-            auto &instance2 = FrameCollector::GetInstance();
-            STEP("2. check instance should be same") {
+    PART("CaseDescription")
+    {
+        STEP("1. call GetInstance twice")
+        {
+            auto& instance1 = FrameCollector::GetInstance();
+            auto& instance2 = FrameCollector::GetInstance();
+            STEP("2. check instance should be same")
+            {
                 STEP_ASSERT_EQ(&instance1, &instance2);
             }
         }
@@ -66,17 +69,21 @@ HWTEST_F(FrameCollectorTest, Singleton, Function | SmallTest | Level4)
  */
 HWTEST_F(FrameCollectorTest, Enable, Function | SmallTest | Level2)
 {
-    PART("CaseDescription") {
+    PART("CaseDescription")
+    {
         bool e = false;
-        STEP("1. save IsEnabled as e") {
+        STEP("1. save IsEnabled as e")
+        {
             e = FrameCollector::GetInstance().IsEnabled();
         }
 
-        STEP("2. SetEnabled !e") {
+        STEP("2. SetEnabled !e")
+        {
             FrameCollector::GetInstance().SetEnabled(!e);
         }
 
-        STEP("3. save IsEnabled as e") {
+        STEP("3. save IsEnabled as e")
+        {
             STEP_ASSERT_EQ(FrameCollector::GetInstance().IsEnabled(), !e);
         }
     }
@@ -98,21 +105,26 @@ HWTEST_F(FrameCollectorTest, Enable, Function | SmallTest | Level2)
  */
 HWTEST_F(FrameCollectorTest, MarkFrameEvent, Function | MediumTest | Level2)
 {
-    auto &collector = FrameCollector::GetInstance();
-    PART("EnvConditions") {
-        STEP("Enable and ClearEvents FrameCollector") {
+    auto& collector = FrameCollector::GetInstance();
+    PART("EnvConditions")
+    {
+        STEP("Enable and ClearEvents FrameCollector")
+        {
             collector.SetEnabled(true);
             collector.ClearEvents();
         }
     }
 
-    PART("CaseDescription") {
-        STEP("1. check queue size 0") {
+    PART("CaseDescription")
+    {
+        STEP("1. check queue size 0")
+        {
             STEP_ASSERT_EQ(collector.LockGetFrameQueue().GetSize(), 0);
             collector.UnlockFrameQueue();
         }
 
-        STEP("2. mark UIMarks") {
+        STEP("2. mark UIMarks")
+        {
             collector.MarkFrameEvent(FrameEventType::UploadStart);
             collector.MarkFrameEvent(FrameEventType::UploadEnd);
             collector.MarkFrameEvent(FrameEventType::AnimateStart);
@@ -123,34 +135,41 @@ HWTEST_F(FrameCollectorTest, MarkFrameEvent, Function | MediumTest | Level2)
             collector.MarkFrameEvent(FrameEventType::DrawEnd);
         }
 
-        STEP("3. check queue size 0") {
+        STEP("3. check queue size 0")
+        {
             STEP_ASSERT_EQ(collector.LockGetFrameQueue().GetSize(), 0);
             collector.UnlockFrameQueue();
         }
 
-        STEP("4. mark WaitVsyncStart") {
+        STEP("4. mark WaitVsyncStart")
+        {
             collector.MarkFrameEvent(FrameEventType::WaitVsyncStart);
         }
 
-        STEP("5. check queue size 1") {
+        STEP("5. check queue size 1")
+        {
             STEP_ASSERT_EQ(collector.LockGetFrameQueue().GetSize(), 1);
             collector.UnlockFrameQueue();
         }
 
-        STEP("6. mark WaitVsyncStart") {
+        STEP("6. mark WaitVsyncStart")
+        {
             collector.MarkFrameEvent(FrameEventType::WaitVsyncStart);
         }
 
-        STEP("7. check queue size 2") {
+        STEP("7. check queue size 2")
+        {
             STEP_ASSERT_EQ(collector.LockGetFrameQueue().GetSize(), 2);
             collector.UnlockFrameQueue();
         }
 
-        STEP("8. clear events") {
+        STEP("8. clear events")
+        {
             collector.ClearEvents();
         }
 
-        STEP("9. check queue size 0") {
+        STEP("9. check queue size 0")
+        {
             STEP_ASSERT_EQ(collector.LockGetFrameQueue().GetSize(), 0);
             collector.UnlockFrameQueue();
         }

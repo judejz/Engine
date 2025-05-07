@@ -605,8 +605,8 @@ void IndexerModelNG::SetOnSelected(FrameNode* frameNode, std::function<void(cons
     eventHub->SetOnSelected(std::move(onSelect));
 }
 
-void IndexerModelNG::SetOnRequestPopupData(FrameNode* frameNode,
-    std::function<std::vector<std::string>(const int32_t selected)>&& RequestPopupData)
+void IndexerModelNG::SetOnRequestPopupData(
+    FrameNode* frameNode, std::function<std::vector<std::string>(const int32_t selected)>&& RequestPopupData)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<IndexerEventHub>();
@@ -614,8 +614,8 @@ void IndexerModelNG::SetOnRequestPopupData(FrameNode* frameNode,
     eventHub->SetOnRequestPopupData(std::move(RequestPopupData));
 }
 
-void IndexerModelNG::SetOnPopupSelected(FrameNode* frameNode,
-    std::function<void(const int32_t selected)>&& onPopupSelected)
+void IndexerModelNG::SetOnPopupSelected(
+    FrameNode* frameNode, std::function<void(const int32_t selected)>&& onPopupSelected)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<IndexerEventHub>();
@@ -631,8 +631,8 @@ void IndexerModelNG::SetChangeEvent(FrameNode* frameNode, std::function<void(con
     eventHub->SetChangeEvent(std::move(changeEvent));
 }
 
-void IndexerModelNG::SetCreatChangeEvent(FrameNode* frameNode,
-    std::function<void(const int32_t selected)>&& changeEvent)
+void IndexerModelNG::SetCreatChangeEvent(
+    FrameNode* frameNode, std::function<void(const int32_t selected)>&& changeEvent)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<IndexerEventHub>();

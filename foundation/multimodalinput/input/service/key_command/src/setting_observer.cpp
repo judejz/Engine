@@ -20,26 +20,16 @@ namespace MMI {
 SettingObserver::SettingObserver() = default;
 SettingObserver::~SettingObserver() = default;
 
-void SettingObserver::OnChange()
-{
-    if (update_) {
-        update_(key_);
-    }
+void SettingObserver::OnChange() {
+  if (update_) {
+    update_(key_);
+  }
 }
 
-void SettingObserver::SetKey(const std::string& key)
-{
-    key_ = key;
-}
+void SettingObserver::SetKey(const std::string &key) { key_ = key; }
 
-const std::string& SettingObserver::GetKey()
-{
-    return key_;
-}
+const std::string &SettingObserver::GetKey() { return key_; }
 
-void SettingObserver::SetUpdateFunc(UpdateFunc& func)
-{
-    update_ = func;
-}
-}
+void SettingObserver::SetUpdateFunc(UpdateFunc &func) { update_ = func; }
+} // namespace MMI
 } // namespace OHOS

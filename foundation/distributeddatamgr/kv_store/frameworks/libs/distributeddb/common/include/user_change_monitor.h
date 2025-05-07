@@ -25,33 +25,35 @@
 namespace DistributedDB {
 class UserChangeMonitor final {
 public:
-    UserChangeMonitor();
-    ~UserChangeMonitor();
+  UserChangeMonitor();
+  ~UserChangeMonitor();
 
-    DISABLE_COPY_ASSIGN_MOVE(UserChangeMonitor);
+  DISABLE_COPY_ASSIGN_MOVE(UserChangeMonitor);
 
-    // Start the UserChangeMonitor
-    int Start();
+  // Start the UserChangeMonitor
+  int Start();
 
-    // Stop the UserChangeMonitor
-    void Stop();
+  // Stop the UserChangeMonitor
+  void Stop();
 
-    // Register a user changed lister, it will be callback when user changed.
-    NotificationChain::Listener *RegisterUserChangedListener(const UserChangedAction &action, EventType event,
-        int &errCode);
+  // Register a user changed lister, it will be callback when user changed.
+  NotificationChain::Listener *
+  RegisterUserChangedListener(const UserChangedAction &action, EventType event,
+                              int &errCode);
 
-    // Notify USER_CHANGE_EVENT.
-    void NotifyUserChanged() const;
-    static constexpr EventType USER_ACTIVE_EVENT = 3;
-    static constexpr EventType USER_NON_ACTIVE_EVENT = 4;
-    static constexpr EventType USER_ACTIVE_TO_NON_ACTIVE_EVENT = 5;
+  // Notify USER_CHANGE_EVENT.
+  void NotifyUserChanged() const;
+  static constexpr EventType USER_ACTIVE_EVENT = 3;
+  static constexpr EventType USER_NON_ACTIVE_EVENT = 4;
+  static constexpr EventType USER_ACTIVE_TO_NON_ACTIVE_EVENT = 5;
+
 private:
-    // prepare notifier chain
-    int PrepareNotifierChain();
+  // prepare notifier chain
+  int PrepareNotifierChain();
 
-    mutable std::shared_mutex userChangeMonitorLock_;
-    NotificationChain *userNotifier_;
-    bool isStarted_ = false;
+  mutable std::shared_mutex userChangeMonitorLock_;
+  NotificationChain *userNotifier_;
+  bool isStarted_ = false;
 };
 } // namespace DistributedDB
 

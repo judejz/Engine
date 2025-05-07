@@ -17,6 +17,7 @@
 #include <hilog/log.h>
 #include <memory>
 #include <unistd.h>
+
 #include "platform/common/rs_event_detector.h"
 
 using namespace testing;

@@ -18,9 +18,10 @@
 
 #include <memory>
 #include <string>
+
 #include "hilog_wrapper.h"
-#include "native_engine/native_reference.h"
 #include "js_runtime_utils.h"
+#include "native_engine/native_reference.h"
 
 namespace OHOS {
 namespace AbilityDelegatorJs {
@@ -32,7 +33,7 @@ public:
      * @param abilityName Indicates the specified ability name for monitoring the lifecycle state changes
      * of the ability.
      */
-    explicit JSAbilityMonitor(const std::string &abilityName);
+    explicit JSAbilityMonitor(const std::string& abilityName);
 
     /**
      * A constructor used to create a JSAbilityMonitor instance with the input parameter passed.
@@ -43,7 +44,7 @@ public:
      * @param moduleName Indicates the specified module name for monitoring the lifecycle state changes
      * of the ability.
      */
-    explicit JSAbilityMonitor(const std::string &abilityName, const std::string &moduleName);
+    explicit JSAbilityMonitor(const std::string& abilityName, const std::string& moduleName);
 
     /**
      * Default deconstructor used to deconstruct.
@@ -56,7 +57,7 @@ public:
      *
      * @param abilityObj Indicates the ability object.
      */
-    void OnAbilityCreate(const std::weak_ptr<NativeReference> &abilityObj);
+    void OnAbilityCreate(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when ability is in foreground.
@@ -64,7 +65,7 @@ public:
      *
      * @param abilityObj Indicates the ability object.
      */
-    void OnAbilityForeground(const std::weak_ptr<NativeReference> &abilityObj);
+    void OnAbilityForeground(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when ability is in background.
@@ -72,7 +73,7 @@ public:
      *
      * @param abilityObj Indicates the ability object.
      */
-    void OnAbilityBackground(const std::weak_ptr<NativeReference> &abilityObj);
+    void OnAbilityBackground(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when ability is stopped.
@@ -80,7 +81,7 @@ public:
      *
      * @param abilityObj Indicates the ability object.
      */
-    void OnAbilityDestroy(const std::weak_ptr<NativeReference> &abilityObj);
+    void OnAbilityDestroy(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when window stage is created.
@@ -88,7 +89,7 @@ public:
      *
      * @param abilityObj Indicates the ability object.
      */
-    void OnWindowStageCreate(const std::weak_ptr<NativeReference> &abilityObj);
+    void OnWindowStageCreate(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when window stage is restored.
@@ -96,7 +97,7 @@ public:
      *
      * @param abilityObj Indicates the ability object.
      */
-    void OnWindowStageRestore(const std::weak_ptr<NativeReference> &abilityObj);
+    void OnWindowStageRestore(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when window stage is destroyed.
@@ -104,7 +105,7 @@ public:
      *
      * @param abilityObj Indicates the ability object.
      */
-    void OnWindowStageDestroy(const std::weak_ptr<NativeReference> &abilityObj);
+    void OnWindowStageDestroy(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Sets the js object.
@@ -128,14 +129,14 @@ public:
      *
      * @return the saved js object.
      */
-    std::unique_ptr<NativeReference> &GetJsAbilityMonitor()
+    std::unique_ptr<NativeReference>& GetJsAbilityMonitor()
     {
         return jsAbilityMonitor_;
     }
 
 private:
-    napi_value CallLifecycleCBFunction(const std::string &functionName,
-        const std::weak_ptr<NativeReference> &abilityObj);
+    napi_value CallLifecycleCBFunction(
+        const std::string& functionName, const std::weak_ptr<NativeReference>& abilityObj);
 
 private:
     std::string abilityName_ = "";
@@ -143,6 +144,6 @@ private:
     napi_env env_ = nullptr;
     std::unique_ptr<NativeReference> jsAbilityMonitor_ = nullptr;
 };
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_JS_ABILITY_MONITOR_H
+} // namespace AbilityDelegatorJs
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_JS_ABILITY_MONITOR_H

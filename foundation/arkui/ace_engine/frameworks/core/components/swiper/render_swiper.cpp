@@ -206,8 +206,8 @@ void RenderSwiper::Update(const RefPtr<Component>& component)
     animationFinishEvent_ = AceAsyncEvent<void()>::Create(swiper->GetAnimationFinishEventId(), context_);
     animationStartEvent_ = AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
         swiper->GetAnimationStartEventId(), context_);
-    animationEndEvent_ = AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-        swiper->GetAnimationEndEventId(), context_);
+    animationEndEvent_ =
+        AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(swiper->GetAnimationEndEventId(), context_);
     rotationEvent_ = AceAsyncEvent<void(const std::string&)>::Create(swiper->GetRotationEventId(), context_);
     auto clickId = swiper->GetClickEventId();
     catchMode_ = true;
@@ -215,12 +215,12 @@ void RenderSwiper::Update(const RefPtr<Component>& component)
         catchMode_ = clickId.GetCatchMode();
     }
     clickEvent_ = AceAsyncEvent<void(const std::shared_ptr<ClickInfo>&)>::Create(clickId, context_);
-    remoteMessageEvent_ = AceAsyncEvent<void(const std::shared_ptr<ClickInfo>&)>::Create(
-        swiper->GetRemoteMessageEventId(), context_);
+    remoteMessageEvent_ =
+        AceAsyncEvent<void(const std::shared_ptr<ClickInfo>&)>::Create(swiper->GetRemoteMessageEventId(), context_);
     RegisterChangeEndListener(COMPONENT_CHANGE_END_LISTENER_KEY, swiper->GetChangeEndListener());
     auto lazyComponent = swiper->GetLazyForEachComponent();
-    if (swiper && swiper_ && (*swiper == *swiper_) &&
-        currentIndex_ == static_cast<int32_t>(swiper->GetIndex()) && lazyComponent) {
+    if (swiper && swiper_ && (*swiper == *swiper_) && currentIndex_ == static_cast<int32_t>(swiper->GetIndex()) &&
+        lazyComponent) {
         LOGI("swiper not changed");
         swiper_ = swiper;
         return;
@@ -395,10 +395,9 @@ void RenderSwiper::PerformLayout()
                               ? (needReverse_ ? swiperWidth_ + halfSpace : -swiperWidth_ - halfSpace)
                               : -swiperHeight_;
     } else {
-        prevItemOffset_ = axis_ == Axis::HORIZONTAL
-                              ? (needReverse_ ? swiperWidth_ - prevMargin_ - nextMargin_
-                                              : -swiperWidth_ + prevMargin_ + nextMargin_)
-                              : -swiperHeight_ + prevMargin_ + nextMargin_;
+        prevItemOffset_ = axis_ == Axis::HORIZONTAL ? (needReverse_ ? swiperWidth_ - prevMargin_ - nextMargin_
+                                                                    : -swiperWidth_ + prevMargin_ + nextMargin_)
+                                                    : -swiperHeight_ + prevMargin_ + nextMargin_;
     }
     nextItemOffset_ = -prevItemOffset_;
     auto childPosition = NearZero(nextItemOffset_) ? nextItemOffset_ : std::fmod(scrollOffset_, nextItemOffset_);
@@ -809,10 +808,10 @@ void RenderSwiper::HandleClick(const ClickInfo& clickInfo)
     Rect itemRect;
     if (axis_ == Axis::HORIZONTAL) {
         int currentIndex = needReverse_ ? (itemCount_ - currentIndex_ - 1) : currentIndex_;
-        offset = indicatorRect_.GetOffset() + Offset(
-            swiperIndicatorData_.indicatorItemData[currentIndex].position.GetX(), 0);
-        size = Size(swiperIndicatorData_.indicatorItemData[currentIndex].width,
-            swiperIndicatorData_.indicatorPaintData.height);
+        offset = indicatorRect_.GetOffset() +
+                 Offset(swiperIndicatorData_.indicatorItemData[currentIndex].position.GetX(), 0);
+        size = Size(
+            swiperIndicatorData_.indicatorItemData[currentIndex].width, swiperIndicatorData_.indicatorPaintData.height);
         itemRect = Rect(offset, size);
         if (clickPoint.GetX() < itemRect.GetOffset().GetX()) {
             if (needReverse_) {
@@ -828,8 +827,8 @@ void RenderSwiper::HandleClick(const ClickInfo& clickInfo)
             }
         }
     } else {
-        offset = indicatorRect_.GetOffset() + Offset(0,
-            swiperIndicatorData_.indicatorItemData[currentIndex_].position.GetY());
+        offset = indicatorRect_.GetOffset() +
+                 Offset(0, swiperIndicatorData_.indicatorItemData[currentIndex_].position.GetY());
         size = Size(swiperIndicatorData_.indicatorPaintData.width,
             swiperIndicatorData_.indicatorItemData[currentIndex_].height);
         itemRect = Rect(offset, size);
@@ -901,11 +900,11 @@ void RenderSwiper::HandleDragUpdate(const DragUpdateInfo& info)
     JankFrameReport::GetInstance().RecordFrameUpdate();
     if (touchContentType_ == TouchContentType::TOUCH_CONTENT || rotationStatus_ == RotationStatus::ROTATION_UPDATE) {
         EdgeEffect edgeEffect = swiper_->GetEdgeEffect();
-        if (edgeEffect == EdgeEffect::SPRING && (!loop_) && currentIndex_ == targetIndex_
-            && (currentIndex_ == 0 || currentIndex_ == itemCount_ - 1)) {
+        if (edgeEffect == EdgeEffect::SPRING && (!loop_) && currentIndex_ == targetIndex_ &&
+            (currentIndex_ == 0 || currentIndex_ == itemCount_ - 1)) {
             dragOffset_ += info.GetMainDelta();
-            double friction = CalculateFriction(std::abs(dragOffset_)
-                / (axis_ == Axis::VERTICAL ? swiperHeight_ : swiperWidth_));
+            double friction =
+                CalculateFriction(std::abs(dragOffset_) / (axis_ == Axis::VERTICAL ? swiperHeight_ : swiperWidth_));
             UpdateScrollPosition(friction * info.GetMainDelta());
         } else {
             UpdateScrollPosition(info.GetMainDelta());
@@ -923,21 +922,29 @@ bool RenderSwiper::SpringItems(const DragEndInfo& info)
             double minLeading = 0.0;
             double maxTrainling = 0.0;
             if (axis_ == Axis::VERTICAL) {
-                minLeading = needReverse_ ? 0.0 : (GreatNotEqual(scrollOffset_, 0.0) ?
-                    (swiperHeight_ - std::abs(prevItemOffset_)) : -(swiperHeight_ - std::abs(prevItemOffset_)));
-                maxTrainling = needReverse_ ? (GreatNotEqual(scrollOffset_, 0.0) ?
-                    -(swiperHeight_ - std::abs(prevItemOffset_)) : (swiperHeight_ - std::abs(prevItemOffset_))) : 0.0;
+                minLeading = needReverse_
+                                 ? 0.0
+                                 : (GreatNotEqual(scrollOffset_, 0.0) ? (swiperHeight_ - std::abs(prevItemOffset_))
+                                                                      : -(swiperHeight_ - std::abs(prevItemOffset_)));
+                maxTrainling = needReverse_
+                                   ? (GreatNotEqual(scrollOffset_, 0.0) ? -(swiperHeight_ - std::abs(prevItemOffset_))
+                                                                        : (swiperHeight_ - std::abs(prevItemOffset_)))
+                                   : 0.0;
             } else {
-                minLeading = needReverse_ ? 0.0 : (GreatNotEqual(scrollOffset_, 0.0) ?
-                    (swiperWidth_ - std::abs(prevItemOffset_)) : -(swiperWidth_ - std::abs(prevItemOffset_)));
-                maxTrainling = needReverse_ ? (GreatNotEqual(scrollOffset_, 0.0) ?
-                    -(swiperWidth_ - std::abs(prevItemOffset_)) : (swiperWidth_ - std::abs(prevItemOffset_))) : 0.0;
+                minLeading = needReverse_
+                                 ? 0.0
+                                 : (GreatNotEqual(scrollOffset_, 0.0) ? (swiperWidth_ - std::abs(prevItemOffset_))
+                                                                      : -(swiperWidth_ - std::abs(prevItemOffset_)));
+                maxTrainling = needReverse_
+                                   ? (GreatNotEqual(scrollOffset_, 0.0) ? -(swiperWidth_ - std::abs(prevItemOffset_))
+                                                                        : (swiperWidth_ - std::abs(prevItemOffset_)))
+                                   : 0.0;
             }
-            double friction = CalculateFriction(std::abs(dragOffset_) /
-                 (axis_ == Axis::VERTICAL ? swiperHeight_ : swiperWidth_));
+            double friction =
+                CalculateFriction(std::abs(dragOffset_) / (axis_ == Axis::VERTICAL ? swiperHeight_ : swiperWidth_));
             StartSpringMotion(scrollOffset_, info.GetMainVelocity() * friction,
-                GreatNotEqual(scrollOffset_, 0.0) ?
-                ExtentPair(std::abs(minLeading), maxTrainling) : ExtentPair(0.0, 0.0),
+                GreatNotEqual(scrollOffset_, 0.0) ? ExtentPair(std::abs(minLeading), maxTrainling)
+                                                  : ExtentPair(0.0, 0.0),
                 ExtentPair(std::abs(minLeading), maxTrainling));
             return true;
         }
@@ -1008,8 +1015,8 @@ void RenderSwiper::HandleDragEnd(const DragEndInfo& info)
     MoveItems(info.GetMainVelocity());
 }
 
-void RenderSwiper::StartSpringMotion(double mainPosition, double mainVelocity,
-    const ExtentPair& extent, const ExtentPair& initExtent)
+void RenderSwiper::StartSpringMotion(
+    double mainPosition, double mainVelocity, const ExtentPair& extent, const ExtentPair& initExtent)
 {
     if (!springController_) {
         return;
@@ -1019,14 +1026,14 @@ void RenderSwiper::StartSpringMotion(double mainPosition, double mainVelocity,
     constexpr double SPRING_SCROLL_STIFFNESS = 100.0;
     constexpr double SPRING_SCROLL_DAMPING = 15.55635;
     const RefPtr<SpringProperty> DEFAULT_OVER_SPRING_PROPERTY =
-    AceType::MakeRefPtr<SpringProperty>(SPRING_SCROLL_MASS, SPRING_SCROLL_STIFFNESS, SPRING_SCROLL_DAMPING);
+        AceType::MakeRefPtr<SpringProperty>(SPRING_SCROLL_MASS, SPRING_SCROLL_STIFFNESS, SPRING_SCROLL_DAMPING);
 
     if (isAnimationAlreadyAdded_ && controller_) {
         controller_->RemoveInterpolator(translate_);
         isAnimationAlreadyAdded_ = false;
     }
-    scrollMotion_ = AceType::MakeRefPtr<ScrollMotion>(mainPosition, mainVelocity, extent,
-        initExtent, DEFAULT_OVER_SPRING_PROPERTY);
+    scrollMotion_ =
+        AceType::MakeRefPtr<ScrollMotion>(mainPosition, mainVelocity, extent, initExtent, DEFAULT_OVER_SPRING_PROPERTY);
     scrollMotion_->AddListener([weakScroll = AceType::WeakClaim(this)](double position) {
         auto swiper = weakScroll.Upgrade();
         if (swiper) {
@@ -1124,7 +1131,8 @@ void RenderSwiper::MoveItems(double dragVelocity)
     }
     needRestore_ = needRestore;
     LOGI("translate animation, currentIndex: %{public}d, fromIndex: %{public}d, toIndex: %{public}d, \
-        start: %{public}f, end: %{public}f", currentIndex_, fromIndex, toIndex, start, end);
+        start: %{public}f, end: %{public}f",
+        currentIndex_, fromIndex, toIndex, start, end);
     translate_ = AceType::MakeRefPtr<CurveAnimation<double>>(start, end, curve_);
     auto weak = AceType::WeakClaim(this);
     translate_->AddListener(Animation<double>::ValueCallback([weak, fromIndex, toIndex, start, end](double value) {
@@ -1319,10 +1327,9 @@ void RenderSwiper::AddSwipeToOpacityListener(int32_t fromIndex, int32_t toIndex)
 
 void RenderSwiper::AddSwipeToIndicatorListener(int32_t fromIndex, int32_t toIndex)
 {
-    indicatorAnimation_ = AceType::MakeRefPtr<CurveAnimation<double>>(
-        CUR_START_TRANSLATE_TIME, CUR_END_TRANSLATE_TIME, curve_);
-    indicatorAnimation_->AddListener(
-        [weak = AceType::WeakClaim(this), fromIndex, toIndex](const double value) {
+    indicatorAnimation_ =
+        AceType::MakeRefPtr<CurveAnimation<double>>(CUR_START_TRANSLATE_TIME, CUR_END_TRANSLATE_TIME, curve_);
+    indicatorAnimation_->AddListener([weak = AceType::WeakClaim(this), fromIndex, toIndex](const double value) {
         auto swiper = weak.Upgrade();
         if (swiper) {
             swiper->UpdateIndicatorOffset(fromIndex, toIndex, value);
@@ -1640,8 +1647,8 @@ void RenderSwiper::UpdateScrollPosition(double dragDelta)
     }
 
     if (std::fabs(newDragOffset) >= std::fabs(nextItemOffset_)) {
-        scrollOffset_ = (newDragOffset >= nextItemOffset_) ? newDragOffset - nextItemOffset_
-                                                           : newDragOffset - prevItemOffset_;
+        scrollOffset_ =
+            (newDragOffset >= nextItemOffset_) ? newDragOffset - nextItemOffset_ : newDragOffset - prevItemOffset_;
         LoadLazyItems((currentIndex_ + 1) % itemCount_ == toIndex);
         outItemIndex_ = currentIndex_;
         currentIndex_ = toIndex;
@@ -1960,17 +1967,16 @@ void RenderSwiper::InitDigitalIndicator(SwiperIndicatorData& indicatorData)
 {
     auto textBoxComponent = AceType::MakeRefPtr<BoxComponent>();
     double padding = NormalizeToPx(INDICATOR_DIGITAL_PADDING);
-    Edge margin = (axis_ == Axis::HORIZONTAL) ?
-                  Edge(padding, 0, padding, 0, DimensionUnit::PX) :
-                  Edge(0, padding, 0, padding, DimensionUnit::PX);
+    Edge margin = (axis_ == Axis::HORIZONTAL) ? Edge(padding, 0, padding, 0, DimensionUnit::PX)
+                                              : Edge(0, padding, 0, padding, DimensionUnit::PX);
     textBoxComponent->SetPadding(margin);
     indicatorData.textBoxRender = AceType::DynamicCast<RenderBox>(textBoxComponent->CreateRenderNode());
     indicatorData.textBoxRender->Attach(GetContext());
 
     // add flex
     FlexDirection direction = axis_ == Axis::HORIZONTAL ? FlexDirection::ROW : FlexDirection::COLUMN;
-    indicatorData.flexComponent = AceType::MakeRefPtr<FlexComponent>(direction,
-        FlexAlign::FLEX_END, FlexAlign::CENTER, std::list<RefPtr<Component>>());
+    indicatorData.flexComponent = AceType::MakeRefPtr<FlexComponent>(
+        direction, FlexAlign::FLEX_END, FlexAlign::CENTER, std::list<RefPtr<Component>>());
     indicatorData.flexComponent->SetMainAxisSize(MainAxisSize::MIN);
     indicatorData.flexRender = AceType::DynamicCast<RenderFlex>(indicatorData.flexComponent->CreateRenderNode());
     indicatorData.textBoxRender->AddChild(indicatorData.flexRender);
@@ -1979,15 +1985,15 @@ void RenderSwiper::InitDigitalIndicator(SwiperIndicatorData& indicatorData)
 
     // add text
     indicatorData.textComponentPrev = AceType::MakeRefPtr<TextComponent>("");
-    indicatorData.textRenderPrev = AceType::DynamicCast<RenderText>(
-        indicatorData.textComponentPrev->CreateRenderNode());
+    indicatorData.textRenderPrev =
+        AceType::DynamicCast<RenderText>(indicatorData.textComponentPrev->CreateRenderNode());
     indicatorData.flexRender->AddChild(indicatorData.textRenderPrev);
     indicatorData.textRenderPrev->Attach(GetContext());
     indicatorData.textRenderPrev->Update(indicatorData.textComponentPrev);
 
     indicatorData.textComponentNext = AceType::MakeRefPtr<TextComponent>("");
-    indicatorData.textRenderNext = AceType::DynamicCast<RenderText>(
-        indicatorData.textComponentNext->CreateRenderNode());
+    indicatorData.textRenderNext =
+        AceType::DynamicCast<RenderText>(indicatorData.textComponentNext->CreateRenderNode());
     indicatorData.flexRender->AddChild(indicatorData.textRenderNext);
     indicatorData.textRenderNext->Attach(GetContext());
     indicatorData.textRenderNext->Update(indicatorData.textComponentNext);
@@ -2014,7 +2020,7 @@ void RenderSwiper::LayoutDigitalIndicator(SwiperIndicatorData& indicatorData)
 
     // update text next
     std::string indicatorTextNext = (axis_ == Axis::HORIZONTAL) ? std::string("/").append(std::to_string(itemCount_))
-        : std::string("/\n").append(std::to_string(itemCount_));
+                                                                : std::string("/\n").append(std::to_string(itemCount_));
     textStyle.SetTextColor(normalTextColor);
     indicatorData.textComponentNext->SetTextStyle(textStyle);
     indicatorData.textComponentNext->SetData(indicatorTextNext);
@@ -2091,8 +2097,8 @@ void RenderSwiper::UpdateIndicatorPosition(SwiperIndicatorData& indicatorData)
     }
     indicatorPosition_ = position;
     indicatorData.indicatorPaintData.position = position;
-    indicatorData.indicatorPaintData.center = position + Offset(indicatorData.indicatorPaintData.width / 2,
-        indicatorData.indicatorPaintData.height / 2);
+    indicatorData.indicatorPaintData.center =
+        position + Offset(indicatorData.indicatorPaintData.width / 2, indicatorData.indicatorPaintData.height / 2);
 }
 
 void RenderSwiper::UpdateIndicatorItem(SwiperIndicatorData& indicatorData)
@@ -2100,13 +2106,14 @@ void RenderSwiper::UpdateIndicatorItem(SwiperIndicatorData& indicatorData)
     // horizontal line of indicator zone is stable
     double hotZoneCenterPadding = hotZoneRealSize_ / 2.0;
     if (indicatorData.isHovered || indicatorData.isPressed) {
-        indicatorData.startEndPadding = NormalizeToPx(indicator_->GetStartEndPadding() +
-            (indicator_->GetPressPadding() - indicator_->GetStartEndPadding()) * zoomValue_);
+        indicatorData.startEndPadding =
+            NormalizeToPx(indicator_->GetStartEndPadding() +
+                          (indicator_->GetPressPadding() - indicator_->GetStartEndPadding()) * zoomValue_);
     } else {
         indicatorData.startEndPadding = NormalizeToPx(indicator_->GetStartEndPadding());
     }
-    Offset startCenterOffset = axis_ == Axis::HORIZONTAL ? Offset(indicatorData.startEndPadding, hotZoneCenterPadding) :
-        Offset(hotZoneCenterPadding, indicatorData.startEndPadding);
+    Offset startCenterOffset = axis_ == Axis::HORIZONTAL ? Offset(indicatorData.startEndPadding, hotZoneCenterPadding)
+                                                         : Offset(hotZoneCenterPadding, indicatorData.startEndPadding);
     Offset centerOffset = startCenterOffset;
 
     double targetIndex = currentIndex_;
@@ -2121,11 +2128,14 @@ void RenderSwiper::UpdateIndicatorItem(SwiperIndicatorData& indicatorData)
         bool isZoomInBackground = indicatorData.isHovered || indicatorData.isPressed;
         if (isZoomInBackground) {
             // indicator radius and point padding is dynamic changed on zoom and stretch
-            itemRadius = NormalizeToPx(
-                indicator_->GetSize() + (indicator_->GetPressSize() - indicator_->GetSize()) * zoomValue_) / 2.0;
-            indicatorData.pointPadding = NormalizeToPx(indicator_->GetIndicatorPointPadding() +
-                (indicator_->GetPressPointPadding() - indicator_->GetIndicatorPointPadding()) *
-                zoomValue_) * widthStretchRate_;
+            itemRadius = NormalizeToPx(indicator_->GetSize() +
+                                       (indicator_->GetPressSize() - indicator_->GetSize()) * zoomValue_) /
+                         2.0;
+            indicatorData.pointPadding =
+                NormalizeToPx(
+                    indicator_->GetIndicatorPointPadding() +
+                    (indicator_->GetPressPointPadding() - indicator_->GetIndicatorPointPadding()) * zoomValue_) *
+                widthStretchRate_;
         } else {
             itemRadius = NormalizeToPx(indicator_->GetSize()) / 2.0;
             indicatorData.pointPadding = NormalizeToPx(indicator_->GetIndicatorPointPadding());
@@ -2155,7 +2165,8 @@ void RenderSwiper::UpdateIndicatorItem(SwiperIndicatorData& indicatorData)
         if (isZoomInBackground && i == hoverIndex) {
             // point radius is dynamic changed on mouse hover
             itemRadius = NormalizeToPx(indicator_->GetPressSize() +
-                                       (indicator_->GetHoverSize() - indicator_->GetPressSize()) * zoomDotValue_) / 2.0;
+                                       (indicator_->GetHoverSize() - indicator_->GetPressSize()) * zoomDotValue_) /
+                         2.0;
         }
         if (axis_ == Axis::HORIZONTAL) {
             indicatorData.indicatorItemData[i].height = itemRadius * SIZE_RATIO_NORMAL;
@@ -2170,9 +2181,9 @@ void RenderSwiper::UpdateIndicatorItem(SwiperIndicatorData& indicatorData)
 
         centerOffset += paddingStartOffset;
         indicatorData.indicatorItemData[i].center = centerOffset;
-        indicatorData.indicatorItemData[i].position = centerOffset -
-            Offset(indicatorData.indicatorItemData[i].width / SIZE_RATIO_NORMAL,
-                indicatorData.indicatorItemData[i].height / SIZE_RATIO_NORMAL);
+        indicatorData.indicatorItemData[i].position =
+            centerOffset - Offset(indicatorData.indicatorItemData[i].width / SIZE_RATIO_NORMAL,
+                               indicatorData.indicatorItemData[i].height / SIZE_RATIO_NORMAL);
         centerOffset += paddingEndOffset;
     }
 }
@@ -2203,18 +2214,22 @@ void RenderSwiper::UpdatePositionOnStretch(Offset& position, const SwiperIndicat
             if (axis_ == Axis::HORIZONTAL) {
                 auto currentIndex = needReverse_ ? (itemCount_ - currentIndex_ - 1) : currentIndex_;
                 if (currentIndex == itemCount_ - 1) {
-                    position.SetX(indicatorZoomMinPositionLT_.GetX() -
+                    position.SetX(
+                        indicatorZoomMinPositionLT_.GetX() -
                         (indicatorZoomMinPositionLT_.GetX() - indicatorZoomMaxPositionLT_.GetX()) * zoomValue_);
                 } else if (currentIndex == 0) {
-                    position.SetX(indicatorZoomMinPositionRB_.GetX() - indicatorWidth +
+                    position.SetX(
+                        indicatorZoomMinPositionRB_.GetX() - indicatorWidth +
                         (indicatorZoomMaxPositionRB_.GetX() - indicatorZoomMinPositionRB_.GetX()) * zoomValue_);
                 }
             } else {
                 if (currentIndex_ == itemCount_ - 1) {
-                    position.SetY(indicatorZoomMinPositionLT_.GetY() -
+                    position.SetY(
+                        indicatorZoomMinPositionLT_.GetY() -
                         (indicatorZoomMinPositionLT_.GetY() - indicatorZoomMaxPositionLT_.GetY()) * zoomValue_);
                 } else if (currentIndex_ == 0) {
-                    position.SetY(indicatorZoomMinPositionRB_.GetY() - indicatorHeight +
+                    position.SetY(
+                        indicatorZoomMinPositionRB_.GetY() - indicatorHeight +
                         (indicatorZoomMaxPositionRB_.GetY() - indicatorZoomMinPositionRB_.GetY()) * zoomValue_);
                 }
             }
@@ -2236,7 +2251,7 @@ void RenderSwiper::IndicatorSwipeNext()
 
 bool RenderSwiper::HandleMouseEvent(const MouseEvent& event)
 {
-    const Point point { event.x, event.y};
+    const Point point { event.x, event.y };
     MouseHoverTest(point);
     return false;
 }
@@ -2287,8 +2302,8 @@ bool RenderSwiper::MouseHoverTest(const Point& parentLocalPoint)
         }
         for (int32_t i = 0; i < itemCount_; i++) {
             Offset offset = swiperIndicatorData_.indicatorItemData[i].position + indicatorRect_.GetOffset();
-            Size size = Size(swiperIndicatorData_.indicatorItemData[i].width,
-                swiperIndicatorData_.indicatorItemData[i].height);
+            Size size =
+                Size(swiperIndicatorData_.indicatorItemData[i].width, swiperIndicatorData_.indicatorItemData[i].height);
             Rect itemRect = Rect(offset, size);
             if (itemRect.IsInRegion(hoverPoint)) {
                 if (currentHoverIndex_ != i) {
@@ -2328,8 +2343,8 @@ void RenderSwiper::IndicatorShowFocus(bool isFocus)
         size -= Size(NormalizeToPx(INDICATOR_FOCUS_DEL_SIZE), NormalizeToPx(INDICATOR_FOCUS_DEL_SIZE));
         globalOffset += Offset(NormalizeToPx(INDICATOR_FOCUS_DEL_OFFSET), NormalizeToPx(INDICATOR_FOCUS_DEL_OFFSET));
         Radius focusRadius = Radius(radius) - Radius(NormalizeToPx(INDICATOR_FOCUS_RADIUS_DEL_SIZE));
-        context->ShowFocusAnimation(RRect::MakeRRect(Rect(offset, size), focusRadius), Color(INDICATOR_FOCUS_COLOR),
-            globalOffset);
+        context->ShowFocusAnimation(
+            RRect::MakeRRect(Rect(offset, size), focusRadius), Color(INDICATOR_FOCUS_COLOR), globalOffset);
     } else {
         context->CancelFocusAnimation();
     }
@@ -2366,8 +2381,7 @@ void RenderSwiper::VibrateIndicator()
 
 void RenderSwiper::UpdateIndicatorSpringStatus(SpringStatus status)
 {
-    if (indicatorSpringStatus_ == SpringStatus::SPRING_STOP &&
-        status == SpringStatus::FOCUS_SWITCH) {
+    if (indicatorSpringStatus_ == SpringStatus::SPRING_STOP && status == SpringStatus::FOCUS_SWITCH) {
         return;
     }
     indicatorSpringStatus_ = status;
@@ -2404,11 +2418,13 @@ void RenderSwiper::MarkIndicatorPosition(bool isZoomMax)
 {
     if (isZoomMax) {
         indicatorZoomMaxPositionLT_ = indicatorPosition_;
-        indicatorZoomMaxPositionRB_ = indicatorZoomMaxPositionLT_ +
+        indicatorZoomMaxPositionRB_ =
+            indicatorZoomMaxPositionLT_ +
             Offset(swiperIndicatorData_.indicatorPaintData.width, swiperIndicatorData_.indicatorPaintData.height);
     } else {
         indicatorZoomMinPositionLT_ = indicatorPosition_;
-        indicatorZoomMinPositionRB_ = indicatorZoomMinPositionLT_ +
+        indicatorZoomMinPositionRB_ =
+            indicatorZoomMinPositionLT_ +
             Offset(swiperIndicatorData_.indicatorPaintData.width, swiperIndicatorData_.indicatorPaintData.height);
     }
 }
@@ -2756,8 +2772,8 @@ void RenderSwiper::StartDragRetractionAnimation()
         return;
     }
     StopDragRetractionAnimation();
-    dragRetractionAnimation_ = AceType::MakeRefPtr<CurveAnimation<double>>(
-        stretchRate_, TARGET_START_TRANSLATE_TIME, INDICATOR_ZONE_STRETCH);
+    dragRetractionAnimation_ =
+        AceType::MakeRefPtr<CurveAnimation<double>>(stretchRate_, TARGET_START_TRANSLATE_TIME, INDICATOR_ZONE_STRETCH);
     dragRetractionAnimation_->AddListener([weak = AceType::WeakClaim(this)](const double value) {
         auto swiper = weak.Upgrade();
         if (swiper) {
@@ -2960,22 +2976,23 @@ void RenderSwiper::StartIndicatorAnimation(int32_t fromIndex, int32_t toIndex, b
     animationDirect_ = (fromIndex - toIndex <= 0) ? INDICATOR_DIRECT_FORWARD : INDICATOR_DIRECT_BACKWARD;
 
     // the start offset of swiper content zone.
-    double contentOffset = (animationDirect_ == INDICATOR_DIRECT_FORWARD) ? (isLoop ? nextItemOffset_ : prevItemOffset_)
-                                                                      : (isLoop ? prevItemOffset_ : nextItemOffset_);
+    double contentOffset = (animationDirect_ == INDICATOR_DIRECT_FORWARD)
+                               ? (isLoop ? nextItemOffset_ : prevItemOffset_)
+                               : (isLoop ? prevItemOffset_ : nextItemOffset_);
     if (needReverse_) {
         animationDirect_ *= INDICATOR_DIRECT_BACKWARD;
     }
-    indicatorAnimation_ = AceType::MakeRefPtr<CurveAnimation<double>>(
-        CUR_START_TRANSLATE_TIME, CUR_END_TRANSLATE_TIME, curve_);
+    indicatorAnimation_ =
+        AceType::MakeRefPtr<CurveAnimation<double>>(CUR_START_TRANSLATE_TIME, CUR_END_TRANSLATE_TIME, curve_);
     indicatorAnimation_->AddListener(
         [weak = AceType::WeakClaim(this), fromIndex, toIndex, contentOffset](const double value) {
-        auto swiper = weak.Upgrade();
-        if (swiper) {
-            swiper->UpdateIndicatorOffset(fromIndex, toIndex, value);
-            double itemOffset = (value == CUR_END_TRANSLATE_TIME) ? value : Curves::EASE_OUT->MoveInternal(value);
-            swiper->UpdateChildPosition(itemOffset * contentOffset, fromIndex);
-        }
-    });
+            auto swiper = weak.Upgrade();
+            if (swiper) {
+                swiper->UpdateIndicatorOffset(fromIndex, toIndex, value);
+                double itemOffset = (value == CUR_END_TRANSLATE_TIME) ? value : Curves::EASE_OUT->MoveInternal(value);
+                swiper->UpdateChildPosition(itemOffset * contentOffset, fromIndex);
+            }
+        });
 
     if (indicatorController_) {
         indicatorController_->ClearInterpolators();
@@ -3054,8 +3071,7 @@ void RenderSwiper::HandleRotationUpdate(double delta)
     info.SetMainDelta(delta).SetGlobalLocation(Offset(0.0, 0.0));
     HandleDragUpdate(info);
     if (rotationEvent_) {
-        std::string param =
-            std::string(R"("rotation",{"value":)").append(std::to_string(delta).append("},null"));
+        std::string param = std::string(R"("rotation",{"value":)").append(std::to_string(delta).append("},null"));
         rotationEvent_(param);
     }
 }

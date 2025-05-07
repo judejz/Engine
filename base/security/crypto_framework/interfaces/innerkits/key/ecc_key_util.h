@@ -16,20 +16,23 @@
 #ifndef HCF_ECC_KEY_UTIL_H
 #define HCF_ECC_KEY_UTIL_H
 
-#include <stdint.h>
-#include "result.h"
 #include "blob.h"
 #include "detailed_ecc_key_params.h"
+#include "result.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult HcfEccKeyUtilCreate(const char *algName, HcfEccCommParamsSpec **returnCommonParamSpec);
+HcfResult HcfEccKeyUtilCreate(const char *algName,
+                              HcfEccCommParamsSpec **returnCommonParamSpec);
 
-HcfResult HcfConvertPoint(const char *curveName, HcfBlob *encodedPoint, HcfPoint *returnPoint);
+HcfResult HcfConvertPoint(const char *curveName, HcfBlob *encodedPoint,
+                          HcfPoint *returnPoint);
 
-HcfResult HcfGetEncodedPoint(const char *curveName, HcfPoint *point, const char *format, HcfBlob *returnBlob);
+HcfResult HcfGetEncodedPoint(const char *curveName, HcfPoint *point,
+                             const char *format, HcfBlob *returnBlob);
 
 #ifdef __cplusplus
 }

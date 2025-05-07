@@ -22,21 +22,23 @@
 namespace DistributedDB {
 class LockStatusObserver final {
 public:
-    LockStatusObserver();
-    ~LockStatusObserver();
-    DISABLE_COPY_ASSIGN_MOVE(LockStatusObserver);
-    int Start();
-    void Stop();
-    void OnStatusChange(bool isLocked) const;
-    bool IsStarted() const;
-    NotificationChain::Listener *RegisterLockStatusChangedLister(const LockStatusNotifier &action, int &errCode) const;
+  LockStatusObserver();
+  ~LockStatusObserver();
+  DISABLE_COPY_ASSIGN_MOVE(LockStatusObserver);
+  int Start();
+  void Stop();
+  void OnStatusChange(bool isLocked) const;
+  bool IsStarted() const;
+  NotificationChain::Listener *
+  RegisterLockStatusChangedLister(const LockStatusNotifier &action,
+                                  int &errCode) const;
 
 private:
-    static const EventType LOCK_STATUS_CHANGE_EVENT = 2;
-    int PrepareNotifierChain();
-    NotificationChain *lockStatusChangedNotifier_;
-    bool isStarted_;
+  static const EventType LOCK_STATUS_CHANGE_EVENT = 2;
+  int PrepareNotifierChain();
+  NotificationChain *lockStatusChangedNotifier_;
+  bool isStarted_;
 };
-}
+} // namespace DistributedDB
 
 #endif

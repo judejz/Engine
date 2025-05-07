@@ -24,85 +24,85 @@
 namespace panda::es2panda::lexer {
 
 enum class RegExpFlags : uint8_t {
-    EMPTY = 0,
-    GLOBAL = 1 << 0,
-    IGNORE_CASE = 1 << 1,
-    MULTILINE = 1 << 2,
-    STICKY = 1 << 3,
-    UNICODE = 1 << 4,
-    DOTALL = 1 << 5,
-    HAS_INDICES = 1 << 6,
+  EMPTY = 0,
+  GLOBAL = 1 << 0,
+  IGNORE_CASE = 1 << 1,
+  MULTILINE = 1 << 2,
+  STICKY = 1 << 3,
+  UNICODE = 1 << 4,
+  DOTALL = 1 << 5,
+  HAS_INDICES = 1 << 6,
 };
 
 DEFINE_BITOPS(RegExpFlags)
 
 class RegExpError : std::exception {
 public:
-    explicit RegExpError(const std::string_view &m);
-    std::string message;
+  explicit RegExpError(const std::string_view &m);
+  std::string message;
 };
 
 struct RegExp {
-    RegExp(util::StringView p, util::StringView f, RegExpFlags reFlags);
+  RegExp(util::StringView p, util::StringView f, RegExpFlags reFlags);
 
-    util::StringView patternStr;
-    util::StringView flagsStr;
-    RegExpFlags flags;
+  util::StringView patternStr;
+  util::StringView flagsStr;
+  RegExpFlags flags;
 };
 
 class RegExpParser {
 public:
-    explicit RegExpParser(const RegExp &re, ArenaAllocator *allocator);
-    void ParsePattern();
+  explicit RegExpParser(const RegExp &re, ArenaAllocator *allocator);
+  void ParsePattern();
 
 private:
-    void ParseDisjunction();
-    void ParseAlternatives();
-    void ParseAlternative();
+  void ParseDisjunction();
+  void ParseAlternatives();
+  void ParseAlternative();
 
-    void ParseNonCapturingGroup();
-    void ParseNamedCapturingGroup();
-    void ParseCapturingGroup();
+  void ParseNonCapturingGroup();
+  void ParseNamedCapturingGroup();
+  void ParseCapturingGroup();
 
-    void ParseAssertion();
-    char32_t ParseClassAtom();
-    void ParseCharacterClass();
-    void ParseAtomEscape();
+  void ParseAssertion();
+  char32_t ParseClassAtom();
+  void ParseCharacterClass();
+  void ParseAtomEscape();
 
-    uint32_t ParseControlEscape();
-    uint32_t ParseDecimalEscape();
-    uint32_t ParseLegacyOctalEscape();
-    uint32_t ParseHexEscape();
-    uint32_t ParseUnicodeDigits();
-    uint32_t ParseUnicodeEscape();
+  uint32_t ParseControlEscape();
+  uint32_t ParseDecimalEscape();
+  uint32_t ParseLegacyOctalEscape();
+  uint32_t ParseHexEscape();
+  uint32_t ParseUnicodeDigits();
+  uint32_t ParseUnicodeEscape();
 
-    void ParseUnicodePropertyEscape();
-    void ParseNamedBackreference();
+  void ParseUnicodePropertyEscape();
+  void ParseNamedBackreference();
 
-    void ParseQuantifier();
-    bool ParseBracedQuantifier();
+  void ParseQuantifier();
+  bool ParseBracedQuantifier();
 
-    bool IsSyntaxCharacter(char32_t cp) const;
-    bool ParsePatternCharacter();
+  bool IsSyntaxCharacter(char32_t cp) const;
+  bool ParsePatternCharacter();
 
-    util::StringView ParseIdent();
+  util::StringView ParseIdent();
 
-    bool Unicode() const;
+  bool Unicode() const;
 
-    char32_t Peek() const;
-    char32_t Next();
-    void Advance();
-    bool Eos() const;
-    void ValidateNamedGroupReferences();
+  char32_t Peek() const;
+  char32_t Next();
+  void Advance();
+  bool Eos() const;
+  void ValidateNamedGroupReferences();
 
-    RegExp re_;
-    ArenaAllocator *allocator_ {};
-    util::StringView::Iterator iter_;
-    uint32_t capturingGroupCount_;
-    std::unordered_set<util::StringView> groupNames_;
-    std::unordered_set<util::StringView> namedGroupReferences_;
+  RegExp re_;
+  ArenaAllocator *allocator_{};
+  util::StringView::Iterator iter_;
+  uint32_t capturingGroupCount_;
+  std::unordered_set<util::StringView> groupNames_;
+  std::unordered_set<util::StringView> namedGroupReferences_;
 };
 
-}  // namespace panda::es2panda::lexer
+} // namespace panda::es2panda::lexer
 
 #endif

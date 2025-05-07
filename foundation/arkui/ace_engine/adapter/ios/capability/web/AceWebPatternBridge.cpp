@@ -13,14 +13,16 @@
  * limitations under the License.
  */
 
-#include <string>
-#include <map>
 #include "AceWebPatternBridge.h"
+
+#include <map>
+#include <string>
+
 #include "frameworks/core/components_ng/pattern/web/cross_platform/web_object_event.h"
 
 void AceWebObject(const std::string& id, const std::string& event, void* object)
 {
-    OHOS::Ace::WebObjectEventManager::GetInstance().OnObjectEvent(id, event, (void *)object);
+    OHOS::Ace::WebObjectEventManager::GetInstance().OnObjectEvent(id, event, (void*)object);
 }
 bool AceWebObjectWithBoolReturn(const std::string& id, const std::string& event, void* object)
 {

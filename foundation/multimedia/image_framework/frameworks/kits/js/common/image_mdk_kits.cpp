@@ -19,102 +19,102 @@
 #include <map>
 
 namespace {
-    constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_0 = 0;
 }
 
 namespace OHOS {
 namespace Media {
-using ImageNapiEnvFunc = int32_t (*)(napi_env env, struct ImageNapiArgs* args);
-using ImageNapiCtxFunc = int32_t (*)(ImageNapi* native, struct ImageNapiArgs* args);
+using ImageNapiEnvFunc = int32_t (*)(napi_env env, struct ImageNapiArgs *args);
+using ImageNapiCtxFunc = int32_t (*)(ImageNapi *native,
+                                     struct ImageNapiArgs *args);
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-static NativeImage* GetNativeImage(ImageNapi* napi)
-{
-    if (napi == nullptr) {
-        return nullptr;
-    }
-    return napi->GetNative();
+static NativeImage *GetNativeImage(ImageNapi *napi) {
+  if (napi == nullptr) {
+    return nullptr;
+  }
+  return napi->GetNative();
 }
 
-static NativeImage* CheckAndGetImage(ImageNapi* native, const struct ImageNapiArgs* args)
-{
-    if (args == nullptr) {
-        return nullptr;
-    }
-    return GetNativeImage(native);
+static NativeImage *CheckAndGetImage(ImageNapi *native,
+                                     const struct ImageNapiArgs *args) {
+  if (args == nullptr) {
+    return nullptr;
+  }
+  return GetNativeImage(native);
 }
 
-static int32_t ImageNapiClipRect(ImageNapi* native, struct ImageNapiArgs* args)
-{
-    auto nativeImage = CheckAndGetImage(native, args);
-    if (nativeImage == nullptr) {
-        return IMAGE_RESULT_JNI_ENV_ABNORMAL;
-    }
+static int32_t ImageNapiClipRect(ImageNapi *native,
+                                 struct ImageNapiArgs *args) {
+  auto nativeImage = CheckAndGetImage(native, args);
+  if (nativeImage == nullptr) {
+    return IMAGE_RESULT_JNI_ENV_ABNORMAL;
+  }
 
-    if (nativeImage->GetSize(args->outRect->width, args->outRect->height) != NUM_0) {
-        return IMAGE_RESULT_JNI_ENV_ABNORMAL;
-    }
+  if (nativeImage->GetSize(args->outRect->width, args->outRect->height) !=
+      NUM_0) {
+    return IMAGE_RESULT_JNI_ENV_ABNORMAL;
+  }
 
-    args->outRect->x = NUM_0;
-    args->outRect->y = NUM_0;
-    return IMAGE_RESULT_SUCCESS;
+  args->outRect->x = NUM_0;
+  args->outRect->y = NUM_0;
+  return IMAGE_RESULT_SUCCESS;
 }
 
-static int32_t ImageNapiSize(ImageNapi* native, struct ImageNapiArgs* args)
-{
-    auto nativeImage = CheckAndGetImage(native, args);
-    if (nativeImage == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
+static int32_t ImageNapiSize(ImageNapi *native, struct ImageNapiArgs *args) {
+  auto nativeImage = CheckAndGetImage(native, args);
+  if (nativeImage == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
 
-    if (nativeImage->GetSize(args->outSize->width, args->outSize->height) != NUM_0) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    return IMAGE_RESULT_SUCCESS;
+  if (nativeImage->GetSize(args->outSize->width, args->outSize->height) !=
+      NUM_0) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  return IMAGE_RESULT_SUCCESS;
 }
 
-static int32_t ImageNapiFormat(ImageNapi* native, struct ImageNapiArgs* args)
-{
-    auto nativeImage = CheckAndGetImage(native, args);
-    if (nativeImage == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    int32_t format;
-    if (nativeImage->GetFormat(format) != NUM_0) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    *(args->outNum0) = format;
-    return IMAGE_RESULT_SUCCESS;
+static int32_t ImageNapiFormat(ImageNapi *native, struct ImageNapiArgs *args) {
+  auto nativeImage = CheckAndGetImage(native, args);
+  if (nativeImage == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  int32_t format;
+  if (nativeImage->GetFormat(format) != NUM_0) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  *(args->outNum0) = format;
+  return IMAGE_RESULT_SUCCESS;
 }
 
-static int32_t ImageNapiGetComponent(ImageNapi* native, struct ImageNapiArgs* args)
-{
-    auto nativeImage = CheckAndGetImage(native, args);
-    if (nativeImage == nullptr || args->outComponent == nullptr) {
-        return IMAGE_RESULT_JNI_ENV_ABNORMAL;
-    }
+static int32_t ImageNapiGetComponent(ImageNapi *native,
+                                     struct ImageNapiArgs *args) {
+  auto nativeImage = CheckAndGetImage(native, args);
+  if (nativeImage == nullptr || args->outComponent == nullptr) {
+    return IMAGE_RESULT_JNI_ENV_ABNORMAL;
+  }
 
-    auto nativeComponent = nativeImage->GetComponent(args->inNum0);
-    if (nativeComponent == nullptr || nativeComponent->size == NUM_0) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
+  auto nativeComponent = nativeImage->GetComponent(args->inNum0);
+  if (nativeComponent == nullptr || nativeComponent->size == NUM_0) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
 
-    if (nativeComponent->virAddr != nullptr) {
-        args->outComponent->byteBuffer = nativeComponent->virAddr;
-    } else {
-        args->outComponent->byteBuffer = nativeComponent->raw.data();
-    }
+  if (nativeComponent->virAddr != nullptr) {
+    args->outComponent->byteBuffer = nativeComponent->virAddr;
+  } else {
+    args->outComponent->byteBuffer = nativeComponent->raw.data();
+  }
 
-    if (args->outComponent->byteBuffer == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    args->outComponent->size = nativeComponent->size;
-    args->outComponent->componentType = args->inNum0;
-    args->outComponent->pixelStride = nativeComponent->pixelStride;
-    args->outComponent->rowStride = nativeComponent->rowStride;
-    return IMAGE_RESULT_SUCCESS;
+  if (args->outComponent->byteBuffer == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  args->outComponent->size = nativeComponent->size;
+  args->outComponent->componentType = args->inNum0;
+  args->outComponent->pixelStride = nativeComponent->pixelStride;
+  args->outComponent->rowStride = nativeComponent->rowStride;
+  return IMAGE_RESULT_SUCCESS;
 }
 
 static const std::map<int32_t, ImageNapiCtxFunc> g_CtxFunctions = {
@@ -125,32 +125,32 @@ static const std::map<int32_t, ImageNapiCtxFunc> g_CtxFunctions = {
 };
 
 MIDK_EXPORT
-int32_t ImageNapiNativeCtxCall(int32_t mode, ImageNapi* native, struct ImageNapiArgs* args)
-{
-    auto funcSearch = g_CtxFunctions.find(mode);
-    if (funcSearch == g_CtxFunctions.end()) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    return funcSearch->second(native, args);
+int32_t ImageNapiNativeCtxCall(int32_t mode, ImageNapi *native,
+                               struct ImageNapiArgs *args) {
+  auto funcSearch = g_CtxFunctions.find(mode);
+  if (funcSearch == g_CtxFunctions.end()) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  return funcSearch->second(native, args);
 }
 
 MIDK_EXPORT
-ImageNapi* ImageNapi_Unwrap(napi_env env, napi_value value)
-{
-    napi_valuetype valueType;
-    napi_typeof(env, value, &valueType);
-    if (valueType != napi_object) {
-        return nullptr;
-    }
-    std::unique_ptr<ImageNapi> imageNapi = nullptr;
-    napi_status status = napi_unwrap(env, value, reinterpret_cast<void**>(&imageNapi));
-    if ((status == napi_ok) && imageNapi != nullptr) {
-        return imageNapi.release();
-    }
+ImageNapi *ImageNapi_Unwrap(napi_env env, napi_value value) {
+  napi_valuetype valueType;
+  napi_typeof(env, value, &valueType);
+  if (valueType != napi_object) {
     return nullptr;
+  }
+  std::unique_ptr<ImageNapi> imageNapi = nullptr;
+  napi_status status =
+      napi_unwrap(env, value, reinterpret_cast<void **>(&imageNapi));
+  if ((status == napi_ok) && imageNapi != nullptr) {
+    return imageNapi.release();
+  }
+  return nullptr;
 }
 #ifdef __cplusplus
 };
 #endif
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

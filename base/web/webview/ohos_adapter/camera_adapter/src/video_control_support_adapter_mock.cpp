@@ -32,16 +32,10 @@ bool VideoControlSupportAdapterImpl::GetZoom()
     return false;
 }
 
-void VideoControlSupportAdapterImpl::SetPan(bool value)
-{
-}
+void VideoControlSupportAdapterImpl::SetPan(bool value) {}
 
-void VideoControlSupportAdapterImpl::SetTilt(bool value)
-{
-}
+void VideoControlSupportAdapterImpl::SetTilt(bool value) {}
 
-void VideoControlSupportAdapterImpl::SetZoom(bool value)
-{
-}
+void VideoControlSupportAdapterImpl::SetZoom(bool value) {}
 
 } // namespace OHOS::NWeb

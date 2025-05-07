@@ -31,8 +31,8 @@ public:
      * @param asynccallbackinfo AsyncCallbackInfoPublish
      * @param callback NotificationCallback
      */
-    virtual void PublishNotification(const NotificationRequest &request, void* asynccallbackinfo,
-        NotificationCallback callback) override;
+    virtual void PublishNotification(
+        const NotificationRequest& request, void* asynccallbackinfo, NotificationCallback callback) override;
 
     /**
      * @brief Cancels a published notification.
@@ -76,6 +76,6 @@ public:
      */
     virtual void RequestEnableNotification(void* asynccallbackinfo, NotificationCallback callback) override;
 };
-} // namespace OHOS::Plugin
+} // namespace OHOS::Notification
 
 #endif // PLUGINS_WIFI_MANAGER_IOS_WIFI_DEVICE_IMPL_H

@@ -16,7 +16,8 @@
 #ifndef ECMASCRIPT_BASE_ASAN_INTERFACE_H
 #define ECMASCRIPT_BASE_ASAN_INTERFACE_H
 
-#if (defined(__has_feature) && __has_feature(address_sanitizer)) || defined(__SANITIZE_ADDRESS__)
+#if (defined(__has_feature) && __has_feature(address_sanitizer)) ||            \
+    defined(__SANITIZE_ADDRESS__)
 #define HAS_SANITIZER
 #endif
 
@@ -27,18 +28,22 @@
 #ifdef ARK_ASAN_ON
 extern "C" {
 // NOLINTNEXTLINE(readability-identifier-naming)
-void __asan_poison_memory_region(void const volatile *addr, size_t size) __attribute__((visibility("default")));
+void __asan_poison_memory_region(void const volatile *addr, size_t size)
+    __attribute__((visibility("default")));
 // NOLINTNEXTLINE(readability-identifier-naming)
-void __asan_unpoison_memory_region(void const volatile *addr, size_t size) __attribute__((visibility("default")));
+void __asan_unpoison_memory_region(void const volatile *addr, size_t size)
+    __attribute__((visibility("default")));
 }
 
 // NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
 #ifndef ASAN_POISON_MEMORY_REGION
-#define ASAN_POISON_MEMORY_REGION(addr, size) __asan_poison_memory_region((addr), (size))
+#define ASAN_POISON_MEMORY_REGION(addr, size)                                  \
+  __asan_poison_memory_region((addr), (size))
 #endif
 // NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
 #ifndef ASAN_UNPOISON_MEMORY_REGION
-#define ASAN_UNPOISON_MEMORY_REGION(addr, size) __asan_unpoison_memory_region((addr), (size))
+#define ASAN_UNPOISON_MEMORY_REGION(addr, size)                                \
+  __asan_unpoison_memory_region((addr), (size))
 #endif
 #else
 // NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
@@ -53,4 +58,4 @@ void __asan_unpoison_memory_region(void const volatile *addr, size_t size) __att
 #define ASAN_UNPOISON_MEMORY_REGION(addr, size) ((void)(addr), (void)(size))
 #endif
 
-#endif  // ECMASCRIPT_BASE_ASAN_INTERFACE_H
+#endif // ECMASCRIPT_BASE_ASAN_INTERFACE_H

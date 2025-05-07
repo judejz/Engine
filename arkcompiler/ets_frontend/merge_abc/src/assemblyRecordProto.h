@@ -16,18 +16,20 @@
 #ifndef MERGE_ABC_ASSEMBLY_RECORD_H
 #define MERGE_ABC_ASSEMBLY_RECORD_H
 
+#include "assembly-program.h"
 #include "assemblyFieldProto.h"
 #include "assemblyFunctionProto.h"
 #include "assemblyRecord.pb.h"
-#include "assembly-program.h"
 #include "metaProto.h"
 
 namespace panda::proto {
 class Record {
 public:
-    static void Serialize(const panda::pandasm::Record &record, protoPanda::Record &protoRecord);
-    static void Deserialize(const protoPanda::Record &protoRecord, panda::pandasm::Record &record,
-                            panda::ArenaAllocator *allocator);
+  static void Serialize(const panda::pandasm::Record &record,
+                        protoPanda::Record &protoRecord);
+  static void Deserialize(const protoPanda::Record &protoRecord,
+                          panda::pandasm::Record &record,
+                          panda::ArenaAllocator *allocator);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

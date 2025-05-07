@@ -16,9 +16,9 @@
 #ifndef I_NET_DNS_HEALTH_CALLBACK_H
 #define I_NET_DNS_HEALTH_CALLBACK_H
 
-#include <string>
 #include "iremote_stub.h"
 #include "netsys_net_dns_health_data.h"
+#include <string>
 
 namespace OHOS {
 namespace NetsysNative {

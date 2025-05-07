@@ -13,18 +13,20 @@
  * limitations under the License.
  */
 
+#include "egl_core.h"
+
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 #include <EGL/eglplatform.h>
 #include <GLES3/gl3.h>
-#include <hilog/log.h>
 #include <algorithm>
-#include "egl_core.h"
-#include "plugin_render.h"
+#include <hilog/log.h>
+
 #include "common.h"
+#include "plugin_render.h"
 
 namespace OHOS {
-bool EGLCore::EglContextInit(void *window, int width, int height)
+bool EGLCore::EglContextInit(void* window, int width, int height)
 {
     OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "EGLCore", "EglContextInit execute");
     if ((window == nullptr) || (width <= 0) || (height <= 0)) {
@@ -47,8 +49,8 @@ bool EGLCore::EglContextInit(void *window, int width, int height)
     EGLint majorVersion;
     EGLint minorVersion;
     if (!eglInitialize(egldisplay_, &majorVersion, &minorVersion)) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore",
-            "eglInitialize: unable to get initialize EGL display");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore", "eglInitialize: unable to get initialize EGL display");
         return false;
     }
 
@@ -71,8 +73,8 @@ bool EGLCore::CreateEnvironment()
     }
     eglsurface_ = eglCreateWindowSurface(egldisplay_, eglconfig_, eglwindow_, nullptr);
     if (eglsurface_ == nullptr) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore",
-            "eglCreateWindowSurface: unable to create WindowSurface");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore", "eglCreateWindowSurface: unable to create WindowSurface");
         return false;
     }
 
@@ -92,11 +94,11 @@ bool EGLCore::CreateEnvironment()
     return true;
 }
 
-GLuint EGLCore::CreateProgram(const char *vertexShader, const char *fragShader)
+GLuint EGLCore::CreateProgram(const char* vertexShader, const char* fragShader)
 {
     if ((vertexShader == nullptr) || (fragShader == nullptr)) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore",
-                     "createProgram: vertexShader or fragShader is null");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore", "createProgram: vertexShader or fragShader is null");
         return PROGRAM_ERROR;
     }
 
@@ -136,7 +138,7 @@ GLuint EGLCore::CreateProgram(const char *vertexShader, const char *fragShader)
     GLint infoLen = 0;
     glGetProgramiv(program, GL_INFO_LOG_LENGTH, &infoLen);
     if (infoLen > 1) {
-        char *infoLog = static_cast<char*>(malloc(sizeof(char) * (infoLen + 1)));
+        char* infoLog = static_cast<char*>(malloc(sizeof(char) * (infoLen + 1)));
         std::fill(infoLog, infoLog + infoLen, 0);
         glGetProgramInfoLog(program, infoLen, nullptr, infoLog);
         OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore", "glLinkProgram error = %s", infoLog);
@@ -149,7 +151,7 @@ GLuint EGLCore::CreateProgram(const char *vertexShader, const char *fragShader)
     return PROGRAM_ERROR;
 }
 
-GLuint EGLCore::LoadShader(GLenum type, const char *shaderSrc)
+GLuint EGLCore::LoadShader(GLenum type, const char* shaderSrc)
 {
     if ((type <= 0) || (shaderSrc == nullptr)) {
         OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore", "glCreateShader type or shaderSrc error");
@@ -179,7 +181,7 @@ GLuint EGLCore::LoadShader(GLenum type, const char *shaderSrc)
         return PROGRAM_ERROR;
     }
 
-    char *infoLog = static_cast<char*>(malloc(sizeof(char) * (infoLen + 1)));
+    char* infoLog = static_cast<char*>(malloc(sizeof(char) * (infoLen + 1)));
     if (infoLog != nullptr) {
         std::fill(infoLog, infoLog + infoLen, 0);
         glGetShaderInfoLog(shader, infoLen, nullptr, infoLog);
@@ -201,18 +203,14 @@ void EGLCore::Draw()
         return;
     }
 
-    if (!ExecuteDraw(position, BACKGROUND_COLOR, BACKGROUND_RECTANGLE_VERTICES,
-        sizeof(BACKGROUND_RECTANGLE_VERTICES))) {
+    if (!ExecuteDraw(
+            position, BACKGROUND_COLOR, BACKGROUND_RECTANGLE_VERTICES, sizeof(BACKGROUND_RECTANGLE_VERTICES))) {
         OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore", "Draw execute draw background failed");
         return;
     }
 
-    const GLfloat rectangleVertices[] = {
-        -widthpercent_, FIFTY_PERCENT,
-        widthpercent_, FIFTY_PERCENT,
-        widthpercent_, -FIFTY_PERCENT,
-        -widthpercent_, -FIFTY_PERCENT
-    };
+    const GLfloat rectangleVertices[] = { -widthpercent_, FIFTY_PERCENT, widthpercent_, FIFTY_PERCENT, widthpercent_,
+        -FIFTY_PERCENT, -widthpercent_, -FIFTY_PERCENT };
     if (!ExecuteDraw(position, DRAW_COLOR, rectangleVertices, sizeof(rectangleVertices))) {
         OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore", "Draw execute draw rectangle failed");
         return;
@@ -236,15 +234,15 @@ GLint EGLCore::PrepareDraw()
 
     // The gl function has no return value.
     glViewport(0, 0, width_, height_);
-    glClearColor(0, 255, 0, 1); //255 is color value, 1 is transparency
+    glClearColor(0, 255, 0, 1); // 255 is color value, 1 is transparency
     glClear(GL_COLOR_BUFFER_BIT);
     glUseProgram(program_);
 
     return glGetAttribLocation(program_, "a_position");
 }
 
-bool EGLCore::ExecuteDraw(GLint position, const GLfloat *color, const GLfloat rectangleVertices[],
-    unsigned long vertSize)
+bool EGLCore::ExecuteDraw(
+    GLint position, const GLfloat* color, const GLfloat rectangleVertices[], unsigned long vertSize)
 {
     if ((position < 0) || (color == nullptr) || (vertSize / sizeof(rectangleVertices[0]) != RECTANGLE_VERTICES_SIZE)) {
         OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore", "ExecuteDraw: param error");

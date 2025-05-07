@@ -17,16 +17,17 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_TEXT_CLOCK_COMPONENT_H
 
 #include <float.h>
+
 #include "base/resource/internal_resource.h"
 #include "base/utils/utils.h"
-#include "core/components_v2/common/common_def.h"
 #include "core/components/text/text_component_v2.h"
 #include "core/components/text_clock/text_clock_controller.h"
+#include "core/components_v2/common/common_def.h"
 #include "core/pipeline/base/constants.h"
 #include "core/pipeline/base/element.h"
 
 namespace OHOS::Ace {
-    
+
 const std::string DEFAULT_FORMAT = "hms";
 class ACE_EXPORT TextClockComponent : public TextComponentV2 {
     DECLARE_ACE_TYPE(TextClockComponent, TextComponentV2);

@@ -21,6 +21,7 @@
 
 #include "inner_api/plugin_utils_inner.h"
 #include "log.h"
+
 #include "plugins/common_event_manager/android/java/jni/common_event_receiver.h"
 
 namespace OHOS::Plugin {
@@ -224,8 +225,8 @@ void BroadcastJni::NativeReceiveBroadcast(JNIEnv* env, jobject jobj, jstring key
     std::string skey = JavaStringToString(env, key);
     std::string saction = JavaStringToString(env, action);
     std::string sjson = JavaStringToString(env, json);
-    LOGI("Broadcast JNI: NativeReceiveBroadcast skey is %s, saction is %{public}s, sjson is %{public}s",
-        skey.c_str(), saction.c_str(), sjson.c_str());
+    LOGI("Broadcast JNI: NativeReceiveBroadcast skey is %s, saction is %{public}s, sjson is %{public}s", skey.c_str(),
+        saction.c_str(), sjson.c_str());
     CommonEventReceiver::ReceiveCommonEvent(skey, BroadcastJni::GetInstance().JavaEventToOh(saction), sjson);
 }
 

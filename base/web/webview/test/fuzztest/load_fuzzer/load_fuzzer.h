@@ -18,4 +18,3 @@
 
 #define FUZZ_PROJECT_NAME "load_fuzzer"
 #endif /* TEST_FUZZTEST_LOAD_FUZZER_H */
-

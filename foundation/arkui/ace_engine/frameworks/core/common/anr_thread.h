@@ -16,13 +16,12 @@
 #ifndef FOUNDATION_ARKUI_FRAMEWORKS_CORE_COMMON_ANR_THREAD_H
 #define FOUNDATION_ARKUI_FRAMEWORKS_CORE_COMMON_ANR_THREAD_H
 
-#include <functional>
 #include <cstdint>
+#include <functional>
 #include <string>
 
 namespace OHOS::Ace {
 class AnrThread {
-
 public:
     static void Start();
     static void Stop();

@@ -21,12 +21,7 @@ static napi_value DemoJavascriptClassSub(napi_env env, napi_callback_info info);
 static napi_value DemoJavascriptClassMul(napi_env env, napi_callback_info info);
 static napi_value DemoJavascriptClassDiv(napi_env env, napi_callback_info info);
 
-enum TestEnum {
-    ONE = 0,
-    TWO,
-    THREE,
-    FOUR
-};
+enum TestEnum { ONE = 0, TWO, THREE, FOUR };
 
 /*
  * Class Init

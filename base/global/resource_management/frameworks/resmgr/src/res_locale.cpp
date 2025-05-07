@@ -38,449 +38,441 @@ Locale *ResLocale::defaultLocale_ = nullptr;
 #endif
 Lock ResLocale::lock_;
 
-ResLocale::ResLocale() : language_(nullptr), region_(nullptr), script_(nullptr)
-{
-}
+ResLocale::ResLocale()
+    : language_(nullptr), region_(nullptr), script_(nullptr) {}
 
-RState ResLocale::SetLanguage(const char *language, size_t len)
-{
-    if (len == 0) {
-        delete this->language_;
-        this->language_ = nullptr;
-        return SUCCESS;
-    }
-    char *temp = new(std::nothrow) char[len + 1];
-    if (temp == nullptr) {
-        return NOT_ENOUGH_MEM;
-    }
+RState ResLocale::SetLanguage(const char *language, size_t len) {
+  if (len == 0) {
     delete this->language_;
-    this->language_ = temp;
-    size_t i = 0;
-    while (i < len) {
-        *(temp + i) = tolower(*(language + i));
-        ++i;
-    }
-    *(temp + len) = '\0';
+    this->language_ = nullptr;
     return SUCCESS;
+  }
+  char *temp = new (std::nothrow) char[len + 1];
+  if (temp == nullptr) {
+    return NOT_ENOUGH_MEM;
+  }
+  delete this->language_;
+  this->language_ = temp;
+  size_t i = 0;
+  while (i < len) {
+    *(temp + i) = tolower(*(language + i));
+    ++i;
+  }
+  *(temp + len) = '\0';
+  return SUCCESS;
 }
 
-RState ResLocale::SetRegion(const char *region, size_t len)
-{
-    if (len == 0) {
-        delete this->region_;
-        this->region_ = nullptr;
-        return SUCCESS;
-    }
-    char *temp = new(std::nothrow) char[len + 1];
-    if (temp == nullptr) {
-        return NOT_ENOUGH_MEM;
-    }
+RState ResLocale::SetRegion(const char *region, size_t len) {
+  if (len == 0) {
     delete this->region_;
-    this->region_ = temp;
-    size_t i = 0;
-    while (i < len) {
-        *(temp + i) = toupper(*(region + i));
-        ++i;
-    }
-    *(temp + len) = '\0';
+    this->region_ = nullptr;
     return SUCCESS;
+  }
+  char *temp = new (std::nothrow) char[len + 1];
+  if (temp == nullptr) {
+    return NOT_ENOUGH_MEM;
+  }
+  delete this->region_;
+  this->region_ = temp;
+  size_t i = 0;
+  while (i < len) {
+    *(temp + i) = toupper(*(region + i));
+    ++i;
+  }
+  *(temp + len) = '\0';
+  return SUCCESS;
 }
 
-RState ResLocale::SetScript(const char *script, size_t len)
-{
-    if (len == 0) {
-        delete this->script_;
-        this->script_ = nullptr;
-        return SUCCESS;
-    }
-    char *temp = new(std::nothrow) char[len + 1];
-    if (temp == nullptr) {
-        return NOT_ENOUGH_MEM;
-    }
+RState ResLocale::SetScript(const char *script, size_t len) {
+  if (len == 0) {
     delete this->script_;
-    this->script_ = temp;
-    size_t i = 0;
-    while (i < len) {
-        if (i == 0) {
-            *(temp + i) = toupper(*(script + i));
-        } else {
-            *(temp + i) = tolower(*(script + i));
-        }
-        ++i;
-    }
-    *(temp + len) = '\0';
+    this->script_ = nullptr;
     return SUCCESS;
+  }
+  char *temp = new (std::nothrow) char[len + 1];
+  if (temp == nullptr) {
+    return NOT_ENOUGH_MEM;
+  }
+  delete this->script_;
+  this->script_ = temp;
+  size_t i = 0;
+  while (i < len) {
+    if (i == 0) {
+      *(temp + i) = toupper(*(script + i));
+    } else {
+      *(temp + i) = tolower(*(script + i));
+    }
+    ++i;
+  }
+  *(temp + len) = '\0';
+  return SUCCESS;
 }
 
-RState ResLocale::Init(const char *language, size_t languageLen, const char *script, size_t scriptLen,
-    const char *region, size_t regionLen)
-{
-    RState r = this->SetLanguage(language, languageLen);
-    if (r != SUCCESS) {
-        return r;
-    }
-    r = this->SetScript(script, scriptLen);
-    if (r != SUCCESS) {
-        return r;
-    }
-    r = this->SetRegion(region, regionLen);
-    if (r != SUCCESS) {
-        return r;
-    }
-    return SUCCESS;
+RState ResLocale::Init(const char *language, size_t languageLen,
+                       const char *script, size_t scriptLen, const char *region,
+                       size_t regionLen) {
+  RState r = this->SetLanguage(language, languageLen);
+  if (r != SUCCESS) {
+    return r;
+  }
+  r = this->SetScript(script, scriptLen);
+  if (r != SUCCESS) {
+    return r;
+  }
+  r = this->SetRegion(region, regionLen);
+  if (r != SUCCESS) {
+    return r;
+  }
+  return SUCCESS;
 }
 
 #ifdef SUPPORT_GRAPHICS
-RState ResLocale::CopyFromLocaleInfo(const Locale *other)
-{
-    if (other == nullptr) {
-        return ERROR;
-    }
-    return this->Init(other->getLanguage(), Utils::StrLen(other->getLanguage()), other->getScript(),
-        Utils::StrLen(other->getScript()), other->getCountry(), Utils::StrLen(other->getCountry()));
+RState ResLocale::CopyFromLocaleInfo(const Locale *other) {
+  if (other == nullptr) {
+    return ERROR;
+  }
+  return this->Init(other->getLanguage(), Utils::StrLen(other->getLanguage()),
+                    other->getScript(), Utils::StrLen(other->getScript()),
+                    other->getCountry(), Utils::StrLen(other->getCountry()));
 }
 #endif
 
-RState ResLocale::Copy(const ResLocale *other)
-{
-    if (other == nullptr) {
-        return ERROR;
-    }
-    return this->Init(other->GetLanguage(), Utils::StrLen(other->GetLanguage()), other->GetScript(),
-        Utils::StrLen(other->GetScript()), other->GetRegion(), Utils::StrLen(other->GetRegion()));
-}
-
-const char *ResLocale::GetLanguage() const
-{
-    return this->language_;
-}
-
-const char *ResLocale::GetRegion() const
-{
-    return this->region_;
-}
-
-const char *ResLocale::GetScript() const
-{
-    return this->script_;
-}
-
-RState ProcessSubtag(const char *curPos, int32_t subTagLen, uint16_t &nextType, ParseResult &r)
-{
-    if ((ResLocale::LANG_TYPE & nextType) && (LocaleMatcher::IsLanguageTag(curPos, subTagLen))) {
-        r.tempLanguage = curPos;
-        r.languageTagLen = subTagLen;
-        nextType = ResLocale::SCRIPT_TYPE | ResLocale::REGION_TYPE;
-        return SUCCESS;
-    }
-    if ((ResLocale::SCRIPT_TYPE & nextType) && LocaleMatcher::IsScriptTag(curPos, subTagLen)) {
-        r.tempScript = curPos;
-        r.scriptTagLen = subTagLen;
-        nextType = ResLocale::REGION_TYPE;
-        return SUCCESS;
-    }
-    if ((ResLocale::REGION_TYPE & nextType) && LocaleMatcher::IsRegionTag(curPos, subTagLen)) {
-        r.tempRegion = curPos;
-        r.regionTagLen = subTagLen;
-        nextType = ResLocale::END_TYPE;
-        return SUCCESS;
-    }
+RState ResLocale::Copy(const ResLocale *other) {
+  if (other == nullptr) {
     return ERROR;
+  }
+  return this->Init(other->GetLanguage(), Utils::StrLen(other->GetLanguage()),
+                    other->GetScript(), Utils::StrLen(other->GetScript()),
+                    other->GetRegion(), Utils::StrLen(other->GetRegion()));
 }
 
-void CheckArg(char sep, RState &rState)
-{
-    rState = SUCCESS;
-    if (sep != DASH_SEP && sep != UNDERLINE_SEP) {
-        rState = NOT_SUPPORT_SEP;
-    }
+const char *ResLocale::GetLanguage() const { return this->language_; }
+
+const char *ResLocale::GetRegion() const { return this->region_; }
+
+const char *ResLocale::GetScript() const { return this->script_; }
+
+RState ProcessSubtag(const char *curPos, int32_t subTagLen, uint16_t &nextType,
+                     ParseResult &r) {
+  if ((ResLocale::LANG_TYPE & nextType) &&
+      (LocaleMatcher::IsLanguageTag(curPos, subTagLen))) {
+    r.tempLanguage = curPos;
+    r.languageTagLen = subTagLen;
+    nextType = ResLocale::SCRIPT_TYPE | ResLocale::REGION_TYPE;
+    return SUCCESS;
+  }
+  if ((ResLocale::SCRIPT_TYPE & nextType) &&
+      LocaleMatcher::IsScriptTag(curPos, subTagLen)) {
+    r.tempScript = curPos;
+    r.scriptTagLen = subTagLen;
+    nextType = ResLocale::REGION_TYPE;
+    return SUCCESS;
+  }
+  if ((ResLocale::REGION_TYPE & nextType) &&
+      LocaleMatcher::IsRegionTag(curPos, subTagLen)) {
+    r.tempRegion = curPos;
+    r.regionTagLen = subTagLen;
+    nextType = ResLocale::END_TYPE;
+    return SUCCESS;
+  }
+  return ERROR;
 }
 
-ResLocale *ResLocale::CreateResLocale(ParseResult &r, RState &rState)
-{
-    ResLocale *resLocale = new(std::nothrow) ResLocale;
-    if (resLocale == nullptr) {
-        rState = NOT_ENOUGH_MEM;
-        return nullptr;
-    }
-    rState = resLocale->Init(r.tempLanguage, r.languageTagLen, r.tempScript, r.scriptTagLen,
-        r.tempRegion, r.regionTagLen);
-    if (rState == SUCCESS) {
-        return resLocale;
-    }
-    delete resLocale;
+void CheckArg(char sep, RState &rState) {
+  rState = SUCCESS;
+  if (sep != DASH_SEP && sep != UNDERLINE_SEP) {
+    rState = NOT_SUPPORT_SEP;
+  }
+}
+
+ResLocale *ResLocale::CreateResLocale(ParseResult &r, RState &rState) {
+  ResLocale *resLocale = new (std::nothrow) ResLocale;
+  if (resLocale == nullptr) {
+    rState = NOT_ENOUGH_MEM;
     return nullptr;
+  }
+  rState = resLocale->Init(r.tempLanguage, r.languageTagLen, r.tempScript,
+                           r.scriptTagLen, r.tempRegion, r.regionTagLen);
+  if (rState == SUCCESS) {
+    return resLocale;
+  }
+  delete resLocale;
+  return nullptr;
 }
 
-ResLocale *ResLocale::DoParse(const char *str, char sep, RState &rState)
-{
-    uint16_t nextType = LANG_TYPE;
-    const char *nextPos = str;
-    const char *curPos = nullptr;
-    ParseResult r;
-    while (nextPos) {
-        if (nextType == END_TYPE) {
-            break;
-        }
-        const char *pSep = nextPos;
-        curPos = nextPos;
-        while (*pSep) {
-            if (*pSep == sep) {
-                break;
-            }
-            pSep++;
-        }
-        nextPos = ((*pSep == 0) ? nullptr : (pSep + 1));
-        int16_t subTagLen = pSep - curPos;
-        if (nextType & LANG_TYPE) {
-            rState = ProcessSubtag(curPos, subTagLen, nextType, r);
-            if (rState == SUCCESS) {
-                continue;
-            }
-            rState = INVALID_BCP47_LANGUAGE_SUBTAG;
-            return nullptr;
-        }
-        if (nextType & SCRIPT_TYPE) {
-            rState = ProcessSubtag(curPos, subTagLen, nextType, r);
-            if (rState == SUCCESS) {
-                continue;
-            }
-            rState = INVALID_BCP47_SCRIPT_SUBTAG;
-            return nullptr;
-        }
-        if (nextType & REGION_TYPE) {
-            rState = ProcessSubtag(curPos, subTagLen, nextType, r);
-            if (rState == SUCCESS) {
-                continue;
-            }
-            rState = INVALID_BCP47_REGION_SUBTAG;
-            return nullptr;
-        }
+ResLocale *ResLocale::DoParse(const char *str, char sep, RState &rState) {
+  uint16_t nextType = LANG_TYPE;
+  const char *nextPos = str;
+  const char *curPos = nullptr;
+  ParseResult r;
+  while (nextPos) {
+    if (nextType == END_TYPE) {
+      break;
     }
-    return CreateResLocale(r, rState);
+    const char *pSep = nextPos;
+    curPos = nextPos;
+    while (*pSep) {
+      if (*pSep == sep) {
+        break;
+      }
+      pSep++;
+    }
+    nextPos = ((*pSep == 0) ? nullptr : (pSep + 1));
+    int16_t subTagLen = pSep - curPos;
+    if (nextType & LANG_TYPE) {
+      rState = ProcessSubtag(curPos, subTagLen, nextType, r);
+      if (rState == SUCCESS) {
+        continue;
+      }
+      rState = INVALID_BCP47_LANGUAGE_SUBTAG;
+      return nullptr;
+    }
+    if (nextType & SCRIPT_TYPE) {
+      rState = ProcessSubtag(curPos, subTagLen, nextType, r);
+      if (rState == SUCCESS) {
+        continue;
+      }
+      rState = INVALID_BCP47_SCRIPT_SUBTAG;
+      return nullptr;
+    }
+    if (nextType & REGION_TYPE) {
+      rState = ProcessSubtag(curPos, subTagLen, nextType, r);
+      if (rState == SUCCESS) {
+        continue;
+      }
+      rState = INVALID_BCP47_REGION_SUBTAG;
+      return nullptr;
+    }
+  }
+  return CreateResLocale(r, rState);
 }
 
-ResLocale *ResLocale::BuildFromString(const char *str, char sep, RState &rState)
-{
-    CheckArg(sep, rState);
-    if (rState != SUCCESS) {
-        return nullptr;
-    }
-    size_t strLen = Utils::StrLen(str);
-    if (strLen == 0) {
-        return nullptr;
-    }
-    return DoParse(str, sep, rState);
+ResLocale *ResLocale::BuildFromString(const char *str, char sep,
+                                      RState &rState) {
+  CheckArg(sep, rState);
+  if (rState != SUCCESS) {
+    return nullptr;
+  }
+  size_t strLen = Utils::StrLen(str);
+  if (strLen == 0) {
+    return nullptr;
+  }
+  return DoParse(str, sep, rState);
 } // end of ParseBCP47Tag
 
-ResLocale *ResLocale::BuildFromParts(const char *language, const char *script, const char *region, RState &rState)
-{
-    size_t len = Utils::StrLen(language);
-    if (len == 0) {
-        rState = INVALID_BCP47_LANGUAGE_SUBTAG;
-        return nullptr;
-    }
-
-    const char *tempLanguage = nullptr;
-    const char *tempScript = nullptr;
-    const char *tempRegion = nullptr;
-    size_t languageTagLen = 0;
-    size_t scriptTagLen = 0;
-    size_t regionTagLen = 0;
-    if (!LocaleMatcher::IsLanguageTag(language, len)) {
-        rState = INVALID_BCP47_LANGUAGE_SUBTAG;
-        return nullptr;
-    }
-    tempLanguage = language;
-    languageTagLen = len;
-
-    len = Utils::StrLen(script);
-    if (len > 0) {
-        if (!LocaleMatcher::IsScriptTag(script, len)) {
-            rState = INVALID_BCP47_SCRIPT_SUBTAG;
-            return nullptr;
-        }
-        tempScript = script;
-        scriptTagLen = len;
-    }
-    len = Utils::StrLen(region);
-    if (len > 0) {
-        if (!LocaleMatcher::IsRegionTag(region, len)) {
-            rState = INVALID_BCP47_REGION_SUBTAG;
-            return nullptr;
-        }
-        tempRegion = region;
-        regionTagLen = len;
-    }
-    ResLocale *resLocale = new(std::nothrow) ResLocale;
-    if (resLocale == nullptr) {
-        rState = NOT_ENOUGH_MEM;
-        return nullptr;
-    }
-    rState = resLocale->Init(tempLanguage, languageTagLen, tempScript, scriptTagLen, tempRegion, regionTagLen);
-    if (rState == SUCCESS) {
-        return resLocale;
-    }
-    delete resLocale;
+ResLocale *ResLocale::BuildFromParts(const char *language, const char *script,
+                                     const char *region, RState &rState) {
+  size_t len = Utils::StrLen(language);
+  if (len == 0) {
+    rState = INVALID_BCP47_LANGUAGE_SUBTAG;
     return nullptr;
+  }
+
+  const char *tempLanguage = nullptr;
+  const char *tempScript = nullptr;
+  const char *tempRegion = nullptr;
+  size_t languageTagLen = 0;
+  size_t scriptTagLen = 0;
+  size_t regionTagLen = 0;
+  if (!LocaleMatcher::IsLanguageTag(language, len)) {
+    rState = INVALID_BCP47_LANGUAGE_SUBTAG;
+    return nullptr;
+  }
+  tempLanguage = language;
+  languageTagLen = len;
+
+  len = Utils::StrLen(script);
+  if (len > 0) {
+    if (!LocaleMatcher::IsScriptTag(script, len)) {
+      rState = INVALID_BCP47_SCRIPT_SUBTAG;
+      return nullptr;
+    }
+    tempScript = script;
+    scriptTagLen = len;
+  }
+  len = Utils::StrLen(region);
+  if (len > 0) {
+    if (!LocaleMatcher::IsRegionTag(region, len)) {
+      rState = INVALID_BCP47_REGION_SUBTAG;
+      return nullptr;
+    }
+    tempRegion = region;
+    regionTagLen = len;
+  }
+  ResLocale *resLocale = new (std::nothrow) ResLocale;
+  if (resLocale == nullptr) {
+    rState = NOT_ENOUGH_MEM;
+    return nullptr;
+  }
+  rState = resLocale->Init(tempLanguage, languageTagLen, tempScript,
+                           scriptTagLen, tempRegion, regionTagLen);
+  if (rState == SUCCESS) {
+    return resLocale;
+  }
+  delete resLocale;
+  return nullptr;
 };
 
 #ifdef SUPPORT_GRAPHICS
-const Locale *ResLocale::GetDefault()
-{
-    AutoMutex mutex(ResLocale::lock_);
-    return ResLocale::defaultLocale_;
+const Locale *ResLocale::GetDefault() {
+  AutoMutex mutex(ResLocale::lock_);
+  return ResLocale::defaultLocale_;
 }
 
-bool ResLocale::UpdateDefault(const Locale &localeInfo, bool needNotify)
-{
-    AutoMutex mutex(ResLocale::lock_);
-    UErrorCode errCode = U_ZERO_ERROR;
-    Locale temp = icu::LocaleBuilder().setLocale(localeInfo).build(errCode);
-    if (!U_SUCCESS(errCode)) {
-        return false;
-    }
-    delete ResLocale::defaultLocale_;
-    ResLocale::defaultLocale_ = new Locale(temp);
-    return true;
+bool ResLocale::UpdateDefault(const Locale &localeInfo, bool needNotify) {
+  AutoMutex mutex(ResLocale::lock_);
+  UErrorCode errCode = U_ZERO_ERROR;
+  Locale temp = icu::LocaleBuilder().setLocale(localeInfo).build(errCode);
+  if (!U_SUCCESS(errCode)) {
+    return false;
+  }
+  delete ResLocale::defaultLocale_;
+  ResLocale::defaultLocale_ = new Locale(temp);
+  return true;
 };
 #endif
 
-ResLocale::~ResLocale()
-{
-    if (this->language_ != nullptr) {
-        delete[] this->language_;
-        this->language_ = nullptr;
-    }
+ResLocale::~ResLocale() {
+  if (this->language_ != nullptr) {
+    delete[] this->language_;
+    this->language_ = nullptr;
+  }
 
-    if (this->script_ != nullptr) {
-        delete[] this->script_;
-        this->script_ = nullptr;
-    }
+  if (this->script_ != nullptr) {
+    delete[] this->script_;
+    this->script_ = nullptr;
+  }
 
-    if (this->region_ != nullptr) {
-        delete[] this->region_;
-        this->region_ = nullptr;
-    }
+  if (this->region_ != nullptr) {
+    delete[] this->region_;
+    this->region_ = nullptr;
+  }
 }
 
 #ifdef SUPPORT_GRAPHICS
-Locale *BuildFromString(const char *str, char sep, RState &rState)
-{
-    ResLocale *resLocale = ResLocale::BuildFromString(str, sep, rState);
-    if (rState == SUCCESS && resLocale != nullptr) {
-        UErrorCode errCode = U_ZERO_ERROR;
-        Locale temp = icu::LocaleBuilder().setLanguage(resLocale->GetLanguage())
-            .setRegion(resLocale->GetRegion()).setScript(resLocale->GetScript()).build(errCode);
-
-        if (!U_SUCCESS(errCode)) {
-            delete resLocale;
-            rState = ERROR;
-            return nullptr;
-        }
-        Locale *retLocal = new Locale(temp);
-        return retLocal;
-    }
-    return nullptr;
-};
-
-Locale *BuildFromParts(const char *language, const char *script, const char *region, RState &rState)
-{
-    size_t len = Utils::StrLen(language);
-    if (len == 0) {
-        rState = INVALID_BCP47_LANGUAGE_SUBTAG;
-        return nullptr;
-    }
-    if (!(LocaleMatcher::IsLanguageTag(language, len))) {
-        rState = INVALID_BCP47_LANGUAGE_SUBTAG;
-        return nullptr;
-    }
-
-    len = Utils::StrLen(script);
-    if (len > 0) {
-        if (LocaleMatcher::IsScriptTag(script, len) == 0) {
-            rState = INVALID_BCP47_SCRIPT_SUBTAG;
-            return nullptr;
-        }
-    }
-    len = Utils::StrLen(region);
-    if (len > 0) {
-        if (LocaleMatcher::IsRegionTag(region, len) == 0) {
-            rState = INVALID_BCP47_REGION_SUBTAG;
-            return nullptr;
-        }
-    }
+Locale *BuildFromString(const char *str, char sep, RState &rState) {
+  ResLocale *resLocale = ResLocale::BuildFromString(str, sep, rState);
+  if (rState == SUCCESS && resLocale != nullptr) {
     UErrorCode errCode = U_ZERO_ERROR;
-    Locale localeInfo = icu::LocaleBuilder().setLanguage(language)
-        .setRegion(region).setScript(script).build(errCode);
+    Locale temp = icu::LocaleBuilder()
+                      .setLanguage(resLocale->GetLanguage())
+                      .setRegion(resLocale->GetRegion())
+                      .setScript(resLocale->GetScript())
+                      .build(errCode);
+
     if (!U_SUCCESS(errCode)) {
-        rState = ERROR;
-        return nullptr;
+      delete resLocale;
+      rState = ERROR;
+      return nullptr;
     }
-    Locale *retLocal = new Locale(localeInfo);
+    Locale *retLocal = new Locale(temp);
     return retLocal;
+  }
+  return nullptr;
+};
+
+Locale *BuildFromParts(const char *language, const char *script,
+                       const char *region, RState &rState) {
+  size_t len = Utils::StrLen(language);
+  if (len == 0) {
+    rState = INVALID_BCP47_LANGUAGE_SUBTAG;
+    return nullptr;
+  }
+  if (!(LocaleMatcher::IsLanguageTag(language, len))) {
+    rState = INVALID_BCP47_LANGUAGE_SUBTAG;
+    return nullptr;
+  }
+
+  len = Utils::StrLen(script);
+  if (len > 0) {
+    if (LocaleMatcher::IsScriptTag(script, len) == 0) {
+      rState = INVALID_BCP47_SCRIPT_SUBTAG;
+      return nullptr;
+    }
+  }
+  len = Utils::StrLen(region);
+  if (len > 0) {
+    if (LocaleMatcher::IsRegionTag(region, len) == 0) {
+      rState = INVALID_BCP47_REGION_SUBTAG;
+      return nullptr;
+    }
+  }
+  UErrorCode errCode = U_ZERO_ERROR;
+  Locale localeInfo = icu::LocaleBuilder()
+                          .setLanguage(language)
+                          .setRegion(region)
+                          .setScript(script)
+                          .build(errCode);
+  if (!U_SUCCESS(errCode)) {
+    rState = ERROR;
+    return nullptr;
+  }
+  Locale *retLocal = new Locale(localeInfo);
+  return retLocal;
 }
 
-const Locale *GetSysDefault()
-{
-    return ResLocale::GetDefault();
-}
+const Locale *GetSysDefault() { return ResLocale::GetDefault(); }
 
-void UpdateSysDefault(const Locale &localeInfo, bool needNotify)
-{
-    ResLocale::UpdateDefault(localeInfo, needNotify);
+void UpdateSysDefault(const Locale &localeInfo, bool needNotify) {
+  ResLocale::UpdateDefault(localeInfo, needNotify);
 }
 #endif
 
-void FindAndSort(const std::string localeStr, std::vector<std::string> &candidateLocale,
-    std::vector<std::string> &outValue)
-{
-    if (candidateLocale.size() == 0) {
-        return;
+void FindAndSort(const std::string localeStr,
+                 std::vector<std::string> &candidateLocale,
+                 std::vector<std::string> &outValue) {
+  if (candidateLocale.size() == 0) {
+    return;
+  }
+  std::vector<ResLocale *> tempCandidate;
+  RState state = SUCCESS;
+  ResLocale *currentLocale =
+      ResLocale::BuildFromString(localeStr.c_str(), DASH_SEP, state);
+  LocaleMatcher::Normalize(currentLocale);
+  std::vector<std::string>::const_iterator iter;
+  for (iter = candidateLocale.cbegin(); iter != candidateLocale.cend();
+       ++iter) {
+    ResLocale *resLocale =
+        ResLocale::BuildFromString(iter->c_str(), DASH_SEP, state);
+    if (state == SUCCESS) {
+      LocaleMatcher::Normalize(resLocale);
+      bool isMatch = LocaleMatcher::Match(currentLocale, resLocale);
+      if (isMatch) {
+        tempCandidate.push_back(resLocale);
+        outValue.push_back(*iter);
+      } else {
+        delete resLocale;
+      }
+    } else {
+      delete resLocale;
     }
-    std::vector<ResLocale *> tempCandidate;
-    RState state = SUCCESS;
-    ResLocale *currentLocale = ResLocale::BuildFromString(localeStr.c_str(), DASH_SEP, state);
-    LocaleMatcher::Normalize(currentLocale);
-    std::vector<std::string>::const_iterator iter;
-    for (iter = candidateLocale.cbegin(); iter != candidateLocale.cend(); ++iter) {
-        ResLocale *resLocale = ResLocale::BuildFromString(iter->c_str(), DASH_SEP, state);
-        if (state == SUCCESS) {
-            LocaleMatcher::Normalize(resLocale);
-            bool isMatch = LocaleMatcher::Match(currentLocale, resLocale);
-            if (isMatch) {
-                tempCandidate.push_back(resLocale);
-                outValue.push_back(*iter);
-            } else {
-                delete resLocale;
-            }
-        } else {
-            delete resLocale;
-        }
-    }
-    // sort
-    std::size_t len = tempCandidate.size();
-    if (len == 0) {
-        delete currentLocale;
-        return;
-    }
-    for (std::size_t i = 0; i < len - 1; i++) {
-        for (std::size_t j = 0; j < len - 1 - i; j++) {
-            if (LocaleMatcher::IsMoreSuitable(tempCandidate.at(j), tempCandidate.at(j + 1), currentLocale) <= 0) {
-                ResLocale *temp = tempCandidate.at(j + 1);
-                tempCandidate.at(j + 1) = tempCandidate.at(j);
-                tempCandidate.at(j) = temp;
-                std::string tempStr = outValue.at(j + 1);
-                outValue.at(j + 1) = outValue.at(j);
-                outValue.at(j) = tempStr;
-            }
-        }
-    }
-
-    for (auto iter = tempCandidate.cbegin(); iter != tempCandidate.cend(); iter++) {
-        delete *iter;
-    }
+  }
+  // sort
+  std::size_t len = tempCandidate.size();
+  if (len == 0) {
     delete currentLocale;
+    return;
+  }
+  for (std::size_t i = 0; i < len - 1; i++) {
+    for (std::size_t j = 0; j < len - 1 - i; j++) {
+      if (LocaleMatcher::IsMoreSuitable(tempCandidate.at(j),
+                                        tempCandidate.at(j + 1),
+                                        currentLocale) <= 0) {
+        ResLocale *temp = tempCandidate.at(j + 1);
+        tempCandidate.at(j + 1) = tempCandidate.at(j);
+        tempCandidate.at(j) = temp;
+        std::string tempStr = outValue.at(j + 1);
+        outValue.at(j + 1) = outValue.at(j);
+        outValue.at(j) = tempStr;
+      }
+    }
+  }
+
+  for (auto iter = tempCandidate.cbegin(); iter != tempCandidate.cend();
+       iter++) {
+    delete *iter;
+  }
+  delete currentLocale;
 }
 } // namespace Resource
 } // namespace Global

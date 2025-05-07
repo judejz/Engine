@@ -16,21 +16,24 @@
 #include "ndk_data_conversion.h"
 
 namespace OHOS::UDMF {
-    Status NdkDataConversion::GetNativeUnifiedData(OH_UdmfData* ndkData, std::shared_ptr<UnifiedData>& data)
-    {
-        if (ndkData == nullptr || data == nullptr || ndkData->cid != NdkStructId::UDMF_UNIFIED_DATA_STRUCT_ID) {
-            return Status::E_INVALID_PARAMETERS;
-        }
-        data = ndkData->unifiedData_;
-        return Status::E_OK;
-    }
-
-    Status NdkDataConversion::GetNdkUnifiedData(std::shared_ptr<UnifiedData> data, OH_UdmfData* ndkData)
-    {
-        if (data == nullptr || ndkData == nullptr || ndkData->cid != NdkStructId::UDMF_UNIFIED_DATA_STRUCT_ID) {
-            return Status::E_INVALID_PARAMETERS;
-        }
-        ndkData->unifiedData_ = data;
-        return Status::E_OK;
-    }
+Status
+NdkDataConversion::GetNativeUnifiedData(OH_UdmfData *ndkData,
+                                        std::shared_ptr<UnifiedData> &data) {
+  if (ndkData == nullptr || data == nullptr ||
+      ndkData->cid != NdkStructId::UDMF_UNIFIED_DATA_STRUCT_ID) {
+    return Status::E_INVALID_PARAMETERS;
+  }
+  data = ndkData->unifiedData_;
+  return Status::E_OK;
 }
+
+Status NdkDataConversion::GetNdkUnifiedData(std::shared_ptr<UnifiedData> data,
+                                            OH_UdmfData *ndkData) {
+  if (data == nullptr || ndkData == nullptr ||
+      ndkData->cid != NdkStructId::UDMF_UNIFIED_DATA_STRUCT_ID) {
+    return Status::E_INVALID_PARAMETERS;
+  }
+  ndkData->unifiedData_ = data;
+  return Status::E_OK;
+}
+} // namespace OHOS::UDMF

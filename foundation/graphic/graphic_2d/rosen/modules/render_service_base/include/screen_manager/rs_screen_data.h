@@ -36,8 +36,8 @@ public:
     RSScreenData(RSScreenCapability capability, RSScreenModeInfo activityModeInfo,
         const std::vector<RSScreenModeInfo>& supportModeInfo, ScreenPowerStatus powerStatus);
     ~RSScreenData() = default;
-    [[nodiscard]] static RSScreenData* Unmarshalling(Parcel &parcel);
-    bool Marshalling(Parcel &parcel) const override;
+    [[nodiscard]] static RSScreenData* Unmarshalling(Parcel& parcel);
+    bool Marshalling(Parcel& parcel) const override;
 
     void SetCapability(const RSScreenCapability& capability);
     void SetActivityModeInfo(const RSScreenModeInfo& activityModeInfo);
@@ -50,8 +50,8 @@ public:
     ScreenPowerStatus GetPowerStatus() const;
 
 private:
-    bool WriteVector(const std::vector<RSScreenModeInfo> &supportModes, Parcel &parcel) const;
-    static bool ReadVector(std::vector<RSScreenModeInfo> &unmarsupportModes, uint32_t unmarModeCount, Parcel &parcel);
+    bool WriteVector(const std::vector<RSScreenModeInfo>& supportModes, Parcel& parcel) const;
+    static bool ReadVector(std::vector<RSScreenModeInfo>& unmarsupportModes, uint32_t unmarModeCount, Parcel& parcel);
     RSScreenCapability capability_;
     RSScreenModeInfo activityModeInfo_;
     std::vector<RSScreenModeInfo> supportModeInfo_;

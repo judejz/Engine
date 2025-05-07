@@ -15,28 +15,31 @@
 
 #ifndef AVMUXER_SAMPLE
 #define AVMUXER_SAMPLE
-#include <iostream>
 #include "avformat_mock.h"
 #include "avmuxer_mock.h"
+#include <iostream>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVMuxerSample : public NoCopyable {
 public:
-    explicit AVMuxerSample();
-    virtual ~AVMuxerSample();
-    bool CreateMuxer(int32_t fd, const OH_AVOutputFormat format);
-    int32_t Destroy();
-    int32_t Start();
-    int32_t Stop();
-    int32_t AddTrack(int32_t &trackIndex, std::shared_ptr<FormatMock> &trackFormat);
-    int32_t WriteSample(uint32_t trackIndex, const uint8_t *sample, const OH_AVCodecBufferAttr &info);
-    int32_t WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer *sample);
-    int32_t SetRotation(int32_t rotation);
-    int32_t SetTimedMetadata();
+  explicit AVMuxerSample();
+  virtual ~AVMuxerSample();
+  bool CreateMuxer(int32_t fd, const OH_AVOutputFormat format);
+  int32_t Destroy();
+  int32_t Start();
+  int32_t Stop();
+  int32_t AddTrack(int32_t &trackIndex,
+                   std::shared_ptr<FormatMock> &trackFormat);
+  int32_t WriteSample(uint32_t trackIndex, const uint8_t *sample,
+                      const OH_AVCodecBufferAttr &info);
+  int32_t WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer *sample);
+  int32_t SetRotation(int32_t rotation);
+  int32_t SetTimedMetadata();
+
 private:
-    std::shared_ptr<AVMuxerMock> muxer_;
+  std::shared_ptr<AVMuxerMock> muxer_;
 };
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVMUXER_SAMPLE

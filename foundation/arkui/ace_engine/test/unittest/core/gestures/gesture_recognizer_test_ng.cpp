@@ -46,12 +46,12 @@ HWTEST_F(GestureRecognizerTestNg, TriggerGestureJudgeCallbackTest001, TestSize.L
      * @tc.steps: step1. create Recognizer、TargetComponent.
      */
     RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    RefPtr<LongPressRecognizer> longPressRecognizerPtr = AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizerPtr =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     RefPtr<PanGestureOption> panGestureOption = AceType::MakeRefPtr<PanGestureOption>();
     RefPtr<PanRecognizer> panRecognizerPtr = AceType::MakeRefPtr<PanRecognizer>(panGestureOption);
-    RefPtr<PinchRecognizer> pinchRecognizerPtr = AceType::MakeRefPtr<PinchRecognizer>(SINGLE_FINGER_NUMBER,
-        PINCH_GESTURE_DISTANCE);
+    RefPtr<PinchRecognizer> pinchRecognizerPtr =
+        AceType::MakeRefPtr<PinchRecognizer>(SINGLE_FINGER_NUMBER, PINCH_GESTURE_DISTANCE);
     RefPtr<RotationRecognizer> rotationRecognizerPtr =
         AceType::MakeRefPtr<RotationRecognizer>(SINGLE_FINGER_NUMBER, ROTATION_GESTURE_ANGLE);
     SwipeDirection swipeDirection;
@@ -61,7 +61,8 @@ HWTEST_F(GestureRecognizerTestNg, TriggerGestureJudgeCallbackTest001, TestSize.L
     RefPtr<NG::TargetComponent> targetComponent = AceType::MakeRefPtr<TargetComponent>();
 
     auto gestureJudgeFunc = [](const RefPtr<GestureInfo>& gestureInfo, const std::shared_ptr<BaseGestureEvent>& info) {
-        return GestureJudgeResult::REJECT;};
+        return GestureJudgeResult::REJECT;
+    };
     targetComponent->SetOnGestureJudgeBegin(gestureJudgeFunc);
     /**
      * @tc.steps: step2. call TriggerGestureJudgeCallback function and compare result.
@@ -161,11 +162,9 @@ HWTEST_F(GestureRecognizerTestNg, TransformTest002, TestSize.Level1)
      */
     FRAME_NODE_0->localMat_ = Matrix4::CreateIdentity();
     FRAME_NODE_1->localMat_ = Matrix4::Invert(
-            Matrix4::CreateTranslate(100, 200, 0) * Matrix4::CreateRotate(90, 0, 0, 1) *
-            Matrix4::CreateScale(0.6, 0.8, 1));
+        Matrix4::CreateTranslate(100, 200, 0) * Matrix4::CreateRotate(90, 0, 0, 1) * Matrix4::CreateScale(0.6, 0.8, 1));
     FRAME_NODE_2->localMat_ = Matrix4::Invert(
-            Matrix4::CreateTranslate(400, 300, 0) * Matrix4::CreateRotate(30, 0, 0, 1) *
-            Matrix4::CreateScale(0.5, 0.5, 1));
+        Matrix4::CreateTranslate(400, 300, 0) * Matrix4::CreateRotate(30, 0, 0, 1) * Matrix4::CreateScale(0.5, 0.5, 1));
 
     /**
      * @tc.steps: step3. call callback function.
@@ -196,11 +195,9 @@ HWTEST_F(GestureRecognizerTestNg, TransformTest003, TestSize.Level1)
      */
     FRAME_NODE_0->localMat_ = Matrix4::CreateIdentity();
     FRAME_NODE_2->localMat_ = Matrix4::Invert(
-            Matrix4::CreateTranslate(100, 200, 0) * Matrix4::CreateRotate(90, 0, 0, 1) *
-            Matrix4::CreateScale(0.6, 0.8, 1));
+        Matrix4::CreateTranslate(100, 200, 0) * Matrix4::CreateRotate(90, 0, 0, 1) * Matrix4::CreateScale(0.6, 0.8, 1));
     FRAME_NODE_1->localMat_ = Matrix4::Invert(
-            Matrix4::CreateTranslate(400, 300, 0) * Matrix4::CreateRotate(30, 0, 0, 1) *
-            Matrix4::CreateScale(0.5, 0.5, 1));
+        Matrix4::CreateTranslate(400, 300, 0) * Matrix4::CreateRotate(30, 0, 0, 1) * Matrix4::CreateScale(0.5, 0.5, 1));
 
     /**
      * @tc.steps: step3. call callback function.
@@ -226,7 +223,8 @@ HWTEST_F(GestureRecognizerTestNg, PanPressRecognizerHandleTouchMoveEventTest001,
     RefPtr<PanRecognizer> panRecognizerPtr = AceType::MakeRefPtr<PanRecognizer>(panGestureOption);
     RefPtr<NG::TargetComponent> targetComponent = AceType::MakeRefPtr<TargetComponent>();
     auto gestureJudgeFunc = [](const RefPtr<GestureInfo>& gestureInfo, const std::shared_ptr<BaseGestureEvent>& info) {
-        return GestureJudgeResult::REJECT;};
+        return GestureJudgeResult::REJECT;
+    };
     auto frameNode = FrameNode::CreateFrameNode("myButton", 100, AceType::MakeRefPtr<Pattern>());
     auto guestureEventHub = frameNode->GetOrCreateGestureEventHub();
     PanDirection panDirection;
@@ -296,7 +294,8 @@ HWTEST_F(GestureRecognizerTestNg, PanPressRecognizerHandleTouchMoveEventTest002,
     RefPtr<PanRecognizer> panRecognizerPtr = AceType::MakeRefPtr<PanRecognizer>(panGestureOption);
     RefPtr<NG::TargetComponent> targetComponent = AceType::MakeRefPtr<TargetComponent>();
     auto gestureJudgeFunc = [](const RefPtr<GestureInfo>& gestureInfo, const std::shared_ptr<BaseGestureEvent>& info) {
-        return GestureJudgeResult::REJECT;};
+        return GestureJudgeResult::REJECT;
+    };
     auto frameNode = FrameNode::CreateFrameNode("myButton", 100, AceType::MakeRefPtr<Pattern>());
     auto guestureEventHub = frameNode->GetOrCreateGestureEventHub();
     PanDirection panDirection;

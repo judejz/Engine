@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
+#include "concurrent_task_client.h"
+#include "concurrent_task_log.h"
+#include "gtest/gtest.h"
+#include <iostream>
 #include <map>
 #include <string>
 #include <unistd.h>
-#include <iostream>
-#include "gtest/gtest.h"
-#include "concurrent_task_log.h"
-#include "concurrent_task_client.h"
 
 namespace OHOS {
 namespace ConcurrentTask {
@@ -32,47 +32,37 @@ constexpr int HUGE_ITEM = 1000000;
 
 class ConcurrentSvcIntfTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
-static int QueryInterval(int item)
-{
-    IntervalReply rs;
-    rs.rtgId = -1;
-    cout << "start to query renderService" <<endl;
-    OHOS::ConcurrentTask::ConcurrentTaskClient::GetInstance().QueryInterval(
-        item, rs);
-    return rs.rtgId;
+static int QueryInterval(int item) {
+  IntervalReply rs;
+  rs.rtgId = -1;
+  cout << "start to query renderService" << endl;
+  OHOS::ConcurrentTask::ConcurrentTaskClient::GetInstance().QueryInterval(item,
+                                                                          rs);
+  return rs.rtgId;
 }
 
-void ConcurrentSvcIntfTest::SetUpTestCase()
-{
-}
+void ConcurrentSvcIntfTest::SetUpTestCase() {}
 
-void ConcurrentSvcIntfTest::TearDownTestCase()
-{
-}
+void ConcurrentSvcIntfTest::TearDownTestCase() {}
 
-void ConcurrentSvcIntfTest::SetUp()
-{
-}
+void ConcurrentSvcIntfTest::SetUp() {}
 
-void ConcurrentSvcIntfTest::TearDown()
-{
-}
+void ConcurrentSvcIntfTest::TearDown() {}
 
 /**
  * @tc.name: QueryBeforeGetPriv
  * @tc.desc: Before get privlege, render query result should be wrong
  * @tc.type: FUNC
  */
-HWTEST_F(ConcurrentSvcIntfTest, QueryBeforeGetPriv, TestSize.Level1)
-{
-    int grpId = QueryInterval(QUERY_RENDER);
-    EXPECT_EQ(grpId, -1);
+HWTEST_F(ConcurrentSvcIntfTest, QueryBeforeGetPriv, TestSize.Level1) {
+  int grpId = QueryInterval(QUERY_RENDER);
+  EXPECT_EQ(grpId, -1);
 }
 
 /**
@@ -80,10 +70,9 @@ HWTEST_F(ConcurrentSvcIntfTest, QueryBeforeGetPriv, TestSize.Level1)
  * @tc.desc: If query a huge item, should return invalid.
  * @tc.type: FUNC
  */
-HWTEST_F(ConcurrentSvcIntfTest, QueryHugeItem, TestSize.Level1)
-{
-    int grpId = QueryInterval(HUGE_ITEM);
-    EXPECT_LT(grpId, 0);
+HWTEST_F(ConcurrentSvcIntfTest, QueryHugeItem, TestSize.Level1) {
+  int grpId = QueryInterval(HUGE_ITEM);
+  EXPECT_LT(grpId, 0);
 }
 
 /**
@@ -91,10 +80,9 @@ HWTEST_F(ConcurrentSvcIntfTest, QueryHugeItem, TestSize.Level1)
  * @tc.desc: If query a huge item, should return invalid.
  * @tc.type: FUNC
  */
-HWTEST_F(ConcurrentSvcIntfTest, QueryNagativeItem, TestSize.Level1)
-{
-    int grpId = QueryInterval(-1);
-    EXPECT_LT(grpId, 0);
+HWTEST_F(ConcurrentSvcIntfTest, QueryNagativeItem, TestSize.Level1) {
+  int grpId = QueryInterval(-1);
+  EXPECT_LT(grpId, 0);
 }
 
 /**
@@ -102,13 +90,12 @@ HWTEST_F(ConcurrentSvcIntfTest, QueryNagativeItem, TestSize.Level1)
  * @tc.desc: Confirm the test binary can execute seteuid function.
  * @tc.type: FUNC
  */
-HWTEST_F(ConcurrentSvcIntfTest, QueryRenderServiceTest, TestSize.Level1)
-{
-    int grpId = QueryInterval(QUERY_RENDER_SERVICE_MAIN);
+HWTEST_F(ConcurrentSvcIntfTest, QueryRenderServiceTest, TestSize.Level1) {
+  int grpId = QueryInterval(QUERY_RENDER_SERVICE_MAIN);
 #if TDD_MUSL
-    EXPECT_GT(grpId, 0);
+  EXPECT_GT(grpId, 0);
 #else
-    (void)grpId;
+  (void)grpId;
 #endif
 }
 
@@ -117,10 +104,9 @@ HWTEST_F(ConcurrentSvcIntfTest, QueryRenderServiceTest, TestSize.Level1)
  * @tc.desc: Qu.
  * @tc.type: FUNC
  */
-HWTEST_F(ConcurrentSvcIntfTest, QueryInvalidValueTest, TestSize.Level1)
-{
-    int grpId = QueryInterval(QURRY_TYPE_MAX);
-    EXPECT_LT(grpId, 0);
+HWTEST_F(ConcurrentSvcIntfTest, QueryInvalidValueTest, TestSize.Level1) {
+  int grpId = QueryInterval(QURRY_TYPE_MAX);
+  EXPECT_LT(grpId, 0);
 }
-}
-}
+} // namespace ConcurrentTask
+} // namespace OHOS

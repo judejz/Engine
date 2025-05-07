@@ -16,92 +16,53 @@
 #ifndef IMAGE_CREATOR_PRIVATE_H
 #define IMAGE_CREATOR_PRIVATE_H
 
-#include <surface.h>
-#include <list>
 #include "iconsumer_surface.h"
+#include <list>
+#include <surface.h>
 
 namespace OHOS {
 namespace Media {
 class ImageCreatorContext {
 public:
-    ImageCreatorContext() {
-    };
-    ~ImageCreatorContext() {
-    };
-    OHOS::sptr<OHOS::SurfaceBuffer> currentCreatorBuffer_;
-    static std::shared_ptr<ImageCreatorContext> CreateImageCreatorContext();
-    void SetCreatorBufferConsumer(sptr<IConsumerSurface> &consumer)
-    {
-        creatorConsumerSurface_ = consumer;
-    }
-    sptr<IConsumerSurface> GetCreatorBufferConsumer()
-    {
-        return creatorConsumerSurface_;
-    }
-    void SetCreatorBufferProducer(sptr<Surface> &producer)
-    {
-        creatorProducerSurface_ = producer;
-    }
-    sptr<Surface> GetCreatorBufferProducer()
-    {
-        return creatorProducerSurface_;
-    }
-    void SetWidth(int32_t width)
-    {
-        width_ = width;
-    }
-    int32_t GetWidth() const
-    {
-        return width_;
-    }
-    void SetHeight(int32_t height)
-    {
-        height_ = height;
-    }
-    int32_t GetHeight() const
-    {
-        return height_;
-    }
-    void SetFormat(int32_t format)
-    {
-        format_ = format;
-    }
-    int32_t GetFormat() const
-    {
-        return format_;
-    }
-    void SetCapicity(int32_t capicity)
-    {
-        capicity_ = capicity;
-    }
-    int32_t GetCapicity() const
-    {
-        return capicity_;
-    }
-    void SetCreatorKey(std::string creatorKey)
-    {
-        creatorKey_ = creatorKey;
-    }
-    std::string GetCreatorKey() const
-    {
-        return creatorKey_;
-    }
-    OHOS::sptr<OHOS::SurfaceBuffer> GetCurrentCreatorBuffer() const
-    {
-        return currentCreatorBuffer_;
-    }
-    void SetCurrentBuffer(OHOS::sptr<OHOS::SurfaceBuffer> currentCreatorBuffer)
-    {
-        currentCreatorBuffer_ = currentCreatorBuffer;
-    }
+  ImageCreatorContext(){};
+  ~ImageCreatorContext(){};
+  OHOS::sptr<OHOS::SurfaceBuffer> currentCreatorBuffer_;
+  static std::shared_ptr<ImageCreatorContext> CreateImageCreatorContext();
+  void SetCreatorBufferConsumer(sptr<IConsumerSurface> &consumer) {
+    creatorConsumerSurface_ = consumer;
+  }
+  sptr<IConsumerSurface> GetCreatorBufferConsumer() {
+    return creatorConsumerSurface_;
+  }
+  void SetCreatorBufferProducer(sptr<Surface> &producer) {
+    creatorProducerSurface_ = producer;
+  }
+  sptr<Surface> GetCreatorBufferProducer() { return creatorProducerSurface_; }
+  void SetWidth(int32_t width) { width_ = width; }
+  int32_t GetWidth() const { return width_; }
+  void SetHeight(int32_t height) { height_ = height; }
+  int32_t GetHeight() const { return height_; }
+  void SetFormat(int32_t format) { format_ = format; }
+  int32_t GetFormat() const { return format_; }
+  void SetCapicity(int32_t capicity) { capicity_ = capicity; }
+  int32_t GetCapicity() const { return capicity_; }
+  void SetCreatorKey(std::string creatorKey) { creatorKey_ = creatorKey; }
+  std::string GetCreatorKey() const { return creatorKey_; }
+  OHOS::sptr<OHOS::SurfaceBuffer> GetCurrentCreatorBuffer() const {
+    return currentCreatorBuffer_;
+  }
+  void SetCurrentBuffer(OHOS::sptr<OHOS::SurfaceBuffer> currentCreatorBuffer) {
+    currentCreatorBuffer_ = currentCreatorBuffer;
+  }
+
 private:
-    OHOS::sptr<IConsumerSurface> creatorConsumerSurface_;
-    OHOS::sptr<Surface> creatorProducerSurface_;
-    int32_t width_;
-    int32_t height_;
-    int32_t format_;
-    int32_t capicity_;
-    std::string creatorKey_;
+  OHOS::sptr<IConsumerSurface> creatorConsumerSurface_;
+  OHOS::sptr<Surface> creatorProducerSurface_;
+  int32_t width_;
+  int32_t height_;
+  int32_t format_;
+  int32_t capicity_;
+  std::string creatorKey_;
 };
 } // namespace Media
 } // namespace OHOS

@@ -23,66 +23,60 @@ namespace DistributedFS {
 namespace ModuleTaskSignal {
 using namespace FileManagement;
 constexpr int CANCEL_ERR = -3;
-int32_t TaskSignal::Cancel()
-{
-    HILOGD("TaskSignal Cancel in.");
-    if (remoteTask_.load()) {
-        if (sessionName_.empty()) {
-            HILOGE("TaskSignal::Cancel sessionName is empty");
-            return CANCEL_ERR;
-        }
-        auto ret = Storage::DistributedFile::DistributedFileDaemonManager::GetInstance().
-                CancelCopyTask(sessionName_);
-        HILOGD("taskSignal.cancel sessionName = %{public}s", sessionName_.c_str());
-        if (ret != 0) {
-            HILOGI("CancelCopyTask failed, ret = %{public}d", ret);
-            return ret;
-        }
-        OnCancel();
-        return ret;
+int32_t TaskSignal::Cancel() {
+  HILOGD("TaskSignal Cancel in.");
+  if (remoteTask_.load()) {
+    if (sessionName_.empty()) {
+      HILOGE("TaskSignal::Cancel sessionName is empty");
+      return CANCEL_ERR;
     }
-    needCancel_.store(true);
-    return 0;
-}
-
-bool TaskSignal::IsCanceled()
-{
-    return needCancel_.load() || remoteTask_.load();
-}
-
-void TaskSignal::SetTaskSignalListener(TaskSignalListener *signalListener)
-{
-    if (signalListener_ == nullptr) {
-        signalListener_ = std::move(signalListener);
-    }
-}
-
-void TaskSignal::OnCancel()
-{
-    if (signalListener_ != nullptr) {
-        signalListener_->OnCancel();
-    }
-}
-
-bool TaskSignal::CheckCancelIfNeed(const std::string &path)
-{
-    if (!needCancel_.load()) {
-        return false;
+    auto ret =
+        Storage::DistributedFile::DistributedFileDaemonManager::GetInstance()
+            .CancelCopyTask(sessionName_);
+    HILOGD("taskSignal.cancel sessionName = %{public}s", sessionName_.c_str());
+    if (ret != 0) {
+      HILOGI("CancelCopyTask failed, ret = %{public}d", ret);
+      return ret;
     }
     OnCancel();
-    return true;
+    return ret;
+  }
+  needCancel_.store(true);
+  return 0;
 }
 
-void TaskSignal::MarkRemoteTask()
-{
-    remoteTask_.store(true);
+bool TaskSignal::IsCanceled() {
+  return needCancel_.load() || remoteTask_.load();
 }
 
-void TaskSignal::SetFileInfoOfRemoteTask(const std::string &sessionName, const std::string &filePath)
-{
-    HILOGD("SetFileInfoOfRemoteTask sessionName = %{public}s", sessionName.c_str());
-    sessionName_ = sessionName;
-    filePath_ = filePath;
+void TaskSignal::SetTaskSignalListener(TaskSignalListener *signalListener) {
+  if (signalListener_ == nullptr) {
+    signalListener_ = std::move(signalListener);
+  }
+}
+
+void TaskSignal::OnCancel() {
+  if (signalListener_ != nullptr) {
+    signalListener_->OnCancel();
+  }
+}
+
+bool TaskSignal::CheckCancelIfNeed(const std::string &path) {
+  if (!needCancel_.load()) {
+    return false;
+  }
+  OnCancel();
+  return true;
+}
+
+void TaskSignal::MarkRemoteTask() { remoteTask_.store(true); }
+
+void TaskSignal::SetFileInfoOfRemoteTask(const std::string &sessionName,
+                                         const std::string &filePath) {
+  HILOGD("SetFileInfoOfRemoteTask sessionName = %{public}s",
+         sessionName.c_str());
+  sessionName_ = sessionName;
+  filePath_ = filePath;
 }
 } // namespace ModuleTaskSignal
 } // namespace DistributedFS

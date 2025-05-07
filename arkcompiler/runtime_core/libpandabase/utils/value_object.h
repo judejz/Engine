@@ -17,8 +17,7 @@
 #define LIBPANDABASE_UTILS_VALUE_OBJECT_H
 
 namespace panda {
-class ValueObject {
-};
+class ValueObject {};
 }  // namespace panda
 
 #endif  // LIBPANDABASE_UTILS_VALUE_OBJECT_H

@@ -13,17 +13,17 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "securec.h"
+#include <gtest/gtest.h>
 
 #include "asy_key_generator.h"
 #include "blob.h"
-#include "detailed_rsa_key_params.h"
 #include "detailed_dsa_key_params.h"
 #include "detailed_ecc_key_params.h"
+#include "detailed_rsa_key_params.h"
+#include "ecc_common.h"
 #include "ecc_openssl_common.h"
 #include "ecc_openssl_common_param_spec.h"
-#include "ecc_common.h"
 #include "memory.h"
 #include "openssl_class.h"
 #include "openssl_common.h"
@@ -34,10 +34,10 @@ using namespace testing::ext;
 namespace {
 class CryptoAsyKeyGeneratorCovTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void CryptoAsyKeyGeneratorCovTest::SetUpTestCase() {}
@@ -62,13 +62,13 @@ static const char *g_invalidAlgName = "null";
 static const bool IS_BIG_ENDIAN = IsBigEndian();
 
 static unsigned char g_dsa2048PrivBigE[] = {
-    0x32, 0x67, 0x92, 0xf6, 0xc4, 0xe2, 0xe2, 0xe8, 0xa0, 0x8b, 0x6b, 0x45,
-    0x0c, 0x8a, 0x76, 0xb0, 0xee, 0xcf, 0x91, 0xa7,
+    0x32, 0x67, 0x92, 0xf6, 0xc4, 0xe2, 0xe2, 0xe8, 0xa0, 0x8b,
+    0x6b, 0x45, 0x0c, 0x8a, 0x76, 0xb0, 0xee, 0xcf, 0x91, 0xa7,
 };
 
 static unsigned char g_dsa2048PrivLittleE[] = {
-    0xa7, 0x91, 0xcf, 0xee, 0xb0, 0x76, 0x8a, 0x0c, 0x45, 0x6b, 0x8b, 0xa0,
-    0xe8, 0xe2, 0xe2, 0xc4, 0xf6, 0x92, 0x67, 0x32,
+    0xa7, 0x91, 0xcf, 0xee, 0xb0, 0x76, 0x8a, 0x0c, 0x45, 0x6b,
+    0x8b, 0xa0, 0xe8, 0xe2, 0xe2, 0xc4, 0xf6, 0x92, 0x67, 0x32,
 };
 
 static unsigned char g_dsa2048PubBigE[] = {
@@ -172,13 +172,13 @@ static unsigned char g_dsa2048PLittleE[] = {
 };
 
 static unsigned char g_dsa2048QBigE[] = {
-    0x97, 0xE7, 0x33, 0x4D, 0xD3, 0x94, 0x3E, 0x0B, 0xDB, 0x62, 0x74, 0xC6,
-    0xA1, 0x08, 0xDD, 0x19, 0xA3, 0x75, 0x17, 0x1B,
+    0x97, 0xE7, 0x33, 0x4D, 0xD3, 0x94, 0x3E, 0x0B, 0xDB, 0x62,
+    0x74, 0xC6, 0xA1, 0x08, 0xDD, 0x19, 0xA3, 0x75, 0x17, 0x1B,
 };
 
 static unsigned char g_dsa2048QLittleE[] = {
-    0x1b, 0x17, 0x75, 0xa3, 0x19, 0xdd, 0x08, 0xa1, 0xc6, 0x74, 0x62, 0xdb,
-    0x0b, 0x3e, 0x94, 0xd3, 0x4d, 0x33, 0xe7, 0x97,
+    0x1b, 0x17, 0x75, 0xa3, 0x19, 0xdd, 0x08, 0xa1, 0xc6, 0x74,
+    0x62, 0xdb, 0x0b, 0x3e, 0x94, 0xd3, 0x4d, 0x33, 0xe7, 0x97,
 };
 
 static unsigned char g_dsa2048GBigE[] = {
@@ -232,168 +232,150 @@ static unsigned char g_dsa2048GLittleE[] = {
 };
 
 static HcfBigInteger g_dsaCorrectSkBn = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048PrivBigE : g_dsa2048PrivLittleE, .len = DSA2048_PRI_SIZE };
+    .data = IS_BIG_ENDIAN ? g_dsa2048PrivBigE : g_dsa2048PrivLittleE,
+    .len = DSA2048_PRI_SIZE};
 static HcfBigInteger g_dsaCorrectPkBn = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048PubBigE : g_dsa2048PubLittleE, .len = DSA2048_PUB_SIZE };
+    .data = IS_BIG_ENDIAN ? g_dsa2048PubBigE : g_dsa2048PubLittleE,
+    .len = DSA2048_PUB_SIZE};
 static HcfBigInteger g_dsaCorrectPBn = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048PBigE : g_dsa2048PLittleE, .len = DSA2048_P_SIZE };
+    .data = IS_BIG_ENDIAN ? g_dsa2048PBigE : g_dsa2048PLittleE,
+    .len = DSA2048_P_SIZE};
 static HcfBigInteger g_dsaCorrectQBn = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048QBigE : g_dsa2048QLittleE, .len = DSA2048_Q_SIZE };
+    .data = IS_BIG_ENDIAN ? g_dsa2048QBigE : g_dsa2048QLittleE,
+    .len = DSA2048_Q_SIZE};
 static HcfBigInteger g_dsaCorrectGBn = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048GBigE : g_dsa2048GLittleE, .len = DSA2048_G_SIZE };
-static HcfBigInteger g_dsaNullSkBn = {
-    .data = nullptr, .len = DSA2048_PRI_SIZE };
-static HcfBigInteger g_dsaNullPkBn = {
-    .data = nullptr, .len = DSA2048_PUB_SIZE };
-static HcfBigInteger g_dsaNullPBn = { .data = nullptr, .len = DSA2048_P_SIZE };
-static HcfBigInteger g_dsaNullQBn = { .data = nullptr, .len = DSA2048_Q_SIZE };
-static HcfBigInteger g_dsaNullGBn = { .data = nullptr, .len = DSA2048_G_SIZE };
+    .data = IS_BIG_ENDIAN ? g_dsa2048GBigE : g_dsa2048GLittleE,
+    .len = DSA2048_G_SIZE};
+static HcfBigInteger g_dsaNullSkBn = {.data = nullptr, .len = DSA2048_PRI_SIZE};
+static HcfBigInteger g_dsaNullPkBn = {.data = nullptr, .len = DSA2048_PUB_SIZE};
+static HcfBigInteger g_dsaNullPBn = {.data = nullptr, .len = DSA2048_P_SIZE};
+static HcfBigInteger g_dsaNullQBn = {.data = nullptr, .len = DSA2048_Q_SIZE};
+static HcfBigInteger g_dsaNullGBn = {.data = nullptr, .len = DSA2048_G_SIZE};
 static HcfBigInteger g_dsaNoLenSkBn = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048PrivBigE : g_dsa2048PrivLittleE, .len = 0 };
+    .data = IS_BIG_ENDIAN ? g_dsa2048PrivBigE : g_dsa2048PrivLittleE, .len = 0};
 static HcfBigInteger g_dsaNoLenPkBn = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048PubBigE : g_dsa2048PubLittleE, .len = 0 };
-static HcfBigInteger g_dsaNoLenPBn = { .data = IS_BIG_ENDIAN ? g_dsa2048PBigE : g_dsa2048PLittleE, .len = 0 };
-static HcfBigInteger g_dsaNoLenQBn = { .data = IS_BIG_ENDIAN ? g_dsa2048QBigE : g_dsa2048QLittleE, .len = 0 };
-static HcfBigInteger g_dsaNoLenGBn = { .data = IS_BIG_ENDIAN ? g_dsa2048GBigE : g_dsa2048GLittleE, .len = 0 };
+    .data = IS_BIG_ENDIAN ? g_dsa2048PubBigE : g_dsa2048PubLittleE, .len = 0};
+static HcfBigInteger g_dsaNoLenPBn = {
+    .data = IS_BIG_ENDIAN ? g_dsa2048PBigE : g_dsa2048PLittleE, .len = 0};
+static HcfBigInteger g_dsaNoLenQBn = {
+    .data = IS_BIG_ENDIAN ? g_dsa2048QBigE : g_dsa2048QLittleE, .len = 0};
+static HcfBigInteger g_dsaNoLenGBn = {
+    .data = IS_BIG_ENDIAN ? g_dsa2048GBigE : g_dsa2048GLittleE, .len = 0};
 
 static HcfAsyKeyParamsSpec dsaAsySpecCommCorrect = {
     .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_COMMON_PARAMS_SPEC
-};
+    .specType = HCF_COMMON_PARAMS_SPEC};
 static HcfAsyKeyParamsSpec dsaAsySpecPkCorrect = {
     .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_PUBLIC_KEY_SPEC
-};
+    .specType = HCF_PUBLIC_KEY_SPEC};
 static HcfAsyKeyParamsSpec dsaAsySpecKeyPairCorrect = {
-    .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_KEY_PAIR_SPEC
-};
-static HcfAsyKeyParamsSpec dsaAsySpecNoAlg = {
-    .algName = nullptr,
-    .specType = HCF_KEY_PAIR_SPEC
-};
+    .algName = const_cast<char *>(g_algNameDSA), .specType = HCF_KEY_PAIR_SPEC};
+static HcfAsyKeyParamsSpec dsaAsySpecNoAlg = {.algName = nullptr,
+                                              .specType = HCF_KEY_PAIR_SPEC};
 static HcfAsyKeyParamsSpec dsaAsySpecErrorAlg = {
     .algName = const_cast<char *>(g_invalidAlgName),
-    .specType = HCF_KEY_PAIR_SPEC
-};
+    .specType = HCF_KEY_PAIR_SPEC};
 static HcfAsyKeyParamsSpec dsaAsySpecKeyPairErrorSpecType = {
     .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_PRIVATE_KEY_SPEC
-};
+    .specType = HCF_PRIVATE_KEY_SPEC};
 
-static HcfDsaCommParamsSpec dsaCommonSpecNoAlg = {
-    .base = dsaAsySpecNoAlg, .p = g_dsaCorrectPBn, .q = g_dsaCorrectQBn, .g = g_dsaCorrectGBn
-};
-static HcfDsaCommParamsSpec dsaCommonSpecErrorAlg = {
-    .base = dsaAsySpecErrorAlg, .p = g_dsaCorrectPBn, .q = g_dsaCorrectQBn, .g = g_dsaCorrectGBn
-};
-static HcfDsaCommParamsSpec dsaCommonSpecNullP = {
-    .base = dsaAsySpecCommCorrect, .p = g_dsaNullPBn, .q = g_dsaCorrectQBn, .g = g_dsaCorrectGBn
-};
-static HcfDsaCommParamsSpec dsaCommonSpecNoLenP = {
-    .base = dsaAsySpecCommCorrect, .p = g_dsaNoLenPBn, .q = g_dsaCorrectQBn, .g = g_dsaCorrectGBn
-};
-static HcfDsaCommParamsSpec dsaCommonSpecNullQ = {
-    .base = dsaAsySpecCommCorrect, .p = g_dsaCorrectPBn, .q = g_dsaNullQBn, .g = g_dsaCorrectGBn
-};
-static HcfDsaCommParamsSpec dsaCommonSpecNoLenQ = {
-    .base = dsaAsySpecCommCorrect, .p = g_dsaCorrectPBn, .q = g_dsaNoLenQBn, .g = g_dsaCorrectGBn
-};
-static HcfDsaCommParamsSpec dsaCommonSpecNullG = {
-    .base = dsaAsySpecCommCorrect, .p = g_dsaCorrectPBn, .q = g_dsaCorrectQBn, .g = g_dsaNullGBn
-};
-static HcfDsaCommParamsSpec dsaCommonSpecNoLenG = {
-    .base = dsaAsySpecCommCorrect, .p = g_dsaCorrectPBn, .q = g_dsaCorrectQBn, .g = g_dsaNoLenGBn
-};
+static HcfDsaCommParamsSpec dsaCommonSpecNoAlg = {.base = dsaAsySpecNoAlg,
+                                                  .p = g_dsaCorrectPBn,
+                                                  .q = g_dsaCorrectQBn,
+                                                  .g = g_dsaCorrectGBn};
+static HcfDsaCommParamsSpec dsaCommonSpecErrorAlg = {.base = dsaAsySpecErrorAlg,
+                                                     .p = g_dsaCorrectPBn,
+                                                     .q = g_dsaCorrectQBn,
+                                                     .g = g_dsaCorrectGBn};
+static HcfDsaCommParamsSpec dsaCommonSpecNullP = {.base = dsaAsySpecCommCorrect,
+                                                  .p = g_dsaNullPBn,
+                                                  .q = g_dsaCorrectQBn,
+                                                  .g = g_dsaCorrectGBn};
+static HcfDsaCommParamsSpec dsaCommonSpecNoLenP = {.base =
+                                                       dsaAsySpecCommCorrect,
+                                                   .p = g_dsaNoLenPBn,
+                                                   .q = g_dsaCorrectQBn,
+                                                   .g = g_dsaCorrectGBn};
+static HcfDsaCommParamsSpec dsaCommonSpecNullQ = {.base = dsaAsySpecCommCorrect,
+                                                  .p = g_dsaCorrectPBn,
+                                                  .q = g_dsaNullQBn,
+                                                  .g = g_dsaCorrectGBn};
+static HcfDsaCommParamsSpec dsaCommonSpecNoLenQ = {.base =
+                                                       dsaAsySpecCommCorrect,
+                                                   .p = g_dsaCorrectPBn,
+                                                   .q = g_dsaNoLenQBn,
+                                                   .g = g_dsaCorrectGBn};
+static HcfDsaCommParamsSpec dsaCommonSpecNullG = {.base = dsaAsySpecCommCorrect,
+                                                  .p = g_dsaCorrectPBn,
+                                                  .q = g_dsaCorrectQBn,
+                                                  .g = g_dsaNullGBn};
+static HcfDsaCommParamsSpec dsaCommonSpecNoLenG = {.base =
+                                                       dsaAsySpecCommCorrect,
+                                                   .p = g_dsaCorrectPBn,
+                                                   .q = g_dsaCorrectQBn,
+                                                   .g = g_dsaNoLenGBn};
 
 static HcfDsaPubKeyParamsSpec dsaPkSpecErrorComm = {
-    .base = {
-        .base = dsaAsySpecPkCorrect,
-        .p = g_dsaNullPBn,
-        .q = g_dsaCorrectQBn,
-        .g = g_dsaCorrectGBn
-    },
-    .pk = g_dsaCorrectPkBn
-};
+    .base = {.base = dsaAsySpecPkCorrect,
+             .p = g_dsaNullPBn,
+             .q = g_dsaCorrectQBn,
+             .g = g_dsaCorrectGBn},
+    .pk = g_dsaCorrectPkBn};
 static HcfDsaPubKeyParamsSpec dsaPkSpecNullPk = {
-    .base = {
-        .base = dsaAsySpecPkCorrect,
-        .p = g_dsaCorrectPBn,
-        .q = g_dsaCorrectQBn,
-        .g = g_dsaCorrectGBn
-    },
-    .pk = g_dsaNullPkBn
-};
+    .base = {.base = dsaAsySpecPkCorrect,
+             .p = g_dsaCorrectPBn,
+             .q = g_dsaCorrectQBn,
+             .g = g_dsaCorrectGBn},
+    .pk = g_dsaNullPkBn};
 static HcfDsaPubKeyParamsSpec dsaPkSpecNoLenPk = {
-    .base = {
-        .base = dsaAsySpecPkCorrect,
-        .p = g_dsaCorrectPBn,
-        .q = g_dsaCorrectQBn,
-        .g = g_dsaCorrectGBn
-    },
-    .pk = g_dsaNoLenPkBn
-};
+    .base = {.base = dsaAsySpecPkCorrect,
+             .p = g_dsaCorrectPBn,
+             .q = g_dsaCorrectQBn,
+             .g = g_dsaCorrectGBn},
+    .pk = g_dsaNoLenPkBn};
 
 static HcfDsaKeyPairParamsSpec dsaKeyPairSpecErrorSpecType = {
-    .base = {
-        .base = dsaAsySpecKeyPairErrorSpecType,
-        .p = g_dsaCorrectPBn,
-        .q = g_dsaCorrectQBn,
-        .g = g_dsaCorrectGBn
-    },
+    .base = {.base = dsaAsySpecKeyPairErrorSpecType,
+             .p = g_dsaCorrectPBn,
+             .q = g_dsaCorrectQBn,
+             .g = g_dsaCorrectGBn},
     .pk = g_dsaCorrectPkBn,
-    .sk = g_dsaCorrectSkBn
-};
+    .sk = g_dsaCorrectSkBn};
 static HcfDsaKeyPairParamsSpec dsaKeyPairSpecErrorComm = {
-    .base = {
-        .base = dsaAsySpecKeyPairCorrect,
-        .p = g_dsaNullPBn,
-        .q = g_dsaCorrectQBn,
-        .g = g_dsaCorrectGBn
-    },
+    .base = {.base = dsaAsySpecKeyPairCorrect,
+             .p = g_dsaNullPBn,
+             .q = g_dsaCorrectQBn,
+             .g = g_dsaCorrectGBn},
     .pk = g_dsaCorrectPkBn,
-    .sk = g_dsaCorrectSkBn
-};
+    .sk = g_dsaCorrectSkBn};
 static HcfDsaKeyPairParamsSpec dsaKeyPairSpecNullPk = {
-    .base = {
-        .base = dsaAsySpecKeyPairCorrect,
-        .p = g_dsaCorrectPBn,
-        .q = g_dsaCorrectQBn,
-        .g = g_dsaCorrectGBn
-    },
+    .base = {.base = dsaAsySpecKeyPairCorrect,
+             .p = g_dsaCorrectPBn,
+             .q = g_dsaCorrectQBn,
+             .g = g_dsaCorrectGBn},
     .pk = g_dsaNullPkBn,
-    .sk = g_dsaCorrectSkBn
-};
+    .sk = g_dsaCorrectSkBn};
 static HcfDsaKeyPairParamsSpec dsaKeyPairSpecNoLenPk = {
-    .base = {
-        .base = dsaAsySpecKeyPairCorrect,
-        .p = g_dsaCorrectPBn,
-        .q = g_dsaCorrectQBn,
-        .g = g_dsaCorrectGBn
-    },
+    .base = {.base = dsaAsySpecKeyPairCorrect,
+             .p = g_dsaCorrectPBn,
+             .q = g_dsaCorrectQBn,
+             .g = g_dsaCorrectGBn},
     .pk = g_dsaNoLenPkBn,
-    .sk = g_dsaCorrectSkBn
-};
+    .sk = g_dsaCorrectSkBn};
 static HcfDsaKeyPairParamsSpec dsaKeyPairSpecNullSk = {
-    .base = {
-        .base = dsaAsySpecKeyPairCorrect,
-        .p = g_dsaCorrectPBn,
-        .q = g_dsaCorrectQBn,
-        .g = g_dsaCorrectGBn
-    },
+    .base = {.base = dsaAsySpecKeyPairCorrect,
+             .p = g_dsaCorrectPBn,
+             .q = g_dsaCorrectQBn,
+             .g = g_dsaCorrectGBn},
     .pk = g_dsaCorrectPkBn,
-    .sk = g_dsaNullSkBn
-};
+    .sk = g_dsaNullSkBn};
 static HcfDsaKeyPairParamsSpec dsaKeyPairSpecNoLenSk = {
-    .base = {
-        .base = dsaAsySpecKeyPairCorrect,
-        .p = g_dsaCorrectPBn,
-        .q = g_dsaCorrectQBn,
-        .g = g_dsaCorrectGBn
-    },
+    .base = {.base = dsaAsySpecKeyPairCorrect,
+             .p = g_dsaCorrectPBn,
+             .q = g_dsaCorrectQBn,
+             .g = g_dsaCorrectGBn},
     .pk = g_dsaCorrectPkBn,
-    .sk = g_dsaNoLenSkBn
-};
+    .sk = g_dsaNoLenSkBn};
 
 // RSA SPEC
 constexpr uint32_t RSA_2048_N_BYTE_SIZE = 256;
@@ -440,76 +422,77 @@ constexpr unsigned char RSA_2048_CORRECT_D[] =
 
 const char *g_rsaAlgName = "RSA";
 
-static void RemoveLastChar(const unsigned char *str, unsigned char *dest, uint32_t destLen)
-{
-    for (size_t i = 0; i < destLen; i++) {
-        dest[i] = str[i];
-    }
-    return;
+static void RemoveLastChar(const unsigned char *str, unsigned char *dest,
+                           uint32_t destLen) {
+  for (size_t i = 0; i < destLen; i++) {
+    dest[i] = str[i];
+  }
+  return;
 }
 
-static void EndianSwap(unsigned char *pData, int startIndex, int length)
-{
-    int cnt = length / 2;
-    int start = startIndex;
-    int end  = startIndex + length - 1;
-    unsigned char tmp;
-    for (int i = 0; i < cnt; i++) {
-        tmp = pData[start + i];
-        pData[start + i] = pData[end - i];
-        pData[end - i] = tmp;
-    }
+static void EndianSwap(unsigned char *pData, int startIndex, int length) {
+  int cnt = length / 2;
+  int start = startIndex;
+  int end = startIndex + length - 1;
+  unsigned char tmp;
+  for (int i = 0; i < cnt; i++) {
+    tmp = pData[start + i];
+    pData[start + i] = pData[end - i];
+    pData[end - i] = tmp;
+  }
 }
 
 // 2048 defined the length of byte array
-static void GenerateRsa2048CorrectCommonKeySpec(unsigned char *dataN, HcfRsaCommParamsSpec *returnSpec)
-{
-    RemoveLastChar(RSA_2048_CORRECT_N, dataN, RSA_2048_N_BYTE_SIZE);
-    if (!IsBigEndian()) {
-        // the device is not big endian
-        EndianSwap(dataN, 0, RSA_2048_N_BYTE_SIZE);
-    }
-    returnSpec->n.data = dataN;
-    returnSpec->n.len = RSA_2048_N_BYTE_SIZE;
-    returnSpec->base.algName = const_cast<char *>(g_rsaAlgName);
-    returnSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
-    return;
+static void
+GenerateRsa2048CorrectCommonKeySpec(unsigned char *dataN,
+                                    HcfRsaCommParamsSpec *returnSpec) {
+  RemoveLastChar(RSA_2048_CORRECT_N, dataN, RSA_2048_N_BYTE_SIZE);
+  if (!IsBigEndian()) {
+    // the device is not big endian
+    EndianSwap(dataN, 0, RSA_2048_N_BYTE_SIZE);
+  }
+  returnSpec->n.data = dataN;
+  returnSpec->n.len = RSA_2048_N_BYTE_SIZE;
+  returnSpec->base.algName = const_cast<char *>(g_rsaAlgName);
+  returnSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
+  return;
 }
 
-static void GenerateRsa2048CorrectPubKeySpec(unsigned char *dataN, unsigned char *dataE,
-    HcfRsaPubKeyParamsSpec *returnPubSpec)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
-    RemoveLastChar(RSA_2048_CORRECT_E, dataE, RSA_2048_E_BYTE_SIZE);
-    if (!IsBigEndian()) {
-        // the device is not big endian
-        EndianSwap(dataE, 0, RSA_2048_E_BYTE_SIZE);
-    }
-    returnPubSpec->pk.data = dataE;
-    returnPubSpec->pk.len = RSA_2048_E_BYTE_SIZE;
-    returnPubSpec->base = rsaCommSpec;
-    returnPubSpec->base.base.specType = HCF_PUBLIC_KEY_SPEC;
+static void
+GenerateRsa2048CorrectPubKeySpec(unsigned char *dataN, unsigned char *dataE,
+                                 HcfRsaPubKeyParamsSpec *returnPubSpec) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+  RemoveLastChar(RSA_2048_CORRECT_E, dataE, RSA_2048_E_BYTE_SIZE);
+  if (!IsBigEndian()) {
+    // the device is not big endian
+    EndianSwap(dataE, 0, RSA_2048_E_BYTE_SIZE);
+  }
+  returnPubSpec->pk.data = dataE;
+  returnPubSpec->pk.len = RSA_2048_E_BYTE_SIZE;
+  returnPubSpec->base = rsaCommSpec;
+  returnPubSpec->base.base.specType = HCF_PUBLIC_KEY_SPEC;
 }
 
-static void GenerateRsa2048CorrectKeyPairSpec(unsigned char *dataN, unsigned char *dataE, unsigned char *dataD,
-    HcfRsaKeyPairParamsSpec *returnPairSpec)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
-    RemoveLastChar(RSA_2048_CORRECT_E, dataE, RSA_2048_E_BYTE_SIZE);
-    RemoveLastChar(RSA_2048_CORRECT_D, dataD, RSA_2048_D_BYTE_SIZE);
-    if (!IsBigEndian()) {
-        // the device is not big endian
-        EndianSwap(dataE, 0, RSA_2048_E_BYTE_SIZE);
-        EndianSwap(dataD, 0, RSA_2048_D_BYTE_SIZE);
-    }
-    returnPairSpec->pk.data = dataE;
-    returnPairSpec->pk.len = RSA_2048_E_BYTE_SIZE;
-    returnPairSpec->sk.data = dataD;
-    returnPairSpec->sk.len = RSA_2048_D_BYTE_SIZE;
-    returnPairSpec->base = rsaCommSpec;
-    returnPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
+static void
+GenerateRsa2048CorrectKeyPairSpec(unsigned char *dataN, unsigned char *dataE,
+                                  unsigned char *dataD,
+                                  HcfRsaKeyPairParamsSpec *returnPairSpec) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+  RemoveLastChar(RSA_2048_CORRECT_E, dataE, RSA_2048_E_BYTE_SIZE);
+  RemoveLastChar(RSA_2048_CORRECT_D, dataD, RSA_2048_D_BYTE_SIZE);
+  if (!IsBigEndian()) {
+    // the device is not big endian
+    EndianSwap(dataE, 0, RSA_2048_E_BYTE_SIZE);
+    EndianSwap(dataD, 0, RSA_2048_D_BYTE_SIZE);
+  }
+  returnPairSpec->pk.data = dataE;
+  returnPairSpec->pk.len = RSA_2048_E_BYTE_SIZE;
+  returnPairSpec->sk.data = dataD;
+  returnPairSpec->sk.len = RSA_2048_D_BYTE_SIZE;
+  returnPairSpec->base = rsaCommSpec;
+  returnPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
 }
 
 // ECC spec
@@ -517,1066 +500,1150 @@ static string g_eccAlgName = "ECC";
 static string g_eccFieldType = "Fp";
 static int32_t g_ecc224CorrectH = 1;
 
-static HcfResult ConstructEcc224CommParamsSpec(HcfEccCommParamsSpec **spec)
-{
-    HcfEccCommParamsSpec *eccCommSpec =
-        reinterpret_cast<HcfEccCommParamsSpec *>(HcfMalloc(sizeof(HcfEccCommParamsSpec), 0));
-    if (eccCommSpec == nullptr) {
-        return HCF_ERR_MALLOC;
-    }
-    HcfECFieldFp *tmpField = reinterpret_cast<HcfECFieldFp *>(HcfMalloc(sizeof(HcfECFieldFp), 0));
-    if (tmpField == nullptr) {
-        HcfFree(eccCommSpec);
-        return HCF_ERR_MALLOC;
-    }
+static HcfResult ConstructEcc224CommParamsSpec(HcfEccCommParamsSpec **spec) {
+  HcfEccCommParamsSpec *eccCommSpec = reinterpret_cast<HcfEccCommParamsSpec *>(
+      HcfMalloc(sizeof(HcfEccCommParamsSpec), 0));
+  if (eccCommSpec == nullptr) {
+    return HCF_ERR_MALLOC;
+  }
+  HcfECFieldFp *tmpField =
+      reinterpret_cast<HcfECFieldFp *>(HcfMalloc(sizeof(HcfECFieldFp), 0));
+  if (tmpField == nullptr) {
+    HcfFree(eccCommSpec);
+    return HCF_ERR_MALLOC;
+  }
 
-    eccCommSpec->base.algName = const_cast<char *>(g_eccAlgName.c_str());
-    eccCommSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
-    eccCommSpec->field = reinterpret_cast<HcfECField *>(tmpField);
-    eccCommSpec->field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccCommSpec->field))->p.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
-    ((HcfECFieldFp *)(eccCommSpec->field))->p.len = NID_secp224r1_len;
-    eccCommSpec->a.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
-    eccCommSpec->a.len = NID_secp224r1_len;
-    eccCommSpec->b.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
-    eccCommSpec->b.len = NID_secp224r1_len;
-    eccCommSpec->g.x.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigGX : g_ecc224CorrectLittleGX);
-    eccCommSpec->g.x.len = NID_secp224r1_len;
-    eccCommSpec->g.y.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigGY : g_ecc224CorrectLittleGY);
-    eccCommSpec->g.y.len = NID_secp224r1_len;
-    eccCommSpec->n.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigN : g_ecc224CorrectLittleN);
-    eccCommSpec->n.len = NID_secp224r1_len;
-    eccCommSpec->h = g_ecc224CorrectH;
+  eccCommSpec->base.algName = const_cast<char *>(g_eccAlgName.c_str());
+  eccCommSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
+  eccCommSpec->field = reinterpret_cast<HcfECField *>(tmpField);
+  eccCommSpec->field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
+  ((HcfECFieldFp *)(eccCommSpec->field))->p.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
+  ((HcfECFieldFp *)(eccCommSpec->field))->p.len = NID_secp224r1_len;
+  eccCommSpec->a.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
+  eccCommSpec->a.len = NID_secp224r1_len;
+  eccCommSpec->b.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
+  eccCommSpec->b.len = NID_secp224r1_len;
+  eccCommSpec->g.x.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigGX : g_ecc224CorrectLittleGX);
+  eccCommSpec->g.x.len = NID_secp224r1_len;
+  eccCommSpec->g.y.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigGY : g_ecc224CorrectLittleGY);
+  eccCommSpec->g.y.len = NID_secp224r1_len;
+  eccCommSpec->n.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigN : g_ecc224CorrectLittleN);
+  eccCommSpec->n.len = NID_secp224r1_len;
+  eccCommSpec->h = g_ecc224CorrectH;
 
-    *spec = eccCommSpec;
-    return HCF_SUCCESS;
+  *spec = eccCommSpec;
+  return HCF_SUCCESS;
 }
 
-static HcfResult ConstructEcc224PubKeyParamsSpec(HcfEccPubKeyParamsSpec **spec)
-{
-    HcfEccPubKeyParamsSpec *eccPubKeySpec =
-        reinterpret_cast<HcfEccPubKeyParamsSpec *>(HcfMalloc(sizeof(HcfEccPubKeyParamsSpec), 0));
-    if (eccPubKeySpec == nullptr) {
-        return HCF_ERR_MALLOC;
-    }
-    HcfECFieldFp *tmpField = reinterpret_cast<HcfECFieldFp *>(HcfMalloc(sizeof(HcfECFieldFp), 0));
-    if (tmpField == nullptr) {
-        HcfFree(eccPubKeySpec);
-        return HCF_ERR_MALLOC;
-    }
+static HcfResult
+ConstructEcc224PubKeyParamsSpec(HcfEccPubKeyParamsSpec **spec) {
+  HcfEccPubKeyParamsSpec *eccPubKeySpec =
+      reinterpret_cast<HcfEccPubKeyParamsSpec *>(
+          HcfMalloc(sizeof(HcfEccPubKeyParamsSpec), 0));
+  if (eccPubKeySpec == nullptr) {
+    return HCF_ERR_MALLOC;
+  }
+  HcfECFieldFp *tmpField =
+      reinterpret_cast<HcfECFieldFp *>(HcfMalloc(sizeof(HcfECFieldFp), 0));
+  if (tmpField == nullptr) {
+    HcfFree(eccPubKeySpec);
+    return HCF_ERR_MALLOC;
+  }
 
-    eccPubKeySpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
-    eccPubKeySpec->base.base.specType = HCF_PUBLIC_KEY_SPEC;
-    eccPubKeySpec->base.field = reinterpret_cast<HcfECField *>(tmpField);
-    eccPubKeySpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccPubKeySpec->base.field))->p.data =
-        (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
-    ((HcfECFieldFp *)(eccPubKeySpec->base.field))->p.len = NID_secp224r1_len;
-    eccPubKeySpec->base.a.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
-    eccPubKeySpec->base.a.len = NID_secp224r1_len;
-    eccPubKeySpec->base.b.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
-    eccPubKeySpec->base.b.len = NID_secp224r1_len;
-    eccPubKeySpec->base.g.x.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigGX : g_ecc224CorrectLittleGX);
-    eccPubKeySpec->base.g.x.len = NID_secp224r1_len;
-    eccPubKeySpec->base.g.y.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigGY : g_ecc224CorrectLittleGY);
-    eccPubKeySpec->base.g.y.len = NID_secp224r1_len;
-    eccPubKeySpec->base.n.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigN : g_ecc224CorrectLittleN);
-    eccPubKeySpec->base.n.len = NID_secp224r1_len;
-    eccPubKeySpec->base.h = g_ecc224CorrectH;
-    eccPubKeySpec->pk.x.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigPkX : g_ecc224CorrectLittlePkX);
-    eccPubKeySpec->pk.x.len = NID_secp224r1_len;
-    eccPubKeySpec->pk.y.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigPkY : g_ecc224CorrectLittlePkY);
-    eccPubKeySpec->pk.y.len = NID_secp224r1_len;
+  eccPubKeySpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
+  eccPubKeySpec->base.base.specType = HCF_PUBLIC_KEY_SPEC;
+  eccPubKeySpec->base.field = reinterpret_cast<HcfECField *>(tmpField);
+  eccPubKeySpec->base.field->fieldType =
+      const_cast<char *>(g_eccFieldType.c_str());
+  ((HcfECFieldFp *)(eccPubKeySpec->base.field))->p.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
+  ((HcfECFieldFp *)(eccPubKeySpec->base.field))->p.len = NID_secp224r1_len;
+  eccPubKeySpec->base.a.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
+  eccPubKeySpec->base.a.len = NID_secp224r1_len;
+  eccPubKeySpec->base.b.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
+  eccPubKeySpec->base.b.len = NID_secp224r1_len;
+  eccPubKeySpec->base.g.x.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigGX : g_ecc224CorrectLittleGX);
+  eccPubKeySpec->base.g.x.len = NID_secp224r1_len;
+  eccPubKeySpec->base.g.y.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigGY : g_ecc224CorrectLittleGY);
+  eccPubKeySpec->base.g.y.len = NID_secp224r1_len;
+  eccPubKeySpec->base.n.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigN : g_ecc224CorrectLittleN);
+  eccPubKeySpec->base.n.len = NID_secp224r1_len;
+  eccPubKeySpec->base.h = g_ecc224CorrectH;
+  eccPubKeySpec->pk.x.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigPkX : g_ecc224CorrectLittlePkX);
+  eccPubKeySpec->pk.x.len = NID_secp224r1_len;
+  eccPubKeySpec->pk.y.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigPkY : g_ecc224CorrectLittlePkY);
+  eccPubKeySpec->pk.y.len = NID_secp224r1_len;
 
-    *spec = eccPubKeySpec;
-    return HCF_SUCCESS;
+  *spec = eccPubKeySpec;
+  return HCF_SUCCESS;
 }
 
-static HcfResult ConstructEcc224PriKeyParamsSpec(HcfEccPriKeyParamsSpec **spec)
-{
-    HcfEccPriKeyParamsSpec *eccPriKeySpec =
-        reinterpret_cast<HcfEccPriKeyParamsSpec *>(HcfMalloc(sizeof(HcfEccPriKeyParamsSpec), 0));
-    if (eccPriKeySpec == nullptr) {
-        return HCF_ERR_MALLOC;
-    }
-    HcfECFieldFp *tmpField = reinterpret_cast<HcfECFieldFp *>(HcfMalloc(sizeof(HcfECFieldFp), 0));
-    if (tmpField == nullptr) {
-        HcfFree(eccPriKeySpec);
-        return HCF_ERR_MALLOC;
-    }
+static HcfResult
+ConstructEcc224PriKeyParamsSpec(HcfEccPriKeyParamsSpec **spec) {
+  HcfEccPriKeyParamsSpec *eccPriKeySpec =
+      reinterpret_cast<HcfEccPriKeyParamsSpec *>(
+          HcfMalloc(sizeof(HcfEccPriKeyParamsSpec), 0));
+  if (eccPriKeySpec == nullptr) {
+    return HCF_ERR_MALLOC;
+  }
+  HcfECFieldFp *tmpField =
+      reinterpret_cast<HcfECFieldFp *>(HcfMalloc(sizeof(HcfECFieldFp), 0));
+  if (tmpField == nullptr) {
+    HcfFree(eccPriKeySpec);
+    return HCF_ERR_MALLOC;
+  }
 
-    eccPriKeySpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
-    eccPriKeySpec->base.base.specType = HCF_PRIVATE_KEY_SPEC;
-    eccPriKeySpec->base.field = reinterpret_cast<HcfECField *>(tmpField);
-    eccPriKeySpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccPriKeySpec->base.field))->p.data =
-        (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
-    ((HcfECFieldFp *)(eccPriKeySpec->base.field))->p.len = NID_secp224r1_len;
-    eccPriKeySpec->base.a.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
-    eccPriKeySpec->base.a.len = NID_secp224r1_len;
-    eccPriKeySpec->base.b.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
-    eccPriKeySpec->base.b.len = NID_secp224r1_len;
-    eccPriKeySpec->base.g.x.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigGX : g_ecc224CorrectLittleGX);
-    eccPriKeySpec->base.g.x.len = NID_secp224r1_len;
-    eccPriKeySpec->base.g.y.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigGY : g_ecc224CorrectLittleGY);
-    eccPriKeySpec->base.g.y.len = NID_secp224r1_len;
-    eccPriKeySpec->base.n.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigN : g_ecc224CorrectLittleN);
-    eccPriKeySpec->base.n.len = NID_secp224r1_len;
-    eccPriKeySpec->base.h = g_ecc224CorrectH;
-    eccPriKeySpec->sk.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigSk : g_ecc224CorrectLittleSk);
-    eccPriKeySpec->sk.len = NID_secp224r1_len;
+  eccPriKeySpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
+  eccPriKeySpec->base.base.specType = HCF_PRIVATE_KEY_SPEC;
+  eccPriKeySpec->base.field = reinterpret_cast<HcfECField *>(tmpField);
+  eccPriKeySpec->base.field->fieldType =
+      const_cast<char *>(g_eccFieldType.c_str());
+  ((HcfECFieldFp *)(eccPriKeySpec->base.field))->p.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
+  ((HcfECFieldFp *)(eccPriKeySpec->base.field))->p.len = NID_secp224r1_len;
+  eccPriKeySpec->base.a.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
+  eccPriKeySpec->base.a.len = NID_secp224r1_len;
+  eccPriKeySpec->base.b.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
+  eccPriKeySpec->base.b.len = NID_secp224r1_len;
+  eccPriKeySpec->base.g.x.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigGX : g_ecc224CorrectLittleGX);
+  eccPriKeySpec->base.g.x.len = NID_secp224r1_len;
+  eccPriKeySpec->base.g.y.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigGY : g_ecc224CorrectLittleGY);
+  eccPriKeySpec->base.g.y.len = NID_secp224r1_len;
+  eccPriKeySpec->base.n.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigN : g_ecc224CorrectLittleN);
+  eccPriKeySpec->base.n.len = NID_secp224r1_len;
+  eccPriKeySpec->base.h = g_ecc224CorrectH;
+  eccPriKeySpec->sk.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigSk : g_ecc224CorrectLittleSk);
+  eccPriKeySpec->sk.len = NID_secp224r1_len;
 
-    *spec = eccPriKeySpec;
-    return HCF_SUCCESS;
+  *spec = eccPriKeySpec;
+  return HCF_SUCCESS;
 }
 
-static HcfResult ConstructEcc224KeyPairParamsSpec(HcfEccKeyPairParamsSpec **spec)
-{
-    HcfEccKeyPairParamsSpec *eccKeyPairSpec =
-        reinterpret_cast<HcfEccKeyPairParamsSpec *>(HcfMalloc(sizeof(HcfEccKeyPairParamsSpec), 0));
-    if (eccKeyPairSpec == nullptr) {
-        return HCF_ERR_MALLOC;
-    }
-    HcfECFieldFp *tmpField = reinterpret_cast<HcfECFieldFp *>(HcfMalloc(sizeof(HcfECFieldFp), 0));
-    if (tmpField == nullptr) {
-        HcfFree(eccKeyPairSpec);
-        return HCF_ERR_MALLOC;
-    }
+static HcfResult
+ConstructEcc224KeyPairParamsSpec(HcfEccKeyPairParamsSpec **spec) {
+  HcfEccKeyPairParamsSpec *eccKeyPairSpec =
+      reinterpret_cast<HcfEccKeyPairParamsSpec *>(
+          HcfMalloc(sizeof(HcfEccKeyPairParamsSpec), 0));
+  if (eccKeyPairSpec == nullptr) {
+    return HCF_ERR_MALLOC;
+  }
+  HcfECFieldFp *tmpField =
+      reinterpret_cast<HcfECFieldFp *>(HcfMalloc(sizeof(HcfECFieldFp), 0));
+  if (tmpField == nullptr) {
+    HcfFree(eccKeyPairSpec);
+    return HCF_ERR_MALLOC;
+  }
 
-    eccKeyPairSpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
-    eccKeyPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
-    eccKeyPairSpec->base.field = reinterpret_cast<HcfECField *>(tmpField);
-    eccKeyPairSpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.data =
-        (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.len = NID_secp224r1_len;
-    eccKeyPairSpec->base.a.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
-    eccKeyPairSpec->base.a.len = NID_secp224r1_len;
-    eccKeyPairSpec->base.b.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
-    eccKeyPairSpec->base.b.len = NID_secp224r1_len;
-    eccKeyPairSpec->base.g.x.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigGX : g_ecc224CorrectLittleGX);
-    eccKeyPairSpec->base.g.x.len = NID_secp224r1_len;
-    eccKeyPairSpec->base.g.y.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigGY : g_ecc224CorrectLittleGY);
-    eccKeyPairSpec->base.g.y.len = NID_secp224r1_len;
-    eccKeyPairSpec->base.n.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigN : g_ecc224CorrectLittleN);
-    eccKeyPairSpec->base.n.len = NID_secp224r1_len;
-    eccKeyPairSpec->base.h = g_ecc224CorrectH;
-    eccKeyPairSpec->pk.x.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigPkX : g_ecc224CorrectLittlePkX);
-    eccKeyPairSpec->pk.x.len = NID_secp224r1_len;
-    eccKeyPairSpec->pk.y.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigPkY : g_ecc224CorrectLittlePkY);
-    eccKeyPairSpec->pk.y.len = NID_secp224r1_len;
-    eccKeyPairSpec->sk.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigSk : g_ecc224CorrectLittleSk);
-    eccKeyPairSpec->sk.len = NID_secp224r1_len;
+  eccKeyPairSpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
+  eccKeyPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
+  eccKeyPairSpec->base.field = reinterpret_cast<HcfECField *>(tmpField);
+  eccKeyPairSpec->base.field->fieldType =
+      const_cast<char *>(g_eccFieldType.c_str());
+  ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
+  ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.len = NID_secp224r1_len;
+  eccKeyPairSpec->base.a.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
+  eccKeyPairSpec->base.a.len = NID_secp224r1_len;
+  eccKeyPairSpec->base.b.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
+  eccKeyPairSpec->base.b.len = NID_secp224r1_len;
+  eccKeyPairSpec->base.g.x.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigGX : g_ecc224CorrectLittleGX);
+  eccKeyPairSpec->base.g.x.len = NID_secp224r1_len;
+  eccKeyPairSpec->base.g.y.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigGY : g_ecc224CorrectLittleGY);
+  eccKeyPairSpec->base.g.y.len = NID_secp224r1_len;
+  eccKeyPairSpec->base.n.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigN : g_ecc224CorrectLittleN);
+  eccKeyPairSpec->base.n.len = NID_secp224r1_len;
+  eccKeyPairSpec->base.h = g_ecc224CorrectH;
+  eccKeyPairSpec->pk.x.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigPkX : g_ecc224CorrectLittlePkX);
+  eccKeyPairSpec->pk.x.len = NID_secp224r1_len;
+  eccKeyPairSpec->pk.y.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigPkY : g_ecc224CorrectLittlePkY);
+  eccKeyPairSpec->pk.y.len = NID_secp224r1_len;
+  eccKeyPairSpec->sk.data =
+      (IS_BIG_ENDIAN ? g_ecc224CorrectBigSk : g_ecc224CorrectLittleSk);
+  eccKeyPairSpec->sk.len = NID_secp224r1_len;
 
-    *spec = eccKeyPairSpec;
-    return HCF_SUCCESS;
+  *spec = eccKeyPairSpec;
+  return HCF_SUCCESS;
 }
 
-static void FreeEccCommSpec(HcfEccCommParamsSpec *spec)
-{
-    HcfFree(reinterpret_cast<HcfECFieldFp *>(spec->field));
-    HcfFree(spec);
+static void FreeEccCommSpec(HcfEccCommParamsSpec *spec) {
+  HcfFree(reinterpret_cast<HcfECFieldFp *>(spec->field));
+  HcfFree(spec);
 }
 
-static void FreeEccPubSpec(HcfEccPubKeyParamsSpec *spec)
-{
-    HcfFree(reinterpret_cast<HcfECFieldFp *>(spec->base.field));
-    HcfFree(spec);
+static void FreeEccPubSpec(HcfEccPubKeyParamsSpec *spec) {
+  HcfFree(reinterpret_cast<HcfECFieldFp *>(spec->base.field));
+  HcfFree(spec);
 }
 
-static void FreeEccPriSpec(HcfEccPriKeyParamsSpec *spec)
-{
-    HcfFree(reinterpret_cast<HcfECFieldFp *>(spec->base.field));
-    HcfFree(spec);
+static void FreeEccPriSpec(HcfEccPriKeyParamsSpec *spec) {
+  HcfFree(reinterpret_cast<HcfECFieldFp *>(spec->base.field));
+  HcfFree(spec);
 }
 
-static void FreeEccKeyPairSpec(HcfEccKeyPairParamsSpec *spec)
-{
-    HcfFree(reinterpret_cast<HcfECFieldFp *>(spec->base.field));
-    HcfFree(spec);
+static void FreeEccKeyPairSpec(HcfEccKeyPairParamsSpec *spec) {
+  HcfFree(reinterpret_cast<HcfECFieldFp *>(spec->base.field));
+  HcfFree(spec);
 }
 
 // invalid DSA comm spec
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest001, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNoAlg),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest001,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNoAlg), &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest002, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecErrorAlg),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest002,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecErrorAlg),
+      &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest003, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNullG),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest003,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNullG), &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest004, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNullP),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest004,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNullP), &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest005, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNullQ),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest005,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNullQ), &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest006, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNoLenG),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest006,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNoLenG),
+      &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest007, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNoLenP),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest007,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNoLenP),
+      &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest008, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNoLenQ),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest008,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpecNoLenQ),
+      &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
 // invalid DSA pub spec
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest009, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpecErrorComm),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest009,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpecErrorComm), &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest010, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpecNoLenPk),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest010,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpecNoLenPk), &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest011, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpecNullPk),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest011,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpecNullPk), &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
 // invalid DSA keyPair spec
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest012, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecErrorComm),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest012,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecErrorComm),
+      &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest013, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
-        reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecErrorSpecType), &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest013,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecErrorSpecType),
+      &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest014, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecNoLenPk),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest014,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecNoLenPk),
+      &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest015, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecNullPk),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest015,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecNullPk),
+      &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest016, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecNoLenSk),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest016,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecNoLenSk),
+      &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest017, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecNullSk),
-        &generator);
-    EXPECT_NE(ret, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest017,
+         TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecNullSk),
+      &generator);
+  EXPECT_NE(ret, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest018, TestSize.Level0)
-{
-    FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecErrorSpecType));
-    EXPECT_NE(dsaKeyPairSpecErrorSpecType.base.base.algName, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest018,
+         TestSize.Level0) {
+  FreeAsyKeySpec(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpecErrorSpecType));
+  EXPECT_NE(dsaKeyPairSpecErrorSpecType.base.base.algName, nullptr);
 }
 
 // invalid RSA spec type
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest101, TestSize.Level0)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
-    rsaCommSpec.base.specType = HCF_PRIVATE_KEY_SPEC;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest101,
+         TestSize.Level0) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+  rsaCommSpec.base.specType = HCF_PRIVATE_KEY_SPEC;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
 // invalid RSA comm spec
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest102, TestSize.Level0)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
-    rsaCommSpec.n.data = nullptr;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest102,
+         TestSize.Level0) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+  rsaCommSpec.n.data = nullptr;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest103, TestSize.Level0)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
-    rsaCommSpec.n.len = 0;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest103,
+         TestSize.Level0) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+  rsaCommSpec.n.len = 0;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
 // invalid RSA pubKey spec
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest104, TestSize.Level0)
-{
-    HcfRsaPubKeyParamsSpec rsaPubKeySpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectPubKeySpec(dataN, dataE, &rsaPubKeySpec);
-    rsaPubKeySpec.base.n.data = nullptr;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest104,
+         TestSize.Level0) {
+  HcfRsaPubKeyParamsSpec rsaPubKeySpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectPubKeySpec(dataN, dataE, &rsaPubKeySpec);
+  rsaPubKeySpec.base.n.data = nullptr;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPubKeySpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPubKeySpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest105, TestSize.Level0)
-{
-    HcfRsaPubKeyParamsSpec rsaPubKeySpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectPubKeySpec(dataN, dataE, &rsaPubKeySpec);
-    rsaPubKeySpec.pk.data = nullptr;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest105,
+         TestSize.Level0) {
+  HcfRsaPubKeyParamsSpec rsaPubKeySpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectPubKeySpec(dataN, dataE, &rsaPubKeySpec);
+  rsaPubKeySpec.pk.data = nullptr;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPubKeySpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPubKeySpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest106, TestSize.Level0)
-{
-    HcfRsaPubKeyParamsSpec rsaPubKeySpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectPubKeySpec(dataN, dataE, &rsaPubKeySpec);
-    rsaPubKeySpec.pk.len = 0;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest106,
+         TestSize.Level0) {
+  HcfRsaPubKeyParamsSpec rsaPubKeySpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectPubKeySpec(dataN, dataE, &rsaPubKeySpec);
+  rsaPubKeySpec.pk.len = 0;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPubKeySpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPubKeySpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
 // invalid RSA keyPair spec
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest107, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.base.n.data = nullptr;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest107,
+         TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.base.n.data = nullptr;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest108, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.pk.data = nullptr;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest108,
+         TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.pk.data = nullptr;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest109, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.pk.len = 0;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest109,
+         TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.pk.len = 0;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest110, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.sk.data = nullptr;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest110,
+         TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.sk.data = nullptr;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest111, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.sk.len = 0;
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest111,
+         TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.sk.len = 0;
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
 // invalid RSA free
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest112, TestSize.Level0)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest112,
+         TestSize.Level0) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
 
-    rsaCommSpec.base.specType = HCF_PRIVATE_KEY_SPEC;
-    FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec));
-    EXPECT_NE(rsaCommSpec.base.algName, nullptr);
+  rsaCommSpec.base.specType = HCF_PRIVATE_KEY_SPEC;
+  FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec));
+  EXPECT_NE(rsaCommSpec.base.algName, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest113, TestSize.Level0)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest113,
+         TestSize.Level0) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
 
-    rsaCommSpec.base.algName = const_cast<char *>(g_invalidAlgName);
-    FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec));
-    EXPECT_NE(rsaCommSpec.base.algName, nullptr);
+  rsaCommSpec.base.algName = const_cast<char *>(g_invalidAlgName);
+  FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec));
+  EXPECT_NE(rsaCommSpec.base.algName, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest114, TestSize.Level0)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest114,
+         TestSize.Level0) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
 
-    rsaCommSpec.base.specType = HCF_PRIVATE_KEY_SPEC;
-    FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec));
-    EXPECT_NE(rsaCommSpec.base.algName, nullptr);
+  rsaCommSpec.base.specType = HCF_PRIVATE_KEY_SPEC;
+  FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec));
+  EXPECT_NE(rsaCommSpec.base.algName, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest115, TestSize.Level0)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest115,
+         TestSize.Level0) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
 
-    rsaCommSpec.base.algName = nullptr;
-    FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec));
-    EXPECT_EQ(rsaCommSpec.base.algName, nullptr);
+  rsaCommSpec.base.algName = nullptr;
+  FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaCommSpec));
+  EXPECT_EQ(rsaCommSpec.base.algName, nullptr);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest116, TestSize.Level0)
-{
-    HcfRsaCommParamsSpec *rsaCommSpec = nullptr;
-    FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(rsaCommSpec));
-    EXPECT_EQ(rsaCommSpec, nullptr);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest116,
+         TestSize.Level0) {
+  HcfRsaCommParamsSpec *rsaCommSpec = nullptr;
+  FreeAsyKeySpec(reinterpret_cast<HcfAsyKeyParamsSpec *>(rsaCommSpec));
+  EXPECT_EQ(rsaCommSpec, nullptr);
 }
 
 // invalid ECC spec type
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest201, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest201,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->base.specType = HcfAsyKeySpecType(INVALID_SPEC_TYPE);
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->base.specType = HcfAsyKeySpecType(INVALID_SPEC_TYPE);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
 // invalid ECC Comm spec
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest202, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest202,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->a.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->a.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest203, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest203,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->a.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->a.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest204, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest204,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->b.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->b.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest205, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest205,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->b.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->b.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest206, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest206,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->n.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->n.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest207, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest207,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->n.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->n.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest208, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest208,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->g.x.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->g.x.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest209, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest209,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->g.x.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->g.x.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest210, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest210,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->g.y.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->g.y.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest211, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest211,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->g.y.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->g.y.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest212, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest212,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfFree(eccCommSpec->field);
-    eccCommSpec->field = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfFree(eccCommSpec->field);
+  eccCommSpec->field = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest213, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest213,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccCommSpec->field->fieldType = const_cast<char *>(g_eccAlgName.c_str());
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccCommSpec->field->fieldType = const_cast<char *>(g_eccAlgName.c_str());
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest214, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest214,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfECFieldFp *tmp = reinterpret_cast<HcfECFieldFp *>(eccCommSpec->field);
-    tmp->p.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfECFieldFp *tmp = reinterpret_cast<HcfECFieldFp *>(eccCommSpec->field);
+  tmp->p.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest215, TestSize.Level0)
-{
-    HcfEccCommParamsSpec *eccCommSpec = nullptr;
-    HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest215,
+         TestSize.Level0) {
+  HcfEccCommParamsSpec *eccCommSpec = nullptr;
+  HcfResult res = ConstructEcc224CommParamsSpec(&eccCommSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfECFieldFp *tmp = reinterpret_cast<HcfECFieldFp *>(eccCommSpec->field);
-    tmp->p.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  HcfECFieldFp *tmp = reinterpret_cast<HcfECFieldFp *>(eccCommSpec->field);
+  tmp->p.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccCommSpec(eccCommSpec);
-    HcfObjDestroy(generator);
+  FreeEccCommSpec(eccCommSpec);
+  HcfObjDestroy(generator);
 }
 
 // invalid ECC pubKey spec
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest216, TestSize.Level0)
-{
-    HcfEccPubKeyParamsSpec *eccPubSpec = nullptr;
-    HcfResult res = ConstructEcc224PubKeyParamsSpec(&eccPubSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest216,
+         TestSize.Level0) {
+  HcfEccPubKeyParamsSpec *eccPubSpec = nullptr;
+  HcfResult res = ConstructEcc224PubKeyParamsSpec(&eccPubSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccPubSpec->base.a.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPubSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccPubSpec->base.a.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPubSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccPubSpec(eccPubSpec);
-    HcfObjDestroy(generator);
+  FreeEccPubSpec(eccPubSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest217, TestSize.Level0)
-{
-    HcfEccPubKeyParamsSpec *eccPubSpec = nullptr;
-    HcfResult res = ConstructEcc224PubKeyParamsSpec(&eccPubSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest217,
+         TestSize.Level0) {
+  HcfEccPubKeyParamsSpec *eccPubSpec = nullptr;
+  HcfResult res = ConstructEcc224PubKeyParamsSpec(&eccPubSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccPubSpec->pk.x.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPubSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccPubSpec->pk.x.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPubSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccPubSpec(eccPubSpec);
-    HcfObjDestroy(generator);
+  FreeEccPubSpec(eccPubSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest218, TestSize.Level0)
-{
-    HcfEccPubKeyParamsSpec *eccPubSpec = nullptr;
-    HcfResult res = ConstructEcc224PubKeyParamsSpec(&eccPubSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest218,
+         TestSize.Level0) {
+  HcfEccPubKeyParamsSpec *eccPubSpec = nullptr;
+  HcfResult res = ConstructEcc224PubKeyParamsSpec(&eccPubSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccPubSpec->pk.x.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPubSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccPubSpec->pk.x.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPubSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccPubSpec(eccPubSpec);
-    HcfObjDestroy(generator);
+  FreeEccPubSpec(eccPubSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest219, TestSize.Level0)
-{
-    HcfEccPubKeyParamsSpec *eccPubSpec = nullptr;
-    HcfResult res = ConstructEcc224PubKeyParamsSpec(&eccPubSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest219,
+         TestSize.Level0) {
+  HcfEccPubKeyParamsSpec *eccPubSpec = nullptr;
+  HcfResult res = ConstructEcc224PubKeyParamsSpec(&eccPubSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccPubSpec->pk.y.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPubSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccPubSpec->pk.y.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPubSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccPubSpec(eccPubSpec);
-    HcfObjDestroy(generator);
+  FreeEccPubSpec(eccPubSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest220, TestSize.Level0)
-{
-    HcfEccPubKeyParamsSpec *eccPubSpec = nullptr;
-    HcfResult res = ConstructEcc224PubKeyParamsSpec(&eccPubSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest220,
+         TestSize.Level0) {
+  HcfEccPubKeyParamsSpec *eccPubSpec = nullptr;
+  HcfResult res = ConstructEcc224PubKeyParamsSpec(&eccPubSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccPubSpec->pk.y.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPubSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccPubSpec->pk.y.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPubSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccPubSpec(eccPubSpec);
-    HcfObjDestroy(generator);
+  FreeEccPubSpec(eccPubSpec);
+  HcfObjDestroy(generator);
 }
 
 // invalid ECC priKey spec
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest221, TestSize.Level0)
-{
-    HcfEccPriKeyParamsSpec *eccPriSpec = nullptr;
-    HcfResult res = ConstructEcc224PriKeyParamsSpec(&eccPriSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest221,
+         TestSize.Level0) {
+  HcfEccPriKeyParamsSpec *eccPriSpec = nullptr;
+  HcfResult res = ConstructEcc224PriKeyParamsSpec(&eccPriSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccPriSpec->base.a.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPriSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccPriSpec->base.a.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPriSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccPriSpec(eccPriSpec);
-    HcfObjDestroy(generator);
+  FreeEccPriSpec(eccPriSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest222, TestSize.Level0)
-{
-    HcfEccPriKeyParamsSpec *eccPriSpec = nullptr;
-    HcfResult res = ConstructEcc224PriKeyParamsSpec(&eccPriSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest222,
+         TestSize.Level0) {
+  HcfEccPriKeyParamsSpec *eccPriSpec = nullptr;
+  HcfResult res = ConstructEcc224PriKeyParamsSpec(&eccPriSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccPriSpec->sk.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPriSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccPriSpec->sk.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPriSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccPriSpec(eccPriSpec);
-    HcfObjDestroy(generator);
+  FreeEccPriSpec(eccPriSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest223, TestSize.Level0)
-{
-    HcfEccPriKeyParamsSpec *eccPriSpec = nullptr;
-    HcfResult res = ConstructEcc224PriKeyParamsSpec(&eccPriSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest223,
+         TestSize.Level0) {
+  HcfEccPriKeyParamsSpec *eccPriSpec = nullptr;
+  HcfResult res = ConstructEcc224PriKeyParamsSpec(&eccPriSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccPriSpec->sk.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPriSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccPriSpec->sk.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccPriSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccPriSpec(eccPriSpec);
-    HcfObjDestroy(generator);
+  FreeEccPriSpec(eccPriSpec);
+  HcfObjDestroy(generator);
 }
 
 // invalid ECC keyPair spec
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest224, TestSize.Level0)
-{
-    HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
-    HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest224,
+         TestSize.Level0) {
+  HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
+  HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccKeyPairSpec->base.a.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccKeyPairSpec->base.a.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccKeyPairSpec(eccKeyPairSpec);
-    HcfObjDestroy(generator);
+  FreeEccKeyPairSpec(eccKeyPairSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest225, TestSize.Level0)
-{
-    HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
-    HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest225,
+         TestSize.Level0) {
+  HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
+  HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccKeyPairSpec->pk.x.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccKeyPairSpec->pk.x.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccKeyPairSpec(eccKeyPairSpec);
-    HcfObjDestroy(generator);
+  FreeEccKeyPairSpec(eccKeyPairSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest226, TestSize.Level0)
-{
-    HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
-    HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest226,
+         TestSize.Level0) {
+  HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
+  HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccKeyPairSpec->pk.x.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccKeyPairSpec->pk.x.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccKeyPairSpec(eccKeyPairSpec);
-    HcfObjDestroy(generator);
+  FreeEccKeyPairSpec(eccKeyPairSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest227, TestSize.Level0)
-{
-    HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
-    HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest227,
+         TestSize.Level0) {
+  HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
+  HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccKeyPairSpec->pk.y.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccKeyPairSpec->pk.y.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccKeyPairSpec(eccKeyPairSpec);
-    HcfObjDestroy(generator);
+  FreeEccKeyPairSpec(eccKeyPairSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest228, TestSize.Level0)
-{
-    HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
-    HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest228,
+         TestSize.Level0) {
+  HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
+  HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccKeyPairSpec->pk.y.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccKeyPairSpec->pk.y.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccKeyPairSpec(eccKeyPairSpec);
-    HcfObjDestroy(generator);
+  FreeEccKeyPairSpec(eccKeyPairSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest229, TestSize.Level0)
-{
-    HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
-    HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest229,
+         TestSize.Level0) {
+  HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
+  HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccKeyPairSpec->sk.data = nullptr;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccKeyPairSpec->sk.data = nullptr;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccKeyPairSpec(eccKeyPairSpec);
-    HcfObjDestroy(generator);
+  FreeEccKeyPairSpec(eccKeyPairSpec);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest230, TestSize.Level0)
-{
-    HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
-    HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoAsyKeyGeneratorCovTest, CryptoAsyKeyGeneratorTest230,
+         TestSize.Level0) {
+  HcfEccKeyPairParamsSpec *eccKeyPairSpec = nullptr;
+  HcfResult res = ConstructEcc224KeyPairParamsSpec(&eccKeyPairSpec);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    eccKeyPairSpec->sk.len = 0;
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(generator, nullptr);
+  eccKeyPairSpec->sk.len = 0;
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec), &generator);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(generator, nullptr);
 
-    FreeEccKeyPairSpec(eccKeyPairSpec);
-    HcfObjDestroy(generator);
+  FreeEccKeyPairSpec(eccKeyPairSpec);
+  HcfObjDestroy(generator);
 }
-}
+} // namespace

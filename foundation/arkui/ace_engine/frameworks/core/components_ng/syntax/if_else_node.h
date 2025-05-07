@@ -50,7 +50,6 @@ public:
     bool TryRetake(const std::string& id);
 
 private:
-
     // uniquely identifies branches within if elseif else construct:
     // if() { branch } else if () { branch } else { branch}
     // -1 means uninitialized, before first rerender

@@ -294,8 +294,8 @@ bool Vector4<T>::IsIdentity() const
 template<typename T>
 bool Vector4<T>::IsZero() const
 {
-    return ROSEN_EQ<T>(data_[0], 0.f) && ROSEN_EQ<T>(data_[1], 0.f) &&
-           ROSEN_EQ<T>(data_[2], 0.f) && ROSEN_EQ<T>(data_[3], 0.f);
+    return ROSEN_EQ<T>(data_[0], 0.f) && ROSEN_EQ<T>(data_[1], 0.f) && ROSEN_EQ<T>(data_[2], 0.f) &&
+           ROSEN_EQ<T>(data_[3], 0.f);
 }
 
 template<typename T>
@@ -498,8 +498,7 @@ void Vector4<T>::Absolute()
 template<typename T>
 bool Vector4<T>::IsInfinite() const
 {
-    return std::isinf(data_[0]) || std::isinf(data_[1]) ||
-        std::isinf(data_[2]) || std::isinf(data_[3]);
+    return std::isinf(data_[0]) || std::isinf(data_[1]) || std::isinf(data_[2]) || std::isinf(data_[3]);
 }
 } // namespace Rosen
 } // namespace OHOS

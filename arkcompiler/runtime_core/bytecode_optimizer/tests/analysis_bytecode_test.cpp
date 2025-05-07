@@ -62,8 +62,7 @@ HWTEST_F(AnalysisBytecodeTest, analysis_bytecode_test_001, TestSize.Level1)
     EXPECT_FALSE(exists);
 
     bool ignored;
-    auto &source_result =
-        BytecodeAnalysisResults::GetOrCreateBytecodeAnalysisResult(SOURCE_RECORD_MYAPP_TEST, ignored);
+    auto &source_result = BytecodeAnalysisResults::GetOrCreateBytecodeAnalysisResult(SOURCE_RECORD_MYAPP_TEST, ignored);
     ModuleConstantAnalysisResult mock_result;
     ConstantValue mock_value(MOCK_CONST_VALUE);
     mock_result[0] = &mock_value;
@@ -80,8 +79,8 @@ HWTEST_F(AnalysisBytecodeTest, analysis_bytecode_test_001, TestSize.Level1)
     auto &program = driver.GetProgram();
     panda::pandasm::AsmEmitter::PandaFileToPandaAsmMaps panda_file_to_asm_maps {};
     EXPECT_TRUE(panda::pandasm::AsmEmitter::Emit(ABC_FILE_NAME, program, nullptr, &panda_file_to_asm_maps, false));
-    EXPECT_TRUE(panda::bytecodeopt::AnalysisBytecode(const_cast<pandasm::Program *>(&program),
-                                                     &panda_file_to_asm_maps, ABC_FILE_NAME, true, false));
+    EXPECT_TRUE(panda::bytecodeopt::AnalysisBytecode(const_cast<pandasm::Program *>(&program), &panda_file_to_asm_maps,
+                                                     ABC_FILE_NAME, true, false));
 
     ConstantValue analysis_result_value;
 
@@ -109,8 +108,8 @@ HWTEST_F(AnalysisBytecodeTest, analysis_bytecode_test_001, TestSize.Level1)
     EXPECT_FALSE(BytecodeAnalysisResults::GetRegularImportConstForRecord(RECORD_NAME, 3, analysis_result_value));
 
     // namespace import m4.i
-    EXPECT_TRUE(BytecodeAnalysisResults::GetModuleNamespaceConstForRecord(
-        RECORD_NAME, 0, MOCK_CONST_NAME, analysis_result_value));
+    EXPECT_TRUE(BytecodeAnalysisResults::GetModuleNamespaceConstForRecord(RECORD_NAME, 0, MOCK_CONST_NAME,
+                                                                          analysis_result_value));
     EXPECT_TRUE(analysis_result_value == ConstantValue(MOCK_CONST_VALUE));
 }
 }  // namespace panda::bytecodeopt

@@ -21,8 +21,9 @@ namespace OHOS {
 namespace AudioStandard {
 class CapturerInClient : public IAudioStream {
 public:
-    virtual ~CapturerInClient() = default;
-    static std::shared_ptr<CapturerInClient> GetInstance(AudioStreamType eStreamType, int32_t appUid);
+  virtual ~CapturerInClient() = default;
+  static std::shared_ptr<CapturerInClient>
+  GetInstance(AudioStreamType eStreamType, int32_t appUid);
 };
 } // namespace AudioStandard
 } // namespace OHOS

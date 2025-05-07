@@ -69,5 +69,5 @@ void AlgoFilter::DoProcess(ProcessData& data)
     LoadFilterParams();
     Draw(data);
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

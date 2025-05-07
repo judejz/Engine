@@ -16,23 +16,21 @@
 #ifndef DATE_TIME_FORMAT_ADAPTER_IMPL_H
 #define DATE_TIME_FORMAT_ADAPTER_IMPL_H
 
+#include <map>
 #include <string>
 #include <vector>
-#include <map>
-
-#include "date_time_format_adapter.h"
 
 #include "common_event_manager.h"
 #include "common_event_subscriber.h"
 #include "common_event_support.h"
+#include "date_time_format_adapter.h"
 #include "matching_skills.h"
 #include "want.h"
 
 namespace OHOS::NWeb {
 class WebTimezoneInfoImpl final : public WebTimezoneInfo {
 public:
-    WebTimezoneInfoImpl(std::string tzId, bool isValid)
-        : tzId_(tzId), isValid_(isValid) {}
+    WebTimezoneInfoImpl(std::string tzId, bool isValid) : tzId_(tzId), isValid_(isValid) {}
 
     ~WebTimezoneInfoImpl() override = default;
 
@@ -48,8 +46,8 @@ private:
 
 class NWebTimeZoneEventSubscriber : public EventFwk::CommonEventSubscriber {
 public:
-    NWebTimeZoneEventSubscriber(EventFwk::CommonEventSubscribeInfo& in,
-                                std::shared_ptr<TimezoneEventCallbackAdapter> cb);
+    NWebTimeZoneEventSubscriber(
+        EventFwk::CommonEventSubscribeInfo& in, std::shared_ptr<TimezoneEventCallbackAdapter> cb);
 
     ~NWebTimeZoneEventSubscriber() override = default;
 

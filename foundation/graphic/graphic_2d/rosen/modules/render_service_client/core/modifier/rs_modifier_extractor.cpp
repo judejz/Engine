@@ -17,49 +17,49 @@
 
 #include <securec.h>
 
-#include "modifier/rs_property_modifier.h"
 #include "modifier/rs_modifier_type.h"
+#include "modifier/rs_property_modifier.h"
 #include "pipeline/rs_node_map.h"
+#include "platform/common/rs_log.h"
 #include "property/rs_properties_def.h"
 #include "ui/rs_node.h"
-#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
 RSModifierExtractor::RSModifierExtractor(RSNode* node) : node_(node) {}
 constexpr uint32_t DEBUG_MODIFIER_SIZE = 20;
-#define GET_PROPERTY_FROM_MODIFIERS(T, propertyType, defaultValue, operator)                                        \
-    do {                                                                                                            \
-        if (!node_) {                                                                                                \
-            return defaultValue;                                                                                    \
-        }                                                                                                           \
-        std::unique_lock<std::recursive_mutex> lock(node_->GetPropertyMutex());                                      \
-        T value = defaultValue;                                                                                     \
-        if (node_->modifiers_.size() > DEBUG_MODIFIER_SIZE) {                                                        \
-            ROSEN_LOGD("RSModifierExtractor modifier size is %{public}zu", node_->modifiers_.size());                \
-        }                                                                                                           \
-        for (auto& [_, modifier] : node_->modifiers_) {                                                              \
-            if (modifier->GetModifierType() == RSModifierType::propertyType) {                                      \
-                value operator std::static_pointer_cast<RSProperty<T>>(modifier->GetProperty())->Get();             \
-            }                                                                                                       \
-        }                                                                                                           \
-        return value;                                                                                               \
+#define GET_PROPERTY_FROM_MODIFIERS(T, propertyType, defaultValue, operator)                            \
+    do {                                                                                                \
+        if (!node_) {                                                                                   \
+            return defaultValue;                                                                        \
+        }                                                                                               \
+        std::unique_lock<std::recursive_mutex> lock(node_->GetPropertyMutex());                         \
+        T value = defaultValue;                                                                         \
+        if (node_->modifiers_.size() > DEBUG_MODIFIER_SIZE) {                                           \
+            ROSEN_LOGD("RSModifierExtractor modifier size is %{public}zu", node_->modifiers_.size());   \
+        }                                                                                               \
+        for (auto& [_, modifier] : node_->modifiers_) {                                                 \
+            if (modifier->GetModifierType() == RSModifierType::propertyType) {                          \
+                value operator std::static_pointer_cast<RSProperty<T>>(modifier->GetProperty())->Get(); \
+            }                                                                                           \
+        }                                                                                               \
+        return value;                                                                                   \
     } while (0)
 
-#define GET_PROPERTY_FROM_MODIFIERS_EQRETURN(T, propertyType, defaultValue, operator)                               \
-    do {                                                                                                            \
-        if (node_ == nullptr) {                                                                                     \
-            return defaultValue;                                                                                    \
-        }                                                                                                           \
-        std::unique_lock<std::recursive_mutex> lock(node_->GetPropertyMutex());                                     \
-        auto typeIter = node_->modifiersTypeMap_.find((int16_t)RSModifierType::propertyType);                        \
-        if (typeIter != node_->modifiersTypeMap_.end()) {                                                            \
-            auto modifier = typeIter->second;                                                                         \
-            return std::static_pointer_cast<RSProperty<T>>(modifier->GetProperty())->Get();                       \
-        } else {                                                                                                     \
-            return defaultValue;                                                                                    \
-        }                                                                                                           \
-    } while (0)                                                                                                      \
+#define GET_PROPERTY_FROM_MODIFIERS_EQRETURN(T, propertyType, defaultValue, operator)         \
+    do {                                                                                      \
+        if (node_ == nullptr) {                                                               \
+            return defaultValue;                                                              \
+        }                                                                                     \
+        std::unique_lock<std::recursive_mutex> lock(node_->GetPropertyMutex());               \
+        auto typeIter = node_->modifiersTypeMap_.find((int16_t)RSModifierType::propertyType); \
+        if (typeIter != node_->modifiersTypeMap_.end()) {                                     \
+            auto modifier = typeIter->second;                                                 \
+            return std::static_pointer_cast<RSProperty<T>>(modifier->GetProperty())->Get();   \
+        } else {                                                                              \
+            return defaultValue;                                                              \
+        }                                                                                     \
+    } while (0)
 
 Vector4f RSModifierExtractor::GetBounds() const
 {
@@ -469,8 +469,8 @@ std::string RSModifierExtractor::Dump() const
     char buffer[UINT8_MAX] = { 0 };
     auto bounds = GetBounds();
     auto frame = GetFrame();
-    if (sprintf_s(buffer, UINT8_MAX, "Bounds[%.1f %.1f %.1f %.1f] Frame[%.1f %.1f %.1f %.1f]",
-        bounds.x_, bounds.y_, bounds.z_, bounds.w_, frame.x_, frame.y_, frame.z_, frame.w_) != -1) {
+    if (sprintf_s(buffer, UINT8_MAX, "Bounds[%.1f %.1f %.1f %.1f] Frame[%.1f %.1f %.1f %.1f]", bounds.x_, bounds.y_,
+            bounds.z_, bounds.w_, frame.x_, frame.y_, frame.z_, frame.w_) != -1) {
         dumpInfo.append(buffer);
     }
 
@@ -487,8 +487,7 @@ std::string RSModifierExtractor::Dump() const
     if (ret != EOK) {
         return "Failed to memset_s for Alpha, ret=" + std::to_string(ret);
     }
-    if (!ROSEN_EQ(GetAlpha(), 1.f) &&
-        sprintf_s(buffer, UINT8_MAX, ", Alpha[%.1f]", GetAlpha()) != -1) {
+    if (!ROSEN_EQ(GetAlpha(), 1.f) && sprintf_s(buffer, UINT8_MAX, ", Alpha[%.1f]", GetAlpha()) != -1) {
         dumpInfo.append(buffer);
     }
 

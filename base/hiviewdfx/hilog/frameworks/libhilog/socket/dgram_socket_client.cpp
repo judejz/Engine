@@ -19,30 +19,29 @@
 
 namespace OHOS {
 namespace HiviewDFX {
-int DgramSocketClient::CheckSocket()
-{
-    if (fdHandler >= 0) {
-        return fdHandler;
-    }
+int DgramSocketClient::CheckSocket() {
+  if (fdHandler >= 0) {
+    return fdHandler;
+  }
 
-    int fd = GenerateFD();
-    if (fd < 0) {
-        return fd;
-    }
+  int fd = GenerateFD();
+  if (fd < 0) {
+    return fd;
+  }
 
-    int ret;
-    int defaultValue = -1;
-    fdHandler.compare_exchange_strong(defaultValue, fd);
-    if (defaultValue != -1) {
-        ret = defaultValue;
-        close(fd);
-    } else {
-        ret = fd;
-        SetHandler(fd);
-        Connect();
-    }
+  int ret;
+  int defaultValue = -1;
+  fdHandler.compare_exchange_strong(defaultValue, fd);
+  if (defaultValue != -1) {
+    ret = defaultValue;
+    close(fd);
+  } else {
+    ret = fd;
+    SetHandler(fd);
+    Connect();
+  }
 
-    return ret;
+  return ret;
 }
 } // namespace HiviewDFX
 } // namespace OHOS

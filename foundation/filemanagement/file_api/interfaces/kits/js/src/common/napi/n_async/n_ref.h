@@ -22,16 +22,16 @@ namespace OHOS {
 namespace DistributedFS {
 class NRef {
 public:
-    NRef();
-    explicit NRef(NVal val);
-    ~NRef();
+  NRef();
+  explicit NRef(NVal val);
+  ~NRef();
 
-    explicit operator bool() const;
-    NVal Deref(napi_env env);
+  explicit operator bool() const;
+  NVal Deref(napi_env env);
 
 private:
-    napi_env env_ = nullptr;
-    napi_ref ref_ = nullptr;
+  napi_env env_ = nullptr;
+  napi_ref ref_ = nullptr;
 };
 } // namespace DistributedFS
 } // namespace OHOS

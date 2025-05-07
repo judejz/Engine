@@ -51,8 +51,8 @@
 #include "core/common/ace_application_info.h"
 #include "core/common/ace_engine.h"
 #include "core/common/container.h"
-#include "core/common/font_manager.h"
 #include "core/common/font_change_observer.h"
+#include "core/common/font_manager.h"
 #include "core/common/ime/input_method_manager.h"
 #include "core/common/layout_inspector.h"
 #include "core/common/stylus/stylus_detector_default.h"
@@ -72,9 +72,9 @@
 #include "core/components_ng/pattern/container_modal/enhance/container_modal_pattern_enhance.h"
 #include "core/components_ng/pattern/custom/custom_node_base.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
+#include "core/components_ng/pattern/navigation/nav_bar_node.h"
 #include "core/components_ng/pattern/navigation/navigation_group_node.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
-#include "core/components_ng/pattern/navigation/nav_bar_node.h"
 #include "core/components_ng/pattern/navigation/title_bar_node.h"
 #include "core/components_ng/pattern/navrouter/navdestination_group_node.h"
 #include "core/components_ng/pattern/overlay/keyboard_base_pattern.h"
@@ -222,14 +222,12 @@ void PipelineContext::AddDirtyCustomNode(const RefPtr<UINode>& dirtyNode)
     CHECK_NULL_VOID(dirtyNode);
     auto customNode = DynamicCast<CustomNode>(dirtyNode);
     if (customNode && !dirtyNode->GetInspectorIdValue("").empty()) {
-        ACE_BUILD_TRACE_BEGIN("AddDirtyCustomNode[%s][self:%d][parent:%d][key:%s]",
-            customNode->GetJSViewName().c_str(),
+        ACE_BUILD_TRACE_BEGIN("AddDirtyCustomNode[%s][self:%d][parent:%d][key:%s]", customNode->GetJSViewName().c_str(),
             dirtyNode->GetId(), dirtyNode->GetParent() ? dirtyNode->GetParent()->GetId() : 0,
             dirtyNode->GetInspectorIdValue("").c_str());
         ACE_BUILD_TRACE_END()
     } else if (customNode) {
-        ACE_BUILD_TRACE_BEGIN("AddDirtyCustomNode[%s][self:%d][parent:%d]",
-            customNode->GetJSViewName().c_str(),
+        ACE_BUILD_TRACE_BEGIN("AddDirtyCustomNode[%s][self:%d][parent:%d]", customNode->GetJSViewName().c_str(),
             dirtyNode->GetId(), dirtyNode->GetParent() ? dirtyNode->GetParent()->GetId() : 0);
         ACE_BUILD_TRACE_END()
     }
@@ -247,14 +245,13 @@ void PipelineContext::AddDirtyLayoutNode(const RefPtr<FrameNode>& dirty)
         return;
     }
     if (!dirty->GetInspectorIdValue("").empty()) {
-        ACE_BUILD_TRACE_BEGIN("AddDirtyLayoutNode[%s][self:%d][parent:%d][key:%s]",
-            dirty->GetTag().c_str(),
+        ACE_BUILD_TRACE_BEGIN("AddDirtyLayoutNode[%s][self:%d][parent:%d][key:%s]", dirty->GetTag().c_str(),
             dirty->GetId(), dirty->GetParent() ? dirty->GetParent()->GetId() : 0,
             dirty->GetInspectorIdValue("").c_str());
         ACE_BUILD_TRACE_END()
     } else {
-        ACE_BUILD_TRACE_BEGIN("AddDirtyLayoutNode[%s][self:%d][parent:%d]", dirty->GetTag().c_str(),
-            dirty->GetId(), dirty->GetParent() ? dirty->GetParent()->GetId() : 0);
+        ACE_BUILD_TRACE_BEGIN("AddDirtyLayoutNode[%s][self:%d][parent:%d]", dirty->GetTag().c_str(), dirty->GetId(),
+            dirty->GetParent() ? dirty->GetParent()->GetId() : 0);
         ACE_BUILD_TRACE_END()
     }
     if (!dirty->IsOnMainTree() && predictNode_) {
@@ -299,8 +296,8 @@ void PipelineContext::AddDirtyRenderNode(const RefPtr<FrameNode>& dirty)
             dirty->GetInspectorIdValue("").c_str());
         ACE_BUILD_TRACE_END()
     } else {
-        ACE_BUILD_TRACE_BEGIN("AddDirtyRenderNode[%s][self:%d][parent:%d]", dirty->GetTag().c_str(),
-            dirty->GetId(), dirty->GetParent() ? dirty->GetParent()->GetId() : 0);
+        ACE_BUILD_TRACE_BEGIN("AddDirtyRenderNode[%s][self:%d][parent:%d]", dirty->GetTag().c_str(), dirty->GetId(),
+            dirty->GetParent() ? dirty->GetParent()->GetId() : 0);
         ACE_BUILD_TRACE_END()
     }
     taskScheduler_->AddDirtyRenderNode(dirty);
@@ -586,8 +583,8 @@ void PipelineContext::FlushVsync(uint64_t nanoTimestamp, uint32_t frameCount)
                                                ? AceApplicationInfo::GetInstance().GetPackageName()
                                                : AceApplicationInfo::GetInstance().GetProcessName();
     window_->RecordFrameTime(nanoTimestamp, abilityName);
-    resampleTimeStamp_ = nanoTimestamp - static_cast<uint64_t>(window_->GetVSyncPeriod()) + ONE_MS_IN_NS -\
-        compensationValue_;
+    resampleTimeStamp_ =
+        nanoTimestamp - static_cast<uint64_t>(window_->GetVSyncPeriod()) + ONE_MS_IN_NS - compensationValue_;
 #ifdef UICAST_COMPONENT_SUPPORTED
     do {
         auto container = Container::Current();
@@ -946,9 +943,10 @@ void PipelineContext::FlushFrameRate()
     if (frameRateManager_->IsRateChanged() || currAnimatorExpectedFrameRate != lastAnimatorExpectedFrameRate_) {
         auto [rate, rateType] = frameRateManager_->GetExpectedRate();
         ACE_SCOPED_TRACE("FlushFrameRate Expected frameRate = %d frameRateType = %d "
-            "currAnimatorExpectedFrameRate = %d, lastAnimatorExpectedFrameRate = %d",
+                         "currAnimatorExpectedFrameRate = %d, lastAnimatorExpectedFrameRate = %d",
             rate, rateType, currAnimatorExpectedFrameRate, lastAnimatorExpectedFrameRate_);
-        TAG_LOGD(AceLogTag::ACE_DISPLAY_SYNC, "FlushFrameRate Expected frameRate = %{public}d "
+        TAG_LOGD(AceLogTag::ACE_DISPLAY_SYNC,
+            "FlushFrameRate Expected frameRate = %{public}d "
             "frameRateType = %{public}d currAnimatorExpectedFrameRate = %{public}d, lastRate = %{public}d",
             rate, rateType, currAnimatorExpectedFrameRate, lastAnimatorExpectedFrameRate_);
         window_->FlushFrameRate(rate, currAnimatorExpectedFrameRate, rateType);
@@ -1038,8 +1036,8 @@ void PipelineContext::SetupRootElement()
     if (!stagePattern) {
         stagePattern = MakeRefPtr<StagePattern>();
     }
-    auto stageNode = FrameNode::CreateFrameNode(
-        V2::STAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), stagePattern);
+    auto stageNode =
+        FrameNode::CreateFrameNode(V2::STAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), stagePattern);
     RefPtr<AppBarView> appBar = AceType::MakeRefPtr<AppBarView>();
     auto atomicService = installationFree_ ? appBar->Create(stageNode) : nullptr;
     auto container = Container::Current();
@@ -1341,18 +1339,19 @@ void PipelineContext::StartWindowSizeChangeAnimate(int32_t width, int32_t height
             auto textFieldManager = DynamicCast<TextFieldManagerNG>(textFieldManager_);
             if (textFieldManager && textFieldManager->GetLaterAvoid()) {
                 TAG_LOGI(AceLogTag::ACE_KEYBOARD, "after rotation set root, trigger avoid now");
-                taskExecutor_->PostTask([weakContext = WeakClaim(this),
-                    keyboardRect = textFieldManager->GetLaterAvoidKeyboardRect(),
-                    positionY = textFieldManager->GetLaterAvoidPositionY(),
-                    height = textFieldManager->GetLaterAvoidHeight(),
-                    weakManager = WeakPtr<TextFieldManagerNG>(textFieldManager)] {
+                taskExecutor_->PostTask(
+                    [weakContext = WeakClaim(this), keyboardRect = textFieldManager->GetLaterAvoidKeyboardRect(),
+                        positionY = textFieldManager->GetLaterAvoidPositionY(),
+                        height = textFieldManager->GetLaterAvoidHeight(),
+                        weakManager = WeakPtr<TextFieldManagerNG>(textFieldManager)] {
                         auto context = weakContext.Upgrade();
                         CHECK_NULL_VOID(context);
                         context->OnVirtualKeyboardAreaChange(keyboardRect, positionY, height);
                         auto manager = weakManager.Upgrade();
                         CHECK_NULL_VOID(manager);
                         manager->SetLaterAvoid(false);
-                    }, TaskExecutor::TaskType::UI, "ArkUIVirtualKeyboardAreaChange");
+                    },
+                    TaskExecutor::TaskType::UI, "ArkUIVirtualKeyboardAreaChange");
             }
             break;
         }
@@ -1405,8 +1404,8 @@ void PipelineContext::StartWindowMaximizeAnimation(
 #endif
 }
 
-void PipelineContext::StartFullToMultWindowAnimation(int32_t width, int32_t height,
-    WindowSizeChangeReason type,const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)
+void PipelineContext::StartFullToMultWindowAnimation(int32_t width, int32_t height, WindowSizeChangeReason type,
+    const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)
 {
     TAG_LOGI(AceLogTag::ACE_ANIMATION,
         "Root node start multiple window animation, type = %{public}d, width = %{public}d, height = %{public}d", type,
@@ -1706,7 +1705,7 @@ void PipelineContext::AvoidanceLogic(float keyboardHeight, const std::shared_ptr
                 safeAreaManager_->UpdateKeyboardOffset(0.0f);
             } else if (positionY + safeHeight + textfieldHeight > rootHeight_ - keyboardHeight) {
                 safeAreaManager_->UpdateKeyboardOffset(
-                    -(positionY - rootHeight_ + keyboardHeight)- safeHeight - textfieldHeight);
+                    -(positionY - rootHeight_ + keyboardHeight) - safeHeight - textfieldHeight);
             } else {
                 safeAreaManager_->UpdateKeyboardOffset(0.0f);
             }
@@ -1831,12 +1830,11 @@ void PipelineContext::OnVirtualKeyboardHeightChange(float keyboardHeight, double
 
         SizeF rootSize { static_cast<float>(context->rootWidth_), static_cast<float>(context->rootHeight_) };
 
-        TAG_LOGI(AceLogTag::ACE_KEYBOARD,
-            "origin positionY: %{public}f, height %{public}f", positionY, height);
+        TAG_LOGI(AceLogTag::ACE_KEYBOARD, "origin positionY: %{public}f, height %{public}f", positionY, height);
 
         float positionYWithOffset = positionY;
         float currentPos = manager->GetClickPosition().GetY() - context->GetRootRect().GetOffset().GetY() -
-            context->GetSafeAreaManager()->GetKeyboardOffset();
+                           context->GetSafeAreaManager()->GetKeyboardOffset();
         if (manager->GetIfFocusTextFieldIsInline()) {
             manager->GetInlineTextFieldAvoidPositionYAndHeight(positionY, height);
             positionYWithOffset = positionY;
@@ -1873,8 +1871,10 @@ void PipelineContext::OnVirtualKeyboardHeightChange(float keyboardHeight, double
             manager->GetOnFocusTextFieldId() == manager->GetLastAvoidFieldId()) {
             context->safeAreaManager_->UpdateKeyboardOffset(newKeyboardOffset);
         } else {
-            TAG_LOGI(AceLogTag::ACE_KEYBOARD, "Different field, Calculated offfset %{public}f is smaller than current"
-                "keyboardOffset, so keep current keyboardOffset", newKeyboardOffset);
+            TAG_LOGI(AceLogTag::ACE_KEYBOARD,
+                "Different field, Calculated offfset %{public}f is smaller than current"
+                "keyboardOffset, so keep current keyboardOffset",
+                newKeyboardOffset);
         }
         manager->SetLastAvoidFieldId(manager->GetOnFocusTextFieldId());
 
@@ -2007,8 +2007,7 @@ RefPtr<FrameNode> PipelineContext::FindNavigationNodeToHandleBack(const RefPtr<U
         auto childNode = AceType::DynamicCast<FrameNode>(child);
         if (childNode && childNode->GetLayoutProperty()) {
             auto property = childNode->GetLayoutProperty();
-            if (property->GetVisibilityValue(VisibleType::VISIBLE) != VisibleType::VISIBLE ||
-                !childNode->IsActive()) {
+            if (property->GetVisibilityValue(VisibleType::VISIBLE) != VisibleType::VISIBLE || !childNode->IsActive()) {
                 continue;
             }
         }
@@ -2115,17 +2114,17 @@ void PipelineContext::OnTouchEvent(const TouchEvent& point, const RefPtr<FrameNo
         scalePoint.type != TouchType::HOVER_MOVE) {
         eventManager_->GetEventTreeRecord().AddTouchPoint(scalePoint);
 #ifdef IS_RELEASE_VERSION
-            TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW,
-                "InputTracking id:%{public}d, fingerId:%{public}d, type=%{public}d, inject=%{public}d, "
-                "isPrivacyMode=%{public}d",
-                scalePoint.touchEventId, scalePoint.id, (int)scalePoint.type, scalePoint.isInjected,
-                scalePoint.isPrivacyMode);
+        TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW,
+            "InputTracking id:%{public}d, fingerId:%{public}d, type=%{public}d, inject=%{public}d, "
+            "isPrivacyMode=%{public}d",
+            scalePoint.touchEventId, scalePoint.id, (int)scalePoint.type, scalePoint.isInjected,
+            scalePoint.isPrivacyMode);
 #else
-            TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW,
-                "InputTracking id:%{public}d, fingerId:%{public}d, x=%{public}.3f, y=%{public}.3f type=%{public}d, "
-                "inject=%{public}d",
-                scalePoint.touchEventId, scalePoint.id, scalePoint.x, scalePoint.y, (int)scalePoint.type,
-                scalePoint.isInjected);
+        TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW,
+            "InputTracking id:%{public}d, fingerId:%{public}d, x=%{public}.3f, y=%{public}.3f type=%{public}d, "
+            "inject=%{public}d",
+            scalePoint.touchEventId, scalePoint.id, scalePoint.x, scalePoint.y, (int)scalePoint.type,
+            scalePoint.isInjected);
 #endif
     }
 
@@ -2170,8 +2169,8 @@ void PipelineContext::OnTouchEvent(const TouchEvent& point, const RefPtr<FrameNo
                 recognizer->BeginReferee(scalePoint.id, true);
                 std::list<RefPtr<NGGestureRecognizer>> combined;
                 combined.emplace_back(recognizer);
-                for (auto iter = touchTestResults_[point.id].begin();
-                    iter != touchTestResults_[point.id].end(); iter++) {
+                for (auto iter = touchTestResults_[point.id].begin(); iter != touchTestResults_[point.id].end();
+                     iter++) {
                     auto outRecognizer = AceType::DynamicCast<NGGestureRecognizer>(*iter);
                     if (outRecognizer) {
                         combined.emplace_back(outRecognizer);
@@ -2427,8 +2426,8 @@ void PipelineContext::NotifyFillRequestSuccess(AceAutoFillType autoFillType, Ref
     }
 }
 
-void PipelineContext::NotifyFillRequestFailed(RefPtr<FrameNode> node, int32_t errCode,
-    const std::string& fillContent, bool isPopup)
+void PipelineContext::NotifyFillRequestFailed(
+    RefPtr<FrameNode> node, int32_t errCode, const std::string& fillContent, bool isPopup)
 {
     CHECK_NULL_VOID(node);
     node->NotifyFillRequestFailed(errCode, fillContent, isPopup);
@@ -3001,9 +3000,8 @@ void PipelineContext::AddVisibleAreaChangeNode(const int32_t nodeId)
     onVisibleAreaChangeNodeIds_.emplace(nodeId);
 }
 
-void PipelineContext::AddVisibleAreaChangeNode(const RefPtr<FrameNode>& node,
-    const std::vector<double>& ratios, const VisibleRatioCallback& callback, bool isUserCallback,
-    bool isCalculateInnerClip)
+void PipelineContext::AddVisibleAreaChangeNode(const RefPtr<FrameNode>& node, const std::vector<double>& ratios,
+    const VisibleRatioCallback& callback, bool isUserCallback, bool isCalculateInnerClip)
 {
     CHECK_NULL_VOID(node);
     VisibleCallbackInfo addInfo;
@@ -3237,26 +3235,27 @@ void PipelineContext::FlushReload(const ConfigurationChange& configurationChange
     option.SetDuration(duration);
     option.SetCurve(Curves::FRICTION);
     RecycleManager::Notify(configurationChange);
-    AnimationUtils::Animate(option, [weak = WeakClaim(this), configurationChange,
-        weakOverlayManager = AceType::WeakClaim(AceType::RawPtr(overlayManager_)), fullUpdate]() {
-        auto pipeline = weak.Upgrade();
-        CHECK_NULL_VOID(pipeline);
-        if (configurationChange.IsNeedUpdate()) {
-            auto rootNode = pipeline->GetRootElement();
-            rootNode->UpdateConfigurationUpdate(configurationChange);
-            auto overlay = weakOverlayManager.Upgrade();
-            if (overlay) {
-                overlay->ReloadBuilderNodeConfig();
+    AnimationUtils::Animate(
+        option, [weak = WeakClaim(this), configurationChange,
+                    weakOverlayManager = AceType::WeakClaim(AceType::RawPtr(overlayManager_)), fullUpdate]() {
+            auto pipeline = weak.Upgrade();
+            CHECK_NULL_VOID(pipeline);
+            if (configurationChange.IsNeedUpdate()) {
+                auto rootNode = pipeline->GetRootElement();
+                rootNode->UpdateConfigurationUpdate(configurationChange);
+                auto overlay = weakOverlayManager.Upgrade();
+                if (overlay) {
+                    overlay->ReloadBuilderNodeConfig();
+                }
             }
-        }
-        if (fullUpdate) {
-            CHECK_NULL_VOID(pipeline->stageManager_);
-            pipeline->SetIsReloading(true);
-            pipeline->stageManager_->ReloadStage();
-            pipeline->SetIsReloading(false);
-            pipeline->FlushUITasks();
-        }
-    });
+            if (fullUpdate) {
+                CHECK_NULL_VOID(pipeline->stageManager_);
+                pipeline->SetIsReloading(true);
+                pipeline->stageManager_->ReloadStage();
+                pipeline->SetIsReloading(false);
+                pipeline->FlushUITasks();
+            }
+        });
 }
 
 void PipelineContext::Destroy()
@@ -3439,8 +3438,8 @@ void PipelineContext::RequireSummary()
     manager->RequireSummary();
 }
 
-void PipelineContext::OnDragEvent(const PointerEvent& pointerEvent, DragEventAction action,
-    const RefPtr<NG::FrameNode>& node)
+void PipelineContext::OnDragEvent(
+    const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNode>& node)
 {
     auto manager = GetDragDropManager();
     CHECK_NULL_VOID(manager);
@@ -3511,8 +3510,8 @@ void PipelineContext::AddPredictTask(PredictTask&& task)
     RequestFrame();
 }
 
-void PipelineContext::AddFrameCallback(FrameCallbackFunc&& frameCallbackFunc, FrameCallbackFunc&& idleCallbackFunc,
-    int64_t delayMillis)
+void PipelineContext::AddFrameCallback(
+    FrameCallbackFunc&& frameCallbackFunc, FrameCallbackFunc&& idleCallbackFunc, int64_t delayMillis)
 {
     if (delayMillis <= 0) {
         if (frameCallbackFunc != nullptr) {
@@ -3575,8 +3574,8 @@ void PipelineContext::OnIdle(int64_t deadline)
         if (eventManager_) {
             lastTaskEndTimestamp = std::max(lastTaskEndTimestamp, eventManager_->GetLastTouchEventEndTimestamp());
         }
-        if (lastTaskEndTimestamp > 0 && currentTime > lastTaskEndTimestamp
-            && currentTime - lastTaskEndTimestamp > VSYNC_PERIOD_COUNT * window_->GetVSyncPeriod()) {
+        if (lastTaskEndTimestamp > 0 && currentTime > lastTaskEndTimestamp &&
+            currentTime - lastTaskEndTimestamp > VSYNC_PERIOD_COUNT * window_->GetVSyncPeriod()) {
             auto frontend = weakFrontend_.Upgrade();
             if (frontend) {
                 frontend->NotifyUIIdle();
@@ -3929,8 +3928,8 @@ RefPtr<FrameNode> PipelineContext::GetContainerModalNode()
     return AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
 }
 
-void PipelineContext::DoKeyboardAvoidAnimate(const KeyboardAnimationConfig& keyboardAnimationConfig,
-    float keyboardHeight, const std::function<void()>& func)
+void PipelineContext::DoKeyboardAvoidAnimate(
+    const KeyboardAnimationConfig& keyboardAnimationConfig, float keyboardHeight, const std::function<void()>& func)
 {
     if (isDoKeyboardAvoidAnimate_) {
         AnimationOption option = AnimationUtil::CreateKeyboardAnimationOption(keyboardAnimationConfig, keyboardHeight);
@@ -4226,9 +4225,8 @@ void PipelineContext::RemoveFrameNodeChangeListener(int32_t nodeId)
     if (changeInfoListeners_.empty()) {
         return;
     }
-    changeInfoListeners_.remove_if([nodeId](const WeakPtr<FrameNode>& node) {
-        return !node.Upgrade() || nodeId == node.Upgrade()->GetId();
-    });
+    changeInfoListeners_.remove_if(
+        [nodeId](const WeakPtr<FrameNode>& node) { return !node.Upgrade() || nodeId == node.Upgrade()->GetId(); });
 }
 
 bool PipelineContext::AddChangedFrameNode(const WeakPtr<FrameNode>& node)
@@ -4248,9 +4246,8 @@ void PipelineContext::RemoveChangedFrameNode(int32_t nodeId)
     if (changedNodes_.empty()) {
         return;
     }
-    changedNodes_.remove_if([nodeId](const WeakPtr<FrameNode>& node) {
-        return !node.Upgrade() || nodeId == node.Upgrade()->GetId();
-    });
+    changedNodes_.remove_if(
+        [nodeId](const WeakPtr<FrameNode>& node) { return !node.Upgrade() || nodeId == node.Upgrade()->GetId(); });
 }
 
 void PipelineContext::FlushNodeChangeFlag()

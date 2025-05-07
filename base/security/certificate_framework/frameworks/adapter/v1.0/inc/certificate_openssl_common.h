@@ -23,7 +23,6 @@
 #include "cf_result.h"
 #include "x509_cert_match_parameters.h"
 
-
 #define CF_OPENSSL_SUCCESS 1 /* openssl return 1: success */
 
 #ifdef __cplusplus
@@ -31,20 +30,23 @@ extern "C" {
 #endif
 
 typedef enum {
-    NAME_TYPE_SUBJECT,
-    NAME_TYPE_ISSUER,
-    NAME_TYPE_AUKEYID,
-    NAME_TYPE_SUBKEYID
+  NAME_TYPE_SUBJECT,
+  NAME_TYPE_ISSUER,
+  NAME_TYPE_AUKEYID,
+  NAME_TYPE_SUBKEYID
 } X509NameType;
 
 const char *GetAlgorithmName(const char *oid);
 void CfPrintOpensslError(void);
-CfResult DeepCopyDataToBlob(const unsigned char *data, uint32_t len, CfBlob *outBlob);
+CfResult DeepCopyDataToBlob(const unsigned char *data, uint32_t len,
+                            CfBlob *outBlob);
 CfResult DeepCopyBlobToBlob(const CfBlob *inBlob, CfBlob **outBlob);
 CfResult CopyExtensionsToBlob(const X509_EXTENSIONS *exts, CfBlob *outBlob);
 CfResult CompareDateWithCertTime(const X509 *x509, const ASN1_TIME *inputDate);
-CfResult ConvertNameDerDataToString(const unsigned char *data, uint32_t derLen, CfBlob *out);
-CfResult CompareNameObject(const X509 *cert, const CfBlob *derBlob, X509NameType type, bool *compareRes);
+CfResult ConvertNameDerDataToString(const unsigned char *data, uint32_t derLen,
+                                    CfBlob *out);
+CfResult CompareNameObject(const X509 *cert, const CfBlob *derBlob,
+                           X509NameType type, bool *compareRes);
 CfResult CompareBigNum(const CfBlob *lhs, const CfBlob *rhs, int *out);
 uint8_t *GetX509EncodedDataStream(const X509 *certificate, int *dataLength);
 char *Asn1TimeToStr(const ASN1_GENERALIZEDTIME *time);

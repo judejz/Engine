@@ -22,30 +22,41 @@
 namespace OHOS {
 namespace MMI {
 class ProcessingMouseDevice : public DeviceBase {
-    struct MouseEvent {
-        int32_t xPos { 0 };
-        int32_t yPos { 0 };
-        int32_t keyValue { 0 };
-        int32_t distance { 0 };
-        int64_t blockTime { 0 };
-        std::string eventType;
-        std::string direction;
-    };
+  struct MouseEvent {
+    int32_t xPos{0};
+    int32_t yPos{0};
+    int32_t keyValue{0};
+    int32_t distance{0};
+    int64_t blockTime{0};
+    std::string eventType;
+    std::string direction;
+  };
+
 public:
-    ProcessingMouseDevice() = default;
-    ~ProcessingMouseDevice() = default;
-    DISALLOW_COPY_AND_MOVE(ProcessingMouseDevice);
-    int32_t TransformJsonDataToInputData(const DeviceItem& inputEventArrays, InputEventArray& inputEventArray);
+  ProcessingMouseDevice() = default;
+  ~ProcessingMouseDevice() = default;
+  DISALLOW_COPY_AND_MOVE(ProcessingMouseDevice);
+  int32_t TransformJsonDataToInputData(const DeviceItem &inputEventArrays,
+                                       InputEventArray &inputEventArray);
+
 private:
-    int32_t AnalysisMouseEvent(const std::vector<DeviceEvent>& inputData, std::vector<MouseEvent>& mouseEventArray);
-    void TransformMouseEventToInputEvent(const std::vector<MouseEvent>& mouseEventArray,
-                                         InputEventArray& inputEventArray);
-    void TransformKeyPressEvent(const MouseEvent& mouseEvent, InputEventArray& inputEventArray);
-    void TransformKeyReleaseEvent(const MouseEvent& mouseEvent, InputEventArray& inputEventArray);
-    void TransformKeyClickEvent(const MouseEvent& mouseEvent, InputEventArray& inputEventArray);
-    void TransformMouseMoveEvent(const MouseEvent& mouseEvent, InputEventArray& inputEventArray);
-    void TransformMouseWheelEvent(const MouseEvent& mouseEvent, InputEventArray& inputEventArray);
-    void TransformMouseHwheelEvent(const MouseEvent& mouseEvent, InputEventArray& inputEventArray);
+  int32_t AnalysisMouseEvent(const std::vector<DeviceEvent> &inputData,
+                             std::vector<MouseEvent> &mouseEventArray);
+  void TransformMouseEventToInputEvent(
+      const std::vector<MouseEvent> &mouseEventArray,
+      InputEventArray &inputEventArray);
+  void TransformKeyPressEvent(const MouseEvent &mouseEvent,
+                              InputEventArray &inputEventArray);
+  void TransformKeyReleaseEvent(const MouseEvent &mouseEvent,
+                                InputEventArray &inputEventArray);
+  void TransformKeyClickEvent(const MouseEvent &mouseEvent,
+                              InputEventArray &inputEventArray);
+  void TransformMouseMoveEvent(const MouseEvent &mouseEvent,
+                               InputEventArray &inputEventArray);
+  void TransformMouseWheelEvent(const MouseEvent &mouseEvent,
+                                InputEventArray &inputEventArray);
+  void TransformMouseHwheelEvent(const MouseEvent &mouseEvent,
+                                 InputEventArray &inputEventArray);
 };
 } // namespace MMI
 } // namespace OHOS

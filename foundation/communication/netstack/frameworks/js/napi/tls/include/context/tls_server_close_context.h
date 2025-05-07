@@ -31,18 +31,18 @@ namespace NetStack {
 namespace TlsSocketServer {
 class TLSServerCloseContext final : public BaseContext {
 public:
-    TLSServerCloseContext() = delete;
-    explicit TLSServerCloseContext(napi_env env, EventManager *manager);
+  TLSServerCloseContext() = delete;
+  explicit TLSServerCloseContext(napi_env env, EventManager *manager);
 
 public:
-    int32_t clientId_ = 0;
-    int32_t errorNumber_ = 0;
+  int32_t clientId_ = 0;
+  int32_t errorNumber_ = 0;
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace TlsSocketServer
 } // namespace NetStack

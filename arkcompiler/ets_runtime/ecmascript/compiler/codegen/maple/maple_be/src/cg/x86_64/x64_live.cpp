@@ -19,11 +19,10 @@
 namespace maplebe {
 static const std::set<regno_t> intParamRegSet = {RDI, RSI, RDX, RCX, R8, R9};
 
-bool X64LiveAnalysis::CleanupBBIgnoreReg(regno_t reg)
-{
-    if (intParamRegSet.find(reg) != intParamRegSet.end()) {
-        return true;
-    }
-    return false;
+bool X64LiveAnalysis::CleanupBBIgnoreReg(regno_t reg) {
+  if (intParamRegSet.find(reg) != intParamRegSet.end()) {
+    return true;
+  }
+  return false;
 }
 } /* namespace maplebe */

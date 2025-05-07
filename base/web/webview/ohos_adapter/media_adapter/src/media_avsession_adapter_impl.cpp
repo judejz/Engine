@@ -30,11 +30,9 @@ namespace OHOS::NWeb {
 
 std::unordered_map<std::string, std::shared_ptr<AVSession::AVSession>> MediaAVSessionAdapterImpl::avSessionMap;
 
-MediaAVSessionCallbackImpl::MediaAVSessionCallbackImpl(
-    std::shared_ptr<MediaAVSessionCallbackAdapter> callbackAdapter)
+MediaAVSessionCallbackImpl::MediaAVSessionCallbackImpl(std::shared_ptr<MediaAVSessionCallbackAdapter> callbackAdapter)
     : callbackAdapter_(callbackAdapter)
-{
-}
+{}
 
 void MediaAVSessionCallbackImpl::OnPlay()
 {
@@ -57,21 +55,13 @@ void MediaAVSessionCallbackImpl::OnStop()
     }
 }
 
-void MediaAVSessionCallbackImpl::OnPlayNext()
-{
-}
+void MediaAVSessionCallbackImpl::OnPlayNext() {}
 
-void MediaAVSessionCallbackImpl::OnPlayPrevious()
-{
-}
+void MediaAVSessionCallbackImpl::OnPlayPrevious() {}
 
-void MediaAVSessionCallbackImpl::OnFastForward(int64_t time)
-{
-}
+void MediaAVSessionCallbackImpl::OnFastForward(int64_t time) {}
 
-void MediaAVSessionCallbackImpl::OnRewind(int64_t time)
-{
-}
+void MediaAVSessionCallbackImpl::OnRewind(int64_t time) {}
 
 void MediaAVSessionCallbackImpl::OnSeek(int64_t time)
 {
@@ -80,57 +70,32 @@ void MediaAVSessionCallbackImpl::OnSeek(int64_t time)
     }
 }
 
-void MediaAVSessionCallbackImpl::OnSetSpeed(double speed)
-{
-}
+void MediaAVSessionCallbackImpl::OnSetSpeed(double speed) {}
 
-void MediaAVSessionCallbackImpl::OnSetLoopMode(int32_t loopMode)
-{
-}
+void MediaAVSessionCallbackImpl::OnSetLoopMode(int32_t loopMode) {}
 
-void MediaAVSessionCallbackImpl::OnToggleFavorite(const std::string& assertId)
-{
-}
+void MediaAVSessionCallbackImpl::OnToggleFavorite(const std::string& assertId) {}
 
-void MediaAVSessionCallbackImpl::OnMediaKeyEvent(const MMI::KeyEvent& keyEvent)
-{
-}
+void MediaAVSessionCallbackImpl::OnMediaKeyEvent(const MMI::KeyEvent& keyEvent) {}
 
-void MediaAVSessionCallbackImpl::OnOutputDeviceChange(const int32_t connectionState,
-    const AVSession::OutputDeviceInfo& outputDeviceInfo)
-{
-}
+void MediaAVSessionCallbackImpl::OnOutputDeviceChange(
+    const int32_t connectionState, const AVSession::OutputDeviceInfo& outputDeviceInfo)
+{}
 
-void MediaAVSessionCallbackImpl::OnCommonCommand(
-    const std::string& commonCommand,
-    const AAFwk::WantParams& commandArgs)
-{
-}
+void MediaAVSessionCallbackImpl::OnCommonCommand(const std::string& commonCommand, const AAFwk::WantParams& commandArgs)
+{}
 
-void MediaAVSessionCallbackImpl::OnSkipToQueueItem(int32_t itemId)
-{
-}
+void MediaAVSessionCallbackImpl::OnSkipToQueueItem(int32_t itemId) {}
 
-void MediaAVSessionCallbackImpl::OnAVCallAnswer()
-{
-}
+void MediaAVSessionCallbackImpl::OnAVCallAnswer() {}
 
-void MediaAVSessionCallbackImpl::OnAVCallHangUp()
-{
-}
+void MediaAVSessionCallbackImpl::OnAVCallHangUp() {}
 
-void MediaAVSessionCallbackImpl::OnAVCallToggleCallMute()
-{
-}
+void MediaAVSessionCallbackImpl::OnAVCallToggleCallMute() {}
 
-void MediaAVSessionCallbackImpl::OnPlayFromAssetId(int64_t assetId)
-{
-}
+void MediaAVSessionCallbackImpl::OnPlayFromAssetId(int64_t assetId) {}
 
-void MediaAVSessionCallbackImpl::OnCastDisplayChange(
-    const AVSession::CastDisplayInfo& castDisplayInfo)
-{
-}
+void MediaAVSessionCallbackImpl::OnCastDisplayChange(const AVSession::CastDisplayInfo& castDisplayInfo) {}
 
 void MediaAVSessionKey::Init()
 {
@@ -153,8 +118,7 @@ void MediaAVSessionKey::Init()
         WVLOG_E("get SystemAbilityManager failed");
         return;
     }
-    sptr<IRemoteObject> remoteObject =
-        systemAbilityManager->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
+    sptr<IRemoteObject> remoteObject = systemAbilityManager->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
     if (remoteObject == nullptr) {
         WVLOG_E("get Bundle Manager failed");
         return;
@@ -266,8 +230,7 @@ void MediaAVSessionAdapterImpl::DestroyAVSession()
     }
 }
 
-bool MediaAVSessionAdapterImpl::RegistCallback(
-    std::shared_ptr<MediaAVSessionCallbackAdapter> callbackAdapter)
+bool MediaAVSessionAdapterImpl::RegistCallback(std::shared_ptr<MediaAVSessionCallbackAdapter> callbackAdapter)
 {
     if (avSession_ && Activate()) {
         auto callback = std::make_shared<MediaAVSessionCallbackImpl>(callbackAdapter);
@@ -276,12 +239,9 @@ bool MediaAVSessionAdapterImpl::RegistCallback(
             WVLOG_E("media avsession adapter register callback failed, ret: %{public}d", ret);
             return false;
         }
-        static const std::vector<int32_t> commands = {
-            AVSession::AVControlCommand::SESSION_CMD_PLAY,
-            AVSession::AVControlCommand::SESSION_CMD_PAUSE,
-            AVSession::AVControlCommand::SESSION_CMD_STOP,
-            AVSession::AVControlCommand::SESSION_CMD_SEEK
-        };
+        static const std::vector<int32_t> commands = { AVSession::AVControlCommand::SESSION_CMD_PLAY,
+            AVSession::AVControlCommand::SESSION_CMD_PAUSE, AVSession::AVControlCommand::SESSION_CMD_STOP,
+            AVSession::AVControlCommand::SESSION_CMD_SEEK };
         for (auto command : commands) {
             ret = avSession_->AddSupportCommand(command);
             if (ret != AVSession::AVSESSION_SUCCESS) {
@@ -420,8 +380,7 @@ bool MediaAVSessionAdapterImpl::UpdatePlaybackStateCache(MediaAVSessionPlayState
     return false;
 }
 
-bool MediaAVSessionAdapterImpl::UpdatePlaybackStateCache(
-    const std::shared_ptr<MediaAVSessionPositionAdapter> position)
+bool MediaAVSessionAdapterImpl::UpdatePlaybackStateCache(const std::shared_ptr<MediaAVSessionPositionAdapter> position)
 {
     bool updated = false;
     auto duration = static_cast<int32_t>(position->GetDuration());
@@ -463,9 +422,7 @@ void MediaAVSessionAdapterImpl::DestroyAndEraseSession()
 bool MediaAVSessionAdapterImpl::CreateNewSession(const MediaAVSessionType& type)
 {
     avSession_ = AVSession::AVSessionManager::GetInstance().CreateSession(
-        avSessionKey_->GetElement().GetBundleName(),
-        static_cast<int32_t>(type),
-        avSessionKey_->GetElement());
+        avSessionKey_->GetElement().GetBundleName(), static_cast<int32_t>(type), avSessionKey_->GetElement());
     if (avSession_) {
         avSessionKey_->SetType(type);
         avSessionMap.insert(std::make_pair(avSessionKey_->ToString(), avSession_));

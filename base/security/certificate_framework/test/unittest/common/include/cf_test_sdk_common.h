@@ -22,16 +22,17 @@ namespace CertframeworkSdkTest {
 constexpr int32_t OP_TYPE_CHECK = 1;
 constexpr int32_t OP_TYPE_GET = 2;
 
-int32_t TestConstructParamSetIn(const CfParam *params, uint32_t cnt, CfParamSet **paramSet);
+int32_t TestConstructParamSetIn(const CfParam *params, uint32_t cnt,
+                                CfParamSet **paramSet);
 
 int32_t CommonTest(CfObjectType type, const CfEncodingBlob *inData,
-    const CfParam *params, uint32_t cnt, CfParamSet **outParamSet);
+                   const CfParam *params, uint32_t cnt,
+                   CfParamSet **outParamSet);
 
 int32_t AbnormalTest(CfObjectType objType, const CfEncodingBlob *in,
-    const CfParam *params, uint32_t cnt, int32_t optype);
+                     const CfParam *params, uint32_t cnt, int32_t optype);
 
 int32_t GetOutValue(const CfParamSet *resultParamSet);
-}
+} // namespace CertframeworkSdkTest
 
 #endif /* CF_TEST_SDK_COMMON_H */
-

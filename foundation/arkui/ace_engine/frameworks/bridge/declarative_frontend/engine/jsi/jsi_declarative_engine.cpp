@@ -1241,7 +1241,7 @@ void JsiDeclarativeEngine::RegisterAssetFunc()
 {
     auto weakDelegate = WeakPtr(engineInstance_->GetDelegate());
     auto&& assetFunc = [weakDelegate](const std::string& uri, uint8_t** buff, size_t* buffSize,
-        std::vector<uint8_t>& content, std::string& ami, bool& useSecureMem, bool isRestricted) {
+                           std::vector<uint8_t>& content, std::string& ami, bool& useSecureMem, bool isRestricted) {
         auto delegate = weakDelegate.Upgrade();
         if (delegate == nullptr) {
             return;
@@ -1399,7 +1399,7 @@ bool JsiDeclarativeEngine::UpdateRootComponent()
     return false;
 }
 
-bool JsiDeclarativeEngine::LoadPluginComponent(const std::string &url, const RefPtr<JsAcePage>& page, bool isMainPage)
+bool JsiDeclarativeEngine::LoadPluginComponent(const std::string& url, const RefPtr<JsAcePage>& page, bool isMainPage)
 {
     LoadJs(url, page, isMainPage);
     if (!UpdateRootComponent()) {
@@ -1589,8 +1589,7 @@ bool JsiDeclarativeEngine::LoadPageSource(
     return ExecuteAbc(urlName.value());
 }
 
-bool JsiDeclarativeEngine::LoadPageSource(
-    const std::shared_ptr<std::vector<uint8_t>>& content,
+bool JsiDeclarativeEngine::LoadPageSource(const std::shared_ptr<std::vector<uint8_t>>& content,
     const std::function<void(const std::string&, int32_t)>& errorCallback)
 {
     ACE_SCOPED_TRACE("JsiDeclarativeEngine::LoadPageSource");
@@ -1606,8 +1605,8 @@ bool JsiDeclarativeEngine::LoadPageSource(
     return true;
 }
 
-int32_t JsiDeclarativeEngine::LoadNavDestinationSource(const std::string& bundleName,
-    const std::string& moduleName, const std::string& pageSourceFile, bool isSingleton)
+int32_t JsiDeclarativeEngine::LoadNavDestinationSource(
+    const std::string& bundleName, const std::string& moduleName, const std::string& pageSourceFile, bool isSingleton)
 {
     auto runtime = engineInstance_->GetJsRuntime();
     CHECK_NULL_RETURN(runtime, false);
@@ -1641,7 +1640,7 @@ void JsiDeclarativeEngine::AddToNamedRouterMap(const EcmaVM* vm, panda::Global<p
     }
     if (integratedHspName == "true") {
         LocalScope scope(vm);
-        name = JSNApi::GetBundleName(const_cast<EcmaVM *>(vm));
+        name = JSNApi::GetBundleName(const_cast<EcmaVM*>(vm));
     }
     std::string pageFullPath;
     if (params->Has(vm, panda::StringRef::NewFromUtf8(vm, "pageFullPath"))) {
@@ -1650,8 +1649,8 @@ void JsiDeclarativeEngine::AddToNamedRouterMap(const EcmaVM* vm, panda::Global<p
             pageFullPath = pageFullPathInfo->ToString(vm)->ToString(vm);
         }
     }
-    NamedRouterProperty namedRouterProperty({ pageGenerator, name,
-        moduleName->ToString(vm)->ToString(vm), pagePath->ToString(vm)->ToString(vm) });
+    NamedRouterProperty namedRouterProperty(
+        { pageGenerator, name, moduleName->ToString(vm)->ToString(vm), pagePath->ToString(vm)->ToString(vm) });
     auto ret = namedRouterRegisterMap_.insert(std::make_pair(namedRoute, namedRouterProperty));
     if (!ret.second) {
         ret.first->second.pageGenerator.FreeGlobalHandleAddr();
@@ -1713,8 +1712,8 @@ bool JsiDeclarativeEngine::LoadNamedRouterSource(const std::string& namedRoute, 
 #endif
         // when need to locate page in main_pages.json, url shouldn't be empty
         if (url == "") {
-            LOGW("page not found! bundleName: %{public}s, moduleName: %{public}s, url: %{public}s",
-                bundleName.c_str(), moduleName.c_str(), url.c_str());
+            LOGW("page not found! bundleName: %{public}s, moduleName: %{public}s, url: %{public}s", bundleName.c_str(),
+                moduleName.c_str(), url.c_str());
             return false;
         }
         iter = std::find_if(namedRouterRegisterMap_.begin(), namedRouterRegisterMap_.end(),
@@ -1723,8 +1722,8 @@ bool JsiDeclarativeEngine::LoadNamedRouterSource(const std::string& namedRoute, 
                        item.second.pagePath == url;
             });
         if (iter == namedRouterRegisterMap_.end()) {
-            LOGW("page not found! bundleName: %{public}s, moduleName: %{public}s, url: %{public}s",
-                bundleName.c_str(), moduleName.c_str(), url.c_str());
+            LOGW("page not found! bundleName: %{public}s, moduleName: %{public}s, url: %{public}s", bundleName.c_str(),
+                moduleName.c_str(), url.c_str());
             return false;
         }
     }
@@ -2395,8 +2394,7 @@ bool JsiDeclarativeEngine::OnRestoreData(const std::string& data)
     return CallAppFunc("onRestoreData", argv);
 }
 
-void JsiDeclarativeEngine::AddToNavigationBuilderMap(std::string name,
-    panda::Global<panda::ObjectRef> builderFunc)
+void JsiDeclarativeEngine::AddToNavigationBuilderMap(std::string name, panda::Global<panda::ObjectRef> builderFunc)
 {
     auto ret = builderMap_.insert(std::pair<std::string, panda::Global<panda::ObjectRef>>(name, builderFunc));
     if (!ret.second) {
@@ -2447,7 +2445,7 @@ void JsiDeclarativeEngine::JsStateProfilerResgiter()
         CHECK_NULL_VOID(executor);
         executor->PostSyncTask(task, TaskExecutor::TaskType::UI, "setProfilerStatus");
     };
-    
+
     LayoutInspector::SetJsStateProfilerStatusCallback(std::move(callback));
 #endif
 }
@@ -2554,17 +2552,17 @@ void JsiDeclarativeEngineInstance::ReloadAceModuleCard(
 }
 #endif
 
-panda::Local<panda::StringRef> JsiDeclarativeEngineInstance::GetCachedString(const EcmaVM *vm, int32_t propertyIndex)
+panda::Local<panda::StringRef> JsiDeclarativeEngineInstance::GetCachedString(const EcmaVM* vm, int32_t propertyIndex)
 {
     return panda::ExternalStringCache::GetCachedString(vm, propertyIndex);
 }
 
 void JsiDeclarativeEngineInstance::SetCachedString(const EcmaVM* vm)
 {
-    #define REGISTER_ALL_CACHE_STRING(name, index)              \
-        panda::ExternalStringCache::SetCachedString(vm, name, static_cast<int32_t>(ArkUIIndex::index));
+#define REGISTER_ALL_CACHE_STRING(name, index) \
+    panda::ExternalStringCache::SetCachedString(vm, name, static_cast<int32_t>(ArkUIIndex::index));
     ARK_UI_KEY(REGISTER_ALL_CACHE_STRING)
-    #undef REGISTER_ALL_CACHE_STRING
+#undef REGISTER_ALL_CACHE_STRING
 }
 
 bool JsiDeclarativeEngineInstance::RegisterStringCacheTable(const EcmaVM* vm, int32_t size)

@@ -20,48 +20,49 @@
 
 namespace panda::es2panda::ir {
 
-void TSMappedType::Iterate(const NodeTraverser &cb) const
-{
-    cb(typeParameter_);
-    if (typeAnnotation_) {
-        cb(typeAnnotation_);
-    }
+void TSMappedType::Iterate(const NodeTraverser &cb) const {
+  cb(typeParameter_);
+  if (typeAnnotation_) {
+    cb(typeAnnotation_);
+  }
 }
 
-void TSMappedType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add(
-        {{"type", "TSMappedType"},
-         {"typeParameter", typeParameter_},
-         {"nameKeyType", AstDumper::Optional(nameKeyType_)},
-         {"typeAnnotation", AstDumper::Optional(typeAnnotation_)},
-         {"readonly", readonly_ == MappedOption::NO_OPTS
-                          ? AstDumper::Optional(false)
-                          : readonly_ == MappedOption::PLUS ? AstDumper::Optional("+") : AstDumper::Optional("-")},
-         {"optional", optional_ == MappedOption::NO_OPTS
-                          ? AstDumper::Optional(false)
-                          : optional_ == MappedOption::PLUS ? AstDumper::Optional("+") : AstDumper::Optional("-")}});
+void TSMappedType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSMappedType"},
+               {"typeParameter", typeParameter_},
+               {"nameKeyType", AstDumper::Optional(nameKeyType_)},
+               {"typeAnnotation", AstDumper::Optional(typeAnnotation_)},
+               {"readonly",
+                readonly_ == MappedOption::NO_OPTS ? AstDumper::Optional(false)
+                : readonly_ == MappedOption::PLUS  ? AstDumper::Optional("+")
+                                                   : AstDumper::Optional("-")},
+               {"optional",
+                optional_ == MappedOption::NO_OPTS ? AstDumper::Optional(false)
+                : optional_ == MappedOption::PLUS  ? AstDumper::Optional("+")
+                                                  : AstDumper::Optional("-")}});
 }
 
 void TSMappedType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSMappedType::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSMappedType::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *TSMappedType::GetType([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSMappedType::GetType([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSMappedType::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    typeParameter_ = std::get<ir::AstNode *>(cb(typeParameter_))->AsTSTypeParameter();
+void TSMappedType::UpdateSelf(const NodeUpdater &cb,
+                              [[maybe_unused]] binder::Binder *binder) {
+  typeParameter_ =
+      std::get<ir::AstNode *>(cb(typeParameter_))->AsTSTypeParameter();
 
-    if (typeAnnotation_) {
-        typeAnnotation_ = std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
-    }
+  if (typeAnnotation_) {
+    typeAnnotation_ =
+        std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -20,16 +20,16 @@
 
 namespace panda::es2panda::binder {
 class Scope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -37,49 +37,35 @@ class TSTypeParameterDeclaration;
 
 class TSFunctionType : public TypeNode {
 public:
-    explicit TSFunctionType(binder::Scope *scope, ArenaVector<Expression *> &&params,
-                            TSTypeParameterDeclaration *typeParams, Expression *returnType)
-        : TypeNode(AstNodeType::TS_FUNCTION_TYPE),
-          scope_(scope),
-          params_(std::move(params)),
-          typeParams_(typeParams),
-          returnType_(returnType)
-    {
-    }
+  explicit TSFunctionType(binder::Scope *scope,
+                          ArenaVector<Expression *> &&params,
+                          TSTypeParameterDeclaration *typeParams,
+                          Expression *returnType)
+      : TypeNode(AstNodeType::TS_FUNCTION_TYPE), scope_(scope),
+        params_(std::move(params)), typeParams_(typeParams),
+        returnType_(returnType) {}
 
-    binder::Scope *Scope() const
-    {
-        return scope_;
-    }
+  binder::Scope *Scope() const { return scope_; }
 
-    const TSTypeParameterDeclaration *TypeParams() const
-    {
-        return typeParams_;
-    }
+  const TSTypeParameterDeclaration *TypeParams() const { return typeParams_; }
 
-    const ArenaVector<Expression *> &Params() const
-    {
-        return params_;
-    }
+  const ArenaVector<Expression *> &Params() const { return params_; }
 
-    const Expression *ReturnTypeAnnotation() const
-    {
-        return returnType_;
-    }
+  const Expression *ReturnTypeAnnotation() const { return returnType_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    checker::Type *GetType(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  checker::Type *GetType(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
 
 private:
-    binder::Scope *scope_;
-    ArenaVector<Expression *> params_;
-    TSTypeParameterDeclaration *typeParams_;
-    Expression *returnType_;
+  binder::Scope *scope_;
+  ArenaVector<Expression *> params_;
+  TSTypeParameterDeclaration *typeParams_;
+  Expression *returnType_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

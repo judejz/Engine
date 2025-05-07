@@ -13,54 +13,45 @@
  * limitations under the License.
  */
 #include "key_impl.h"
-#include "result.h"
 #include "log.h"
+#include "result.h"
 
 namespace OHOS {
-    namespace CryptoFramework {
-        KeyImpl::KeyImpl(HcfKey *hcfKey)
-        {
-            hcfKey_ = hcfKey;
-        }
+namespace CryptoFramework {
+KeyImpl::KeyImpl(HcfKey *hcfKey) { hcfKey_ = hcfKey; }
 
-        KeyImpl::~KeyImpl() {}
+KeyImpl::~KeyImpl() {}
 
-        HcfKey *KeyImpl::GetHcfKey() const
-        {
-            return hcfKey_;
-        }
+HcfKey *KeyImpl::GetHcfKey() const { return hcfKey_; }
 
-        const char *KeyImpl::GetFormat(int32_t* errCode)
-        {
-            if (hcfKey_ == nullptr) {
-                LOGE("fail to get key obj!");
-                *errCode = HCF_ERR_MALLOC;
-                return nullptr;
-            }
-            const char *format = hcfKey_->getFormat(hcfKey_);
-            *errCode = HCF_SUCCESS;
-            return format;
-        }
-
-        const char *KeyImpl::GetAlgorithm(int32_t* errCode)
-        {
-            if (hcfKey_ == nullptr) {
-                LOGE("fail to get key obj!");
-                *errCode = HCF_ERR_MALLOC;
-                return nullptr;
-            }
-            const char *algo = hcfKey_->getAlgorithm(hcfKey_);
-            *errCode = HCF_SUCCESS;
-            return algo;
-        }
-
-        HcfResult KeyImpl::GetEncoded(HcfBlob *returnBlob)
-        {
-            if (hcfKey_ == nullptr) {
-                LOGE("fail to get key obj!");
-                return HCF_ERR_MALLOC;
-            }
-            return hcfKey_->getEncoded(hcfKey_, returnBlob);
-        }
-    }
+const char *KeyImpl::GetFormat(int32_t *errCode) {
+  if (hcfKey_ == nullptr) {
+    LOGE("fail to get key obj!");
+    *errCode = HCF_ERR_MALLOC;
+    return nullptr;
+  }
+  const char *format = hcfKey_->getFormat(hcfKey_);
+  *errCode = HCF_SUCCESS;
+  return format;
 }
+
+const char *KeyImpl::GetAlgorithm(int32_t *errCode) {
+  if (hcfKey_ == nullptr) {
+    LOGE("fail to get key obj!");
+    *errCode = HCF_ERR_MALLOC;
+    return nullptr;
+  }
+  const char *algo = hcfKey_->getAlgorithm(hcfKey_);
+  *errCode = HCF_SUCCESS;
+  return algo;
+}
+
+HcfResult KeyImpl::GetEncoded(HcfBlob *returnBlob) {
+  if (hcfKey_ == nullptr) {
+    LOGE("fail to get key obj!");
+    return HCF_ERR_MALLOC;
+  }
+  return hcfKey_->getEncoded(hcfKey_, returnBlob);
+}
+} // namespace CryptoFramework
+} // namespace OHOS

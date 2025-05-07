@@ -18,6 +18,7 @@
 
 #include "gmock/gmock-function-mocker.h"
 #include "gmock/gmock.h"
+
 #include "base/memory/ace_type.h"
 #include "core/animation/schedule_task.h"
 
@@ -35,6 +36,7 @@ public:
     {
         return nanoTimestamp_;
     }
+
 private:
     uint64_t nanoTimestamp_ = 0;
 };

@@ -25,8 +25,8 @@
 #include "ecmascript/js_thread.h"
 #include "ecmascript/mem/c_containers.h"
 #include "ecmascript/mem/c_string.h"
-#include "ecmascript/mem/gc_stats.h"
 #include "ecmascript/mem/gc_key_stats.h"
+#include "ecmascript/mem/gc_stats.h"
 #include "ecmascript/napi/include/dfx_jsnapi.h"
 #include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/pgo_profiler/pgo_profiler.h"
@@ -37,7 +37,7 @@ class JSNApi;
 struct HmsMap;
 namespace panda_file {
 class File;
-}  // namespace panda_file
+} // namespace panda_file
 
 namespace ecmascript {
 class GlobalEnv;
@@ -69,14 +69,13 @@ class HeapProfiler;
 #endif
 namespace job {
 class MicroJobQueue;
-}  // namespace job
+} // namespace job
 
 namespace tooling {
 class JsDebuggerManager;
-}  // namespace tooling
+} // namespace tooling
 
-template<typename T>
-class JSHandle;
+template <typename T> class JSHandle;
 class JSArrayBuffer;
 class JSFunction;
 class SourceTextModule;
@@ -92,929 +91,707 @@ class JSObjectResizingStrategy;
 class Jit;
 class JitThread;
 
-using NativePtrGetter = void* (*)(void* info);
-using SourceMapCallback = std::function<std::string(const std::string& rawStack)>;
-using SourceMapTranslateCallback = std::function<bool(std::string& url, int& line, int& column)>;
+using NativePtrGetter = void *(*)(void *info);
+using SourceMapCallback =
+    std::function<std::string(const std::string &rawStack)>;
+using SourceMapTranslateCallback =
+    std::function<bool(std::string &url, int &line, int &column)>;
 using ResolveBufferCallback =
-    std::function<bool(std::string dirPath, uint8_t **buff, size_t *buffSize, std::string &errorMsg)>;
-using UnloadNativeModuleCallback = std::function<bool(const std::string &moduleKey)>;
+    std::function<bool(std::string dirPath, uint8_t **buff, size_t *buffSize,
+                       std::string &errorMsg)>;
+using UnloadNativeModuleCallback =
+    std::function<bool(const std::string &moduleKey)>;
 using RequestAotCallback =
-    std::function<int32_t(const std::string &bundleName, const std::string &moduleName, int32_t triggerMode)>;
-using SearchHapPathCallBack = std::function<bool(const std::string moduleName, std::string &hapPath)>;
+    std::function<int32_t(const std::string &bundleName,
+                          const std::string &moduleName, int32_t triggerMode)>;
+using SearchHapPathCallBack =
+    std::function<bool(const std::string moduleName, std::string &hapPath)>;
 using DeviceDisconnectCallback = std::function<bool()>;
-using UncatchableErrorHandler = std::function<void(panda::TryCatch&)>;
+using UncatchableErrorHandler = std::function<void(panda::TryCatch &)>;
 
 class EcmaVM {
 public:
-    static EcmaVM *Create(const JSRuntimeOptions &options);
+  static EcmaVM *Create(const JSRuntimeOptions &options);
 
-    static bool Destroy(EcmaVM *vm);
+  static bool Destroy(EcmaVM *vm);
 
-    EcmaVM(JSRuntimeOptions options, EcmaParamConfiguration config);
+  EcmaVM(JSRuntimeOptions options, EcmaParamConfiguration config);
 
-    EcmaVM();
+  EcmaVM();
 
-    ~EcmaVM();
+  ~EcmaVM();
 
-    void SetLoop(void *loop)
-    {
-        loop_ = loop;
+  void SetLoop(void *loop) { loop_ = loop; }
+
+  void *GetLoop() const { return loop_; }
+
+  bool IsInitialized() const { return initialized_; }
+
+  void SetPostForked(bool isPostForked) { isPostForked_ = isPostForked; }
+
+  bool IsPostForked() const { return isPostForked_; }
+
+  bool IsAsynTranslateClasses() {
+    if (!GetJSOptions().IsAsyncLoadAbcTest()) {
+      return IsPostForked() && GetJSOptions().IsAsyncLoadAbc();
     }
+    return GetJSOptions().IsAsyncLoadAbc();
+  }
 
-    void *GetLoop() const
-    {
-        return loop_;
+  ObjectFactory *GetFactory() const { return factory_; }
+
+  void InitializePGOProfiler();
+  void ResetPGOProfiler();
+  void DisablePGOProfilerWithAOTFile(const std::string &aotFileName);
+
+  bool PUBLIC_API IsEnablePGOProfiler() const;
+  bool PUBLIC_API IsEnableElementsKind() const;
+
+  bool Initialize();
+  void InitializeForJit(JitThread *thread);
+
+  GCStats *GetEcmaGCStats() const { return gcStats_; }
+
+  GCKeyStats *GetEcmaGCKeyStats() const { return gcKeyStats_; }
+
+  JSThread *GetAssociatedJSThread() const { return thread_; }
+
+  JSRuntimeOptions &GetJSOptions() { return options_; }
+
+  const EcmaParamConfiguration &GetEcmaParamConfiguration() const {
+    return ecmaParamConfiguration_;
+  }
+
+  JSHandle<GlobalEnv> PUBLIC_API GetGlobalEnv() const;
+
+  static EcmaVM *ConstCast(const EcmaVM *vm) {
+    return const_cast<EcmaVM *>(vm);
+  }
+
+  void CheckThread() const {
+    // Exclude GC thread
+    if (thread_ == nullptr) {
+      LOG_FULL(FATAL) << "Fatal: ecma_vm has been destructed! vm address is: "
+                      << this;
     }
-
-    bool IsInitialized() const
-    {
-        return initialized_;
+    if (!Taskpool::GetCurrentTaskpool()->IsDaemonThreadOrInThreadPool(
+            std::this_thread::get_id()) &&
+        thread_->GetThreadId() != JSThread::GetCurrentThreadId() &&
+        !thread_->IsCrossThreadExecutionEnable()) {
+      LOG_FULL(FATAL) << "Fatal: ecma_vm cannot run in multi-thread!"
+                      << " thread:" << thread_->GetThreadId()
+                      << " currentThread:" << JSThread::GetCurrentThreadId();
     }
+  }
 
-    void SetPostForked(bool isPostForked)
-    {
-        isPostForked_ = isPostForked;
+  JSThread *GetAndFastCheckJSThread() const {
+    if (thread_ == nullptr) {
+      LOG_FULL(FATAL) << "Fatal: ecma_vm has been destructed! vm address is: "
+                      << this;
     }
-
-    bool IsPostForked() const
-    {
-        return isPostForked_;
+    if (thread_->GetThreadId() != JSThread::GetCurrentThreadId() &&
+        !thread_->IsCrossThreadExecutionEnable()) {
+      LOG_FULL(FATAL) << "Fatal: ecma_vm cannot run in multi-thread!"
+                      << " thread:" << thread_->GetThreadId()
+                      << " currentThread:" << JSThread::GetCurrentThreadId();
     }
+    return thread_;
+  }
 
-    bool IsAsynTranslateClasses()
-    {
-        if (!GetJSOptions().IsAsyncLoadAbcTest()) {
-            return IsPostForked() && GetJSOptions().IsAsyncLoadAbc();
-        }
-        return GetJSOptions().IsAsyncLoadAbc();
+  bool CheckSingleThread() const {
+    if (thread_ == nullptr) {
+      LOG_FULL(FATAL) << "Fatal: ecma_vm has been destructed! vm address is: "
+                      << this;
+      return false;
     }
-
-    ObjectFactory *GetFactory() const
-    {
-        return factory_;
+    if (thread_->GetThreadId() != JSThread::GetCurrentThreadId()) {
+      LOG_FULL(FATAL) << "Fatal: ecma_vm cannot run in multi-thread!"
+                      << " thread:" << thread_->GetThreadId()
+                      << " currentThread:" << JSThread::GetCurrentThreadId();
+      return false;
     }
+    return true;
+  }
 
-    void InitializePGOProfiler();
-    void ResetPGOProfiler();
-    void DisablePGOProfilerWithAOTFile(const std::string &aotFileName);
+  ARK_INLINE bool GetThreadCheckStatus() const {
+    return options_.EnableThreadCheck() || EcmaVM::GetMultiThreadCheck();
+  }
 
-    bool PUBLIC_API IsEnablePGOProfiler() const;
-    bool PUBLIC_API IsEnableElementsKind() const;
-
-    bool Initialize();
-    void InitializeForJit(JitThread *thread);
-
-    GCStats *GetEcmaGCStats() const
-    {
-        return gcStats_;
+  ARK_INLINE JSThread *GetJSThread() const {
+    if (GetThreadCheckStatus()) {
+      CheckThread();
     }
+    return thread_;
+  }
 
-    GCKeyStats *GetEcmaGCKeyStats() const
-    {
-        return gcKeyStats_;
+  JSThread *GetJSThreadNoCheck() const { return thread_; }
+
+  bool ICEnabled() const { return icEnabled_; }
+
+  void PushToNativePointerList(JSNativePointer *pointer,
+                               Concurrent isConcurrent = Concurrent::NO);
+  void RemoveFromNativePointerList(JSNativePointer *pointer);
+  void PushToDeregisterModuleList(const CString &module);
+  void RemoveFromDeregisterModuleList(CString module);
+  bool ContainInDeregisterModuleList(CString module);
+  JSHandle<ecmascript::JSTaggedValue> GetAndClearEcmaUncaughtException() const;
+  JSHandle<ecmascript::JSTaggedValue> GetEcmaUncaughtException() const;
+  bool IsOptionalLogEnabled() const { return optionalLogEnabled_; }
+
+  void Iterate(const RootVisitor &v, const RootRangeVisitor &rv,
+               VMRootVisitType type);
+
+  const Heap *GetHeap() const { return heap_; }
+  void CollectGarbage(TriggerGCType gcType,
+                      GCReason reason = GCReason::OTHER) const;
+
+  NativeAreaAllocator *GetNativeAreaAllocator() const {
+    return nativeAreaAllocator_.get();
+  }
+
+  HeapRegionAllocator *GetHeapRegionAllocator() const {
+    return heapRegionAllocator_.get();
+  }
+
+  Chunk *GetChunk() const { return const_cast<Chunk *>(&chunk_); }
+  void ProcessNativeDelete(const WeakRootVisitor &visitor);
+  void ProcessReferences(const WeakRootVisitor &visitor);
+
+  void PushToSharedNativePointerList(JSNativePointer *pointer);
+  void ProcessSharedNativeDelete(const WeakRootVisitor &visitor);
+
+  SnapshotEnv *GetSnapshotEnv() const { return snapshotEnv_; }
+
+  tooling::JsDebuggerManager *GetJsDebuggerManager() const {
+    return debuggerManager_;
+  }
+
+  void SetDeviceDisconnectCallback(DeviceDisconnectCallback cb) {
+    deviceDisconnectCallback_ = cb;
+  }
+
+  DeviceDisconnectCallback GetDeviceDisconnectCallback() const {
+    return deviceDisconnectCallback_;
+  }
+
+  void SetEnableForceGC(bool enable) { options_.SetEnableForceGC(enable); }
+
+  void SetNativePtrGetter(NativePtrGetter cb) { nativePtrGetter_ = cb; }
+
+  NativePtrGetter GetNativePtrGetter() const { return nativePtrGetter_; }
+
+  void SetSourceMapCallback(SourceMapCallback cb) { sourceMapCallback_ = cb; }
+
+  SourceMapCallback GetSourceMapCallback() const { return sourceMapCallback_; }
+
+  void SetSourceMapTranslateCallback(SourceMapTranslateCallback cb) {
+    sourceMapTranslateCallback_ = cb;
+  }
+
+  SourceMapTranslateCallback GetSourceMapTranslateCallback() const {
+    return sourceMapTranslateCallback_;
+  }
+
+  size_t GetNativePointerListSize() { return nativePointerList_.size(); }
+
+  const CList<JSNativePointer *> GetNativePointerList() const {
+    return nativePointerList_;
+  }
+
+  size_t GetConcurrentNativePointerListSize() const {
+    return concurrentNativePointerList_.size();
+  }
+
+  void SetResolveBufferCallback(ResolveBufferCallback cb) {
+    resolveBufferCallback_ = cb;
+  }
+
+  ResolveBufferCallback GetResolveBufferCallback() const {
+    return resolveBufferCallback_;
+  }
+
+  void SetSearchHapPathCallBack(SearchHapPathCallBack cb) {
+    SearchHapPathCallBack_ = cb;
+  }
+
+  SearchHapPathCallBack GetSearchHapPathCallBack() const {
+    return SearchHapPathCallBack_;
+  }
+
+  void SetUnloadNativeModuleCallback(const UnloadNativeModuleCallback &cb) {
+    unloadNativeModuleCallback_ = cb;
+  }
+
+  UnloadNativeModuleCallback GetUnloadNativeModuleCallback() const {
+    return unloadNativeModuleCallback_;
+  }
+
+  void SetConcurrentCallback(ConcurrentCallback callback, void *data) {
+    concurrentCallback_ = callback;
+    concurrentData_ = data;
+  }
+
+  void TriggerConcurrentCallback(JSTaggedValue result, JSTaggedValue hint);
+
+  void WorkersetInfo(EcmaVM *workerVm);
+
+  EcmaVM *GetWorkerVm(uint32_t tid);
+
+  bool DeleteWorker(EcmaVM *workerVm);
+
+  bool SuspendWorkerVm(uint32_t tid);
+
+  void ResumeWorkerVm(uint32_t tid);
+
+  template <typename Callback> void EnumerateWorkerVm(Callback cb) {
+    // since there is a lock, so cannot mark function const
+    LockHolder lock(mutex_);
+    for (const auto &item : workerList_) {
+      cb(item.second);
     }
+  }
 
-    JSThread *GetAssociatedJSThread() const
-    {
-        return thread_;
+  bool IsWorkerThread() const { return options_.IsWorker(); }
+
+  bool IsRestrictedWorkerThread() const {
+    return options_.IsRestrictedWorker();
+  }
+
+  bool IsBundlePack() const { return isBundlePack_; }
+
+  void SetIsBundlePack(bool value) { isBundlePack_ = value; }
+
+  // UnifiedOhmUrlPack means app compiles ohmurl using old format like
+  // "@bundle:", or new unified rules like "@normalize:" if pkgContextInfoList
+  // is empty, means use old ohmurl packing.
+  bool IsNormalizedOhmUrlPack() const { return !pkgContextInfoList_.empty(); }
+
+  void SetPkgNameList(const CMap<CString, CString> &list) {
+    pkgNameList_ = list;
+  }
+
+  CMap<CString, CString> GetPkgNameList() const { return pkgNameList_; }
+
+  inline CString GetPkgName(const CString &moduleName) const {
+    auto it = pkgNameList_.find(moduleName);
+    if (it == pkgNameList_.end()) {
+      LOG_ECMA(INFO) << " Get Pkg Name failed";
+      return moduleName;
     }
+    return it->second;
+  }
 
-    JSRuntimeOptions &GetJSOptions()
-    {
-        return options_;
+  inline CMap<CString, CMap<CString, CVector<CString>>>
+  GetPkgContextInfoLit() const {
+    return pkgContextInfoList_;
+  }
+
+  inline CString GetPkgNameWithAlias(const CString &alias) const {
+    auto it = pkgAliasList_.find(alias);
+    if (it == pkgAliasList_.end()) {
+      return alias;
     }
+    return it->second;
+  }
 
-    const EcmaParamConfiguration &GetEcmaParamConfiguration() const
-    {
-        return ecmaParamConfiguration_;
+  void SetPkgAliasList(const CMap<CString, CString> &list) {
+    pkgAliasList_ = list;
+  }
+
+  CMap<CString, CString> GetPkgAliasList() const { return pkgAliasList_; }
+
+  void SetMockModuleList(const std::map<std::string, std::string> &list) {
+    for (auto it = list.begin(); it != list.end(); ++it) {
+      mockModuleList_.emplace(it->first.c_str(), it->second.c_str());
     }
+  }
 
-    JSHandle<GlobalEnv> PUBLIC_API GetGlobalEnv() const;
-
-    static EcmaVM *ConstCast(const EcmaVM *vm)
-    {
-        return const_cast<EcmaVM *>(vm);
+  inline bool IsMockModule(const CString &moduleStr) const {
+    if (mockModuleList_.empty()) {
+      return false;
     }
-
-    void CheckThread() const
-    {
-        // Exclude GC thread
-        if (thread_ == nullptr) {
-            LOG_FULL(FATAL) << "Fatal: ecma_vm has been destructed! vm address is: " << this;
-        }
-        if (!Taskpool::GetCurrentTaskpool()->IsDaemonThreadOrInThreadPool(std::this_thread::get_id()) &&
-            thread_->GetThreadId() != JSThread::GetCurrentThreadId() && !thread_->IsCrossThreadExecutionEnable()) {
-                LOG_FULL(FATAL) << "Fatal: ecma_vm cannot run in multi-thread!"
-                                    << " thread:" << thread_->GetThreadId()
-                                    << " currentThread:" << JSThread::GetCurrentThreadId();
-        }
+    auto it = mockModuleList_.find(moduleStr);
+    if (it == mockModuleList_.end()) {
+      return false;
     }
+    return true;
+  }
 
-    JSThread *GetAndFastCheckJSThread() const
-    {
-        if (thread_ == nullptr) {
-            LOG_FULL(FATAL) << "Fatal: ecma_vm has been destructed! vm address is: " << this;
-        }
-        if (thread_->GetThreadId() != JSThread::GetCurrentThreadId() && !thread_->IsCrossThreadExecutionEnable()) {
-            LOG_FULL(FATAL) << "Fatal: ecma_vm cannot run in multi-thread!"
-                                    << " thread:" << thread_->GetThreadId()
-                                    << " currentThread:" << JSThread::GetCurrentThreadId();
-        }
-        return thread_;
+  inline CString GetMockModule(const CString &module) const {
+    auto it = mockModuleList_.find(module);
+    if (it == mockModuleList_.end()) {
+      LOG_ECMA(FATAL) << " Get Mock Module failed";
     }
-
-    bool CheckSingleThread() const
-    {
-        if (thread_ == nullptr) {
-            LOG_FULL(FATAL) << "Fatal: ecma_vm has been destructed! vm address is: " << this;
-            return false;
-        }
-        if (thread_->GetThreadId() != JSThread::GetCurrentThreadId()) {
-            LOG_FULL(FATAL) << "Fatal: ecma_vm cannot run in multi-thread!"
-                            << " thread:" << thread_->GetThreadId()
-                            << " currentThread:" << JSThread::GetCurrentThreadId();
-            return false;
-        }
-        return true;
-    }
-
-    ARK_INLINE bool GetThreadCheckStatus() const
-    {
-        return options_.EnableThreadCheck() || EcmaVM::GetMultiThreadCheck();
-    }
-
-    ARK_INLINE JSThread *GetJSThread() const
-    {
-        if (GetThreadCheckStatus()) {
-            CheckThread();
-        }
-        return thread_;
-    }
-
-    JSThread *GetJSThreadNoCheck() const
-    {
-        return thread_;
-    }
-
-    bool ICEnabled() const
-    {
-        return icEnabled_;
-    }
-
-    void PushToNativePointerList(JSNativePointer *pointer, Concurrent isConcurrent = Concurrent::NO);
-    void RemoveFromNativePointerList(JSNativePointer *pointer);
-    void PushToDeregisterModuleList(const CString &module);
-    void RemoveFromDeregisterModuleList(CString module);
-    bool ContainInDeregisterModuleList(CString module);
-    JSHandle<ecmascript::JSTaggedValue> GetAndClearEcmaUncaughtException() const;
-    JSHandle<ecmascript::JSTaggedValue> GetEcmaUncaughtException() const;
-    bool IsOptionalLogEnabled() const
-    {
-        return optionalLogEnabled_;
-    }
-
-    void Iterate(const RootVisitor &v, const RootRangeVisitor &rv, VMRootVisitType type);
-
-    const Heap *GetHeap() const
-    {
-        return heap_;
-    }
-    void CollectGarbage(TriggerGCType gcType, GCReason reason = GCReason::OTHER) const;
-
-    NativeAreaAllocator *GetNativeAreaAllocator() const
-    {
-        return nativeAreaAllocator_.get();
-    }
-
-    HeapRegionAllocator *GetHeapRegionAllocator() const
-    {
-        return heapRegionAllocator_.get();
-    }
-
-    Chunk *GetChunk() const
-    {
-        return const_cast<Chunk *>(&chunk_);
-    }
-    void ProcessNativeDelete(const WeakRootVisitor &visitor);
-    void ProcessReferences(const WeakRootVisitor &visitor);
-
-    void PushToSharedNativePointerList(JSNativePointer *pointer);
-    void ProcessSharedNativeDelete(const WeakRootVisitor &visitor);
-
-    SnapshotEnv *GetSnapshotEnv() const
-    {
-        return snapshotEnv_;
-    }
-
-    tooling::JsDebuggerManager *GetJsDebuggerManager() const
-    {
-        return debuggerManager_;
-    }
-
-    void SetDeviceDisconnectCallback(DeviceDisconnectCallback cb)
-    {
-        deviceDisconnectCallback_ = cb;
-    }
-
-    DeviceDisconnectCallback GetDeviceDisconnectCallback() const
-    {
-        return deviceDisconnectCallback_;
-    }
-
-    void SetEnableForceGC(bool enable)
-    {
-        options_.SetEnableForceGC(enable);
-    }
-
-    void SetNativePtrGetter(NativePtrGetter cb)
-    {
-        nativePtrGetter_ = cb;
-    }
-
-    NativePtrGetter GetNativePtrGetter() const
-    {
-        return nativePtrGetter_;
-    }
-
-    void SetSourceMapCallback(SourceMapCallback cb)
-    {
-        sourceMapCallback_ = cb;
-    }
-
-    SourceMapCallback GetSourceMapCallback() const
-    {
-        return sourceMapCallback_;
-    }
-
-    void SetSourceMapTranslateCallback(SourceMapTranslateCallback cb)
-    {
-        sourceMapTranslateCallback_ = cb;
-    }
-
-    SourceMapTranslateCallback GetSourceMapTranslateCallback() const
-    {
-        return sourceMapTranslateCallback_;
-    }
-
-    size_t GetNativePointerListSize()
-    {
-        return nativePointerList_.size();
-    }
-
-    const CList<JSNativePointer *> GetNativePointerList() const
-    {
-        return nativePointerList_;
-    }
-
-    size_t GetConcurrentNativePointerListSize() const
-    {
-        return concurrentNativePointerList_.size();
-    }
-
-    void SetResolveBufferCallback(ResolveBufferCallback cb)
-    {
-        resolveBufferCallback_ = cb;
-    }
-
-    ResolveBufferCallback GetResolveBufferCallback() const
-    {
-        return resolveBufferCallback_;
-    }
-
-    void SetSearchHapPathCallBack(SearchHapPathCallBack cb)
-    {
-        SearchHapPathCallBack_ = cb;
-    }
-
-    SearchHapPathCallBack GetSearchHapPathCallBack() const
-    {
-        return SearchHapPathCallBack_;
-    }
-
-    void SetUnloadNativeModuleCallback(const UnloadNativeModuleCallback &cb)
-    {
-        unloadNativeModuleCallback_ = cb;
-    }
-
-    UnloadNativeModuleCallback GetUnloadNativeModuleCallback() const
-    {
-        return unloadNativeModuleCallback_;
-    }
-
-    void SetConcurrentCallback(ConcurrentCallback callback, void *data)
-    {
-        concurrentCallback_ = callback;
-        concurrentData_ = data;
-    }
-
-    void TriggerConcurrentCallback(JSTaggedValue result, JSTaggedValue hint);
-
-    void WorkersetInfo(EcmaVM *workerVm);
-
-    EcmaVM *GetWorkerVm(uint32_t tid);
-
-    bool DeleteWorker(EcmaVM *workerVm);
-
-    bool SuspendWorkerVm(uint32_t tid);
-
-    void ResumeWorkerVm(uint32_t tid);
-
-    template<typename Callback>
-    void EnumerateWorkerVm(Callback cb)
-    {
-        // since there is a lock, so cannot mark function const
-        LockHolder lock(mutex_);
-        for (const auto &item : workerList_) {
-            cb(item.second);
-        }
-    }
-
-    bool IsWorkerThread() const
-    {
-        return options_.IsWorker();
-    }
-
-    bool IsRestrictedWorkerThread() const
-    {
-        return options_.IsRestrictedWorker();
-    }
-
-    bool IsBundlePack() const
-    {
-        return isBundlePack_;
-    }
-
-    void SetIsBundlePack(bool value)
-    {
-        isBundlePack_ = value;
-    }
-
-    // UnifiedOhmUrlPack means app compiles ohmurl using old format like "@bundle:",
-    // or new unified rules like "@normalize:"
-    // if pkgContextInfoList is empty, means use old ohmurl packing.
-    bool IsNormalizedOhmUrlPack() const
-    {
-        return !pkgContextInfoList_.empty();
-    }
-
-    void SetPkgNameList(const CMap<CString, CString> &list)
-    {
-        pkgNameList_ = list;
-    }
-
-    CMap<CString, CString> GetPkgNameList() const
-    {
-        return pkgNameList_;
-    }
-
-    inline CString GetPkgName(const CString &moduleName) const
-    {
-        auto it = pkgNameList_.find(moduleName);
-        if (it == pkgNameList_.end()) {
-            LOG_ECMA(INFO) << " Get Pkg Name failed";
-            return moduleName;
-        }
-        return it->second;
-    }
-
-    inline CMap<CString, CMap<CString, CVector<CString>>> GetPkgContextInfoLit() const
-    {
-        return pkgContextInfoList_;
-    }
-
-    inline CString GetPkgNameWithAlias(const CString &alias) const
-    {
-        auto it = pkgAliasList_.find(alias);
-        if (it == pkgAliasList_.end()) {
-            return alias;
-        }
-        return it->second;
-    }
-
-    void SetPkgAliasList(const CMap<CString, CString> &list)
-    {
-        pkgAliasList_ = list;
-    }
-
-    CMap<CString, CString> GetPkgAliasList() const
-    {
-        return pkgAliasList_;
-    }
-
-    void SetMockModuleList(const std::map<std::string, std::string> &list)
-    {
-        for (auto it = list.begin(); it != list.end(); ++it) {
-            mockModuleList_.emplace(it->first.c_str(), it->second.c_str());
-        }
-    }
-
-    inline bool IsMockModule(const CString &moduleStr) const
-    {
-        if (mockModuleList_.empty()) {
-            return false;
-        }
-        auto it = mockModuleList_.find(moduleStr);
-        if (it == mockModuleList_.end()) {
-            return false;
-        }
-        return true;
-    }
-
-    inline CString GetMockModule(const CString &module) const
-    {
-        auto it = mockModuleList_.find(module);
-        if (it == mockModuleList_.end()) {
-            LOG_ECMA(FATAL) << " Get Mock Module failed";
-        }
-        return it->second;
-    }
+    return it->second;
+  }
 
 #if defined(ECMASCRIPT_SUPPORT_HEAPPROFILER)
-    void DeleteHeapProfile();
-    HeapProfilerInterface *GetHeapProfile();
-    void  SetHeapProfile(HeapProfilerInterface *heapProfile) { heapProfile_ = heapProfile; }
-    HeapProfilerInterface *GetOrNewHeapProfile();
-    void StartHeapTracking();
-    void StopHeapTracking();
+  void DeleteHeapProfile();
+  HeapProfilerInterface *GetHeapProfile();
+  void SetHeapProfile(HeapProfilerInterface *heapProfile) {
+    heapProfile_ = heapProfile;
+  }
+  HeapProfilerInterface *GetOrNewHeapProfile();
+  void StartHeapTracking();
+  void StopHeapTracking();
 #endif
 
-    void SetAssetPath(const CString &assetPath)
-    {
-        assetPath_ = assetPath;
-    }
+  void SetAssetPath(const CString &assetPath) { assetPath_ = assetPath; }
 
-    CString GetAssetPath() const
-    {
-        return assetPath_;
-    }
+  CString GetAssetPath() const { return assetPath_; }
 
-    void SetBundleName(const CString &bundleName)
-    {
-        bundleName_ = bundleName;
-    }
+  void SetBundleName(const CString &bundleName) { bundleName_ = bundleName; }
 
-    CString GetBundleName() const
-    {
-        return bundleName_;
-    }
+  CString GetBundleName() const { return bundleName_; }
 
-    void SetModuleName(const CString &moduleName)
-    {
-        moduleName_ = moduleName;
-    }
+  void SetModuleName(const CString &moduleName) { moduleName_ = moduleName; }
 
-    CString GetModuleName() const
-    {
-        return moduleName_;
-    }
+  CString GetModuleName() const { return moduleName_; }
 
-    std::pair<std::string, std::string> GetCurrentModuleInfo(bool needRecordName = false);
+  std::pair<std::string, std::string>
+  GetCurrentModuleInfo(bool needRecordName = false);
 
-    void SetHmsModuleList(const std::vector<panda::HmsMap> &list);
+  void SetHmsModuleList(const std::vector<panda::HmsMap> &list);
 
-    bool IsHmsModule(const CString &moduleStr) const;
+  bool IsHmsModule(const CString &moduleStr) const;
 
-    CString GetHmsModule(const CString &module) const;
+  CString GetHmsModule(const CString &module) const;
 
-    void SetpkgContextInfoList(const CMap<CString, CMap<CString, CVector<CString>>> &list);
+  void SetpkgContextInfoList(
+      const CMap<CString, CMap<CString, CVector<CString>>> &list);
 
 #if defined(ECMASCRIPT_SUPPORT_CPUPROFILER)
-    CpuProfiler *GetProfiler() const
-    {
-        return profiler_;
-    }
+  CpuProfiler *GetProfiler() const { return profiler_; }
 
-    void SetProfiler(CpuProfiler *profiler)
-    {
-        profiler_ = profiler;
-    }
+  void SetProfiler(CpuProfiler *profiler) { profiler_ = profiler; }
 #endif
 
 #if defined(ECMASCRIPT_SUPPORT_TRACING)
-    Tracing *GetTracing() const
-    {
-        return tracing_;
-    }
+  Tracing *GetTracing() const { return tracing_; }
 
-    void SetTracing(Tracing *tracing)
-    {
-        tracing_ = tracing;
-    }
+  void SetTracing(Tracing *tracing) { tracing_ = tracing; }
 #endif
 
-    std::shared_ptr<PGOProfiler> GetPGOProfiler() const
-    {
-        return pgoProfiler_;
+  std::shared_ptr<PGOProfiler> GetPGOProfiler() const { return pgoProfiler_; }
+
+  void PreFork();
+  void PostFork();
+
+  // For Internal Native MethodLiteral.
+  JSTaggedValue GetMethodByIndex(MethodIndex idx);
+
+  QuickFixManager *GetQuickFixManager() const { return quickFixManager_; }
+
+  JSTaggedValue FastCallAot(size_t actualNumArgs, JSTaggedType *args,
+                            const JSTaggedType *prevFp);
+
+  void RegisterUncatchableErrorHandler(
+      const UncatchableErrorHandler &uncatchableErrorHandler) {
+    uncatchableErrorHandler_ = uncatchableErrorHandler;
+  }
+
+  // handle uncatchable errors, such as oom
+  void HandleUncatchableError() {
+    if (uncatchableErrorHandler_ != nullptr) {
+      panda::TryCatch trycatch(this);
+      uncatchableErrorHandler_(trycatch);
+    } else {
+      LOG_ECMA_MEM(FATAL) << "Out of Memory";
     }
+  }
 
-    void PreFork();
-    void PostFork();
+  void DumpCallTimeInfo();
 
-    // For Internal Native MethodLiteral.
-    JSTaggedValue GetMethodByIndex(MethodIndex idx);
+  FunctionCallTimer *GetCallTimer() const { return callTimer_; }
 
-    QuickFixManager *GetQuickFixManager() const
-    {
-        return quickFixManager_;
-    }
+  EcmaStringTable *GetEcmaStringTable() const {
+    ASSERT(stringTable_ != nullptr);
+    return stringTable_;
+  }
 
-    JSTaggedValue FastCallAot(size_t actualNumArgs, JSTaggedType *args, const JSTaggedType *prevFp);
+  void IncreaseCallDepth() { callDepth_++; }
 
-    void RegisterUncatchableErrorHandler(const UncatchableErrorHandler &uncatchableErrorHandler)
-    {
-        uncatchableErrorHandler_ = uncatchableErrorHandler;
-    }
+  void DecreaseCallDepth() {
+    ASSERT(callDepth_ > 0);
+    callDepth_--;
+  }
 
-    // handle uncatchable errors, such as oom
-    void HandleUncatchableError()
-    {
-        if (uncatchableErrorHandler_ != nullptr) {
-            panda::TryCatch trycatch(this);
-            uncatchableErrorHandler_(trycatch);
-        } else {
-            LOG_ECMA_MEM(FATAL) << "Out of Memory";
-        }
-    }
+  bool IsTopLevelCallDepth() { return callDepth_ == 0; }
 
-    void DumpCallTimeInfo();
+  void SetProfilerState(bool state) { isProfiling_ = state; }
 
-    FunctionCallTimer *GetCallTimer() const
-    {
-        return callTimer_;
-    }
+  bool GetProfilerState() { return isProfiling_; }
 
-    EcmaStringTable *GetEcmaStringTable() const
-    {
-        ASSERT(stringTable_ != nullptr);
-        return stringTable_;
-    }
+  JSObjectResizingStrategy *GetJSObjectResizingStrategy() { return strategy_; }
 
-    void IncreaseCallDepth()
-    {
-        callDepth_++;
-    }
+  CMap<uint32_t, EcmaVM *> GetWorkList() const { return workerList_; }
 
-    void DecreaseCallDepth()
-    {
-        ASSERT(callDepth_ > 0);
-        callDepth_--;
-    }
+  int GetProcessStartRealtime() const { return processStartRealtime_; }
 
-    bool IsTopLevelCallDepth()
-    {
-        return callDepth_ == 0;
-    }
+  void SetProcessStartRealtime(int value) { processStartRealtime_ = value; }
 
-    void SetProfilerState(bool state)
-    {
-        isProfiling_ = state;
-    }
+  Jit *GetJit() const;
+  bool PUBLIC_API IsEnableFastJit() const;
+  bool PUBLIC_API IsEnableBaselineJit() const;
 
-    bool GetProfilerState()
-    {
-        return isProfiling_;
-    }
+  bool IsEnableOsr() const { return isEnableOsr_; }
 
-    JSObjectResizingStrategy *GetJSObjectResizingStrategy()
-    {
-        return strategy_;
-    }
+  void SetEnableOsr(bool state) { isEnableOsr_ = state; }
 
-    CMap<uint32_t, EcmaVM *> GetWorkList() const
-    {
-        return workerList_;
-    }
+  AOTFileManager *GetAOTFileManager() const { return aotFileManager_; }
 
-    int GetProcessStartRealtime() const
-    {
-        return processStartRealtime_;
-    }
-    
-    void SetProcessStartRealtime(int value)
-    {
-        processStartRealtime_ = value;
-    }
+  uint32_t GetTid() const { return thread_->GetThreadId(); }
 
-    Jit *GetJit() const;
-    bool PUBLIC_API IsEnableFastJit() const;
-    bool PUBLIC_API IsEnableBaselineJit() const;
+  std::vector<NativePointerCallbackData> &
+  GetConcurrentNativePointerCallbacks() {
+    return concurrentNativeCallbacks_;
+  }
 
-    bool IsEnableOsr() const
-    {
-        return isEnableOsr_;
-    }
+  AsyncNativeCallbacksPack &GetAsyncNativePointerCallbacksPack() {
+    return asyncNativeCallbacksPack_;
+  }
 
-    void SetEnableOsr(bool state)
-    {
-        isEnableOsr_ = state;
-    }
+  void SetIsJitCompileVM(bool isJitCompileVM) {
+    isJitCompileVM_ = isJitCompileVM;
+  }
 
-    AOTFileManager *GetAOTFileManager() const
-    {
-        return aotFileManager_;
-    }
+  bool IsJitCompileVM() const { return isJitCompileVM_; }
 
-    uint32_t GetTid() const
-    {
-        return thread_->GetThreadId();
-    }
+  static void SetMultiThreadCheck(bool multiThreadCheck) {
+    multiThreadCheck_ = multiThreadCheck;
+  }
 
-    std::vector<NativePointerCallbackData> &GetConcurrentNativePointerCallbacks()
-    {
-        return concurrentNativeCallbacks_;
-    }
+  PUBLIC_API static bool GetMultiThreadCheck() { return multiThreadCheck_; }
 
-    AsyncNativeCallbacksPack &GetAsyncNativePointerCallbacksPack()
-    {
-        return asyncNativeCallbacksPack_;
-    }
+  static void SetErrorInfoEnhance(bool errorInfoEnhance) {
+    errorInfoEnhanced_ = errorInfoEnhance;
+  }
 
-    void SetIsJitCompileVM(bool isJitCompileVM)
-    {
-        isJitCompileVM_ = isJitCompileVM;
-    }
+  static bool GetErrorInfoEnhance() { return errorInfoEnhanced_; }
 
-    bool IsJitCompileVM() const
-    {
-        return isJitCompileVM_;
-    }
+  static void InitializeIcuData(const JSRuntimeOptions &options);
 
-    static void SetMultiThreadCheck(bool multiThreadCheck)
-    {
-        multiThreadCheck_ = multiThreadCheck;
-    }
+  static int InitializeStartRealTime();
 
-    PUBLIC_API static bool GetMultiThreadCheck()
-    {
-        return multiThreadCheck_;
-    }
-
-    static void SetErrorInfoEnhance(bool errorInfoEnhance)
-    {
-        errorInfoEnhanced_ = errorInfoEnhance;
-    }
-
-    static bool GetErrorInfoEnhance()
-    {
-        return errorInfoEnhanced_;
-    }
-
-    static void InitializeIcuData(const JSRuntimeOptions &options);
-
-    static int InitializeStartRealTime();
-
-    std::vector<std::pair<NativePointerCallback, std::pair<void *, void *>>> &GetSharedNativePointerCallbacks()
-    {
-        return sharedNativePointerCallbacks_;
-    }
+  std::vector<std::pair<NativePointerCallback, std::pair<void *, void *>>> &
+  GetSharedNativePointerCallbacks() {
+    return sharedNativePointerCallbacks_;
+  }
 #if ECMASCRIPT_ENABLE_SCOPE_LOCK_STAT
-    void ResetScopeLockStats()
-    {
-        enterThreadManagedScopeCount_ = 0;
-        enterJsiNativeScopeCount_ = 0;
-        enterFastNativeScopeCount_ = 0;
-        updateThreadStateTransCount_ = 0;
-        stringTableLockCount_ = 0;
-    }
+  void ResetScopeLockStats() {
+    enterThreadManagedScopeCount_ = 0;
+    enterJsiNativeScopeCount_ = 0;
+    enterFastNativeScopeCount_ = 0;
+    updateThreadStateTransCount_ = 0;
+    stringTableLockCount_ = 0;
+  }
 
-    bool IsCollectingScopeLockStats() const
-    {
-        return isCollectingScopeLockStats_;
-    }
+  bool IsCollectingScopeLockStats() const {
+    return isCollectingScopeLockStats_;
+  }
 
-    void StartCollectingScopeLockStats()
-    {
-        isCollectingScopeLockStats_ = true;
-    }
-    
-    void StopCollectingScopeLockStats()
-    {
-        isCollectingScopeLockStats_ = false;
-    }
-    
-    int GetEnterThreadManagedScopeCount() const
-    {
-        return enterThreadManagedScopeCount_;
-    }
+  void StartCollectingScopeLockStats() { isCollectingScopeLockStats_ = true; }
 
-    void IncreaseEnterThreadManagedScopeCount()
-    {
-        enterThreadManagedScopeCount_++;
-    }
+  void StopCollectingScopeLockStats() { isCollectingScopeLockStats_ = false; }
 
-    int GetEnterFastNativeScopeCount() const
-    {
-        return enterFastNativeScopeCount_;
-    }
+  int GetEnterThreadManagedScopeCount() const {
+    return enterThreadManagedScopeCount_;
+  }
 
-    void IncreaseEnterFastNativeScopeCount()
-    {
-        enterFastNativeScopeCount_++;
-    }
+  void IncreaseEnterThreadManagedScopeCount() {
+    enterThreadManagedScopeCount_++;
+  }
 
-    int GetEnterJsiNativeScopeCount() const
-    {
-        return enterJsiNativeScopeCount_;
-    }
+  int GetEnterFastNativeScopeCount() const {
+    return enterFastNativeScopeCount_;
+  }
 
-    void IncreaseEnterJsiNativeScopeCount()
-    {
-        enterJsiNativeScopeCount_++;
-    }
+  void IncreaseEnterFastNativeScopeCount() { enterFastNativeScopeCount_++; }
 
-    int GetUpdateThreadStateTransCount() const
-    {
-        return updateThreadStateTransCount_;
-    }
+  int GetEnterJsiNativeScopeCount() const { return enterJsiNativeScopeCount_; }
 
-    void IncreaseUpdateThreadStateTransCount()
-    {
-        updateThreadStateTransCount_++;
-    }
+  void IncreaseEnterJsiNativeScopeCount() { enterJsiNativeScopeCount_++; }
 
-    int GetStringTableLockCount() const
-    {
-        return stringTableLockCount_;
-    }
+  int GetUpdateThreadStateTransCount() const {
+    return updateThreadStateTransCount_;
+  }
 
-    void IncreaseStringTableLockCount()
-    {
-        stringTableLockCount_++;
-    }
+  void IncreaseUpdateThreadStateTransCount() { updateThreadStateTransCount_++; }
+
+  int GetStringTableLockCount() const { return stringTableLockCount_; }
+
+  void IncreaseStringTableLockCount() { stringTableLockCount_++; }
 #endif
 
-    bool GetEnableJitLogSkip() const
-    {
-        return enableJitLogSkip_;
-    }
+  bool GetEnableJitLogSkip() const { return enableJitLogSkip_; }
 
-    void SetEnableJitLogSkip(bool flag)
-    {
-        enableJitLogSkip_ = flag;
-    }
+  void SetEnableJitLogSkip(bool flag) { enableJitLogSkip_ = flag; }
 
-    void AddAOTSnapShotStats(std::string tag, uint32_t count = 1)
-    {
-        aotSnapShotStatsMap_[tag] += count;
-    }
+  void AddAOTSnapShotStats(std::string tag, uint32_t count = 1) {
+    aotSnapShotStatsMap_[tag] += count;
+  }
 
-    void PrintAOTSnapShotStats()
-    {
-        static constexpr int nameRightAdjustment = 30;
-        static constexpr int numberRightAdjustment = 30;
-        LOG_ECMA(ERROR) << std::right << std::setw(nameRightAdjustment) << "AOT Snapshot Genre"
-                       << std::setw(numberRightAdjustment) << "Count";
-        LOG_ECMA(ERROR) << "==========================================================================";
-        for (const auto &iter: aotSnapShotStatsMap_) {
-            LOG_ECMA(ERROR) << std::right << std::setw(nameRightAdjustment) << iter.first
-                           << std::setw(numberRightAdjustment) << iter.second;
-        }
-        LOG_ECMA(ERROR) << "==========================================================================";
-        aotSnapShotStatsMap_.clear();
+  void PrintAOTSnapShotStats() {
+    static constexpr int nameRightAdjustment = 30;
+    static constexpr int numberRightAdjustment = 30;
+    LOG_ECMA(ERROR) << std::right << std::setw(nameRightAdjustment)
+                    << "AOT Snapshot Genre" << std::setw(numberRightAdjustment)
+                    << "Count";
+    LOG_ECMA(ERROR) << "======================================================="
+                       "===================";
+    for (const auto &iter : aotSnapShotStatsMap_) {
+      LOG_ECMA(ERROR) << std::right << std::setw(nameRightAdjustment)
+                      << iter.first << std::setw(numberRightAdjustment)
+                      << iter.second;
     }
+    LOG_ECMA(ERROR) << "======================================================="
+                       "===================";
+    aotSnapShotStatsMap_.clear();
+  }
 
 protected:
-
-    void PrintJSErrorInfo(const JSHandle<JSTaggedValue> &exceptionInfo) const;
+  void PrintJSErrorInfo(const JSHandle<JSTaggedValue> &exceptionInfo) const;
 
 private:
-    void ClearBufferData();
-    void CheckStartCpuProfiler();
+  void ClearBufferData();
+  void CheckStartCpuProfiler();
 
-    // For Internal Native MethodLiteral.
-    void GenerateInternalNativeMethods();
-    void CacheToGlobalConstants(JSTaggedValue value, ConstantIndex constant);
+  // For Internal Native MethodLiteral.
+  void GenerateInternalNativeMethods();
+  void CacheToGlobalConstants(JSTaggedValue value, ConstantIndex constant);
 
-    NO_MOVE_SEMANTIC(EcmaVM);
-    NO_COPY_SEMANTIC(EcmaVM);
+  NO_MOVE_SEMANTIC(EcmaVM);
+  NO_COPY_SEMANTIC(EcmaVM);
 
-    // VM startup states.
-    JSRuntimeOptions options_;
-    bool icEnabled_ {true};
-    bool initialized_ {false};
-    bool isPostForked_ {false};
-    GCStats *gcStats_ {nullptr};
-    GCKeyStats *gcKeyStats_ {nullptr};
-    EcmaStringTable *stringTable_ {nullptr};
-    PUBLIC_API static bool multiThreadCheck_;
-    static bool errorInfoEnhanced_;
+  // VM startup states.
+  JSRuntimeOptions options_;
+  bool icEnabled_{true};
+  bool initialized_{false};
+  bool isPostForked_{false};
+  GCStats *gcStats_{nullptr};
+  GCKeyStats *gcKeyStats_{nullptr};
+  EcmaStringTable *stringTable_{nullptr};
+  PUBLIC_API static bool multiThreadCheck_;
+  static bool errorInfoEnhanced_;
 
-    // VM memory management.
-    std::unique_ptr<NativeAreaAllocator> nativeAreaAllocator_;
-    std::unique_ptr<HeapRegionAllocator> heapRegionAllocator_;
-    Chunk chunk_;
-    Heap *heap_ {nullptr};
-    ObjectFactory *factory_ {nullptr};
-    CList<JSNativePointer *> nativePointerList_;
-    CList<JSNativePointer *> concurrentNativePointerList_;
-    std::vector<NativePointerCallbackData> concurrentNativeCallbacks_ {};
-    AsyncNativeCallbacksPack asyncNativeCallbacksPack_;
-    CList<JSNativePointer *> sharedNativePointerList_;
-    std::vector<std::pair<NativePointerCallback, std::pair<void *, void *>>> sharedNativePointerCallbacks_ {};
-    // VM execution states.
-    JSThread *thread_ {nullptr};
+  // VM memory management.
+  std::unique_ptr<NativeAreaAllocator> nativeAreaAllocator_;
+  std::unique_ptr<HeapRegionAllocator> heapRegionAllocator_;
+  Chunk chunk_;
+  Heap *heap_{nullptr};
+  ObjectFactory *factory_{nullptr};
+  CList<JSNativePointer *> nativePointerList_;
+  CList<JSNativePointer *> concurrentNativePointerList_;
+  std::vector<NativePointerCallbackData> concurrentNativeCallbacks_{};
+  AsyncNativeCallbacksPack asyncNativeCallbacksPack_;
+  CList<JSNativePointer *> sharedNativePointerList_;
+  std::vector<std::pair<NativePointerCallback, std::pair<void *, void *>>>
+      sharedNativePointerCallbacks_{};
+  // VM execution states.
+  JSThread *thread_{nullptr};
 
-    CUnorderedMap<std::string, uint32_t> aotSnapShotStatsMap_;
+  CUnorderedMap<std::string, uint32_t> aotSnapShotStatsMap_;
 
-    // VM resources.
-    SnapshotEnv *snapshotEnv_ {nullptr};
-    bool optionalLogEnabled_ {false};
-    // Debugger
-    tooling::JsDebuggerManager *debuggerManager_ {nullptr};
-    // isBundle means app compile mode is JSBundle
-    bool isBundlePack_ {true};
+  // VM resources.
+  SnapshotEnv *snapshotEnv_{nullptr};
+  bool optionalLogEnabled_{false};
+  // Debugger
+  tooling::JsDebuggerManager *debuggerManager_{nullptr};
+  // isBundle means app compile mode is JSBundle
+  bool isBundlePack_{true};
 #if !WIN_OR_MAC_OR_IOS_PLATFORM
-    HeapProfilerInterface *heapProfile_ {nullptr};
+  HeapProfilerInterface *heapProfile_{nullptr};
 #endif
-    CString assetPath_;
-    CString bundleName_;
-    CString moduleName_;
-    CList<CString> deregisterModuleList_;
-    CMap<CString, CString> mockModuleList_;
-    CMap<CString, HmsMap> hmsModuleList_;
-    CMap<CString, CString> pkgNameList_;
-    CMap<CString, CMap<CString, CVector<CString>>> pkgContextInfoList_;
-    CMap<CString, CString> pkgAliasList_;
-    NativePtrGetter nativePtrGetter_ {nullptr};
-    SourceMapCallback sourceMapCallback_ {nullptr};
-    SourceMapTranslateCallback sourceMapTranslateCallback_ {nullptr};
-    void *loop_ {nullptr};
+  CString assetPath_;
+  CString bundleName_;
+  CString moduleName_;
+  CList<CString> deregisterModuleList_;
+  CMap<CString, CString> mockModuleList_;
+  CMap<CString, HmsMap> hmsModuleList_;
+  CMap<CString, CString> pkgNameList_;
+  CMap<CString, CMap<CString, CVector<CString>>> pkgContextInfoList_;
+  CMap<CString, CString> pkgAliasList_;
+  NativePtrGetter nativePtrGetter_{nullptr};
+  SourceMapCallback sourceMapCallback_{nullptr};
+  SourceMapTranslateCallback sourceMapTranslateCallback_{nullptr};
+  void *loop_{nullptr};
 
-    // resolve path to get abc's buffer
-    ResolveBufferCallback resolveBufferCallback_ {nullptr};
+  // resolve path to get abc's buffer
+  ResolveBufferCallback resolveBufferCallback_{nullptr};
 
-    // delete the native module and dlclose so from NativeModuleManager
-    UnloadNativeModuleCallback unloadNativeModuleCallback_ {nullptr};
+  // delete the native module and dlclose so from NativeModuleManager
+  UnloadNativeModuleCallback unloadNativeModuleCallback_{nullptr};
 
-    // Concurrent taskpool callback and data
-    ConcurrentCallback concurrentCallback_ {nullptr};
-    void *concurrentData_ {nullptr};
+  // Concurrent taskpool callback and data
+  ConcurrentCallback concurrentCallback_{nullptr};
+  void *concurrentData_{nullptr};
 
-    // serch happath callback
-    SearchHapPathCallBack SearchHapPathCallBack_ {nullptr};
+  // serch happath callback
+  SearchHapPathCallBack SearchHapPathCallBack_{nullptr};
 
-    // vm parameter configurations
-    EcmaParamConfiguration ecmaParamConfiguration_;
+  // vm parameter configurations
+  EcmaParamConfiguration ecmaParamConfiguration_;
 #if defined(ECMASCRIPT_SUPPORT_CPUPROFILER)
-    CpuProfiler *profiler_ {nullptr};
+  CpuProfiler *profiler_{nullptr};
 #endif
 #if defined(ECMASCRIPT_SUPPORT_TRACING)
-    Tracing *tracing_ {nullptr};
+  Tracing *tracing_{nullptr};
 #endif
-    FunctionCallTimer *callTimer_ {nullptr};
-    JSObjectResizingStrategy *strategy_ {nullptr};
+  FunctionCallTimer *callTimer_{nullptr};
+  JSObjectResizingStrategy *strategy_{nullptr};
 
-    // For Native MethodLiteral
-    static void *InternalMethodTable[static_cast<uint8_t>(MethodIndex::METHOD_END)];
-    CVector<JSTaggedValue> internalNativeMethods_;
+  // For Native MethodLiteral
+  static void
+      *InternalMethodTable[static_cast<uint8_t>(MethodIndex::METHOD_END)];
+  CVector<JSTaggedValue> internalNativeMethods_;
 
-    // For repair patch.
-    QuickFixManager *quickFixManager_ {nullptr};
+  // For repair patch.
+  QuickFixManager *quickFixManager_{nullptr};
 
-    // PGO Profiler
-    std::shared_ptr<PGOProfiler> pgoProfiler_ {nullptr};
+  // PGO Profiler
+  std::shared_ptr<PGOProfiler> pgoProfiler_{nullptr};
 
-    //AOT File Manager
-    AOTFileManager *aotFileManager_ {nullptr};
+  // AOT File Manager
+  AOTFileManager *aotFileManager_{nullptr};
 
-    // c++ call js
-    size_t callDepth_ {0};
+  // c++ call js
+  size_t callDepth_{0};
 
-    bool isProfiling_ {false};
+  bool isProfiling_{false};
 
-    DeviceDisconnectCallback deviceDisconnectCallback_ {nullptr};
+  DeviceDisconnectCallback deviceDisconnectCallback_{nullptr};
 
-    UncatchableErrorHandler uncatchableErrorHandler_ {nullptr};
+  UncatchableErrorHandler uncatchableErrorHandler_{nullptr};
 
-    friend class Snapshot;
-    friend class SnapshotProcessor;
-    friend class ObjectFactory;
-    friend class ValueSerializer;
-    friend class panda::JSNApi;
-    friend class JSPandaFileExecutor;
-    friend class EcmaContext;
-    friend class JitVM;
-    CMap<uint32_t, EcmaVM *> workerList_ {};
-    Mutex mutex_;
-    bool isEnableOsr_ {false};
-    bool isJitCompileVM_ {false};
+  friend class Snapshot;
+  friend class SnapshotProcessor;
+  friend class ObjectFactory;
+  friend class ValueSerializer;
+  friend class panda::JSNApi;
+  friend class JSPandaFileExecutor;
+  friend class EcmaContext;
+  friend class JitVM;
+  CMap<uint32_t, EcmaVM *> workerList_{};
+  Mutex mutex_;
+  bool isEnableOsr_{false};
+  bool isJitCompileVM_{false};
 
-    // process StartRealTime
-    int processStartRealtime_ = 0;
+  // process StartRealTime
+  int processStartRealtime_ = 0;
 
-    bool enableJitLogSkip_ = true;
+  bool enableJitLogSkip_ = true;
 
 #if ECMASCRIPT_ENABLE_SCOPE_LOCK_STAT
-    // Stats for Thread-State-Transition and String-Table Locks
-    bool isCollectingScopeLockStats_ = false;
-    int enterThreadManagedScopeCount_ = 0;
-    int enterFastNativeScopeCount_ = 0;
-    int enterJsiNativeScopeCount_ = 0;
-    int updateThreadStateTransCount_ = 0;
-    int stringTableLockCount_ = 0;
+  // Stats for Thread-State-Transition and String-Table Locks
+  bool isCollectingScopeLockStats_ = false;
+  int enterThreadManagedScopeCount_ = 0;
+  int enterFastNativeScopeCount_ = 0;
+  int enterJsiNativeScopeCount_ = 0;
+  int updateThreadStateTransCount_ = 0;
+  int stringTableLockCount_ = 0;
 #endif
 };
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
 #endif

@@ -17,31 +17,28 @@
 #define LOCATION_CALLBACK_ADAPTER_IMPL_H
 
 #include "i_locator_callback.h"
-#include "location_adapter.h"
-#include "location.h"
 #include "ipc_object_stub.h"
+#include "iremote_stub.h"
+#include "location.h"
+#include "location_adapter.h"
 #include "message_option.h"
 #include "message_parcel.h"
-#include "iremote_stub.h"
 
 namespace OHOS::NWeb {
-class LocationCallbackImpl
-    : public OHOS::IRemoteStub<OHOS::Location::ILocatorCallback> {
+class LocationCallbackImpl : public OHOS::IRemoteStub<OHOS::Location::ILocatorCallback> {
 public:
     LocationCallbackImpl(std::shared_ptr<LocationCallbackAdapter> adapter);
     ~LocationCallbackImpl() = default;
 
-    virtual int OnRemoteRequest(uint32_t code,
-                              OHOS::MessageParcel& data,
-                              OHOS::MessageParcel& reply,
-                              OHOS::MessageOption& option) override;
-    void OnLocationReport(
-        const std::unique_ptr<OHOS::Location::Location>& location) override;
+    virtual int OnRemoteRequest(
+        uint32_t code, OHOS::MessageParcel& data, OHOS::MessageParcel& reply, OHOS::MessageOption& option) override;
+    void OnLocationReport(const std::unique_ptr<OHOS::Location::Location>& location) override;
     void OnLocatingStatusChange(const int status) override;
     void OnErrorReport(const int errorCode) override;
+
 private:
     std::shared_ptr<LocationCallbackAdapter> locationCallbackAdapter_;
 };
-}
+} // namespace OHOS::NWeb
 
 #endif

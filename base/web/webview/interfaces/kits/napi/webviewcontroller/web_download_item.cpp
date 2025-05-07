@@ -22,20 +22,9 @@
 namespace OHOS {
 namespace NWeb {
 WebDownloadItem::WebDownloadItem(napi_env env)
-    : guid(""),
-      fullPath(""),
-      url(""),
-      etag(""),
-      originalUrl(""),
-      suggestedFileName(""),
-      contentDisposition(""),
-      mimeType(""),
-      lastModified(""),
-      method(""),
-      receivedSlices(""),
-      downloadPath(""),
-      before_download_callback(nullptr),
-      download_item_callback(nullptr)
+    : guid(""), fullPath(""), url(""), etag(""), originalUrl(""), suggestedFileName(""), contentDisposition(""),
+      mimeType(""), lastModified(""), method(""), receivedSlices(""), downloadPath(""),
+      before_download_callback(nullptr), download_item_callback(nullptr)
 {
     WVLOG_D("[DOWNLOAD] WebDownloadItem::constructor");
     this->env_ = env;
@@ -48,21 +37,10 @@ WebDownloadItem::WebDownloadItem(napi_env env)
     this->nwebId = 0;
 }
 
-WebDownloadItem::WebDownloadItem(napi_env env, NWebDownloadItem *downloadItem)
-    : guid(""),
-      fullPath(""),
-      url(""),
-      etag(""),
-      originalUrl(""),
-      suggestedFileName(""),
-      contentDisposition(""),
-      mimeType(""),
-      lastModified(""),
-      method(""),
-      receivedSlices(""),
-      downloadPath(""),
-      before_download_callback(nullptr),
-      download_item_callback(nullptr)
+WebDownloadItem::WebDownloadItem(napi_env env, NWebDownloadItem* downloadItem)
+    : guid(""), fullPath(""), url(""), etag(""), originalUrl(""), suggestedFileName(""), contentDisposition(""),
+      mimeType(""), lastModified(""), method(""), receivedSlices(""), downloadPath(""),
+      before_download_callback(nullptr), download_item_callback(nullptr)
 {
     WVLOG_D("[DOWNLOAD] WebDownloadItem constructor");
     this->webDownloadId = WebDownloadItem_GetDownloadItemId(downloadItem);

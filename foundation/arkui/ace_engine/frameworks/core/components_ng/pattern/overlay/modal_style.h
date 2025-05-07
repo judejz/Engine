@@ -36,8 +36,8 @@ struct ModalStyle {
     bool operator==(const ModalStyle& modelStyle) const
     {
         return !(modalTransition != modelStyle.modalTransition || backgroundColor != modelStyle.backgroundColor ||
-            isUIExtension != modelStyle.isUIExtension ||
-            prohibitedRemoveByRouter != modelStyle.prohibitedRemoveByRouter);
+                 isUIExtension != modelStyle.isUIExtension ||
+                 prohibitedRemoveByRouter != modelStyle.prohibitedRemoveByRouter);
     }
 };
 } // namespace OHOS::Ace::NG

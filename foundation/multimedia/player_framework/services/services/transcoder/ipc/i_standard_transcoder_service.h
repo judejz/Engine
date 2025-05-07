@@ -26,48 +26,48 @@ namespace OHOS {
 namespace Media {
 class IStandardTransCoderService : public IRemoteBroker {
 public:
-    virtual ~IStandardTransCoderService() = default;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
-    virtual int32_t SetVideoEncoder(VideoCodecFormat encoder) = 0;
-    virtual int32_t SetVideoSize(int32_t width, int32_t height) = 0;
-    virtual int32_t SetVideoEncodingBitRate(int32_t rate) = 0;
-    virtual int32_t SetAudioEncoder(AudioCodecFormat encoder) = 0;
-    virtual int32_t SetAudioEncodingBitRate(int32_t bitRate) = 0;
-    virtual int32_t SetOutputFormat(OutputFormatType format) = 0;
-    virtual int32_t SetInputFile(int32_t fd, int64_t offset, int64_t size) = 0;
-    virtual int32_t SetOutputFile(int32_t fd) = 0;
-    virtual int32_t Prepare() = 0;
-    virtual int32_t Start() = 0;
-    virtual int32_t Pause() = 0;
-    virtual int32_t Resume() = 0;
-    virtual int32_t Cancel() = 0;
-    virtual int32_t Release() = 0;
-    virtual int32_t DestroyStub() = 0;
+  virtual ~IStandardTransCoderService() = default;
+  virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
+  virtual int32_t SetVideoEncoder(VideoCodecFormat encoder) = 0;
+  virtual int32_t SetVideoSize(int32_t width, int32_t height) = 0;
+  virtual int32_t SetVideoEncodingBitRate(int32_t rate) = 0;
+  virtual int32_t SetAudioEncoder(AudioCodecFormat encoder) = 0;
+  virtual int32_t SetAudioEncodingBitRate(int32_t bitRate) = 0;
+  virtual int32_t SetOutputFormat(OutputFormatType format) = 0;
+  virtual int32_t SetInputFile(int32_t fd, int64_t offset, int64_t size) = 0;
+  virtual int32_t SetOutputFile(int32_t fd) = 0;
+  virtual int32_t Prepare() = 0;
+  virtual int32_t Start() = 0;
+  virtual int32_t Pause() = 0;
+  virtual int32_t Resume() = 0;
+  virtual int32_t Cancel() = 0;
+  virtual int32_t Release() = 0;
+  virtual int32_t DestroyStub() = 0;
 
-    /**
-     * IPC code ID
-     */
-    enum RecorderServiceMsg {
-        SET_LISTENER_OBJ = 0,
-        SET_VIDEO_ENCODER,
-        SET_VIDEO_SIZE,
-        SET_VIDEO_ENCODING_BIT_RATE,
-        SET_AUDIO_ENCODER,
-        SET_AUDIO_ENCODING_BIT_RATE,
-        SET_OUTPUT_FORMAT,
-        SET_INPUT_FILE_URL,
-        SET_INPUT_FILE_FD,
-        SET_OUTPUT_FILE,
-        PREPARE,
-        START,
-        PAUSE,
-        RESUME,
-        CANCEL,
-        RELEASE,
-        DESTROY,
-    };
+  /**
+   * IPC code ID
+   */
+  enum RecorderServiceMsg {
+    SET_LISTENER_OBJ = 0,
+    SET_VIDEO_ENCODER,
+    SET_VIDEO_SIZE,
+    SET_VIDEO_ENCODING_BIT_RATE,
+    SET_AUDIO_ENCODER,
+    SET_AUDIO_ENCODING_BIT_RATE,
+    SET_OUTPUT_FORMAT,
+    SET_INPUT_FILE_URL,
+    SET_INPUT_FILE_FD,
+    SET_OUTPUT_FILE,
+    PREPARE,
+    START,
+    PAUSE,
+    RESUME,
+    CANCEL,
+    RELEASE,
+    DESTROY,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardTransCoderService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardTransCoderService");
 };
 } // namespace Media
 } // namespace OHOS

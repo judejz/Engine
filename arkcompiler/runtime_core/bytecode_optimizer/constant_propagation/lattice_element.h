@@ -121,7 +121,7 @@ public:
     std::string ToString() override;
     ConstantElement *AsConstant() override;
 
-    template<class T>
+    template <class T>
     T GetValue() const
     {
         return value_.GetValue<T>();

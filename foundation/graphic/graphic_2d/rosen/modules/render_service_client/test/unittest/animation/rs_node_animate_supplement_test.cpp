@@ -16,13 +16,13 @@
 #include "rs_animation_base_test.h"
 #include "rs_animation_test_utils.h"
 
+#include "animation/rs_animation_callback.h"
 #include "animation/rs_animation_timing_protocol.h"
 #include "animation/rs_curve_animation.h"
+#include "animation/rs_implicit_animation_param.h"
 #include "animation/rs_path_animation.h"
 #include "animation/rs_spring_animation.h"
 #include "animation/rs_transition.h"
-#include "animation/rs_implicit_animation_param.h"
-#include "animation/rs_animation_callback.h"
 #include "render/rs_path.h"
 
 using namespace testing;
@@ -31,8 +31,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSNodeAnimateTest : public RSAnimationBaseTest {
-};
+class RSNodeAnimateTest : public RSAnimationBaseTest {};
 
 class RSNodeMock : public RSNode {
 public:
@@ -93,9 +92,7 @@ HWTEST_F(RSNodeAnimateTest, RSNodeAnimateSupplementTest002, TestSize.Level1)
     RSAnimationTimingCurve curve;
     std::function<void()> callback = nullptr;
     RSNode::Animate(protocol, curve, callback);
-    callback = []() {
-        std::cout << "RSNodeAnimateTest RSNodeAnimateSupplementTest002 callback" << std::endl;
-    };
+    callback = []() { std::cout << "RSNodeAnimateTest RSNodeAnimateSupplementTest002 callback" << std::endl; };
     RSNode::Animate(protocol, curve, callback);
     GTEST_LOG_(INFO) << "RSNodeAnimateTest RSNodeAnimateSupplementTest002 end";
 }

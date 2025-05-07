@@ -29,8 +29,8 @@ namespace OHOS::Ace::V2 {
 void RosenRenderListItemGroup::PaintDivider(RenderContext& context)
 {
     const auto& layoutSize = GetLayoutSize();
-    auto *const renderContext = static_cast<RosenRenderContext*>(&context);
-    auto *canvas = renderContext->GetCanvas();
+    auto* const renderContext = static_cast<RosenRenderContext*>(&context);
+    auto* canvas = renderContext->GetCanvas();
     auto rsNode = renderContext->GetRSNode();
     if (!canvas || !rsNode) {
         LOGE("canvas is null");

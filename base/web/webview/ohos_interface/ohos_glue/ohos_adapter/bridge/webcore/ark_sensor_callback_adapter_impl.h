@@ -17,8 +17,8 @@
 #define ARK_SENSOR_CALLBACK_ADAPTER_IMPL_H
 #pragma once
 
-#include "sensor_adapter.h"
 #include "ohos_adapter/include/ark_sensor_adapter.h"
+#include "sensor_adapter.h"
 
 namespace OHOS::ArkWeb {
 
@@ -26,8 +26,7 @@ class ArkSensorCallbackAdapterImpl : public ArkSensorCallbackAdapter {
 public:
     ArkSensorCallbackAdapterImpl(std::shared_ptr<OHOS::NWeb::SensorCallbackAdapter>);
 
-    void UpdateOhosSensorData(double timestamp,
-        double value1, double value2, double value3, double value4) override;
+    void UpdateOhosSensorData(double timestamp, double value1, double value2, double value3, double value4) override;
 
 private:
     std::shared_ptr<OHOS::NWeb::SensorCallbackAdapter> real_;

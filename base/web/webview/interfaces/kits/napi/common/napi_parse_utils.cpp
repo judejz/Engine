@@ -15,9 +15,9 @@
 
 #include "napi_parse_utils.h"
 
+#include <regex>
 #include <sys/mman.h>
 #include <unistd.h>
-#include <regex>
 
 #include "nweb.h"
 #include "nweb_log.h"
@@ -39,7 +39,7 @@ bool ConvertToNapiHandlerOfString(napi_env env, std::shared_ptr<NWebMessage> src
 bool ConvertToNapiHandlerOfBinary(napi_env env, std::shared_ptr<NWebMessage> src, napi_value& dst)
 {
     std::vector<uint8_t> msgArr = src->GetBinary();
-    void *arrayData = nullptr;
+    void* arrayData = nullptr;
     napi_create_arraybuffer(env, msgArr.size(), &arrayData, &dst);
     if (arrayData == nullptr) {
         WVLOG_E("Create arraybuffer failed");
@@ -207,7 +207,7 @@ bool NapiParseUtils::ParseUint32(napi_env env, napi_value argv, uint32_t& outVal
     return true;
 }
 
-bool NapiParseUtils::ParseUint64(napi_env env, napi_value argv, uint64_t& outValue, bool *lossless)
+bool NapiParseUtils::ParseUint64(napi_env env, napi_value argv, uint64_t& outValue, bool* lossless)
 {
     napi_valuetype valueType = napi_undefined;
 
@@ -272,7 +272,7 @@ bool NapiParseUtils::ParseArrayBuffer(napi_env env, napi_value argv, std::string
         return false;
     }
 
-    char *arrBuf = nullptr;
+    char* arrBuf = nullptr;
     size_t byteLength = 0;
     napi_get_arraybuffer_info(env, argv, (void**)&arrBuf, &byteLength);
     if (!arrBuf) {
@@ -418,7 +418,7 @@ bool NapiParseUtils::ParseDouble(napi_env env, napi_value argv, double& outValue
     return true;
 }
 
-//static
+// static
 bool NapiParseUtils::ConvertNWebToNapiValue(napi_env env, std::shared_ptr<NWebMessage> src, napi_value& dst)
 {
     if (!src) {
@@ -449,13 +449,13 @@ bool NapiParseUtils::ConvertNWebToNapiValue(napi_env env, std::shared_ptr<NWebMe
     return it->second(env, src, dst);
 }
 
-bool IsFormatStringOfLength(const std::string &str)
+bool IsFormatStringOfLength(const std::string& str)
 {
     std::regex pattern("^\\d+(px|vp|%)?$");
     return std::regex_match(str, pattern);
 }
 
-bool IsNumberOfLength(const std::string &value)
+bool IsNumberOfLength(const std::string& value)
 {
     if (value.empty()) {
         return false;
@@ -463,7 +463,7 @@ bool IsNumberOfLength(const std::string &value)
     return std::all_of(value.begin(), value.end(), [](char i) { return isdigit(i); });
 }
 
-bool NapiParseUtils::ParseJsLengthStringToInt(const std::string &input, PixelUnit &type, int32_t &value)
+bool NapiParseUtils::ParseJsLengthStringToInt(const std::string& input, PixelUnit& type, int32_t& value)
 {
     if (input.empty()) {
         return false;
@@ -550,7 +550,7 @@ ErrCode NapiParseUtils::ConstructArrayBufFlowbuf(napi_env env, napi_value argv, 
         return NWebError::PARAM_CHECK_ERROR;
     }
 
-    char *arrBuf = nullptr;
+    char* arrBuf = nullptr;
     napi_get_arraybuffer_info(env, argv, (void**)&arrBuf, &scriptLength);
     if (!arrBuf) {
         WVLOG_E("Get arrayBuffer info failed");

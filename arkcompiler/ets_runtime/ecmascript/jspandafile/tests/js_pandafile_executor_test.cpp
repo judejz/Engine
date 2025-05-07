@@ -31,148 +31,143 @@ using namespace panda::pandasm;
 namespace panda::test {
 class JSPandaFileExecutorTest : public testing::Test {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-    }
+  static void SetUpTestCase() { GTEST_LOG_(INFO) << "SetUpTestCase"; }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
 
-    void SetUp() override
-    {
-        TestHelper::CreateEcmaVMWithScope(instance, thread, scope, false, false, false);
-    }
+  void SetUp() override {
+    TestHelper::CreateEcmaVMWithScope(instance, thread, scope, false, false,
+                                      false);
+  }
 
-    void TearDown() override
-    {
-        TestHelper::DestroyEcmaVMWithScope(instance, scope, false);
-    }
+  void TearDown() override {
+    TestHelper::DestroyEcmaVMWithScope(instance, scope, false);
+  }
 
-    EcmaVM *instance {nullptr};
-    EcmaHandleScope *scope {nullptr};
-    JSThread *thread {nullptr};
+  EcmaVM *instance{nullptr};
+  EcmaHandleScope *scope{nullptr};
+  JSThread *thread{nullptr};
 };
 
-HWTEST_F_L0(JSPandaFileExecutorTest, Execute)
-{
-    const char *fileName = "__JSPandaFileExecutorTest1.abc";
-    const char *data = R"(
+HWTEST_F_L0(JSPandaFileExecutorTest, Execute) {
+  const char *fileName = "__JSPandaFileExecutorTest1.abc";
+  const char *data = R"(
         .language ECMAScript
         .function any func_main_0(any a0, any a1, any a2) {
             ldai 1
             return
         }
     )";
-    JSPandaFileManager *pfManager = JSPandaFileManager::GetInstance();
-    Parser parser;
-    auto res = parser.Parse(data);
-    std::unique_ptr<const File> pfPtr = pandasm::AsmEmitter::Emit(res.Value());
-    std::shared_ptr<JSPandaFile> pf = pfManager->NewJSPandaFile(pfPtr.release(), CString(fileName));
-    const uint8_t *typeDesc = utf::CStringAsMutf8("L_GLOBAL;");
-    const File *file = pf->GetPandaFile();
-    File::EntityId classId = file->GetClassId(typeDesc);
-    ClassDataAccessor cda(*file, classId);
-    std::vector<File::EntityId> methodId {};
-    cda.EnumerateMethods([&](panda_file::MethodDataAccessor &mda) {
-        methodId.push_back(mda.GetMethodId());
-    });
-    pf->UpdateMainMethodIndex(methodId[0].GetOffset());
-    MethodLiteral *method = new MethodLiteral(methodId[0]);
-    method->Initialize(pf.get());
-    pf->SetMethodLiteralToMap(method);
-    pfManager->AddJSPandaFile(pf);
-    Expected<JSTaggedValue, bool> result =
-        JSPandaFileExecutor::Execute(thread, pf.get(), JSPandaFile::ENTRY_MAIN_FUNCTION);
-    EXPECT_TRUE(result);
+  JSPandaFileManager *pfManager = JSPandaFileManager::GetInstance();
+  Parser parser;
+  auto res = parser.Parse(data);
+  std::unique_ptr<const File> pfPtr = pandasm::AsmEmitter::Emit(res.Value());
+  std::shared_ptr<JSPandaFile> pf =
+      pfManager->NewJSPandaFile(pfPtr.release(), CString(fileName));
+  const uint8_t *typeDesc = utf::CStringAsMutf8("L_GLOBAL;");
+  const File *file = pf->GetPandaFile();
+  File::EntityId classId = file->GetClassId(typeDesc);
+  ClassDataAccessor cda(*file, classId);
+  std::vector<File::EntityId> methodId{};
+  cda.EnumerateMethods([&](panda_file::MethodDataAccessor &mda) {
+    methodId.push_back(mda.GetMethodId());
+  });
+  pf->UpdateMainMethodIndex(methodId[0].GetOffset());
+  MethodLiteral *method = new MethodLiteral(methodId[0]);
+  method->Initialize(pf.get());
+  pf->SetMethodLiteralToMap(method);
+  pfManager->AddJSPandaFile(pf);
+  Expected<JSTaggedValue, bool> result = JSPandaFileExecutor::Execute(
+      thread, pf.get(), JSPandaFile::ENTRY_MAIN_FUNCTION);
+  EXPECT_TRUE(result);
 
-    pfManager->RemoveJSPandaFile(pf.get());
+  pfManager->RemoveJSPandaFile(pf.get());
 }
 
-HWTEST_F_L0(JSPandaFileExecutorTest, ExecuteFromFile)
-{
-    const char *fileName = "__JSPandaFileExecutorTest2.abc";
-    const char *data = R"(
+HWTEST_F_L0(JSPandaFileExecutorTest, ExecuteFromFile) {
+  const char *fileName = "__JSPandaFileExecutorTest2.abc";
+  const char *data = R"(
         .language ECMAScript
         .function any func_main_0(any a0, any a1, any a2) {
             ldai 1
             return
         }
     )";
-    JSPandaFileManager *pfManager = JSPandaFileManager::GetInstance();
-    Parser parser;
-    auto res = parser.Parse(data);
-    std::unique_ptr<const File> pfPtr = pandasm::AsmEmitter::Emit(res.Value());
-    std::shared_ptr<JSPandaFile> pf = pfManager->NewJSPandaFile(pfPtr.release(), CString(fileName));
-    const uint8_t *typeDesc = utf::CStringAsMutf8("L_GLOBAL;");
-    const File *file = pf->GetPandaFile();
-    File::EntityId classId = file->GetClassId(typeDesc);
-    ClassDataAccessor cda(*file, classId);
-    std::vector<File::EntityId> methodId {};
-    cda.EnumerateMethods([&](panda_file::MethodDataAccessor &mda) {
-        methodId.push_back(mda.GetMethodId());
-    });
-    pf->UpdateMainMethodIndex(methodId[0].GetOffset());
-    MethodLiteral *method = new MethodLiteral(methodId[0]);
-    method->Initialize(pf.get());
-    pf->SetMethodLiteralToMap(method);
-    pfManager->AddJSPandaFile(pf);
-    Expected<JSTaggedValue, bool> result =
-        JSPandaFileExecutor::ExecuteFromAbcFile(thread, CString(fileName), JSPandaFile::ENTRY_MAIN_FUNCTION);
-    EXPECT_TRUE(result);
+  JSPandaFileManager *pfManager = JSPandaFileManager::GetInstance();
+  Parser parser;
+  auto res = parser.Parse(data);
+  std::unique_ptr<const File> pfPtr = pandasm::AsmEmitter::Emit(res.Value());
+  std::shared_ptr<JSPandaFile> pf =
+      pfManager->NewJSPandaFile(pfPtr.release(), CString(fileName));
+  const uint8_t *typeDesc = utf::CStringAsMutf8("L_GLOBAL;");
+  const File *file = pf->GetPandaFile();
+  File::EntityId classId = file->GetClassId(typeDesc);
+  ClassDataAccessor cda(*file, classId);
+  std::vector<File::EntityId> methodId{};
+  cda.EnumerateMethods([&](panda_file::MethodDataAccessor &mda) {
+    methodId.push_back(mda.GetMethodId());
+  });
+  pf->UpdateMainMethodIndex(methodId[0].GetOffset());
+  MethodLiteral *method = new MethodLiteral(methodId[0]);
+  method->Initialize(pf.get());
+  pf->SetMethodLiteralToMap(method);
+  pfManager->AddJSPandaFile(pf);
+  Expected<JSTaggedValue, bool> result =
+      JSPandaFileExecutor::ExecuteFromAbcFile(thread, CString(fileName),
+                                              JSPandaFile::ENTRY_MAIN_FUNCTION);
+  EXPECT_TRUE(result);
 
-    pfManager->RemoveJSPandaFile(pf.get());
-    std::shared_ptr<JSPandaFile> foundPf = pfManager->FindJSPandaFile(fileName);
-    EXPECT_TRUE(foundPf == nullptr);
+  pfManager->RemoveJSPandaFile(pf.get());
+  std::shared_ptr<JSPandaFile> foundPf = pfManager->FindJSPandaFile(fileName);
+  EXPECT_TRUE(foundPf == nullptr);
 }
 
-HWTEST_F_L0(JSPandaFileExecutorTest, ExecuteFromBuffer)
-{
-    const char *fileName = "__JSPandaFileExecutorTest3.abc";
-    const char *data = R"(
+HWTEST_F_L0(JSPandaFileExecutorTest, ExecuteFromBuffer) {
+  const char *fileName = "__JSPandaFileExecutorTest3.abc";
+  const char *data = R"(
         .language ECMAScript
         .function any func_main_0(any a0, any a1, any a2) {
             ldai 1
             return
         }
     )";
-    JSPandaFileManager *pfManager = JSPandaFileManager::GetInstance();
-    Parser parser;
-    auto res = parser.Parse(data);
-    std::unique_ptr<const File> pfPtr = pandasm::AsmEmitter::Emit(res.Value());
-    std::shared_ptr<JSPandaFile> pf = pfManager->NewJSPandaFile(pfPtr.release(), CString(fileName));
-    const uint8_t *typeDesc = utf::CStringAsMutf8("L_GLOBAL;");
-    const File *file = pf->GetPandaFile();
-    File::EntityId classId = file->GetClassId(typeDesc);
-    ClassDataAccessor cda(*file, classId);
-    std::vector<File::EntityId> methodId {};
-    cda.EnumerateMethods([&](panda_file::MethodDataAccessor &mda) {
-        methodId.push_back(mda.GetMethodId());
-    });
-    pf->UpdateMainMethodIndex(methodId[0].GetOffset());
-    MethodLiteral *method = new MethodLiteral(methodId[0]);
-    method->Initialize(pf.get());
-    pf->SetMethodLiteralToMap(method);
-    pfManager->AddJSPandaFile(pf);
-    Expected<JSTaggedValue, bool> result = JSPandaFileExecutor::ExecuteFromBuffer(
-        thread, (void *)data, sizeof(data), JSPandaFile::ENTRY_MAIN_FUNCTION, CString(fileName));
-    EXPECT_TRUE(result);
+  JSPandaFileManager *pfManager = JSPandaFileManager::GetInstance();
+  Parser parser;
+  auto res = parser.Parse(data);
+  std::unique_ptr<const File> pfPtr = pandasm::AsmEmitter::Emit(res.Value());
+  std::shared_ptr<JSPandaFile> pf =
+      pfManager->NewJSPandaFile(pfPtr.release(), CString(fileName));
+  const uint8_t *typeDesc = utf::CStringAsMutf8("L_GLOBAL;");
+  const File *file = pf->GetPandaFile();
+  File::EntityId classId = file->GetClassId(typeDesc);
+  ClassDataAccessor cda(*file, classId);
+  std::vector<File::EntityId> methodId{};
+  cda.EnumerateMethods([&](panda_file::MethodDataAccessor &mda) {
+    methodId.push_back(mda.GetMethodId());
+  });
+  pf->UpdateMainMethodIndex(methodId[0].GetOffset());
+  MethodLiteral *method = new MethodLiteral(methodId[0]);
+  method->Initialize(pf.get());
+  pf->SetMethodLiteralToMap(method);
+  pfManager->AddJSPandaFile(pf);
+  Expected<JSTaggedValue, bool> result = JSPandaFileExecutor::ExecuteFromBuffer(
+      thread, (void *)data, sizeof(data), JSPandaFile::ENTRY_MAIN_FUNCTION,
+      CString(fileName));
+  EXPECT_TRUE(result);
 
-    pfManager->RemoveJSPandaFile(pf.get());
-    std::shared_ptr<JSPandaFile> foundPf = pfManager->FindJSPandaFile(fileName);
-    EXPECT_TRUE(foundPf == nullptr);
+  pfManager->RemoveJSPandaFile(pf.get());
+  std::shared_ptr<JSPandaFile> foundPf = pfManager->FindJSPandaFile(fileName);
+  EXPECT_TRUE(foundPf == nullptr);
 }
 
-HWTEST_F_L0(JSPandaFileExecutorTest, ExecuteAbcFileWithSingletonPatternFlag)
-{
-    int result = JSPandaFileExecutor::ExecuteAbcFileWithSingletonPatternFlag(thread, "",
-        "entry", JSPandaFile::ENTRY_MAIN_FUNCTION, false);
-    EXPECT_EQ(result, JSPandaFileExecutor::ROUTE_URI_ERROR);
+HWTEST_F_L0(JSPandaFileExecutorTest, ExecuteAbcFileWithSingletonPatternFlag) {
+  int result = JSPandaFileExecutor::ExecuteAbcFileWithSingletonPatternFlag(
+      thread, "", "entry", JSPandaFile::ENTRY_MAIN_FUNCTION, false);
+  EXPECT_EQ(result, JSPandaFileExecutor::ROUTE_URI_ERROR);
 
-    int result1 = JSPandaFileExecutor::ExecuteAbcFileWithSingletonPatternFlag(thread, "com.application.example",
-        "entry", JSPandaFile::ENTRY_MAIN_FUNCTION, false);
-    EXPECT_EQ(result1, JSPandaFileExecutor::ROUTE_URI_ERROR);
+  int result1 = JSPandaFileExecutor::ExecuteAbcFileWithSingletonPatternFlag(
+      thread, "com.application.example", "entry",
+      JSPandaFile::ENTRY_MAIN_FUNCTION, false);
+  EXPECT_EQ(result1, JSPandaFileExecutor::ROUTE_URI_ERROR);
 }
-}  // namespace panda::test
+} // namespace panda::test

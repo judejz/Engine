@@ -16,20 +16,20 @@
 #ifndef PLUGINS_REQUEST_IOS_ADAPTER_H
 #define PLUGINS_REQUEST_IOS_ADAPTER_H
 
-#include <mutex>
 #include <memory>
-#include "i_task_manager_adp.h"
+#include <mutex>
+
 #include "i_task_adp.h"
+#include "i_task_manager_adp.h"
 
 namespace OHOS::Plugin::Request {
-class IosAdapter : public ITaskManagerAdp, public ITaskAdp,
-                   public std::enable_shared_from_this<IosAdapter> {
+class IosAdapter : public ITaskManagerAdp, public ITaskAdp, public std::enable_shared_from_this<IosAdapter> {
 public:
     virtual ~IosAdapter();
-    ITask *Create(const Config &config) override;
+    ITask* Create(const Config& config) override;
     int32_t Remove(int64_t taskId) override;
-    int32_t GetTaskInfo(int64_t taskId, const std::string &token, TaskInfo &info) override;
-    int32_t Search(const Filter &filter, std::vector<std::string> &taskIdList) override;
+    int32_t GetTaskInfo(int64_t taskId, const std::string& token, TaskInfo& info) override;
+    int32_t Search(const Filter& filter, std::vector<std::string>& taskIdList) override;
     int32_t Start(int64_t taskId) override;
     int32_t Pause(int64_t taskId) override;
     int32_t Resume(int64_t taskId) override;

@@ -65,7 +65,8 @@ class PasswordResponseArea : public TextInputResponseArea {
 
 public:
     PasswordResponseArea(const WeakPtr<Pattern>& hostPattern, bool isObscured)
-        : TextInputResponseArea(hostPattern), isObscured_(isObscured) {}
+        : TextInputResponseArea(hostPattern), isObscured_(isObscured)
+    {}
     ~PasswordResponseArea()
     {
         ClearArea();
@@ -133,7 +134,8 @@ class UnitResponseArea : public TextInputResponseArea {
 
 public:
     UnitResponseArea(const WeakPtr<Pattern>& hostPattern, const RefPtr<NG::UINode>& unitNode)
-        : TextInputResponseArea(hostPattern), unitNode_(std::move(unitNode)) {}
+        : TextInputResponseArea(hostPattern), unitNode_(std::move(unitNode))
+    {}
     ~UnitResponseArea()
     {
         ClearArea();

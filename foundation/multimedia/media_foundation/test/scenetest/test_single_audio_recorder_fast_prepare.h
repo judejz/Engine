@@ -24,306 +24,344 @@
 #else
 #include <direct.h>
 #endif
+#include "foundation/log.h"
+#include "foundation/osal/filesystem/file_system.h"
+#include "helper/test_player.hpp"
+#include "helper/test_recorder.hpp"
+#include "test_single_audio_recorder_fast.h"
+#include "testngpp/testngpp.hpp"
 #include <format.h>
 #include <fstream>
 #include <iostream>
 #include <math.h>
 #include <sstream>
 #include <thread>
-#include "helper/test_recorder.hpp"
-#include "helper/test_player.hpp"
-#include "testngpp/testngpp.hpp"
-#include "foundation/log.h"
-#include "foundation/osal/filesystem/file_system.h"
-#include "test_single_audio_recorder_fast.h"
 
 using namespace OHOS::Media::Test;
 
 // @fixture(tags=fast)
-FIXTURE(dataDrivenSingleAudioRecorderTestFastPreapre)
-{
-    int32_t fd;
-    bool CheckDurationMs(int64_t expectValue, int64_t actualValue)
-    {
-        MEDIA_LOG_I("expectValue : %d, actualValue : %d", expectValue, actualValue);
-        return true;
-    }
+FIXTURE(dataDrivenSingleAudioRecorderTestFastPreapre) {
+  int32_t fd;
+  bool CheckDurationMs(int64_t expectValue, int64_t actualValue) {
+    MEDIA_LOG_I("expectValue : %d, actualValue : %d", expectValue, actualValue);
+    return true;
+  }
 
-    // file name: 44100_2_02.pcm,  44100 - sample rate, 2 - channel count, 02 - file index
-    DATA_PROVIDER(pcmSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
+  // file name: 44100_2_02.pcm,  44100 - sample rate, 2 - channel count, 02 -
+  // file index
+  DATA_PROVIDER(
+      pcmSources, 4,
+      DATA_GROUP(AudioRecordSource(
+          std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
 
-    DATA_PROVIDER(pcmWrongChannelSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, -1, 320000)));
+  DATA_PROVIDER(
+      pcmWrongChannelSources, 4,
+      DATA_GROUP(AudioRecordSource(
+          std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, -1, 320000)));
 
-    DATA_PROVIDER(pcmWrongSampleRateSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), -1, 2, 320000)));
+  DATA_PROVIDER(
+      pcmWrongSampleRateSources, 4,
+      DATA_GROUP(AudioRecordSource(
+          std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), -1, 2, 320000)));
 
-    DATA_PROVIDER(pcmWrongBitRateSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, -1)));
+  DATA_PROVIDER(
+      pcmWrongBitRateSources, 4,
+      DATA_GROUP(AudioRecordSource(
+          std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, -1)));
 
-    // The recorder can create and prepare
-    // @test(data="pcmSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0100)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // The recorder can create and prepare
+  // @test(data="pcmSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0100) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, close(fd));
-    }
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, close(fd));
+  }
 
-    // The recorder start error prepare release
-    // @test(data="pcmSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0200)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // The recorder start error prepare release
+  // @test(data="pcmSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0200) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_NE(0, recorder->Start());
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Release());
-        ASSERT_EQ(0, close(fd));
-    }
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_NE(0, recorder->Start());
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Release());
+    ASSERT_EQ(0, close(fd));
+  }
 
-    // The recorder can prepare start pause prepare release
-    // @test(data="pcmSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0300)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // The recorder can prepare start pause prepare release
+  // @test(data="pcmSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0300) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Start());
-        ASSERT_EQ(0, recorder->Pause());
-        ASSERT_EQ(0, close(fd));
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_NE(0, recorder->Configure(recordSource));
-        ASSERT_NE(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Release());
-        ASSERT_EQ(0, close(fd));
-    }
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Start());
+    ASSERT_EQ(0, recorder->Pause());
+    ASSERT_EQ(0, close(fd));
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_NE(0, recorder->Configure(recordSource));
+    ASSERT_NE(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Release());
+    ASSERT_EQ(0, close(fd));
+  }
 
-    // The recorder can prepare, start, pause, resume, prepare error, release
-    // @test(data="pcmSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0400)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // The recorder can prepare, start, pause, resume, prepare error, release
+  // @test(data="pcmSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0400) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Start());
-        ASSERT_EQ(0, recorder->Pause());
-        ASSERT_EQ(0, recorder->Resume());
-        ASSERT_EQ(0, close(fd));
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Start());
+    ASSERT_EQ(0, recorder->Pause());
+    ASSERT_EQ(0, recorder->Resume());
+    ASSERT_EQ(0, close(fd));
 
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_NE(0, recorder->Configure(recordSource));
-        ASSERT_NE(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Release());
-        ASSERT_EQ(0, close(fd));
-    }
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_NE(0, recorder->Configure(recordSource));
+    ASSERT_NE(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Release());
+    ASSERT_EQ(0, close(fd));
+  }
 
-    // The recorder can prepare, start, stop, reset, prepare, release
-    // @test(data="pcmSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0500)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // The recorder can prepare, start, stop, reset, prepare, release
+  // @test(data="pcmSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0500) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
 
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Start());
-        ASSERT_EQ(0, recorder->Stop());
-        ASSERT_EQ(0, recorder->Reset());
-        ASSERT_EQ(0, close(fd));
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Start());
+    ASSERT_EQ(0, recorder->Stop());
+    ASSERT_EQ(0, recorder->Reset());
+    ASSERT_EQ(0, close(fd));
 
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Release());
-        ASSERT_EQ(0, close(fd));
-    }
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Release());
+    ASSERT_EQ(0, close(fd));
+  }
 
-    // The recorder can prepare, start, reset, prepare, release
-    // @test(data="pcmSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0600)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // The recorder can prepare, start, reset, prepare, release
+  // @test(data="pcmSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0600) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Start());
-        ASSERT_EQ(0, recorder->Reset());
-        ASSERT_EQ(0, close(fd));
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Start());
+    ASSERT_EQ(0, recorder->Reset());
+    ASSERT_EQ(0, close(fd));
 
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Release());
-        ASSERT_EQ(0, close(fd));
-    }
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Release());
+    ASSERT_EQ(0, close(fd));
+  }
 
-    // the recorder prepare start prepare stop prepare reset prepare release
-    // @test(data="pcmSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0800)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // the recorder prepare start prepare stop prepare reset prepare release
+  // @test(data="pcmSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0800) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Start());
-        ASSERT_EQ(0, close(fd));
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Start());
+    ASSERT_EQ(0, close(fd));
 
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_NE(0, recorder->Configure(recordSource));
-        ASSERT_NE(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Stop());
-        ASSERT_EQ(0, close(fd));
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_NE(0, recorder->Configure(recordSource));
+    ASSERT_NE(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Stop());
+    ASSERT_EQ(0, close(fd));
 
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Reset());
-        ASSERT_EQ(0, close(fd));
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Reset());
+    ASSERT_EQ(0, close(fd));
 
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Release());
-        ASSERT_EQ(0, close(fd));
-    }
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Release());
+    ASSERT_EQ(0, close(fd));
+  }
 
-    // The recorder prepare start prepare stop prepare reset prepare release
-    // @test(data="pcmSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0900)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // The recorder prepare start prepare stop prepare reset prepare release
+  // @test(data="pcmSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_0900) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_EQ(0, recorder->Prepare());
-        ASSERT_EQ(0, close(fd));
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_EQ(0, recorder->Prepare());
+    ASSERT_EQ(0, close(fd));
 
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_NE(0, recorder->Configure(recordSource));
-        ASSERT_NE(0, recorder->Prepare());
-        ASSERT_EQ(0, close(fd));
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_NE(0, recorder->Configure(recordSource));
+    ASSERT_NE(0, recorder->Prepare());
+    ASSERT_EQ(0, close(fd));
 
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_NE(0, recorder->Configure(recordSource));
-        ASSERT_NE(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Release());
-        ASSERT_EQ(0, close(fd));
-    }
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_NE(0, recorder->Configure(recordSource));
+    ASSERT_NE(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Release());
+    ASSERT_EQ(0, close(fd));
+  }
 
-    // The recorder prepare wrong channel
-    // @test(data="pcmWrongChannelSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_1000)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // The recorder prepare wrong channel
+  // @test(data="pcmWrongChannelSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_1000) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_NE(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Release());
-        ASSERT_EQ(0, close(fd));
-    }
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_NE(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Release());
+    ASSERT_EQ(0, close(fd));
+  }
 
-    // The recorder prepare wrong samplerate
-    // @test(data="pcmWrongSampleRateSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_1100)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // The recorder prepare wrong samplerate
+  // @test(data="pcmWrongSampleRateSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_1100) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_EQ(0, recorder->Configure(recordSource));
-        ASSERT_NE(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Release());
-        ASSERT_EQ(0, close(fd));
-    }
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_EQ(0, recorder->Configure(recordSource));
+    ASSERT_NE(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Release());
+    ASSERT_EQ(0, close(fd));
+  }
 
-    // The recorder prepare wrong bitrate
-    // @test(data="pcmWrongBitRateSources", tags=audio_record_fast)
-    PTEST((AudioRecordSource recordSource), SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_1200)
-    {
-        std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
-        std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
+  // The recorder prepare wrong bitrate
+  // @test(data="pcmWrongBitRateSources", tags=audio_record_fast)
+  PTEST((AudioRecordSource recordSource),
+        SUB_MEDIA_RECORDER_AudioRecorder_Prepare_API_1200) {
+    std::unique_ptr<TestRecorder> recorder =
+        TestRecorder::CreateAudioRecorder();
+    std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-        // Don't add O_APPEND, or else seek fail, can not write the file length.
-        fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
-        ASSERT_TRUE(fd >= 0);
-        recordSource.UseOutFd(fd);
-        ASSERT_NE(0, recorder->Configure(recordSource));
-        ASSERT_NE(0, recorder->Prepare());
-        ASSERT_EQ(0, recorder->Release());
-        ASSERT_EQ(0, close(fd));
-    }
+    // Don't add O_APPEND, or else seek fail, can not write the file length.
+    fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY,
+              0644); // 0644, permission
+    ASSERT_TRUE(fd >= 0);
+    recordSource.UseOutFd(fd);
+    ASSERT_NE(0, recorder->Configure(recordSource));
+    ASSERT_NE(0, recorder->Prepare());
+    ASSERT_EQ(0, recorder->Release());
+    ASSERT_EQ(0, close(fd));
+  }
 };
 
-#endif //HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_PREPARE_H
+#endif // HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_PREPARE_H

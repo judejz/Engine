@@ -18,19 +18,19 @@
 #include <thread>
 
 #include "dns_config_client.h"
-#include "net_handle.h"
-#include "net_conn_client.h"
 #include "dns_param_cache.h"
-#include "netsys_client.h"
 #include "init_socket.h"
+#include "net_conn_client.h"
+#include "net_handle.h"
+#include "netsys_client.h"
 #ifdef USE_SELINUX
 #include "selinux/selinux.h"
 #endif
 #include "singleton.h"
 #include <ipc_skeleton.h>
 
-#include "dns_resolv_listen.h"
 #include "dns_quality_diag.h"
+#include "dns_resolv_listen.h"
 #include "fwmark_client.h"
 
 namespace OHOS::nmd {
@@ -63,11 +63,11 @@ void DnsResolvListen::ProcGetConfigCommand(int clientSockFd, uint16_t netId, uin
 
     int status = -1;
     if (DnsParamCache::GetInstance().IsVpnOpen() && netId == 0) {
-        status = DnsParamCache::GetInstance().GetResolverConfig(static_cast<uint16_t>(netId), uid, servers,
-                                                                domains, baseTimeoutMsec, retryCount);
+        status = DnsParamCache::GetInstance().GetResolverConfig(static_cast<uint16_t>(netId), uid, servers, domains,
+                                                                baseTimeoutMsec, retryCount);
     } else {
-        status = DnsParamCache::GetInstance().GetResolverConfig(static_cast<uint16_t>(netId), servers,
-                                                                domains, baseTimeoutMsec, retryCount);
+        status = DnsParamCache::GetInstance().GetResolverConfig(static_cast<uint16_t>(netId), servers, domains,
+                                                                baseTimeoutMsec, retryCount);
     }
     DNS_CONFIG_PRINT("GetResolverConfig status: %{public}d", status);
     if (status < 0) {
@@ -149,8 +149,8 @@ void DnsResolvListen::ProcGetCacheCommand(int clientSockFd, uint16_t netId, uint
 
     AddrInfo addrInfo[MAX_RESULTS] = {};
     for (uint32_t i = 0; i < resNum; i++) {
-        if (memcpy_s(reinterpret_cast<char *>(&addrInfo[i]), sizeof(AddrInfo),
-                     reinterpret_cast<char *>(&cacheRes[i]), sizeof(AddrInfo)) != 0) {
+        if (memcpy_s(reinterpret_cast<char *>(&addrInfo[i]), sizeof(AddrInfo), reinterpret_cast<char *>(&cacheRes[i]),
+                     sizeof(AddrInfo)) != 0) {
             return;
         }
     }
@@ -242,7 +242,7 @@ void DnsResolvListen::ProcPostDnsResultCommand(int clientSockFd, uint16_t netId)
     if (!ProcPostDnsThreadResult(clientSockFd, uid, pid)) {
         return;
     }
-    
+
     int32_t res = ProcGetKeyForCache(clientSockFd, name);
     if (res < 0) {
         return;
@@ -284,8 +284,8 @@ void DnsResolvListen::ProcPostDnsResultCommand(int clientSockFd, uint16_t netId)
             close(clientSockFd);
             return;
         }
-        DnsQualityDiag::GetInstance().ReportDnsResult(netid, uid, pid, usedtime, name,
-                                                      ai_size, queryret, param, addrInfo);
+        DnsQualityDiag::GetInstance().ReportDnsResult(netid, uid, pid, usedtime, name, ai_size, queryret, param,
+                                                      addrInfo);
     } else {
         DnsQualityDiag::GetInstance().ReportDnsResult(netid, uid, pid, usedtime, name, 0, queryret, param, nullptr);
     }
@@ -331,8 +331,7 @@ void DnsResolvListen::ProcCommand(int clientSockFd)
     auto netId = info->netId;
     auto uid = info->uid;
 
-    NETNATIVE_LOG_D("netId = [%{public}u], uid = [%{public}u], command = [%{public}u]",
-                    netId, uid, info->command);
+    NETNATIVE_LOG_D("netId = [%{public}u], uid = [%{public}u], command = [%{public}u]", netId, uid, info->command);
 
     switch (info->command) {
         case GET_CONFIG:

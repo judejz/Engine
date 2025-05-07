@@ -14,10 +14,12 @@
  */
 
 #include <cstddef>
+
 #include "gtest/gtest.h"
 #include "skia_adapter/skia_region.h"
-#include "utils/region.h"
+
 #include "utils/rect.h"
+#include "utils/region.h"
 
 using namespace testing;
 using namespace testing::ext;

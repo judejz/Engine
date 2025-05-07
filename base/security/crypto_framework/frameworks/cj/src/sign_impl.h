@@ -16,22 +16,22 @@
 #ifndef SIGN_IMPL_H
 #define SIGN_IMPL_H
 
+#include "blob.h"
 #include "ffi_remote_data.h"
 #include "signature.h"
-#include "blob.h"
 
 namespace OHOS {
 namespace CryptoFramework {
 class SignImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(SignImpl, OHOS::FFI::FFIData)
+  DECL_TYPE(SignImpl, OHOS::FFI::FFIData)
 public:
-    explicit SignImpl(HcfSign *signObj);
-    ~SignImpl();
+  explicit SignImpl(HcfSign *signObj);
+  ~SignImpl();
 
 private:
-    HcfSign *signObj_ = nullptr;
+  HcfSign *signObj_ = nullptr;
 };
-}
-}
+} // namespace CryptoFramework
+} // namespace OHOS
 
 #endif // SIGN_IMPL_H

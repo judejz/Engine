@@ -24,26 +24,24 @@
 #include "result.h"
 
 namespace OHOS {
-    bool HcfKeyAgreementCreateFuzzTest(const uint8_t* data, size_t size)
-    {
-        if (data == nullptr || size == 0) {
-            return false;
-        }
-        HcfKeyAgreement *keyAgreement = nullptr;
-        std::string algoName(reinterpret_cast<const char *>(data), size);
-        int32_t res = HcfKeyAgreementCreate(algoName.c_str(), &keyAgreement);
-        if (res != HCF_SUCCESS) {
-            return false;
-        }
-        HcfObjDestroy(keyAgreement);
-        return true;
-    }
+bool HcfKeyAgreementCreateFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size == 0) {
+    return false;
+  }
+  HcfKeyAgreement *keyAgreement = nullptr;
+  std::string algoName(reinterpret_cast<const char *>(data), size);
+  int32_t res = HcfKeyAgreementCreate(algoName.c_str(), &keyAgreement);
+  if (res != HCF_SUCCESS) {
+    return false;
+  }
+  HcfObjDestroy(keyAgreement);
+  return true;
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::HcfKeyAgreementCreateFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::HcfKeyAgreementCreateFuzzTest(data, size);
+  return 0;
 }

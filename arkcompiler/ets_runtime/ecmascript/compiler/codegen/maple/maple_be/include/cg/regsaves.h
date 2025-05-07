@@ -16,48 +16,34 @@
 #ifndef MAPLEBE_INCLUDE_CG_REGSAVES_OPT_H
 #define MAPLEBE_INCLUDE_CG_REGSAVES_OPT_H
 
-#include "cgfunc.h"
 #include "cg_phase.h"
+#include "cgfunc.h"
 
 namespace maplebe {
 class RegSavesOpt {
 public:
-    RegSavesOpt(CGFunc &func, MemPool &pool) : cgFunc(&func), memPool(&pool), alloc(&pool) {}
+  RegSavesOpt(CGFunc &func, MemPool &pool)
+      : cgFunc(&func), memPool(&pool), alloc(&pool) {}
 
-    virtual ~RegSavesOpt() = default;
+  virtual ~RegSavesOpt() = default;
 
-    virtual void Run() {}
+  virtual void Run() {}
 
-    std::string PhaseName() const
-    {
-        return "regsavesopt";
-    }
+  std::string PhaseName() const { return "regsavesopt"; }
 
-    CGFunc *GetCGFunc() const
-    {
-        return cgFunc;
-    }
+  CGFunc *GetCGFunc() const { return cgFunc; }
 
-    MemPool *GetMemPool() const
-    {
-        return memPool;
-    }
+  MemPool *GetMemPool() const { return memPool; }
 
-    bool GetEnabledDebug() const
-    {
-        return enabledDebug;
-    }
+  bool GetEnabledDebug() const { return enabledDebug; }
 
-    void SetEnabledDebug(bool d)
-    {
-        enabledDebug = d;
-    }
+  void SetEnabledDebug(bool d) { enabledDebug = d; }
 
 protected:
-    CGFunc *cgFunc;
-    MemPool *memPool;
-    MapleAllocator alloc;
-    bool enabledDebug = false;
+  CGFunc *cgFunc;
+  MemPool *memPool;
+  MapleAllocator alloc;
+  bool enabledDebug = false;
 };
 
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(CgRegSavesOpt, maplebe::CGFunc)

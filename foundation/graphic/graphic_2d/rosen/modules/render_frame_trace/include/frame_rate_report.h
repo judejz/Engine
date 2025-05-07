@@ -16,8 +16,8 @@
 #ifndef OHOS_FRAME_RATE_REPORT_H
 #define OHOS_FRAME_RATE_REPORT_H
 
-#include <unordered_map>
 #include <cstdint>
+#include <unordered_map>
 
 namespace FRAME_TRACE {
 
@@ -38,6 +38,7 @@ public:
     }
     bool SendFrameRates(const std::unordered_map<int, uint32_t>& rates);
     void SendFrameRatesToRss(const std::unordered_map<int, uint32_t> rates);
+
 private:
     FrameRateReport() = default;
     static FrameRateReport* instance_;

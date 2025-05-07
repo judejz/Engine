@@ -187,8 +187,7 @@ void CreateTransformAnimation(const RefPtr<RenderTransform>& renderTransformNode
     }
 }
 
-void OpacityAnimationListener(
-    const WeakPtr<RenderDisplay>& weakRender, WeakPtr<DisplayComponent>& display, float value)
+void OpacityAnimationListener(const WeakPtr<RenderDisplay>& weakRender, WeakPtr<DisplayComponent>& display, float value)
 {
     auto opacity = static_cast<uint8_t>(Round(value * UINT8_MAX));
     if (value < 0.0f || value > 1.0f) {
@@ -199,7 +198,7 @@ void OpacityAnimationListener(
     if (renderDisplayNode) {
         renderDisplayNode->UpdateOpacity(opacity);
         if (displayComponent) {
-            displayComponent->SetOpacity((double) opacity / UINT8_MAX);
+            displayComponent->SetOpacity((double)opacity / UINT8_MAX);
         }
     }
 }
@@ -239,18 +238,19 @@ bool BindingTransformAnimationToController(RefPtr<Animator>& controller, TweenOp
 
 const LinearEnumMapNode<AnimationType,
     void (*)(const RefPtr<Animation<float>>&, WeakPtr<RenderTransform>&, TweenOption&)>
-    TweenElement::transformFloatAnimationAddMap_[] = {
-        { AnimationType::SCALE,
-            [](const RefPtr<Animation<float>>& scaleAnimation, WeakPtr<RenderTransform>& weakRender,
-                TweenOption& option) {
-                SetScaleProperties(scaleAnimation, option);
-                scaleAnimation->AddListener([weakRender, scaleAnimation](float value) {
-                    auto renderTransformNode = weakRender.Upgrade();
-                    if (renderTransformNode) {
-                        renderTransformNode->Scale(value);
-                    }
-                });
-            } },
+    TweenElement::transformFloatAnimationAddMap_[] = { { AnimationType::SCALE,
+                                                           [](const RefPtr<Animation<float>>& scaleAnimation,
+                                                               WeakPtr<RenderTransform>& weakRender,
+                                                               TweenOption& option) {
+                                                               SetScaleProperties(scaleAnimation, option);
+                                                               scaleAnimation->AddListener(
+                                                                   [weakRender, scaleAnimation](float value) {
+                                                                       auto renderTransformNode = weakRender.Upgrade();
+                                                                       if (renderTransformNode) {
+                                                                           renderTransformNode->Scale(value);
+                                                                       }
+                                                                   });
+                                                           } },
         { AnimationType::SCALE_X,
             [](const RefPtr<Animation<float>>& scaleXAnimation, WeakPtr<RenderTransform>& weakRender,
                 TweenOption& option) {
@@ -300,18 +300,16 @@ const LinearEnumMapNode<AnimationType,
                     }
                 });
             } },
-        { AnimationType::ROTATE_Y,
-            [](const RefPtr<Animation<float>>& rotateYAnimation, WeakPtr<RenderTransform>& weakRender,
-                TweenOption& option) {
-                SetRotateProperties(rotateYAnimation, option);
-                rotateYAnimation->AddListener([weakRender, rotateYAnimation](float value) {
-                    auto renderTransformNode = weakRender.Upgrade();
-                    if (renderTransformNode) {
-                        renderTransformNode->RotateY(value);
-                    }
-                });
-            } }
-    };
+        { AnimationType::ROTATE_Y, [](const RefPtr<Animation<float>>& rotateYAnimation,
+                                       WeakPtr<RenderTransform>& weakRender, TweenOption& option) {
+             SetRotateProperties(rotateYAnimation, option);
+             rotateYAnimation->AddListener([weakRender, rotateYAnimation](float value) {
+                 auto renderTransformNode = weakRender.Upgrade();
+                 if (renderTransformNode) {
+                     renderTransformNode->RotateY(value);
+                 }
+             });
+         } } };
 
 void TweenElement::Update()
 {
@@ -590,18 +588,18 @@ void TweenElement::CreateTranslateAnimation(const RefPtr<RenderTransform>& rende
     WeakPtr<RenderTransform> weakRender = renderTransformNode;
     static const LinearEnumMapNode<AnimationType,
         void (*)(const RefPtr<Animation<DimensionOffset>>&, WeakPtr<RenderTransform>&, TweenOption&)>
-        translateAnimationAddMap[] = {
-            { AnimationType::TRANSLATE,
-                [](const RefPtr<Animation<DimensionOffset>>& translateAnimation,
-                    WeakPtr<RenderTransform>& weakRender, TweenOption& option) {
-                    SetTranslateProperties(translateAnimation, option);
-                    translateAnimation->AddListener([weakRender](const DimensionOffset& value) {
-                        auto renderTransformNode = weakRender.Upgrade();
-                        if (renderTransformNode) {
-                            renderTransformNode->Translate(value.GetX(), value.GetY());
-                        }
-                    });
-                } },
+        translateAnimationAddMap[] = { { AnimationType::TRANSLATE,
+                                           [](const RefPtr<Animation<DimensionOffset>>& translateAnimation,
+                                               WeakPtr<RenderTransform>& weakRender, TweenOption& option) {
+                                               SetTranslateProperties(translateAnimation, option);
+                                               translateAnimation->AddListener(
+                                                   [weakRender](const DimensionOffset& value) {
+                                                       auto renderTransformNode = weakRender.Upgrade();
+                                                       if (renderTransformNode) {
+                                                           renderTransformNode->Translate(value.GetX(), value.GetY());
+                                                       }
+                                                   });
+                                           } },
             { AnimationType::TRANSLATE_X,
                 [](const RefPtr<Animation<DimensionOffset>>& translateXAnimation, WeakPtr<RenderTransform>& weakRender,
                     TweenOption& option) {
@@ -613,18 +611,16 @@ void TweenElement::CreateTranslateAnimation(const RefPtr<RenderTransform>& rende
                         }
                     });
                 } },
-            { AnimationType::TRANSLATE_Y,
-                [](const RefPtr<Animation<DimensionOffset>>& translateYAnimation, WeakPtr<RenderTransform>& weakRender,
-                    TweenOption& option) {
-                    SetTranslateProperties(translateYAnimation, option);
-                    translateYAnimation->AddListener([weakRender](const DimensionOffset& value) {
-                        auto renderTransformNode = weakRender.Upgrade();
-                        if (renderTransformNode) {
-                            renderTransformNode->Translate(0.0_px, value.GetY());
-                        }
-                    });
-                } }
-            };
+            { AnimationType::TRANSLATE_Y, [](const RefPtr<Animation<DimensionOffset>>& translateYAnimation,
+                                              WeakPtr<RenderTransform>& weakRender, TweenOption& option) {
+                 SetTranslateProperties(translateYAnimation, option);
+                 translateYAnimation->AddListener([weakRender](const DimensionOffset& value) {
+                     auto renderTransformNode = weakRender.Upgrade();
+                     if (renderTransformNode) {
+                         renderTransformNode->Translate(0.0_px, value.GetY());
+                     }
+                 });
+             } } };
     size_t mapSize = ArraySize(translateAnimationAddMap);
     auto iterTranslateAnimation = transformOffsetAnimations.find(AnimationType::TRANSLATE);
     if (iterTranslateAnimation != transformOffsetAnimations.end()) {
@@ -947,10 +943,8 @@ void TweenElement::AddPrepareListener(
     }
     controller->RemovePrepareListener(prepareId);
     prepareId =
-        controller->AddPrepareListener([weakTransform, weakContext = context_,
-                                           weakTween = AceType::WeakClaim(this),
-                                           needForceResetTransform =
-                                              controller->GetAllowRunningAsynchronously()]() {
+        controller->AddPrepareListener([weakTransform, weakContext = context_, weakTween = AceType::WeakClaim(this),
+                                           needForceResetTransform = controller->GetAllowRunningAsynchronously()]() {
             // reset transform matrix at the start of every frame.
             auto context = weakContext.Upgrade();
             auto tween = weakTween.Upgrade();

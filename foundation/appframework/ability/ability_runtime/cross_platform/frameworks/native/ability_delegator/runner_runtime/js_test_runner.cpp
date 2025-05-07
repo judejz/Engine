@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
+#include "runner_runtime/js_test_runner.h"
+
 #include "ability_delegator_registry.h"
 #include "hilog.h"
 #include "js_runtime_utils.h"
-#include "runner_runtime/js_test_runner.h"
 
 extern const char _binary_delegator_mgmt_abc_start[];
 #if !defined(IOS_PLATFORM)
@@ -27,9 +28,8 @@ extern const char* _binary_delegator_mgmt_abc_end;
 
 namespace OHOS {
 namespace RunnerRuntime {
-std::unique_ptr<TestRunner> JsTestRunner::Create(const std::unique_ptr<Runtime> &runtime,
-    const std::shared_ptr<AbilityDelegatorArgs> &args,
-    const std::shared_ptr<BundleInfo> &bundleInfo, bool isFaJsModel)
+std::unique_ptr<TestRunner> JsTestRunner::Create(const std::unique_ptr<Runtime>& runtime,
+    const std::shared_ptr<AbilityDelegatorArgs>& args, const std::shared_ptr<BundleInfo>& bundleInfo, bool isFaJsModel)
 {
     HILOG_INFO("JsTestRunner: Create enter");
     if (!runtime) {
@@ -42,8 +42,8 @@ std::unique_ptr<TestRunner> JsTestRunner::Create(const std::unique_ptr<Runtime> 
         return nullptr;
     }
 
-    auto pTestRunner = new (std::nothrow) JsTestRunner(static_cast<JsRuntime &>(*runtime), args, bundleInfo,
-        isFaJsModel);
+    auto pTestRunner =
+        new (std::nothrow) JsTestRunner(static_cast<JsRuntime&>(*runtime), args, bundleInfo, isFaJsModel);
     if (!pTestRunner) {
         HILOG_ERROR("AbilityDelegator:Failed to create test runner");
         return nullptr;
@@ -52,9 +52,8 @@ std::unique_ptr<TestRunner> JsTestRunner::Create(const std::unique_ptr<Runtime> 
     return std::unique_ptr<JsTestRunner>(pTestRunner);
 }
 
-JsTestRunner::JsTestRunner(
-    JsRuntime &jsRuntime, const std::shared_ptr<AbilityDelegatorArgs> &args,
-    const std::shared_ptr<BundleInfo> &bundleInfo, bool isFaJsModel)
+JsTestRunner::JsTestRunner(JsRuntime& jsRuntime, const std::shared_ptr<AbilityDelegatorArgs>& args,
+    const std::shared_ptr<BundleInfo>& bundleInfo, bool isFaJsModel)
     : jsRuntime_(jsRuntime), isFaJsModel_(isFaJsModel)
 {
     HILOG_INFO("AbilityDelegator:JsTestRunner enter");
@@ -75,9 +74,8 @@ JsTestRunner::JsTestRunner(
         }
     }
     bool isEsModule = compileMode == AppExecFwk::CompileMode::ES_MODULE;
-    auto abilityBuffer =
-        AbilityRuntime::Platform::StageAssetManager::GetInstance()->GetModuleAbilityBuffer(moduleName, testRunnerName,
-            modulePath, isEsModule);
+    auto abilityBuffer = AbilityRuntime::Platform::StageAssetManager::GetInstance()->GetModuleAbilityBuffer(
+        moduleName, testRunnerName, modulePath, isEsModule);
     HILOG_INFO("modulePath: %{public}s , testRunnerName: %{public}s, moduleName: %{public}s", modulePath.c_str(),
         testRunnerName.c_str(), moduleName.c_str());
     srcPath_ = modulePath;
@@ -101,7 +99,7 @@ JsTestRunner::JsTestRunner(
     } else {
         HILOG_INFO("AbilityDelegator is not isEsModule");
     }
-    
+
     moduleName.append("::").append("TestRunner");
     jsTestRunnerObj_ = jsRuntime_.LoadModule(moduleName, modulePath, abilityBuffer, srcEntrance, isEsModule);
 }
@@ -129,7 +127,7 @@ void JsTestRunner::Run()
     HILOG_INFO("Exit");
 }
 
-void JsTestRunner::CallObjectMethod(const char *name, napi_value const *argv, size_t argc)
+void JsTestRunner::CallObjectMethod(const char* name, napi_value const* argv, size_t argc)
 {
     HILOG_INFO("JsTestRunner::CallObjectMethod(%{public}s)", name);
     auto env = jsRuntime_.GetNapiEnv();
@@ -178,7 +176,7 @@ void JsTestRunner::CallObjectMethod(const char *name, napi_value const *argv, si
     napi_call_function(env, obj, methodOnCreate, argc, argv, nullptr);
 }
 
-void JsTestRunner::ReportFinished(const std::string &msg)
+void JsTestRunner::ReportFinished(const std::string& msg)
 {
     HILOG_INFO("Enter");
     auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
@@ -190,7 +188,7 @@ void JsTestRunner::ReportFinished(const std::string &msg)
     delegator->FinishUserTest(msg, -1);
 }
 
-void JsTestRunner::ReportStatus(const std::string &msg)
+void JsTestRunner::ReportStatus(const std::string& msg)
 {
     HILOG_INFO("Enter");
     auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
@@ -201,5 +199,5 @@ void JsTestRunner::ReportStatus(const std::string &msg)
 
     delegator->Print(msg);
 }
-}  // namespace RunnerRuntime
-}  // namespace OHOS
+} // namespace RunnerRuntime
+} // namespace OHOS

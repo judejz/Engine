@@ -20,11 +20,8 @@
 
 namespace maple {
 MAPLE_MODULE_PHASE_DECLARE_BEGIN(M2MKlassHierarchy)
-KlassHierarchy *GetResult()
-{
-    return kh;
-}
+KlassHierarchy *GetResult() { return kh; }
 KlassHierarchy *kh = nullptr;
 MAPLE_MODULE_PHASE_DECLARE_END
-}  // namespace maple
-#endif  // MPL2MPL_INCLUDE_CLASS_HIERARCHY_H
+} // namespace maple
+#endif // MPL2MPL_INCLUDE_CLASS_HIERARCHY_H

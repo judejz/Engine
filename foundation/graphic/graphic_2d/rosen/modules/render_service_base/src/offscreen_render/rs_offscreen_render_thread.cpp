@@ -14,6 +14,7 @@
  */
 
 #include "offscreen_render/rs_offscreen_render_thread.h"
+
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 #ifdef ROSEN_OHOS
@@ -112,4 +113,4 @@ void RSOffscreenRenderThread::CleanGrResource()
     });
 }
 #endif
-}
+} // namespace OHOS::Rosen

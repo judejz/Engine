@@ -21,8 +21,8 @@
 namespace OHOS {
 class Uri {
 public:
-    explicit Uri(const std::string& uriString);
-    ~Uri();
+  explicit Uri(const std::string &uriString);
+  ~Uri();
 };
 } // namespace OHOS
 #endif // UTILS_NATIVE_INCLUDE_URI_H_

@@ -15,30 +15,31 @@
 
 #include "tsUndefinedKeyword.h"
 
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void TSUndefinedKeyword::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
+void TSUndefinedKeyword::Iterate(
+    [[maybe_unused]] const NodeTraverser &cb) const {}
 
-void TSUndefinedKeyword::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSUndefinedKeyword"}});
+void TSUndefinedKeyword::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSUndefinedKeyword"}});
 }
 
-void TSUndefinedKeyword::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSUndefinedKeyword::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSUndefinedKeyword::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSUndefinedKeyword::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *TSUndefinedKeyword::GetType(checker::Checker *checker) const
-{
-    return checker->GlobalUndefinedType();
+checker::Type *TSUndefinedKeyword::GetType(checker::Checker *checker) const {
+  return checker->GlobalUndefinedType();
 }
 
-void TSUndefinedKeyword::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void TSUndefinedKeyword::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                                    [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

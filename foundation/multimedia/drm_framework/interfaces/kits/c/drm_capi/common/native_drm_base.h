@@ -34,9 +34,9 @@
 #ifndef NATIVE_DRM_BASE_H
 #define NATIVE_DRM_BASE_H
 
+#include <refbase.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <refbase.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -48,8 +48,8 @@ extern "C" {
  * @version 1.0
  */
 struct MediaKeySystem : public OHOS::RefBase {
-    MediaKeySystem() = default;
-    virtual ~MediaKeySystem() = default;
+  MediaKeySystem() = default;
+  virtual ~MediaKeySystem() = default;
 };
 
 /**
@@ -59,8 +59,8 @@ struct MediaKeySystem : public OHOS::RefBase {
  * @version 1.0
  */
 struct MediaKeySession : public OHOS::RefBase {
-    MediaKeySession() = default;
-    virtual ~MediaKeySession() = default;
+  MediaKeySession() = default;
+  virtual ~MediaKeySession() = default;
 };
 
 #ifdef __cplusplus

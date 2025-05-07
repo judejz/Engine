@@ -30,25 +30,25 @@ void SelectModelImpl::Create(const std::vector<SelectParam>& params)
 
     auto tipText = AceType::MakeRefPtr<TextComponent>("");
     selectComponent->SetTipText(tipText);
-            
+
     for (size_t i = 0; i < params.size(); i++) {
         auto optionTheme = JSViewAbstract::GetTheme<SelectTheme>();
-            if (!optionTheme) {
-                LOGE("JSSelect: Get option theme is null.");
-                continue;
-            }
-            auto optionComponent = AceType::MakeRefPtr<OHOS::Ace::OptionComponent>(optionTheme);
-            auto textComponent = AceType::MakeRefPtr<OHOS::Ace::TextComponent>(params[i].text);
-            if (!params[i].icon.empty()) {
-                optionComponent->SetIcon(AceType::MakeRefPtr<OHOS::Ace::ImageComponent>(params[i].icon));
-            }
-            optionComponent->SetTheme(optionTheme);
-            optionComponent->SetText(textComponent);
-            optionComponent->SetTextStyle(optionTheme->GetTitleStyle());
-            optionComponent->SetSelectedTextStyle(optionTheme->GetTitleStyle());
-            optionComponent->SetSelectedBackgroundColor(optionTheme->GetSelectedColor());
-            optionComponent->SetValue(params[i].text);
-            selectComponent->AppendSelectOption(optionComponent);
+        if (!optionTheme) {
+            LOGE("JSSelect: Get option theme is null.");
+            continue;
+        }
+        auto optionComponent = AceType::MakeRefPtr<OHOS::Ace::OptionComponent>(optionTheme);
+        auto textComponent = AceType::MakeRefPtr<OHOS::Ace::TextComponent>(params[i].text);
+        if (!params[i].icon.empty()) {
+            optionComponent->SetIcon(AceType::MakeRefPtr<OHOS::Ace::ImageComponent>(params[i].icon));
+        }
+        optionComponent->SetTheme(optionTheme);
+        optionComponent->SetText(textComponent);
+        optionComponent->SetTextStyle(optionTheme->GetTitleStyle());
+        optionComponent->SetSelectedTextStyle(optionTheme->GetTitleStyle());
+        optionComponent->SetSelectedBackgroundColor(optionTheme->GetSelectedColor());
+        optionComponent->SetValue(params[i].text);
+        selectComponent->AppendSelectOption(optionComponent);
     }
     ViewStackProcessor::GetInstance()->ClaimElementId(selectComponent);
     ViewStackProcessor::GetInstance()->Push(selectComponent);
@@ -71,7 +71,7 @@ void SelectModelImpl::SetSelected(int32_t idx)
     auto optionComponent = selectComponent->GetSelectOption(idx);
     CHECK_NULL_VOID(optionComponent);
     optionComponent->SetSelected(true);
-   
+
     auto optionText = optionComponent->GetText();
     CHECK_NULL_VOID(optionText);
     if (!selectComponent->HasSetTipText()) {

@@ -15,132 +15,132 @@
 
 #include "ecmascript/jobs/hitrace_scope.h"
 
+#include "ecmascript/dfx/stackinfo/js_stackinfo.h"
 #include "ecmascript/jobs/pending_job.h"
 #include "hitrace/trace.h"
-#include "ecmascript/dfx/stackinfo/js_stackinfo.h"
 
 namespace panda::ecmascript::job {
-EnqueueJobScope::EnqueueJobScope(const JSHandle<PendingJob> &pendingJob, QueueType queueType)
-{
-    HiTraceId id = HiTraceChain::GetId();
-    if (id.IsValid() && id.IsFlagEnabled(HITRACE_FLAG_INCLUDE_ASYNC)) {
-        HiTraceId childId = HiTraceChain::CreateSpan();
+EnqueueJobScope::EnqueueJobScope(const JSHandle<PendingJob> &pendingJob,
+                                 QueueType queueType) {
+  HiTraceId id = HiTraceChain::GetId();
+  if (id.IsValid() && id.IsFlagEnabled(HITRACE_FLAG_INCLUDE_ASYNC)) {
+    HiTraceId childId = HiTraceChain::CreateSpan();
 
-        pendingJob->SetChainId(childId.GetChainId());
-        pendingJob->SetSpanId(childId.GetSpanId());
-        pendingJob->SetParentSpanId(childId.GetParentSpanId());
-        pendingJob->SetFlags(childId.GetFlags());
+    pendingJob->SetChainId(childId.GetChainId());
+    pendingJob->SetSpanId(childId.GetSpanId());
+    pendingJob->SetParentSpanId(childId.GetParentSpanId());
+    pendingJob->SetFlags(childId.GetFlags());
 
-        if (id.IsFlagEnabled(HITRACE_FLAG_TP_INFO)) {
-            if (queueType == QueueType::QUEUE_PROMISE) {
-                HiTraceChain::Tracepoint(HITRACE_CM_THREAD, HITRACE_TP_CS,
-                    childId, "Queue type:%s", "Promise queue");
-            } else if (queueType == QueueType::QUEUE_SCRIPT) {
-                HiTraceChain::Tracepoint(HITRACE_CM_THREAD, HITRACE_TP_CS,
-                    childId, "Queue type:%s", "Script queue");
-            } else {
-                HiTraceChain::Tracepoint(HITRACE_CM_THREAD, HITRACE_TP_CS,
-                    childId, "Queue type:%s", "Other queue");
-            }
-        }
+    if (id.IsFlagEnabled(HITRACE_FLAG_TP_INFO)) {
+      if (queueType == QueueType::QUEUE_PROMISE) {
+        HiTraceChain::Tracepoint(HITRACE_CM_THREAD, HITRACE_TP_CS, childId,
+                                 "Queue type:%s", "Promise queue");
+      } else if (queueType == QueueType::QUEUE_SCRIPT) {
+        HiTraceChain::Tracepoint(HITRACE_CM_THREAD, HITRACE_TP_CS, childId,
+                                 "Queue type:%s", "Script queue");
+      } else {
+        HiTraceChain::Tracepoint(HITRACE_CM_THREAD, HITRACE_TP_CS, childId,
+                                 "Queue type:%s", "Other queue");
+      }
     }
+  }
 }
 
-EnqueueJobScope::~EnqueueJobScope()
-{
-}
+EnqueueJobScope::~EnqueueJobScope() {}
 
-ExecuteJobScope::ExecuteJobScope(const JSHandle<PendingJob> &pendingJob)
-{
-    saveId_ = HiTraceChain::GetId();
-    if (saveId_.IsValid()) {
-        HiTraceChain::ClearId();
-    }
-    if (pendingJob->GetChainId() != 0) {
-        hitraceId_.SetChainId(pendingJob->GetChainId());
-        hitraceId_.SetSpanId(pendingJob->GetSpanId());
-        hitraceId_.SetParentSpanId(pendingJob->GetParentSpanId());
-        hitraceId_.SetFlags(pendingJob->GetFlags());
+ExecuteJobScope::ExecuteJobScope(const JSHandle<PendingJob> &pendingJob) {
+  saveId_ = HiTraceChain::GetId();
+  if (saveId_.IsValid()) {
+    HiTraceChain::ClearId();
+  }
+  if (pendingJob->GetChainId() != 0) {
+    hitraceId_.SetChainId(pendingJob->GetChainId());
+    hitraceId_.SetSpanId(pendingJob->GetSpanId());
+    hitraceId_.SetParentSpanId(pendingJob->GetParentSpanId());
+    hitraceId_.SetFlags(pendingJob->GetFlags());
 
-        if (hitraceId_.IsValid()) {
-            HiTraceChain::SetId(hitraceId_);
-            if (hitraceId_.IsFlagEnabled(HITRACE_FLAG_TP_INFO)) {
-                HiTraceChain::Tracepoint(HITRACE_CM_THREAD, HITRACE_TP_SR,
-                    hitraceId_, "Before %s pending job execute", "Promise");
-            }
-        }
-    }
-}
-
-ExecuteJobScope::~ExecuteJobScope()
-{
     if (hitraceId_.IsValid()) {
-        if (hitraceId_.IsFlagEnabled(HITRACE_FLAG_TP_INFO)) {
-            HiTraceChain::Tracepoint(HITRACE_CM_THREAD, HITRACE_TP_SS,
-                hitraceId_, "After %s pending job execute", "Promise");
-        }
-        HiTraceChain::ClearId();
+      HiTraceChain::SetId(hitraceId_);
+      if (hitraceId_.IsFlagEnabled(HITRACE_FLAG_TP_INFO)) {
+        HiTraceChain::Tracepoint(HITRACE_CM_THREAD, HITRACE_TP_SR, hitraceId_,
+                                 "Before %s pending job execute", "Promise");
+      }
     }
-    if (saveId_.IsValid()) {
-        HiTraceChain::SetId(saveId_);
-    }
+  }
 }
 
-EnqueueJobTrace::EnqueueJobTrace(JSThread *thread, const JSHandle<PendingJob> &pendingJob)
-{
-    isMicroJobTraceEnable_ = thread->GetEcmaVM()->GetJSOptions().EnableMicroJobTrace();
-    if (!isMicroJobTraceEnable_) {
-        return;
+ExecuteJobScope::~ExecuteJobScope() {
+  if (hitraceId_.IsValid()) {
+    if (hitraceId_.IsFlagEnabled(HITRACE_FLAG_TP_INFO)) {
+      HiTraceChain::Tracepoint(HITRACE_CM_THREAD, HITRACE_TP_SS, hitraceId_,
+                               "After %s pending job execute", "Promise");
     }
+    HiTraceChain::ClearId();
+  }
+  if (saveId_.IsValid()) {
+    HiTraceChain::SetId(saveId_);
+  }
+}
 
-    uint64_t jobId = thread->GetJobId();
-    pendingJob->SetJobId(jobId);
-    std::string strTrace = "MicroJobQueue::EnqueueJob: jobId: " + std::to_string(jobId);
-    strTrace += ", threadId: " + std::to_string(thread->GetThreadId());
+EnqueueJobTrace::EnqueueJobTrace(JSThread *thread,
+                                 const JSHandle<PendingJob> &pendingJob) {
+  isMicroJobTraceEnable_ =
+      thread->GetEcmaVM()->GetJSOptions().EnableMicroJobTrace();
+  if (!isMicroJobTraceEnable_) {
+    return;
+  }
 
-    std::vector<JsFrameInfo> jsStackInfo = JsStackInfo::BuildJsStackInfo(thread, true);
-    if (jsStackInfo.empty()) {
-        ECMA_BYTRACE_START_TRACE(HITRACE_TAG_ARK, strTrace);
-        return;
-    }
+  uint64_t jobId = thread->GetJobId();
+  pendingJob->SetJobId(jobId);
+  std::string strTrace =
+      "MicroJobQueue::EnqueueJob: jobId: " + std::to_string(jobId);
+  strTrace += ", threadId: " + std::to_string(thread->GetThreadId());
 
-    JsFrameInfo jsFrameInfo = jsStackInfo.front();
-    size_t pos = jsFrameInfo.pos.find(':', 0);
-    if (pos != CString::npos) {
-        int lineNumber = std::stoi(jsFrameInfo.pos.substr(0, pos));
-        int columnNumber = std::stoi(jsFrameInfo.pos.substr(pos + 1));
-        auto sourceMapcb = thread->GetEcmaVM()->GetSourceMapTranslateCallback();
-        if (sourceMapcb != nullptr && !jsFrameInfo.fileName.empty()) {
-            sourceMapcb(jsFrameInfo.fileName, lineNumber, columnNumber);
-        }
-    }
-
-    strTrace += ", funcName: " + jsFrameInfo.functionName + ", url: " + jsFrameInfo.fileName + ":" + jsFrameInfo.pos;
+  std::vector<JsFrameInfo> jsStackInfo =
+      JsStackInfo::BuildJsStackInfo(thread, true);
+  if (jsStackInfo.empty()) {
     ECMA_BYTRACE_START_TRACE(HITRACE_TAG_ARK, strTrace);
+    return;
+  }
+
+  JsFrameInfo jsFrameInfo = jsStackInfo.front();
+  size_t pos = jsFrameInfo.pos.find(':', 0);
+  if (pos != CString::npos) {
+    int lineNumber = std::stoi(jsFrameInfo.pos.substr(0, pos));
+    int columnNumber = std::stoi(jsFrameInfo.pos.substr(pos + 1));
+    auto sourceMapcb = thread->GetEcmaVM()->GetSourceMapTranslateCallback();
+    if (sourceMapcb != nullptr && !jsFrameInfo.fileName.empty()) {
+      sourceMapcb(jsFrameInfo.fileName, lineNumber, columnNumber);
+    }
+  }
+
+  strTrace += ", funcName: " + jsFrameInfo.functionName +
+              ", url: " + jsFrameInfo.fileName + ":" + jsFrameInfo.pos;
+  ECMA_BYTRACE_START_TRACE(HITRACE_TAG_ARK, strTrace);
 }
 
-EnqueueJobTrace::~EnqueueJobTrace()
-{
-    if (isMicroJobTraceEnable_) {
-        ECMA_BYTRACE_FINISH_TRACE(HITRACE_TAG_ARK);
-    }
+EnqueueJobTrace::~EnqueueJobTrace() {
+  if (isMicroJobTraceEnable_) {
+    ECMA_BYTRACE_FINISH_TRACE(HITRACE_TAG_ARK);
+  }
 }
 
-ExecuteJobTrace::ExecuteJobTrace(JSThread *thread, const JSHandle<PendingJob> &pendingJob)
-{
-    isMicroJobTraceEnable_ = thread->GetEcmaVM()->GetJSOptions().EnableMicroJobTrace();
-    if (isMicroJobTraceEnable_) {
-        uint64_t jobId = pendingJob->GetJobId();
-        std::string strTrace = "PendingJob::ExecutePendingJob: jobId: " + std::to_string(jobId);
-        strTrace += ", threadId: " + std::to_string(thread->GetThreadId());
-        ECMA_BYTRACE_START_TRACE(HITRACE_TAG_ARK, strTrace);
-    }
+ExecuteJobTrace::ExecuteJobTrace(JSThread *thread,
+                                 const JSHandle<PendingJob> &pendingJob) {
+  isMicroJobTraceEnable_ =
+      thread->GetEcmaVM()->GetJSOptions().EnableMicroJobTrace();
+  if (isMicroJobTraceEnable_) {
+    uint64_t jobId = pendingJob->GetJobId();
+    std::string strTrace =
+        "PendingJob::ExecutePendingJob: jobId: " + std::to_string(jobId);
+    strTrace += ", threadId: " + std::to_string(thread->GetThreadId());
+    ECMA_BYTRACE_START_TRACE(HITRACE_TAG_ARK, strTrace);
+  }
 }
 
-ExecuteJobTrace::~ExecuteJobTrace()
-{
-    if (isMicroJobTraceEnable_) {
-        ECMA_BYTRACE_FINISH_TRACE(HITRACE_TAG_ARK);
-    }
+ExecuteJobTrace::~ExecuteJobTrace() {
+  if (isMicroJobTraceEnable_) {
+    ECMA_BYTRACE_FINISH_TRACE(HITRACE_TAG_ARK);
+  }
 }
-}  // namespace panda::ecmascript::job
+} // namespace panda::ecmascript::job

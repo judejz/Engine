@@ -32,16 +32,10 @@ bool CameraRotationInfoAdapterImpl::GetIsFlipY()
     return false;
 }
 
-void CameraRotationInfoAdapterImpl::SetRotation(int32_t rotation)
-{
-}
+void CameraRotationInfoAdapterImpl::SetRotation(int32_t rotation) {}
 
-void CameraRotationInfoAdapterImpl::SetIsFlipX(bool value)
-{
-}
+void CameraRotationInfoAdapterImpl::SetIsFlipX(bool value) {}
 
-void CameraRotationInfoAdapterImpl::SetIsFlipY(bool value)
-{
-}
+void CameraRotationInfoAdapterImpl::SetIsFlipY(bool value) {}
 
 } // namespace OHOS::NWeb

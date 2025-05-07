@@ -159,8 +159,10 @@ public:
 
     std::string ToString() const
     {
-        std::string result = std::string("duration:").append(std::to_string(duration_))
-            .append(", curve:").append(curve_ ? curve_->ToString() : "");
+        std::string result = std::string("duration:")
+                                 .append(std::to_string(duration_))
+                                 .append(", curve:")
+                                 .append(curve_ ? curve_->ToString() : "");
         if (iteration_ != 1) {
             result.append(", iteration:").append(std::to_string(iteration_));
         }

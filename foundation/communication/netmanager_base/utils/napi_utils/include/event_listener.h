@@ -16,8 +16,8 @@
 #ifndef COMMUNICATIONNETMANAGER_BASE_EVENT_LISTENER_H
 #define COMMUNICATIONNETMANAGER_BASE_EVENT_LISTENER_H
 
-#include <iosfwd>
 #include <cstddef>
+#include <iosfwd>
 #include <string>
 
 #include <napi/native_api.h>

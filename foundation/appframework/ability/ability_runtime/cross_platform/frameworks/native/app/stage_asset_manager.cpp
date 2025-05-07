@@ -103,8 +103,7 @@ void StageAssetManager::CopyNativeLibToAppDataModuleDir(const std::string& bundl
     StageAssetProvider::GetInstance()->CopyNativeLibToAppDataModuleDir(bundleName);
 }
 
-void StageAssetManager::SetNativeLibPaths(
-    const std::string& bundleName, const std::vector<std::string>& moduleNames)
+void StageAssetManager::SetNativeLibPaths(const std::string& bundleName, const std::vector<std::string>& moduleNames)
 {
     StageAssetProvider::GetInstance()->SetNativeLibPaths(bundleName, moduleNames);
 }
@@ -131,7 +130,7 @@ std::vector<uint8_t> StageAssetManager::GetBufferByAppDataPath(const std::string
     return StageAssetProvider::GetInstance()->GetBufferByAppDataPath(fileFullPath);
 }
 
-std::vector<uint8_t> StageAssetManager::GetAotBuffer(const std::string &fileName)
+std::vector<uint8_t> StageAssetManager::GetAotBuffer(const std::string& fileName)
 {
     return StageAssetProvider::GetInstance()->GetAotBuffer(fileName);
 }

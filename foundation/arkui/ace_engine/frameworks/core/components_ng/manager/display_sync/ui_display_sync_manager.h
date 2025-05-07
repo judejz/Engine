@@ -16,17 +16,18 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_UI_DISPLAY_SYNC_MANAGER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_UI_DISPLAY_SYNC_MANAGER_H
 
-#include <unordered_map>
 #include <mutex>
 #include <queue>
+#include <unordered_map>
 
-#include "base/memory/ace_type.h"
-#include "base/utils/utils.h"
-#include "base/log/log.h"
-#include "base/utils/base_id.h"
-#include "base/log/ace_trace.h"
-#include "base/utils/system_properties.h"
 #include "ui_display_sync.h"
+
+#include "base/log/ace_trace.h"
+#include "base/log/log.h"
+#include "base/memory/ace_type.h"
+#include "base/utils/base_id.h"
+#include "base/utils/system_properties.h"
+#include "base/utils/utils.h"
 
 namespace OHOS::Ace {
 using IdType = uint64_t;
@@ -68,7 +69,7 @@ private:
     static const std::vector<int32_t> REFRESH_RATE_LIST;
     static constexpr int32_t ERROR_DELTA = 3;
     static constexpr float SECOND_IN_NANO = 1000000000.0f;
-    
+
     int32_t sourceVsyncRate_ = 0;
     int64_t vsyncPeriod_ = 0;
     int32_t refreshRateMode_ = 0;

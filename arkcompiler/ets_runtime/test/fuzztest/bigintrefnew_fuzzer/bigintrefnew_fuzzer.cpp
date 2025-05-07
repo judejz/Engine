@@ -17,33 +17,30 @@
 #include "ecmascript/base/string_helper.h"
 #include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/log_wrapper.h"
-#include "ecmascript/base/string_helper.h"
 #include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void BigIntRefNewFuzzTest([[maybe_unused]] const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "Parameter out of range.";
-        return;
-    }
-    uint64_t maxUint64 = std::numeric_limits<uint64_t>::max();
-    Local<BigIntRef> maxBigintUint64 = BigIntRef::New(vm, maxUint64);
-    maxBigintUint64->Undefined(vm);
-    JSNApi::DestroyJSVM(vm);
+void BigIntRefNewFuzzTest([[maybe_unused]] const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "Parameter out of range.";
+    return;
+  }
+  uint64_t maxUint64 = std::numeric_limits<uint64_t>::max();
+  Local<BigIntRef> maxBigintUint64 = BigIntRef::New(vm, maxUint64);
+  maxBigintUint64->Undefined(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BigIntRefNewFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BigIntRefNewFuzzTest(data, size);
+  return 0;
 }

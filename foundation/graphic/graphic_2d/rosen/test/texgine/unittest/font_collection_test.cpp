@@ -36,7 +36,6 @@ struct MockVars {
     std::shared_ptr<TextEngine::FontCollection> fontCollection;
 } g_fcMockVars;
 
-
 std::shared_ptr<TexgineTypeface> VariantFontStyleSet::MatchStyle(std::shared_ptr<TexgineFontStyle> pattern)
 {
     return g_fcMockVars.styleRetvalTypeface;
@@ -62,8 +61,7 @@ void InitFcMockVars(MockVars vars)
     g_fcMockVars.fontCollection = std::make_shared<FontCollection>(std::move(g_fcMockVars.fontStyleSets));
 }
 
-class FontCollectionTest : public testing::Test {
-};
+class FontCollectionTest : public testing::Test {};
 
 /**
  * @tc.name: FontCollection
@@ -101,7 +99,7 @@ HWTEST_F(FontCollectionTest, GetTypefaceForChar1, TestSize.Level1)
  */
 HWTEST_F(FontCollectionTest, GetTypefaceForChar2, TestSize.Level1)
 {
-    InitFcMockVars({.fontMgr = nullptr});
+    InitFcMockVars({ .fontMgr = nullptr });
     FontStyles style;
     EXPECT_NE(g_fcMockVars.fontCollection->GetTypefaceForChar('a', style, "zh_CN", ""), nullptr);
     EXPECT_EQ(g_fcMockVars.catchedSize, -1);
@@ -115,7 +113,7 @@ HWTEST_F(FontCollectionTest, GetTypefaceForChar2, TestSize.Level1)
  */
 HWTEST_F(FontCollectionTest, GetTypefaceForChar3, TestSize.Level1)
 {
-    InitFcMockVars({.SCRetvalTypeface = nullptr});
+    InitFcMockVars({ .SCRetvalTypeface = nullptr });
     FontStyles style;
     EXPECT_NE(g_fcMockVars.fontCollection->GetTypefaceForChar('a', style, "", "zh_CN"), nullptr);
     EXPECT_NE(g_fcMockVars.catchedSize, 0);
@@ -149,7 +147,7 @@ HWTEST_F(FontCollectionTest, GetTypefaceForChar4, TestSize.Level1)
  */
 HWTEST_F(FontCollectionTest, GetTypefaceForChar5, TestSize.Level1)
 {
-    InitFcMockVars({.fontMgr = nullptr, .styleRetvalTypeface = nullptr, .fontStyleSets = CreateSets()});
+    InitFcMockVars({ .fontMgr = nullptr, .styleRetvalTypeface = nullptr, .fontStyleSets = CreateSets() });
     FontStyles style;
     EXPECT_NE(g_fcMockVars.fontCollection->GetTypefaceForChar('a', style, "", "en_US"), nullptr);
 }
@@ -162,7 +160,7 @@ HWTEST_F(FontCollectionTest, GetTypefaceForChar5, TestSize.Level1)
  */
 HWTEST_F(FontCollectionTest, GetTypefaceForChar6, TestSize.Level1)
 {
-    InitFcMockVars({.fontMgr = nullptr, .fontStyleSets = CreateSets()});
+    InitFcMockVars({ .fontMgr = nullptr, .fontStyleSets = CreateSets() });
     FontStyles style;
     EXPECT_NE(g_fcMockVars.fontCollection->GetTypefaceForChar('a', style, "", "en_US"), nullptr);
 }
@@ -175,7 +173,7 @@ HWTEST_F(FontCollectionTest, GetTypefaceForChar6, TestSize.Level1)
  */
 HWTEST_F(FontCollectionTest, GetTypefaceForChar7, TestSize.Level1)
 {
-    InitFcMockVars({.hasRetval = true, .fontMgr = nullptr, .fontStyleSets = CreateSets()});
+    InitFcMockVars({ .hasRetval = true, .fontMgr = nullptr, .fontStyleSets = CreateSets() });
     FontStyles style;
     auto tf1 = g_fcMockVars.fontCollection->GetTypefaceForChar('a', style, "", "locale1");
     auto tf2 = g_fcMockVars.fontCollection->GetTypefaceForChar('a', style, "", "locale1");

@@ -17,49 +17,51 @@
 
 namespace maple {
 
-IntVal IntVal::operator/(const IntVal &divisor) const
-{
-    DEBUG_ASSERT(width == divisor.width && sign == divisor.sign, "bit-width and sign must be the same");
-    DEBUG_ASSERT(divisor.value != 0, "division by zero");
-    DEBUG_ASSERT(!sign || (!IsMinValue() || !divisor.AreAllBitsOne()), "minValue / -1 leads to overflow");
+IntVal IntVal::operator/(const IntVal &divisor) const {
+  DEBUG_ASSERT(width == divisor.width && sign == divisor.sign,
+               "bit-width and sign must be the same");
+  DEBUG_ASSERT(divisor.value != 0, "division by zero");
+  DEBUG_ASSERT(!sign || (!IsMinValue() || !divisor.AreAllBitsOne()),
+               "minValue / -1 leads to overflow");
 
-    bool isNeg = sign && GetSignBit();
-    bool isDivisorNeg = divisor.sign && divisor.GetSignBit();
+  bool isNeg = sign && GetSignBit();
+  bool isDivisorNeg = divisor.sign && divisor.GetSignBit();
 
-    uint64 dividendVal = isNeg ? (-*this).value : value;
-    uint64 divisorVal = isDivisorNeg ? (-divisor).value : divisor.value;
+  uint64 dividendVal = isNeg ? (-*this).value : value;
+  uint64 divisorVal = isDivisorNeg ? (-divisor).value : divisor.value;
 
-    return isNeg != isDivisorNeg ? -IntVal(dividendVal / divisorVal, width, sign)
-                                 : IntVal(dividendVal / divisorVal, width, sign);
+  return isNeg != isDivisorNeg ? -IntVal(dividendVal / divisorVal, width, sign)
+                               : IntVal(dividendVal / divisorVal, width, sign);
 }
 
-IntVal IntVal::operator%(const IntVal &divisor) const
-{
-    DEBUG_ASSERT(width == divisor.width && sign == divisor.sign, "bit-width and sign must be the same");
-    DEBUG_ASSERT(divisor.value != 0, "division by zero");
-    DEBUG_ASSERT(!sign || (!IsMinValue() || !divisor.AreAllBitsOne()), "minValue % -1 leads to overflow");
+IntVal IntVal::operator%(const IntVal &divisor) const {
+  DEBUG_ASSERT(width == divisor.width && sign == divisor.sign,
+               "bit-width and sign must be the same");
+  DEBUG_ASSERT(divisor.value != 0, "division by zero");
+  DEBUG_ASSERT(!sign || (!IsMinValue() || !divisor.AreAllBitsOne()),
+               "minValue % -1 leads to overflow");
 
-    bool isNeg = sign && GetSignBit();
-    bool isDivisorNeg = divisor.sign && divisor.GetSignBit();
+  bool isNeg = sign && GetSignBit();
+  bool isDivisorNeg = divisor.sign && divisor.GetSignBit();
 
-    uint64 dividendVal = isNeg ? (-*this).value : value;
-    uint64 divisorVal = isDivisorNeg ? (-divisor).value : divisor.value;
+  uint64 dividendVal = isNeg ? (-*this).value : value;
+  uint64 divisorVal = isDivisorNeg ? (-divisor).value : divisor.value;
 
-    return isNeg ? -IntVal(dividendVal % divisorVal, width, sign) : IntVal(dividendVal % divisorVal, width, sign);
+  return isNeg ? -IntVal(dividendVal % divisorVal, width, sign)
+               : IntVal(dividendVal % divisorVal, width, sign);
 }
 
-std::ostream &operator<<(std::ostream &os, const IntVal &value)
-{
-    int64 val = value.GetExtValue();
-    constexpr int64 valThreshold = 1024;
+std::ostream &operator<<(std::ostream &os, const IntVal &value) {
+  int64 val = value.GetExtValue();
+  constexpr int64 valThreshold = 1024;
 
-    if (val <= valThreshold) {
-        os << val;
-    } else {
-        os << std::hex << "0x" << val << std::dec;
-    }
+  if (val <= valThreshold) {
+    os << val;
+  } else {
+    os << std::hex << "0x" << val << std::dec;
+  }
 
-    return os;
+  return os;
 }
 
-}  // namespace maple
+} // namespace maple

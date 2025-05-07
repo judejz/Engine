@@ -15,14 +15,14 @@
 #include "theme_pack_manager.h"
 
 #include "auto_mutex.h"
-#include <dirent.h>
+#include "hilog_wrapper.h"
+#include "theme_pack_resource.h"
+#include "utils/utils.h"
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include "hilog_wrapper.h"
-#include "theme_pack_resource.h"
+#include <dirent.h>
 #include <securec.h>
-#include "utils/utils.h"
 
 namespace OHOS {
 namespace Global {
@@ -39,418 +39,440 @@ const std::string themeSkinA = "/data/themes/a/app/skin";
 const std::string themeSkinB = "/data/themes/b/app/skin";
 const std::string themeIconsA = "/data/themes/a/app/icons";
 const std::string themeIconsB = "/data/themes/b/app/icons";
-const std::string absoluteThemeFlagA = "data/service/el1/public/themes/<currentUserId>/a/app/flag";
-const std::string absoluteThemeFlagB = "data/service/el1/public/themes/<currentUserId>/b/app/flag";
-const std::string absoluteThemeSkinA = "/data/service/el1/public/themes/<currentUserId>/a/app/skin";
-const std::string absoluteThemeSkinB = "/data/service/el1/public/themes/<currentUserId>/b/app/skin";
-const std::string absoluteThemeIconsA = "/data/service/el1/public/themes/<currentUserId>/a/app/icons";
-const std::string absoluteThemeIconsB = "/data/service/el1/public/themes/<currentUserId>/b/app/icons";
-ThemePackManager::ThemePackManager()
-{}
+const std::string absoluteThemeFlagA =
+    "data/service/el1/public/themes/<currentUserId>/a/app/flag";
+const std::string absoluteThemeFlagB =
+    "data/service/el1/public/themes/<currentUserId>/b/app/flag";
+const std::string absoluteThemeSkinA =
+    "/data/service/el1/public/themes/<currentUserId>/a/app/skin";
+const std::string absoluteThemeSkinB =
+    "/data/service/el1/public/themes/<currentUserId>/b/app/skin";
+const std::string absoluteThemeIconsA =
+    "/data/service/el1/public/themes/<currentUserId>/a/app/icons";
+const std::string absoluteThemeIconsB =
+    "/data/service/el1/public/themes/<currentUserId>/b/app/icons";
+ThemePackManager::ThemePackManager() {}
 
-ThemePackManager::~ThemePackManager()
-{
-    skinResource_.clear();
-    iconResource_.clear();
-    iconMaskValues_.clear();
+ThemePackManager::~ThemePackManager() {
+  skinResource_.clear();
+  iconResource_.clear();
+  iconMaskValues_.clear();
 }
 
-std::shared_ptr<ThemePackManager> ThemePackManager::GetThemePackManager()
-{
-    std::call_once(themeMgrFlag, [&] {
-        themeMgr = std::shared_ptr<ThemePackManager>(new ThemePackManager());
-    });
-    return themeMgr;
+std::shared_ptr<ThemePackManager> ThemePackManager::GetThemePackManager() {
+  std::call_once(themeMgrFlag, [&] {
+    themeMgr = std::shared_ptr<ThemePackManager>(new ThemePackManager());
+  });
+  return themeMgr;
 }
 
-std::vector<std::string> ThemePackManager::GetRootDir(const std::string &strCurrentDir)
-{
-    std::vector<std::string> vDir;
-#if !defined(__WINNT__) && !defined(__IDE_PREVIEW__) && !defined(__ARKUI_CROSS__)
-    DIR *dir;
-    struct dirent *pDir;
-    if ((dir = opendir(strCurrentDir.c_str())) == nullptr) {
-        return vDir;
-    }
-    while ((pDir = readdir(dir)) != nullptr) {
-        if (strcmp(pDir->d_name, ".") == 0 || strcmp(pDir->d_name, "..") == 0) {
-            continue;
-        } else if (pDir->d_type == 4) { // 4 means dir
-            std::string strNextDir = strCurrentDir + "/" + pDir->d_name;
-            vDir.emplace_back(strNextDir);
-        } else if (pDir->d_type == 8) { // 8 means file
-            std::string filePath = strCurrentDir + "/" + pDir->d_name;
-            if (filePath.find("icon_mask") != std::string::npos) {
-                themeMask = filePath;
-            }
-        }
-    }
-    closedir(dir);
-#endif
+std::vector<std::string>
+ThemePackManager::GetRootDir(const std::string &strCurrentDir) {
+  std::vector<std::string> vDir;
+#if !defined(__WINNT__) && !defined(__IDE_PREVIEW__) &&                        \
+    !defined(__ARKUI_CROSS__)
+  DIR *dir;
+  struct dirent *pDir;
+  if ((dir = opendir(strCurrentDir.c_str())) == nullptr) {
     return vDir;
+  }
+  while ((pDir = readdir(dir)) != nullptr) {
+    if (strcmp(pDir->d_name, ".") == 0 || strcmp(pDir->d_name, "..") == 0) {
+      continue;
+    } else if (pDir->d_type == 4) { // 4 means dir
+      std::string strNextDir = strCurrentDir + "/" + pDir->d_name;
+      vDir.emplace_back(strNextDir);
+    } else if (pDir->d_type == 8) { // 8 means file
+      std::string filePath = strCurrentDir + "/" + pDir->d_name;
+      if (filePath.find("icon_mask") != std::string::npos) {
+        themeMask = filePath;
+      }
+    }
+  }
+  closedir(dir);
+#endif
+  return vDir;
 }
 
-void ThemePackManager::ClearSkinResource()
-{
-    for (auto it = skinResource_.begin(); it != skinResource_.end();) {
-        if ((*it) == nullptr) {
-            continue;
-        }
-        // 1 means get the enable theme
-        if (!(*it)->IsNewResource()) {
-            it = skinResource_.erase(it);
-        } else {
-            ++it;
-        }
+void ThemePackManager::ClearSkinResource() {
+  for (auto it = skinResource_.begin(); it != skinResource_.end();) {
+    if ((*it) == nullptr) {
+      continue;
     }
-}
-
-void ThemePackManager::LoadThemeSkinResource(const std::string &bundleName, const std::string &moduleName,
-    const std::vector<std::string> &rootDirs, int32_t userId)
-{
-    AutoMutex mutex(this->lockSkin_);
-    for (size_t i = 0; i < skinResource_.size(); ++i) {
-        auto pThemeResource = skinResource_[i];
-        if (pThemeResource == nullptr) {
-            continue;
-        }
-        pThemeResource->SetNewResource(false);
-    }
-    if (rootDirs.empty()) {
-        ClearSkinResource();
-        return;
-    }
-    for (const auto &dir : rootDirs) {
-        auto pos = dir.rfind('/');
-        if (pos == std::string::npos) {
-            RESMGR_HILOGE(RESMGR_TAG, "invalid dir = %{public}s in LoadThemeSkinResource", dir.c_str());
-            continue;
-        }
-        std::string tempBundleName = dir.substr(pos + 1);
-        if (tempBundleName != bundleName && tempBundleName != "systemRes") {
-            continue;
-        }
-        auto pThemeResource = ThemeResource::LoadThemeResource(dir);
-        if (pThemeResource != nullptr) {
-            this->skinResource_.emplace_back(pThemeResource);
-        }
-    }
-    ClearSkinResource();
-}
-
-void ThemePackManager::LoadThemeRes(const std::string &bundleName, const std::string &moduleName, int32_t userId)
-{
-    UpdateUserId(userId);
-    std::vector<std::string> rootDirs;
-    std::vector<std::string> iconDirs;
-    if (Utils::IsFileExist(themeFlagA)) {
-        rootDirs = GetRootDir(themeSkinA);
-        iconDirs = GetRootDir(themeIconsA);
-    } else if (Utils::IsFileExist(themeFlagB)) {
-        rootDirs = GetRootDir(themeSkinB);
-        iconDirs = GetRootDir(themeIconsB);
+    // 1 means get the enable theme
+    if (!(*it)->IsNewResource()) {
+      it = skinResource_.erase(it);
     } else {
-        LoadSAThemeRes(bundleName, moduleName, userId, rootDirs, iconDirs);
+      ++it;
     }
-    LoadThemeSkinResource(bundleName, moduleName, rootDirs, userId);
-    LoadThemeIconsResource(bundleName, moduleName, iconDirs, userId);
+  }
+}
+
+void ThemePackManager::LoadThemeSkinResource(
+    const std::string &bundleName, const std::string &moduleName,
+    const std::vector<std::string> &rootDirs, int32_t userId) {
+  AutoMutex mutex(this->lockSkin_);
+  for (size_t i = 0; i < skinResource_.size(); ++i) {
+    auto pThemeResource = skinResource_[i];
+    if (pThemeResource == nullptr) {
+      continue;
+    }
+    pThemeResource->SetNewResource(false);
+  }
+  if (rootDirs.empty()) {
+    ClearSkinResource();
     return;
-}
-
-void ThemePackManager::LoadSAThemeRes(const std::string &bundleName, const std::string &moduleName,
-    int32_t userId, std::vector<std::string> &rootDirs, std::vector<std::string> &iconDirs)
-{
-    if (Utils::IsFileExist(ReplaceUserIdInPath(absoluteThemeFlagA, userId))) {
-        rootDirs = GetRootDir(ReplaceUserIdInPath(absoluteThemeSkinA, userId));
-        iconDirs = GetRootDir(ReplaceUserIdInPath(absoluteThemeIconsA, userId));
-    } else if (Utils::IsFileExist(ReplaceUserIdInPath(absoluteThemeFlagB, userId))) {
-        rootDirs = GetRootDir(ReplaceUserIdInPath(absoluteThemeSkinB, userId));
-        iconDirs = GetRootDir(ReplaceUserIdInPath(absoluteThemeIconsB, userId));
+  }
+  for (const auto &dir : rootDirs) {
+    auto pos = dir.rfind('/');
+    if (pos == std::string::npos) {
+      RESMGR_HILOGE(RESMGR_TAG,
+                    "invalid dir = %{public}s in LoadThemeSkinResource",
+                    dir.c_str());
+      continue;
     }
-    return;
-}
-
-const std::string ThemePackManager::ReplaceUserIdInPath(const std::string &originalPath, int32_t userId)
-{
-    std::string result = originalPath;
-    auto found = result.find("<currentUserId>");
-    if (found != std::string::npos) {
-        result.replace(found, 15, std::to_string(userId)); // 15 is the length of "<currentUserId>"
+    std::string tempBundleName = dir.substr(pos + 1);
+    if (tempBundleName != bundleName && tempBundleName != "systemRes") {
+      continue;
     }
-    return result;
-}
-
-const std::string ThemePackManager::FindThemeResource(const std::pair<std::string, std::string> &bundleInfo,
-    std::vector<std::shared_ptr<IdItem>> idItems, const ResConfigImpl &resConfig, bool isThemeSystemResEnable)
-{
-    std::string result;
-    for (size_t i = 0; i < idItems.size(); i++) {
-        std::string resName = idItems[i]->GetItemResName();
-        uint32_t id = idItems[i]->GetItemResId();
-        ResType resType = idItems[i]->GetItemResType();
-        if (Utils::IsPrefix(sysResIdPreFix, std::to_string(id))) {
-            if (resType == ResType::COLOR && !isThemeSystemResEnable) {
-                break;
-            }
-            std::pair<std::string, std::string> tempInfo("systemRes", "entry");
-            result = GetThemeResource(tempInfo, resType, resName, resConfig);
-        } else {
-            result = GetThemeResource(bundleInfo, resType, resName, resConfig);
-        }
-        if (!result.empty()) {
-            break;
-        }
+    auto pThemeResource = ThemeResource::LoadThemeResource(dir);
+    if (pThemeResource != nullptr) {
+      this->skinResource_.emplace_back(pThemeResource);
     }
-    return result;
+  }
+  ClearSkinResource();
 }
 
-const std::string ThemePackManager::GetThemeResource(const std::pair<std::string, std::string> &bundInfo,
-    const ResType &resType, const std::string &resName, const ResConfigImpl &resConfig)
-{
-    auto themeQualifierValue = GetThemeQualifierValue(bundInfo, resType, resName, resConfig);
-    if (themeQualifierValue == nullptr) {
-        RESMGR_HILOGD(RESMGR_TAG, "themeQualifierValue == nullptr");
-        return std::string("");
+void ThemePackManager::LoadThemeRes(const std::string &bundleName,
+                                    const std::string &moduleName,
+                                    int32_t userId) {
+  UpdateUserId(userId);
+  std::vector<std::string> rootDirs;
+  std::vector<std::string> iconDirs;
+  if (Utils::IsFileExist(themeFlagA)) {
+    rootDirs = GetRootDir(themeSkinA);
+    iconDirs = GetRootDir(themeIconsA);
+  } else if (Utils::IsFileExist(themeFlagB)) {
+    rootDirs = GetRootDir(themeSkinB);
+    iconDirs = GetRootDir(themeIconsB);
+  } else {
+    LoadSAThemeRes(bundleName, moduleName, userId, rootDirs, iconDirs);
+  }
+  LoadThemeSkinResource(bundleName, moduleName, rootDirs, userId);
+  LoadThemeIconsResource(bundleName, moduleName, iconDirs, userId);
+  return;
+}
+
+void ThemePackManager::LoadSAThemeRes(const std::string &bundleName,
+                                      const std::string &moduleName,
+                                      int32_t userId,
+                                      std::vector<std::string> &rootDirs,
+                                      std::vector<std::string> &iconDirs) {
+  if (Utils::IsFileExist(ReplaceUserIdInPath(absoluteThemeFlagA, userId))) {
+    rootDirs = GetRootDir(ReplaceUserIdInPath(absoluteThemeSkinA, userId));
+    iconDirs = GetRootDir(ReplaceUserIdInPath(absoluteThemeIconsA, userId));
+  } else if (Utils::IsFileExist(
+                 ReplaceUserIdInPath(absoluteThemeFlagB, userId))) {
+    rootDirs = GetRootDir(ReplaceUserIdInPath(absoluteThemeSkinB, userId));
+    iconDirs = GetRootDir(ReplaceUserIdInPath(absoluteThemeIconsB, userId));
+  }
+  return;
+}
+
+const std::string
+ThemePackManager::ReplaceUserIdInPath(const std::string &originalPath,
+                                      int32_t userId) {
+  std::string result = originalPath;
+  auto found = result.find("<currentUserId>");
+  if (found != std::string::npos) {
+    result.replace(
+        found, 15,
+        std::to_string(userId)); // 15 is the length of "<currentUserId>"
+  }
+  return result;
+}
+
+const std::string ThemePackManager::FindThemeResource(
+    const std::pair<std::string, std::string> &bundleInfo,
+    std::vector<std::shared_ptr<IdItem>> idItems,
+    const ResConfigImpl &resConfig, bool isThemeSystemResEnable) {
+  std::string result;
+  for (size_t i = 0; i < idItems.size(); i++) {
+    std::string resName = idItems[i]->GetItemResName();
+    uint32_t id = idItems[i]->GetItemResId();
+    ResType resType = idItems[i]->GetItemResType();
+    if (Utils::IsPrefix(sysResIdPreFix, std::to_string(id))) {
+      if (resType == ResType::COLOR && !isThemeSystemResEnable) {
+        break;
+      }
+      std::pair<std::string, std::string> tempInfo("systemRes", "entry");
+      result = GetThemeResource(tempInfo, resType, resName, resConfig);
+    } else {
+      result = GetThemeResource(bundleInfo, resType, resName, resConfig);
     }
-    return themeQualifierValue->GetResValue();
-}
-
-std::vector<std::shared_ptr<ThemeResource::ThemeValue> > ThemePackManager::GetThemeResourceList(
-    const std::pair<std::string, std::string> &bundInfo, const ResType &resType, const std::string &resName)
-{
-    AutoMutex mutex(this->lockSkin_);
-    std::vector<std::shared_ptr<ThemeResource::ThemeValue> > result;
-    for (size_t i = 0; i < skinResource_.size(); ++i) {
-        auto pThemeResource = skinResource_[i];
-        if (pThemeResource == nullptr) {
-            continue;
-        }
-        std::string bundleName = pThemeResource->GetThemeResBundleName(pThemeResource->themePath_);
-        if (bundleName != bundInfo.first) {
-            continue;
-        }
-        result = pThemeResource->GetThemeValues(bundInfo, resType, resName);
+    if (!result.empty()) {
+      break;
     }
-    return result;
+  }
+  return result;
 }
 
-const std::shared_ptr<ThemeResource::ThemeQualifierValue> ThemePackManager::GetThemeQualifierValue(
+const std::string ThemePackManager::GetThemeResource(
     const std::pair<std::string, std::string> &bundInfo, const ResType &resType,
-    const std::string &resName, const ResConfigImpl &resConfig)
-{
-    auto candidates = this->GetThemeResourceList(bundInfo, resType, resName);
-    if (candidates.size() == 0) {
-        return nullptr;
-    }
-    return GetBestMatchThemeResource(candidates, resConfig);
+    const std::string &resName, const ResConfigImpl &resConfig) {
+  auto themeQualifierValue =
+      GetThemeQualifierValue(bundInfo, resType, resName, resConfig);
+  if (themeQualifierValue == nullptr) {
+    RESMGR_HILOGD(RESMGR_TAG, "themeQualifierValue == nullptr");
+    return std::string("");
+  }
+  return themeQualifierValue->GetResValue();
 }
 
-const std::shared_ptr<ThemeResource::ThemeQualifierValue> ThemePackManager::GetBestMatchThemeResource(
-    const std::vector<std::shared_ptr<ThemeResource::ThemeValue> > &candidates, const ResConfigImpl &resConfig)
-{
-    std::shared_ptr<ThemeResource::ThemeQualifierValue> result = nullptr;
-    std::shared_ptr<ThemeConfig> bestThemeConfig = nullptr;
-    for (auto iter = candidates.rbegin(); iter != candidates.rend(); iter++) {
-        const std::vector<std::shared_ptr<ThemeResource::ThemeQualifierValue> > ThemePaths =
-            (*iter)->GetThemeLimitPathsConst();
-        size_t len = ThemePaths.size();
-        for (size_t i = 0; i < len; i++) {
-            std::shared_ptr<ThemeResource::ThemeQualifierValue> path = ThemePaths[i];
-            auto themeConfig = path->GetThemeConfig();
-            if (!ThemeConfig::Match(themeConfig, resConfig)) {
-                continue;
-            }
-            if (bestThemeConfig == nullptr) {
-                bestThemeConfig = themeConfig;
-                result = path;
-                continue;
-            }
-            if (!bestThemeConfig->BestMatch(themeConfig, resConfig)) {
-                bestThemeConfig = themeConfig;
-                result = path;
-            }
-        }
+std::vector<std::shared_ptr<ThemeResource::ThemeValue>>
+ThemePackManager::GetThemeResourceList(
+    const std::pair<std::string, std::string> &bundInfo, const ResType &resType,
+    const std::string &resName) {
+  AutoMutex mutex(this->lockSkin_);
+  std::vector<std::shared_ptr<ThemeResource::ThemeValue>> result;
+  for (size_t i = 0; i < skinResource_.size(); ++i) {
+    auto pThemeResource = skinResource_[i];
+    if (pThemeResource == nullptr) {
+      continue;
     }
-    return result;
+    std::string bundleName =
+        pThemeResource->GetThemeResBundleName(pThemeResource->themePath_);
+    if (bundleName != bundInfo.first) {
+      continue;
+    }
+    result = pThemeResource->GetThemeValues(bundInfo, resType, resName);
+  }
+  return result;
 }
 
-void ThemePackManager::ClearIconResource()
-{
-    for (auto it = iconResource_.begin(); it != iconResource_.end();) {
-        if ((*it) == nullptr) {
-            continue;
-        }
-        // 1 means get the enable theme
-        if (!(*it)->IsNewResource()) {
-            it = iconResource_.erase(it);
-        } else {
-            ++it;
-        }
-    }
-    iconMaskValues_.clear();
+const std::shared_ptr<ThemeResource::ThemeQualifierValue>
+ThemePackManager::GetThemeQualifierValue(
+    const std::pair<std::string, std::string> &bundInfo, const ResType &resType,
+    const std::string &resName, const ResConfigImpl &resConfig) {
+  auto candidates = this->GetThemeResourceList(bundInfo, resType, resName);
+  if (candidates.size() == 0) {
+    return nullptr;
+  }
+  return GetBestMatchThemeResource(candidates, resConfig);
 }
 
-void ThemePackManager::LoadThemeIconsResource(const std::string &bundleName, const std::string &moduleName,
-    const std::vector<std::string> &rootDirs, int32_t userId)
-{
-    AutoMutex mutex(this->lockIcon_);
-    for (size_t i = 0; i < iconResource_.size(); ++i) {
-        auto pThemeResource = iconResource_[i];
-        if (pThemeResource == nullptr) {
-            continue;
-        }
-        pThemeResource->SetNewResource(false);
+const std::shared_ptr<ThemeResource::ThemeQualifierValue>
+ThemePackManager::GetBestMatchThemeResource(
+    const std::vector<std::shared_ptr<ThemeResource::ThemeValue>> &candidates,
+    const ResConfigImpl &resConfig) {
+  std::shared_ptr<ThemeResource::ThemeQualifierValue> result = nullptr;
+  std::shared_ptr<ThemeConfig> bestThemeConfig = nullptr;
+  for (auto iter = candidates.rbegin(); iter != candidates.rend(); iter++) {
+    const std::vector<std::shared_ptr<ThemeResource::ThemeQualifierValue>>
+        ThemePaths = (*iter)->GetThemeLimitPathsConst();
+    size_t len = ThemePaths.size();
+    for (size_t i = 0; i < len; i++) {
+      std::shared_ptr<ThemeResource::ThemeQualifierValue> path = ThemePaths[i];
+      auto themeConfig = path->GetThemeConfig();
+      if (!ThemeConfig::Match(themeConfig, resConfig)) {
+        continue;
+      }
+      if (bestThemeConfig == nullptr) {
+        bestThemeConfig = themeConfig;
+        result = path;
+        continue;
+      }
+      if (!bestThemeConfig->BestMatch(themeConfig, resConfig)) {
+        bestThemeConfig = themeConfig;
+        result = path;
+      }
     }
-    if (rootDirs.empty()) {
-        ClearIconResource();
-        return;
+  }
+  return result;
+}
+
+void ThemePackManager::ClearIconResource() {
+  for (auto it = iconResource_.begin(); it != iconResource_.end();) {
+    if ((*it) == nullptr) {
+      continue;
     }
-    for (const auto &dir : rootDirs) {
-        auto pos = dir.rfind('/');
-        if (pos == std::string::npos) {
-            RESMGR_HILOGE(RESMGR_TAG, "invalid dir = %{public}s in LoadThemeIconsResource", dir.c_str());
-            continue;
-        }
-        auto pThemeResource = ThemeResource::LoadThemeIconResource(dir);
-        if (pThemeResource != nullptr) {
-            this->iconResource_.emplace_back(pThemeResource);
-        }
+    // 1 means get the enable theme
+    if (!(*it)->IsNewResource()) {
+      it = iconResource_.erase(it);
+    } else {
+      ++it;
     }
+  }
+  iconMaskValues_.clear();
+}
+
+void ThemePackManager::LoadThemeIconsResource(
+    const std::string &bundleName, const std::string &moduleName,
+    const std::vector<std::string> &rootDirs, int32_t userId) {
+  AutoMutex mutex(this->lockIcon_);
+  for (size_t i = 0; i < iconResource_.size(); ++i) {
+    auto pThemeResource = iconResource_[i];
+    if (pThemeResource == nullptr) {
+      continue;
+    }
+    pThemeResource->SetNewResource(false);
+  }
+  if (rootDirs.empty()) {
     ClearIconResource();
+    return;
+  }
+  for (const auto &dir : rootDirs) {
+    auto pos = dir.rfind('/');
+    if (pos == std::string::npos) {
+      RESMGR_HILOGE(RESMGR_TAG,
+                    "invalid dir = %{public}s in LoadThemeIconsResource",
+                    dir.c_str());
+      continue;
+    }
+    auto pThemeResource = ThemeResource::LoadThemeIconResource(dir);
+    if (pThemeResource != nullptr) {
+      this->iconResource_.emplace_back(pThemeResource);
+    }
+  }
+  ClearIconResource();
 }
 
-const std::string ThemePackManager::FindThemeIconResource(const std::pair<std::string, std::string> &bundleInfo,
-    const std::string &iconName, const std::string &abilityName)
-{
-    AutoMutex mutex(this->lockIcon_);
-    std::string result;
-    for (size_t i = 0; i < iconResource_.size(); i++) {
-        auto pThemeResource = iconResource_[i];
-        if (pThemeResource == nullptr) {
-            return std::string("");
-        }
-        result = pThemeResource->GetThemeAppIcon(bundleInfo, iconName, abilityName);
-        if (!result.empty()) {
-            break;
-        }
+const std::string ThemePackManager::FindThemeIconResource(
+    const std::pair<std::string, std::string> &bundleInfo,
+    const std::string &iconName, const std::string &abilityName) {
+  AutoMutex mutex(this->lockIcon_);
+  std::string result;
+  for (size_t i = 0; i < iconResource_.size(); i++) {
+    auto pThemeResource = iconResource_[i];
+    if (pThemeResource == nullptr) {
+      return std::string("");
     }
-    return result;
+    result = pThemeResource->GetThemeAppIcon(bundleInfo, iconName, abilityName);
+    if (!result.empty()) {
+      break;
+    }
+  }
+  return result;
 }
 
-bool ThemePackManager::UpdateThemeId(uint32_t newThemeId)
-{
-    AutoMutex mutex(this->lockThemeId_);
-    if (newThemeId != 0 && newThemeId != themeId_) {
-        RESMGR_HILOGI(RESMGR_TAG, "update theme, themeId_= %{public}d, newThemeId= %{public}d", themeId_, newThemeId);
-        themeId_ = newThemeId;
-        return true;
-    }
-    return false;
+bool ThemePackManager::UpdateThemeId(uint32_t newThemeId) {
+  AutoMutex mutex(this->lockThemeId_);
+  if (newThemeId != 0 && newThemeId != themeId_) {
+    RESMGR_HILOGI(RESMGR_TAG,
+                  "update theme, themeId_= %{public}d, newThemeId= %{public}d",
+                  themeId_, newThemeId);
+    themeId_ = newThemeId;
+    return true;
+  }
+  return false;
 }
 
-bool ThemePackManager::IsFirstLoadResource()
-{
-    if (isFirstCreate) {
-        isFirstCreate = false;
-        return true;
-    }
-    return false;
+bool ThemePackManager::IsFirstLoadResource() {
+  if (isFirstCreate) {
+    isFirstCreate = false;
+    return true;
+  }
+  return false;
 }
 
-bool ThemePackManager::HasIconInTheme(const std::string &bundleName)
-{
-    AutoMutex mutex(this->lockIcon_);
-    bool result = false;
-    for (size_t i = 0; i < iconResource_.size(); i++) {
-        auto pThemeResource = iconResource_[i];
-        if (pThemeResource == nullptr) {
-            continue;
-        }
-        result = pThemeResource->HasIconInTheme(bundleName);
-        if (result) {
-            break;
-        }
+bool ThemePackManager::HasIconInTheme(const std::string &bundleName) {
+  AutoMutex mutex(this->lockIcon_);
+  bool result = false;
+  for (size_t i = 0; i < iconResource_.size(); i++) {
+    auto pThemeResource = iconResource_[i];
+    if (pThemeResource == nullptr) {
+      continue;
     }
-    return result;
+    result = pThemeResource->HasIconInTheme(bundleName);
+    if (result) {
+      break;
+    }
+  }
+  return result;
 }
 
 RState ThemePackManager::GetOtherIconsInfo(const std::string &iconName,
-    std::unique_ptr<uint8_t[]> &outValue, size_t &len, bool isGlobalMask)
-{
-    AutoMutex mutex(this->lockIconValue_);
-    std::string iconPath;
-    std::string iconTag;
-    if (iconName.find("icon_mask") != std::string::npos && isGlobalMask) {
-        iconPath = themeMask;
-        iconTag = "global_" + iconName;
-    } else {
-        std::pair<std::string, std::string> bundleInfo;
-        bundleInfo.first = "other_icons";
-        iconPath = FindThemeIconResource(bundleInfo, iconName);
-        iconTag = "other_icons_" + iconName;
-    }
+                                           std::unique_ptr<uint8_t[]> &outValue,
+                                           size_t &len, bool isGlobalMask) {
+  AutoMutex mutex(this->lockIconValue_);
+  std::string iconPath;
+  std::string iconTag;
+  if (iconName.find("icon_mask") != std::string::npos && isGlobalMask) {
+    iconPath = themeMask;
+    iconTag = "global_" + iconName;
+  } else {
+    std::pair<std::string, std::string> bundleInfo;
+    bundleInfo.first = "other_icons";
+    iconPath = FindThemeIconResource(bundleInfo, iconName);
+    iconTag = "other_icons_" + iconName;
+  }
 
-    if (iconPath.empty()) {
-        RESMGR_HILOGE(RESMGR_TAG, "no found, iconName = %{public}s", iconName.c_str());
-        return ERROR_CODE_RES_NOT_FOUND_BY_NAME;
-    }
-
-    outValue = Utils::LoadResourceFile(iconPath, len);
-    if (outValue != nullptr && len != 0) {
-        auto tmpInfo = std::make_unique<uint8_t[]>(len);
-        errno_t ret = memcpy_s(tmpInfo.get(), len, outValue.get(), len);
-        if (ret != 0) {
-            RESMGR_HILOGE(RESMGR_TAG, "save fail, iconName = %{public}s, ret = %{public}d", iconName.c_str(), ret);
-            return SUCCESS;
-        }
-        iconMaskValues_.emplace_back(std::make_tuple(iconTag, std::move(tmpInfo), len));
-        return SUCCESS;
-    }
+  if (iconPath.empty()) {
+    RESMGR_HILOGE(RESMGR_TAG, "no found, iconName = %{public}s",
+                  iconName.c_str());
     return ERROR_CODE_RES_NOT_FOUND_BY_NAME;
+  }
+
+  outValue = Utils::LoadResourceFile(iconPath, len);
+  if (outValue != nullptr && len != 0) {
+    auto tmpInfo = std::make_unique<uint8_t[]>(len);
+    errno_t ret = memcpy_s(tmpInfo.get(), len, outValue.get(), len);
+    if (ret != 0) {
+      RESMGR_HILOGE(RESMGR_TAG,
+                    "save fail, iconName = %{public}s, ret = %{public}d",
+                    iconName.c_str(), ret);
+      return SUCCESS;
+    }
+    iconMaskValues_.emplace_back(
+        std::make_tuple(iconTag, std::move(tmpInfo), len));
+    return SUCCESS;
+  }
+  return ERROR_CODE_RES_NOT_FOUND_BY_NAME;
 }
 
-RState ThemePackManager::GetThemeIconFromCache(
-    const std::string &iconTag, std::unique_ptr<uint8_t[]> &outValue, size_t &len)
-{
-    AutoMutex mutex(this->lockIconValue_);
-    if (iconMaskValues_.empty()) {
-        return NOT_FOUND;
-    }
-
-    for (const auto &iconValue : iconMaskValues_) {
-        std::string tag = std::get<FIRST_ELEMENT>(iconValue);
-        if (iconTag != tag) {
-            continue;
-        }
-        size_t length = std::get<THIRED_ELEMENT>(iconValue);
-        auto iconInfo = std::make_unique<uint8_t[]>(length);
-        auto tmpInfo = std::get<SECOND_ELEMENT>(iconValue).get();
-        errno_t ret = memcpy_s(iconInfo.get(), length, tmpInfo, length);
-        if (ret != 0) {
-            RESMGR_HILOGE(RESMGR_TAG, "get icon info fail, ret = %{public}d", ret);
-            continue;
-        }
-        len = length;
-        outValue = std::move(iconInfo);
-        return SUCCESS;
-    }
+RState
+ThemePackManager::GetThemeIconFromCache(const std::string &iconTag,
+                                        std::unique_ptr<uint8_t[]> &outValue,
+                                        size_t &len) {
+  AutoMutex mutex(this->lockIconValue_);
+  if (iconMaskValues_.empty()) {
     return NOT_FOUND;
-}
+  }
 
-bool ThemePackManager::IsUpdateByUserId(int32_t userId)
-{
-    AutoMutex mutex(this->lockUserId_);
-    return currentUserId_ != userId;
-}
-
-void ThemePackManager::UpdateUserId(int32_t userId)
-{
-    AutoMutex mutex(this->lockUserId_);
-    if (currentUserId_ != userId) {
-        RESMGR_HILOGI(RESMGR_TAG,
-            "update userId, currentUserId_= %{public}d, userId= %{public}d", currentUserId_, userId);
-        currentUserId_ = userId;
+  for (const auto &iconValue : iconMaskValues_) {
+    std::string tag = std::get<FIRST_ELEMENT>(iconValue);
+    if (iconTag != tag) {
+      continue;
     }
+    size_t length = std::get<THIRED_ELEMENT>(iconValue);
+    auto iconInfo = std::make_unique<uint8_t[]>(length);
+    auto tmpInfo = std::get<SECOND_ELEMENT>(iconValue).get();
+    errno_t ret = memcpy_s(iconInfo.get(), length, tmpInfo, length);
+    if (ret != 0) {
+      RESMGR_HILOGE(RESMGR_TAG, "get icon info fail, ret = %{public}d", ret);
+      continue;
+    }
+    len = length;
+    outValue = std::move(iconInfo);
+    return SUCCESS;
+  }
+  return NOT_FOUND;
+}
+
+bool ThemePackManager::IsUpdateByUserId(int32_t userId) {
+  AutoMutex mutex(this->lockUserId_);
+  return currentUserId_ != userId;
+}
+
+void ThemePackManager::UpdateUserId(int32_t userId) {
+  AutoMutex mutex(this->lockUserId_);
+  if (currentUserId_ != userId) {
+    RESMGR_HILOGI(
+        RESMGR_TAG,
+        "update userId, currentUserId_= %{public}d, userId= %{public}d",
+        currentUserId_, userId);
+    currentUserId_ = userId;
+  }
 }
 } // namespace Resource
 } // namespace Global

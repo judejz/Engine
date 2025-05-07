@@ -16,12 +16,12 @@
 #ifndef HCF_SIGNATURE_SPI_H
 #define HCF_SIGNATURE_SPI_H
 
-#include <stdbool.h>
 #include "algorithm_parameter.h"
 #include "pri_key.h"
 #include "pub_key.h"
 #include "result.h"
 #include "signature.h"
+#include <stdbool.h>
 
 #define OPENSSL_RSA_SIGN_CLASS "OPENSSL.RSA.SIGN"
 
@@ -30,43 +30,56 @@
 typedef struct HcfSignSpi HcfSignSpi;
 
 struct HcfSignSpi {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*engineInit)(HcfSignSpi *self, HcfParamsSpec *params, HcfPriKey *privateKey);
+  HcfResult (*engineInit)(HcfSignSpi *self, HcfParamsSpec *params,
+                          HcfPriKey *privateKey);
 
-    HcfResult (*engineUpdate)(HcfSignSpi *self, HcfBlob *data);
+  HcfResult (*engineUpdate)(HcfSignSpi *self, HcfBlob *data);
 
-    HcfResult (*engineSign)(HcfSignSpi *self, HcfBlob *data, HcfBlob *returnSignatureData);
+  HcfResult (*engineSign)(HcfSignSpi *self, HcfBlob *data,
+                          HcfBlob *returnSignatureData);
 
-    HcfResult (*engineSetSignSpecInt)(HcfSignSpi *self, SignSpecItem item, int32_t saltLen);
+  HcfResult (*engineSetSignSpecInt)(HcfSignSpi *self, SignSpecItem item,
+                                    int32_t saltLen);
 
-    HcfResult (*engineGetSignSpecString)(HcfSignSpi *self, SignSpecItem item, char **returnString);
+  HcfResult (*engineGetSignSpecString)(HcfSignSpi *self, SignSpecItem item,
+                                       char **returnString);
 
-    HcfResult (*engineGetSignSpecInt)(HcfSignSpi *self, SignSpecItem item, int32_t *returnInt);
+  HcfResult (*engineGetSignSpecInt)(HcfSignSpi *self, SignSpecItem item,
+                                    int32_t *returnInt);
 
-    HcfResult (*engineSetSignSpecUint8Array)(HcfSignSpi *self, SignSpecItem item, HcfBlob blob);
+  HcfResult (*engineSetSignSpecUint8Array)(HcfSignSpi *self, SignSpecItem item,
+                                           HcfBlob blob);
 };
 
 typedef struct HcfVerifySpi HcfVerifySpi;
 
 struct HcfVerifySpi {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*engineInit)(HcfVerifySpi *self, HcfParamsSpec *params, HcfPubKey *publicKey);
+  HcfResult (*engineInit)(HcfVerifySpi *self, HcfParamsSpec *params,
+                          HcfPubKey *publicKey);
 
-    HcfResult (*engineUpdate)(HcfVerifySpi *self, HcfBlob *data);
+  HcfResult (*engineUpdate)(HcfVerifySpi *self, HcfBlob *data);
 
-    bool (*engineVerify)(HcfVerifySpi *self, HcfBlob *data, HcfBlob *signatureData);
+  bool (*engineVerify)(HcfVerifySpi *self, HcfBlob *data,
+                       HcfBlob *signatureData);
 
-    HcfResult (*engineRecover)(HcfVerifySpi *self, HcfBlob *signatureData, HcfBlob *rawSignatureData);
+  HcfResult (*engineRecover)(HcfVerifySpi *self, HcfBlob *signatureData,
+                             HcfBlob *rawSignatureData);
 
-    HcfResult (*engineSetVerifySpecInt)(HcfVerifySpi *self, SignSpecItem item, int32_t saltLen);
+  HcfResult (*engineSetVerifySpecInt)(HcfVerifySpi *self, SignSpecItem item,
+                                      int32_t saltLen);
 
-    HcfResult (*engineGetVerifySpecString)(HcfVerifySpi *self, SignSpecItem item, char **returnString);
+  HcfResult (*engineGetVerifySpecString)(HcfVerifySpi *self, SignSpecItem item,
+                                         char **returnString);
 
-    HcfResult (*engineGetVerifySpecInt)(HcfVerifySpi *self, SignSpecItem item, int32_t *returnInt);
+  HcfResult (*engineGetVerifySpecInt)(HcfVerifySpi *self, SignSpecItem item,
+                                      int32_t *returnInt);
 
-    HcfResult (*engineSetVerifySpecUint8Array)(HcfVerifySpi *self, SignSpecItem item, HcfBlob blob);
+  HcfResult (*engineSetVerifySpecUint8Array)(HcfVerifySpi *self,
+                                             SignSpecItem item, HcfBlob blob);
 };
 
 #endif

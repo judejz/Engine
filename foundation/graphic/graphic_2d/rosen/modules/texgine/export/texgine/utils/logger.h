@@ -33,41 +33,41 @@ public:
     enum class LOG_LEVEL { DEBUG, INFO, WARN, ERROR, FATAL };
     enum class LOG_PHASE { BEGIN, END };
 
-    using LoggerWrapperFunc = void(*)(Logger &, enum LOG_PHASE phase);
+    using LoggerWrapperFunc = void (*)(Logger&, enum LOG_PHASE phase);
 
     /*
      * @brief output LoggerWrapperFunc
      */
-    static void SetToNoReturn(Logger &logger, enum LOG_PHASE phase);
-    static void SetToContinue(Logger &logger, enum LOG_PHASE phase);
-    static void OutputByStdout(Logger &logger, enum LOG_PHASE phase);
-    static void OutputByStderr(Logger &logger, enum LOG_PHASE phase);
-    static void OutputByHilog(Logger &logger, enum LOG_PHASE phase);
-    static void OutputByFileLog(Logger &logger, enum LOG_PHASE phase);
+    static void SetToNoReturn(Logger& logger, enum LOG_PHASE phase);
+    static void SetToContinue(Logger& logger, enum LOG_PHASE phase);
+    static void OutputByStdout(Logger& logger, enum LOG_PHASE phase);
+    static void OutputByStderr(Logger& logger, enum LOG_PHASE phase);
+    static void OutputByHilog(Logger& logger, enum LOG_PHASE phase);
+    static void OutputByFileLog(Logger& logger, enum LOG_PHASE phase);
 
     /*
      * @brief wrapper LoggerWrapperFunc
      */
-    static void AppendFunc(Logger &logger, enum LOG_PHASE phase);
-    static void AppendFuncLine(Logger &logger, enum LOG_PHASE phase);
-    static void AppendFileLine(Logger &logger, enum LOG_PHASE phase);
-    static void AppendFileFuncLine(Logger &logger, enum LOG_PHASE phase);
-    static void AppendPidTid(Logger &logger, enum LOG_PHASE phase);
+    static void AppendFunc(Logger& logger, enum LOG_PHASE phase);
+    static void AppendFuncLine(Logger& logger, enum LOG_PHASE phase);
+    static void AppendFileLine(Logger& logger, enum LOG_PHASE phase);
+    static void AppendFileFuncLine(Logger& logger, enum LOG_PHASE phase);
+    static void AppendPidTid(Logger& logger, enum LOG_PHASE phase);
 
     static void SetScopeParam(int func, int line);
     static void EnterScope();
     static void ExitScope();
 
-    Logger(const std::string &file, const std::string &func, int line, enum LOG_LEVEL level, ...);
-    Logger(const Logger &logger);
-    Logger(Logger &&logger);
+    Logger(const std::string& file, const std::string& func, int line, enum LOG_LEVEL level, ...);
+    Logger(const Logger& logger);
+    Logger(Logger&& logger);
     virtual ~Logger() override;
 
-    const std::string &GetFile() const;
-    const std::string &GetFunc() const;
+    const std::string& GetFile() const;
+    const std::string& GetFunc() const;
     int GetLine() const;
     enum LOG_LEVEL GetLevel() const;
-    va_list &GetVariousArgument();
+    va_list& GetVariousArgument();
 
     void Align(int num);
     void AlignLine();
@@ -114,7 +114,7 @@ private:
 class NoLogger {
 public:
     template<class T>
-    NoLogger &operator <<(const T &)
+    NoLogger& operator<<(const T&)
     {
         return *this;
     }
@@ -122,18 +122,18 @@ public:
 
 class ScopedLogger {
 public:
-    ScopedLogger(const ScopedLogger &) = default;
-    ScopedLogger(NoLogger &&logger);
-    ScopedLogger(NoLogger &&logger, const std::string &name);
-    ScopedLogger(Logger &&logger);
-    ScopedLogger(Logger &&logger, const std::string &name);
-    ScopedLogger &operator=(const ScopedLogger &) = default;
+    ScopedLogger(const ScopedLogger&) = default;
+    ScopedLogger(NoLogger&& logger);
+    ScopedLogger(NoLogger&& logger, const std::string& name);
+    ScopedLogger(Logger&& logger);
+    ScopedLogger(Logger&& logger, const std::string& name);
+    ScopedLogger& operator=(const ScopedLogger&) = default;
     ~ScopedLogger();
 
     void Finish();
 
 private:
-    Logger *logger_ = nullptr;
+    Logger* logger_ = nullptr;
 };
 
 #define LOGGER_ARG(level) __FILE__, __func__, __LINE__, (Logger::LOG_LEVEL::level)
@@ -147,87 +147,92 @@ private:
 /*
  * @brief stdout
  */
-#define LOGNSO(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::SetToNoReturn, Logger::SetToContinue, Logger::OutputByStdout, NULL)
-#define LOGCSO(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::SetToContinue, Logger::OutputByStdout, NULL)
-#define LOGSO(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::OutputByStdout, NULL)
-#define LOGSO_FUNC(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFunc, Logger::OutputByStdout, NULL)
-#define LOGSO_FUNC_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFuncLine, Logger::OutputByStdout, NULL)
-#define LOGSO_FILE_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFileLine, Logger::OutputByStdout, NULL)
-#define LOGSO_FFL(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFileFuncLine, Logger::OutputByStdout, NULL)
-#define LOGSO_PT(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::OutputByStdout, NULL)
-#define LOGSO_PT_FUNC(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFunc, Logger::OutputByStdout, NULL)
-#define LOGSO_PT_FUNC_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFuncLine, Logger::OutputByStdout, NULL)
-#define LOGSO_PT_FILE_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFileLine, Logger::OutputByStdout, NULL)
-#define LOGSO_PT_FFL(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFileFuncLine, Logger::OutputByStdout, NULL)
+#define LOGNSO(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::SetToNoReturn, Logger::SetToContinue, Logger::OutputByStdout, NULL)
+#define LOGCSO(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::SetToContinue, Logger::OutputByStdout, NULL)
+#define LOGSO(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::OutputByStdout, NULL)
+#define LOGSO_FUNC(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFunc, Logger::OutputByStdout, NULL)
+#define LOGSO_FUNC_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFuncLine, Logger::OutputByStdout, NULL)
+#define LOGSO_FILE_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFileLine, Logger::OutputByStdout, NULL)
+#define LOGSO_FFL(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFileFuncLine, Logger::OutputByStdout, NULL)
+#define LOGSO_PT(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::OutputByStdout, NULL)
+#define LOGSO_PT_FUNC(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFunc, Logger::OutputByStdout, NULL)
+#define LOGSO_PT_FUNC_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFuncLine, Logger::OutputByStdout, NULL)
+#define LOGSO_PT_FILE_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFileLine, Logger::OutputByStdout, NULL)
+#define LOGSO_PT_FFL(level, ...)                                                                                       \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFileFuncLine, Logger::OutputByStdout, \
+        NULL)
 
 /*
  * @brief stderr
  */
-#define LOGNSE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::SetToNoReturn, Logger::SetToContinue, Logger::OutputByStderr, NULL)
-#define LOGCSE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::SetToContinue, Logger::OutputByStderr, NULL)
-#define LOGSE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::OutputByStderr, NULL)
-#define LOGSE_FUNC(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFunc, Logger::OutputByStderr, NULL)
-#define LOGSE_FUNC_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFuncLine, Logger::OutputByStderr, NULL)
-#define LOGSE_FILE_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFileLine, Logger::OutputByStderr, NULL)
-#define LOGSE_FFL(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFileFuncLine, Logger::OutputByStderr, NULL)
-#define LOGSE_PT(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::OutputByStderr, NULL)
-#define LOGSE_PT_FUNC(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFunc, Logger::OutputByStderr, NULL)
-#define LOGSE_PT_FUNC_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFuncLine, Logger::OutputByStderr, NULL)
-#define LOGSE_PT_FILE_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFileLine, Logger::OutputByStderr, NULL)
-#define LOGSE_PT_FFL(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFileFuncLine, Logger::OutputByStderr, NULL)
+#define LOGNSE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::SetToNoReturn, Logger::SetToContinue, Logger::OutputByStderr, NULL)
+#define LOGCSE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::SetToContinue, Logger::OutputByStderr, NULL)
+#define LOGSE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::OutputByStderr, NULL)
+#define LOGSE_FUNC(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFunc, Logger::OutputByStderr, NULL)
+#define LOGSE_FUNC_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFuncLine, Logger::OutputByStderr, NULL)
+#define LOGSE_FILE_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFileLine, Logger::OutputByStderr, NULL)
+#define LOGSE_FFL(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFileFuncLine, Logger::OutputByStderr, NULL)
+#define LOGSE_PT(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::OutputByStderr, NULL)
+#define LOGSE_PT_FUNC(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFunc, Logger::OutputByStderr, NULL)
+#define LOGSE_PT_FUNC_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFuncLine, Logger::OutputByStderr, NULL)
+#define LOGSE_PT_FILE_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFileLine, Logger::OutputByStderr, NULL)
+#define LOGSE_PT_FFL(level, ...)                                                                                       \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFileFuncLine, Logger::OutputByStderr, \
+        NULL)
 
 /*
  * @brief filelog
  */
-#define DEFINE_FILE_LABEL(str) namespace { constexpr const char *FILE_LABEL = str; }
-#define LOGNF(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::SetToNoReturn, Logger::SetToContinue, Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGCF(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::SetToContinue, Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGF(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGF_FUNC(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFunc, Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGF_FUNC_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFuncLine, Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGF_FILE_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFileLine, Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGF_FFL(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendFileFuncLine, Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGF_PT(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGF_PT_FUNC(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFunc, Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGF_PT_FUNC_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFuncLine, Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGF_PT_FILE_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFileLine, Logger::OutputByFileLog, FILE_LABEL, NULL)
-#define LOGF_PT_FFL(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::AppendFileFuncLine, Logger::OutputByFileLog, FILE_LABEL, NULL)
+#define DEFINE_FILE_LABEL(str)              \
+    namespace {                             \
+    constexpr const char* FILE_LABEL = str; \
+    }
+#define LOGNF(level, ...)                                                                                           \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::SetToNoReturn, Logger::SetToContinue, Logger::OutputByFileLog, \
+        FILE_LABEL, NULL)
+#define LOGCF(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::SetToContinue, Logger::OutputByFileLog, FILE_LABEL, NULL)
+#define LOGF(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::OutputByFileLog, FILE_LABEL, NULL)
+#define LOGF_FUNC(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFunc, Logger::OutputByFileLog, FILE_LABEL, NULL)
+#define LOGF_FUNC_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFuncLine, Logger::OutputByFileLog, FILE_LABEL, NULL)
+#define LOGF_FILE_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFileLine, Logger::OutputByFileLog, FILE_LABEL, NULL)
+#define LOGF_FFL(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendFileFuncLine, Logger::OutputByFileLog, FILE_LABEL, NULL)
+#define LOGF_PT(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::OutputByFileLog, FILE_LABEL, NULL)
+#define LOGF_PT_FUNC(level, ...)                                                                                \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFunc, Logger::OutputByFileLog, \
+        FILE_LABEL, NULL)
+#define LOGF_PT_FUNC_LINE(level, ...)                                                                               \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFuncLine, Logger::OutputByFileLog, \
+        FILE_LABEL, NULL)
+#define LOGF_PT_FILE_LINE(level, ...)                                                                               \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFileLine, Logger::OutputByFileLog, \
+        FILE_LABEL, NULL)
+#define LOGF_PT_FFL(level, ...)                                                                \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::AppendFileFuncLine, \
+        Logger::OutputByFileLog, FILE_LABEL, NULL)
 } // namespace TextEngine
 } // namespace Rosen
 } // namespace OHOS

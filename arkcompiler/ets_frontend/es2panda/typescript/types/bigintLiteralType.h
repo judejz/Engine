@@ -22,33 +22,26 @@ namespace panda::es2panda::checker {
 
 class BigintLiteralType : public Type {
 public:
-    BigintLiteralType(util::StringView value, bool negative)
-        : Type(TypeFlag::BIGINT_LITERAL), value_(value), negative_(negative)
-    {
-    }
+  BigintLiteralType(util::StringView value, bool negative)
+      : Type(TypeFlag::BIGINT_LITERAL), value_(value), negative_(negative) {}
 
-    const util::StringView &Value() const
-    {
-        return value_;
-    }
+  const util::StringView &Value() const { return value_; }
 
-    bool Negative() const
-    {
-        return negative_;
-    }
+  bool Negative() const { return negative_; }
 
-    void ToString(std::stringstream &ss) const override;
-    void ToStringAsSrc(std::stringstream &ss) const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  void ToStringAsSrc(std::stringstream &ss) const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 
 private:
-    util::StringView value_;
-    bool negative_;
+  util::StringView value_;
+  bool negative_;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_BIGINT_LITERAL_TYPE_H */

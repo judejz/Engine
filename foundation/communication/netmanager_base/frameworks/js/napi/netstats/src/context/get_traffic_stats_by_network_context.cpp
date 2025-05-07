@@ -29,7 +29,9 @@ constexpr const char *SIM_ID = "simId";
 } // namespace
 
 GetTrafficStatsByNetworkContext::GetTrafficStatsByNetworkContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager) {}
+    : BaseContext(env, manager)
+{
+}
 
 void GetTrafficStatsByNetworkContext::ParseParams(napi_value *params, size_t paramsCount)
 {
@@ -71,16 +73,17 @@ bool GetTrafficStatsByNetworkContext::CheckNetworkParams(napi_value *params, siz
         SetNeedThrowException(true);
         return false;
     }
-    bool checkNetBearType = NapiUtils::GetValueType(
-        GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], NET_BEAR_TYPE)) == napi_number;
-    bool checkStartTime = NapiUtils::GetValueType(
-        GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], START_TIME)) == napi_number;
-    bool checkEndTime = NapiUtils::GetValueType(
-        GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], END_TIME)) == napi_number;
+    bool checkNetBearType =
+        NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], NET_BEAR_TYPE)) ==
+        napi_number;
+    bool checkStartTime = NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0],
+                                                                                        START_TIME)) == napi_number;
+    bool checkEndTime = NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0],
+                                                                                      END_TIME)) == napi_number;
     bool checkSimId = true;
     if (hasSimId) {
         checkSimId = NapiUtils::GetValueType(
-            GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], SIM_ID)) == napi_number;
+                         GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], SIM_ID)) == napi_number;
     }
     if (!(checkNetBearType && checkStartTime && checkEndTime && checkSimId)) {
         NETMANAGER_BASE_LOGE(

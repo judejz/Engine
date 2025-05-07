@@ -26,31 +26,30 @@
 namespace panda::ecmascript {
 class SharedFullGC : public GarbageCollector {
 public:
-    explicit SharedFullGC(SharedHeap *heap) : sHeap_(heap), sWorkManager_(heap->GetWorkManager()) {}
-    ~SharedFullGC() override = default;
-    NO_COPY_SEMANTIC(SharedFullGC);
-    NO_MOVE_SEMANTIC(SharedFullGC);
+  explicit SharedFullGC(SharedHeap *heap)
+      : sHeap_(heap), sWorkManager_(heap->GetWorkManager()) {}
+  ~SharedFullGC() override = default;
+  NO_COPY_SEMANTIC(SharedFullGC);
+  NO_MOVE_SEMANTIC(SharedFullGC);
 
-    void RunPhases() override;
-    void ResetWorkManager(SharedGCWorkManager *workManager);
-    void SetForAppSpawn(bool flag)
-    {
-        isAppspawn_ = flag;
-    }
+  void RunPhases() override;
+  void ResetWorkManager(SharedGCWorkManager *workManager);
+  void SetForAppSpawn(bool flag) { isAppspawn_ = flag; }
+
 protected:
-    void Initialize() override;
-    void Mark() override;
-    void Sweep() override;
-    void Finish() override;
+  void Initialize() override;
+  void Mark() override;
+  void Sweep() override;
+  void Finish() override;
 
 private:
-    void UpdateRecordWeakReference();
-    bool HasEvacuated(Region *region);
+  void UpdateRecordWeakReference();
+  bool HasEvacuated(Region *region);
 
-    SharedHeap *sHeap_  {nullptr};
-    SharedGCWorkManager *sWorkManager_ {nullptr};
-    bool isAppspawn_ {false};
+  SharedHeap *sHeap_{nullptr};
+  SharedGCWorkManager *sWorkManager_{nullptr};
+  bool isAppspawn_{false};
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_SHARED_HEAP_SHARED_FULL_GC_H
+#endif // ECMASCRIPT_MEM_SHARED_HEAP_SHARED_FULL_GC_H

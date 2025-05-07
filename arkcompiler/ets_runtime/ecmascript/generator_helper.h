@@ -24,14 +24,18 @@
 namespace panda::ecmascript {
 class GeneratorHelper {
 public:
-    static JSHandle<JSObject> Next(JSThread *thread, const JSHandle<GeneratorContext> &genContext, JSTaggedValue value);
+  static JSHandle<JSObject> Next(JSThread *thread,
+                                 const JSHandle<GeneratorContext> &genContext,
+                                 JSTaggedValue value);
 
-    static JSHandle<JSObject> Return(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                                     JSTaggedValue value);
+  static JSHandle<JSObject> Return(JSThread *thread,
+                                   const JSHandle<GeneratorContext> &genContext,
+                                   JSTaggedValue value);
 
-    static JSHandle<JSObject> Throw(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                                    JSTaggedValue value);
+  static JSHandle<JSObject> Throw(JSThread *thread,
+                                  const JSHandle<GeneratorContext> &genContext,
+                                  JSTaggedValue value);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_GENERATOR_HELPER_H
+#endif // ECMASCRIPT_GENERATOR_HELPER_H

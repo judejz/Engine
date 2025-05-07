@@ -17,34 +17,26 @@
 
 namespace panda::es2panda::checker {
 
-void StringType::ToString(std::stringstream &ss) const
-{
-    ss << "string";
+void StringType::ToString(std::stringstream &ss) const { ss << "string"; }
+
+void StringType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsStringType()) {
+    relation->Result(true);
+  }
 }
 
-void StringType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsStringType()) {
-        relation->Result(true);
-    }
+void StringType::AssignmentTarget(TypeRelation *relation, Type *source) {
+  if (source->IsStringLiteralType()) {
+    relation->Result(true);
+  }
 }
 
-void StringType::AssignmentTarget(TypeRelation *relation, Type *source)
-{
-    if (source->IsStringLiteralType()) {
-        relation->Result(true);
-    }
+TypeFacts StringType::GetTypeFacts() const { return TypeFacts::STRING_FACTS; }
+
+Type *StringType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                              [[maybe_unused]] TypeRelation *relation,
+                              [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-TypeFacts StringType::GetTypeFacts() const
-{
-    return TypeFacts::STRING_FACTS;
-}
-
-Type *StringType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                              [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
-}
-
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

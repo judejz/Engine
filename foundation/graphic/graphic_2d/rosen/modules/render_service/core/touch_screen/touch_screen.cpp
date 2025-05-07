@@ -13,8 +13,10 @@
  * limitations under the License.
  */
 
-#include <dlfcn.h>
 #include "touch_screen.h"
+
+#include <dlfcn.h>
+
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
@@ -47,5 +49,5 @@ void TouchScreen::InitTouchScreen()
     }
     RS_LOGI("touch scree wrapper init success");
 }
-} // namespace MMI
+} // namespace Rosen
 } // namespace OHOS

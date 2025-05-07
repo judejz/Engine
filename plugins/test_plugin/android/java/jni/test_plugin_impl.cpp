@@ -19,6 +19,7 @@
 
 #include "inner_api/plugin_utils_inner.h"
 #include "log.h"
+
 #include "plugins/test_plugin/android/java/jni/test_plugin_jni.h"
 
 namespace OHOS::Plugin {

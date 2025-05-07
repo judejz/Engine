@@ -165,8 +165,8 @@ void RenderCheckable::InitTouchRecognizer()
             const auto& locationInfo = info.GetTouches().front();
             double moveDeltaX = locationInfo.GetLocalLocation().GetX();
             double moveDeltaY = locationInfo.GetLocalLocation().GetY();
-            if ((moveDeltaX < 0 || moveDeltaX > renderCheckable->width_)
-                || (moveDeltaY < 0 || moveDeltaY > renderCheckable->height_)) {
+            if ((moveDeltaX < 0 || moveDeltaX > renderCheckable->width_) ||
+                (moveDeltaY < 0 || moveDeltaY > renderCheckable->height_)) {
                 renderCheckable->isTouch_ = false;
                 renderCheckable->MarkNeedLayout();
             }

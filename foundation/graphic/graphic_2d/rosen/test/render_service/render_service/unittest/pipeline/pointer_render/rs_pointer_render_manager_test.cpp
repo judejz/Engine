@@ -14,9 +14,10 @@
  */
 
 #include "gtest/gtest.h"
-#include "pipeline/rs_processor_factory.h"
-#include "pipeline/rs_main_thread.h"
+
 #include "pipeline/pointer_render/rs_pointer_render_manager.h"
+#include "pipeline/rs_main_thread.h"
+#include "pipeline/rs_processor_factory.h"
 using namespace testing;
 using namespace testing::ext;
 
@@ -35,12 +36,12 @@ void RSPointerRenderManagerTest::SetUpTestCase()
 {
     renderContext_->InitializeEglContext();
     renderContext_->SetUpGpuContext();
-#if defined (RS_ENABLE_VK)
+#if defined(RS_ENABLE_VK)
     auto vkImageManager = std::make_shared<RSVkImageManager>();
     RSPointerRenderManager::InitInstance(vkImageManager);
 #endif
 
-#if defined (RS_ENABLE_GL) && defined (RS_ENABLE_EGLIMAGE)
+#if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
     auto eglImageManager = std::make_shared<RSEglImageManager>(renderContext_->GetEGLDisplay());
     RSPointerRenderManager::InitInstance(eglImageManager);
 #endif
@@ -61,8 +62,7 @@ void RSPointerRenderManagerTest::TearDown() {}
  */
 HWTEST_F(RSPointerRenderManagerTest, ColorPickerWithImage, TestSize.Level1)
 {
-    const Drawing::ImageInfo info =
-    Drawing::ImageInfo{200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE };
+    const Drawing::ImageInfo info = Drawing::ImageInfo { 200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE };
     auto surface = Drawing::Surface::MakeRaster(info);
     auto canvas = surface->GetCanvas();
     canvas->Clear(Drawing::Color::COLOR_YELLOW);
@@ -74,8 +74,8 @@ HWTEST_F(RSPointerRenderManagerTest, ColorPickerWithImage, TestSize.Level1)
 
     Drawing::Canvas drawingCanvas;
     RSPaintFilterCanvas paintFilterCanvas(&drawingCanvas);
-    auto rsUniRenderProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_COMPOSITE);
+    auto rsUniRenderProcessor =
+        RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE);
 
     auto& nodeMap = RSMainThread::Instance()->GetContext().GetMutableNodeMap();
     nodeMap.surfaceNodeMap_[0] = nullptr;
@@ -105,8 +105,7 @@ HWTEST_F(RSPointerRenderManagerTest, ColorPickerWithImage, TestSize.Level1)
  */
 HWTEST_F(RSPointerRenderManagerTest, ColorPickerWithoutImage, TestSize.Level1)
 {
-    const Drawing::ImageInfo info =
-    Drawing::ImageInfo{200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE };
+    const Drawing::ImageInfo info = Drawing::ImageInfo { 200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE };
     auto surface = Drawing::Surface::MakeRaster(info);
     auto canvas = surface->GetCanvas();
     canvas->Clear(Drawing::Color::COLOR_YELLOW);
@@ -118,8 +117,8 @@ HWTEST_F(RSPointerRenderManagerTest, ColorPickerWithoutImage, TestSize.Level1)
 
     Drawing::Canvas drawingCanvas;
     RSPaintFilterCanvas paintFilterCanvas(&drawingCanvas);
-    auto rsUniRenderProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_COMPOSITE);
+    auto rsUniRenderProcessor =
+        RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE);
 
     auto& nodeMap = RSMainThread::Instance()->GetContext().GetMutableNodeMap();
     nodeMap.surfaceNodeMap_[0] = nullptr;

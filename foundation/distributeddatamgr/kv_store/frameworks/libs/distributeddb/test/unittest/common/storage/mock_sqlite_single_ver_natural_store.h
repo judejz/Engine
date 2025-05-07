@@ -21,15 +21,13 @@
 namespace DistributedDB {
 class MockSqliteSingleVerNaturalStore : public SQLiteSingleVerNaturalStore {
 public:
-    void CallAsyncDataMigration() const
-    {
-        SQLiteSingleVerNaturalStore::AsyncDataMigration(nullptr);
-    }
+  void CallAsyncDataMigration() const {
+    SQLiteSingleVerNaturalStore::AsyncDataMigration(nullptr);
+  }
 
-    void CallReleaseResources()
-    {
-        SQLiteSingleVerNaturalStore::ReleaseResources();
-    }
+  void CallReleaseResources() {
+    SQLiteSingleVerNaturalStore::ReleaseResources();
+  }
 };
-}
+} // namespace DistributedDB
 #endif // MOCK_SQLITE_SINGLE_VER_NATURAL_STORE_H

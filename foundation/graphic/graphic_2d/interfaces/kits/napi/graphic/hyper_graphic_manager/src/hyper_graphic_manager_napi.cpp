@@ -22,9 +22,10 @@
 #include "hgm_command.h"
 #include "js_native_api.h"
 #include "js_native_api_types.h"
-#include "napi/native_common.h"
 #include "napi/native_api.h"
+#include "napi/native_common.h"
 #include "screen_types.h"
+
 #include "transaction/rs_interfaces.h"
 
 namespace OHOS {
@@ -39,7 +40,7 @@ static napi_value SetRefreshRateMode(napi_env env, napi_callback_info info)
     napi_value arg[argc];
     napi_get_cb_info(env, info, &argc, arg, nullptr, nullptr);
 
-    //get refresh rate mode to set
+    // get refresh rate mode to set
     napi_valuetype valueType;
     status = napi_typeof(env, arg[0], &valueType);
     if (status != napi_ok) {
@@ -76,7 +77,7 @@ static napi_value GetScreenSupportedRefreshRates(napi_env env, napi_callback_inf
     napi_value arg[argc];
     napi_get_cb_info(env, info, &argc, arg, nullptr, nullptr);
 
-    //get the screenId
+    // get the screenId
     napi_valuetype valueType;
     status = napi_typeof(env, arg[0], &valueType);
     if (status != napi_ok) {
@@ -165,15 +166,13 @@ static napi_value HgmInit(napi_env env, napi_value exports)
 }
 EXTERN_C_END
 
-static napi_module hgm_module = {
-    .nm_version = 1,
+static napi_module hgm_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = "libhgmnapi",
     .nm_register_func = HgmInit,
     .nm_modname = "libhgmnapi",
     .nm_priv = ((void*)0),
-    .reserved = {0}
-};
+    .reserved = { 0 } };
 
 extern "C" __attribute__((constructor)) void RegisterModule(void)
 {

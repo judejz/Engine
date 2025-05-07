@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
-#include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/pattern/list/list_item_layout_property.h"
+
 #include "core/components/common/layout/constants.h"
+#include "core/components_ng/base/inspector_filter.h"
 #include "core/components_v2/list/list_properties.h"
 
 namespace OHOS::Ace::NG {
@@ -60,8 +61,8 @@ void ListItemLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const
     }
     if (propEdgeEffect_.has_value()) {
         auto swipeAction = JsonUtil::Create(true);
-        swipeAction->Put("edgeEffect", propEdgeEffect_.value() == V2::SwipeEdgeEffect::Spring ?
-            "SwipeEdgeEffect.Spring" : "SwipeEdgeEffect.Node");
+        swipeAction->Put("edgeEffect",
+            propEdgeEffect_.value() == V2::SwipeEdgeEffect::Spring ? "SwipeEdgeEffect.Spring" : "SwipeEdgeEffect.Node");
         json->PutExtAttr("swipeAction", swipeAction, filter);
     } else {
         auto swipeAction = JsonUtil::Create(true);
@@ -72,4 +73,4 @@ void ListItemLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const
     json->PutExtAttr("endDeleteAreaDistance",
         propEndDeleteAreaDistance_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
 }
-}
+} // namespace OHOS::Ace::NG

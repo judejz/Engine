@@ -16,26 +16,25 @@
 #include "file_layout.h"
 
 namespace maple {
-std::string GetLayoutTypeString(uint32_t type)
-{
-    switch (type) {
-        case kLayoutBootHot:
-            return "BootHot";
-        case kLayoutBothHot:
-            return "BothHot";
-        case kLayoutRunHot:
-            return "RunHot";
-        case kLayoutStartupOnly:
-            return "StartupOnly";
-        case kLayoutUsedOnce:
-            return "UsedOnce";
-        case kLayoutExecuted:
-            return "UsedMaybe";
-        case kLayoutUnused:
-            return "Unused";
-        default:
-            std::cerr << "no such type" << std::endl;
-            return "";
-    }
+std::string GetLayoutTypeString(uint32_t type) {
+  switch (type) {
+  case kLayoutBootHot:
+    return "BootHot";
+  case kLayoutBothHot:
+    return "BothHot";
+  case kLayoutRunHot:
+    return "RunHot";
+  case kLayoutStartupOnly:
+    return "StartupOnly";
+  case kLayoutUsedOnce:
+    return "UsedOnce";
+  case kLayoutExecuted:
+    return "UsedMaybe";
+  case kLayoutUnused:
+    return "Unused";
+  default:
+    std::cerr << "no such type" << std::endl;
+    return "";
+  }
 }
-}  // namespace maple
+} // namespace maple

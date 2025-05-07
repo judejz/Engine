@@ -31,8 +31,7 @@ MaskFilter::MaskFilter(FilterType t, BlurType blurType, scalar sigma, bool respe
 MaskFilter::MaskFilter() noexcept : type_(MaskFilter::FilterType::NO_TYPE), impl_(ImplFactory::CreateMaskFilterImpl())
 {}
 
-MaskFilter::MaskFilter(FilterType t) noexcept : type_(t), impl_(ImplFactory::CreateMaskFilterImpl())
-{}
+MaskFilter::MaskFilter(FilterType t) noexcept : type_(t), impl_(ImplFactory::CreateMaskFilterImpl()) {}
 
 MaskFilter::FilterType MaskFilter::GetType() const
 {

@@ -44,10 +44,10 @@
 #include "core/components_ng/pattern/select/select_pattern.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/components_v2/inspector/inspector_constants.h"
 #include "core/components_ng/syntax/lazy_for_each_model.h"
 #include "core/components_ng/syntax/lazy_for_each_node.h"
 #include "core/components_ng/syntax/lazy_layout_wrapper_builder.h"
+#include "core/components_v2/inspector/inspector_constants.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -1301,8 +1301,7 @@ HWTEST_F(SelectTestNg, SelectOptionHeight001, TestSize.Level1)
      */
     auto menu = selectPattern->GetMenuNode();
     auto menuLayoutProperty = menu->GetLayoutProperty<MenuLayoutProperty>();
-    EXPECT_EQ(menuLayoutProperty->GetSelectModifiedHeight().value(),
-    OPTION_HEIGHT.ConvertToPx());
+    EXPECT_EQ(menuLayoutProperty->GetSelectModifiedHeight().value(), OPTION_HEIGHT.ConvertToPx());
 }
 
 /**
@@ -1855,7 +1854,6 @@ HWTEST_F(SelectTestNg, SelectLayoutPropertyTest006, TestSize.Level1)
     EXPECT_NE(layoutWrapper->GetOrCreateChildByIndex(0), nullptr);
 }
 
-
 HWTEST_F(SelectTestNg, selectMenuPatterntTest001, TestSize.Level1)
 {
     /**
@@ -1874,7 +1872,7 @@ HWTEST_F(SelectTestNg, selectMenuPatterntTest001, TestSize.Level1)
     auto node = [params](MenuItemConfiguration config) -> RefPtr<FrameNode> {
         EXPECT_EQ(params[0].text, config.value_);
         EXPECT_EQ(params[0].icon, config.icon_);
-    return nullptr;
+        return nullptr;
     };
     selectModelNG.SetBuilderFunc(select, node);
     auto menuNode = selectPattern->GetMenuNode();

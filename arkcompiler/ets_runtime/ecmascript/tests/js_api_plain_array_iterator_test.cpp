@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include "ecmascript/js_api/js_api_plain_array.h"
 #include "ecmascript/containers/containers_private.h"
 #include "ecmascript/ecma_string.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/global_env.h"
+#include "ecmascript/js_api/js_api_plain_array.h"
 #include "ecmascript/js_api/js_api_plain_array_iterator.h"
 #include "ecmascript/js_function.h"
 #include "ecmascript/js_handle.h"
@@ -34,10 +34,9 @@ using namespace panda::ecmascript;
 namespace panda::test {
 class JSAPIPlainArrayIteratorTest : public BaseTestWithScope<false> {
 protected:
-    JSAPIPlainArray *CreatePlainArray()
-    {
-        return EcmaContainerCommon::CreatePlainArray(thread);
-    }
+  JSAPIPlainArray *CreatePlainArray() {
+    return EcmaContainerCommon::CreatePlainArray(thread);
+  }
 };
 
 /**
@@ -46,25 +45,27 @@ protected:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIPlainArrayIteratorTest, SpecailReturnOfNextCreatePlainArrayIterator)
-{
-    JSHandle<JSAPIPlainArray> jsPlainArray(thread, CreatePlainArray());
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIPlainArrayIterator> plainArrayIterator = factory->NewJSAPIPlainArrayIterator(
-        jsPlainArray, IterationKind::KEY);
-    plainArrayIterator->SetIteratedPlainArray(thread, JSTaggedValue::Undefined());
+HWTEST_F_L0(JSAPIPlainArrayIteratorTest,
+            SpecailReturnOfNextCreatePlainArrayIterator) {
+  JSHandle<JSAPIPlainArray> jsPlainArray(thread, CreatePlainArray());
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIPlainArrayIterator> plainArrayIterator =
+      factory->NewJSAPIPlainArrayIterator(jsPlainArray, IterationKind::KEY);
+  plainArrayIterator->SetIteratedPlainArray(thread, JSTaggedValue::Undefined());
 
-    // test Next exception
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  // test Next exception
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIPlainArrayIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        EXPECT_EXCEPTION();
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIPlainArrayIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    EXPECT_EXCEPTION();
+  }
 }
 } // namespace panda::test

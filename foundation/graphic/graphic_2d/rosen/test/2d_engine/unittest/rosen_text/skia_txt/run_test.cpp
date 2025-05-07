@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "font_collection.h"
+#include "gtest/gtest.h"
 #include "paragraph_builder.h"
 #include "paragraph_style.h"
 #include "run_impl.h"
@@ -78,9 +78,7 @@ void RunTest::SetUpTestCase()
     }
 }
 
-void RunTest::TearDownTestCase()
-{
-}
+void RunTest::TearDownTestCase() {}
 
 /*
  * @tc.name: RunTest001

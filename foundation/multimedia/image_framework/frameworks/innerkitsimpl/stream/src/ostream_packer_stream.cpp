@@ -27,33 +27,32 @@
 namespace OHOS {
 namespace Media {
 
-OstreamPackerStream::OstreamPackerStream(std::ostream &outputStream) : outputStream_(&outputStream) {}
+OstreamPackerStream::OstreamPackerStream(std::ostream &outputStream)
+    : outputStream_(&outputStream) {}
 
-bool OstreamPackerStream::Write(const uint8_t *buffer, uint32_t size)
-{
-    if ((buffer == nullptr) || (size == 0)) {
-        IMAGE_LOGE("input parameter invalid.");
-        return false;
-    }
-    outputStream_->write(reinterpret_cast<const char *>(buffer), size);
-    return true;
+bool OstreamPackerStream::Write(const uint8_t *buffer, uint32_t size) {
+  if ((buffer == nullptr) || (size == 0)) {
+    IMAGE_LOGE("input parameter invalid.");
+    return false;
+  }
+  outputStream_->write(reinterpret_cast<const char *>(buffer), size);
+  return true;
 }
 
-void OstreamPackerStream::Flush()
-{
-    if (outputStream_ != nullptr) {
-        outputStream_->flush();
-    }
+void OstreamPackerStream::Flush() {
+  if (outputStream_ != nullptr) {
+    outputStream_->flush();
+  }
 }
 
-int64_t OstreamPackerStream::BytesWritten()
-{
-    return (outputStream_ != nullptr) ? static_cast<int64_t>(outputStream_->tellp()) : 0;
+int64_t OstreamPackerStream::BytesWritten() {
+  return (outputStream_ != nullptr)
+             ? static_cast<int64_t>(outputStream_->tellp())
+             : 0;
 }
 
-ImagePlugin::OutputStreamType OstreamPackerStream::GetType()
-{
-    return ImagePlugin::OutputStreamType::OSTREAM_PACKER;
+ImagePlugin::OutputStreamType OstreamPackerStream::GetType() {
+  return ImagePlugin::OutputStreamType::OSTREAM_PACKER;
 }
 } // namespace Media
 } // namespace OHOS

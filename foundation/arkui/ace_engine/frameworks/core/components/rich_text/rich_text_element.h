@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RICHTEXT_RICHTEXT_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RICHTEXT_RICHTEXT_ELEMENT_H
 
-#include "core/pipeline/base/render_element.h"
 #include "core/components/rich_text/resource/rich_text_delegate.h"
+#include "core/pipeline/base/render_element.h"
 
 namespace OHOS::Ace {
 
@@ -38,6 +38,7 @@ public:
     {
         return delegate_;
     }
+
 private:
     std::string richTextData_;
     RefPtr<RichTextDelegate> delegate_;

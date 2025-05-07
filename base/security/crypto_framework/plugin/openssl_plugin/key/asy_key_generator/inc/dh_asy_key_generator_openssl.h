@@ -24,7 +24,8 @@
 extern "C" {
 #endif
 
-HcfResult HcfAsyKeyGeneratorSpiDhCreate(HcfAsyKeyGenParams *params, HcfAsyKeyGeneratorSpi **generator);
+HcfResult HcfAsyKeyGeneratorSpiDhCreate(HcfAsyKeyGenParams *params,
+                                        HcfAsyKeyGeneratorSpi **generator);
 
 #ifdef __cplusplus
 }

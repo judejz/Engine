@@ -27,51 +27,52 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base::utf_helper;
 
 namespace OHOS {
-void JSValueRefIsJSArrayFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            return;
-        }
-        JSHandle<JSTaggedValue> jsArrayTag = JSArray::ArrayCreate(vm->GetJSThread(), JSTaggedNumber(0));
-        Local<JSValueRef> jsArray = JSNApiHelper::ToLocal<JSTypedArray>(jsArrayTag);
-        jsArray->IsJSArray(vm);
+void JSValueRefIsJSArrayFuzzTest([[maybe_unused]] const uint8_t *data,
+                                 size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
-    return;
+    JSHandle<JSTaggedValue> jsArrayTag =
+        JSArray::ArrayCreate(vm->GetJSThread(), JSTaggedNumber(0));
+    Local<JSValueRef> jsArray = JSNApiHelper::ToLocal<JSTypedArray>(jsArrayTag);
+    jsArray->IsJSArray(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
 
-void JSValueRefIsJSPrimitiveNumberFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            return;
-        }
-        ObjectFactory *factory = vm->GetFactory();
-        JSHandle<JSTaggedValue> jstagvalue;
-        JSHandle<JSPrimitiveRef> jsprimitive = factory->NewJSPrimitiveRef(PrimitiveType::PRIMITIVE_NUMBER, jstagvalue);
-        JSHandle<JSTaggedValue> jspri = JSHandle<JSTaggedValue>::Cast(jsprimitive);
-        Local<JSValueRef> object = JSNApiHelper::ToLocal<JSValueRef>(jspri);
-        object->IsJSPrimitiveNumber(vm);
+void JSValueRefIsJSPrimitiveNumberFuzzTest([[maybe_unused]] const uint8_t *data,
+                                           size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
-    return;
+    ObjectFactory *factory = vm->GetFactory();
+    JSHandle<JSTaggedValue> jstagvalue;
+    JSHandle<JSPrimitiveRef> jsprimitive =
+        factory->NewJSPrimitiveRef(PrimitiveType::PRIMITIVE_NUMBER, jstagvalue);
+    JSHandle<JSTaggedValue> jspri = JSHandle<JSTaggedValue>::Cast(jsprimitive);
+    Local<JSValueRef> object = JSNApiHelper::ToLocal<JSValueRef>(jspri);
+    object->IsJSPrimitiveNumber(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefIsJSArrayFuzzTest(data, size);
-    OHOS::JSValueRefIsJSPrimitiveNumberFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefIsJSArrayFuzzTest(data, size);
+  OHOS::JSValueRefIsJSPrimitiveNumberFuzzTest(data, size);
+  return 0;
 }

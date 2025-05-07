@@ -20,23 +20,21 @@ namespace panda::test {
 using FileHeaderBase = panda::ecmascript::base::FileHeaderBase;
 class AotVersionTest : public testing::Test {
 public:
-    void SetUp() override
-    {
-    }
+  void SetUp() override {}
 
-    void TearDown() override
-    {
-    }
+  void TearDown() override {}
 };
 
-
-HWTEST_F_L0(AotVersionTest, GetAOTVersion)
-{
-    std::string version = "";
-    int32_t ret = panda::ecmascript::GetAOTVersion(version);
-    std::string aotVersionActual = panda::ecmascript::AOTFileVersion::GetAOTVersion();
-    EXPECT_EQ(version.size(), FileHeaderBase::VERSION_SIZE * ecmascript::AOTFileVersion::VERSION_MULTIPLE_SIZE - 1);
-    EXPECT_EQ(ret, 0);
-    EXPECT_STREQ(version.c_str(), aotVersionActual.c_str());
+HWTEST_F_L0(AotVersionTest, GetAOTVersion) {
+  std::string version = "";
+  int32_t ret = panda::ecmascript::GetAOTVersion(version);
+  std::string aotVersionActual =
+      panda::ecmascript::AOTFileVersion::GetAOTVersion();
+  EXPECT_EQ(version.size(),
+            FileHeaderBase::VERSION_SIZE *
+                    ecmascript::AOTFileVersion::VERSION_MULTIPLE_SIZE -
+                1);
+  EXPECT_EQ(ret, 0);
+  EXPECT_STREQ(version.c_str(), aotVersionActual.c_str());
 }
-}
+} // namespace panda::test

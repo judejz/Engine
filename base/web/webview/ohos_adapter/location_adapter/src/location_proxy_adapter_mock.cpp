@@ -13,19 +13,19 @@
  * limitations under the License.
  */
 
-#include "location_proxy_adapter_impl.h"
-
 #include <string>
+
+#include "location_proxy_adapter_impl.h"
 
 namespace OHOS::NWeb {
 class LocationInstanceImpl : public LocationInstance {
 public:
     LocationInstanceImpl() = default;
-   
+
     LocationInstanceImpl(const LocationInstanceImpl&) = delete;
 
     LocationInstanceImpl& operator=(const LocationInstanceImpl&) = delete;
- 
+
     ~LocationInstanceImpl() = default;
 
     std::shared_ptr<LocationProxyAdapter> CreateLocationProxyAdapter() override;

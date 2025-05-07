@@ -24,31 +24,27 @@ namespace DistributedDB {
 
 const uint64_t CACHE_RECORD_DEFAULT_VERSION = 1;
 
-enum class DbType : int32_t {
-    MAIN,
-    META,
-    CACHE
-};
+enum class DbType : int32_t { MAIN, META, CACHE };
 
 struct OpenDbProperties {
-    std::string uri {};
-    bool createIfNecessary = true;
-    bool isMemDb = false;
-    std::vector<std::string> sqls {};
-    CipherType cipherType = CipherType::AES_256_GCM;
-    CipherPassword passwd {};
-    std::string schema {};
-    std::string subdir {};
-    SecurityOption securityOpt {};
-    int conflictReslovePolicy = DEFAULT_LAST_WIN;
-    bool createDirByStoreIdOnly = false;
-    uint32_t iterTimes = DBConstant::DEFAULT_ITER_TIMES;
-    // newly added RD properties
-    std::string rdConfig {};
-    bool isNeedIntegrityCheck = false;
-    bool isNeedRmCorruptedDb = false;
-    bool readOnly = false;
-    bool isHashTable = false;
+  std::string uri{};
+  bool createIfNecessary = true;
+  bool isMemDb = false;
+  std::vector<std::string> sqls{};
+  CipherType cipherType = CipherType::AES_256_GCM;
+  CipherPassword passwd{};
+  std::string schema{};
+  std::string subdir{};
+  SecurityOption securityOpt{};
+  int conflictReslovePolicy = DEFAULT_LAST_WIN;
+  bool createDirByStoreIdOnly = false;
+  uint32_t iterTimes = DBConstant::DEFAULT_ITER_TIMES;
+  // newly added RD properties
+  std::string rdConfig{};
+  bool isNeedIntegrityCheck = false;
+  bool isNeedRmCorruptedDb = false;
+  bool readOnly = false;
+  bool isHashTable = false;
 };
 
 int GetPathSecurityOption(const std::string &filePath, SecurityOption &secOpt);
@@ -65,7 +61,8 @@ int CreateNewDirsAndSetSecOption(const OpenDbProperties &option);
 
 int GetExistedSecOpt(const OpenDbProperties &option, SecurityOption &secOption);
 
-void InitCommitNotifyDataKeyStatus(SingleVerNaturalStoreCommitNotifyData *committedData, const Key &hashKey,
+void InitCommitNotifyDataKeyStatus(
+    SingleVerNaturalStoreCommitNotifyData *committedData, const Key &hashKey,
     const DataOperStatus &dataStatus);
 } // namespace DistributedDB
 

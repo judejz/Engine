@@ -17,34 +17,26 @@
 
 namespace panda::es2panda::checker {
 
-void SymbolType::ToString(std::stringstream &ss) const
-{
-    ss << "symbol";
+void SymbolType::ToString(std::stringstream &ss) const { ss << "symbol"; }
+
+void SymbolType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsSymbolType()) {
+    relation->Result(true);
+  }
 }
 
-void SymbolType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsSymbolType()) {
-        relation->Result(true);
-    }
+void SymbolType::AssignmentTarget(TypeRelation *relation, Type *source) {
+  if (source->IsSymbolType()) {
+    relation->Result(true);
+  }
 }
 
-void SymbolType::AssignmentTarget(TypeRelation *relation, Type *source)
-{
-    if (source->IsSymbolType()) {
-        relation->Result(true);
-    }
+TypeFacts SymbolType::GetTypeFacts() const { return TypeFacts::SYMBOL_FACTS; }
+
+Type *SymbolType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                              [[maybe_unused]] TypeRelation *relation,
+                              [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-TypeFacts SymbolType::GetTypeFacts() const
-{
-    return TypeFacts::SYMBOL_FACTS;
-}
-
-Type *SymbolType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                              [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
-}
-
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

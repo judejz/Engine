@@ -19,35 +19,31 @@
 
 namespace panda::es2panda::ir {
 
-void PrivateIdentifier::Iterate(const NodeTraverser &cb) const
-{
-    if (typeAnnotation_) {
-        cb(typeAnnotation_);
-    }
+void PrivateIdentifier::Iterate(const NodeTraverser &cb) const {
+  if (typeAnnotation_) {
+    cb(typeAnnotation_);
+  }
 }
 
-void PrivateIdentifier::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "PrivateIdentifier"},
-                 {"prefix", "#"},
-                 {"name", name_},
-                 {"typeAnnotation", AstDumper::Optional(typeAnnotation_)}});
+void PrivateIdentifier::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "PrivateIdentifier"},
+               {"prefix", "#"},
+               {"name", name_},
+               {"typeAnnotation", AstDumper::Optional(typeAnnotation_)}});
 }
 
-void PrivateIdentifier::Compile(compiler::PandaGen *pg) const
-{
+void PrivateIdentifier::Compile(compiler::PandaGen *pg) const {}
+
+checker::Type *PrivateIdentifier::Check(checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *PrivateIdentifier::Check(checker::Checker *checker) const
-{
-    return nullptr;
+void PrivateIdentifier::UpdateSelf(const NodeUpdater &cb,
+                                   [[maybe_unused]] binder::Binder *binder) {
+  if (typeAnnotation_) {
+    typeAnnotation_ =
+        std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
+  }
 }
 
-void PrivateIdentifier::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    if (typeAnnotation_) {
-        typeAnnotation_ = std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
-    }
-}
-
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

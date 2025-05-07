@@ -17,16 +17,18 @@
 #include "ecmascript/patch/quick_fix_manager.h"
 
 namespace panda::ecmascript {
-JSTaggedValue QuickFixHelper::CreateMainFuncWithPatch(EcmaVM *vm, MethodLiteral *mainMethodLiteral,
-                                                      const JSPandaFile *jsPandaFile)
-{
-    JSThread *thread = vm->GetJSThread();
-    if (thread->GetCurrentEcmaContext()->GetStageOfColdReload() !=
-        StageOfColdReload::NOT_COLD_RELOAD) {
-        EntityId methodId = mainMethodLiteral->GetMethodId();
-        JSTaggedValue patchVal = vm->GetQuickFixManager()->CheckAndGetPatch(thread, jsPandaFile, methodId);
-        return patchVal;
-    }
-    return JSTaggedValue::Hole();
+JSTaggedValue
+QuickFixHelper::CreateMainFuncWithPatch(EcmaVM *vm,
+                                        MethodLiteral *mainMethodLiteral,
+                                        const JSPandaFile *jsPandaFile) {
+  JSThread *thread = vm->GetJSThread();
+  if (thread->GetCurrentEcmaContext()->GetStageOfColdReload() !=
+      StageOfColdReload::NOT_COLD_RELOAD) {
+    EntityId methodId = mainMethodLiteral->GetMethodId();
+    JSTaggedValue patchVal = vm->GetQuickFixManager()->CheckAndGetPatch(
+        thread, jsPandaFile, methodId);
+    return patchVal;
+  }
+  return JSTaggedValue::Hole();
 }
-}
+} // namespace panda::ecmascript

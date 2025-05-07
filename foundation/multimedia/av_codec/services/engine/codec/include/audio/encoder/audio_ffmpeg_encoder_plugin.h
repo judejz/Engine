@@ -16,15 +16,15 @@
 #ifndef AUDIO_FFMPEG_ENCODER_PLUGIN
 #define AUDIO_FFMPEG_ENCODER_PLUGIN
 
-#include <mutex>
-#include <fstream>
 #include "audio_base_codec.h"
 #include "nocopyable.h"
+#include <fstream>
+#include <mutex>
 #ifdef __cplusplus
 extern "C" {
 #endif
-#include <libavutil/opt.h>
 #include "libavcodec/avcodec.h"
+#include <libavutil/opt.h>
 #ifdef __cplusplus
 };
 #endif
@@ -33,41 +33,41 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AudioFfmpegEncoderPlugin : NoCopyable {
 public:
-    AudioFfmpegEncoderPlugin();
-    ~AudioFfmpegEncoderPlugin();
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer);
-    int32_t Reset();
-    int32_t Release();
-    int32_t Flush();
+  AudioFfmpegEncoderPlugin();
+  ~AudioFfmpegEncoderPlugin();
+  int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
+  int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer);
+  int32_t Reset();
+  int32_t Release();
+  int32_t Flush();
 
-    int32_t AllocateContext(const std::string &name);
-    int32_t InitContext(const Format &format);
-    int32_t OpenContext();
-    int32_t InitFrame();
+  int32_t AllocateContext(const std::string &name);
+  int32_t InitContext(const Format &format);
+  int32_t OpenContext();
+  int32_t InitFrame();
 
-    std::shared_ptr<AVCodecContext> GetCodecContext() const;
-    int32_t CloseCtxLocked();
-    int32_t GetMaxInputSize() const noexcept;
-
-private:
-    int32_t maxInputSize_;
-    std::shared_ptr<AVCodec> avCodec_;
-    std::shared_ptr<AVCodecContext> avCodecContext_;
-    std::shared_ptr<AVFrame> cachedFrame_;
-    std::shared_ptr<AVPacket> avPacket_;
-    mutable std::mutex avMutext_;
-    std::mutex parameterMutex_;
-    int64_t prevPts_;
+  std::shared_ptr<AVCodecContext> GetCodecContext() const;
+  int32_t CloseCtxLocked();
+  int32_t GetMaxInputSize() const noexcept;
 
 private:
-    int32_t SendBuffer(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
-    int32_t ReceiveBuffer(std::shared_ptr<AudioBufferInfo> &outBuffer);
-    int32_t ReceivePacketSucc(std::shared_ptr<AudioBufferInfo> &outBuffer);
-    int32_t PcmFillFrame(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
-    int32_t ReAllocateContext();
-    bool codecContextValid_;
-    uint32_t channelsBytesPerSample_ {1};
+  int32_t maxInputSize_;
+  std::shared_ptr<AVCodec> avCodec_;
+  std::shared_ptr<AVCodecContext> avCodecContext_;
+  std::shared_ptr<AVFrame> cachedFrame_;
+  std::shared_ptr<AVPacket> avPacket_;
+  mutable std::mutex avMutext_;
+  std::mutex parameterMutex_;
+  int64_t prevPts_;
+
+private:
+  int32_t SendBuffer(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
+  int32_t ReceiveBuffer(std::shared_ptr<AudioBufferInfo> &outBuffer);
+  int32_t ReceivePacketSucc(std::shared_ptr<AudioBufferInfo> &outBuffer);
+  int32_t PcmFillFrame(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
+  int32_t ReAllocateContext();
+  bool codecContextValid_;
+  uint32_t channelsBytesPerSample_{1};
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

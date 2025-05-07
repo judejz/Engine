@@ -21,9 +21,10 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsStringIterator : public base::BuiltinsBase {
 public:
-    // 21.1.5.2.1
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue NextInternal(JSThread *thread, JSHandle<JSTaggedValue> thisValue);
+  // 21.1.5.2.1
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue NextInternal(JSThread *thread,
+                                    JSHandle<JSTaggedValue> thisValue);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_STRING_ITERATOR_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_STRING_ITERATOR_H

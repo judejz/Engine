@@ -36,11 +36,11 @@ public:
 };
 
 /**
-* @tc.name: verifier_constant_pool_001
-* @tc.desc: Verify abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_constant_pool_001
+ * @tc.desc: Verify abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierConstantPool, verifier_constant_pool_001, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "test_constant_pool.abc";
@@ -50,11 +50,11 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_001, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_constant_pool_002
-* @tc.desc: Verify the method id of the abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_constant_pool_002
+ * @tc.desc: Verify the method id of the abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierConstantPool, verifier_constant_pool_002, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_constant_pool.abc";
@@ -68,8 +68,8 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_002, TestSize.Level1)
 
     std::vector<unsigned char> buffer(std::istreambuf_iterator<char>(base_file), {});
 
-    std::vector<uint8_t> new_method_id = {0x0c, 0x00}; // The known string id in the abc file
-    std::vector<uint8_t> method_id = {0x0e, 0x00}; // The known method id in the abc file
+    std::vector<uint8_t> new_method_id = {0x0c, 0x00};  // The known string id in the abc file
+    std::vector<uint8_t> method_id = {0x0e, 0x00};      // The known method id in the abc file
 
     for (size_t i = buffer.size() - 1; i >= 0; --i) {
         if (buffer[i] == method_id[0] && buffer[i + 1] == method_id[1]) {
@@ -91,11 +91,11 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_002, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_constant_pool_003
-* @tc.desc: Verify the literal id of the abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_constant_pool_003
+ * @tc.desc: Verify the literal id of the abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierConstantPool, verifier_constant_pool_003, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_constant_pool.abc";
@@ -109,8 +109,8 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_003, TestSize.Level1)
 
     std::vector<unsigned char> buffer(std::istreambuf_iterator<char>(base_file), {});
 
-    std::vector<uint8_t> new_literal_id = {0x0e, 0x00}; // The known method id in the abc file
-    std::vector<uint8_t> literal_id = {0x0f, 0x00}; // The known literal id in the abc file
+    std::vector<uint8_t> new_literal_id = {0x0e, 0x00};  // The known method id in the abc file
+    std::vector<uint8_t> literal_id = {0x0f, 0x00};      // The known literal id in the abc file
 
     for (size_t i = 0; i < buffer.size(); ++i) {
         if (buffer[i] == literal_id[0] && buffer[i + 1] == literal_id[1]) {
@@ -123,7 +123,7 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_003, TestSize.Level1)
     const std::string target_file_name = GRAPH_TEST_ABC_DIR "verifier_constant_pool_003.abc";
 
     GenerateModifiedAbc(buffer, target_file_name);
-    
+
     base_file.close();
 
     {
@@ -134,11 +134,11 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_003, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_constant_pool_004
-* @tc.desc: Verify the string id of the abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_constant_pool_004
+ * @tc.desc: Verify the string id of the abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierConstantPool, verifier_constant_pool_004, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_constant_pool.abc";
@@ -152,8 +152,8 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_004, TestSize.Level1)
 
     std::vector<unsigned char> buffer(std::istreambuf_iterator<char>(base_file), {});
 
-    std::vector<uint8_t> new_string_id = {0x0f, 0x00}; // The known literal id in the abc file
-    std::vector<uint8_t> string_id = {0x0c, 0x00}; // The known string id in the abc file
+    std::vector<uint8_t> new_string_id = {0x0f, 0x00};  // The known literal id in the abc file
+    std::vector<uint8_t> string_id = {0x0c, 0x00};      // The known string id in the abc file
 
     for (size_t i = sizeof(panda_file::File::Header); i < buffer.size(); ++i) {
         if (buffer[i] == string_id[0] && buffer[i + 1] == string_id[1]) {
@@ -175,11 +175,11 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_004, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_constant_pool_006
-* @tc.desc: Verify the format of the abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_constant_pool_006
+ * @tc.desc: Verify the format of the abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierConstantPool, verifier_constant_pool_006, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_constant_pool_content.abc";
@@ -194,7 +194,7 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_006, TestSize.Level1)
     std::vector<unsigned char> buffer(std::istreambuf_iterator<char>(base_file), {});
 
     unsigned char new_opcode = 0xff;
-    std::vector<unsigned char> opcode_imm8 = {0x4f, 0x13}; // The known instruction in the abc file
+    std::vector<unsigned char> opcode_imm8 = {0x4f, 0x13};  // The known instruction in the abc file
     for (size_t i = 0; i < buffer.size() - opcode_imm8.size(); ++i) {
         if (buffer[i] == opcode_imm8[0] && buffer[i + 1] == opcode_imm8[1]) {
             buffer[i] = new_opcode;
@@ -214,11 +214,11 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_006, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_constant_pool_007
-* @tc.desc: Verify the jump instruction of the abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_constant_pool_007
+ * @tc.desc: Verify the jump instruction of the abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierConstantPool, verifier_constant_pool_007, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_constant_pool_content.abc";
@@ -233,7 +233,7 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_007, TestSize.Level1)
     std::vector<unsigned char> buffer(std::istreambuf_iterator<char>(base_file), {});
 
     unsigned char new_imm8 = 0x4f;
-    std::vector<unsigned char> opcode_imm8 = {0x4f, 0x13}; // The known jump instruction in the abc file
+    std::vector<unsigned char> opcode_imm8 = {0x4f, 0x13};  // The known jump instruction in the abc file
     for (size_t i = 0; i < buffer.size() - opcode_imm8.size(); ++i) {
         if (buffer[i] == opcode_imm8[0] && buffer[i + 1] == opcode_imm8[1]) {
             buffer[i + 1] = new_imm8;
@@ -253,11 +253,11 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_007, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_constant_pool_008
-* @tc.desc: Verify the literal tag of the abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_constant_pool_008
+ * @tc.desc: Verify the literal tag of the abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierConstantPool, verifier_constant_pool_008, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_constant_pool_content.abc";
@@ -273,7 +273,7 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_008, TestSize.Level1)
 
     std::vector<unsigned char> buffer(std::istreambuf_iterator<char>(base_file), {});
 
-    unsigned char invalid_tag = 0x5c; // a invalid tag
+    unsigned char invalid_tag = 0x5c;  // a invalid tag
 
     for (const auto &literal_id : literal_ids) {
         size_t tag_off = static_cast<size_t>(literal_id) + sizeof(uint32_t);
@@ -292,11 +292,11 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_008, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_constant_pool_010
-* @tc.desc: Verify the literal id in the literal array of the abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_constant_pool_010
+ * @tc.desc: Verify the literal id in the literal array of the abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierConstantPool, verifier_constant_pool_010, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_literal_array.abc";
@@ -326,11 +326,11 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_010, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_constant_pool_011
-* @tc.desc: Verify the method id in the literal array of the abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_constant_pool_011
+ * @tc.desc: Verify the method id in the literal array of the abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierConstantPool, verifier_constant_pool_011, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_literal_array.abc";
@@ -359,4 +359,4 @@ HWTEST_F(VerifierConstantPool, verifier_constant_pool_011, TestSize.Level1)
     }
 }
 
-}; // namespace panda::verifier
+};  // namespace panda::verifier

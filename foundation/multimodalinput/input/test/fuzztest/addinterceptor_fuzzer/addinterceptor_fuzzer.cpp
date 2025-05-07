@@ -25,34 +25,30 @@ namespace OHOS {
 namespace MMI {
 class InputEventConsumerTest : public IInputEventConsumer {
 public:
-    void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override {};
-    void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override
-    {
-        MMI_HILOGD("Report pointer event success");
-    };
-    void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const override {};
+  void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override{};
+  void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override {
+    MMI_HILOGD("Report pointer event success");
+  };
+  void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const override{};
 };
 
-void AddInterceptorFuzzTest(const uint8_t* data, size_t /* size */)
-{
-    auto consumer = std::make_shared<InputEventConsumerTest>();
-    int32_t inceptorId = InputManager::GetInstance()->AddInterceptor(consumer);
-    InputManager::GetInstance()->RemoveInterceptor(inceptorId);
+void AddInterceptorFuzzTest(const uint8_t *data, size_t /* size */) {
+  auto consumer = std::make_shared<InputEventConsumerTest>();
+  int32_t inceptorId = InputManager::GetInstance()->AddInterceptor(consumer);
+  InputManager::GetInstance()->RemoveInterceptor(inceptorId);
 
-    auto fun = [](std::shared_ptr<KeyEvent> keyEvent) {
-        MMI_HILOGD("Add interceptor success");
-    };
-    inceptorId = InputManager::GetInstance()->AddInterceptor(fun);
-    InputManager::GetInstance()->RemoveInterceptor(inceptorId);
+  auto fun = [](std::shared_ptr<KeyEvent> keyEvent) {
+    MMI_HILOGD("Add interceptor success");
+  };
+  inceptorId = InputManager::GetInstance()->AddInterceptor(fun);
+  InputManager::GetInstance()->RemoveInterceptor(inceptorId);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::AddInterceptorFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::AddInterceptorFuzzTest(data, size);
+  return 0;
 }
-

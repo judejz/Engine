@@ -67,7 +67,7 @@ void GEKawaseBlurShaderFilterTest::TearDown() {}
  */
 HWTEST_F(GEKawaseBlurShaderFilterTest, GetRadius001, TestSize.Level1)
 {
-    Drawing::GEKawaseBlurShaderFilterParams params{1}; // 1 blur radius
+    Drawing::GEKawaseBlurShaderFilterParams params { 1 }; // 1 blur radius
     auto geKawaseBlurShaderFilter = std::make_shared<GEKawaseBlurShaderFilter>(params);
 
     EXPECT_EQ(geKawaseBlurShaderFilter->GetRadius(), 1);
@@ -80,7 +80,7 @@ HWTEST_F(GEKawaseBlurShaderFilterTest, GetRadius001, TestSize.Level1)
  */
 HWTEST_F(GEKawaseBlurShaderFilterTest, ProcessImage001, TestSize.Level1)
 {
-    Drawing::GEKawaseBlurShaderFilterParams params{1}; // 1 blur radius
+    Drawing::GEKawaseBlurShaderFilterParams params { 1 }; // 1 blur radius
     auto geKawaseBlurShaderFilter = std::make_shared<GEKawaseBlurShaderFilter>(params);
     EXPECT_EQ(geKawaseBlurShaderFilter->ProcessImage(canvas_, nullptr, src_, dst_), nullptr);
 }
@@ -92,7 +92,7 @@ HWTEST_F(GEKawaseBlurShaderFilterTest, ProcessImage001, TestSize.Level1)
  */
 HWTEST_F(GEKawaseBlurShaderFilterTest, ProcessImage003, TestSize.Level1)
 {
-    Drawing::GEKawaseBlurShaderFilterParams params{0}; // 0 blur radius
+    Drawing::GEKawaseBlurShaderFilterParams params { 0 }; // 0 blur radius
     auto geKawaseBlurShaderFilter = std::make_shared<GEKawaseBlurShaderFilter>(params);
     EXPECT_EQ(geKawaseBlurShaderFilter->ProcessImage(canvas_, image_, src_, dst_), image_);
 }
@@ -104,7 +104,7 @@ HWTEST_F(GEKawaseBlurShaderFilterTest, ProcessImage003, TestSize.Level1)
  */
 HWTEST_F(GEKawaseBlurShaderFilterTest, ProcessImage004, TestSize.Level1)
 {
-    Drawing::GEKawaseBlurShaderFilterParams params{8001}; // 8001 blur radius
+    Drawing::GEKawaseBlurShaderFilterParams params { 8001 }; // 8001 blur radius
     auto geKawaseBlurShaderFilter = std::make_shared<GEKawaseBlurShaderFilter>(params);
     EXPECT_EQ(geKawaseBlurShaderFilter->ProcessImage(canvas_, image_, src_, dst_), image_);
 }
@@ -160,10 +160,10 @@ HWTEST_F(GEKawaseBlurShaderFilterTest, ComputeRadiusAndScale001, TestSize.Level1
     Drawing::GEKawaseBlurShaderFilterParams params { 1 }; // 1 blur radius
     auto geKawaseBlurShaderFilter = std::make_shared<GEKawaseBlurShaderFilter>(params);
 
-    geKawaseBlurShaderFilter->ComputeRadiusAndScale(200); // 200 blur radius
-    geKawaseBlurShaderFilter->ComputeRadiusAndScale(50); // 50 blur radius
-    geKawaseBlurShaderFilter->ComputeRadiusAndScale(20); // 20 blur radius
-    geKawaseBlurShaderFilter->ComputeRadiusAndScale(9); // 9 blur radius
+    geKawaseBlurShaderFilter->ComputeRadiusAndScale(200);               // 200 blur radius
+    geKawaseBlurShaderFilter->ComputeRadiusAndScale(50);                // 50 blur radius
+    geKawaseBlurShaderFilter->ComputeRadiusAndScale(20);                // 20 blur radius
+    geKawaseBlurShaderFilter->ComputeRadiusAndScale(9);                 // 9 blur radius
     std::string expect = "blur radius is " + std::to_string(float(36)); // 36 match result
     EXPECT_EQ(geKawaseBlurShaderFilter->GetDescription(), expect);
 }
@@ -191,7 +191,6 @@ HWTEST_F(GEKawaseBlurShaderFilterTest, InitBlurEffectForAdvancedFilter001, TestS
     auto geKawaseBlurShaderFilter = std::make_shared<GEKawaseBlurShaderFilter>(params);
     EXPECT_TRUE(geKawaseBlurShaderFilter->InitBlurEffectForAdvancedFilter());
 }
-
 
 } // namespace GraphicsEffectEngine
 } // namespace OHOS

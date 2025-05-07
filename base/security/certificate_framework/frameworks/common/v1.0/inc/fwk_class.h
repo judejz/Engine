@@ -20,8 +20,8 @@
 #include "x509_certificate_spi.h"
 
 typedef struct {
-    HcfX509Certificate base;
-    HcfX509CertificateSpi *spiObj;
+  HcfX509Certificate base;
+  HcfX509CertificateSpi *spiObj;
 } HcfX509CertificateImpl;
 
 #define HCF_X509_CERTIFICATE_CLASS "HcfX509Certificate"

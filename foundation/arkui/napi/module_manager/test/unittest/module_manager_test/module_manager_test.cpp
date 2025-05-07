@@ -61,7 +61,7 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_001, TestSize.Level1)
 
     std::string errInfo = "";
     NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
-    NativeModule *module = moduleManager->LoadNativeModule(nullptr, nullptr, false, errInfo, false, nullptr);
+    NativeModule* module = moduleManager->LoadNativeModule(nullptr, nullptr, false, errInfo, false, nullptr);
     EXPECT_EQ(module, nullptr);
 
     GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_001 ends";
@@ -77,9 +77,9 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_002, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_002 starts";
 
-    const char *moduleName = "moduleName_002";
+    const char* moduleName = "moduleName_002";
     NativeModule mockModule;
-    NativeModule *module;
+    NativeModule* module;
     NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
 
     MockFindNativeModuleByDisk(&mockModule);
@@ -104,8 +104,8 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_003, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_003 starts";
 
-    const char *moduleName = "moduleName_003";
-    NativeModule *module;
+    const char* moduleName = "moduleName_003";
+    NativeModule* module;
     NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
 
     std::string errInfo = "";
@@ -128,10 +128,10 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_004, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_004 starts";
 
-    const char *moduleName = "moduleName_004";
-    const char *relativePath = "relativePath_004";
+    const char* moduleName = "moduleName_004";
+    const char* relativePath = "relativePath_004";
     NativeModule mockModule;
-    NativeModule *module;
+    NativeModule* module;
     NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
 
     MockFindNativeModuleByDisk(&mockModule);
@@ -154,8 +154,8 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_005, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_005 starts";
 
-    const char *moduleName = "moduleName_005";
-    const char *relativePath = "errorPath_005";
+    const char* moduleName = "moduleName_005";
+    const char* relativePath = "errorPath_005";
 
     NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
 
@@ -163,8 +163,7 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_005, TestSize.Level1)
     MockLoadModuleLibrary(nullptr);
 
     std::string errInfo = "";
-    NativeModule *module = moduleManager->LoadNativeModule(moduleName, nullptr,
-                                                           false, errInfo, false, relativePath);
+    NativeModule* module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo, false, relativePath);
     EXPECT_EQ(module, nullptr);
 
     GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_005 end";
@@ -181,7 +180,7 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_006, TestSize.Level1)
     GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_006 starts";
 
     std::string moduleKey = "this is moduleKey";
-    const char *moduleName = "moduleName_006";
+    const char* moduleName = "moduleName_006";
     NativeEngine* engine = nullptr;
     NativeModuleManager moduleManager;
     moduleManager.SetNativeEngine(moduleKey, engine);
@@ -201,7 +200,7 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_006, TestSize.Level1)
 HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_007, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_007 starts";
-    const char *moduleName = "moduleName_007";
+    const char* moduleName = "moduleName_007";
     NativeModule mockModule;
     NativeModuleManager moduleManager;
 
@@ -289,7 +288,8 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_011, TestSize.Level1)
 
     std::string errInfo = "";
     EXPECT_EQ(moduleManager->FindNativeModuleByDisk(moduleName, nullptr, nullptr, false, false, errInfo,
-        nativeModulePath, nullptr), nullptr);
+                                                    nativeModulePath, nullptr),
+              nullptr);
     GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_011 end";
 }
 

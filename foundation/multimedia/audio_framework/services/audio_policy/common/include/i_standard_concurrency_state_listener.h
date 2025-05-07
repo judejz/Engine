@@ -25,17 +25,17 @@ namespace OHOS {
 namespace AudioStandard {
 class IStandardConcurrencyStateListener : public IRemoteBroker {
 public:
-    virtual ~IStandardConcurrencyStateListener() = default;
-    virtual void OnConcedeStream() = 0;
+  virtual ~IStandardConcurrencyStateListener() = default;
+  virtual void OnConcedeStream() = 0;
 
-    bool hasBTPermission_ = true;
-    bool hasSystemPermission_ = true;
+  bool hasBTPermission_ = true;
+  bool hasSystemPermission_ = true;
 
-    enum AudioPolicyManagerListenerMsg {
-        ON_ERROR = 0,
-        ON_CONCEDE_STREAM,
-    };
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardConcurrencyStateListener");
+  enum AudioPolicyManagerListenerMsg {
+    ON_ERROR = 0,
+    ON_CONCEDE_STREAM,
+  };
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardConcurrencyStateListener");
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -29,7 +29,7 @@ RSTagTracker::RSTagTracker(Drawing::GPUContext* gpuContext, RSTagTracker::TAGTYP
     if (!g_releaseResourceEnabled_) {
         return;
     }
-#if defined (RS_ENABLE_GL) || defined (RS_ENABLE_VK)
+#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     Drawing::GPUResourceTag tag(0, 0, 0, tagType, TagType2String(tagType));
     gpuContext_->SetCurrentGpuResourceTag(tag);
 #endif
@@ -44,45 +44,45 @@ std::string RSTagTracker::TagType2String(TAGTYPE type)
 {
     std::string tagType;
     switch (type) {
-        case TAG_SAVELAYER_DRAW_NODE :
+        case TAG_SAVELAYER_DRAW_NODE:
             tagType = "savelayer_draw_node";
             break;
-        case TAG_RESTORELAYER_DRAW_NODE :
+        case TAG_RESTORELAYER_DRAW_NODE:
             tagType = "restorelayer_draw_node";
             break;
-        case TAG_SAVELAYER_COLOR_FILTER :
+        case TAG_SAVELAYER_COLOR_FILTER:
             tagType = "savelayer_color_filter";
             break;
-        case TAG_FILTER :
+        case TAG_FILTER:
             tagType = "filter";
             break;
-        case TAG_CAPTURE :
+        case TAG_CAPTURE:
             tagType = "capture";
             break;
-        case TAG_SUB_THREAD :
+        case TAG_SUB_THREAD:
             tagType = "sub_thread";
             break;
-        case TAG_ACQUIRE_SURFACE :
+        case TAG_ACQUIRE_SURFACE:
             tagType = "acquire_surface";
             break;
-        case TAG_RENDER_FRAME :
+        case TAG_RENDER_FRAME:
             tagType = "render_frame";
             break;
-        case TAG_DRAW_SURFACENODE :
+        case TAG_DRAW_SURFACENODE:
             tagType = "draw_surface_node";
             break;
-        case TAG_UNTAGGED :
+        case TAG_UNTAGGED:
             tagType = "untagged";
             break;
-        default :
+        default:
             tagType = "";
             break;
     }
     return tagType;
 }
 
-RSTagTracker::RSTagTracker(Drawing::GPUContext* gpuContext, NodeId nodeId,
-    RSTagTracker::TAGTYPE tagType, const std::string& name)
+RSTagTracker::RSTagTracker(
+    Drawing::GPUContext* gpuContext, NodeId nodeId, RSTagTracker::TAGTYPE tagType, const std::string& name)
     : gpuContext_(gpuContext)
 {
     if (!gpuContext_) {
@@ -105,7 +105,7 @@ RSTagTracker::RSTagTracker(Drawing::GPUContext* gpuContext, Drawing::GPUResource
     if (!g_releaseResourceEnabled_) {
         return;
     }
-#if defined (RS_ENABLE_GL) || defined (RS_ENABLE_VK)
+#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     gpuContext_->SetCurrentGpuResourceTag(tag);
 #endif
 }
@@ -119,7 +119,7 @@ void RSTagTracker::SetTagEnd()
         return;
     }
     isSetTagEnd_ = true;
-#if defined (RS_ENABLE_GL) || defined (RS_ENABLE_VK)
+#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     Drawing::GPUResourceTag tagEnd(0, 0, 0, 0, "SetTagEnd");
     gpuContext_->SetCurrentGpuResourceTag(tagEnd);
 #endif
@@ -130,7 +130,7 @@ RSTagTracker::~RSTagTracker()
     if (!g_releaseResourceEnabled_) {
         return;
     }
-#if defined (RS_ENABLE_GL) || defined (RS_ENABLE_VK)
+#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     // Set empty tag to notify skia that the tag is complete
     if (!isSetTagEnd_ && gpuContext_) {
         Drawing::GPUResourceTag tagEnd(0, 0, 0, 0, "~RSTagTracker");

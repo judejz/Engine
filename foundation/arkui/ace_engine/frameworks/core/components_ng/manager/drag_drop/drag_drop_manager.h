@@ -25,19 +25,15 @@
 #include "core/common/interaction/interaction_data.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/manager/drag_drop/drag_drop_proxy.h"
-#include "core/gestures/velocity_tracker.h"
 #include "core/components_ng/manager/drag_drop/utils/internal_drag_action.h"
+#include "core/gestures/velocity_tracker.h"
 
 namespace OHOS::Ace {
 class UnifiedData;
 class GridColumnInfo;
-}
+} // namespace OHOS::Ace
 namespace OHOS::Ace::NG {
-enum class DragDropMgrState : int32_t {
-    IDLE,
-    ABOUT_TO_PREVIEW,
-    DRAGGING
-};
+enum class DragDropMgrState : int32_t { IDLE, ABOUT_TO_PREVIEW, DRAGGING };
 
 class ACE_EXPORT DragDropManager : public virtual AceType {
     DECLARE_ACE_TYPE(DragDropManager, AceType);
@@ -91,21 +87,20 @@ public:
     void UpdateDragWindowPosition(int32_t globalX, int32_t globalY);
     void OnDragStart(const Point& point);
     void OnDragStart(const Point& point, const RefPtr<FrameNode>& frameNode);
-    void OnDragMove(const PointerEvent& pointerEvent, const std::string& extraInfo,
-        const RefPtr<FrameNode>& node = nullptr);
-    void OnDragEnd(const PointerEvent& pointerEvent, const std::string& extraInfo,
-        const RefPtr<FrameNode>& node = nullptr);
-    void HandleOnDragMove(const PointerEvent& pointerEvent, const std::string& extraInfo,
-        const RefPtr<FrameNode>& dragFrameNode);
-    void HandleOnDragEnd(const PointerEvent& pointerEvent, const std::string& extraInfo,
-        const RefPtr<FrameNode>& dragFrameNode);
+    void OnDragMove(
+        const PointerEvent& pointerEvent, const std::string& extraInfo, const RefPtr<FrameNode>& node = nullptr);
+    void OnDragEnd(
+        const PointerEvent& pointerEvent, const std::string& extraInfo, const RefPtr<FrameNode>& node = nullptr);
+    void HandleOnDragMove(
+        const PointerEvent& pointerEvent, const std::string& extraInfo, const RefPtr<FrameNode>& dragFrameNode);
+    void HandleOnDragEnd(
+        const PointerEvent& pointerEvent, const std::string& extraInfo, const RefPtr<FrameNode>& dragFrameNode);
     void DoDragReset();
     void DoDropAction(const RefPtr<FrameNode>& dragFrameNode, const PointerEvent& pointerEvent,
         const RefPtr<UnifiedData>& unifiedData, const std::string& udKey);
     void RequestDragSummaryInfoAndPrivilege();
     RefPtr<UnifiedData> RequestUDMFDataWithUDKey(const std::string& udKey);
-    void TryGetDataBackGround(
-        const RefPtr<FrameNode>& dragFrameNode, const PointerEvent& pointerEvent,
+    void TryGetDataBackGround(const RefPtr<FrameNode>& dragFrameNode, const PointerEvent& pointerEvent,
         const std::string& udKey, int32_t count = 0);
     void OnDragDrop(RefPtr<OHOS::Ace::DragEvent>& event, const RefPtr<FrameNode>& dragFrameNode,
         const OHOS::Ace::PointerEvent& pointerEvent);
@@ -151,8 +146,8 @@ public:
     bool CheckDragDropProxy(int64_t id) const;
     void NotifyEnterTextEditorArea();
     void FireOnEditableTextComponent(const RefPtr<FrameNode>& frameNode, DragEventType type);
-    void FireOnDragLeave(const RefPtr<FrameNode>& preTargetFrameNode_, const PointerEvent& pointerEvent,
-        const std::string& extraInfo);
+    void FireOnDragLeave(
+        const RefPtr<FrameNode>& preTargetFrameNode_, const PointerEvent& pointerEvent, const std::string& extraInfo);
 
     bool IsWindowConsumed() const
     {
@@ -226,10 +221,10 @@ public:
     {
         return dragAction_;
     }
-    
-    RefPtr<FrameNode> FindTargetInChildNodes(const RefPtr<UINode> parentNode,
-        std::vector<RefPtr<FrameNode>> hitFrameNodes, bool findDrop);
-    
+
+    RefPtr<FrameNode> FindTargetInChildNodes(
+        const RefPtr<UINode> parentNode, std::vector<RefPtr<FrameNode>> hitFrameNodes, bool findDrop);
+
     bool CheckFrameNodeCanDrop(const RefPtr<FrameNode>& node);
 
     RefPtr<FrameNode> FindTargetDropNode(const RefPtr<UINode> parentNode, PointF localPoint);
@@ -366,10 +361,10 @@ public:
     }
 
     static RectF GetMenuPreviewRect();
-    static void UpdateGatherNodeAttr(const RefPtr<OverlayManager>& overlayManager,
-        const OffsetF& gatherNodeCenter, float scale, float previewWidth, float previewHeight);
-    static void UpdateGatherNodePosition(const RefPtr<OverlayManager>& overlayManager,
-        const RefPtr<FrameNode>& imageNode);
+    static void UpdateGatherNodeAttr(const RefPtr<OverlayManager>& overlayManager, const OffsetF& gatherNodeCenter,
+        float scale, float previewWidth, float previewHeight);
+    static void UpdateGatherNodePosition(
+        const RefPtr<OverlayManager>& overlayManager, const RefPtr<FrameNode>& imageNode);
     static void UpdateTextNodePosition(const RefPtr<FrameNode>& textNode, const Offset& localPoint);
     double CalcGatherNodeMaxDistanceWithPoint(const RefPtr<OverlayManager>& overlayManager, int32_t x, int32_t y);
 
@@ -461,7 +456,7 @@ public:
     }
 
     bool IsDropAllowed(const RefPtr<FrameNode>& dragFrameNode);
-    
+
     void SetDragAction(const std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction>& dragAction)
     {
         dragAction_ = dragAction;
@@ -511,19 +506,18 @@ private:
     bool UpdateDragMovePositionFinished(
         bool needDoDragMoveAnimate, bool isMenuShow, const Offset& newOffset, int32_t containerId);
     void UpdateDragPreviewScale();
-    bool GetDragPreviewInfo(const OHOS::Ace::RefPtr<OHOS::Ace::NG::OverlayManager>& overlayManager,
-        DragPreviewInfo& dragPreviewInfo);
+    bool GetDragPreviewInfo(
+        const OHOS::Ace::RefPtr<OHOS::Ace::NG::OverlayManager>& overlayManager, DragPreviewInfo& dragPreviewInfo);
     bool IsNeedDoDragMoveAnimate(const PointerEvent& pointerEvent);
     const RefPtr<NG::OverlayManager> GetDragAnimationOverlayManager(int32_t containerId);
-    RefPtr<FrameNode> FindDragFrameNodeByPosition(float globalX, float globalY,
-        const RefPtr<FrameNode>& node = nullptr);
-    void FireOnDragEvent(
-        const RefPtr<FrameNode>& frameNode, const PointerEvent& pointerEvent,
-        DragEventType type, const std::string& extraInfo);
-    void FireOnItemDragEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
-        const ItemDragInfo& itemDragInfo, DragEventType type, int32_t draggedIndex, int32_t insertIndex = 0);
-    bool FireOnItemDropEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
-        const ItemDragInfo& itemDragInfo, int32_t draggedIndex, int32_t insertIndex, bool isSuccess);
+    RefPtr<FrameNode> FindDragFrameNodeByPosition(
+        float globalX, float globalY, const RefPtr<FrameNode>& node = nullptr);
+    void FireOnDragEvent(const RefPtr<FrameNode>& frameNode, const PointerEvent& pointerEvent, DragEventType type,
+        const std::string& extraInfo);
+    void FireOnItemDragEvent(const RefPtr<FrameNode>& frameNode, DragType dragType, const ItemDragInfo& itemDragInfo,
+        DragEventType type, int32_t draggedIndex, int32_t insertIndex = 0);
+    bool FireOnItemDropEvent(const RefPtr<FrameNode>& frameNode, DragType dragType, const ItemDragInfo& itemDragInfo,
+        int32_t draggedIndex, int32_t insertIndex, bool isSuccess);
     int32_t GetItemIndex(const RefPtr<FrameNode>& frameNode, DragType dragType, float globalX, float globalY);
     void CreateDragWindow(const GestureEvent& info, uint32_t width, uint32_t height);
     RefPtr<FrameNode> CreateDragRootNode(const RefPtr<UINode>& customNode);

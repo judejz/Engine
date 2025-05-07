@@ -51,10 +51,9 @@ public:
     void ProcessRcdSurface(RSRcdSurfaceRenderNode& node) override;
     void PostProcess() override;
     void ScaleMirrorIfNeed(RSDisplayRenderNode& node, RSPaintFilterCanvas& canvas);
-    void Fill(RSPaintFilterCanvas& canvas,
-        float mainWidth, float mainHeight, float mirrorWidth, float mirrorHeight);
-    void UniScale(RSPaintFilterCanvas& canvas,
-        float mainWidth, float mainHeight, float mirrorWidth, float mirrorHeight);
+    void Fill(RSPaintFilterCanvas& canvas, float mainWidth, float mainHeight, float mirrorWidth, float mirrorHeight);
+    void UniScale(
+        RSPaintFilterCanvas& canvas, float mainWidth, float mainHeight, float mirrorWidth, float mirrorHeight);
 
     std::unique_ptr<RSPaintFilterCanvas> GetCanvas()
     {
@@ -81,6 +80,7 @@ public:
     void CalculateTransform(DrawableV2::RSDisplayRenderNodeDrawable& displayDrawable);
     void ScaleMirrorIfNeed(const ScreenRotation angle, RSPaintFilterCanvas& canvas);
     void ProcessVirtualDisplaySurface(DrawableV2::RSDisplayRenderNodeDrawable& displayDrawable);
+
 private:
     void CanvasInit(DrawableV2::RSDisplayRenderNodeDrawable& displayDrawable);
     void CanvasInit(RSDisplayRenderNode& node);

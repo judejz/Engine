@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-
 #include "rs_frame_report_ext.h"
-#include <dlfcn.h>
+
 #include <cstdio>
-#include <unistd.h>
+#include <dlfcn.h>
 #include <hilog/log.h>
+#include <unistd.h>
 
 namespace OHOS {
 namespace Rosen {
@@ -30,7 +30,7 @@ const std::string FRAME_AWARE_SO_PATH = "libframe_ui_intf.z.so";
 #define LOG_DOMAIN 0xD001706
 #undef LOG_TAG
 #define LOG_TAG "RsFrameReportExt"
-}
+} // namespace
 RsFrameReportExt& RsFrameReportExt::GetInstance()
 {
     static RsFrameReportExt instance;
@@ -63,8 +63,10 @@ bool RsFrameReportExt::LoadLibrary()
     if (!frameSchedSoLoaded_) {
         frameSchedHandle_ = dlopen(FRAME_AWARE_SO_PATH.c_str(), RTLD_LAZY);
         if (frameSchedHandle_ == nullptr) {
-            HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[LoadLibrary]dlopen libframe_ui_intf.so failed!"
-                " error = %{public}s", dlerror());
+            HILOG_ERROR(LOG_CORE,
+                "RsFrameReportExt:[LoadLibrary]dlopen libframe_ui_intf.so failed!"
+                " error = %{public}s",
+                dlerror());
             return false;
         }
         frameSchedSoLoaded_ = true;
@@ -84,17 +86,17 @@ void RsFrameReportExt::CloseLibrary()
     HILOG_INFO(LOG_CORE, "RsFrameReportExt:[CloseLibrary]libframe_ui_intf.so close success!");
 }
 
-void *RsFrameReportExt::LoadSymbol(const char *symName)
+void* RsFrameReportExt::LoadSymbol(const char* symName)
 {
     if (!frameSchedSoLoaded_) {
         HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[loadSymbol]libframe_ui_intf.so not loaded.");
         return nullptr;
     }
 
-    void *funcSym = dlsym(frameSchedHandle_, symName);
+    void* funcSym = dlsym(frameSchedHandle_, symName);
     if (funcSym == nullptr) {
-        HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[loadSymbol]Get %{public}s symbol failed: %{public}s",
-            symName, dlerror());
+        HILOG_ERROR(
+            LOG_CORE, "RsFrameReportExt:[loadSymbol]Get %{public}s symbol failed: %{public}s", symName, dlerror());
         return nullptr;
     }
     return funcSym;

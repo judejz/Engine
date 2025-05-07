@@ -16,82 +16,76 @@
 #include "media_errors.h"
 
 namespace {
-    constexpr uint32_t NUM_0 = 0;
-    constexpr uint32_t NUM_3 = 3;
-    constexpr uint32_t NUM_4 = 4;
-}
+constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_3 = 3;
+constexpr uint32_t NUM_4 = 4;
+} // namespace
 
 namespace OHOS {
 namespace ImagePlugin {
 using namespace Media;
 
-template<typename T>
-static T* Cast(uint8_t* buffer)
-{
-    void* tmp = buffer;
-    return static_cast<T*>(tmp);
+template <typename T> static T *Cast(uint8_t *buffer) {
+  void *tmp = buffer;
+  return static_cast<T *>(tmp);
 }
 
 struct RGBxPixel {
-    uint8_t r;
-    uint8_t g;
-    uint8_t b;
-    uint8_t x;
+  uint8_t r;
+  uint8_t g;
+  uint8_t b;
+  uint8_t x;
 };
 
 struct RGBPixel {
-    uint8_t r;
-    uint8_t g;
-    uint8_t b;
+  uint8_t r;
+  uint8_t g;
+  uint8_t b;
 };
 
-void PixelCopy(RGBPixel* src, RGBxPixel* dst)
-{
-    dst->r = src->r;
-    dst->g = src->g;
-    dst->b = src->b;
-    dst->x = NUM_0;
+void PixelCopy(RGBPixel *src, RGBxPixel *dst) {
+  dst->r = src->r;
+  dst->g = src->g;
+  dst->b = src->b;
+  dst->x = NUM_0;
 }
 
-void PixelCopy(RGBxPixel* src, RGBPixel* dst)
-{
-    dst->r = src->r;
-    dst->g = src->g;
-    dst->b = src->b;
+void PixelCopy(RGBxPixel *src, RGBPixel *dst) {
+  dst->r = src->r;
+  dst->g = src->g;
+  dst->b = src->b;
 }
 
-uint32_t ExtPixelConvert::RGBxToRGB(const ExtPixels &src, ExtPixels &dst)
-{
-    if (src.byteCount % NUM_4 != NUM_0) {
-        return ERR_IMAGE_INVALID_PARAMETER;
-    }
-    size_t srcPixelCount = src.byteCount / NUM_4;
-    if (srcPixelCount * NUM_3 > dst.byteCount) {
-        return ERR_IMAGE_TOO_LARGE;
-    }
-    RGBxPixel* srcPixel = Cast<RGBxPixel>(src.data);
-    RGBPixel* dstPixel = Cast<RGBPixel>(dst.data);
-    for (uint32_t i = NUM_0 ; i < srcPixelCount; i++) {
-        PixelCopy(&srcPixel[i], &dstPixel[i]);
-    }
-    return SUCCESS;
+uint32_t ExtPixelConvert::RGBxToRGB(const ExtPixels &src, ExtPixels &dst) {
+  if (src.byteCount % NUM_4 != NUM_0) {
+    return ERR_IMAGE_INVALID_PARAMETER;
+  }
+  size_t srcPixelCount = src.byteCount / NUM_4;
+  if (srcPixelCount * NUM_3 > dst.byteCount) {
+    return ERR_IMAGE_TOO_LARGE;
+  }
+  RGBxPixel *srcPixel = Cast<RGBxPixel>(src.data);
+  RGBPixel *dstPixel = Cast<RGBPixel>(dst.data);
+  for (uint32_t i = NUM_0; i < srcPixelCount; i++) {
+    PixelCopy(&srcPixel[i], &dstPixel[i]);
+  }
+  return SUCCESS;
 }
 
-uint32_t ExtPixelConvert::RGBToRGBx(const ExtPixels &src, ExtPixels &dst)
-{
-    if (src.byteCount % NUM_3 != NUM_0) {
-        return ERR_IMAGE_INVALID_PARAMETER;
-    }
-    size_t srcPixelCount = src.byteCount / NUM_3;
-    if (srcPixelCount * NUM_4 > dst.byteCount) {
-        return ERR_IMAGE_TOO_LARGE;
-    }
-    RGBPixel* srcPixel = Cast<RGBPixel>(src.data);
-    RGBxPixel* dstPixel = Cast<RGBxPixel>(dst.data);
-    for (uint32_t i = NUM_0 ; i < srcPixelCount; i++) {
-        PixelCopy(&srcPixel[i], &dstPixel[i]);
-    }
-    return SUCCESS;
+uint32_t ExtPixelConvert::RGBToRGBx(const ExtPixels &src, ExtPixels &dst) {
+  if (src.byteCount % NUM_3 != NUM_0) {
+    return ERR_IMAGE_INVALID_PARAMETER;
+  }
+  size_t srcPixelCount = src.byteCount / NUM_3;
+  if (srcPixelCount * NUM_4 > dst.byteCount) {
+    return ERR_IMAGE_TOO_LARGE;
+  }
+  RGBPixel *srcPixel = Cast<RGBPixel>(src.data);
+  RGBxPixel *dstPixel = Cast<RGBxPixel>(dst.data);
+  for (uint32_t i = NUM_0; i < srcPixelCount; i++) {
+    PixelCopy(&srcPixel[i], &dstPixel[i]);
+  }
+  return SUCCESS;
 }
 } // namespace ImagePlugin
 } // namespace OHOS

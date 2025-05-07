@@ -23,30 +23,27 @@
 #include "result.h"
 
 namespace OHOS {
-    bool HcfRandCreateFuzzTest(const uint8_t* data, size_t size)
-    {
-        HcfRand *randObj = nullptr;
-        HcfResult res = HcfRandCreate(&randObj);
-        if (res != HCF_SUCCESS) {
-            return false;
-        }
-        struct HcfBlob randomBlob = { 0 };
-        (void)randObj->generateRandom(randObj, size, &randomBlob);
-        struct HcfBlob seedBlob = { 0 };
-        (void)randObj->setSeed(randObj, &seedBlob);
-        (void)randObj->getAlgoName(randObj);
-        HcfBlobDataFree(&randomBlob);
-        HcfBlobDataFree(&seedBlob);
-        HcfObjDestroy(randObj);
-        return true;
-    }
+bool HcfRandCreateFuzzTest(const uint8_t *data, size_t size) {
+  HcfRand *randObj = nullptr;
+  HcfResult res = HcfRandCreate(&randObj);
+  if (res != HCF_SUCCESS) {
+    return false;
+  }
+  struct HcfBlob randomBlob = {0};
+  (void)randObj->generateRandom(randObj, size, &randomBlob);
+  struct HcfBlob seedBlob = {0};
+  (void)randObj->setSeed(randObj, &seedBlob);
+  (void)randObj->getAlgoName(randObj);
+  HcfBlobDataFree(&randomBlob);
+  HcfBlobDataFree(&seedBlob);
+  HcfObjDestroy(randObj);
+  return true;
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::HcfRandCreateFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::HcfRandCreateFuzzTest(data, size);
+  return 0;
 }
-

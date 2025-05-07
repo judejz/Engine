@@ -16,35 +16,36 @@
 #ifndef NAPI_KDF_H
 #define NAPI_KDF_H
 
-#include <cstdint>
-#include "log.h"
 #include "kdf.h"
 #include "kdf_params.h"
+#include "log.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiKdf {
 public:
-    explicit NapiKdf(HcfKdf *kdf);
-    ~NapiKdf();
+  explicit NapiKdf(HcfKdf *kdf);
+  ~NapiKdf();
 
-    HcfKdf *GetKdf() const;
+  HcfKdf *GetKdf() const;
 
-    static void DefineKdfJSClass(napi_env env, napi_value exports);
-    static napi_value KdfConstructor(napi_env env, napi_callback_info info);
-    static napi_value CreateJsKdf(napi_env env, napi_callback_info info);
+  static void DefineKdfJSClass(napi_env env, napi_value exports);
+  static napi_value KdfConstructor(napi_env env, napi_callback_info info);
+  static napi_value CreateJsKdf(napi_env env, napi_callback_info info);
 
-    static napi_value JsKdfGenerateSecret(napi_env env, napi_callback_info info);
-    static napi_value JsKdfGenerateSecretSync(napi_env env, napi_callback_info info);
-    static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
+  static napi_value JsKdfGenerateSecret(napi_env env, napi_callback_info info);
+  static napi_value JsKdfGenerateSecretSync(napi_env env,
+                                            napi_callback_info info);
+  static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfKdf *kdf = nullptr;
+  HcfKdf *kdf = nullptr;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

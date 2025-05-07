@@ -15,11 +15,12 @@
 
 #include "rs_frame_rate_linker.h"
 
+#include "sandbox_utils.h"
+
 #include "command/rs_frame_rate_linker_command.h"
 #include "platform/common/rs_log.h"
-#include "sandbox_utils.h"
-#include "transaction/rs_transaction_proxy.h"
 #include "transaction/rs_interfaces.h"
+#include "transaction/rs_transaction_proxy.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -76,8 +77,8 @@ void RSFrameRateLinker::UpdateFrameRateRange(const FrameRateRange& range, int32_
     if (currentRange_ != range || currAnimatorExpectedFrameRate_ != animatorExpectedFrameRate) {
         currentRange_ = range;
         currAnimatorExpectedFrameRate_ = animatorExpectedFrameRate;
-        std::unique_ptr<RSCommand> command = std::make_unique<RSFrameRateLinkerUpdateRange>(GetId(),
-            range, animatorExpectedFrameRate);
+        std::unique_ptr<RSCommand> command =
+            std::make_unique<RSFrameRateLinkerUpdateRange>(GetId(), range, animatorExpectedFrameRate);
         auto transactionProxy = RSTransactionProxy::GetInstance();
         if (transactionProxy != nullptr) {
             transactionProxy->AddCommand(command, IsUniRenderEnabled());

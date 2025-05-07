@@ -14,50 +14,49 @@
  */
 
 #include "aarch64_operand.h"
+#include "aarch64_abi.h"
+#include "aarch64_cg.h"
+#include "aarch64_cgfunc.h"
 #include <fstream>
 #include <string>
-#include "aarch64_abi.h"
-#include "aarch64_cgfunc.h"
-#include "aarch64_cg.h"
 
 namespace maplebe {
-bool StImmOperand::Less(const Operand &right) const
-{
-    if (&right == this) {
-        return false;
-    }
+bool StImmOperand::Less(const Operand &right) const {
+  if (&right == this) {
+    return false;
+  }
 
-    /* For different type. */
-    if (GetKind() != right.GetKind()) {
-        return GetKind() < right.GetKind();
-    }
+  /* For different type. */
+  if (GetKind() != right.GetKind()) {
+    return GetKind() < right.GetKind();
+  }
 
-    const StImmOperand *rightOpnd = static_cast<const StImmOperand *>(&right);
-    if (symbol != rightOpnd->symbol) {
-        return symbol < rightOpnd->symbol;
-    }
-    if (offset != rightOpnd->offset) {
-        return offset < rightOpnd->offset;
-    }
-    return relocs < rightOpnd->relocs;
+  const StImmOperand *rightOpnd = static_cast<const StImmOperand *>(&right);
+  if (symbol != rightOpnd->symbol) {
+    return symbol < rightOpnd->symbol;
+  }
+  if (offset != rightOpnd->offset) {
+    return offset < rightOpnd->offset;
+  }
+  return relocs < rightOpnd->relocs;
 }
 
-bool ExtendShiftOperand::Less(const Operand &right) const
-{
-    if (&right == this) {
-        return false;
-    }
-    /* For different type. */
-    if (GetKind() != right.GetKind()) {
-        return GetKind() < right.GetKind();
-    }
+bool ExtendShiftOperand::Less(const Operand &right) const {
+  if (&right == this) {
+    return false;
+  }
+  /* For different type. */
+  if (GetKind() != right.GetKind()) {
+    return GetKind() < right.GetKind();
+  }
 
-    const ExtendShiftOperand *rightOpnd = static_cast<const ExtendShiftOperand *>(&right);
+  const ExtendShiftOperand *rightOpnd =
+      static_cast<const ExtendShiftOperand *>(&right);
 
-    /* The same type. */
-    if (extendOp != rightOpnd->extendOp) {
-        return extendOp < rightOpnd->extendOp;
-    }
-    return shiftAmount < rightOpnd->shiftAmount;
+  /* The same type. */
+  if (extendOp != rightOpnd->extendOp) {
+    return extendOp < rightOpnd->extendOp;
+  }
+  return shiftAmount < rightOpnd->shiftAmount;
 }
 } /* namespace maplebe */

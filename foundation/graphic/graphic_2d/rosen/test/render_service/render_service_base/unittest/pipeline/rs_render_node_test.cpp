@@ -15,17 +15,18 @@
 
 #include <gtest/gtest.h>
 
+#include "offscreen_render/rs_offscreen_render_thread.h"
+#include "parameters.h"
+#include "skia_adapter/skia_canvas.h"
+
 #include "common/rs_obj_abs_geometry.h"
 #include "drawable/rs_property_drawable_foreground.h"
-#include "offscreen_render/rs_offscreen_render_thread.h"
 #include "params/rs_render_params.h"
-#include "pipeline/rs_context.h"
 #include "pipeline/rs_canvas_render_node.h"
+#include "pipeline/rs_context.h"
 #include "pipeline/rs_dirty_region_manager.h"
 #include "pipeline/rs_render_node.h"
 #include "pipeline/rs_surface_render_node.h"
-#include "skia_adapter/skia_canvas.h"
-#include "parameters.h"
 #ifdef NEW_SKIA
 #include "include/gpu/GrDirectContext.h"
 #else
@@ -353,7 +354,7 @@ HWTEST_F(RSRenderNodeTest, SetVisitedCacheRootIdsTest, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI84LBZ
  */
-HWTEST_F(RSRenderNodeTest,  SetDrawingCacheRootIdTest, TestSize.Level2)
+HWTEST_F(RSRenderNodeTest, SetDrawingCacheRootIdTest, TestSize.Level2)
 {
     RSRenderNode node(id, context);
     RSRenderNode drawingCacheRootNode(id + 1, context);
@@ -368,7 +369,7 @@ HWTEST_F(RSRenderNodeTest,  SetDrawingCacheRootIdTest, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI8JMN8
  */
-HWTEST_F(RSRenderNodeTest,  SetGeoUpdateDelay01, TestSize.Level2)
+HWTEST_F(RSRenderNodeTest, SetGeoUpdateDelay01, TestSize.Level2)
 {
     RSRenderNode node(id, context);
     // test default value
@@ -384,7 +385,7 @@ HWTEST_F(RSRenderNodeTest,  SetGeoUpdateDelay01, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI8JMN8
  */
-HWTEST_F(RSRenderNodeTest,  SetGeoUpdateDelay02, TestSize.Level2)
+HWTEST_F(RSRenderNodeTest, SetGeoUpdateDelay02, TestSize.Level2)
 {
     RSRenderNode node(id, context);
     node.SetGeoUpdateDelay(true);
@@ -398,7 +399,7 @@ HWTEST_F(RSRenderNodeTest,  SetGeoUpdateDelay02, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI8JMN8
  */
-HWTEST_F(RSRenderNodeTest,  ResetGeoUpdateDelay01, TestSize.Level2)
+HWTEST_F(RSRenderNodeTest, ResetGeoUpdateDelay01, TestSize.Level2)
 {
     RSRenderNode node(id, context);
     node.SetGeoUpdateDelay(true);
@@ -472,7 +473,7 @@ HWTEST_F(RSRenderNodeTest, UpdateDirtyRegionTest01, TestSize.Level1)
 {
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     bool geoDirty = false;
     node.UpdateDirtyRegion(*rsDirtyManager, geoDirty, clipRect);
     ASSERT_EQ(rsDirtyManager->GetCurrentFrameDirtyRegion().IsEmpty(), true);
@@ -488,7 +489,7 @@ HWTEST_F(RSRenderNodeTest, UpdateDirtyRegionTest02, TestSize.Level1)
 {
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.SetDirty();
     node.geometryChangeNotPerceived_ = false;
     bool geoDirty = false;
@@ -507,10 +508,10 @@ HWTEST_F(RSRenderNodeTest, UpdateDirtyRegionTest03, TestSize.Level1)
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
     rsDirtyManager->SetSurfaceSize(1000, 1000);
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.SetDirty();
     node.shouldPaint_ = true;
-    RectI absRect = RectI{0, 0, 100, 100};
+    RectI absRect = RectI { 0, 0, 100, 100 };
     auto& properties = node.GetMutableRenderProperties();
     properties.boundsGeo_ = std::make_shared<RSObjAbsGeometry>();
     properties.boundsGeo_->absRect_ = absRect;
@@ -532,10 +533,10 @@ HWTEST_F(RSRenderNodeTest, UpdateDirtyRegionTest04, TestSize.Level1)
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
     rsDirtyManager->SetSurfaceSize(1000, 1000);
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.SetDirty();
     node.shouldPaint_ = true;
-    RectI absRect = RectI{0, 0, 100, 100};
+    RectI absRect = RectI { 0, 0, 100, 100 };
     auto& properties = node.GetMutableRenderProperties();
     properties.boundsGeo_ = std::make_shared<RSObjAbsGeometry>();
     properties.boundsGeo_->absRect_ = absRect;
@@ -559,10 +560,10 @@ HWTEST_F(RSRenderNodeTest, UpdateDirtyRegionTest05, TestSize.Level1)
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
     rsDirtyManager->SetSurfaceSize(1000, 1000);
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.SetDirty();
     node.shouldPaint_ = true;
-    RectI absRect = RectI{0, 0, 100, 100};
+    RectI absRect = RectI { 0, 0, 100, 100 };
     auto& properties = node.GetMutableRenderProperties();
     properties.boundsGeo_ = std::make_shared<RSObjAbsGeometry>();
     properties.boundsGeo_->absRect_ = absRect;
@@ -2203,7 +2204,7 @@ HWTEST_F(RSRenderNodeTest, DrawCacheSurfaceTest025, TestSize.Level1)
     // RSSystemPrperties:GetRecordongEnabled() is false
     nodeTest->cacheCompletedBackendTexture_.isValid_ = true;
     RSShadow rsShadow;
-    std::optional <RSShadow>shadow(rsShadow);
+    std::optional<RSShadow> shadow(rsShadow);
     nodeTest->renderContent_->renderProperties_.shadow_ = shadow;
     nodeTest->renderContent_->renderProperties_.shadow_->radius_ = 1.0f;
     nodeTest->cacheType_ = CacheType::ANIMATE_PROPERTY;

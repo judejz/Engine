@@ -22,7 +22,7 @@
 #include "iremote_stub.h"
 #include "netsys_net_dns_result_data.h"
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 
 namespace OHOS {
 namespace NetsysNative {

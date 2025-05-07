@@ -19,7 +19,9 @@
 
 namespace OHOS::ArkWeb {
 ArkNetConnectionPropertiesAdapterImpl::ArkNetConnectionPropertiesAdapterImpl(
-    std::shared_ptr<OHOS::NWeb::NetConnectionPropertiesAdapter> ref) : real_(ref) {}
+    std::shared_ptr<OHOS::NWeb::NetConnectionPropertiesAdapter> ref)
+    : real_(ref)
+{}
 
 int32_t ArkNetConnectionPropertiesAdapterImpl::GetNetId()
 {

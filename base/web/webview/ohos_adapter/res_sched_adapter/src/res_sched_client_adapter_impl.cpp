@@ -18,11 +18,11 @@
 #include <set>
 #include <string>
 #include <unistd.h>
-#include <vector>
 #include <unordered_set>
+#include <vector>
 
-#include "app_mgr_constants.h"
 #include "app_mgr_client.h"
+#include "app_mgr_constants.h"
 #include "bundle_mgr_interface.h"
 #include "iservice_registry.h"
 #include "nweb_log.h"
@@ -129,7 +129,7 @@ std::string GetBundleNameByUid(int32_t uid)
     if (bundleMgr == nullptr) {
         return "";
     }
-    std::string bundle {""};
+    std::string bundle { "" };
     bundleMgr->GetNameForUid(uid, bundle);
     return bundle;
 }
@@ -239,7 +239,7 @@ void ReportStatusData(ResSchedStatusAdapter statusAdapter, pid_t pid, uint32_t w
 
     WVLOG_I("ReportWindowStatus status: %{public}d, uid: %{public}s, pid: %{public}d, windowId: %{public}d, "
             "nwebId: %{public}d, sn: %{public}d",
-            static_cast<int32_t>(status), GetUidString().c_str(), pid, windowId, nwebId, serialNum);
+        static_cast<int32_t>(status), GetUidString().c_str(), pid, windowId, nwebId, serialNum);
     serialNum = (serialNum + 1) % serialNumMax;
 
     // Report visible scene event again when tab becomes active to solve timing problem
@@ -444,8 +444,8 @@ bool ResSchedClientAdapter::ReportScreenCapture(ResSchedStatusAdapter statusAdap
     uid_t uid = getuid();
     std::unordered_map<std::string, std::string> mapPayload { { UID, std::to_string(uid) },
         { PID, std::to_string(pid) } };
-    WVLOG_D("ReportScreenCapture status: %{public}d, uid: %{public}d, pid: %{public}d",
-        static_cast<int32_t>(status), uid, pid);
+    WVLOG_D("ReportScreenCapture status: %{public}d, uid: %{public}d, pid: %{public}d", static_cast<int32_t>(status),
+        uid, pid);
     ResSchedClient::GetInstance().ReportData(resType, status, mapPayload);
 
     return true;
@@ -463,8 +463,8 @@ bool ResSchedClientAdapter::ReportVideoPlaying(ResSchedStatusAdapter statusAdapt
     uid_t uid = getuid();
     std::unordered_map<std::string, std::string> mapPayload { { UID, std::to_string(uid) },
         { PID, std::to_string(pid) } };
-    WVLOG_D("ReportVideoPlaying status: %{public}d, uid: %{public}d, pid: %{public}d",
-        static_cast<int32_t>(status), uid, pid);
+    WVLOG_D("ReportVideoPlaying status: %{public}d, uid: %{public}d, pid: %{public}d", static_cast<int32_t>(status),
+        uid, pid);
     ResSchedClient::GetInstance().ReportData(resType, status, mapPayload);
 
     return true;

@@ -17,30 +17,35 @@
 #define MEDIA_SERVER_H
 
 #include "media_service_stub.h"
-#include "system_ability.h"
 #include "nocopyable.h"
+#include "system_ability.h"
 
 namespace OHOS {
 namespace Media {
-class __attribute__((visibility("default"))) MediaServer : public SystemAbility, public MediaServiceStub {
-    DECLARE_SYSTEM_ABILITY(MediaServer);
-public:
-    explicit MediaServer(int32_t systemAbilityId, bool runOnCreate = true);
-    ~MediaServer();
+class __attribute__((visibility("default"))) MediaServer
+    : public SystemAbility,
+      public MediaServiceStub {
+  DECLARE_SYSTEM_ABILITY(MediaServer);
 
-    // IStandardMediaService override
-    sptr<IRemoteObject> GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
-        const sptr<IRemoteObject> &listener) override;
+public:
+  explicit MediaServer(int32_t systemAbilityId, bool runOnCreate = true);
+  ~MediaServer();
+
+  // IStandardMediaService override
+  sptr<IRemoteObject>
+  GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
+                      const sptr<IRemoteObject> &listener) override;
 
 protected:
-    // SystemAbility override
-    void OnDump() override;
-    void OnStart() override;
-    void OnStop() override;
-    int32_t Dump(int32_t fd, const std::vector<std::u16string>& args) override;
+  // SystemAbility override
+  void OnDump() override;
+  void OnStart() override;
+  void OnStop() override;
+  int32_t Dump(int32_t fd, const std::vector<std::u16string> &args) override;
 
 private:
-    void OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId) override;
+  void OnAddSystemAbility(int32_t systemAbilityId,
+                          const std::string &deviceId) override;
 };
 } // namespace Media
 } // namespace OHOS

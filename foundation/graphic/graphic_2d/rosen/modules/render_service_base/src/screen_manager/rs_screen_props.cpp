@@ -19,8 +19,7 @@ namespace OHOS {
 namespace Rosen {
 RSScreenProps::RSScreenProps(std::string propName, uint32_t propId, uint64_t value)
     : propName_(propName), propId_(propId), value_(value)
-{
-}
+{}
 
 void RSScreenProps::SetPropertyName(const std::string& propName)
 {
@@ -52,7 +51,7 @@ uint64_t RSScreenProps::GetValue() const
     return value_;
 }
 
-bool RSScreenProps::Marshalling(Parcel &parcel) const
+bool RSScreenProps::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(propName_)) {
         return false;
@@ -66,7 +65,7 @@ bool RSScreenProps::Marshalling(Parcel &parcel) const
     return true;
 }
 
-RSScreenProps* RSScreenProps::Unmarshalling(Parcel &parcel)
+RSScreenProps* RSScreenProps::Unmarshalling(Parcel& parcel)
 {
     std::string propName;
     uint32_t propId;
@@ -83,5 +82,5 @@ RSScreenProps* RSScreenProps::Unmarshalling(Parcel &parcel)
     RSScreenProps* screenProps = new RSScreenProps(propName, propId, value);
     return screenProps;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

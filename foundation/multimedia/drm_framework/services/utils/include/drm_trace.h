@@ -16,16 +16,16 @@
 #ifndef DRM_TRACE_H
 #define DRM_TRACE_H
 
-#include <string>
 #include "nocopyable.h"
+#include <string>
 
 namespace OHOS {
 namespace DrmStandard {
 
 class __attribute__((visibility("default"))) DrmTrace : public NoCopyable {
 public:
-    explicit DrmTrace(const std::string& funcName);
-    ~DrmTrace();
+  explicit DrmTrace(const std::string &funcName);
+  ~DrmTrace();
 };
 } // namespace DrmStandard
 } // namespace OHOS

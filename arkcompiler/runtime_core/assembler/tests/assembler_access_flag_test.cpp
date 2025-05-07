@@ -20,8 +20,7 @@
 using namespace testing::ext;
 
 namespace panda::pandasm {
-class AssemblyEmitterTest : public testing::Test {
-};
+class AssemblyEmitterTest : public testing::Test {};
 
 static const std::string SLOT_NUMBER = "L_ESSlotNumberAnnotation;";
 static const std::string CONCURRENT_MODULE_REQUESTS = "L_ESConcurrentModuleRequestsAnnotation;";
@@ -55,4 +54,4 @@ HWTEST_F(AssemblyEmitterTest, assembly_access_flag_test_001, TestSize.Level1)
         }
     }
 }
-}
+}  // namespace panda::pandasm

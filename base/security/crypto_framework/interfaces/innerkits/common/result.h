@@ -17,20 +17,20 @@
 #define HCF_RESULT_H
 
 typedef enum HcfResult {
-    /** Indicates success. */
-    HCF_SUCCESS = 0,
-    /** Indicates that input params is invalid . */
-    HCF_INVALID_PARAMS = -10001,
-    /** Indicates that function or algorithm is not supported. */
-    HCF_NOT_SUPPORT = -10002,
+  /** Indicates success. */
+  HCF_SUCCESS = 0,
+  /** Indicates that input params is invalid . */
+  HCF_INVALID_PARAMS = -10001,
+  /** Indicates that function or algorithm is not supported. */
+  HCF_NOT_SUPPORT = -10002,
 
-    /** Indicates that memory malloc fails. */
-    HCF_ERR_MALLOC = -20001,
-    /** Indicates that call napi api fails. */
-    HCF_ERR_NAPI = -20002,
+  /** Indicates that memory malloc fails. */
+  HCF_ERR_MALLOC = -20001,
+  /** Indicates that call napi api fails. */
+  HCF_ERR_NAPI = -20002,
 
-    /** Indicates that third part has something wrong. */
-    HCF_ERR_CRYPTO_OPERATION = -30001,
+  /** Indicates that third part has something wrong. */
+  HCF_ERR_CRYPTO_OPERATION = -30001,
 } HcfResult;
 
 #endif

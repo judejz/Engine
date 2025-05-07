@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "font_collection.h"
+#include "gtest/gtest.h"
 #include "paragraph_builder.h"
 #include "paragraph_style.h"
 
@@ -50,8 +50,7 @@ void ParagraphTest::SetUpTestCase()
     std::u16string text(u"text");
     paragraphBuilder->AddText(text);
     // 50 just for test
-    PlaceholderRun placeholderRun(50, 50, PlaceholderAlignment::BASELINE,
-        SPText::TextBaseline::ALPHABETIC, 0.0);
+    PlaceholderRun placeholderRun(50, 50, PlaceholderAlignment::BASELINE, SPText::TextBaseline::ALPHABETIC, 0.0);
     paragraphBuilder->AddPlaceholder(placeholderRun);
     paragraph_ = paragraphBuilder->Build();
     if (!paragraph_) {
@@ -62,9 +61,7 @@ void ParagraphTest::SetUpTestCase()
     paragraph_->Layout(50);
 }
 
-void ParagraphTest::TearDownTestCase()
-{
-}
+void ParagraphTest::TearDownTestCase() {}
 
 bool ParagraphTest::AnimationFunc(const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig)
 {

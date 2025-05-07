@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "hgm_log.h"
 #include "hgm_task_handle_thread.h"
+
+#include "hgm_log.h"
 #include "xcollie/watchdog.h"
 
 namespace OHOS::Rosen {
@@ -70,4 +71,4 @@ void HgmTaskHandleThread::RemoveEvent(std::string eventId)
         handler_->RemoveTask(eventId);
     }
 }
-}
+} // namespace OHOS::Rosen

@@ -20,43 +20,37 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TSIndexedAccessType : public TypeNode {
 public:
-    explicit TSIndexedAccessType(Expression *objectType, Expression *indexType)
-        : TypeNode(AstNodeType::TS_INDEXED_ACCESS_TYPE), objectType_(objectType), indexType_(indexType)
-    {
-    }
+  explicit TSIndexedAccessType(Expression *objectType, Expression *indexType)
+      : TypeNode(AstNodeType::TS_INDEXED_ACCESS_TYPE), objectType_(objectType),
+        indexType_(indexType) {}
 
-    const Expression *ObjectType() const
-    {
-        return objectType_;
-    }
+  const Expression *ObjectType() const { return objectType_; }
 
-    const Expression *IndexType() const
-    {
-        return indexType_;
-    }
+  const Expression *IndexType() const { return indexType_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    checker::Type *GetType(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  checker::Type *GetType(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *objectType_;
-    Expression *indexType_;
+  Expression *objectType_;
+  Expression *indexType_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

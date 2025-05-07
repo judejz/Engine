@@ -45,14 +45,10 @@ bool SvgFilterDeclaration::SetSpecializedAttr(const std::pair<std::string, std::
             [](const std::string& val, SvgFilterDeclaration& declaration) {
                 declaration.SetWidth(declaration.ParseDimension(val));
             } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgFilterDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgFilterDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_X, [](const std::string& val,
+                         SvgFilterDeclaration& declaration) { declaration.SetX(declaration.ParseDimension(val)); } },
+        { DOM_SVG_Y, [](const std::string& val,
+                         SvgFilterDeclaration& declaration) { declaration.SetY(declaration.ParseDimension(val)); } },
     };
 
     std::string key = attr.first;

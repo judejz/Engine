@@ -21,69 +21,72 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include "uni_error.h"
-#include "ffi_remote_data.h"
 #include "cj_common_ffi.h"
 #include "cj_lambda.h"
+#include "ffi_remote_data.h"
 #include "singleton.h"
+#include "uni_error.h"
 
 namespace OHOS {
 namespace CJSystemapi {
 constexpr int BUF_SIZE = 1024;
 
 struct CWatchEvent {
-    const char* fileName;
-    uint32_t event;
-    uint32_t cookie;
+  const char *fileName;
+  uint32_t event;
+  uint32_t cookie;
 };
 struct WatcherInfoArg {
-    std::string fileName = "";
-    uint32_t events = 0;
-    int wd = -1;
-    std::function<void(CWatchEvent)> watchCallback_;
-    explicit WatcherInfoArg(void (*callback)(CWatchEvent))
-    {
-        watchCallback_ = CJLambda::Create(callback);
-    }
-    ~WatcherInfoArg() = default;
+  std::string fileName = "";
+  uint32_t events = 0;
+  int wd = -1;
+  std::function<void(CWatchEvent)> watchCallback_;
+  explicit WatcherInfoArg(void (*callback)(CWatchEvent)) {
+    watchCallback_ = CJLambda::Create(callback);
+  }
+  ~WatcherInfoArg() = default;
 };
 
 class WatcherImpl : public OHOS::FFI::FFIData, public Singleton<WatcherImpl> {
 public:
-    std::shared_ptr<WatcherInfoArg> data_;
-    WatcherImpl();
-    int32_t GetNotifyId();
-    bool InitNotify();
-    bool AddWatcherInfo(const std::string &fileName, std::shared_ptr<WatcherInfoArg> arg);
-    bool CheckEventValid(const uint32_t &event);
-    int32_t StartNotify();
-    void GetNotifyEvent();
-    int32_t StopNotify();
+  std::shared_ptr<WatcherInfoArg> data_;
+  WatcherImpl();
+  int32_t GetNotifyId();
+  bool InitNotify();
+  bool AddWatcherInfo(const std::string &fileName,
+                      std::shared_ptr<WatcherInfoArg> arg);
+  bool CheckEventValid(const uint32_t &event);
+  int32_t StartNotify();
+  void GetNotifyEvent();
+  int32_t StopNotify();
 
-    OHOS::FFI::RuntimeType* GetRuntimeType() override { return GetClassType(); }
-private:
-    uint32_t RemoveWatcherInfo(std::shared_ptr<WatcherInfoArg> arg);
-    std::tuple<bool, int> CheckEventWatched(const std::string &fileName, const uint32_t &event);
-    void NotifyEvent(const struct inotify_event *event);
-    int CloseNotifyFd();
-    int NotifyToWatchNewEvents(const std::string &fileName, const int &wd, const uint32_t &watchEvents);
+  OHOS::FFI::RuntimeType *GetRuntimeType() override { return GetClassType(); }
 
 private:
-    static std::mutex watchMutex_;
-    bool run_ = false;
-    int32_t notifyFd_ = -1;
-    std::unordered_set<std::shared_ptr<WatcherInfoArg>> watcherInfoSet_;
-    std::unordered_map<std::string, std::pair<int, uint32_t>> wdFileNameMap_;
+  uint32_t RemoveWatcherInfo(std::shared_ptr<WatcherInfoArg> arg);
+  std::tuple<bool, int> CheckEventWatched(const std::string &fileName,
+                                          const uint32_t &event);
+  void NotifyEvent(const struct inotify_event *event);
+  int CloseNotifyFd();
+  int NotifyToWatchNewEvents(const std::string &fileName, const int &wd,
+                             const uint32_t &watchEvents);
 
-    friend class OHOS::FFI::RuntimeType;
-    friend class OHOS::FFI::TypeBase;
-    static OHOS::FFI::RuntimeType* GetClassType()
-    {
-        static OHOS::FFI::RuntimeType runtimeType = OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("WatcherImpl");
-        return &runtimeType;
-    }
+private:
+  static std::mutex watchMutex_;
+  bool run_ = false;
+  int32_t notifyFd_ = -1;
+  std::unordered_set<std::shared_ptr<WatcherInfoArg>> watcherInfoSet_;
+  std::unordered_map<std::string, std::pair<int, uint32_t>> wdFileNameMap_;
+
+  friend class OHOS::FFI::RuntimeType;
+  friend class OHOS::FFI::TypeBase;
+  static OHOS::FFI::RuntimeType *GetClassType() {
+    static OHOS::FFI::RuntimeType runtimeType =
+        OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("WatcherImpl");
+    return &runtimeType;
+  }
 };
-} // OHOS::FileManagement::ModuleFileIO
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_IMPL_H

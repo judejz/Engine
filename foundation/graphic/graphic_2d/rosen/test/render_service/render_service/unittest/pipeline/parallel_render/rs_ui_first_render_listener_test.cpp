@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "pipeline/parallel_render/rs_ui_first_render_listener.h"
 
 using namespace testing;
@@ -52,4 +53,4 @@ HWTEST_F(RSUIFirstRenderListenerTest, OnBufferAvailable001, TestSize.Level1)
     listener.OnBufferAvailable();
     EXPECT_TRUE(sharedSurfaceHandler);
 }
-}
+} // namespace OHOS::Rosen

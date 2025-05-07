@@ -22,10 +22,10 @@
 
 namespace OHOS::Ace::V2 {
 namespace {
-const std::unordered_map<std::string,
-    std::function<std::string(const DatePickerDialogComposedElement&)>> CREATE_JSON_MAP {
-    { "show", [](const DatePickerDialogComposedElement& inspector) { return inspector.GetShow(); } },
-};
+const std::unordered_map<std::string, std::function<std::string(const DatePickerDialogComposedElement&)>>
+    CREATE_JSON_MAP {
+        { "show", [](const DatePickerDialogComposedElement& inspector) { return inspector.GetShow(); } },
+    };
 }
 
 void DatePickerDialogComposedElement::Dump()

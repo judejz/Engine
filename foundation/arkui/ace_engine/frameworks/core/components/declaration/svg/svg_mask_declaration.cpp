@@ -42,25 +42,17 @@ bool SvgMaskDeclaration::SetSpecializedAttr(const std::pair<std::string, std::st
                 declaration.SetHeight(declaration.ParseDimension(val));
             } },
         { DOM_SVG_MASK_CONTENT_UNITS,
-            [](const std::string& val, SvgMaskDeclaration& declaration) {
-                declaration.SetMaskContentUnits(val);
-            } },
+            [](const std::string& val, SvgMaskDeclaration& declaration) { declaration.SetMaskContentUnits(val); } },
         { DOM_SVG_MASK_UNITS,
-            [](const std::string& val, SvgMaskDeclaration& declaration) {
-                declaration.SetMaskUnits(val);
-            } },
+            [](const std::string& val, SvgMaskDeclaration& declaration) { declaration.SetMaskUnits(val); } },
         { DOM_SVG_WIDTH,
             [](const std::string& val, SvgMaskDeclaration& declaration) {
                 declaration.SetWidth(declaration.ParseDimension(val));
             } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgMaskDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgMaskDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_X, [](const std::string& val,
+                         SvgMaskDeclaration& declaration) { declaration.SetX(declaration.ParseDimension(val)); } },
+        { DOM_SVG_Y, [](const std::string& val,
+                         SvgMaskDeclaration& declaration) { declaration.SetY(declaration.ParseDimension(val)); } },
     };
     std::string key = attr.first;
     StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);

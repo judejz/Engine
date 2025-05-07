@@ -19,102 +19,102 @@
 
 namespace panda::es2panda::checker {
 
-bool Checker::IsAllTypesAssignableTo(Type *source, Type *target)
-{
-    if (source->TypeFlags() == TypeFlag::UNION) {
-        auto &types = source->AsUnionType()->ConstituentTypes();
+bool Checker::IsAllTypesAssignableTo(Type *source, Type *target) {
+  if (source->TypeFlags() == TypeFlag::UNION) {
+    auto &types = source->AsUnionType()->ConstituentTypes();
 
-        return std::all_of(types.begin(), types.end(),
-                           [this, target](auto *it) { return IsAllTypesAssignableTo(it, target); });
-    }
+    return std::all_of(types.begin(), types.end(), [this, target](auto *it) {
+      return IsAllTypesAssignableTo(it, target);
+    });
+  }
 
-    return relation_->IsAssignableTo(source, target);
+  return relation_->IsAssignableTo(source, target);
 }
 
-bool Checker::IsTypeIdenticalTo(Type *source, Type *target)
-{
-    return relation_->IsIdenticalTo(source, target);
+bool Checker::IsTypeIdenticalTo(Type *source, Type *target) {
+  return relation_->IsIdenticalTo(source, target);
 }
 
-bool Checker::IsTypeIdenticalTo(Type *source, Type *target, const std::string &errMsg,
-                                const lexer::SourcePosition &errPos)
-{
-    if (!IsTypeIdenticalTo(source, target)) {
-        relation_->RaiseError(errMsg, errPos);
-    }
+bool Checker::IsTypeIdenticalTo(Type *source, Type *target,
+                                const std::string &errMsg,
+                                const lexer::SourcePosition &errPos) {
+  if (!IsTypeIdenticalTo(source, target)) {
+    relation_->RaiseError(errMsg, errPos);
+  }
 
-    return true;
+  return true;
 }
 
-bool Checker::IsTypeIdenticalTo(Type *source, Type *target, std::initializer_list<TypeErrorMessageElement> list,
-                                const lexer::SourcePosition &errPos)
-{
-    if (!IsTypeIdenticalTo(source, target)) {
-        relation_->RaiseError(list, errPos);
-    }
+bool Checker::IsTypeIdenticalTo(
+    Type *source, Type *target,
+    std::initializer_list<TypeErrorMessageElement> list,
+    const lexer::SourcePosition &errPos) {
+  if (!IsTypeIdenticalTo(source, target)) {
+    relation_->RaiseError(list, errPos);
+  }
 
-    return true;
+  return true;
 }
 
-bool Checker::IsTypeAssignableTo(Type *source, Type *target)
-{
-    return relation_->IsAssignableTo(source, target);
+bool Checker::IsTypeAssignableTo(Type *source, Type *target) {
+  return relation_->IsAssignableTo(source, target);
 }
 
-bool Checker::IsTypeAssignableTo(Type *source, Type *target, const std::string &errMsg,
-                                 const lexer::SourcePosition &errPos)
-{
-    if (!IsTypeAssignableTo(source, target)) {
-        relation_->RaiseError(errMsg, errPos);
-    }
+bool Checker::IsTypeAssignableTo(Type *source, Type *target,
+                                 const std::string &errMsg,
+                                 const lexer::SourcePosition &errPos) {
+  if (!IsTypeAssignableTo(source, target)) {
+    relation_->RaiseError(errMsg, errPos);
+  }
 
-    return true;
+  return true;
 }
 
-bool Checker::IsTypeAssignableTo(Type *source, Type *target, std::initializer_list<TypeErrorMessageElement> list,
-                                 const lexer::SourcePosition &errPos)
-{
-    if (!IsTypeAssignableTo(source, target)) {
-        relation_->RaiseError(list, errPos);
-    }
+bool Checker::IsTypeAssignableTo(
+    Type *source, Type *target,
+    std::initializer_list<TypeErrorMessageElement> list,
+    const lexer::SourcePosition &errPos) {
+  if (!IsTypeAssignableTo(source, target)) {
+    relation_->RaiseError(list, errPos);
+  }
 
-    return true;
+  return true;
 }
 
-bool Checker::IsTypeComparableTo(Type *source, Type *target)
-{
-    return relation_->IsComparableTo(source, target);
+bool Checker::IsTypeComparableTo(Type *source, Type *target) {
+  return relation_->IsComparableTo(source, target);
 }
 
-bool Checker::IsTypeComparableTo(Type *source, Type *target, const std::string &errMsg,
-                                 const lexer::SourcePosition &errPos)
-{
-    if (!IsTypeComparableTo(source, target)) {
-        relation_->RaiseError(errMsg, errPos);
-    }
+bool Checker::IsTypeComparableTo(Type *source, Type *target,
+                                 const std::string &errMsg,
+                                 const lexer::SourcePosition &errPos) {
+  if (!IsTypeComparableTo(source, target)) {
+    relation_->RaiseError(errMsg, errPos);
+  }
 
-    return true;
+  return true;
 }
 
-bool Checker::IsTypeComparableTo(Type *source, Type *target, std::initializer_list<TypeErrorMessageElement> list,
-                                 const lexer::SourcePosition &errPos)
-{
-    if (!IsTypeComparableTo(source, target)) {
-        relation_->RaiseError(list, errPos);
-    }
+bool Checker::IsTypeComparableTo(
+    Type *source, Type *target,
+    std::initializer_list<TypeErrorMessageElement> list,
+    const lexer::SourcePosition &errPos) {
+  if (!IsTypeComparableTo(source, target)) {
+    relation_->RaiseError(list, errPos);
+  }
 
-    return true;
+  return true;
 }
 
-bool Checker::AreTypesComparable(Type *source, Type *target)
-{
-    return IsTypeComparableTo(source, target) || IsTypeComparableTo(target, source);
+bool Checker::AreTypesComparable(Type *source, Type *target) {
+  return IsTypeComparableTo(source, target) ||
+         IsTypeComparableTo(target, source);
 }
 
-bool Checker::IsTypeEqualityComparableTo(Type *source, Type *target)
-{
-    CHECK_NOT_NULL(target);
-    return target->HasTypeFlag(TypeFlag::NULLABLE) || IsTypeComparableTo(source, target);
+bool Checker::IsTypeEqualityComparableTo(Type *source, Type *target) {
+  CHECK_NOT_NULL(target);
+  return target->HasTypeFlag(TypeFlag::NULLABLE) ||
+         IsTypeComparableTo(source, target);
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

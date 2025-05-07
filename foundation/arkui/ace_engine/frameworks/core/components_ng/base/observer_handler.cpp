@@ -82,11 +82,8 @@ void UIObserverHandler::NotifyRouterPageStateChange(const RefPtr<PageInfo>& page
     CHECK_NULL_VOID(pageInfo);
     CHECK_NULL_VOID(routerPageHandleFunc_);
     napi_value context = GetUIContextValue();
-    AbilityContextInfo info = {
-        AceApplicationInfo::GetInstance().GetAbilityName(),
-        AceApplicationInfo::GetInstance().GetProcessName(),
-        Container::Current()->GetModuleName()
-    };
+    AbilityContextInfo info = { AceApplicationInfo::GetInstance().GetAbilityName(),
+        AceApplicationInfo::GetInstance().GetProcessName(), Container::Current()->GetModuleName() };
     int32_t index = pageInfo->GetPageIndex();
     std::string name = pageInfo->GetPageUrl();
     std::string path = pageInfo->GetPagePath();
@@ -98,11 +95,8 @@ void UIObserverHandler::NotifyRouterPageStateChange(const RefPtr<PageInfo>& page
 void UIObserverHandler::NotifyDensityChange(double density)
 {
     CHECK_NULL_VOID(densityHandleFunc_);
-    AbilityContextInfo info = {
-        AceApplicationInfo::GetInstance().GetAbilityName(),
-        AceApplicationInfo::GetInstance().GetProcessName(),
-        Container::Current()->GetModuleName()
-    };
+    AbilityContextInfo info = { AceApplicationInfo::GetInstance().GetAbilityName(),
+        AceApplicationInfo::GetInstance().GetProcessName(), Container::Current()->GetModuleName() };
     densityHandleFunc_(info, density);
 }
 
@@ -111,24 +105,18 @@ void UIObserverHandler::NotifyWillClick(
 {
     CHECK_NULL_VOID(frameNode);
     CHECK_NULL_VOID(willClickHandleFunc_);
-    AbilityContextInfo info = {
-        AceApplicationInfo::GetInstance().GetAbilityName(),
-        AceApplicationInfo::GetInstance().GetProcessName(),
-        Container::Current()->GetModuleName()
-    };
+    AbilityContextInfo info = { AceApplicationInfo::GetInstance().GetAbilityName(),
+        AceApplicationInfo::GetInstance().GetProcessName(), Container::Current()->GetModuleName() };
     willClickHandleFunc_(info, gestureEventInfo, clickInfo, frameNode);
 }
- 
+
 void UIObserverHandler::NotifyDidClick(
     const GestureEvent& gestureEventInfo, const ClickInfo& clickInfo, const RefPtr<FrameNode>& frameNode)
 {
     CHECK_NULL_VOID(frameNode);
     CHECK_NULL_VOID(didClickHandleFunc_);
-    AbilityContextInfo info = {
-        AceApplicationInfo::GetInstance().GetAbilityName(),
-        AceApplicationInfo::GetInstance().GetProcessName(),
-        Container::Current()->GetModuleName()
-    };
+    AbilityContextInfo info = { AceApplicationInfo::GetInstance().GetAbilityName(),
+        AceApplicationInfo::GetInstance().GetProcessName(), Container::Current()->GetModuleName() };
     didClickHandleFunc_(info, gestureEventInfo, clickInfo, frameNode);
 }
 
@@ -171,9 +159,8 @@ std::shared_ptr<NavDestinationInfo> UIObserverHandler::GetNavigationState(const 
     } else {
         state = pattern->GetIsOnShow() ? NavDestinationState::ON_SHOWN : NavDestinationState::ON_HIDDEN;
     }
-    return std::make_shared<NavDestinationInfo>(
-        GetNavigationId(pattern), pattern->GetName(),
-        state, host->GetIndex(), pathInfo->GetParamObj(), std::to_string(pattern->GetNavDestinationId()));
+    return std::make_shared<NavDestinationInfo>(GetNavigationId(pattern), pattern->GetName(), state, host->GetIndex(),
+        pathInfo->GetParamObj(), std::to_string(pattern->GetNavDestinationId()));
 }
 
 std::shared_ptr<ScrollEventInfo> UIObserverHandler::GetScrollEventState(const RefPtr<AceType>& node)
@@ -193,11 +180,7 @@ std::shared_ptr<ScrollEventInfo> UIObserverHandler::GetScrollEventState(const Re
     int32_t uniqueId = nav->GetId();
     auto pattern = nav->GetPattern<ScrollablePattern>();
     CHECK_NULL_RETURN(pattern, nullptr);
-    return std::make_shared<ScrollEventInfo>(
-        id,
-        uniqueId,
-        ScrollEventType::SCROLL_START,
-        pattern->GetTotalOffset());
+    return std::make_shared<ScrollEventInfo>(id, uniqueId, ScrollEventType::SCROLL_START, pattern->GetTotalOffset());
 }
 
 std::shared_ptr<RouterPageInfoNG> UIObserverHandler::GetRouterPageState(const RefPtr<AceType>& node)
@@ -221,12 +204,7 @@ std::shared_ptr<RouterPageInfoNG> UIObserverHandler::GetRouterPageState(const Re
     std::string path = pageInfo->GetPagePath();
     std::string pageId = std::to_string(pageInfo->GetPageId());
     return std::make_shared<RouterPageInfoNG>(
-        GetUIContextValue(),
-        index,
-        name,
-        path,
-        RouterPageState(pattern->GetPageState()),
-        pageId);
+        GetUIContextValue(), index, name, path, RouterPageState(pattern->GetPageState()), pageId);
 }
 
 void UIObserverHandler::HandleDrawCommandSendCallBack()
@@ -243,15 +221,12 @@ void UIObserverHandler::HandleLayoutDoneCallBack()
     layoutDoneHandleFunc_();
 }
 
-void UIObserverHandler::NotifyNavDestinationSwitch(std::optional<NavDestinationInfo>&& from,
-    std::optional<NavDestinationInfo>&& to, NavigationOperation operation)
+void UIObserverHandler::NotifyNavDestinationSwitch(
+    std::optional<NavDestinationInfo>&& from, std::optional<NavDestinationInfo>&& to, NavigationOperation operation)
 {
     CHECK_NULL_VOID(navDestinationSwitchHandleFunc_);
-    AbilityContextInfo info = {
-        AceApplicationInfo::GetInstance().GetAbilityName(),
-        AceApplicationInfo::GetInstance().GetProcessName(),
-        Container::Current()->GetModuleName()
-    };
+    AbilityContextInfo info = { AceApplicationInfo::GetInstance().GetAbilityName(),
+        AceApplicationInfo::GetInstance().GetProcessName(), Container::Current()->GetModuleName() };
     NavDestinationSwitchInfo switchInfo(GetUIContextValue(), std::forward<std::optional<NavDestinationInfo>>(from),
         std::forward<std::optional<NavDestinationInfo>>(to), operation);
     navDestinationSwitchHandleFunc_(info, switchInfo);
@@ -296,7 +271,7 @@ void UIObserverHandler::SetWillClickFunc(WillClickHandleFunc func)
 {
     willClickHandleFunc_ = func;
 }
- 
+
 void UIObserverHandler::SetDidClickFunc(DidClickHandleFunc func)
 {
     didClickHandleFunc_ = func;

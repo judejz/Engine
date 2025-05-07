@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+#include "sample_bitmap.h"
+
 #include <bits/alltypes.h>
 #include <native_drawing/drawing_font_collection.h>
 #include <native_drawing/drawing_image.h>
@@ -22,17 +24,17 @@
 #include <native_drawing/drawing_sampling_options.h>
 #include <native_drawing/drawing_shader_effect.h>
 #include <native_drawing/drawing_text_typography.h>
-#include "common/log_common.h"
-#include "sample_bitmap.h"
 
-static void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window)
+#include "common/log_common.h"
+
+static void OnSurfaceCreatedCB(OH_NativeXComponent* component, void* window)
 {
     DRAWING_LOGI("OnSurfaceCreatedCB");
     if ((component == nullptr) || (window == nullptr)) {
         DRAWING_LOGE("OnSurfaceCreatedCB: component or window is null");
         return;
     }
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("OnSurfaceCreatedCB: Unable to get XComponent id");
@@ -40,7 +42,7 @@ static void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window)
     }
     std::string id(idStr);
     auto render = SampleBitMap::GetInstance(id);
-    OHNativeWindow *nativeWindow = static_cast<OHNativeWindow *>(window);
+    OHNativeWindow* nativeWindow = static_cast<OHNativeWindow*>(window);
     render->SetNativeWindow(nativeWindow);
 
     uint64_t width;
@@ -53,14 +55,14 @@ static void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window)
     }
 }
 
-static void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window)
+static void OnSurfaceDestroyedCB(OH_NativeXComponent* component, void* window)
 {
     DRAWING_LOGI("OnSurfaceDestroyedCB");
     if ((component == nullptr) || (window == nullptr)) {
         DRAWING_LOGE("OnSurfaceDestroyedCB: component or window is null");
         return;
     }
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("OnSurfaceDestroyedCB: Unable to get XComponent id");
@@ -70,7 +72,7 @@ static void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window)
     SampleBitMap::Release(id);
 }
 
-static std::unordered_map<std::string, SampleBitMap *> g_instance;
+static std::unordered_map<std::string, SampleBitMap*> g_instance;
 
 void SampleBitMap::SetWidth(uint64_t width)
 {
@@ -82,7 +84,7 @@ void SampleBitMap::SetHeight(uint64_t height)
     height_ = height;
 }
 
-void SampleBitMap::SetNativeWindow(OHNativeWindow *nativeWindow)
+void SampleBitMap::SetNativeWindow(OHNativeWindow* nativeWindow)
 {
     nativeWindow_ = nativeWindow;
 }
@@ -100,7 +102,7 @@ void SampleBitMap::Prepare()
     // 通过 OH_NativeWindow_GetBufferHandleFromNative 获取 buffer 的 handle
     bufferHandle_ = OH_NativeWindow_GetBufferHandleFromNative(buffer_);
     // 使用系统mmap接口拿到bufferHandle的内存虚拟地址
-    mappedAddr_ = static_cast<uint32_t *>(
+    mappedAddr_ = static_cast<uint32_t*>(
         mmap(bufferHandle_->virAddr, bufferHandle_->size, PROT_READ | PROT_WRITE, MAP_SHARED, bufferHandle_->fd, 0));
     if (mappedAddr_ == MAP_FAILED) {
         DRAWING_LOGE("mmap failed");
@@ -110,10 +112,10 @@ void SampleBitMap::Prepare()
 void SampleBitMap::DisPlay()
 {
     // 画完后获取像素地址，地址指向的内存包含画布画的像素数据
-    void *bitmapAddr = OH_Drawing_BitmapGetPixels(cBitmap_);
-    uint32_t *value = static_cast<uint32_t *>(bitmapAddr);
+    void* bitmapAddr = OH_Drawing_BitmapGetPixels(cBitmap_);
+    uint32_t* value = static_cast<uint32_t*>(bitmapAddr);
 
-    uint32_t *pixel = static_cast<uint32_t *>(mappedAddr_); // 使用mmap获取到的地址来访问内存
+    uint32_t* pixel = static_cast<uint32_t*>(mappedAddr_); // 使用mmap获取到的地址来访问内存
     if (pixel == nullptr) {
         DRAWING_LOGE("pixel is null");
         return;
@@ -129,7 +131,7 @@ void SampleBitMap::DisPlay()
         }
     }
     // 设置刷新区域，如果Region中的Rect为nullptr,或者rectNumber为0，则认为OHNativeWindowBuffer全部有内容更改。
-    Region region {nullptr, 0};
+    Region region { nullptr, 0 };
     // 通过OH_NativeWindow_NativeWindowFlushBuffer 提交给消费者使用，例如：显示在屏幕上。
     OH_NativeWindow_NativeWindowFlushBuffer(nativeWindow_, buffer_, fenceFd_, region);
     // 内存使用完记得去掉内存映射
@@ -145,7 +147,7 @@ void SampleBitMap::Create()
     // 创建一个bitmap对象
     cBitmap_ = OH_Drawing_BitmapCreate();
     // 定义bitmap的像素格式
-    OH_Drawing_BitmapFormat cFormat {COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     // 构造对应格式的bitmap
     OH_Drawing_BitmapBuild(cBitmap_, width, height_, &cFormat);
 
@@ -161,15 +163,15 @@ void SampleBitMap::DrawPathHelper()
 {
     // 创建一个画刷Brush对象，Brush对象用于形状的填充
     cBrush_ = OH_Drawing_BrushCreate();
-    float startX = width_ / 5; // divide w by 5 to get start x
-    int distance = 50; // distance between earch point
+    float startX = width_ / 5;                 // divide w by 5 to get start x
+    int distance = 50;                         // distance between earch point
     float startY = height_ / 4 + 2 * distance; // divide h by 4 and 2 times the distance to get start y
     startPt_ = OH_Drawing_PointCreate(startX, startY);
-    float endX = width_ / 2; // divide w by 2 to get end x
+    float endX = width_ / 2;                 // divide w by 2 to get end x
     float endY = height_ / 4 + 6 * distance; // divide h by 4 and 6 times the distance to get end y
     endPt_ = OH_Drawing_PointCreate(endX, endY);
-    uint32_t color[] = {0xffff0000, 0xff00ff00};
-    float pos[] = {0., 1.0};
+    uint32_t color[] = { 0xffff0000, 0xff00ff00 };
+    float pos[] = { 0., 1.0 };
     // 创建并设置Brush的渐变效果
     uint32_t size = 2; // shader size 2
     shaderEffect_ =
@@ -179,11 +181,11 @@ void SampleBitMap::DrawPathHelper()
     // 将Brush画刷设置到canvas中
     OH_Drawing_CanvasAttachBrush(cCanvas_, cBrush_);
     // 绘制圆角矩形
-    int x1 = 50; // x-axis point 1 50
+    int x1 = 50;                               // x-axis point 1 50
     float rectY1 = height_ / 4 + 2 * distance; // divide h by 4 and 2 times the distance to get rect y1
     float rectY2 = height_ / 4 + 4 * distance; // divide h by 4 and 4 times the distance to get rect y2
     cRect_ = OH_Drawing_RectCreate(x1, rectY1, distance + width_ / 3, rectY2); // divide w by 3 to get rect x2
-    int angle = 20; // round rect angle 20
+    int angle = 20;                                                            // round rect angle 20
     cRRect_ = OH_Drawing_RoundRectCreate(cRect_, angle, angle);
     OH_Drawing_PathReset(cPath_);
     OH_Drawing_PathAddRoundRect(cPath_, cRRect_, PATH_DIRECTION_CW);
@@ -194,12 +196,12 @@ void SampleBitMap::DrawPathHelper()
     cRect2_ = OH_Drawing_RectCreate(x1, rectY1, distance + width_ / 3, rectY2); // divide w by 3 to get rect x2
     cImage_ = OH_Drawing_ImageCreate();
     cBitmap2_ = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
-    int imageY = 200; // image Y point 200
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
+    int imageY = 200;                                                // image Y point 200
     OH_Drawing_BitmapBuild(cBitmap2_, width_ / 3, imageY, &cFormat); // divide w by 3 to get image x
     OH_Drawing_ImageBuildFromBitmap(cImage_, cBitmap2_);
-    cOptions_ = OH_Drawing_SamplingOptionsCreate(OH_Drawing_FilterMode::FILTER_MODE_NEAREST,
-                                                 OH_Drawing_MipmapMode::MIPMAP_MODE_NEAREST);
+    cOptions_ = OH_Drawing_SamplingOptionsCreate(
+        OH_Drawing_FilterMode::FILTER_MODE_NEAREST, OH_Drawing_MipmapMode::MIPMAP_MODE_NEAREST);
     OH_Drawing_CanvasDrawImageRect(cCanvas_, cImage_, cRect2_, cOptions_);
 }
 
@@ -215,14 +217,14 @@ void SampleBitMap::DrawPath()
     // 将Pen画笔设置到canvas中
     OH_Drawing_CanvasAttachPen(cCanvas_, cPen_);
     // 绘制直线
-    int x1 = 50; // x-axis point 1 50
-    int lineLen = 50; // line length 50
+    int x1 = 50;             // x-axis point 1 50
+    int lineLen = 50;        // line length 50
     float y1 = height_ / 10; // divide h by 10 to get y-axis point 1
-    float x2 = width_ / 4; // divide w by 4 to get x-axis point 2
+    float x2 = width_ / 4;   // divide w by 4 to get x-axis point 2
     OH_Drawing_CanvasDrawLine(cCanvas_, x1, y1, x2 + lineLen, y1);
     OH_Drawing_CanvasDrawLine(cCanvas_, x2 + lineLen, y1, x1, y1 + lineLen);
     // 绘制圆形
-    float centerX = width_ / 2; // divide w by 2 to get x-axis of center of the circle
+    float centerX = width_ / 2;  // divide w by 2 to get x-axis of center of the circle
     float centerY = height_ / 8; // divide h by 8 to get y-axis of center of the circle
     cCenter_ = OH_Drawing_PointCreate(centerX, centerY);
     float radius = width_ / 14; // divide w by 14 to get radius of the circle
@@ -230,11 +232,11 @@ void SampleBitMap::DrawPath()
     // 绘制三阶贝塞尔圆滑曲线
     cPath_ = OH_Drawing_PathCreate();
     float startX = width_ / 4 * 3; // get 3 out of 4 width to get start x1
-    float startY = height_ / 15; // divide h by 15 to get start y1
+    float startY = height_ / 15;   // divide h by 15 to get start y1
     OH_Drawing_PathMoveTo(cPath_, startX, startY);
     int distance = 50; // distance between earch point
     float ctrlX1 = startX + distance;
-    float ctrlY1 = startY - distance; 
+    float ctrlY1 = startY - distance;
     float ctrlX2 = startX + 2 * distance; // 2 means twice the distance
     float ctrlY2 = startY + distance;
     float endX = startX + 3 * distance; // 3 means three times the distance
@@ -246,14 +248,14 @@ void SampleBitMap::DrawPath()
     startY = height_ / 10; // divide h by 10 to get start y1
     OH_Drawing_PathMoveTo(cPath_, startX, startY);
     ctrlX1 = startX + distance;
-    ctrlY1 = startY * 2; // 2 means twice the start y1
+    ctrlY1 = startY * 2;          // 2 means twice the start y1
     endX = startX + 2 * distance; // 2 means twice the distance
     endY = startY;
     OH_Drawing_PathQuadTo(cPath_, ctrlX1, ctrlY1, endX, endY);
     OH_Drawing_CanvasDrawPath(cCanvas_, cPath_);
     // 取消描边
     OH_Drawing_CanvasDetachPen(cCanvas_);
-    
+
     this->DrawPathHelper();
 }
 
@@ -264,13 +266,13 @@ void SampleBitMap::DrawTextInPath()
     OH_Drawing_CanvasDetachBrush(cCanvas_);
 
     // 选择从左到右/左对齐等排版属性
-    OH_Drawing_TypographyStyle *typoStyle = OH_Drawing_CreateTypographyStyle();
+    OH_Drawing_TypographyStyle* typoStyle = OH_Drawing_CreateTypographyStyle();
     OH_Drawing_SetTypographyTextDirection(typoStyle, TEXT_DIRECTION_LTR);
     OH_Drawing_SetTypographyTextAlign(typoStyle, TEXT_ALIGN_JUSTIFY);
 
     // TEXT_ALIGN_JUSTIFY
     // 设置文字颜色，例如黑色
-    OH_Drawing_TextStyle *txtStyle = OH_Drawing_CreateTextStyle();
+    OH_Drawing_TextStyle* txtStyle = OH_Drawing_CreateTextStyle();
     OH_Drawing_SetTextStyleColor(txtStyle, OH_Drawing_ColorSetArgb(0xFF, 0x00, 0x00, 0x00));
     // 设置文字大小、字重等属性
     double fontSize = width_ / 25;
@@ -279,49 +281,49 @@ void SampleBitMap::DrawTextInPath()
     OH_Drawing_SetTextStyleBaseLine(txtStyle, TEXT_BASELINE_ALPHABETIC);
     OH_Drawing_SetTextStyleFontHeight(txtStyle, 1);
     // 设置字体类型等
-    const char *fontFamilies[] = {"Roboto"};
+    const char* fontFamilies[] = { "Roboto" };
     OH_Drawing_SetTextStyleFontFamilies(txtStyle, 1, fontFamilies);
     OH_Drawing_SetTextStyleFontStyle(txtStyle, FONT_STYLE_NORMAL);
     OH_Drawing_SetTextStyleLocale(txtStyle, "zh");
-    OH_Drawing_TypographyCreate *handler =
+    OH_Drawing_TypographyCreate* handler =
         OH_Drawing_CreateTypographyHandler(typoStyle, OH_Drawing_CreateFontCollection());
     OH_Drawing_TypographyHandlerPushTextStyle(handler, txtStyle);
     // 设置文字内容
-    const char *text = "路径描边\n";
+    const char* text = "路径描边\n";
     OH_Drawing_TypographyHandlerAddText(handler, text);
     OH_Drawing_TypographyHandlerPopTextStyle(handler);
-    OH_Drawing_Typography *typography = OH_Drawing_CreateTypography(handler);
+    OH_Drawing_Typography* typography = OH_Drawing_CreateTypography(handler);
     // 设置页面最大宽度
     double maxWidth = width_;
     OH_Drawing_TypographyLayout(typography, maxWidth);
     // 设置文本在画布上绘制的起始位置
-    double position[2] = {10, 10};
+    double position[2] = { 10, 10 };
     // 将文本绘制到画布上
     OH_Drawing_TypographyPaint(typography, cCanvas_, position[0], position[1]);
 
-    OH_Drawing_TypographyCreate *handler1 =
+    OH_Drawing_TypographyCreate* handler1 =
         OH_Drawing_CreateTypographyHandler(typoStyle, OH_Drawing_CreateFontCollection());
     OH_Drawing_TypographyHandlerPushTextStyle(handler1, txtStyle);
     // 设置文字内容
-    const char *text1 = "路径填充\n";
+    const char* text1 = "路径填充\n";
     OH_Drawing_TypographyHandlerAddText(handler1, text1);
     OH_Drawing_TypographyHandlerPopTextStyle(handler1);
-    OH_Drawing_Typography *typography1 = OH_Drawing_CreateTypography(handler1);
+    OH_Drawing_Typography* typography1 = OH_Drawing_CreateTypography(handler1);
     // 设置页面最大宽度
     OH_Drawing_TypographyLayout(typography1, width_);
     // 将文本绘制到画布上
-    int x1 = 10; // x1 10
+    int x1 = 10;          // x1 10
     int y1 = height_ / 4; // divide h by 4 to get y1
     OH_Drawing_TypographyPaint(typography1, cCanvas_, x1, y1);
 
-    OH_Drawing_TypographyCreate *handler2 =
+    OH_Drawing_TypographyCreate* handler2 =
         OH_Drawing_CreateTypographyHandler(typoStyle, OH_Drawing_CreateFontCollection());
     OH_Drawing_TypographyHandlerPushTextStyle(handler2, txtStyle);
     // 设置文字内容
-    const char *text2 = "绘制图片\n";
+    const char* text2 = "绘制图片\n";
     OH_Drawing_TypographyHandlerAddText(handler2, text2);
     OH_Drawing_TypographyHandlerPopTextStyle(handler2);
-    OH_Drawing_Typography *typography2 = OH_Drawing_CreateTypography(handler2);
+    OH_Drawing_Typography* typography2 = OH_Drawing_CreateTypography(handler2);
     // 设置页面最大宽度
     OH_Drawing_TypographyLayout(typography2, width_);
     // 将文本绘制到画布上
@@ -342,13 +344,13 @@ void SampleBitMap::DrawText()
     OH_Drawing_CanvasAttachPen(cCanvas_, cPen_);
 
     // 选择从左到右/左对齐等排版属性
-    OH_Drawing_TypographyStyle *typoStyle = OH_Drawing_CreateTypographyStyle();
+    OH_Drawing_TypographyStyle* typoStyle = OH_Drawing_CreateTypographyStyle();
     OH_Drawing_SetTypographyTextDirection(typoStyle, TEXT_DIRECTION_LTR);
     OH_Drawing_SetTypographyTextAlign(typoStyle, TEXT_ALIGN_JUSTIFY);
 
     // TEXT_ALIGN_JUSTIFY
     // 设置文字颜色，例如黑色
-    OH_Drawing_TextStyle *txtStyle = OH_Drawing_CreateTextStyle();
+    OH_Drawing_TextStyle* txtStyle = OH_Drawing_CreateTextStyle();
     OH_Drawing_SetTextStyleColor(txtStyle, OH_Drawing_ColorSetArgb(0xFF, 0x66, 0x00, 0x00));
     // 设置文字大小、字重等属性
     double fontSize = width_ / 5;
@@ -357,23 +359,23 @@ void SampleBitMap::DrawText()
     OH_Drawing_SetTextStyleBaseLine(txtStyle, TEXT_BASELINE_ALPHABETIC);
     OH_Drawing_SetTextStyleFontHeight(txtStyle, 1);
     // 设置字体类型等
-    const char *fontFamilies[] = {"Roboto"};
+    const char* fontFamilies[] = { "Roboto" };
     OH_Drawing_SetTextStyleFontFamilies(txtStyle, 1, fontFamilies);
     OH_Drawing_SetTextStyleFontStyle(txtStyle, FONT_STYLE_NORMAL);
     OH_Drawing_SetTextStyleLocale(txtStyle, "en");
-    OH_Drawing_TypographyCreate *handler =
+    OH_Drawing_TypographyCreate* handler =
         OH_Drawing_CreateTypographyHandler(typoStyle, OH_Drawing_CreateFontCollection());
     OH_Drawing_TypographyHandlerPushTextStyle(handler, txtStyle);
     // 设置文字内容
-    const char *text = "Hello World\n";
+    const char* text = "Hello World\n";
     OH_Drawing_TypographyHandlerAddText(handler, text);
     OH_Drawing_TypographyHandlerPopTextStyle(handler);
-    OH_Drawing_Typography *typography = OH_Drawing_CreateTypography(handler);
+    OH_Drawing_Typography* typography = OH_Drawing_CreateTypography(handler);
     // 设置页面最大宽度
     double maxWidth = width_;
     OH_Drawing_TypographyLayout(typography, maxWidth);
     // 设置文本在画布上绘制的起始位置
-    double position[2] = {width_ / 5.0, height_ / 5.0};
+    double position[2] = { width_ / 5.0, height_ / 5.0 };
     // 将文本绘制到画布上
     OH_Drawing_TypographyPaint(typography, cCanvas_, position[0], position[1]);
 }
@@ -398,13 +400,13 @@ napi_value SampleBitMap::NapiDrawPattern(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("NapiDrawPattern: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("NapiDrawPattern: Unable to get XComponent id");
@@ -412,7 +414,7 @@ napi_value SampleBitMap::NapiDrawPattern(napi_env env, napi_callback_info info)
     }
     DRAWING_LOGI("ID = %{public}s", idStr);
     std::string id(idStr);
-    SampleBitMap *render = SampleBitMap().GetInstance(id);
+    SampleBitMap* render = SampleBitMap().GetInstance(id);
     if (render != nullptr) {
         render->Prepare();
         render->Create();
@@ -446,13 +448,13 @@ napi_value SampleBitMap::NapiDrawText(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("NapiDrawPattern: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("NapiDrawPattern: Unable to get XComponent id");
@@ -460,7 +462,7 @@ napi_value SampleBitMap::NapiDrawText(napi_env env, napi_callback_info info)
     }
     DRAWING_LOGI("ID = %{public}s", idStr);
     std::string id(idStr);
-    SampleBitMap *render = SampleBitMap().GetInstance(id);
+    SampleBitMap* render = SampleBitMap().GetInstance(id);
     if (render != nullptr) {
         render->Prepare();
         render->Create();
@@ -515,9 +517,9 @@ SampleBitMap::~SampleBitMap()
     mappedAddr_ = nullptr;
 }
 
-void SampleBitMap::Release(std::string &id)
+void SampleBitMap::Release(std::string& id)
 {
-    SampleBitMap *render = SampleBitMap::GetInstance(id);
+    SampleBitMap* render = SampleBitMap::GetInstance(id);
     if (render != nullptr) {
         delete render;
         render = nullptr;
@@ -531,16 +533,16 @@ void SampleBitMap::Export(napi_env env, napi_value exports)
         DRAWING_LOGE("Export: env or exports is null");
         return;
     }
-    napi_property_descriptor desc[] = {
-        {"drawPattern", nullptr, SampleBitMap::NapiDrawPattern, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"drawText", nullptr, SampleBitMap::NapiDrawText, nullptr, nullptr, nullptr, napi_default, nullptr}};
+    napi_property_descriptor desc[] = { { "drawPattern", nullptr, SampleBitMap::NapiDrawPattern, nullptr, nullptr,
+                                            nullptr, napi_default, nullptr },
+        { "drawText", nullptr, SampleBitMap::NapiDrawText, nullptr, nullptr, nullptr, napi_default, nullptr } };
     napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
     if (napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc) != napi_ok) {
         DRAWING_LOGE("Export: napi_define_properties failed");
     }
 }
 
-void SampleBitMap::RegisterCallback(OH_NativeXComponent *nativeXComponent)
+void SampleBitMap::RegisterCallback(OH_NativeXComponent* nativeXComponent)
 {
     DRAWING_LOGI("register callback");
     renderCallback_.OnSurfaceCreated = OnSurfaceCreatedCB;
@@ -551,10 +553,10 @@ void SampleBitMap::RegisterCallback(OH_NativeXComponent *nativeXComponent)
     OH_NativeXComponent_RegisterCallback(nativeXComponent, &renderCallback_);
 }
 
-SampleBitMap *SampleBitMap::GetInstance(std::string &id)
+SampleBitMap* SampleBitMap::GetInstance(std::string& id)
 {
     if (g_instance.find(id) == g_instance.end()) {
-        SampleBitMap *render = new SampleBitMap(id);
+        SampleBitMap* render = new SampleBitMap(id);
         g_instance[id] = render;
         return render;
     } else {

@@ -16,10 +16,10 @@
 #ifndef AUDIO_FFMPEG_DECODER_PLUGIN
 #define AUDIO_FFMPEG_DECODER_PLUGIN
 
-#include <mutex>
 #include "audio_base_codec.h"
-#include "nocopyable.h"
 #include "audio_resample.h"
+#include "nocopyable.h"
+#include <mutex>
 
 #ifdef __cplusplus
 extern "C" {
@@ -33,74 +33,74 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AudioFfmpegDecoderPlugin : public NoCopyable {
 public:
-    AudioFfmpegDecoderPlugin();
+  AudioFfmpegDecoderPlugin();
 
-    ~AudioFfmpegDecoderPlugin();
+  ~AudioFfmpegDecoderPlugin();
 
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
+  int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
 
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer);
+  int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer);
 
-    int32_t Reset();
+  int32_t Reset();
 
-    int32_t Release();
+  int32_t Release();
 
-    int32_t Flush();
+  int32_t Flush();
 
-    int32_t AllocateContext(const std::string &name);
+  int32_t AllocateContext(const std::string &name);
 
-    int32_t InitContext(const Format &format);
+  int32_t InitContext(const Format &format);
 
-    int32_t OpenContext();
+  int32_t OpenContext();
 
-    Format GetFormat() const noexcept;
+  Format GetFormat() const noexcept;
 
-    std::shared_ptr<AVCodecContext> GetCodecContext() const noexcept;
+  std::shared_ptr<AVCodecContext> GetCodecContext() const noexcept;
 
-    std::shared_ptr<AVPacket> GetCodecAVPacket() const noexcept;
+  std::shared_ptr<AVPacket> GetCodecAVPacket() const noexcept;
 
-    std::shared_ptr<AVFrame> GetCodecCacheFrame() const noexcept;
+  std::shared_ptr<AVFrame> GetCodecCacheFrame() const noexcept;
 
-    int32_t CloseCtxLocked();
+  int32_t CloseCtxLocked();
 
-    int32_t GetMaxInputSize() const noexcept;
+  int32_t GetMaxInputSize() const noexcept;
 
-    bool HasExtraData() const noexcept;
+  bool HasExtraData() const noexcept;
 
-    void EnableResample(AVSampleFormat destFmt);
+  void EnableResample(AVSampleFormat destFmt);
 
-    int32_t SetCodecExtradata();
-
-private:
-    bool hasExtra_;
-    int32_t maxInputSize_;
-    int32_t bufferNum_;
-    int32_t bufferIndex_;
-    int64_t preBufferGroupPts_;
-    int64_t curBufferGroupPts_;
-    int64_t bufferGroupPtsDistance;
-    std::string name_;
-
-    std::shared_ptr<AVCodec> avCodec_;
-    std::shared_ptr<AVCodecContext> avCodecContext_;
-    std::shared_ptr<AVFrame> cachedFrame_;
-    std::shared_ptr<AVPacket> avPacket_;
-    std::mutex avMutext_;
-    std::mutex parameterMutex_;
-    Format format_;
-    std::vector<uint8_t> frameBuffer_;
-
-    std::shared_ptr<AudioResample> resample_;
-    bool needResample_;
-    AVSampleFormat destFmt_;
-    std::shared_ptr<AVFrame> convertedFrame_;
+  int32_t SetCodecExtradata();
 
 private:
-    int32_t SendBuffer(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
-    int32_t ReceiveBuffer(std::shared_ptr<AudioBufferInfo> &outBuffer);
-    int32_t ReceiveFrameSucc(std::shared_ptr<AudioBufferInfo> &outBuffer);
-    int32_t InitResample();
-    int32_t ConvertPlanarFrame(std::shared_ptr<AudioBufferInfo> &outBuffer);
+  bool hasExtra_;
+  int32_t maxInputSize_;
+  int32_t bufferNum_;
+  int32_t bufferIndex_;
+  int64_t preBufferGroupPts_;
+  int64_t curBufferGroupPts_;
+  int64_t bufferGroupPtsDistance;
+  std::string name_;
+
+  std::shared_ptr<AVCodec> avCodec_;
+  std::shared_ptr<AVCodecContext> avCodecContext_;
+  std::shared_ptr<AVFrame> cachedFrame_;
+  std::shared_ptr<AVPacket> avPacket_;
+  std::mutex avMutext_;
+  std::mutex parameterMutex_;
+  Format format_;
+  std::vector<uint8_t> frameBuffer_;
+
+  std::shared_ptr<AudioResample> resample_;
+  bool needResample_;
+  AVSampleFormat destFmt_;
+  std::shared_ptr<AVFrame> convertedFrame_;
+
+private:
+  int32_t SendBuffer(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
+  int32_t ReceiveBuffer(std::shared_ptr<AudioBufferInfo> &outBuffer);
+  int32_t ReceiveFrameSucc(std::shared_ptr<AudioBufferInfo> &outBuffer);
+  int32_t InitResample();
+  int32_t ConvertPlanarFrame(std::shared_ptr<AudioBufferInfo> &outBuffer);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

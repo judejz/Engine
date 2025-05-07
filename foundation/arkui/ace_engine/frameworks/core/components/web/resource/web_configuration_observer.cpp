@@ -22,4 +22,4 @@ void WebConfigurationObserver::OnConfigurationUpdated(const OHOS::AppExecFwk::Co
     CHECK_NULL_VOID(delegate);
     delegate->OnConfigurationUpdated(configuration);
 }
-} // namespace OHOS::ACE
+} // namespace OHOS::Ace

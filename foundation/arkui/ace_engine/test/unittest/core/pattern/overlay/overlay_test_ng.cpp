@@ -30,9 +30,9 @@
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/rect_t.h"
 #include "base/geometry/ng/size_t.h"
+#include "base/log/dump_log.h"
 #include "base/memory/ace_type.h"
 #include "base/utils/utils.h"
-#include "base/log/dump_log.h"
 #include "base/window/foldable_window.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/dialog/dialog_properties.h"
@@ -69,8 +69,8 @@
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_ng/pattern/stage/stage_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/components_ng/pattern/text_field/text_field_pattern.h"
 #include "core/components_ng/pattern/text_field/text_field_manager.h"
+#include "core/components_ng/pattern/text_field/text_field_pattern.h"
 #include "core/components_ng/pattern/toast/toast_layout_property.h"
 #include "core/components_ng/pattern/toast/toast_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
@@ -1185,12 +1185,12 @@ HWTEST_F(OverlayTestNg, RemoveOverlayTest003, TestSize.Level1)
     /**
      * @tc.steps: step1. create atomicservice node.
      */
-    auto atom = FrameNode::CreateFrameNode(V2::ATOMIC_SERVICE_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(false));
+    auto atom = FrameNode::CreateFrameNode(V2::ATOMIC_SERVICE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+        AceType::MakeRefPtr<LinearLayoutPattern>(false));
     auto menuBarRow = FrameNode::CreateFrameNode(V2::APP_BAR_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         AceType::MakeRefPtr<LinearLayoutPattern>(false));
     auto stageNode = FrameNode::CreateFrameNode(
-    V2::STAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<StagePattern>());
+        V2::STAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<StagePattern>());
     ASSERT_NE(stageNode, nullptr);
     atom->AddChild(stageNode);
     atom->AddChild(menuBarRow);
@@ -1254,7 +1254,7 @@ HWTEST_F(OverlayTestNg, ToastShowModeTest001, TestSize.Level1)
     ASSERT_NE(pattern, nullptr);
     auto toastContext = toastNode->GetRenderContext();
     ASSERT_NE(toastContext, nullptr);
-    toastContext->UpdateOffset(OffsetT<Dimension>{0.0_vp, 0.0_vp});
+    toastContext->UpdateOffset(OffsetT<Dimension> { 0.0_vp, 0.0_vp });
     EXPECT_FALSE(pattern->IsDefaultToast());
     EXPECT_TRUE(pattern->OnDirtyLayoutWrapperSwap(toastNode->CreateLayoutWrapper(), DirtySwapConfig()));
     EXPECT_EQ(toastContext->GetOffset()->GetX().ConvertToPx(), 0.0);
@@ -1751,8 +1751,8 @@ HWTEST_F(OverlayTestNg, DialogTransitionTest003, TestSize.Level1)
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -1860,12 +1860,12 @@ HWTEST_F(OverlayTestNg, DialogTest007, TestSize.Level1)
     /**
      * @tc.steps: step2. create dialog content node.
      */
-    auto contentNode = FrameNode::CreateFrameNode(
-        V2::COLUMN_ETS_TAG, 2, AceType::MakeRefPtr<LinearLayoutPattern>(true));
+    auto contentNode =
+        FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, 2, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     DialogProperties dialogParam;
     dialogParam.contentNode = contentNode;
-    auto contentNodeNew = FrameNode::CreateFrameNode(
-        V2::COLUMN_ETS_TAG, 3, AceType::MakeRefPtr<LinearLayoutPattern>(true));
+    auto contentNodeNew =
+        FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, 3, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     DialogProperties dialogParamNew;
     dialogParamNew.contentNode = contentNodeNew;
 
@@ -1873,9 +1873,7 @@ HWTEST_F(OverlayTestNg, DialogTest007, TestSize.Level1)
      * @tc.steps: step3. call OpenCustomDialog for contentNode.
      * @tc.expected: OpenCustomDialog succeed and dialog of contentNode is in the dialogMap_.
      */
-    auto openCallbackFst = [](int32_t errorCode) {
-        EXPECT_EQ(errorCode, ERROR_CODE_NO_ERROR);
-    };
+    auto openCallbackFst = [](int32_t errorCode) { EXPECT_EQ(errorCode, ERROR_CODE_NO_ERROR); };
     overlayManager->OpenCustomDialog(dialogParam, openCallbackFst);
     EXPECT_EQ(overlayManager->dialogMap_.size(), 1);
     auto dialogNode = overlayManager->GetDialogNodeWithExistContent(contentNode);
@@ -1885,9 +1883,7 @@ HWTEST_F(OverlayTestNg, DialogTest007, TestSize.Level1)
      * @tc.steps: step4. call OpenCustomDialog for contentNode again.
      * @tc.expected: cannot open again and dialogMap_ is still 1.
      */
-    auto openCallbackSnd = [](int32_t errorCode) {
-        EXPECT_EQ(errorCode, ERROR_CODE_DIALOG_CONTENT_ALREADY_EXIST);
-    };
+    auto openCallbackSnd = [](int32_t errorCode) { EXPECT_EQ(errorCode, ERROR_CODE_DIALOG_CONTENT_ALREADY_EXIST); };
     overlayManager->OpenCustomDialog(dialogParam, openCallbackSnd);
     EXPECT_EQ(overlayManager->dialogMap_.size(), 1);
 
@@ -1895,9 +1891,7 @@ HWTEST_F(OverlayTestNg, DialogTest007, TestSize.Level1)
      * @tc.steps: step5. call CloseCustomDialog for contentNodeNew.
      * @tc.expected: contentNodeNew has not been open before, so CloseCustomDialog failed.
      */
-    auto closeCallbackFst = [](int32_t errorCode) {
-        EXPECT_EQ(errorCode, ERROR_CODE_DIALOG_CONTENT_NOT_FOUND);
-    };
+    auto closeCallbackFst = [](int32_t errorCode) { EXPECT_EQ(errorCode, ERROR_CODE_DIALOG_CONTENT_NOT_FOUND); };
     overlayManager->CloseCustomDialog(contentNodeNew, closeCallbackFst);
     EXPECT_EQ(overlayManager->dialogMap_.size(), 1);
 
@@ -1905,9 +1899,7 @@ HWTEST_F(OverlayTestNg, DialogTest007, TestSize.Level1)
      * @tc.steps: step6. call CloseCustomDialog for contentNode.
      * @tc.expected: CloseCustomDialog succeed.
      */
-    auto closeCallbackSnd = [](int32_t errorCode) {
-        EXPECT_EQ(errorCode, ERROR_CODE_NO_ERROR);
-    };
+    auto closeCallbackSnd = [](int32_t errorCode) { EXPECT_EQ(errorCode, ERROR_CODE_NO_ERROR); };
     overlayManager->CloseCustomDialog(contentNode, closeCallbackSnd);
     EXPECT_TRUE(overlayManager->dialogMap_.empty());
 }
@@ -1928,15 +1920,15 @@ HWTEST_F(OverlayTestNg, DialogTest008, TestSize.Level1)
     /**
      * @tc.steps: step2. create dialog content node.
      */
-    auto contentNode = FrameNode::CreateFrameNode(
-        V2::COLUMN_ETS_TAG, 2, AceType::MakeRefPtr<LinearLayoutPattern>(true));
+    auto contentNode =
+        FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, 2, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     DialogProperties dialogParam;
     dialogParam.contentNode = contentNode;
     dialogParam.alignment = DialogAlignment::TOP_START;
     dialogParam.offset = DimensionOffset(Dimension(0.0), Dimension(0.0));
     dialogParam.autoCancel = false;
-    auto contentNodeNew = FrameNode::CreateFrameNode(
-        V2::COLUMN_ETS_TAG, 3, AceType::MakeRefPtr<LinearLayoutPattern>(true));
+    auto contentNodeNew =
+        FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, 3, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     DialogProperties dialogParamNew;
     dialogParamNew.contentNode = contentNodeNew;
     dialogParamNew.alignment = DialogAlignment::BOTTOM_END;
@@ -1962,9 +1954,7 @@ HWTEST_F(OverlayTestNg, DialogTest008, TestSize.Level1)
      * @tc.steps: step4. call UpdateCustomDialog for contentNodeNew.
      * @tc.expected: UpdateCustomDialog failed because contentNodeNew has not been opened.
      */
-    auto updateCallbackFst = [](int32_t errorCode) {
-        EXPECT_EQ(errorCode, ERROR_CODE_DIALOG_CONTENT_NOT_FOUND);
-    };
+    auto updateCallbackFst = [](int32_t errorCode) { EXPECT_EQ(errorCode, ERROR_CODE_DIALOG_CONTENT_NOT_FOUND); };
     overlayManager->UpdateCustomDialog(contentNodeNew, dialogParamNew, updateCallbackFst);
     EXPECT_EQ(dialogLayoutProp->propDialogAlignment_, DialogAlignment::TOP_START);
     EXPECT_EQ(dialogLayoutProp->propDialogOffset_, DimensionOffset(Dimension(0.0), Dimension(0.0)));
@@ -1974,9 +1964,7 @@ HWTEST_F(OverlayTestNg, DialogTest008, TestSize.Level1)
      * @tc.steps: step5. call UpdateCustomDialog for contentNode.
      * @tc.expected: UpdateCustomDialog succeed and dialogLayoutProp is updated.
      */
-    auto updateCallbackSnd = [](int32_t errorCode) {
-        EXPECT_EQ(errorCode, ERROR_CODE_NO_ERROR);
-    };
+    auto updateCallbackSnd = [](int32_t errorCode) { EXPECT_EQ(errorCode, ERROR_CODE_NO_ERROR); };
     overlayManager->UpdateCustomDialog(contentNode, dialogParamNew, updateCallbackSnd);
     EXPECT_EQ(dialogLayoutProp->propDialogAlignment_, DialogAlignment::BOTTOM_END);
     EXPECT_EQ(dialogLayoutProp->propDialogOffset_, DimensionOffset(Dimension(10.0), Dimension(10.0)));
@@ -2026,8 +2014,7 @@ HWTEST_F(OverlayTestNg, OnBindKeyboard001, TestSize.Level1)
      * @tc.steps: step1. create target node.
      */
     auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
 
     auto pipelineContext = MockPipelineContext::GetCurrentContext();
     ASSERT_NE(pipelineContext, nullptr);
@@ -2040,7 +2027,7 @@ HWTEST_F(OverlayTestNg, OnBindKeyboard001, TestSize.Level1)
      * @tc.steps: step2. BindKeyboard.
      * @tc.expected: customKeyboardMap_ size equals 0.
      */
-    overlay->BindKeyboard([](){}, textFieldNode->GetId());
+    overlay->BindKeyboard([]() {}, textFieldNode->GetId());
     EXPECT_EQ(overlay->customKeyboardMap_.size(), 0);
     /**
      * @tc.steps: step3. CloseKeyboard.

@@ -16,8 +16,8 @@
 #ifndef NATIVE_SQLITE_H
 #define NATIVE_SQLITE_H
 
-#include <string>
 #include <functional>
+#include <string>
 
 #include "db_errno.h"
 #include "log_print.h"
@@ -27,17 +27,18 @@ namespace DistributedDB {
 // For call sqlite native interfaces
 class NativeSqlite {
 public:
-    static sqlite3 *CreateDataBase(const std::string &dbUri);
+  static sqlite3 *CreateDataBase(const std::string &dbUri);
 
-    static int ExecSql(sqlite3 *db, const std::string &sql);
+  static int ExecSql(sqlite3 *db, const std::string &sql);
 
-    static int ExecSql(sqlite3 *db, const std::string &sql, const std::function<int (sqlite3_stmt *)> &bindCallback,
-        const std::function<int (sqlite3_stmt *)> &resultCallback);
+  static int ExecSql(sqlite3 *db, const std::string &sql,
+                     const std::function<int(sqlite3_stmt *)> &bindCallback,
+                     const std::function<int(sqlite3_stmt *)> &resultCallback);
 
 private:
-    NativeSqlite() = default;
-    ~NativeSqlite() = default;
+  NativeSqlite() = default;
+  ~NativeSqlite() = default;
 };
-}
+} // namespace DistributedDB
 
 #endif // NATIVE_SQLITE_H

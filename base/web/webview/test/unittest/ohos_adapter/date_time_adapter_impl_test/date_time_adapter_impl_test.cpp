@@ -13,16 +13,16 @@
  * limitations under the License.
  */
 
-#include <cstring>
 #include <cstdint>
+#include <cstring>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
 #define private public
-#include "date_time_format_adapter_impl.h"
-#include "common_event_subscriber.h"
 #include "common_event_data.h"
 #include "common_event_manager.h"
+#include "common_event_subscriber.h"
+#include "date_time_format_adapter_impl.h"
 #include "time_service_client.h"
 
 using namespace testing;
@@ -33,18 +33,18 @@ namespace {
 bool g_commonEvent = false;
 bool g_unCommonEvent = false;
 using Want = OHOS::AAFwk::Want;
-}
+} // namespace
 namespace EventFwk {
-bool CommonEventManager::SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber> &subscriber)
+bool CommonEventManager::SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber)
 {
     return g_commonEvent;
 }
 
-bool CommonEventManager::UnSubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber> &subscriber)
+bool CommonEventManager::UnSubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber)
 {
     return g_unCommonEvent;
 }
-}
+} // namespace EventFwk
 namespace NWeb {
 
 class DateTimeAdapterImplTest : public testing::Test {
@@ -55,17 +55,13 @@ public:
     void TearDown();
 };
 
-void DateTimeAdapterImplTest::SetUpTestCase(void)
-{}
+void DateTimeAdapterImplTest::SetUpTestCase(void) {}
 
-void DateTimeAdapterImplTest::TearDownTestCase(void)
-{}
+void DateTimeAdapterImplTest::TearDownTestCase(void) {}
 
-void DateTimeAdapterImplTest::SetUp(void)
-{}
+void DateTimeAdapterImplTest::SetUp(void) {}
 
-void DateTimeAdapterImplTest::TearDown(void)
-{}
+void DateTimeAdapterImplTest::TearDown(void) {}
 
 class MockTimezoneEventCallbackAdapter : public TimezoneEventCallbackAdapter {
 public:
@@ -122,5 +118,5 @@ HWTEST_F(DateTimeAdapterImplTest, DateTimeAdapterImplTest_DateTimeFormatAdapterI
     auto timeStr = adapter->GetTimezone();
     EXPECT_FALSE(timeStr.empty());
 }
-}
 } // namespace NWeb
+} // namespace OHOS

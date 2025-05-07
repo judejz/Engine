@@ -73,7 +73,7 @@ public:
     [[nodiscard]] virtual void *Alloc(size_t size, Alignment align = DEFAULT_ARENA_ALIGNMENT);
 
     template <typename T, typename... Args>
-    [[nodiscard]] std::enable_if_t<!std::is_array_v<T>, T *> New(Args &&... args)
+    [[nodiscard]] std::enable_if_t<!std::is_array_v<T>, T *> New(Args &&...args)
     {
         auto p = reinterpret_cast<void *>(Alloc(sizeof(T)));
         if (UNLIKELY(p == nullptr)) {

@@ -13,16 +13,17 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include "platform/ohos/rs_jank_stats.h"
-#include "hisysevent.h"
-#include "common/rs_common_def.h"
-
 #include <algorithm>
 #include <chrono>
+#include <gtest/gtest.h>
 #include <sstream>
 #include <sys/time.h>
 #include <unistd.h>
+
+#include "hisysevent.h"
+
+#include "common/rs_common_def.h"
+#include "platform/ohos/rs_jank_stats.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -210,7 +211,7 @@ HWTEST_F(RSJankStatsTest, ConvertTimeToSystimeTest, TestSize.Level1)
 HWTEST_F(RSJankStatsTest, RecordJankFrameSingleTest, TestSize.Level1)
 {
     auto& rsJankStats = RSJankStats::GetInstance();
-    JankFrameRecordStats recordStats = {"test", 1};
+    JankFrameRecordStats recordStats = { "test", 1 };
     recordStats.isRecorded_ = false;
     rsJankStats.RecordJankFrameSingle(1, recordStats);
     ASSERT_EQ(recordStats.isRecorded_, true);

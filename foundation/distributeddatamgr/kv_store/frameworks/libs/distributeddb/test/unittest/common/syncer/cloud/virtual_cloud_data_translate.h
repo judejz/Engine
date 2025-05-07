@@ -15,18 +15,18 @@
 
 #ifndef VIRTUAL_CLOUD_DATA_TRANSLATE_H
 #define VIRTUAL_CLOUD_DATA_TRANSLATE_H
-#include "icloud_data_translate.h"
 #include "cloud_store_types.h"
+#include "icloud_data_translate.h"
 
 namespace DistributedDB {
 class VirtualCloudDataTranslate : public ICloudDataTranslate {
 public:
-    VirtualCloudDataTranslate() = default;
-    ~VirtualCloudDataTranslate() override = default;
-    std::vector<uint8_t> AssetToBlob(const Asset &asset) override;
-    std::vector<uint8_t> AssetsToBlob(const Assets &assets) override;
-    Asset BlobToAsset(const std::vector<uint8_t> &blob) override;
-    Assets BlobToAssets(const std::vector<uint8_t> &blob) override;
+  VirtualCloudDataTranslate() = default;
+  ~VirtualCloudDataTranslate() override = default;
+  std::vector<uint8_t> AssetToBlob(const Asset &asset) override;
+  std::vector<uint8_t> AssetsToBlob(const Assets &assets) override;
+  Asset BlobToAsset(const std::vector<uint8_t> &blob) override;
+  Assets BlobToAssets(const std::vector<uint8_t> &blob) override;
 };
-}
+} // namespace DistributedDB
 #endif // VIRTUAL_CLOUD_DATA_TRANSLATE_H

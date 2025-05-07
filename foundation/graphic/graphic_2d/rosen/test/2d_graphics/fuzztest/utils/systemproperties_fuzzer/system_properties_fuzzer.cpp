@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "utils/scalar.h"
 #include "utils/system_properties.h"
 

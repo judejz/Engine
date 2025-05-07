@@ -16,12 +16,12 @@
 #ifndef I_MEDIA_MONITOR_BASE_H
 #define I_MEDIA_MONITOR_BASE_H
 
+#include "buffer/avbuffer.h"
+#include "event_bean.h"
 #include "ipc_types.h"
 #include "iremote_broker.h"
 #include "iremote_proxy.h"
 #include "iremote_stub.h"
-#include "event_bean.h"
-#include "buffer/avbuffer.h"
 
 namespace OHOS {
 namespace Media {
@@ -30,31 +30,36 @@ namespace MediaMonitor {
 class AudioDeviceDescriptor;
 class IMediaMonitor : public IRemoteBroker {
 public:
-    /**
-     * Sets WriteLogMsg.
-     *
-     * @param bean EventBean
-     */
-    virtual void WriteLogMsg(std::shared_ptr<EventBean> &bean)  = 0;
+  /**
+   * Sets WriteLogMsg.
+   *
+   * @param bean EventBean
+   */
+  virtual void WriteLogMsg(std::shared_ptr<EventBean> &bean) = 0;
 
-    /**
-     * Sets GetAudioRouteMsg.
-     *
-     * @param perferredDevices MonitorDeviceInfo map
-     */
-    virtual int32_t GetAudioRouteMsg(std::map<PerferredType,
-        std::shared_ptr<MonitorDeviceInfo>> &perferredDevices) = 0;
+  /**
+   * Sets GetAudioRouteMsg.
+   *
+   * @param perferredDevices MonitorDeviceInfo map
+   */
+  virtual int32_t
+  GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>>
+                       &perferredDevices) = 0;
 
-    virtual int32_t WriteAudioBuffer(const std::string &fileName, std::shared_ptr<AVBuffer> &buffer) = 0;
+  virtual int32_t WriteAudioBuffer(const std::string &fileName,
+                                   std::shared_ptr<AVBuffer> &buffer) = 0;
 
-    virtual int32_t GetInputBuffer(std::shared_ptr<AVBuffer> &buffer, int32_t size) = 0;
+  virtual int32_t GetInputBuffer(std::shared_ptr<AVBuffer> &buffer,
+                                 int32_t size) = 0;
 
-    virtual int32_t InputBufferFilled(std::string fileName, uint64_t bufferId) = 0;
+  virtual int32_t InputBufferFilled(std::string fileName,
+                                    uint64_t bufferId) = 0;
 
-    virtual int32_t SetMediaParameters(const std::string& dumpType, const std::string& dumpEnable) = 0;
+  virtual int32_t SetMediaParameters(const std::string &dumpType,
+                                     const std::string &dumpEnable) = 0;
 
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"IMediaMonitor");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IMediaMonitor");
 };
 
 } // namespace MediaMonitor

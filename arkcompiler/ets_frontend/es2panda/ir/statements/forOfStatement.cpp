@@ -22,96 +22,98 @@
 #include <compiler/base/lreference.h>
 #include <compiler/core/labelTarget.h>
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
 #include <ir/expression.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void ForOfStatement::Iterate(const NodeTraverser &cb) const
-{
-    cb(left_);
-    cb(right_);
-    cb(body_);
+void ForOfStatement::Iterate(const NodeTraverser &cb) const {
+  cb(left_);
+  cb(right_);
+  cb(body_);
 }
 
-void ForOfStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ForOfStatement"}, {"await", isAwait_}, {"left", left_}, {"right", right_}, {"body", body_}});
+void ForOfStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ForOfStatement"},
+               {"await", isAwait_},
+               {"left", left_},
+               {"right", right_},
+               {"body", body_}});
 }
 
-void ForOfStatement::Compile(compiler::PandaGen *pg) const
-{
-    compiler::LocalRegScope regScope(pg, scope_);
+void ForOfStatement::Compile(compiler::PandaGen *pg) const {
+  compiler::LocalRegScope regScope(pg, scope_);
 
+  if (scope_->NeedLexEnv()) {
+    pg->NewLexEnv(this, scope_->LexicalSlots());
+  }
+
+  {
+    compiler::TryContext iterInitTryCtx(pg);
+    const auto &labelSet = iterInitTryCtx.LabelSet();
+    pg->SetLabel(right_, labelSet.TryBegin());
+    right_->Compile(pg);
+    pg->SetLabel(right_, labelSet.TryEnd());
+    pg->Branch(right_, labelSet.CatchEnd());
+
+    pg->SetLabel(right_, labelSet.CatchBegin());
+    compiler::VReg exception = pg->AllocReg();
+    pg->StoreAccumulator(right_, exception);
     if (scope_->NeedLexEnv()) {
-        pg->NewLexEnv(this, scope_->LexicalSlots());
+      pg->PopLexEnv(this);
     }
+    pg->LoadAccumulator(right_, exception);
+    pg->EmitThrow(right_);
+    pg->SetLabel(right_, labelSet.CatchEnd());
+  }
 
-    {
-        compiler::TryContext iterInitTryCtx(pg);
-        const auto &labelSet = iterInitTryCtx.LabelSet();
-        pg->SetLabel(right_, labelSet.TryBegin());
-        right_->Compile(pg);
-        pg->SetLabel(right_, labelSet.TryEnd());
-        pg->Branch(right_, labelSet.CatchEnd());
+  if (scope_->NeedLexEnv()) {
+    pg->PopLexEnv(this);
+  }
 
-        pg->SetLabel(right_, labelSet.CatchBegin());
-        compiler::VReg exception = pg->AllocReg();
-        pg->StoreAccumulator(right_, exception);
-        if (scope_->NeedLexEnv()) {
-            pg->PopLexEnv(this);
-        }
-        pg->LoadAccumulator(right_, exception);
-        pg->EmitThrow(right_);
-        pg->SetLabel(right_, labelSet.CatchEnd());
-    }
+  compiler::LabelTarget labelTarget(pg);
+  auto iterator_type =
+      isAwait_ ? compiler::IteratorType::ASYNC : compiler::IteratorType::SYNC;
+  compiler::Iterator iterator(pg, this, iterator_type);
 
-    if (scope_->NeedLexEnv()) {
-        pg->PopLexEnv(this);
-    }
+  pg->SetLabel(this, labelTarget.ContinueTarget());
 
-    compiler::LabelTarget labelTarget(pg);
-    auto iterator_type = isAwait_ ? compiler::IteratorType::ASYNC : compiler::IteratorType::SYNC;
-    compiler::Iterator iterator(pg, this, iterator_type);
+  iterator.Next();
+  iterator.Complete();
+  pg->BranchIfTrue(this, labelTarget.BreakTarget());
 
-    pg->SetLabel(this, labelTarget.ContinueTarget());
+  compiler::VReg value = pg->AllocReg();
+  iterator.Value();
+  pg->StoreAccumulator(this, value);
 
-    iterator.Next();
-    iterator.Complete();
-    pg->BranchIfTrue(this, labelTarget.BreakTarget());
+  auto lref = compiler::LReference::CreateLRef(pg, left_, false);
+  {
+    compiler::IteratorContext forOfCtx(pg, iterator, labelTarget);
+    compiler::LoopEnvScope envScope(pg, scope_, {});
+    pg->LoadAccumulator(this, value);
+    lref.SetValue();
 
-    compiler::VReg value = pg->AllocReg();
-    iterator.Value();
-    pg->StoreAccumulator(this, value);
+    body_->Compile(pg);
+  }
 
-    auto lref = compiler::LReference::CreateLRef(pg, left_, false);
-    {
-        compiler::IteratorContext forOfCtx(pg, iterator, labelTarget);
-        compiler::LoopEnvScope envScope(pg, scope_, {});
-        pg->LoadAccumulator(this, value);
-        lref.SetValue();
-
-        body_->Compile(pg);
-    }
-
-    pg->Branch(this, labelTarget.ContinueTarget());
-    pg->SetLabel(this, labelTarget.BreakTarget());
+  pg->Branch(this, labelTarget.ContinueTarget());
+  pg->SetLabel(this, labelTarget.BreakTarget());
 }
 
-checker::Type *ForOfStatement::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+ForOfStatement::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void ForOfStatement::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder)
-{
-    auto *loopScope = Scope();
-    auto loopCtx = binder::LexicalScope<binder::LoopScope>::Enter(binder, loopScope);
-    left_ = std::get<ir::AstNode *>(cb(left_));
-    right_ = std::get<ir::AstNode *>(cb(right_))->AsExpression();
+void ForOfStatement::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) {
+  auto *loopScope = Scope();
+  auto loopCtx =
+      binder::LexicalScope<binder::LoopScope>::Enter(binder, loopScope);
+  left_ = std::get<ir::AstNode *>(cb(left_));
+  right_ = std::get<ir::AstNode *>(cb(right_))->AsExpression();
 
-    body_ = UpdateChildStatement(cb, binder, body_);
+  body_ = UpdateChildStatement(cb, binder, body_);
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

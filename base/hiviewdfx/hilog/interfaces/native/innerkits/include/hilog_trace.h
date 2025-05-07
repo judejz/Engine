@@ -22,7 +22,7 @@
 extern "C" {
 #endif
 
-typedef int (*RegisterFunc)(uint64_t*, uint32_t*, uint64_t*, uint64_t*);
+typedef int (*RegisterFunc)(uint64_t *, uint32_t *, uint64_t *, uint64_t *);
 
 /**
  * @brief register hilog trace.
@@ -42,4 +42,4 @@ void HiLogUnregisterGetIdFun(RegisterFunc);
 }
 #endif
 
-#endif  // HIVIEWDFX_HILOG_TRACE_H
+#endif // HIVIEWDFX_HILOG_TRACE_H

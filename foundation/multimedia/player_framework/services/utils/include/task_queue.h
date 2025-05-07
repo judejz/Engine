@@ -16,22 +16,23 @@
 #ifndef RECORDER_TASK_QUEUE_H
 #define RECORDER_TASK_QUEUE_H
 
-#include <thread>
-#include <condition_variable>
-#include <mutex>
-#include <functional>
-#include <list>
-#include <string>
-#include <optional>
-#include <type_traits>
 #include "media_errors.h"
 #include "nocopyable.h"
 #include "qos.h"
+#include <condition_variable>
+#include <functional>
+#include <list>
+#include <mutex>
+#include <optional>
+#include <string>
+#include <thread>
+#include <type_traits>
 
 namespace OHOS {
 namespace Media {
 /**
- * Simple Generalized Task Queues for Easier Implementation of Asynchronous Programming Models
+ * Simple Generalized Task Queues for Easier Implementation of Asynchronous
+ * Programming Models
  *
  * You can refer to following examples to use this utility.
  *
@@ -65,199 +66,183 @@ namespace Media {
  */
 
 class TaskQueue;
-template <typename T>
-class TaskHandler;
+template <typename T> class TaskHandler;
 
-template <typename T>
-struct TaskResult {
-    bool HasResult()
-    {
-        return val.has_value();
-    }
-    T Value()
-    {
-        return val.value();
-    }
+template <typename T> struct TaskResult {
+  bool HasResult() { return val.has_value(); }
+  T Value() { return val.value(); }
+
 private:
-    friend class TaskHandler<T>;
-    std::optional<T> val;
+  friend class TaskHandler<T>;
+  std::optional<T> val;
 };
 
-template <>
-struct TaskResult<void> {
-    bool HasResult()
-    {
-        return executed;
-    }
+template <> struct TaskResult<void> {
+  bool HasResult() { return executed; }
+
 private:
-    friend class TaskHandler<void>;
-    bool executed = false;
+  friend class TaskHandler<void>;
+  bool executed = false;
 };
 
 class ITaskHandler {
 public:
-    struct Attribute {
-        // periodic execute time, UINT64_MAX is not need to execute periodic.
-        uint64_t periodicTimeUs_ { UINT64_MAX };
-    };
-    virtual ~ITaskHandler() = default;
-    virtual void Execute() = 0;
-    virtual void Cancel() = 0;
-    virtual bool IsCanceled() = 0;
-    virtual Attribute GetAttribute() const = 0;
+  struct Attribute {
+    // periodic execute time, UINT64_MAX is not need to execute periodic.
+    uint64_t periodicTimeUs_{UINT64_MAX};
+  };
+  virtual ~ITaskHandler() = default;
+  virtual void Execute() = 0;
+  virtual void Cancel() = 0;
+  virtual bool IsCanceled() = 0;
+  virtual Attribute GetAttribute() const = 0;
 
 private:
-    // clear the internel executed or canceled state.
-    virtual void Clear() = 0;
-    friend class TaskQueue;
+  // clear the internel executed or canceled state.
+  virtual void Clear() = 0;
+  friend class TaskQueue;
 };
 
 template <typename T>
 class TaskHandler : public ITaskHandler, public NoCopyable {
 public:
-    TaskHandler(std::function<T(void)> task, ITaskHandler::Attribute attr = {}) : task_(task), attribute_(attr) {}
-    ~TaskHandler() = default;
+  TaskHandler(std::function<T(void)> task, ITaskHandler::Attribute attr = {})
+      : task_(task), attribute_(attr) {}
+  ~TaskHandler() = default;
 
-    void Execute() override
+  void Execute() override {
     {
-        {
-            std::unique_lock<std::mutex> lock(mutex_);
-            if (state_ != TaskState::IDLE) {
-                return;
-            }
-            state_ = TaskState::RUNNING;
-        }
-
-        if constexpr (std::is_void_v<T>) {
-            task_();
-            std::unique_lock<std::mutex> lock(mutex_);
-            state_ = TaskState::FINISHED;
-            result_.executed = true;
-        } else {
-            T result = task_();
-            std::unique_lock<std::mutex> lock(mutex_);
-            state_ = TaskState::FINISHED;
-            result_.val = result;
-        }
-        cond_.notify_all();
+      std::unique_lock<std::mutex> lock(mutex_);
+      if (state_ != TaskState::IDLE) {
+        return;
+      }
+      state_ = TaskState::RUNNING;
     }
 
-    /*
-     * After the GetResult called, the last execute result will be clear
-     */
-    TaskResult<T> GetResult()
-    {
-        std::unique_lock<std::mutex> lock(mutex_);
-        while ((state_ != TaskState::FINISHED) && (state_ != TaskState::CANCELED)) {
-            cond_.wait(lock);
-        }
+    if constexpr (std::is_void_v<T>) {
+      task_();
+      std::unique_lock<std::mutex> lock(mutex_);
+      state_ = TaskState::FINISHED;
+      result_.executed = true;
+    } else {
+      T result = task_();
+      std::unique_lock<std::mutex> lock(mutex_);
+      state_ = TaskState::FINISHED;
+      result_.val = result;
+    }
+    cond_.notify_all();
+  }
 
-        return ClearResult();
+  /*
+   * After the GetResult called, the last execute result will be clear
+   */
+  TaskResult<T> GetResult() {
+    std::unique_lock<std::mutex> lock(mutex_);
+    while ((state_ != TaskState::FINISHED) && (state_ != TaskState::CANCELED)) {
+      cond_.wait(lock);
     }
 
-    TaskResult<T> GetResultWithTimeLimit(uint32_t milliseconds)
-    {
-        std::unique_lock<std::mutex> lock(mutex_);
-        auto isFinished = cond_.wait_for(lock, std::chrono::milliseconds(milliseconds),
-            [this] { return state_ == TaskState::FINISHED || state_ == TaskState::CANCELED; });
-        if (isFinished) {
-            auto res = ClearResult();
-            if (state_ == TaskState::IDLE) {
-                return res;
-            }
-        }
-        TaskResult<T> tmp;
-        return tmp;
-    }
+    return ClearResult();
+  }
 
-    void Cancel() override
-    {
-        std::unique_lock<std::mutex> lock(mutex_);
-        if (state_ != RUNNING) {
-            state_ = TaskState::CANCELED;
-            cond_.notify_all();
-        }
+  TaskResult<T> GetResultWithTimeLimit(uint32_t milliseconds) {
+    std::unique_lock<std::mutex> lock(mutex_);
+    auto isFinished =
+        cond_.wait_for(lock, std::chrono::milliseconds(milliseconds), [this] {
+          return state_ == TaskState::FINISHED || state_ == TaskState::CANCELED;
+        });
+    if (isFinished) {
+      auto res = ClearResult();
+      if (state_ == TaskState::IDLE) {
+        return res;
+      }
     }
+    TaskResult<T> tmp;
+    return tmp;
+  }
 
-    bool IsCanceled() override
-    {
-        std::unique_lock<std::mutex> lock(mutex_);
-        return state_ == TaskState::CANCELED;
+  void Cancel() override {
+    std::unique_lock<std::mutex> lock(mutex_);
+    if (state_ != RUNNING) {
+      state_ = TaskState::CANCELED;
+      cond_.notify_all();
     }
+  }
 
-    ITaskHandler::Attribute GetAttribute() const override
-    {
-        return attribute_;
-    }
+  bool IsCanceled() override {
+    std::unique_lock<std::mutex> lock(mutex_);
+    return state_ == TaskState::CANCELED;
+  }
+
+  ITaskHandler::Attribute GetAttribute() const override { return attribute_; }
 
 private:
-    TaskResult<T> ClearResult()
-    {
-        if (state_ == TaskState::FINISHED) {
-            state_ = TaskState::IDLE;
-            TaskResult<T> tmp;
-            if constexpr (std::is_void_v<T>) {
-                std::swap(tmp.executed, result_.executed);
-            } else {
-                result_.val.swap(tmp.val);
-            }
-            return tmp;
-        }
-        return result_;
+  TaskResult<T> ClearResult() {
+    if (state_ == TaskState::FINISHED) {
+      state_ = TaskState::IDLE;
+      TaskResult<T> tmp;
+      if constexpr (std::is_void_v<T>) {
+        std::swap(tmp.executed, result_.executed);
+      } else {
+        result_.val.swap(tmp.val);
+      }
+      return tmp;
     }
+    return result_;
+  }
 
-    void Clear() override
-    {
-        std::unique_lock<std::mutex> lock(mutex_);
-        (void)ClearResult();
-    }
+  void Clear() override {
+    std::unique_lock<std::mutex> lock(mutex_);
+    (void)ClearResult();
+  }
 
-    enum TaskState {
-        IDLE = 0,
-        RUNNING = 1,
-        CANCELED = 2,
-        FINISHED = 3,
-    };
+  enum TaskState {
+    IDLE = 0,
+    RUNNING = 1,
+    CANCELED = 2,
+    FINISHED = 3,
+  };
 
-    TaskState state_ = TaskState::IDLE;
-    std::mutex mutex_;
-    std::condition_variable cond_;
-    std::function<T(void)> task_;
-    TaskResult<T> result_;
-    ITaskHandler::Attribute attribute_; // task execute attribute.
+  TaskState state_ = TaskState::IDLE;
+  std::mutex mutex_;
+  std::condition_variable cond_;
+  std::function<T(void)> task_;
+  TaskResult<T> result_;
+  ITaskHandler::Attribute attribute_; // task execute attribute.
 };
 
 class __attribute__((visibility("default"))) TaskQueue : public NoCopyable {
 public:
-    explicit TaskQueue(const std::string &name) : name_(name) {}
-    ~TaskQueue();
+  explicit TaskQueue(const std::string &name) : name_(name) {}
+  ~TaskQueue();
 
-    int32_t Start();
-    int32_t Stop() noexcept;
-    void SetQos(const OHOS::QOS::QosLevel level);
-    void ResetQos();
-    bool IsTaskExecuting();
+  int32_t Start();
+  int32_t Stop() noexcept;
+  void SetQos(const OHOS::QOS::QosLevel level);
+  void ResetQos();
+  bool IsTaskExecuting();
 
-    // delayUs cannot be gt 10000000ULL.
-    __attribute__((no_sanitize("cfi"))) int32_t EnqueueTask(const std::shared_ptr<ITaskHandler> &task,
-        bool cancelNotExecuted = false, uint64_t delayUs = 0ULL);
+  // delayUs cannot be gt 10000000ULL.
+  __attribute__((no_sanitize("cfi"))) int32_t
+  EnqueueTask(const std::shared_ptr<ITaskHandler> &task,
+              bool cancelNotExecuted = false, uint64_t delayUs = 0ULL);
 
 private:
-    struct TaskHandlerItem {
-        std::shared_ptr<ITaskHandler> task_ { nullptr };
-        uint64_t executeTimeNs_ { 0ULL };
-    };
-    __attribute__((no_sanitize("cfi"))) void TaskProcessor();
-    __attribute__((no_sanitize("cfi"))) void CancelNotExecutedTaskLocked();
+  struct TaskHandlerItem {
+    std::shared_ptr<ITaskHandler> task_{nullptr};
+    uint64_t executeTimeNs_{0ULL};
+  };
+  __attribute__((no_sanitize("cfi"))) void TaskProcessor();
+  __attribute__((no_sanitize("cfi"))) void CancelNotExecutedTaskLocked();
 
-    bool isExit_ = true;
-    std::unique_ptr<std::thread> thread_;
-    std::list<TaskHandlerItem> taskList_;
-    std::mutex mutex_;
-    std::condition_variable cond_;
-    std::string name_;
-    pid_t tid_ = -1;
-    bool isTaskExecuting_ = false;
+  bool isExit_ = true;
+  std::unique_ptr<std::thread> thread_;
+  std::list<TaskHandlerItem> taskList_;
+  std::mutex mutex_;
+  std::condition_variable cond_;
+  std::string name_;
+  pid_t tid_ = -1;
+  bool isTaskExecuting_ = false;
 };
 } // namespace Media
 } // namespace OHOS

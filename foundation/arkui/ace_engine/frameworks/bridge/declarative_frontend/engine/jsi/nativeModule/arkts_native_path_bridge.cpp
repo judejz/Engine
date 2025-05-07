@@ -42,4 +42,4 @@ ArkUINativeModuleValue PathBridge::ResetPathCommands(ArkUIRuntimeCallInfo* runti
     GetArkUINodeModifiers()->getPathModifier()->resetPathCommands(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

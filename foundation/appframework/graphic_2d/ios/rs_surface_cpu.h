@@ -37,31 +37,35 @@ namespace Rosen {
 class RenderContext;
 class RSSurfaceCPU : public RSSurface {
 public:
-    RSSurfaceCPU(void* layer);
-    ~RSSurfaceCPU() override = default;
+  RSSurfaceCPU(void *layer);
+  ~RSSurfaceCPU() override = default;
 
-    bool IsValid() const override;
+  bool IsValid() const override;
 
-    void SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp = 0) override;
+  void SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame> &frame,
+                      uint64_t uiTimestamp = 0) override;
 
-    std::unique_ptr<RSSurfaceFrame> RequestFrame(
-        int32_t width, int32_t height, uint64_t uiTimestamp, bool useAFBC = true, bool isProtected = false) override;
+  std::unique_ptr<RSSurfaceFrame>
+  RequestFrame(int32_t width, int32_t height, uint64_t uiTimestamp,
+               bool useAFBC = true, bool isProtected = false) override;
 
-    bool FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp) override;
-    uint32_t GetQueueSize() const override;
-    void ClearBuffer() override;
-    void ClearAllBuffer() override;
-    RenderContext* GetRenderContext() override;
-    void SetRenderContext(RenderContext* context) override;
-    void ResetBufferAge() override;
-    GraphicColorGamut GetColorSpace() const override;
-    void SetColorSpace(GraphicColorGamut colorSpace) override;
+  bool FlushFrame(std::unique_ptr<RSSurfaceFrame> &frame,
+                  uint64_t uiTimestamp) override;
+  uint32_t GetQueueSize() const override;
+  void ClearBuffer() override;
+  void ClearAllBuffer() override;
+  RenderContext *GetRenderContext() override;
+  void SetRenderContext(RenderContext *context) override;
+  void ResetBufferAge() override;
+  GraphicColorGamut GetColorSpace() const override;
+  void SetColorSpace(GraphicColorGamut colorSpace) override;
+
 private:
-    void YInvert(void *addr, int32_t width, int32_t height);
-    bool SetupGrContext();
+  void YInvert(void *addr, int32_t width, int32_t height);
+  bool SetupGrContext();
 
-    sk_sp<SkColorSpace> skColorSpace_ = nullptr;
-    CALayer* layer_ = nullptr;
+  sk_sp<SkColorSpace> skColorSpace_ = nullptr;
+  CALayer *layer_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

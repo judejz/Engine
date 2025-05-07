@@ -16,8 +16,9 @@
 
 #include <fcntl.h>
 
-#include "image/image.h"
 #include "image_packer.h"
+
+#include "image/image.h"
 #include "utils/log.h"
 
 namespace OHOS {
@@ -78,8 +79,7 @@ std::shared_ptr<Drawing::ColorSpace> TestCommon::ColorSpaceToDrawingColorSpace(O
 {
     switch (colorSpace) {
         case OHOS::Media::ColorSpace::DISPLAY_P3:
-            return Drawing::ColorSpace::CreateRGB(
-                Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::DCIP3);
+            return Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::DCIP3);
         case OHOS::Media::ColorSpace::LINEAR_SRGB:
             return Drawing::ColorSpace::CreateSRGBLinear();
         case OHOS::Media::ColorSpace::SRGB:

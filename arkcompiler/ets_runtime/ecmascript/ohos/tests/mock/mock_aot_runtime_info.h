@@ -21,19 +21,21 @@
 namespace panda::test {
 class MockAotRuntimeInfo : public ecmascript::ohos::AotRuntimeInfo {
 public:
-    static constexpr const char *SANBOX_DIR = "ohos-crash-test";
-    static constexpr const char *AOT_RUNTIME_INFO = "aot_runtime_info.log";
+  static constexpr const char *SANBOX_DIR = "ohos-crash-test";
+  static constexpr const char *AOT_RUNTIME_INFO = "aot_runtime_info.log";
 
-    MockAotRuntimeInfo();
-    ~MockAotRuntimeInfo();
+  MockAotRuntimeInfo();
+  ~MockAotRuntimeInfo();
 
-    bool GetRuntimeBuildId(char *buildId, int length) const override;
-    bool GetMicrosecondsTimeStamp(char *timestamp, size_t length) const override;
-    bool GetCrashSandBoxRealPath(char *realOutPath, size_t length) const override;
+  bool GetRuntimeBuildId(char *buildId, int length) const override;
+  bool GetMicrosecondsTimeStamp(char *timestamp, size_t length) const override;
+  bool GetCrashSandBoxRealPath(char *realOutPath, size_t length) const override;
 
-    bool BuildRuntimeInfoPart(char *runtimeInfoPart, const char *soBuildId, const char *timestamp,
-        ecmascript::ohos::RuntimeInfoType type) const;
-    void SetRuntimeInfo(const char *realOutPath, char lines[][BUFFER_SIZE], int length) const;
+  bool BuildRuntimeInfoPart(char *runtimeInfoPart, const char *soBuildId,
+                            const char *timestamp,
+                            ecmascript::ohos::RuntimeInfoType type) const;
+  void SetRuntimeInfo(const char *realOutPath, char lines[][BUFFER_SIZE],
+                      int length) const;
 };
-};  // namespace panda::test
+};     // namespace panda::test
 #endif // MOCK_ECMASCRIPT_AOT_RUNTIME_INFO_H

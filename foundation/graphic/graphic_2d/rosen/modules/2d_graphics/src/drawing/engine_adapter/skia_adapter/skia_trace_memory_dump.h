@@ -16,10 +16,11 @@
 #ifndef SKIA_TRACE_MEMORY_DUMP_H
 #define SKIA_TRACE_MEMORY_DUMP_H
 
-#include "impl_interface/trace_memory_dump_impl.h"
-#include "image/trace_memory_dump.h"
 #include "include/core/SkTraceMemoryDump.h"
 #include "rs_skia_memory_tracer.h"
+
+#include "image/trace_memory_dump.h"
+#include "impl_interface/trace_memory_dump_impl.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -53,8 +54,8 @@ public:
 protected:
     std::shared_ptr<SkiaMemoryTracer> skiaMemoryTrace_;
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // SKIA_TRACE_MEMORY_DUMP_H

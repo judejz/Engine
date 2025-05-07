@@ -23,24 +23,20 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string,
-    std::function<std::unique_ptr<JsonValue>(const GridContainerComposedElement&)>> CREATE_JSON_MAP {
-    { "constructor", [](const GridContainerComposedElement& inspector) { return inspector.GetConstructor(); } },
-};
+const std::unordered_map<std::string, std::function<std::unique_ptr<JsonValue>(const GridContainerComposedElement&)>>
+    CREATE_JSON_MAP {
+        { "constructor", [](const GridContainerComposedElement& inspector) { return inspector.GetConstructor(); } },
+    };
 
 }
 
 void GridContainerComposedElement::Dump()
 {
     ColumnComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("columns: ").append(GetColumns()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("sizeType: ").append(GetSizeType()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("gutter: ").append(GetGutter()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("margin: ").append(GetMarginLeft()));
+    DumpLog::GetInstance().AddDesc(std::string("columns: ").append(GetColumns()));
+    DumpLog::GetInstance().AddDesc(std::string("sizeType: ").append(GetSizeType()));
+    DumpLog::GetInstance().AddDesc(std::string("gutter: ").append(GetGutter()));
+    DumpLog::GetInstance().AddDesc(std::string("margin: ").append(GetMarginLeft()));
 }
 
 std::unique_ptr<JsonValue> GridContainerComposedElement::ToJsonObject() const

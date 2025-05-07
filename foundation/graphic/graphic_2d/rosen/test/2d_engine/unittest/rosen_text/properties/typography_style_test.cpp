@@ -21,10 +21,11 @@
 #include "rosen_text/typography_style.h"
 #endif
 
-#include "gtest/gtest.h"
 #include <climits>
-#include <vector>
 #include <string>
+#include <vector>
+
+#include "gtest/gtest.h"
 
 #ifndef USE_GRAPHIC_TEXT_GINE
 using namespace rosen;
@@ -35,8 +36,7 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-class OH_Drawing_TypographyStyleTest : public testing::Test {
-};
+class OH_Drawing_TypographyStyleTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_TypographyStyleTest001
@@ -99,4 +99,4 @@ HWTEST_F(OH_Drawing_TypographyStyleTest, OH_Drawing_TypographyStyleTest002, Test
 #endif
     EXPECT_EQ(textAlign, TextAlign::CENTER);
 }
-}
+} // namespace OHOS

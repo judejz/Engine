@@ -21,8 +21,8 @@ namespace OHOS {
 namespace Media {
 namespace {
 struct ErrorCodePair {
-    ErrorCode errorCode;
-    int serviceErrCode;
+  ErrorCode errorCode;
+  int serviceErrCode;
 };
 const ErrorCodePair g_errorCodePair[] = {
     {ErrorCode::SUCCESS, MSERR_OK},
@@ -45,108 +45,104 @@ const std::array<std::pair<PlaybackRateMode, float>, 5> PLAY_RATE_REFS = {
     std::make_pair(PlaybackRateMode::SPEED_FORWARD_1_75_X, 1.75),
     std::make_pair(PlaybackRateMode::SPEED_FORWARD_2_00_X, 2.00),
 };
-}  // namespace
+} // namespace
 
-int TransErrorCode(ErrorCode errorCode)
-{
-    for (const auto& errPair : g_errorCodePair) {
-        if (errPair.errorCode == errorCode) {
-            return errPair.serviceErrCode;
-        }
+int TransErrorCode(ErrorCode errorCode) {
+  for (const auto &errPair : g_errorCodePair) {
+    if (errPair.errorCode == errorCode) {
+      return errPair.serviceErrCode;
     }
-    return MSERR_UNKNOWN;
-}
-
-PlayerStates TransStateId2PlayerState(StateId state)
-{
-    PlayerStates playerState = PLAYER_STATE_ERROR;
-    switch (state) {
-        case StateId::IDLE:
-            playerState = PLAYER_IDLE;
-            break;
-        case StateId::INIT:
-            playerState = PLAYER_INITIALIZED;
-            break;
-        case StateId::PREPARING:
-            playerState = PLAYER_PREPARING;
-            break;
-        case StateId::READY:
-            playerState = PLAYER_PREPARED;
-            break;
-        case StateId::PAUSE:
-            playerState = PLAYER_PAUSED;
-            break;
-        case StateId::PLAYING:
-            playerState = PLAYER_STARTED;
-            break;
-        case StateId::STOPPED:
-            playerState = PLAYER_STOPPED;
-            break;
-        case StateId::EOS:
-            playerState = PLAYER_PLAYBACK_COMPLETE;
-            break;
-        default:
-            break;
-    }
-    return playerState;
+  }
+  return MSERR_UNKNOWN;
 }
 
-Plugin::SeekMode Transform2SeekMode(PlayerSeekMode mode)
-{
-    switch (mode) {
-        case PlayerSeekMode::SEEK_NEXT_SYNC:
-            return Plugin::SeekMode::SEEK_NEXT_SYNC;
-        case PlayerSeekMode::SEEK_PREVIOUS_SYNC:
-            return Plugin::SeekMode::SEEK_PREVIOUS_SYNC;
-        case PlayerSeekMode::SEEK_CLOSEST_SYNC:
-            return Plugin::SeekMode::SEEK_CLOSEST_SYNC;
-        case PlayerSeekMode::SEEK_CLOSEST:
-        default:
-            return Plugin::SeekMode::SEEK_CLOSEST;
-    }
+PlayerStates TransStateId2PlayerState(StateId state) {
+  PlayerStates playerState = PLAYER_STATE_ERROR;
+  switch (state) {
+  case StateId::IDLE:
+    playerState = PLAYER_IDLE;
+    break;
+  case StateId::INIT:
+    playerState = PLAYER_INITIALIZED;
+    break;
+  case StateId::PREPARING:
+    playerState = PLAYER_PREPARING;
+    break;
+  case StateId::READY:
+    playerState = PLAYER_PREPARED;
+    break;
+  case StateId::PAUSE:
+    playerState = PLAYER_PAUSED;
+    break;
+  case StateId::PLAYING:
+    playerState = PLAYER_STARTED;
+    break;
+  case StateId::STOPPED:
+    playerState = PLAYER_STOPPED;
+    break;
+  case StateId::EOS:
+    playerState = PLAYER_PLAYBACK_COMPLETE;
+    break;
+  default:
+    break;
+  }
+  return playerState;
 }
-const std::string& StringnessPlayerState(PlayerStates state)
-{
-    using StateString = std::pair<PlayerStates, std::string>;
-    const static std::array<StateString, 9> maps = { // array size
-        std::make_pair(PlayerStates::PLAYER_STATE_ERROR, "state error"),
-        std::make_pair(PlayerStates::PLAYER_IDLE, "idle"),
-        std::make_pair(PlayerStates::PLAYER_INITIALIZED, "init"),
-        std::make_pair(PlayerStates::PLAYER_PREPARING, "preparing"),
-        std::make_pair(PlayerStates::PLAYER_PREPARED, "prepared"),
-        std::make_pair(PlayerStates::PLAYER_STARTED, "started"),
-        std::make_pair(PlayerStates::PLAYER_PAUSED, "paused"),
-        std::make_pair(PlayerStates::PLAYER_STOPPED, "stopped"),
-        std::make_pair(PlayerStates::PLAYER_PLAYBACK_COMPLETE, "completed"),
-    };
-    const static std::string UNKNOWN = "unknown";
-    auto ite = std::find_if(maps.begin(), maps.end(), [&] (const StateString& item) -> bool {
-        return item.first == state;
-    });
-    if (ite == maps.end()) {
-        return UNKNOWN;
-    }
-    return ite->second;
+
+Plugin::SeekMode Transform2SeekMode(PlayerSeekMode mode) {
+  switch (mode) {
+  case PlayerSeekMode::SEEK_NEXT_SYNC:
+    return Plugin::SeekMode::SEEK_NEXT_SYNC;
+  case PlayerSeekMode::SEEK_PREVIOUS_SYNC:
+    return Plugin::SeekMode::SEEK_PREVIOUS_SYNC;
+  case PlayerSeekMode::SEEK_CLOSEST_SYNC:
+    return Plugin::SeekMode::SEEK_CLOSEST_SYNC;
+  case PlayerSeekMode::SEEK_CLOSEST:
+  default:
+    return Plugin::SeekMode::SEEK_CLOSEST;
+  }
 }
-float TransformPlayRate2Float(PlaybackRateMode rateMode)
-{
-    auto ite = std::find_if(PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(), [&](const auto& pair) ->bool {
-        return pair.first == rateMode;
-    });
-    if (ite == PLAY_RATE_REFS.end()) {
-        return 1.0f;
-    }
-    return ite->second;
+const std::string &StringnessPlayerState(PlayerStates state) {
+  using StateString = std::pair<PlayerStates, std::string>;
+  const static std::array<StateString, 9> maps = {
+      // array size
+      std::make_pair(PlayerStates::PLAYER_STATE_ERROR, "state error"),
+      std::make_pair(PlayerStates::PLAYER_IDLE, "idle"),
+      std::make_pair(PlayerStates::PLAYER_INITIALIZED, "init"),
+      std::make_pair(PlayerStates::PLAYER_PREPARING, "preparing"),
+      std::make_pair(PlayerStates::PLAYER_PREPARED, "prepared"),
+      std::make_pair(PlayerStates::PLAYER_STARTED, "started"),
+      std::make_pair(PlayerStates::PLAYER_PAUSED, "paused"),
+      std::make_pair(PlayerStates::PLAYER_STOPPED, "stopped"),
+      std::make_pair(PlayerStates::PLAYER_PLAYBACK_COMPLETE, "completed"),
+  };
+  const static std::string UNKNOWN = "unknown";
+  auto ite = std::find_if(
+      maps.begin(), maps.end(),
+      [&](const StateString &item) -> bool { return item.first == state; });
+  if (ite == maps.end()) {
+    return UNKNOWN;
+  }
+  return ite->second;
 }
-PlaybackRateMode TransformFloat2PlayRate(float rate)
-{
-    auto ite = std::find_if(PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(), [&](const auto& pair) ->bool {
-        return std::fabs(rate - pair.second) < 1e-3;
-    });
-    if (ite == PLAY_RATE_REFS.end()) {
-        return PlaybackRateMode::SPEED_FORWARD_1_00_X;
-    }
-    return ite->first;
+float TransformPlayRate2Float(PlaybackRateMode rateMode) {
+  auto ite = std::find_if(
+      PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(),
+      [&](const auto &pair) -> bool { return pair.first == rateMode; });
+  if (ite == PLAY_RATE_REFS.end()) {
+    return 1.0f;
+  }
+  return ite->second;
 }
-}  // namespace Media
-}  // namespace OHOS
+PlaybackRateMode TransformFloat2PlayRate(float rate) {
+  auto ite = std::find_if(PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(),
+                          [&](const auto &pair) -> bool {
+                            return std::fabs(rate - pair.second) < 1e-3;
+                          });
+  if (ite == PLAY_RATE_REFS.end()) {
+    return PlaybackRateMode::SPEED_FORWARD_1_00_X;
+  }
+  return ite->first;
+}
+} // namespace Media
+} // namespace OHOS

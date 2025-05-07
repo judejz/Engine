@@ -18,20 +18,21 @@
 #include <iostream>
 
 namespace maple {
-// file-layout is shared between maple compiler and runtime, thus not in namespace maplert
+// file-layout is shared between maple compiler and runtime, thus not in
+// namespace maplert
 enum LayoutType : uint8_t {
-    kLayoutBootHot,
-    kLayoutBothHot,
-    kLayoutRunHot,
-    kLayoutStartupOnly,
-    kLayoutUsedOnce,
-    kLayoutExecuted,  // method excuted in some condition
-    kLayoutUnused,
-    kLayoutTypeCount
+  kLayoutBootHot,
+  kLayoutBothHot,
+  kLayoutRunHot,
+  kLayoutStartupOnly,
+  kLayoutUsedOnce,
+  kLayoutExecuted, // method excuted in some condition
+  kLayoutUnused,
+  kLayoutTypeCount
 };
 
 // this used for c string layout
 static constexpr uint8_t kCStringShift = 1;
 std::string GetLayoutTypeString(uint32_t type);
-}  // namespace maple
+} // namespace maple
 #endif

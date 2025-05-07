@@ -37,8 +37,7 @@ constexpr uint32_t INDEX_DIMENSION_BOTTOM_2 = 2;
 constexpr uint32_t INDEX_DIMENSION_LEFT_3 = 3;
 constexpr uint32_t DIMENSION_STEP = 3;
 
-bool SetToggleDimension(
-    const ArkUI_Float32* dimensionArray, ArkUI_Uint32 offset, const size_t dataCount,
+bool SetToggleDimension(const ArkUI_Float32* dimensionArray, ArkUI_Uint32 offset, const size_t dataCount,
     std::optional<CalcDimension>& optDimension)
 {
     CHECK_NULL_RETURN(dimensionArray, false);
@@ -133,8 +132,8 @@ void ResetToggleHeight(ArkUINodeHandle node)
     ToggleModelNG::SetHeight(frameNode, value);
 }
 
-void SetToggleResponseRegion(ArkUINodeHandle node, const ArkUI_Float32* values,
-    const ArkUI_Int32* units, ArkUI_Uint32 length)
+void SetToggleResponseRegion(
+    ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Uint32 length)
 {
     CHECK_NULL_VOID(values);
     CHECK_NULL_VOID(units);

@@ -15,8 +15,8 @@
 
 #include "net_factoryreset_callback_test.h"
 
-#include <iostream>
 #include <gtest/gtest.h>
+#include <iostream>
 
 #ifdef GTEST_API_
 #define private public
@@ -32,10 +32,9 @@ NetFactoryResetCallbackTest::NetFactoryResetCallbackTest() {}
 
 NetFactoryResetCallbackTest::~NetFactoryResetCallbackTest() {}
 
-
 int32_t NetFactoryResetCallbackTest::OnNetFactoryReset()
 {
-    std::cout << "NetFactoryResetCallbackTest::OnNetFactoryReset"<< std::endl;
+    std::cout << "NetFactoryResetCallbackTest::OnNetFactoryReset" << std::endl;
     return 0;
 }
 

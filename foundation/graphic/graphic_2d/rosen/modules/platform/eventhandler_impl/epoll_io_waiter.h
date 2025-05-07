@@ -17,13 +17,12 @@
 #define BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EPOLL_IO_WAITER_H
 
 #include <atomic>
+#include <map>
 #include <mutex>
+#include <uv.h>
 
 #include "io_waiter.h"
 #include "nocopyable.h"
-
-#include <map>
-#include <uv.h>
 
 namespace OHOS {
 namespace AppExecFwk {
@@ -41,7 +40,7 @@ public:
      */
     bool Init();
 
-    bool WaitFor(std::unique_lock<std::mutex> &lock, int64_t nanoseconds) final;
+    bool WaitFor(std::unique_lock<std::mutex>& lock, int64_t nanoseconds) final;
 
     void NotifyOne() final;
     void NotifyAll() final;
@@ -51,27 +50,27 @@ public:
     bool AddFileDescriptor(int32_t fd, uint32_t events) final;
     void RemoveFileDescriptor(int32_t fd) final;
 
-    void SetFileDescriptorEventCallback(const FileDescriptorEventCallback &callback) final;
+    void SetFileDescriptorEventCallback(const FileDescriptorEventCallback& callback) final;
 
 private:
-    static void OnPoll(uv_poll_t *poll, int status, int events);
-    static void OnTimer(uv_timer_t *timer);
-    static void OnSignal(uv_signal_t *signal, int32_t signum);
+    static void OnPoll(uv_poll_t* poll, int status, int events);
+    static void OnTimer(uv_timer_t* timer);
+    static void OnSignal(uv_signal_t* signal, int32_t signum);
     template<typename T>
-    static EpollIoWaiter &GetInstance(T *that)
+    static EpollIoWaiter& GetInstance(T* that)
     {
-        return *reinterpret_cast<EpollIoWaiter *>(that->data);
+        return *reinterpret_cast<EpollIoWaiter*>(that->data);
     }
 
-    uv_loop_t loop_ = {.data = this};
-    uv_signal_t signal_ = {.data = this};
-    uv_timer_t timer_ = {.data = this};
+    uv_loop_t loop_ = { .data = this };
+    uv_signal_t signal_ = { .data = this };
+    uv_timer_t timer_ = { .data = this };
     std::mutex timerMutex_;
     std::map<int32_t, uv_poll_t> pollMap_;
     bool overtime = false;
     FileDescriptorEventCallback fdcallback_ = nullptr;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EPOLL_IO_WAITER_H
+#endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EPOLL_IO_WAITER_H

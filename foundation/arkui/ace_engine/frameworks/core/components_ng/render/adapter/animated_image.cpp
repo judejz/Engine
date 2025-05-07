@@ -73,7 +73,7 @@ RefPtr<CanvasImage> AnimatedImage::Create(
     CHECK_NULL_RETURN(data, nullptr);
     auto rsData = data->GetRSData();
     CHECK_NULL_RETURN(rsData, nullptr);
-    RSDataWrapper* wrapper = new RSDataWrapper{rsData};
+    RSDataWrapper* wrapper = new RSDataWrapper { rsData };
     auto skData = SkData::MakeWithProc(rsData->GetData(), rsData->GetSize(), RSDataWrapperReleaseProc, wrapper);
     auto codec = SkCodec::MakeFromData(skData);
     CHECK_NULL_RETURN(codec, nullptr);

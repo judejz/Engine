@@ -25,33 +25,36 @@ namespace ecmascript {
 class GlobalEnv;
 class PropertyDetector {
 public:
-#define GLOBAL_ENV_DETECTOR_FIELDS(V)                                                   \
-    V(JSTaggedValue, RegExpReplaceDetector, REGEXP_REPLACE_DETECTOR_INDEX)              \
-    V(JSTaggedValue, MapIteratorDetector, MAP_ITERATOR_DETECTOR_INDEX)                  \
-    V(JSTaggedValue, SetIteratorDetector, SET_ITERATOR_DETECTOR_INDEX)                  \
-    V(JSTaggedValue, StringIteratorDetector, STRING_ITERATOR_DETECTOR_INDEX)            \
-    V(JSTaggedValue, ArrayIteratorDetector, ARRAY_ITERATOR_DETECTOR_INDEX)              \
-    V(JSTaggedValue, TypedArrayIteratorDetector, TYPED_ARRAY_ITERATOR_DETECTOR_INDEX)   \
-    V(JSTaggedValue, TypedArraySpeciesProtectDetector, TYPED_ARRAY_SPECIES_PROTECT_DETECTOR_INDEX)    \
-    V(JSTaggedValue, NumberStringNotRegexpLikeDetector, NUMBER_STRING_NOT_REGEXP_LIKE_DETECTOR_INDEX) \
-    V(JSTaggedValue, RegExpFlagsDetector, REGEXP_FLAGS_DETECTOR_INDEX)                                \
-    V(JSTaggedValue, RegExpSpeciesDetector, REGEXP_SPECIES_DETECTOR_INDEX)
+#define GLOBAL_ENV_DETECTOR_FIELDS(V)                                          \
+  V(JSTaggedValue, RegExpReplaceDetector, REGEXP_REPLACE_DETECTOR_INDEX)       \
+  V(JSTaggedValue, MapIteratorDetector, MAP_ITERATOR_DETECTOR_INDEX)           \
+  V(JSTaggedValue, SetIteratorDetector, SET_ITERATOR_DETECTOR_INDEX)           \
+  V(JSTaggedValue, StringIteratorDetector, STRING_ITERATOR_DETECTOR_INDEX)     \
+  V(JSTaggedValue, ArrayIteratorDetector, ARRAY_ITERATOR_DETECTOR_INDEX)       \
+  V(JSTaggedValue, TypedArrayIteratorDetector,                                 \
+    TYPED_ARRAY_ITERATOR_DETECTOR_INDEX)                                       \
+  V(JSTaggedValue, TypedArraySpeciesProtectDetector,                           \
+    TYPED_ARRAY_SPECIES_PROTECT_DETECTOR_INDEX)                                \
+  V(JSTaggedValue, NumberStringNotRegexpLikeDetector,                          \
+    NUMBER_STRING_NOT_REGEXP_LIKE_DETECTOR_INDEX)                              \
+  V(JSTaggedValue, RegExpFlagsDetector, REGEXP_FLAGS_DETECTOR_INDEX)           \
+  V(JSTaggedValue, RegExpSpeciesDetector, REGEXP_SPECIES_DETECTOR_INDEX)
 
-#define DECLARE_DETECTOR(type, name, index)                        \
-    static inline bool Is##name##Valid(JSHandle<GlobalEnv> env);   \
-    static inline void Invalidate##name(JSHandle<GlobalEnv> env);
-    GLOBAL_ENV_DETECTOR_FIELDS(DECLARE_DETECTOR)
+#define DECLARE_DETECTOR(type, name, index)                                    \
+  static inline bool Is##name##Valid(JSHandle<GlobalEnv> env);                 \
+  static inline void Invalidate##name(JSHandle<GlobalEnv> env);
+  GLOBAL_ENV_DETECTOR_FIELDS(DECLARE_DETECTOR)
 #undef DECLARE_DETECTOR
 
-#define DETECTOR_SYMBOL_LIST(V)                      \
-    V(ReplaceSymbol,  "Symbol.replace",   replace )  \
-    V(SplitSymbol,    "Symbol.split",     split   )  \
-    V(MatchAllSymbol, "Symbol.matchAll",  matchAll)  \
-    V(IteratorSymbol, "Symbol.iterator",  iterator)  \
-    V(SpeciesSymbol,  "Symbol.species",   species)
+#define DETECTOR_SYMBOL_LIST(V)                                                \
+  V(ReplaceSymbol, "Symbol.replace", replace)                                  \
+  V(SplitSymbol, "Symbol.split", split)                                        \
+  V(MatchAllSymbol, "Symbol.matchAll", matchAll)                               \
+  V(IteratorSymbol, "Symbol.iterator", iterator)                               \
+  V(SpeciesSymbol, "Symbol.species", species)
 };
 
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
-#endif  // ECMASCRIPT_PROPERTY_DETECTOR_H
+#endif // ECMASCRIPT_PROPERTY_DETECTOR_H

@@ -13,66 +13,70 @@
  * limitations under the License.
  */
 #include "hisysevent_adapter.h"
-#include "hisysevent.h"
 #include "hilog_wrapper.h"
+#include "hisysevent.h"
 
 namespace OHOS {
 namespace Global {
 namespace Resource {
 using HiSysEventNameSpace = OHOS::HiviewDFX::HiSysEvent;
 
-void ReportInitResourceManagerFail(const std::string& bundleName, const std::string& errMsg)
-{
-    int ret = HiSysEventWrite(HiSysEventNameSpace::Domain::GLOBAL_RESMGR, "INIT_RESMGR_FAILED",
-        HiSysEventNameSpace::EventType::FAULT,
-        "BUNDLENAME", bundleName,
-        "ERROR_MSG", errMsg);
-    if (ret != 0) {
-        RESMGR_HILOGE(RESMGR_TAG, "HiSysEventWrite failed! ret %{public}d, bundleName %{public}s, errMsg %{public}s",
-            ret, bundleName.c_str(), errMsg.c_str());
-    }
+void ReportInitResourceManagerFail(const std::string &bundleName,
+                                   const std::string &errMsg) {
+  int ret = HiSysEventWrite(HiSysEventNameSpace::Domain::GLOBAL_RESMGR,
+                            "INIT_RESMGR_FAILED",
+                            HiSysEventNameSpace::EventType::FAULT, "BUNDLENAME",
+                            bundleName, "ERROR_MSG", errMsg);
+  if (ret != 0) {
+    RESMGR_HILOGE(RESMGR_TAG,
+                  "HiSysEventWrite failed! ret %{public}d, bundleName "
+                  "%{public}s, errMsg %{public}s",
+                  ret, bundleName.c_str(), errMsg.c_str());
+  }
 }
 
-void ReportGetResourceByIdFail(int32_t resId, const std::string& result, const std::string& errMsg)
-{
-    int ret = HiSysEventWrite(HiSysEventNameSpace::Domain::GLOBAL_RESMGR, "GET_RES_BY_ID_FAILED",
-        HiSysEventNameSpace::EventType::BEHAVIOR,
-        "ID", resId,
-        "RESULT", result,
-        "ERROR_MSG", errMsg);
-    if (ret != 0) {
-        RESMGR_HILOGE(RESMGR_TAG,
-            "HiSysEventWrite failed! ret %{public}d, resId %{public}d, result %{public}s, errMsg %{public}s.",
-            ret, resId, result.c_str(), errMsg.c_str());
-    }
+void ReportGetResourceByIdFail(int32_t resId, const std::string &result,
+                               const std::string &errMsg) {
+  int ret = HiSysEventWrite(HiSysEventNameSpace::Domain::GLOBAL_RESMGR,
+                            "GET_RES_BY_ID_FAILED",
+                            HiSysEventNameSpace::EventType::BEHAVIOR, "ID",
+                            resId, "RESULT", result, "ERROR_MSG", errMsg);
+  if (ret != 0) {
+    RESMGR_HILOGE(RESMGR_TAG,
+                  "HiSysEventWrite failed! ret %{public}d, resId %{public}d, "
+                  "result %{public}s, errMsg %{public}s.",
+                  ret, resId, result.c_str(), errMsg.c_str());
+  }
 }
 
-void ReportGetResourceByNameFail(const std::string& resName, const std::string& result, const std::string& errMsg)
-{
-    int ret = HiSysEventWrite(HiSysEventNameSpace::Domain::GLOBAL_RESMGR, "GET_RES_BY_NAME_FAILED",
-        HiSysEventNameSpace::EventType::BEHAVIOR,
-        "NAME", resName,
-        "RESULT", result,
-        "ERROR_MSG", errMsg);
-    if (ret != 0) {
-        RESMGR_HILOGE(RESMGR_TAG,
-            "HiSysEventWrite failed! ret %{public}d, resName %{public}s, result %{public}s, errMsg %{public}s",
-            ret, resName.c_str(), result.c_str(), errMsg.c_str());
-    }
+void ReportGetResourceByNameFail(const std::string &resName,
+                                 const std::string &result,
+                                 const std::string &errMsg) {
+  int ret = HiSysEventWrite(HiSysEventNameSpace::Domain::GLOBAL_RESMGR,
+                            "GET_RES_BY_NAME_FAILED",
+                            HiSysEventNameSpace::EventType::BEHAVIOR, "NAME",
+                            resName, "RESULT", result, "ERROR_MSG", errMsg);
+  if (ret != 0) {
+    RESMGR_HILOGE(RESMGR_TAG,
+                  "HiSysEventWrite failed! ret %{public}d, resName %{public}s, "
+                  "result %{public}s, errMsg %{public}s",
+                  ret, resName.c_str(), result.c_str(), errMsg.c_str());
+  }
 }
 
-void ReportAddResourcePathFail(const char* resourcePath, const std::string& errMsg)
-{
-    int ret = HiSysEventWrite(HiSysEventNameSpace::Domain::GLOBAL_RESMGR, "ADD_RES_PATH_FAILED",
-        HiSysEventNameSpace::EventType::BEHAVIOR,
-        "PATH", resourcePath,
-        "ERROR_MSG", errMsg);
-    if (ret != 0) {
-        RESMGR_HILOGE(RESMGR_TAG,
-            "HiSysEventWrite failed! ret %{public}d, resourcePath %{public}s, errMsg %{public}s.",
-            ret, resourcePath, errMsg.c_str());
-    }
+void ReportAddResourcePathFail(const char *resourcePath,
+                               const std::string &errMsg) {
+  int ret = HiSysEventWrite(HiSysEventNameSpace::Domain::GLOBAL_RESMGR,
+                            "ADD_RES_PATH_FAILED",
+                            HiSysEventNameSpace::EventType::BEHAVIOR, "PATH",
+                            resourcePath, "ERROR_MSG", errMsg);
+  if (ret != 0) {
+    RESMGR_HILOGE(RESMGR_TAG,
+                  "HiSysEventWrite failed! ret %{public}d, resourcePath "
+                  "%{public}s, errMsg %{public}s.",
+                  ret, resourcePath, errMsg.c_str());
+  }
 }
-} // Resource
-} // Global
-} // OHOS
+} // namespace Resource
+} // namespace Global
+} // namespace OHOS

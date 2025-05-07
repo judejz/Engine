@@ -16,42 +16,42 @@
 #ifndef HCF_NAPI_VERIFY_H
 #define HCF_NAPI_VERIFY_H
 
-#include <cstdint>
 #include "log.h"
-#include "signature.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
+#include "signature.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiVerify {
 public:
-    explicit NapiVerify(HcfVerify *verify);
-    ~NapiVerify();
+  explicit NapiVerify(HcfVerify *verify);
+  ~NapiVerify();
 
-    HcfVerify *GetVerify();
+  HcfVerify *GetVerify();
 
-    static void DefineVerifyJSClass(napi_env env, napi_value exports);
-    static napi_value VerifyConstructor(napi_env env, napi_callback_info info);
-    static napi_value CreateJsVerify(napi_env env, napi_callback_info info);
+  static void DefineVerifyJSClass(napi_env env, napi_value exports);
+  static napi_value VerifyConstructor(napi_env env, napi_callback_info info);
+  static napi_value CreateJsVerify(napi_env env, napi_callback_info info);
 
-    static napi_value JsInit(napi_env env, napi_callback_info info);
-    static napi_value JsUpdate(napi_env env, napi_callback_info info);
-    static napi_value JsVerify(napi_env env, napi_callback_info info);
-    static napi_value JsRecover(napi_env env, napi_callback_info info);
-    static napi_value JsInitSync(napi_env env, napi_callback_info info);
-    static napi_value JsUpdateSync(napi_env env, napi_callback_info info);
-    static napi_value JsVerifySync(napi_env env, napi_callback_info info);
-    static napi_value JsRecoverSync(napi_env env, napi_callback_info info);
+  static napi_value JsInit(napi_env env, napi_callback_info info);
+  static napi_value JsUpdate(napi_env env, napi_callback_info info);
+  static napi_value JsVerify(napi_env env, napi_callback_info info);
+  static napi_value JsRecover(napi_env env, napi_callback_info info);
+  static napi_value JsInitSync(napi_env env, napi_callback_info info);
+  static napi_value JsUpdateSync(napi_env env, napi_callback_info info);
+  static napi_value JsVerifySync(napi_env env, napi_callback_info info);
+  static napi_value JsRecoverSync(napi_env env, napi_callback_info info);
 
-    static napi_value JsSetVerifySpec(napi_env env, napi_callback_info info);
-    static napi_value JsGetVerifySpec(napi_env env, napi_callback_info info);
+  static napi_value JsSetVerifySpec(napi_env env, napi_callback_info info);
+  static napi_value JsGetVerifySpec(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfVerify *verify_ = nullptr;
+  HcfVerify *verify_ = nullptr;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

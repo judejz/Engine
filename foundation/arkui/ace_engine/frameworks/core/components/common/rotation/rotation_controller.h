@@ -39,8 +39,7 @@ public:
         requestRotationImpl_ = [weak, context](bool rotation) {
             auto pipeContext = context.Upgrade();
             if (pipeContext) {
-                rotation ? pipeContext->SetRequestedRotationNode(weak)
-                         : pipeContext->RemoveRequestedRotationNode(weak);
+                rotation ? pipeContext->SetRequestedRotationNode(weak) : pipeContext->RemoveRequestedRotationNode(weak);
             }
         };
     }

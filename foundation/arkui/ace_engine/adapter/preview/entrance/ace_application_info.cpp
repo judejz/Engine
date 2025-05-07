@@ -77,8 +77,7 @@ void AceApplicationInfoImpl::SetLocale(const std::string& language, const std::s
     isRightToLeft_ = locale.isRightToLeft();
 
     auto languageList = Localization::GetLanguageList(language_);
-    Localization::SetLocale(
-        language_, countryOrRegion_, script_, languageList.front(), keywordsAndValues_);
+    Localization::SetLocale(language_, countryOrRegion_, script_, languageList.front(), keywordsAndValues_);
 }
 
 bool AceApplicationInfoImpl::GetBundleInfo(const std::string& packageName, AceBundleInfo& bundleInfo)
@@ -102,9 +101,7 @@ AceApplicationInfoImpl& AceApplicationInfoImpl::GetInstance()
     return instance;
 }
 
-void AceApplicationInfoImpl::SetDebug(bool isDebugVersion, bool needDebugBreakpoint)
-{
-}
+void AceApplicationInfoImpl::SetDebug(bool isDebugVersion, bool needDebugBreakpoint) {}
 
 } // namespace OHOS::Ace::Platform
 

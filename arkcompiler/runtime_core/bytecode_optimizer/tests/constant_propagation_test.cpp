@@ -66,8 +66,8 @@ public:
     {
         bool status = false;
 
-        graph_test_.TestBuildGraphFromFile(file, [test_method_name, before, after, strings, &status]
-            (compiler::Graph *graph, std::string &method_name) {
+        graph_test_.TestBuildGraphFromFile(file, [test_method_name, before, after, strings,
+                                                  &status](compiler::Graph *graph, std::string &method_name) {
             if (test_method_name != method_name) {
                 return;
             }
@@ -178,8 +178,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_001, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldGreater";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
 }
 
 /**
@@ -193,8 +192,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_002, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldGreaterNoEffect";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
 }
 
 /**
@@ -208,8 +206,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_003, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldGreaterEq";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
 }
 
 /**
@@ -223,8 +220,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_004, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldGreaterEqNoEffect";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
 }
 
 /**
@@ -238,8 +234,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_005, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldLess";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
 }
 
 /**
@@ -253,8 +248,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_006, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldLessNoEffect";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
 }
 
 /**
@@ -268,8 +262,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_007, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldLessEq";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
 }
 
 /**
@@ -283,8 +276,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_008, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldLessEqNoEffect";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
 }
 
 /**
@@ -298,8 +290,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_009, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldEq";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
 }
 
 /**
@@ -312,8 +303,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_010, TestSize.Level1
 {
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldEqNoEffect";
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
 }
 
 /**
@@ -327,8 +317,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_011, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldStrictEq";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
 }
 
 /**
@@ -342,8 +331,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_012, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldStrictEqNoEffect";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
 }
 
 /**
@@ -357,8 +345,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_013, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldStrictEq";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
 }
 
 /**
@@ -372,8 +359,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_014, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldStrictEqNoEffect";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
 }
 
 /**
@@ -387,8 +373,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_015, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldStrictNotEq";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_BOTH_TRUE_FALSE));
 }
 
 /**
@@ -402,8 +387,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_016, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpFoldStrictNotEqNoEffect";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
 }
 
 /**
@@ -416,10 +400,9 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_017, TestSize.Level1
 {
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
 
-    EXPECT_TRUE(CheckFunction(file, "sccpNoEffectNanWithInt",
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
-    EXPECT_TRUE(CheckFunction(file, "sccpNoEffectNanWithBoolAndDouble",
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, "sccpNoEffectNanWithInt", ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(
+        CheckFunction(file, "sccpNoEffectNanWithBoolAndDouble", ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
 }
 
 /**
@@ -434,28 +417,28 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_018, TestSize.Level1
     const char *test_method_name = "sccpIfCheck";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(file, [test_method_name, &status](compiler::Graph *graph,
-                                                                         std::string &method_name) {
-        if (test_method_name != method_name) {
-            return;
-        }
-        status = true;
-        EXPECT_NE(graph, nullptr);
-        EXPECT_TRUE(graph->RunPass<compiler::Cleanup>());
-        EXPECT_TRUE(graph->RunPass<compiler::DominatorsTree>());
-        auto &bbs = graph->GetVectorBlocks();
-        for (auto bb : bbs) {
-            VisitBlockCheckIf(bb, false);
-        }
-        pandasm::AsmEmitter::PandaFileToPandaAsmMaps maps;
-        pandasm::Program *prog = nullptr;
-        BytecodeOptIrInterface interface(&maps, prog);
-        EXPECT_TRUE(graph->RunPass<ConstantPropagation>(&interface));
-        EXPECT_TRUE(graph->RunPass<compiler::Cleanup>());
-        for (auto bb : bbs) {
-            VisitBlockCheckIf(bb, true);
-        }
-    });
+    graph_test_.TestBuildGraphFromFile(file,
+                                       [test_method_name, &status](compiler::Graph *graph, std::string &method_name) {
+                                           if (test_method_name != method_name) {
+                                               return;
+                                           }
+                                           status = true;
+                                           EXPECT_NE(graph, nullptr);
+                                           EXPECT_TRUE(graph->RunPass<compiler::Cleanup>());
+                                           EXPECT_TRUE(graph->RunPass<compiler::DominatorsTree>());
+                                           auto &bbs = graph->GetVectorBlocks();
+                                           for (auto bb : bbs) {
+                                               VisitBlockCheckIf(bb, false);
+                                           }
+                                           pandasm::AsmEmitter::PandaFileToPandaAsmMaps maps;
+                                           pandasm::Program *prog = nullptr;
+                                           BytecodeOptIrInterface interface(&maps, prog);
+                                           EXPECT_TRUE(graph->RunPass<ConstantPropagation>(&interface));
+                                           EXPECT_TRUE(graph->RunPass<compiler::Cleanup>());
+                                           for (auto bb : bbs) {
+                                               VisitBlockCheckIf(bb, true);
+                                           }
+                                       });
     EXPECT_TRUE(status);
 }
 
@@ -470,8 +453,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_019, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpPhi";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_PHI, ExpectType::EXPECT_BOTH_TRUE_FALSE));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_PHI, ExpectType::EXPECT_BOTH_TRUE_FALSE));
 }
 
 /**
@@ -485,8 +467,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_020, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpPhiNoEffect";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_PHI, ExpectType::EXPECT_PHI));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_PHI, ExpectType::EXPECT_PHI));
 }
 
 /**
@@ -500,8 +481,7 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_021, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpPhi2";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_PHI, ExpectType::EXPECT_CONST));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_PHI, ExpectType::EXPECT_CONST));
 }
 
 /**
@@ -514,10 +494,9 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_022, TestSize.Level1
 {
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
 
-    EXPECT_TRUE(CheckFunction(file, "sccpNoEffectInfinityWithInt",
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
-    EXPECT_TRUE(CheckFunction(file, "sccpNoEffectInfinityWithBoolAndDouble",
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, "sccpNoEffectInfinityWithInt", ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, "sccpNoEffectInfinityWithBoolAndDouble", ExpectType::EXPECT_OTHER,
+                              ExpectType::EXPECT_OTHER));
 }
 
 /**
@@ -531,7 +510,6 @@ HWTEST_F(ConstantProgagationTest, constant_progagation_test_023, TestSize.Level1
     std::string file = GRAPH_TEST_ABC_DIR "constantProgagation.abc";
     const char *test_method_name = "sccpNoEffectArithmetic";
 
-    EXPECT_TRUE(CheckFunction(file, test_method_name,
-                              ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
+    EXPECT_TRUE(CheckFunction(file, test_method_name, ExpectType::EXPECT_OTHER, ExpectType::EXPECT_OTHER));
 }
 }  // namespace panda::bytecodeopt

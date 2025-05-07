@@ -22,19 +22,20 @@ namespace OHOS {
 namespace MMI {
 class SettingObserver : public AAFwk::DataAbilityObserverStub {
 public:
-    SettingObserver();
-    ~SettingObserver() override;
-    void OnChange() override;
+  SettingObserver();
+  ~SettingObserver() override;
+  void OnChange() override;
 
-    void SetKey(const std::string& key);
-    const std::string& GetKey();
+  void SetKey(const std::string &key);
+  const std::string &GetKey();
 
-    using UpdateFunc = std::function<void(const std::string&)>;
-    void SetUpdateFunc(UpdateFunc& func);
+  using UpdateFunc = std::function<void(const std::string &)>;
+  void SetUpdateFunc(UpdateFunc &func);
+
 private:
-    std::string key_ {};
-    UpdateFunc update_ = nullptr;
+  std::string key_{};
+  UpdateFunc update_ = nullptr;
 };
-}
-} // OHOS::MMI
+} // namespace MMI
+} // namespace OHOS
 #endif // SETTING_OBSERVER_H

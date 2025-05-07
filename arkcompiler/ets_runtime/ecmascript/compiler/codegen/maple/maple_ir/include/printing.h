@@ -15,11 +15,11 @@
 
 #ifndef MAPLE_IR_INCLUDE_PRINTING_H
 #define MAPLE_IR_INCLUDE_PRINTING_H
-#include <string>
 #include "types_def.h"
+#include <string>
 
 namespace maple {
 void PrintIndentation(int32 indent);
 void PrintString(const std::string &str);
-}  // namespace maple
-#endif  // MAPLE_IR_INCLUDE_PRINTING_H
+} // namespace maple
+#endif // MAPLE_IR_INCLUDE_PRINTING_H

@@ -23,6 +23,7 @@ public:
     ~VibratorImpl() = delete;
 
     static void StartVibraFeedback();
+
 private:
     static const char* GetFirstSupportedId();
     static const char* supportedEffectId;

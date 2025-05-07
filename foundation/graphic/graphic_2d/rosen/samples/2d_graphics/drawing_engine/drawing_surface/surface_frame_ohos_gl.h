@@ -16,13 +16,13 @@
 #ifndef SURFACE_FRAME_OHOS_GL_H
 #define SURFACE_FRAME_OHOS_GL_H
 
+#include <surface.h>
+
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
-
-#include <surface.h>
-#include "surface_type.h"
 #include "surface_frame.h"
 #include "surface_frame_ohos.h"
+#include "surface_type.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -34,6 +34,7 @@ public:
     void SetSurface(EGLSurface surface);
     void SetColorSpace(GraphicColorGamut colorSpace) override;
     GraphicColorGamut GetColorSpace() const override;
+
 private:
     EGLSurface eglSurface_;
     GraphicColorGamut colorSpace_;

@@ -40,7 +40,7 @@ std::map<KeyComb, std::function<void(TextInputClient*)>> TextInputClient::keyboa
 // actions
 #if defined(MAC_PLATFORM)
     { KeyComb(KeyCode::KEY_A, KEY_META), &tic::HandleOnSelectAll },
-    { KeyComb(KeyCode::KEY_C, KEY_META), [](tic* c) -> void { c->HandleOnCopy(true); }  },
+    { KeyComb(KeyCode::KEY_C, KEY_META), [](tic* c) -> void { c->HandleOnCopy(true); } },
     { KeyComb(KeyCode::KEY_D, KEY_META), [](tic* c) -> void { c->HandleOnDelete(true); } },
     { KeyComb(KeyCode::KEY_V, KEY_META), &tic::HandleOnPaste },
     { KeyComb(KeyCode::KEY_X, KEY_META), &tic::HandleOnCut },

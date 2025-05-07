@@ -22,20 +22,21 @@
 using namespace panda::ecmascript;
 
 namespace panda::test {
-class ConcurrentSweepTest : public BaseTestWithScope<false> {
-};
+class ConcurrentSweepTest : public BaseTestWithScope<false> {};
 
-TEST_F(ConcurrentSweepTest, ConcurrentSweep)
-{
-    const uint8_t *utf8 = reinterpret_cast<const uint8_t *>("test");
-    JSHandle<EcmaString> test1(thread,
-        EcmaStringAccessor::CreateFromUtf8(instance, utf8, 4, true)); // 4 : utf8 encoding length
-    if (instance->IsInitialized()) {
-        instance->CollectGarbage(ecmascript::TriggerGCType::OLD_GC);
-    }
-    JSHandle<EcmaString> test2(thread,
-        EcmaStringAccessor::CreateFromUtf8(instance, utf8, 4, true)); // 4 : utf8 encoding length
-    ASSERT_EQ(EcmaStringAccessor(test1).GetLength(), 4U);
-    ASSERT_NE(test1.GetTaggedValue().GetTaggedObject(), test2.GetTaggedValue().GetTaggedObject());
+TEST_F(ConcurrentSweepTest, ConcurrentSweep) {
+  const uint8_t *utf8 = reinterpret_cast<const uint8_t *>("test");
+  JSHandle<EcmaString> test1(
+      thread, EcmaStringAccessor::CreateFromUtf8(
+                  instance, utf8, 4, true)); // 4 : utf8 encoding length
+  if (instance->IsInitialized()) {
+    instance->CollectGarbage(ecmascript::TriggerGCType::OLD_GC);
+  }
+  JSHandle<EcmaString> test2(
+      thread, EcmaStringAccessor::CreateFromUtf8(
+                  instance, utf8, 4, true)); // 4 : utf8 encoding length
+  ASSERT_EQ(EcmaStringAccessor(test1).GetLength(), 4U);
+  ASSERT_NE(test1.GetTaggedValue().GetTaggedObject(),
+            test2.GetTaggedValue().GetTaggedObject());
 }
-}  // namespace panda::test
+} // namespace panda::test

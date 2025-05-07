@@ -619,7 +619,7 @@ HWTEST_F(SpanStringTestNg, MutableSpanString006, TestSize.Level1)
 
 /**
  * @tc.name: MutableSpanString007
- * @tc.desc: Test some edge case of InsertString/ReplaceString/RemoveString 
+ * @tc.desc: Test some edge case of InsertString/ReplaceString/RemoveString
  * @tc.type: FUNC
  */
 HWTEST_F(SpanStringTestNg, MutableSpanString007, TestSize.Level1)
@@ -1198,9 +1198,9 @@ HWTEST_F(SpanStringTestNg, MutableSpanString018, TestSize.Level1)
 {
     std::vector<uint8_t> buff;
     Font testFont { OHOS::Ace::FontWeight::BOLD, Dimension(29.0, DimensionUnit::PX), OHOS::Ace::FontStyle::ITALIC,
-    std::vector<std::string>(test_str, test_str + 10), OHOS::Ace::Color::RED };
+        std::vector<std::string>(test_str, test_str + 10), OHOS::Ace::Color::RED };
     Font testFont2 { OHOS::Ace::FontWeight::W300, Dimension(49.0, DimensionUnit::VP), OHOS::Ace::FontStyle::ITALIC,
-    std::vector<std::string>(test_str, test_str + 5), OHOS::Ace::Color::BLUE };
+        std::vector<std::string>(test_str, test_str + 5), OHOS::Ace::Color::BLUE };
     auto spanStr = AceType::MakeRefPtr<SpanString>("dddd当地经的123456");
     spanStr->AddSpan(AceType::MakeRefPtr<LineHeightSpan>(Dimension(30), 0, 3));
     spanStr->AddSpan(AceType::MakeRefPtr<LineHeightSpan>(Dimension(10), 0, 2));
@@ -1220,7 +1220,7 @@ HWTEST_F(SpanStringTestNg, MutableSpanString018, TestSize.Level1)
     spanStr->EncodeTlv(buff);
     auto spanString2 = SpanString::DecodeTlv(buff);
     std::list<RefPtr<NG::SpanItem>> spans = spanString2->GetSpanItems();
-    
+
     EXPECT_EQ(spans.size(), 10);
     EXPECT_EQ(spanStr->GetString(), "dddd当地经的123456");
     auto it = spans.begin();
@@ -1349,7 +1349,7 @@ HWTEST_F(SpanStringTestNg, SpanString009, TestSize.Level1)
     buffer = letterSpacingSpan->ToString();
     EXPECT_FALSE(buffer.empty());
     EXPECT_EQ(buffer.find("LetterSpacingSpan"), 0);
-   
+
     Shadow textShadow;
     textShadow.SetBlurRadius(1.0);
     textShadow.SetColor(Color::BLACK);
@@ -1358,7 +1358,7 @@ HWTEST_F(SpanStringTestNg, SpanString009, TestSize.Level1)
     vector<Shadow> textShadows { textShadow };
     vector<Shadow> textShadows2;
     textShadow.SetColor(Color::RED);
-    vector<Shadow> textShadows3 {textShadow};
+    vector<Shadow> textShadows3 { textShadow };
     auto textShadowSpan = AceType::MakeRefPtr<TextShadowSpan>(textShadows, 7, 9);
     auto textShadowSpan2 = AceType::MakeRefPtr<TextShadowSpan>(textShadows2, 7, 9);
     auto textShadowSpan3 = AceType::MakeRefPtr<TextShadowSpan>(textShadows3, 7, 9);

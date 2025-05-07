@@ -16,10 +16,9 @@
 #ifndef ROSEN_TEXT_SYMBOL_ANIMATION_CONFIG_H
 #define ROSEN_TEXT_SYMBOL_ANIMATION_CONFIG_H
 
+#include "common/rs_vector4.h"
 #include "draw/path.h"
 #include "text/hm_symbol.h"
-#include "common/rs_vector4.h"
-
 
 namespace OHOS {
 namespace Rosen {
@@ -47,9 +46,8 @@ struct SymbolAnimationConfig {
     bool animationStart = false;
     Drawing::DrawingCommonSubType commonSubType = Drawing::DrawingCommonSubType::DOWN;
 };
-}
-}
-}
-
+} // namespace TextEngine
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

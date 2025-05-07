@@ -23,71 +23,68 @@ using namespace OHOS::Media;
 extern "C" {
 #endif
 struct ImagePacker_Native_ {
-    ImagePackerNapi* napi = nullptr;
-    napi_env env = nullptr;
+  ImagePackerNapi *napi = nullptr;
+  napi_env env = nullptr;
 };
 
 MIDK_EXPORT
-int32_t OH_ImagePacker_Create(napi_env env, napi_value *res)
-{
-    ImagePackerArgs args;
-    args.inEnv = env;
-    args.outVal = res;
-    return ImagePackerNativeCall(ENV_FUNC_IMAGEPACKER_CREATE, &args);
+int32_t OH_ImagePacker_Create(napi_env env, napi_value *res) {
+  ImagePackerArgs args;
+  args.inEnv = env;
+  args.outVal = res;
+  return ImagePackerNativeCall(ENV_FUNC_IMAGEPACKER_CREATE, &args);
 }
 
 MIDK_EXPORT
-ImagePacker_Native* OH_ImagePacker_InitNative(napi_env env, napi_value packer)
-{
-    std::unique_ptr<ImagePacker_Native> result = std::make_unique<ImagePacker_Native>();
-    result->napi = ImagePackerNapi_Unwrap(env, packer);
-    if (result->napi == nullptr) {
-        return nullptr;
-    }
-    result->env = env;
-    return result.release();
+ImagePacker_Native *OH_ImagePacker_InitNative(napi_env env, napi_value packer) {
+  std::unique_ptr<ImagePacker_Native> result =
+      std::make_unique<ImagePacker_Native>();
+  result->napi = ImagePackerNapi_Unwrap(env, packer);
+  if (result->napi == nullptr) {
+    return nullptr;
+  }
+  result->env = env;
+  return result.release();
 }
 
 MIDK_EXPORT
-int32_t OH_ImagePacker_PackToData(ImagePacker_Native* native, napi_value source,
-    ImagePacker_Opts* opts, uint8_t* outData, size_t* size)
-{
-    if (native == nullptr || native->napi == nullptr || native->env == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImagePackerArgs args;
-    args.inEnv = native->env;
-    args.inNapi = native->napi;
-    args.inVal = source;
-    args.inOpts = opts;
-    args.outData = outData;
-    args.dataSize = size;
-    return ImagePackerNativeCall(CTX_FUNC_IMAGEPACKER_PACKTODATA, &args);
+int32_t OH_ImagePacker_PackToData(ImagePacker_Native *native, napi_value source,
+                                  ImagePacker_Opts *opts, uint8_t *outData,
+                                  size_t *size) {
+  if (native == nullptr || native->napi == nullptr || native->env == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImagePackerArgs args;
+  args.inEnv = native->env;
+  args.inNapi = native->napi;
+  args.inVal = source;
+  args.inOpts = opts;
+  args.outData = outData;
+  args.dataSize = size;
+  return ImagePackerNativeCall(CTX_FUNC_IMAGEPACKER_PACKTODATA, &args);
 }
 
 MIDK_EXPORT
-int32_t OH_ImagePacker_PackToFile(ImagePacker_Native* native, napi_value source,
-    ImagePacker_Opts* opts, int fd)
-{
-    if (native == nullptr || native->napi == nullptr || native->env == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImagePackerArgs args;
-    args.inEnv = native->env;
-    args.inNapi = native->napi;
-    args.inVal = source;
-    args.inOpts = opts;
-    args.inNum0 = fd;
-    return ImagePackerNativeCall(CTX_FUNC_IMAGEPACKER_PACKTOFILE, &args);
+int32_t OH_ImagePacker_PackToFile(ImagePacker_Native *native, napi_value source,
+                                  ImagePacker_Opts *opts, int fd) {
+  if (native == nullptr || native->napi == nullptr || native->env == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImagePackerArgs args;
+  args.inEnv = native->env;
+  args.inNapi = native->napi;
+  args.inVal = source;
+  args.inOpts = opts;
+  args.inNum0 = fd;
+  return ImagePackerNativeCall(CTX_FUNC_IMAGEPACKER_PACKTOFILE, &args);
 }
 
 MIDK_EXPORT
-int32_t OH_ImagePacker_Release(ImagePacker_Native* native)
-{
-    if (native != nullptr) {
-        delete native;
-    }
-    return IMAGE_RESULT_SUCCESS;
+int32_t OH_ImagePacker_Release(ImagePacker_Native *native) {
+  if (native != nullptr) {
+    delete native;
+  }
+  return IMAGE_RESULT_SUCCESS;
 }
 
 #ifdef __cplusplus

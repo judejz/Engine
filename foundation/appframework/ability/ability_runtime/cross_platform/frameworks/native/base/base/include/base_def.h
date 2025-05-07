@@ -60,42 +60,42 @@ namespace AAFwk {
 
 #ifndef IINTERFACE_DECL
 #define IINTERFACE_DECL()                                 \
-    void IncStrongRef(const void *id = nullptr) override; \
+    void IncStrongRef(const void* id = nullptr) override; \
                                                           \
-    void DecStrongRef(const void *id = nullptr) override; \
+    void DecStrongRef(const void* id = nullptr) override; \
                                                           \
-    IInterface *Query(const InterfaceID & iid) override;  \
+    IInterface* Query(const InterfaceID& iid) override;   \
                                                           \
-    InterfaceID GetInterfaceID(IInterface *object) override;
+    InterfaceID GetInterfaceID(IInterface* object) override;
 
 #endif
 
 #ifndef IINTERFACE_IMPL_1
 #define IINTERFACE_IMPL_1(ClassName, SuperclassName, InterfaceName) \
-    void ClassName::IncStrongRef(const void *id)                    \
+    void ClassName::IncStrongRef(const void* id)                    \
     {                                                               \
         Object::IncStrongRef(id);                                   \
     }                                                               \
                                                                     \
-    void ClassName::DecStrongRef(const void *id)                    \
+    void ClassName::DecStrongRef(const void* id)                    \
     {                                                               \
         Object::DecStrongRef(id);                                   \
     }                                                               \
                                                                     \
-    IInterface *ClassName::Query(const InterfaceID & iid)           \
+    IInterface* ClassName::Query(const InterfaceID& iid)            \
     {                                                               \
         if (iid == g_IID_##InterfaceName) {                         \
-            return static_cast<InterfaceName *>(this);              \
+            return static_cast<InterfaceName*>(this);               \
         }                                                           \
         if (iid == g_IID_IInterface) {                              \
-            return static_cast<InterfaceName *>(this);              \
+            return static_cast<InterfaceName*>(this);               \
         }                                                           \
         return SuperclassName::Query(iid);                          \
     }                                                               \
                                                                     \
-    InterfaceID ClassName::GetInterfaceID(IInterface *object)       \
+    InterfaceID ClassName::GetInterfaceID(IInterface* object)       \
     {                                                               \
-        if (object == static_cast<InterfaceName *>(this)) {         \
+        if (object == static_cast<InterfaceName*>(this)) {          \
             return g_IID_##InterfaceName;                           \
         }                                                           \
         return SuperclassName::GetInterfaceID(object);              \
@@ -104,34 +104,34 @@ namespace AAFwk {
 
 #ifndef IINTERFACE_IMPL_2
 #define IINTERFACE_IMPL_2(ClassName, SuperclassName, InterfaceName1, InterfaceName2) \
-    void ClassName::IncStrongRef(const void *id)                                     \
+    void ClassName::IncStrongRef(const void* id)                                     \
     {                                                                                \
         Object::IncStrongRef(id);                                                    \
     }                                                                                \
                                                                                      \
-    void ClassName::DecStrongRef(const void *id)                                     \
+    void ClassName::DecStrongRef(const void* id)                                     \
     {                                                                                \
         Object::DecStrongRef(id);                                                    \
     }                                                                                \
-    IInterface *ClassName::Query(const InterfaceID & iid)                            \
+    IInterface* ClassName::Query(const InterfaceID& iid)                             \
     {                                                                                \
         if (iid == g_IID_##InterfaceName1) {                                         \
-            return static_cast<InterfaceName1 *>(this);                              \
+            return static_cast<InterfaceName1*>(this);                               \
         }                                                                            \
         if (iid == g_IID_##InterfaceName2) {                                         \
-            return static_cast<InterfaceName2 *>(this);                              \
+            return static_cast<InterfaceName2*>(this);                               \
         }                                                                            \
         if (iid == g_IID_IInterface) {                                               \
-            return static_cast<InterfaceName1 *>(this);                              \
+            return static_cast<InterfaceName1*>(this);                               \
         }                                                                            \
         return SuperclassName::Query(iid);                                           \
     }                                                                                \
-    InterfaceID ClassName::GetInterfaceID(IInterface *object)                        \
+    InterfaceID ClassName::GetInterfaceID(IInterface* object)                        \
     {                                                                                \
-        if (object == static_cast<InterfaceName1 *>(this)) {                         \
+        if (object == static_cast<InterfaceName1*>(this)) {                          \
             return g_IID_##InterfaceName1;                                           \
         }                                                                            \
-        if (object == static_cast<InterfaceName2 *>(this)) {                         \
+        if (object == static_cast<InterfaceName2*>(this)) {                          \
             return g_IID_##InterfaceName2;                                           \
         }                                                                            \
         return SuperclassName::GetInterfaceID(object);                               \
@@ -151,6 +151,6 @@ namespace AAFwk {
         }                                \
     } while (0);
 #endif
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_BASE_DEF_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_BASE_DEF_H

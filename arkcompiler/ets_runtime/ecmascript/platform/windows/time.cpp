@@ -15,52 +15,52 @@
 
 #include "ecmascript/platform/time.h"
 
-#include <timezoneapi.h>
 #include <ctime>
+#include <timezoneapi.h>
 #include <windows.h>
 
 namespace panda::ecmascript {
 static constexpr uint16_t THOUSAND = 1000;
-int64_t GetLocalOffsetFromOS([[maybe_unused]] int64_t timeMs, bool isLocal)
-{
-    if (!isLocal) {
-        return 0;
-    }
-    TIME_ZONE_INFORMATION tmp;
-    GetTimeZoneInformation(&tmp);
-    int64_t res = -tmp.Bias;
-    return res;
+int64_t GetLocalOffsetFromOS([[maybe_unused]] int64_t timeMs, bool isLocal) {
+  if (!isLocal) {
+    return 0;
+  }
+  TIME_ZONE_INFORMATION tmp;
+  GetTimeZoneInformation(&tmp);
+  int64_t res = -tmp.Bias;
+  return res;
 }
 
-bool IsDst(int64_t timeMs)
-{
-    timeMs /= THOUSAND;
-    time_t tv = timeMs;
-    struct tm nowtm;
-    localtime_s(&nowtm, &tv);
+bool IsDst(int64_t timeMs) {
+  timeMs /= THOUSAND;
+  time_t tv = timeMs;
+  struct tm nowtm;
+  localtime_s(&nowtm, &tv);
 
-    int month = nowtm.tm_mon + 1;
-    int day = nowtm.tm_mday;
-    int hour = nowtm.tm_hour;
+  int month = nowtm.tm_mon + 1;
+  int day = nowtm.tm_mday;
+  int hour = nowtm.tm_hour;
 
-    TIME_ZONE_INFORMATION tzi;
-    GetTimeZoneInformation(&tzi);
+  TIME_ZONE_INFORMATION tzi;
+  GetTimeZoneInformation(&tzi);
 
-    SYSTEMTIME stDSTStart = tzi.DaylightDate;
-    SYSTEMTIME stDSTEnd = tzi.StandardDate;
+  SYSTEMTIME stDSTStart = tzi.DaylightDate;
+  SYSTEMTIME stDSTEnd = tzi.StandardDate;
 
-    if (month > stDSTStart.wMonth && month < stDSTEnd.wMonth) {
-        return true;
-    } else if (month == stDSTStart.wMonth) {
-        if (day > stDSTStart.wDay || (day == stDSTStart.wDay && hour >= tzi.DaylightBias)) {
-            return true;
-        }
-    } else if (month == stDSTEnd.wMonth) {
-        if (day < stDSTEnd.wDay || (day == stDSTEnd.wDay && hour < tzi.DaylightBias)) {
-            return true;
-        }
+  if (month > stDSTStart.wMonth && month < stDSTEnd.wMonth) {
+    return true;
+  } else if (month == stDSTStart.wMonth) {
+    if (day > stDSTStart.wDay ||
+        (day == stDSTStart.wDay && hour >= tzi.DaylightBias)) {
+      return true;
     }
+  } else if (month == stDSTEnd.wMonth) {
+    if (day < stDSTEnd.wDay ||
+        (day == stDSTEnd.wDay && hour < tzi.DaylightBias)) {
+      return true;
+    }
+  }
 
-    return false;
+  return false;
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

@@ -18,4 +18,3 @@
 
 #define FUZZ_PROJECT_NAME "cannavigatebackorforward_fuzzer"
 #endif /* TEST_FUZZTEST_CANNAVIGATEBACKORFORWARD_FUZZER_H */
-

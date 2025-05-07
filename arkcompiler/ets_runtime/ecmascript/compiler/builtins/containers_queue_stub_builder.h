@@ -21,66 +21,69 @@
 namespace panda::ecmascript::kungfu {
 class ContainersQueueStubBuilder : public StubBuilder {
 public:
-    explicit ContainersQueueStubBuilder(StubBuilder *parent)
-        : StubBuilder(parent) {}
-    ~ContainersQueueStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(ContainersQueueStubBuilder);
-    NO_COPY_SEMANTIC(ContainersQueueStubBuilder);
-    void GenerateCircuit() override {}
+  explicit ContainersQueueStubBuilder(StubBuilder *parent)
+      : StubBuilder(parent) {}
+  ~ContainersQueueStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(ContainersQueueStubBuilder);
+  NO_COPY_SEMANTIC(ContainersQueueStubBuilder);
+  void GenerateCircuit() override {}
 
-    GateRef GetArrayLength(GateRef obj)
+  GateRef GetArrayLength(GateRef obj) {
+    auto env = GetEnvironment();
+    Label entry(env);
+    env->SubCfgEntry(&entry);
+    Label exit(env);
+    Label endGreatBeging(env);
+    Label endNotGreatBeging(env);
+    DEFVARIABLE(length, VariableType::INT32(), Int32(0));
+    GateRef begin =
+        Load(VariableType::INT32(), obj, IntPtr(JSAPIQueue::FRONT_OFFSET));
+    GateRef end =
+        Load(VariableType::INT32(), obj, IntPtr(JSAPIQueue::TAIL_OFFSET));
+    BRANCH(Int32GreaterThanOrEqual(end, begin), &endGreatBeging,
+           &endNotGreatBeging);
+    Bind(&endGreatBeging);
     {
-        auto env = GetEnvironment();
-        Label entry(env);
-        env->SubCfgEntry(&entry);
-        Label exit(env);
-        Label endGreatBeging(env);
-        Label endNotGreatBeging(env);
-        DEFVARIABLE(length, VariableType::INT32(), Int32(0));
-        GateRef begin = Load(VariableType::INT32(), obj, IntPtr(JSAPIQueue::FRONT_OFFSET));
-        GateRef end = Load(VariableType::INT32(), obj, IntPtr(JSAPIQueue::TAIL_OFFSET));
-        BRANCH(Int32GreaterThanOrEqual(end, begin), &endGreatBeging, &endNotGreatBeging);
-        Bind(&endGreatBeging);
-        {
-            length = Int32Sub(end, begin);
-            Jump(&exit);
-        }
-        Bind(&endNotGreatBeging);
-        {
-            GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
-            GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
-            GateRef elementsSize = Load(VariableType::INT32(), elements, IntPtr(TaggedArray::LENGTH_OFFSET));
-            length = Int32Add(Int32Sub(end, begin), elementsSize);
-            Jump(&exit);
-        }
-        Bind(&exit);
-        auto ret = *length;
-        env->SubCfgExit();
-        return ret;
+      length = Int32Sub(end, begin);
+      Jump(&exit);
     }
+    Bind(&endNotGreatBeging);
+    {
+      GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
+      GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
+      GateRef elementsSize = Load(VariableType::INT32(), elements,
+                                  IntPtr(TaggedArray::LENGTH_OFFSET));
+      length = Int32Add(Int32Sub(end, begin), elementsSize);
+      Jump(&exit);
+    }
+    Bind(&exit);
+    auto ret = *length;
+    env->SubCfgExit();
+    return ret;
+  }
 
-    GateRef Get(GateRef obj, GateRef index)
-    {
-        GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
-        GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
-        GateRef capacity = Load(VariableType::INT32(), elements, IntPtr(TaggedArray::LENGTH_OFFSET));
-        GateRef front = Load(VariableType::INT32(), obj, IntPtr(JSAPIQueue::FRONT_OFFSET));
-        GateRef curIndex = Int32Mod(Int32Add(front, index), capacity);
-        return GetValueFromTaggedArray(elements, curIndex);
-    }
+  GateRef Get(GateRef obj, GateRef index) {
+    GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
+    GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
+    GateRef capacity = Load(VariableType::INT32(), elements,
+                            IntPtr(TaggedArray::LENGTH_OFFSET));
+    GateRef front =
+        Load(VariableType::INT32(), obj, IntPtr(JSAPIQueue::FRONT_OFFSET));
+    GateRef curIndex = Int32Mod(Int32Add(front, index), capacity);
+    return GetValueFromTaggedArray(elements, curIndex);
+  }
 
-    GateRef GetNextPosition(GateRef obj, GateRef index)
-    {
-        GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
-        GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
-        GateRef elementsSize = Load(VariableType::INT32(), elements, IntPtr(TaggedArray::LENGTH_OFFSET));
-        return Int32Mod(Int32Add(index, Int32(1)), elementsSize);
-    }
+  GateRef GetNextPosition(GateRef obj, GateRef index) {
+    GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
+    GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
+    GateRef elementsSize = Load(VariableType::INT32(), elements,
+                                IntPtr(TaggedArray::LENGTH_OFFSET));
+    return Int32Mod(Int32Add(index, Int32(1)), elementsSize);
+  }
 
-    GateRef GetCurrentFront(GateRef obj)
-    {
-        return Load(VariableType::INT32(), obj, IntPtr(JSAPIQueue::FRONT_OFFSET));
-    }
+  GateRef GetCurrentFront(GateRef obj) {
+    return Load(VariableType::INT32(), obj, IntPtr(JSAPIQueue::FRONT_OFFSET));
+  }
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_QUEUE_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_QUEUE_STUB_BUILDER_H

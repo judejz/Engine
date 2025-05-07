@@ -21,15 +21,15 @@
 namespace panda::ecmascript::base {
 class BlockHookScope {
 public:
-    BlockHookScope();
-    ~BlockHookScope();
-    NO_COPY_SEMANTIC(BlockHookScope);
-    NO_MOVE_SEMANTIC(BlockHookScope);
+  BlockHookScope();
+  ~BlockHookScope();
+  NO_COPY_SEMANTIC(BlockHookScope);
+  NO_MOVE_SEMANTIC(BlockHookScope);
 
 #ifdef HOOK_ENABLE
 private:
-    bool previousState_ {true};
+  bool previousState_{true};
 #endif
 };
-}
-#endif  // BLOCK_HOOK_SCOPE_H
+} // namespace panda::ecmascript::base
+#endif // BLOCK_HOOK_SCOPE_H

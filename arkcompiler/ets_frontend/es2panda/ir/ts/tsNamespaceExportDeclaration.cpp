@@ -20,26 +20,25 @@
 
 namespace panda::es2panda::ir {
 
-void TSNamespaceExportDeclaration::Iterate(const NodeTraverser &cb) const
-{
-    cb(id_);
+void TSNamespaceExportDeclaration::Iterate(const NodeTraverser &cb) const {
+  cb(id_);
 }
 
-void TSNamespaceExportDeclaration::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSNamespaceExportDeclaration"}, {"id", id_}});
+void TSNamespaceExportDeclaration::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSNamespaceExportDeclaration"}, {"id", id_}});
 }
 
-void TSNamespaceExportDeclaration::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSNamespaceExportDeclaration::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSNamespaceExportDeclaration::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *TSNamespaceExportDeclaration::Check(
+    [[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSNamespaceExportDeclaration::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    id_ = std::get<ir::AstNode *>(cb(id_))->AsIdentifier();
+void TSNamespaceExportDeclaration::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  id_ = std::get<ir::AstNode *>(cb(id_))->AsIdentifier();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

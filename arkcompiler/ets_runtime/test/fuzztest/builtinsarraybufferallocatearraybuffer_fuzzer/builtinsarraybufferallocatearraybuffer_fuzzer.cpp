@@ -30,43 +30,43 @@ using namespace panda::ecmascript;
 
 #define MAXBYTELEN sizeof(int32_t)
 namespace OHOS {
-    void BuiltinsArrayBufferAllocateArrayBufferFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        {
-            JsiFastNativeScope scope(vm);
-            JSThread *thread = vm->GetJSThread();
-            JSHandle<GlobalEnv> env = vm->GetGlobalEnv();
-            
-            uint32_t input;
-            if (size <= 0) {
-                return;
-            }
-            if (size > MAXBYTELEN) {
-                size = MAXBYTELEN;
-            }
-            if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-                std::cout << "memcpy_s failed!";
-                UNREACHABLE();
-            }
-            const int32_t MaxMenory = 1048576;
-            if (input > MaxMenory) {
-                input = MaxMenory;
-            }
+void BuiltinsArrayBufferAllocateArrayBufferFuzzTest(const uint8_t *data,
+                                                    size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    JSThread *thread = vm->GetJSThread();
+    JSHandle<GlobalEnv> env = vm->GetGlobalEnv();
 
-            JSHandle<JSTaggedValue> bufferConstructor = env->GetArrayBufferFunction();
-            builtins::BuiltinsArrayBuffer::AllocateArrayBuffer(thread, bufferConstructor, input);
-        }
-        JSNApi::DestroyJSVM(vm);
+    uint32_t input;
+    if (size <= 0) {
+      return;
     }
+    if (size > MAXBYTELEN) {
+      size = MAXBYTELEN;
+    }
+    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+      std::cout << "memcpy_s failed!";
+      UNREACHABLE();
+    }
+    const int32_t MaxMenory = 1048576;
+    if (input > MaxMenory) {
+      input = MaxMenory;
+    }
+
+    JSHandle<JSTaggedValue> bufferConstructor = env->GetArrayBufferFunction();
+    builtins::BuiltinsArrayBuffer::AllocateArrayBuffer(
+        thread, bufferConstructor, input);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BuiltinsArrayBufferAllocateArrayBufferFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BuiltinsArrayBufferAllocateArrayBufferFuzzTest(data, size);
+  return 0;
 }

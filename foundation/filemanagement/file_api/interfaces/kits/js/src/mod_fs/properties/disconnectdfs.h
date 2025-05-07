@@ -17,10 +17,10 @@
 #define FILEMANAGEMENT_FILE_API_DISCONNECTDFS_H
 
 #include "bundle_mgr_client_impl.h"
-#include <chrono>
 #include "common_func.h"
 #include "filemgmt_libn.h"
 #include "n_async/n_ref.h"
+#include <chrono>
 #include <set>
 #include <sys/inotify.h>
 #include <thread>
@@ -35,11 +35,12 @@ const std::string PROCEDURE_DISCONNECTDFS_NAME = "FileFSDisconnectDfs";
 
 class DisconnectDfs final {
 public:
-    static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
 
 private:
-    // operator of napi
-    static tuple<bool, std::string> ParseJsOperand(napi_env env, NVal paramFromJsArg);
+  // operator of napi
+  static tuple<bool, std::string> ParseJsOperand(napi_env env,
+                                                 NVal paramFromJsArg);
 };
 
 } // namespace ModuleFileIO

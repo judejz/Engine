@@ -19,4 +19,3 @@
 #define FUZZ_PROJECT_NAME "preferences_fuzzer"
 
 #endif // PREFERENCES_FUZZER_H
-

@@ -30,139 +30,161 @@ using namespace panda::ecmascript::builtins;
 using BuiltinsBase = panda::ecmascript::base::BuiltinsBase;
 
 namespace panda::test {
-class BuiltinsBooleanTest : public BaseTestWithScope<false> {
-};
+class BuiltinsBooleanTest : public BaseTestWithScope<false> {};
 
 // new Boolean(123)
-HWTEST_F_L0(BuiltinsBooleanTest, BooleanConstructor)
-{
-    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+HWTEST_F_L0(BuiltinsBooleanTest, BooleanConstructor) {
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
 
-    JSHandle<JSFunction> boolean(env->GetBooleanFunction());
-    JSHandle<JSObject> globalObject(thread, env->GetGlobalObject());
+  JSHandle<JSFunction> boolean(env->GetBooleanFunction());
+  JSHandle<JSObject> globalObject(thread, env->GetGlobalObject());
 
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue(*boolean), 6);
-    ecmaRuntimeCallInfo->SetFunction(boolean.GetTaggedValue());
-    ecmaRuntimeCallInfo->SetThis(globalObject.GetTaggedValue());
-    ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue(static_cast<int32_t>(123)));
+  auto ecmaRuntimeCallInfo =
+      TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue(*boolean), 6);
+  ecmaRuntimeCallInfo->SetFunction(boolean.GetTaggedValue());
+  ecmaRuntimeCallInfo->SetThis(globalObject.GetTaggedValue());
+  ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue(static_cast<int32_t>(123)));
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSTaggedValue result = BuiltinsBoolean::BooleanConstructor(ecmaRuntimeCallInfo);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue result =
+      BuiltinsBoolean::BooleanConstructor(ecmaRuntimeCallInfo);
 
-    ASSERT_TRUE(result.IsECMAObject());
-    ASSERT_EQ(JSPrimitiveRef::Cast(result.GetTaggedObject())->GetValue().IsTrue(), 1);
+  ASSERT_TRUE(result.IsECMAObject());
+  ASSERT_EQ(JSPrimitiveRef::Cast(result.GetTaggedObject())->GetValue().IsTrue(),
+            1);
 }
 
 // new Boolean(undefined)
-HWTEST_F_L0(BuiltinsBooleanTest, BooleanConstructor1)
-{
-    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+HWTEST_F_L0(BuiltinsBooleanTest, BooleanConstructor1) {
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
 
-    JSHandle<JSFunction> boolean(env->GetBooleanFunction());
-    JSHandle<JSObject> globalObject(thread, env->GetGlobalObject());
+  JSHandle<JSFunction> boolean(env->GetBooleanFunction());
+  JSHandle<JSObject> globalObject(thread, env->GetGlobalObject());
 
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue(*boolean), 6);
-    ecmaRuntimeCallInfo->SetFunction(boolean.GetTaggedValue());
-    ecmaRuntimeCallInfo->SetThis(globalObject.GetTaggedValue());
-    ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue::Undefined());
+  auto ecmaRuntimeCallInfo =
+      TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue(*boolean), 6);
+  ecmaRuntimeCallInfo->SetFunction(boolean.GetTaggedValue());
+  ecmaRuntimeCallInfo->SetThis(globalObject.GetTaggedValue());
+  ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue::Undefined());
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSTaggedValue result = BuiltinsBoolean::BooleanConstructor(ecmaRuntimeCallInfo);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue result =
+      BuiltinsBoolean::BooleanConstructor(ecmaRuntimeCallInfo);
 
-    ASSERT_TRUE(result.IsECMAObject());
-    ASSERT_EQ(JSPrimitiveRef::Cast(result.GetTaggedObject())->GetValue().IsFalse(), 1);
+  ASSERT_TRUE(result.IsECMAObject());
+  ASSERT_EQ(
+      JSPrimitiveRef::Cast(result.GetTaggedObject())->GetValue().IsFalse(), 1);
 }
 
 // Boolean("helloworld")
-HWTEST_F_L0(BuiltinsBooleanTest, BooleanConstructor2)
-{
-    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+HWTEST_F_L0(BuiltinsBooleanTest, BooleanConstructor2) {
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
 
-    JSHandle<JSFunction> boolean(env->GetBooleanFunction());
-    JSHandle<JSObject> globalObject(thread, env->GetGlobalObject());
-    JSHandle<EcmaString> str = thread->GetEcmaVM()->GetFactory()->NewFromASCII("helloworld");
+  JSHandle<JSFunction> boolean(env->GetBooleanFunction());
+  JSHandle<JSObject> globalObject(thread, env->GetGlobalObject());
+  JSHandle<EcmaString> str =
+      thread->GetEcmaVM()->GetFactory()->NewFromASCII("helloworld");
 
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 6);
-    ecmaRuntimeCallInfo->SetFunction(boolean.GetTaggedValue());
-    ecmaRuntimeCallInfo->SetThis(globalObject.GetTaggedValue());
-    ecmaRuntimeCallInfo->SetCallArg(0, str.GetTaggedValue());
+  auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 6);
+  ecmaRuntimeCallInfo->SetFunction(boolean.GetTaggedValue());
+  ecmaRuntimeCallInfo->SetThis(globalObject.GetTaggedValue());
+  ecmaRuntimeCallInfo->SetCallArg(0, str.GetTaggedValue());
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSTaggedValue result = BuiltinsBoolean::BooleanConstructor(ecmaRuntimeCallInfo);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue result =
+      BuiltinsBoolean::BooleanConstructor(ecmaRuntimeCallInfo);
 
-    JSTaggedValue ruler = BuiltinsBase::GetTaggedBoolean(true);
-    ASSERT_EQ(result.GetRawData(), ruler.GetRawData());
+  JSTaggedValue ruler = BuiltinsBase::GetTaggedBoolean(true);
+  ASSERT_EQ(result.GetRawData(), ruler.GetRawData());
 }
 
 // false.toString()
-HWTEST_F_L0(BuiltinsBooleanTest, BooleanPrototypeToString)
-{
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::False());
+HWTEST_F_L0(BuiltinsBooleanTest, BooleanPrototypeToString) {
+  auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 4);
+  ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetThis(JSTaggedValue::False());
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSTaggedValue result = BuiltinsBoolean::BooleanPrototypeToString(ecmaRuntimeCallInfo);
-    ASSERT_TRUE(result.IsString());
-    JSHandle<EcmaString> res(thread, reinterpret_cast<EcmaString *>(result.GetRawData()));
-    auto ruler = thread->GetEcmaVM()->GetFactory()->NewFromASCII("false");
-    ASSERT_EQ(EcmaStringAccessor::Compare(instance, res, ruler), 0);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue result =
+      BuiltinsBoolean::BooleanPrototypeToString(ecmaRuntimeCallInfo);
+  ASSERT_TRUE(result.IsString());
+  JSHandle<EcmaString> res(thread,
+                           reinterpret_cast<EcmaString *>(result.GetRawData()));
+  auto ruler = thread->GetEcmaVM()->GetFactory()->NewFromASCII("false");
+  ASSERT_EQ(EcmaStringAccessor::Compare(instance, res, ruler), 0);
 }
 
 // (new Boolean(true)).toString()
-HWTEST_F_L0(BuiltinsBooleanTest, BooleanPrototypeToString1)
-{
-    auto ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+HWTEST_F_L0(BuiltinsBooleanTest, BooleanPrototypeToString1) {
+  auto ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
 
-    JSHandle<JSFunction> booleanObject(env->GetBooleanFunction());
-    JSHandle<JSTaggedValue> value(thread, JSTaggedValue::True());
-    JSHandle<JSPrimitiveRef> boolean = thread->GetEcmaVM()->GetFactory()->NewJSPrimitiveRef(booleanObject, value);
+  JSHandle<JSFunction> booleanObject(env->GetBooleanFunction());
+  JSHandle<JSTaggedValue> value(thread, JSTaggedValue::True());
+  JSHandle<JSPrimitiveRef> boolean =
+      thread->GetEcmaVM()->GetFactory()->NewJSPrimitiveRef(booleanObject,
+                                                           value);
 
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetThis(boolean.GetTaggedValue());
+  auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 4);
+  ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetThis(boolean.GetTaggedValue());
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSTaggedValue result = BuiltinsBoolean::BooleanPrototypeToString(ecmaRuntimeCallInfo);
-    ASSERT_TRUE(result.IsString());
-    JSHandle<EcmaString> res(thread, reinterpret_cast<EcmaString *>(result.GetRawData()));
-    auto ruler = thread->GetEcmaVM()->GetFactory()->NewFromASCII("true");
-    ASSERT_EQ(EcmaStringAccessor::Compare(instance, res, ruler), 0);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue result =
+      BuiltinsBoolean::BooleanPrototypeToString(ecmaRuntimeCallInfo);
+  ASSERT_TRUE(result.IsString());
+  JSHandle<EcmaString> res(thread,
+                           reinterpret_cast<EcmaString *>(result.GetRawData()));
+  auto ruler = thread->GetEcmaVM()->GetFactory()->NewFromASCII("true");
+  ASSERT_EQ(EcmaStringAccessor::Compare(instance, res, ruler), 0);
 }
 
 // true.valueOf()
-HWTEST_F_L0(BuiltinsBooleanTest, BooleanPrototypeValueOf)
-{
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::True());
+HWTEST_F_L0(BuiltinsBooleanTest, BooleanPrototypeValueOf) {
+  auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 4);
+  ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetThis(JSTaggedValue::True());
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSTaggedValue result = BuiltinsBoolean::BooleanPrototypeValueOf(ecmaRuntimeCallInfo);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue result =
+      BuiltinsBoolean::BooleanPrototypeValueOf(ecmaRuntimeCallInfo);
 
-    JSTaggedValue ruler = BuiltinsBase::GetTaggedBoolean(true);
-    ASSERT_EQ(result.GetRawData(), ruler.GetRawData());
+  JSTaggedValue ruler = BuiltinsBase::GetTaggedBoolean(true);
+  ASSERT_EQ(result.GetRawData(), ruler.GetRawData());
 }
 
 // (new Boolean(false)).valueOf()
-HWTEST_F_L0(BuiltinsBooleanTest, BooleanPrototypeValueOf1)
-{
-    auto ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+HWTEST_F_L0(BuiltinsBooleanTest, BooleanPrototypeValueOf1) {
+  auto ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
 
-    JSHandle<JSFunction> booleanObject(env->GetBooleanFunction());
-    JSHandle<JSTaggedValue> value(thread, JSTaggedValue::False());
-    JSHandle<JSPrimitiveRef> boolean = thread->GetEcmaVM()->GetFactory()->NewJSPrimitiveRef(booleanObject, value);
+  JSHandle<JSFunction> booleanObject(env->GetBooleanFunction());
+  JSHandle<JSTaggedValue> value(thread, JSTaggedValue::False());
+  JSHandle<JSPrimitiveRef> boolean =
+      thread->GetEcmaVM()->GetFactory()->NewJSPrimitiveRef(booleanObject,
+                                                           value);
 
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetThis(boolean.GetTaggedValue());
+  auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 4);
+  ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetThis(boolean.GetTaggedValue());
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSTaggedValue result = BuiltinsBoolean::BooleanPrototypeValueOf(ecmaRuntimeCallInfo);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue result =
+      BuiltinsBoolean::BooleanPrototypeValueOf(ecmaRuntimeCallInfo);
 
-    JSTaggedValue ruler = BuiltinsBase::GetTaggedBoolean(false);
-    ASSERT_EQ(result.GetRawData(), ruler.GetRawData());
+  JSTaggedValue ruler = BuiltinsBase::GetTaggedBoolean(false);
+  ASSERT_EQ(result.GetRawData(), ruler.GetRawData());
 }
-}  // namespace panda::test
+} // namespace panda::test

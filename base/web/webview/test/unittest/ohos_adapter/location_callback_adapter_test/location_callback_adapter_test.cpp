@@ -32,31 +32,23 @@ public:
     void TearDown();
 };
 
-void LocationCallbackAdapterTest::SetUpTestCase(void)
-{}
+void LocationCallbackAdapterTest::SetUpTestCase(void) {}
 
-void LocationCallbackAdapterTest::TearDownTestCase(void)
-{}
+void LocationCallbackAdapterTest::TearDownTestCase(void) {}
 
-void LocationCallbackAdapterTest::SetUp(void)
-{}
+void LocationCallbackAdapterTest::SetUp(void) {}
 
-void LocationCallbackAdapterTest::TearDown(void)
-{}
+void LocationCallbackAdapterTest::TearDown(void) {}
 
 class LocationCallbackAdapterMock : public LocationCallbackAdapter {
 public:
     LocationCallbackAdapterMock() = default;
 
-    void OnLocationReport(
-        const std::shared_ptr<LocationInfo> location)  override
-    {}
+    void OnLocationReport(const std::shared_ptr<LocationInfo> location) override {}
 
-    void OnLocatingStatusChange(const int status) override
-    {}
+    void OnLocatingStatusChange(const int status) override {}
 
-    void OnErrorReport(const int errorCode) override
-    {}
+    void OnErrorReport(const int errorCode) override {}
 };
 
 /**
@@ -126,4 +118,4 @@ HWTEST_F(LocationCallbackAdapterTest, LocationCallbackAdapterTest_GetInstance_00
     locationImpl->OnLocatingStatusChange(0);
     locationImpl->OnErrorReport(0);
 }
-} // namespace OHOS
+} // namespace OHOS::NWeb

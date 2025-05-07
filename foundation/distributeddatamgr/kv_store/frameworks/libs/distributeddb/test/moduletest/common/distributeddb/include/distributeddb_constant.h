@@ -16,8 +16,8 @@
 #ifndef DISTRIBUTEDDB_CONSTANT_DEFINE_H
 #define DISTRIBUTEDDB_CONSTANT_DEFINE_H
 
-#include <string>
 #include "store_types.h"
+#include <string>
 
 namespace DistributedDBDataGenerator {
 const int TEST_ID_1 = 1;
@@ -75,58 +75,59 @@ const int TEST_ID_52 = 52;
 
 class DistributedDBConstant {
 public:
-    static const std::string NB_DIRECTOR; // default work dir.
-    static const std::string NB_DATABASE_NAME;
-    static const std::string NORMAL_COMMON_SCHEMA;
-    static const std::string COMPATIBLE_FOR_NORMAL_COMMON_SCHEMA;
-    static const std::string UNCOMPATIBLE_FOR_NORMAL_COMMON_SCHEMA;
-    // default kvStoreDelegateManager's config.
-    static const DistributedDB::KvStoreConfig CONFIG;
-    static const std::string DB_FILE_DOCUMENT;
-    static constexpr int UNLOCK_ACCESS = 0;
-    static constexpr int LOCKED_ACCESS = 1;
-    static constexpr uint32_t THIRTY_MINUTES = 1800;
-    static constexpr uint32_t WAIT_UNTIL_CALLBACK_COME = 0;
+  static const std::string NB_DIRECTOR; // default work dir.
+  static const std::string NB_DATABASE_NAME;
+  static const std::string NORMAL_COMMON_SCHEMA;
+  static const std::string COMPATIBLE_FOR_NORMAL_COMMON_SCHEMA;
+  static const std::string UNCOMPATIBLE_FOR_NORMAL_COMMON_SCHEMA;
+  // default kvStoreDelegateManager's config.
+  static const DistributedDB::KvStoreConfig CONFIG;
+  static const std::string DB_FILE_DOCUMENT;
+  static constexpr int UNLOCK_ACCESS = 0;
+  static constexpr int LOCKED_ACCESS = 1;
+  static constexpr uint32_t THIRTY_MINUTES = 1800;
+  static constexpr uint32_t WAIT_UNTIL_CALLBACK_COME = 0;
 
-// ************************  SYNC PACKET ************************************
-    static constexpr int ZERO_PACKET = 0;
-    static constexpr int ONE_PACKET = 1;
-    static constexpr int TWO_PACKETS = 2;
-    static constexpr int THREE_PACKETS = 3;
-    static constexpr int FOUR_PACKETS = 4;
-    static constexpr int EIGHT_PACKETS = 8;
-    static constexpr int FIRST_PACKET = 1;
-    static constexpr int THIRD_PACKET = 3;
-    static constexpr int FIFTH_PACKET = 5;
-    static constexpr int EIGHTH_PACKET = 8;
-    static constexpr uint32_t THROW_PACKET_CNT_LEN = 168; // the length of data packet is greater than 168
-    // the length of registering subscriber packet is greater than 111
-    static constexpr uint32_t REGISTER_SUBSCRIBER_PACKET_LEN = 111;
+  // ************************  SYNC PACKET ************************************
+  static constexpr int ZERO_PACKET = 0;
+  static constexpr int ONE_PACKET = 1;
+  static constexpr int TWO_PACKETS = 2;
+  static constexpr int THREE_PACKETS = 3;
+  static constexpr int FOUR_PACKETS = 4;
+  static constexpr int EIGHT_PACKETS = 8;
+  static constexpr int FIRST_PACKET = 1;
+  static constexpr int THIRD_PACKET = 3;
+  static constexpr int FIFTH_PACKET = 5;
+  static constexpr int EIGHTH_PACKET = 8;
+  static constexpr uint32_t THROW_PACKET_CNT_LEN =
+      168; // the length of data packet is greater than 168
+  // the length of registering subscriber packet is greater than 111
+  static constexpr uint32_t REGISTER_SUBSCRIBER_PACKET_LEN = 111;
 
-// ************************  MILLISECOND ************************************
-    static const unsigned int THREE_S_TO_MS = 3000;
-    static const unsigned int FIVE_S_TO_MS = 5000;
-    static const unsigned int EIGHT_S_TO_MS = 8000;
-    static const unsigned int NINE_S_TO_MS = 9000;
-    static const unsigned int TEN_S_TO_MS = 10000;
-    static const unsigned int SIXTY_S_TO_MS = 60000;
+  // ************************  MILLISECOND ************************************
+  static const unsigned int THREE_S_TO_MS = 3000;
+  static const unsigned int FIVE_S_TO_MS = 5000;
+  static const unsigned int EIGHT_S_TO_MS = 8000;
+  static const unsigned int NINE_S_TO_MS = 9000;
+  static const unsigned int TEN_S_TO_MS = 10000;
+  static const unsigned int SIXTY_S_TO_MS = 60000;
 
-// ************************    compression ratio   **************************
-    static const unsigned int COMPRESSION_RATIO_ZERO = 0;
-    static const unsigned int COMPRESSION_RATIO_TEN = 10;
-    static const unsigned int COMPRESSION_RATIO_TWENTY = 20;
-    static const unsigned int COMPRESSION_RATIO_THIRTY = 30;
-    static const unsigned int COMPRESSION_RATIO_FORTY = 40;
-    static const unsigned int COMPRESSION_RATIO_FIFTY = 50;
-    static const unsigned int COMPRESSION_RATIO_SIXTY = 60;
-    static const unsigned int COMPRESSION_RATIO_SEVENTY = 70;
-    static const unsigned int COMPRESSION_RATIO_EIGHTY = 80;
-    static const unsigned int COMPRESSION_RATIO_NINETY = 90;
-    static const unsigned int COMPRESSION_RATIO_ONE_HUNDRED = 100;
-    static const unsigned int COMPRESSION_RATIO_ONE_HUNDRED_AND_ONE = 101;
+  // ************************    compression ratio   **************************
+  static const unsigned int COMPRESSION_RATIO_ZERO = 0;
+  static const unsigned int COMPRESSION_RATIO_TEN = 10;
+  static const unsigned int COMPRESSION_RATIO_TWENTY = 20;
+  static const unsigned int COMPRESSION_RATIO_THIRTY = 30;
+  static const unsigned int COMPRESSION_RATIO_FORTY = 40;
+  static const unsigned int COMPRESSION_RATIO_FIFTY = 50;
+  static const unsigned int COMPRESSION_RATIO_SIXTY = 60;
+  static const unsigned int COMPRESSION_RATIO_SEVENTY = 70;
+  static const unsigned int COMPRESSION_RATIO_EIGHTY = 80;
+  static const unsigned int COMPRESSION_RATIO_NINETY = 90;
+  static const unsigned int COMPRESSION_RATIO_ONE_HUNDRED = 100;
+  static const unsigned int COMPRESSION_RATIO_ONE_HUNDRED_AND_ONE = 101;
 
-// ************************    record number   **************************
-    static const unsigned int THIRTY_THOUSAND_RECORDS = 30000;
+  // ************************    record number   **************************
+  static const unsigned int THIRTY_THOUSAND_RECORDS = 30000;
 };
 } // namespace DistributedDBDataGenerator
 

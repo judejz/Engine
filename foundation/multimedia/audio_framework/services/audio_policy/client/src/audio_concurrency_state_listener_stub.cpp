@@ -16,53 +16,50 @@
 #define LOG_TAG "AudioConcurrencyStateListenerStub"
 #endif
 
-
-#include "audio_policy_log.h"
 #include "audio_concurrency_state_listener_stub.h"
+#include "audio_policy_log.h"
 
 namespace OHOS {
 namespace AudioStandard {
 
-AudioConcurrencyStateListenerStub::AudioConcurrencyStateListenerStub()
-{
-    AUDIO_DEBUG_LOG("concurrencyCbStub ctor");
+AudioConcurrencyStateListenerStub::AudioConcurrencyStateListenerStub() {
+  AUDIO_DEBUG_LOG("concurrencyCbStub ctor");
 }
 
-AudioConcurrencyStateListenerStub::~AudioConcurrencyStateListenerStub()
-{
-    AUDIO_DEBUG_LOG("concurrencyCbStub dtor");
+AudioConcurrencyStateListenerStub::~AudioConcurrencyStateListenerStub() {
+  AUDIO_DEBUG_LOG("concurrencyCbStub dtor");
 }
 
-int AudioConcurrencyStateListenerStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
-{
-    CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(),
-        AUDIO_INVALID_PARAM, "ReadInterfaceToken failed");
-    switch (code) {
-        case ON_CONCEDE_STREAM: {
-            OnConcedeStream();
-            return AUDIO_OK;
-        }
-        default: {
-            AUDIO_ERR_LOG("default case, need check AudioListenerStub");
-            return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-        }
-    }
+int AudioConcurrencyStateListenerStub::OnRemoteRequest(uint32_t code,
+                                                       MessageParcel &data,
+                                                       MessageParcel &reply,
+                                                       MessageOption &option) {
+  CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(),
+                           AUDIO_INVALID_PARAM, "ReadInterfaceToken failed");
+  switch (code) {
+  case ON_CONCEDE_STREAM: {
+    OnConcedeStream();
+    return AUDIO_OK;
+  }
+  default: {
+    AUDIO_ERR_LOG("default case, need check AudioListenerStub");
+    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  }
+  }
 }
 
-void AudioConcurrencyStateListenerStub::OnConcedeStream()
-{
-    std::shared_ptr<AudioConcurrencyCallback> cb = callback_.lock();
-    if (cb != nullptr) {
-        cb->OnConcedeStream();
-    } else {
-        AUDIO_WARNING_LOG("callback is nullptr");
-    }
+void AudioConcurrencyStateListenerStub::OnConcedeStream() {
+  std::shared_ptr<AudioConcurrencyCallback> cb = callback_.lock();
+  if (cb != nullptr) {
+    cb->OnConcedeStream();
+  } else {
+    AUDIO_WARNING_LOG("callback is nullptr");
+  }
 }
 
-void AudioConcurrencyStateListenerStub::SetConcurrencyCallback(const std::weak_ptr<AudioConcurrencyCallback> &callback)
-{
-    callback_ = callback;
+void AudioConcurrencyStateListenerStub::SetConcurrencyCallback(
+    const std::weak_ptr<AudioConcurrencyCallback> &callback) {
+  callback_ = callback;
 }
 
 } // namespace AudioStandard

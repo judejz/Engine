@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
+#include <gtest/gtest.h>
+
 #include "hdi_output.h"
 #include "hdilayer_context_systest.h"
 #include "mock_hdi_device_systest.h"
-#include <gtest/gtest.h>
 
 using namespace testing;
 using namespace testing::ext;
@@ -32,7 +33,7 @@ public:
     static inline MockSys::HdiDeviceMock* mockDevice_ = nullptr;
     static inline std::vector<LayerInfoPtr> layerInfos_;
     static inline std::shared_ptr<HdiLayerContext> hdiLayerTemp_;
-    static inline std::vector<std::string> paramKey_{};
+    static inline std::vector<std::string> paramKey_ {};
 };
 
 void HdiOutputSysTest::SetUpTestCase()
@@ -42,8 +43,8 @@ void HdiOutputSysTest::SetUpTestCase()
 
     int32_t width = 50;
     int32_t height = 50;
-    GraphicIRect srcRect = {0, 0, width, height};
-    GraphicIRect dstRect = {0, 0, width, height};
+    GraphicIRect srcRect = { 0, 0, width, height };
+    GraphicIRect dstRect = { 0, 0, width, height };
     uint32_t zOrder = 0;
     std::shared_ptr<HdiLayerContext> hdiLayerTemp_ = std::make_unique<HdiLayerContext>(dstRect, srcRect, zOrder);
     hdiLayerTemp_->DrawBufferColor();
@@ -67,14 +68,14 @@ void HdiOutputSysTest::TearDownTestCase() {}
 
 namespace {
 /*
-* Function: PreProcessLayersComp001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call PreProcessLayersComp()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, PreProcessLayersComp001, Function | MediumTest| Level1)
+ * Function: PreProcessLayersComp001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call PreProcessLayersComp()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, PreProcessLayersComp001, Function | MediumTest | Level1)
 {
     // layerIdMap is null in hdiouput
     ASSERT_EQ(HdiOutputSysTest::hdiOutput_->PreProcessLayersComp(), GRAPHIC_DISPLAY_PARAM_ERR);
@@ -89,28 +90,28 @@ HWTEST_F(HdiOutputSysTest, PreProcessLayersComp001, Function | MediumTest| Level
 }
 
 /*
-* Function: UpdateLayerCompType001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call UpdateLayerCompType()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, UpdateLayerCompType001, Function | MediumTest| Level1)
+ * Function: UpdateLayerCompType001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call UpdateLayerCompType()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, UpdateLayerCompType001, Function | MediumTest | Level1)
 {
     EXPECT_CALL(*mockDevice_, GetScreenCompChange(_, _, _)).WillRepeatedly(testing::Return(0));
     ASSERT_EQ(HdiOutputSysTest::hdiOutput_->UpdateLayerCompType(), 0);
 }
 
 /*
-* Function: UpdateInfosAfterCommit001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call UpdateInfosAfterCommit()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, UpdateInfosAfterCommit001, Function | MediumTest| Level1)
+ * Function: UpdateInfosAfterCommit001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call UpdateInfosAfterCommit()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, UpdateInfosAfterCommit001, Function | MediumTest | Level1)
 {
     sptr<SyncFence> fbFence = SyncFence::INVALID_FENCE;
     EXPECT_CALL(*mockDevice_, SetScreenVsyncEnabled(_, _)).WillRepeatedly(testing::Return(0));
@@ -118,28 +119,28 @@ HWTEST_F(HdiOutputSysTest, UpdateInfosAfterCommit001, Function | MediumTest| Lev
 }
 
 /*
-* Function: GetLayersReleaseFence001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetLayersReleaseFence
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, GetLayersReleaseFence001, Function | MediumTest| Level3)
+ * Function: GetLayersReleaseFence001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetLayersReleaseFence
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, GetLayersReleaseFence001, Function | MediumTest | Level3)
 {
     std::map<LayerInfoPtr, sptr<SyncFence>> res = HdiOutputSysTest::hdiOutput_->GetLayersReleaseFence();
     ASSERT_EQ(res.size(), 0);
 }
 
 /*
-* Function: FlushScreen001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call FlushScreen()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, FlushScreen001, Function | MediumTest| Level1)
+ * Function: FlushScreen001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call FlushScreen()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, FlushScreen001, Function | MediumTest | Level1)
 {
     std::vector<LayerPtr> compClientLayers = {};
     // frame buffer is nullptr
@@ -147,14 +148,14 @@ HWTEST_F(HdiOutputSysTest, FlushScreen001, Function | MediumTest| Level1)
 }
 
 /*
-* Function: ReleaseFramebuffer001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReleaseFramebuffer()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, ReleaseFramebuffer001, Function | MediumTest| Level1)
+ * Function: ReleaseFramebuffer001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReleaseFramebuffer()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, ReleaseFramebuffer001, Function | MediumTest | Level1)
 {
     sptr<SyncFence> releaseFence;
     // currentr frame buffer_ is nullptr
@@ -162,14 +163,14 @@ HWTEST_F(HdiOutputSysTest, ReleaseFramebuffer001, Function | MediumTest| Level1)
 }
 
 /*
-* Function: SetHdiOutputDevice001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetHdiOutputDevice
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, SetHdiOutputDevice001, Function | MediumTest| Level3)
+ * Function: SetHdiOutputDevice001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetHdiOutputDevice
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, SetHdiOutputDevice001, Function | MediumTest | Level3)
 {
     // mockDevice_ is nullptr
     ASSERT_EQ(HdiOutputSysTest::hdiOutput_->SetHdiOutputDevice(nullptr), ROSEN_ERROR_INVALID_ARGUMENTS);
@@ -180,14 +181,14 @@ HWTEST_F(HdiOutputSysTest, SetHdiOutputDevice001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: FlushScreen002
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call FlushScreen()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, FlushScreen002, Function | MediumTest| Level1)
+ * Function: FlushScreen002
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call FlushScreen()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, FlushScreen002, Function | MediumTest | Level1)
 {
     std::vector<LayerPtr> compClientLayers;
     HdiOutputSysTest::hdiOutput_->GetComposeClientLayers(compClientLayers);
@@ -219,14 +220,14 @@ HWTEST_F(HdiOutputSysTest, FlushScreen002, Function | MediumTest| Level1)
 }
 
 /*
-* Function: ReleaseFramebuffer002
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReleaseFramebuffer()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, ReleaseFramebuffer002, Function | MediumTest| Level1)
+ * Function: ReleaseFramebuffer002
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReleaseFramebuffer()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, ReleaseFramebuffer002, Function | MediumTest | Level1)
 {
     // last frame buffer is nullptr
     sptr<SyncFence> releaseFence = SyncFence::INVALID_FENCE;
@@ -237,14 +238,14 @@ HWTEST_F(HdiOutputSysTest, ReleaseFramebuffer002, Function | MediumTest| Level1)
 }
 
 /*
-* Function: TestHdiOutput001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call HdiOutputFunc
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, TestHdiOutput001, Function | MediumTest| Level3)
+ * Function: TestHdiOutput001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call HdiOutputFunc
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, TestHdiOutput001, Function | MediumTest | Level3)
 {
     ASSERT_EQ(HdiOutputSysTest::hdiOutput_->GetScreenId(), 0u);
 
@@ -269,14 +270,14 @@ HWTEST_F(HdiOutputSysTest, TestHdiOutput001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: GetLayersReleaseFence002
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetLayersReleaseFence
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, GetLayersReleaseFence002, Function | MediumTest| Level3)
+ * Function: GetLayersReleaseFence002
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetLayersReleaseFence
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, GetLayersReleaseFence002, Function | MediumTest | Level3)
 {
     std::map<LayerInfoPtr, sptr<SyncFence>> res = HdiOutputSysTest::hdiOutput_->GetLayersReleaseFence();
     ASSERT_EQ(res.size(), 0);
@@ -286,14 +287,14 @@ HWTEST_F(HdiOutputSysTest, GetLayersReleaseFence002, Function | MediumTest| Leve
 }
 
 /*
-* Function: UpdateInfosAfterCommit002
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call UpdateInfosAfterCommit() with nullptr param
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputSysTest, UpdateInfosAfterCommit002, Function | MediumTest| Level1)
+ * Function: UpdateInfosAfterCommit002
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call UpdateInfosAfterCommit() with nullptr param
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputSysTest, UpdateInfosAfterCommit002, Function | MediumTest | Level1)
 {
     std::shared_ptr<HdiOutput> output = HdiOutput::CreateHdiOutput(0);
     ASSERT_NE(output, nullptr);

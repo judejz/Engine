@@ -22,48 +22,44 @@ namespace OHOS {
 namespace ImagePlugin {
 class HeifIspeBox : public HeifFullBox {
 public:
-    HeifIspeBox() : HeifFullBox(BOX_TYPE_ISPE) {}
+  HeifIspeBox() : HeifFullBox(BOX_TYPE_ISPE) {}
 
-    uint32_t GetWidth() const { return width_; }
+  uint32_t GetWidth() const { return width_; }
 
-    uint32_t GetHeight() const { return height_; }
+  uint32_t GetHeight() const { return height_; }
 
-    void SetDimension(uint32_t width, uint32_t height)
-    {
-        width_ = width;
-        height_ = height;
-    }
+  void SetDimension(uint32_t width, uint32_t height) {
+    width_ = width;
+    height_ = height;
+  }
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
 private:
-    uint32_t width_ = 0;
-    uint32_t height_ = 0;
+  uint32_t width_ = 0;
+  uint32_t height_ = 0;
 };
 
 class HeifPixiBox : public HeifFullBox {
 public:
-    HeifPixiBox() : HeifFullBox(BOX_TYPE_PIXI) {}
+  HeifPixiBox() : HeifFullBox(BOX_TYPE_PIXI) {}
 
-    int GetChannelNum() const { return (int) bitNums_.size(); }
+  int GetChannelNum() const { return (int)bitNums_.size(); }
 
-    int GetBitNum(int channel) const { return bitNums_[channel]; }
+  int GetBitNum(int channel) const { return bitNums_[channel]; }
 
-    void AddBitNum(uint8_t c)
-    {
-        bitNums_.push_back(c);
-    }
+  void AddBitNum(uint8_t c) { bitNums_.push_back(c); }
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
 private:
-    std::vector<uint8_t> bitNums_;
+  std::vector<uint8_t> bitNums_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

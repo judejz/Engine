@@ -15,10 +15,9 @@
 
 #include "typography.h"
 
+#include "convert.h"
 #include "skia_adapter/skia_canvas.h"
 #include "txt/paragraph_txt.h"
-
-#include "convert.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -40,15 +39,13 @@ Boundary::Boundary(size_t left, size_t right)
     rightIndex = right;
 }
 
-bool Boundary::operator ==(const Boundary& rhs) const
+bool Boundary::operator==(const Boundary& rhs) const
 {
     return leftIndex == rhs.leftIndex && rightIndex == rhs.rightIndex;
 }
 
 namespace AdapterTxt {
-Typography::Typography(std::unique_ptr<txt::Paragraph> paragraph): paragraph_(std::move(paragraph))
-{
-}
+Typography::Typography(std::unique_ptr<txt::Paragraph> paragraph) : paragraph_(std::move(paragraph)) {}
 
 double Typography::GetMaxWidth() const
 {
@@ -92,7 +89,7 @@ bool Typography::DidExceedMaxLines() const
 
 int Typography::GetLineCount() const
 {
-    auto paragraphTxt = reinterpret_cast<txt::ParagraphTxt *>(paragraph_.get());
+    auto paragraphTxt = reinterpret_cast<txt::ParagraphTxt*>(paragraph_.get());
     if (paragraphTxt) {
         return paragraphTxt->GetLineCount();
     }
@@ -101,7 +98,7 @@ int Typography::GetLineCount() const
 
 void Typography::SetIndents(const std::vector<float>& indents)
 {
-    auto paragraphTxt = reinterpret_cast<txt::ParagraphTxt *>(paragraph_.get());
+    auto paragraphTxt = reinterpret_cast<txt::ParagraphTxt*>(paragraph_.get());
     if (paragraphTxt) {
         paragraphTxt->SetIndents(indents);
     }
@@ -112,24 +109,22 @@ void Typography::Layout(double width)
     return paragraph_->Layout(width);
 }
 
-void Typography::Paint(SkCanvas *canvas, double x, double y)
-{
-}
+void Typography::Paint(SkCanvas* canvas, double x, double y) {}
 
-void Typography::Paint(Drawing::Canvas *drawCanvas, double x, double y)
+void Typography::Paint(Drawing::Canvas* drawCanvas, double x, double y)
 {
     paragraph_->Paint(drawCanvas, x, y);
 }
 
-std::vector<TextRect> Typography::GetTextRectsByBoundary(size_t left, size_t right,
-    TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle)
+std::vector<TextRect> Typography::GetTextRectsByBoundary(
+    size_t left, size_t right, TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle)
 {
     auto txtRectHeightStyle = Convert(heightStyle);
     auto txtRectWidthStyle = Convert(widthStyle);
     auto rects = paragraph_->GetRectsForRange(left, right, txtRectHeightStyle, txtRectWidthStyle);
 
     std::vector<TextRect> boxes;
-    for (const auto &rect : rects) {
+    for (const auto& rect : rects) {
         boxes.push_back(Convert(rect));
     }
     return boxes;
@@ -140,7 +135,7 @@ std::vector<TextRect> Typography::GetTextRectsOfPlaceholders()
     auto rects = paragraph_->GetRectsForPlaceholders();
 
     std::vector<TextRect> boxes;
-    for (const auto &rect : rects) {
+    for (const auto& rect : rects) {
         boxes.push_back(Convert(rect));
     }
     return boxes;

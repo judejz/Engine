@@ -17,29 +17,30 @@
 #define CF_NAPI_KEY_H
 
 #include "cf_log.h"
+#include "key.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
-#include "key.h"
 
 namespace OHOS {
 namespace CertFramework {
 class NapiKey {
 public:
-    explicit NapiKey(HcfKey *hcfKey);
-    virtual ~NapiKey();
-    HcfKey *GetHcfKey() const;
+  explicit NapiKey(HcfKey *hcfKey);
+  virtual ~NapiKey();
+  HcfKey *GetHcfKey() const;
 
-    static void DefineHcfKeyJSClass(napi_env env);
-    static napi_value KeyConstructor(napi_env env, napi_callback_info info);
+  static void DefineHcfKeyJSClass(napi_env env);
+  static napi_value KeyConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
-    static napi_value JsGetEncoded(napi_env env, napi_callback_info info);
-    static napi_value JsGetFormat(napi_env env, napi_callback_info info);
+  static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
+  static napi_value JsGetEncoded(napi_env env, napi_callback_info info);
+  static napi_value JsGetFormat(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
+
 protected:
-    HcfKey *hcfKey_;
+  HcfKey *hcfKey_;
 };
-}  // namespace CertFramework
-}  // namespace OHOS
+} // namespace CertFramework
+} // namespace OHOS
 #endif

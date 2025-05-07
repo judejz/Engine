@@ -15,10 +15,10 @@
 #ifndef HISTREAMER_HTTP_SOURCE_PLUGIN_H
 #define HISTREAMER_HTTP_SOURCE_PLUGIN_H
 
-#include <memory>
 #include "media_downloader.h"
 #include "plugin/common/plugin_types.h"
 #include "plugin/interface/source_plugin.h"
+#include <memory>
 
 namespace OHOS {
 namespace Media {
@@ -27,40 +27,40 @@ namespace HttpPlugin {
 class HttpCurlClient;
 class HttpSourcePlugin : public SourcePlugin {
 public:
-    explicit HttpSourcePlugin(std::string name) noexcept;
-    ~HttpSourcePlugin() override;
-    Status Init() override;
-    Status Deinit() override;
-    Status Prepare() override;
-    Status Reset() override;
-    Status Start() override;
-    Status Stop() override;
-    Status GetParameter(Tag tag, ValueType& value) override;
-    Status SetParameter(Tag tag, const ValueType& value) override;
-    std::shared_ptr<Allocator> GetAllocator() override;
-    Status SetCallback(Callback* cb) override;
-    Status SetSource(std::shared_ptr<MediaSource> source) override;
-    Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) override;
-    Status GetSize(uint64_t& size) override;
-    Seekable GetSeekable() override;
-    Status SeekToPos(int64_t offset) override;
-    Status SeekToTime(int64_t offset) override;
-    Status GetDuration(int64_t& duration) override;
-    Status GetBitRates(std::vector<uint32_t>& bitRates) override;
-    Status SelectBitRate(uint32_t bitRate) override;
+  explicit HttpSourcePlugin(std::string name) noexcept;
+  ~HttpSourcePlugin() override;
+  Status Init() override;
+  Status Deinit() override;
+  Status Prepare() override;
+  Status Reset() override;
+  Status Start() override;
+  Status Stop() override;
+  Status GetParameter(Tag tag, ValueType &value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
+  std::shared_ptr<Allocator> GetAllocator() override;
+  Status SetCallback(Callback *cb) override;
+  Status SetSource(std::shared_ptr<MediaSource> source) override;
+  Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) override;
+  Status GetSize(uint64_t &size) override;
+  Seekable GetSeekable() override;
+  Status SeekToPos(int64_t offset) override;
+  Status SeekToTime(int64_t offset) override;
+  Status GetDuration(int64_t &duration) override;
+  Status GetBitRates(std::vector<uint32_t> &bitRates) override;
+  Status SelectBitRate(uint32_t bitRate) override;
 
 private:
-    void CloseUri();
+  void CloseUri();
 
-    uint32_t bufferSize_;
-    uint32_t waterline_;
-    Callback* callback_ {};
-    std::shared_ptr<MediaDownloader> downloader_;
-    OSAL::Mutex mutex_ {};
-    bool delayReady {true};
+  uint32_t bufferSize_;
+  uint32_t waterline_;
+  Callback *callback_{};
+  std::shared_ptr<MediaDownloader> downloader_;
+  OSAL::Mutex mutex_{};
+  bool delayReady{true};
 };
-} // namespace HttpPluginLite
-} // namespace Plugin 
-} // namespace Media 
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
 } // namespace OHOS
 #endif

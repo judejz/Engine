@@ -27,6 +27,6 @@ public:
     virtual void Test(Drawing::Canvas* canvas, int width, int height) override;
     virtual void Output() override;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

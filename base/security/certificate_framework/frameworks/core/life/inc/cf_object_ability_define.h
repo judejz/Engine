@@ -19,11 +19,11 @@
 #include "cf_type.h"
 
 typedef struct {
-    CfBase base;
-    int32_t (*create)(const CfEncodingBlob *in, CfBase **obj);
-    int32_t (*get)(const CfBase *obj, const CfParamSet *in, CfParamSet **out);
-    int32_t (*check)(const CfBase *obj, const CfParamSet *in, CfParamSet **out);
-    void (*destroy)(CfBase **obj);
+  CfBase base;
+  int32_t (*create)(const CfEncodingBlob *in, CfBase **obj);
+  int32_t (*get)(const CfBase *obj, const CfParamSet *in, CfParamSet **out);
+  int32_t (*check)(const CfBase *obj, const CfParamSet *in, CfParamSet **out);
+  void (*destroy)(CfBase **obj);
 } CfObjectAbilityFunc;
 
 #endif /* CF_OBJECT_ABILITY_DEFINE_H */

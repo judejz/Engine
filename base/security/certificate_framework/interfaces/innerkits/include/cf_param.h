@@ -20,7 +20,9 @@
 
 #define CF_PARAM_SET_MAX_SIZE (4 * 1024 * 1024)
 #define CF_DEFAULT_PARAM_SET_SIZE 512
-#define CF_DEFAULT_PARAM_CNT ((uint32_t)((CF_DEFAULT_PARAM_SET_SIZE - sizeof(CfParamSet)) / sizeof(CfParam)))
+#define CF_DEFAULT_PARAM_CNT                                                   \
+  ((uint32_t)((CF_DEFAULT_PARAM_SET_SIZE - sizeof(CfParamSet)) /               \
+              sizeof(CfParam)))
 #define CF_TAG_TYPE_MASK (0xF << 28)
 
 #ifdef __cplusplus
@@ -31,7 +33,8 @@ CfTagType CfGetTagType(CfTag tag);
 
 int32_t CfInitParamSet(CfParamSet **paramSet);
 
-int32_t CfAddParams(CfParamSet *paramSet, const CfParam *params, uint32_t paramCnt);
+int32_t CfAddParams(CfParamSet *paramSet, const CfParam *params,
+                    uint32_t paramCnt);
 
 int32_t CfBuildParamSet(CfParamSet **paramSet);
 

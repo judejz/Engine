@@ -16,66 +16,69 @@
 #ifndef STORAGE_ENGINE_MANAGER_H
 #define STORAGE_ENGINE_MANAGER_H
 
-#include <string>
+#include <condition_variable>
 #include <map>
 #include <mutex>
 #include <set>
-#include <condition_variable>
+#include <string>
 
 #include "storage_engine.h"
 
 namespace DistributedDB {
 class StorageEngineManager final {
 public:
-    static StorageEngine *GetStorageEngine(const KvDBProperties &property, int &errCode);
+  static StorageEngine *GetStorageEngine(const KvDBProperties &property,
+                                         int &errCode);
 
-    static int ReleaseStorageEngine(StorageEngine *storageEngine);
+  static int ReleaseStorageEngine(StorageEngine *storageEngine);
 
-    static int ForceReleaseStorageEngine(const std::string &identifier);
+  static int ForceReleaseStorageEngine(const std::string &identifier);
 
-    static int ExecuteMigration(StorageEngine *storageEngine);
+  static int ExecuteMigration(StorageEngine *storageEngine);
 
-    DISABLE_COPY_ASSIGN_MOVE(StorageEngineManager);
+  DISABLE_COPY_ASSIGN_MOVE(StorageEngineManager);
 
 private:
-    StorageEngineManager();
-    ~StorageEngineManager();
+  StorageEngineManager();
+  ~StorageEngineManager();
 
-    // Get a StorageEngineManager instance, Singleton mode
-    static StorageEngineManager *GetInstance();
+  // Get a StorageEngineManager instance, Singleton mode
+  static StorageEngineManager *GetInstance();
 
-    int RegisterLockStatusListener();
+  int RegisterLockStatusListener();
 
-    void LockStatusNotifier(bool isAccessControlled);
+  void LockStatusNotifier(bool isAccessControlled);
 
-    StorageEngine *CreateStorageEngine(const KvDBProperties &property, int &errCode);
+  StorageEngine *CreateStorageEngine(const KvDBProperties &property,
+                                     int &errCode);
 
-    StorageEngine *FindStorageEngine(const std::string &identifier);
+  StorageEngine *FindStorageEngine(const std::string &identifier);
 
-    void InsertStorageEngine(const std::string &identifier, StorageEngine *&storageEngine);
+  void InsertStorageEngine(const std::string &identifier,
+                           StorageEngine *&storageEngine);
 
-    void EraseStorageEngine(const std::string &identifier);
+  void EraseStorageEngine(const std::string &identifier);
 
-    void ReleaseResources(const std::string &identifier);
+  void ReleaseResources(const std::string &identifier);
 
-    int ReleaseEngine(StorageEngine *releaseEngine);
+  int ReleaseEngine(StorageEngine *releaseEngine);
 
-    void EnterGetEngineProcess(const std::string &identifier);
+  void EnterGetEngineProcess(const std::string &identifier);
 
-    void ExitGetEngineProcess(const std::string &identifier);
+  void ExitGetEngineProcess(const std::string &identifier);
 
-    static std::mutex instanceLock_;
-    static std::atomic<StorageEngineManager *> instance_;
-    static bool isRegLockStatusListener_;
+  static std::mutex instanceLock_;
+  static std::atomic<StorageEngineManager *> instance_;
+  static bool isRegLockStatusListener_;
 
-    static std::mutex storageEnginesLock_;
-    std::map<std::string, StorageEngine *> storageEngines_;
+  static std::mutex storageEnginesLock_;
+  std::map<std::string, StorageEngine *> storageEngines_;
 
-    std::mutex getEngineMutex_;
-    std::condition_variable getEngineCondition_;
-    std::set<std::string> getEngineSet_;
+  std::mutex getEngineMutex_;
+  std::condition_variable getEngineCondition_;
+  std::set<std::string> getEngineSet_;
 
-    NotificationChain::Listener *lockStatusListener_;
+  NotificationChain::Listener *lockStatusListener_;
 };
 } // namespace DistributedDB
 

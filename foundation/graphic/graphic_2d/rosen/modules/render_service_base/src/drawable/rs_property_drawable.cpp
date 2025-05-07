@@ -222,8 +222,8 @@ Drawing::RecordingCanvas::DrawFunc RSFilterDrawable::CreateDrawFunc() const
                     tmpFilter->SetGeometry(*canvas, rect->GetWidth(), rect->GetHeight());
                 }
             }
-            RSPropertyDrawableUtils::DrawFilter(canvas, ptr->filter_,
-                ptr->cacheManager_, ptr->IsForeground(), ptr->renderClearFilteredCacheAfterDrawing_);
+            RSPropertyDrawableUtils::DrawFilter(canvas, ptr->filter_, ptr->cacheManager_, ptr->IsForeground(),
+                ptr->renderClearFilteredCacheAfterDrawing_);
         }
     };
 }
@@ -279,13 +279,14 @@ void RSFilterDrawable::ClearCacheIfNeeded()
         return;
     }
 
-    RS_TRACE_NAME_FMT("RSFilterDrawable::MarkNeedClearFilterCache nodeId[%llu], forceUseCache_:%d,"
+    RS_TRACE_NAME_FMT(
+        "RSFilterDrawable::MarkNeedClearFilterCache nodeId[%llu], forceUseCache_:%d,"
         "forceClearCache_:%d, hashChanged:%d, regionChanged_:%d, belowDirty_:%d,"
         "lastCacheType:%d, cacheUpdateInterval_:%d, canSkip:%d, isLargeArea:%d, filterType_:%d, pendingPurge_:%d,"
         "forceClearCacheWithLastFrame:%d, rotationChanged:%d",
         nodeId_, forceUseCache_, forceClearCache_, filterHashChanged_, filterRegionChanged_, filterInteractWithDirty_,
-        lastCacheType_, cacheUpdateInterval_, canSkipFrame_, isLargeArea_,
-        filterType_, pendingPurge_, forceClearCacheForLastFrame_, rotationChanged_);
+        lastCacheType_, cacheUpdateInterval_, canSkipFrame_, isLargeArea_, filterType_, pendingPurge_,
+        forceClearCacheForLastFrame_, rotationChanged_);
 
     // if do not request NextVsync, close skip
     if (forceClearCacheForLastFrame_) {
@@ -320,11 +321,10 @@ void RSFilterDrawable::ClearCacheIfNeeded()
     }
 
     // when blur filter changes, we need to clear filtered cache if it valid.
-    UpdateFlags(filterHashChanged_ ?
-        FilterCacheType::FILTERED_SNAPSHOT : FilterCacheType::NONE, true);
+    UpdateFlags(filterHashChanged_ ? FilterCacheType::FILTERED_SNAPSHOT : FilterCacheType::NONE, true);
 }
 
-//should be called in rs main thread
+// should be called in rs main thread
 void RSFilterDrawable::MarkBlurIntersectWithDRM(bool intersectWithDRM, bool isDark)
 {
     stagingIntersectWithDRM_ = intersectWithDRM;
@@ -379,8 +379,8 @@ void RSFilterDrawable::ClearFilterCache()
 {
     if (!RSProperties::FilterCacheEnabled || cacheManager_ == nullptr || filter_ == nullptr) {
         ROSEN_LOGD("Clear filter cache failed or no need to clear cache, filterCacheEnabled:%{public}d,"
-            "cacheManager:%{public}d, filter:%{public}d", RSProperties::FilterCacheEnabled,
-            cacheManager_ != nullptr, filter_ == nullptr);
+                   "cacheManager:%{public}d, filter:%{public}d",
+            RSProperties::FilterCacheEnabled, cacheManager_ != nullptr, filter_ == nullptr);
         return;
     }
     // 1. clear memory when region changed and is not the first time occured.
@@ -401,15 +401,18 @@ void RSFilterDrawable::ClearFilterCache()
     bool isAIbarWithLastFrame = filterType_ == RSFilter::AIBAR && renderForceClearCacheForLastFrame_; // last vsync
 
     if ((filterType_ != RSFilter::AIBAR || isAIbarWithLastFrame) && isSaveSnapshot) {
-        renderClearFilteredCacheAfterDrawing_ = true;      // hold snapshot
+        renderClearFilteredCacheAfterDrawing_ = true; // hold snapshot
     } else {
-        renderClearFilteredCacheAfterDrawing_ = false;     // hold blur image
+        renderClearFilteredCacheAfterDrawing_ = false; // hold blur image
     }
-    if (renderIsEffectNode_ || renderIsSkipFrame_) { renderClearFilteredCacheAfterDrawing_ = renderFilterHashChanged_; }
-    lastCacheType_ = isOccluded_ ? cacheManager_->GetCachedType() : (renderClearFilteredCacheAfterDrawing_ ?
-        FilterCacheType::SNAPSHOT : FilterCacheType::FILTERED_SNAPSHOT);
+    if (renderIsEffectNode_ || renderIsSkipFrame_) {
+        renderClearFilteredCacheAfterDrawing_ = renderFilterHashChanged_;
+    }
+    lastCacheType_ = isOccluded_ ? cacheManager_->GetCachedType()
+                                 : (renderClearFilteredCacheAfterDrawing_ ? FilterCacheType::SNAPSHOT
+                                                                          : FilterCacheType::FILTERED_SNAPSHOT);
     RS_TRACE_NAME_FMT("RSFilterDrawable::ClearFilterCache nodeId[%llu], clearType:%d,"
-        " isOccluded_:%d, lastCacheType:%d needClearMemoryForGpu:%d ClearFilteredCacheAfterDrawing:%d",
+                      " isOccluded_:%d, lastCacheType:%d needClearMemoryForGpu:%d ClearFilteredCacheAfterDrawing:%d",
         nodeId_, clearType_, isOccluded_, lastCacheType_, needClearMemoryForGpu, renderClearFilteredCacheAfterDrawing_);
 }
 
@@ -418,9 +421,12 @@ void RSFilterDrawable::UpdateFlags(FilterCacheType type, bool cacheValid)
     clearType_ = type;
     isFilterCacheValid_ = cacheValid;
     if (!cacheValid) {
-        cacheUpdateInterval_ = rotationChanged_ ? ROTATION_CACHE_UPDATE_INTERVAL :
-            (filterType_ == RSFilter::AIBAR ? AIBAR_CACHE_UPDATE_INTERVAL :
-            (isLargeArea_ && canSkipFrame_ ? RSSystemProperties::GetFilterCacheUpdateInterval() : 0));
+        cacheUpdateInterval_ =
+            rotationChanged_
+                ? ROTATION_CACHE_UPDATE_INTERVAL
+                : (filterType_ == RSFilter::AIBAR
+                          ? AIBAR_CACHE_UPDATE_INTERVAL
+                          : (isLargeArea_ && canSkipFrame_ ? RSSystemProperties::GetFilterCacheUpdateInterval() : 0));
         pendingPurge_ = false;
         return;
     }

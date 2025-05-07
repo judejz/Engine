@@ -23,17 +23,20 @@ namespace Media {
 namespace VideoProcessingEngine {
 class VideoProcessingCapability {
 public:
-    static bool IsColorSpaceConversionSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo,
-        const VideoProcessing_ColorSpaceInfo* destinationVideoInfo);
-    static bool IsMetadataGenerationSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo);
+  static bool IsColorSpaceConversionSupported(
+      const VideoProcessing_ColorSpaceInfo *sourceVideoInfo,
+      const VideoProcessing_ColorSpaceInfo *destinationVideoInfo);
+  static bool IsMetadataGenerationSupported(
+      const VideoProcessing_ColorSpaceInfo *sourceVideoInfo);
 
 private:
-    VideoProcessingCapability() = default;
-    virtual ~VideoProcessingCapability() = default;
-    VideoProcessingCapability(const VideoProcessingCapability&) = delete;
-    VideoProcessingCapability& operator=(const VideoProcessingCapability&) = delete;
-    VideoProcessingCapability(VideoProcessingCapability&&) = delete;
-    VideoProcessingCapability& operator=(VideoProcessingCapability&&) = delete;
+  VideoProcessingCapability() = default;
+  virtual ~VideoProcessingCapability() = default;
+  VideoProcessingCapability(const VideoProcessingCapability &) = delete;
+  VideoProcessingCapability &
+  operator=(const VideoProcessingCapability &) = delete;
+  VideoProcessingCapability(VideoProcessingCapability &&) = delete;
+  VideoProcessingCapability &operator=(VideoProcessingCapability &&) = delete;
 };
 } // namespace VideoProcessingEngine
 } // namespace Media

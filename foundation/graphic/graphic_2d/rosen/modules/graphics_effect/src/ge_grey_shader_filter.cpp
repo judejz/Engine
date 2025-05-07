@@ -15,9 +15,10 @@
 
 #include "ge_grey_shader_filter.h"
 
+#include "ge_log.h"
+
 #include "effect/runtime_effect.h"
 #include "effect/runtime_shader_builder.h"
-#include "ge_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -66,7 +67,7 @@ bool GEGreyShaderFilter::InitGreyAdjustmentEffect()
     if (g_greyAdjustEffect != nullptr) {
         return true;
     }
-    
+
     static std::string GreyGradationString(R"(
         uniform shader imageShader;
         uniform float coefficient1;

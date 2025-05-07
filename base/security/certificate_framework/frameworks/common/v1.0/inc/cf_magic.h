@@ -17,14 +17,15 @@
 #define CF_MAGIC_H
 
 typedef enum {
-    CF_MAGIC_TYPE_OBJ_FUNC = 1,
-    CF_MAGIC_TYPE_ADAPTER_FUNC = 2,
+  CF_MAGIC_TYPE_OBJ_FUNC = 1,
+  CF_MAGIC_TYPE_ADAPTER_FUNC = 2,
 
-    CF_MAGIC_TYPE_OBJ_RESOURCE = 3,
-    CF_MAGIC_TYPE_ADAPTER_RESOURCE = 4,
+  CF_MAGIC_TYPE_OBJ_RESOURCE = 3,
+  CF_MAGIC_TYPE_ADAPTER_RESOURCE = 4,
 } CfMagicType;
 
 #define CF_MAGIC_SHIFT 24
-#define CF_MAGIC(magicType, objType) (((magicType) << CF_MAGIC_SHIFT) | (objType))
+#define CF_MAGIC(magicType, objType)                                           \
+  (((magicType) << CF_MAGIC_SHIFT) | (objType))
 
 #endif

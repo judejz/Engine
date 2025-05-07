@@ -16,16 +16,18 @@
 #ifndef HCF_SM2_OPENSSL_H
 #define HCF_SM2_OPENSSL_H
 
-#include "signature_spi.h"
 #include "params_parser.h"
 #include "result.h"
+#include "signature_spi.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult HcfSignSpiSm2Create(HcfSignatureParams *params, HcfSignSpi **returnObj);
-HcfResult HcfVerifySpiSm2Create(HcfSignatureParams *params, HcfVerifySpi **returnObj);
+HcfResult HcfSignSpiSm2Create(HcfSignatureParams *params,
+                              HcfSignSpi **returnObj);
+HcfResult HcfVerifySpiSm2Create(HcfSignatureParams *params,
+                                HcfVerifySpi **returnObj);
 
 #ifdef __cplusplus
 }

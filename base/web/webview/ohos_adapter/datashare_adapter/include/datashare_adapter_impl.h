@@ -38,6 +38,6 @@ private:
     DatashareAdapterImpl& operator=(const DatashareAdapterImpl&) = delete;
 };
 
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // DATASHARE_ADAPTER_IMPL_H
+#endif // DATASHARE_ADAPTER_IMPL_H

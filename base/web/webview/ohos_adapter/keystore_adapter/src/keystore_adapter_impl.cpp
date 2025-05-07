@@ -15,22 +15,22 @@
 
 #include "keystore_adapter_impl.h"
 
-#include <string>
+#include <algorithm>
+#include <climits>
 #include <fcntl.h>
+#include <string>
 #include <sys/ioctl.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
-#include <climits>
 
 #include "nweb_log.h"
-#include <algorithm>
 
 namespace {
 const uint32_t AES_COMMON_SIZE = 1024;
 static const uint32_t IV_SIZE = 16;
 static const uint8_t IV[IV_SIZE] = { 0 };
-}
+} // namespace
 
 namespace OHOS::NWeb {
 // static
@@ -41,9 +41,7 @@ KeystoreAdapterImpl& KeystoreAdapterImpl::GetInstance()
 }
 
 int32_t KeystoreAdapterImpl::InitParamSet(
-    struct HksParamSet **paramSet,
-    const struct HksParam *params,
-    uint32_t paramCount)
+    struct HksParamSet** paramSet, const struct HksParam* params, uint32_t paramCount)
 {
     int32_t ret = HksInitParamSet(paramSet);
     if (ret != HKS_SUCCESS) {
@@ -65,83 +63,34 @@ int32_t KeystoreAdapterImpl::InitParamSet(
     return ret;
 }
 
-struct HksParam g_genEncDecParams[] = {
-    {
-        .tag = HKS_TAG_ALGORITHM,
-        .uint32Param = HKS_ALG_AES
-    }, {
-        .tag = HKS_TAG_PURPOSE,
-        .uint32Param = HKS_KEY_PURPOSE_ENCRYPT | HKS_KEY_PURPOSE_DECRYPT
-    }, {
-        .tag = HKS_TAG_KEY_SIZE,
-        .uint32Param = HKS_AES_KEY_SIZE_256
-    }, {
-        .tag = HKS_TAG_PADDING,
-        .uint32Param = HKS_PADDING_NONE
-    }, {
-        .tag = HKS_TAG_BLOCK_MODE,
-        .uint32Param = HKS_MODE_CBC
-    }
-};
+struct HksParam g_genEncDecParams[] = { { .tag = HKS_TAG_ALGORITHM, .uint32Param = HKS_ALG_AES },
+    { .tag = HKS_TAG_PURPOSE, .uint32Param = HKS_KEY_PURPOSE_ENCRYPT | HKS_KEY_PURPOSE_DECRYPT },
+    { .tag = HKS_TAG_KEY_SIZE, .uint32Param = HKS_AES_KEY_SIZE_256 },
+    { .tag = HKS_TAG_PADDING, .uint32Param = HKS_PADDING_NONE },
+    { .tag = HKS_TAG_BLOCK_MODE, .uint32Param = HKS_MODE_CBC } };
 
-struct HksParam g_encryptParams[] = {
-    {
-        .tag = HKS_TAG_ALGORITHM,
-        .uint32Param = HKS_ALG_AES
-    }, {
-        .tag = HKS_TAG_PURPOSE,
-        .uint32Param = HKS_KEY_PURPOSE_ENCRYPT
-    }, {
-        .tag = HKS_TAG_KEY_SIZE,
-        .uint32Param = HKS_AES_KEY_SIZE_256
-    }, {
-        .tag = HKS_TAG_PADDING,
-        .uint32Param = HKS_PADDING_NONE
-    }, {
-        .tag = HKS_TAG_BLOCK_MODE,
-        .uint32Param = HKS_MODE_CBC
-    }, {
-        .tag = HKS_TAG_IV,
-        .blob = {
-            .size = IV_SIZE,
-            .data = (uint8_t *)IV
-        }
-    }
-};
+struct HksParam g_encryptParams[] = { { .tag = HKS_TAG_ALGORITHM, .uint32Param = HKS_ALG_AES },
+    { .tag = HKS_TAG_PURPOSE, .uint32Param = HKS_KEY_PURPOSE_ENCRYPT },
+    { .tag = HKS_TAG_KEY_SIZE, .uint32Param = HKS_AES_KEY_SIZE_256 },
+    { .tag = HKS_TAG_PADDING, .uint32Param = HKS_PADDING_NONE },
+    { .tag = HKS_TAG_BLOCK_MODE, .uint32Param = HKS_MODE_CBC },
+    { .tag = HKS_TAG_IV, .blob = { .size = IV_SIZE, .data = (uint8_t*)IV } } };
 
-struct HksParam g_decryptParams[] = {
-    {
-        .tag = HKS_TAG_ALGORITHM,
-        .uint32Param = HKS_ALG_AES
-    }, {
-        .tag = HKS_TAG_PURPOSE,
-        .uint32Param = HKS_KEY_PURPOSE_DECRYPT
-    }, {
-        .tag = HKS_TAG_KEY_SIZE,
-        .uint32Param = HKS_AES_KEY_SIZE_256
-    }, {
-        .tag = HKS_TAG_PADDING,
-        .uint32Param = HKS_PADDING_NONE
-    }, {
-        .tag = HKS_TAG_BLOCK_MODE,
-        .uint32Param = HKS_MODE_CBC
-    }, {
-        .tag = HKS_TAG_IV,
-        .blob = {
-            .size = IV_SIZE,
-            .data = (uint8_t *)IV
-        }
-    }
-};
+struct HksParam g_decryptParams[] = { { .tag = HKS_TAG_ALGORITHM, .uint32Param = HKS_ALG_AES },
+    { .tag = HKS_TAG_PURPOSE, .uint32Param = HKS_KEY_PURPOSE_DECRYPT },
+    { .tag = HKS_TAG_KEY_SIZE, .uint32Param = HKS_AES_KEY_SIZE_256 },
+    { .tag = HKS_TAG_PADDING, .uint32Param = HKS_PADDING_NONE },
+    { .tag = HKS_TAG_BLOCK_MODE, .uint32Param = HKS_MODE_CBC },
+    { .tag = HKS_TAG_IV, .blob = { .size = IV_SIZE, .data = (uint8_t*)IV } } };
 
 std::string KeystoreAdapterImpl::EncryptKey(const std::string alias, const std::string plainData)
 {
-    struct HksBlob keyAlias = { alias.length(), (uint8_t *)alias.c_str() };
-    struct HksBlob inData =  { plainData.length(), (uint8_t *)plainData.c_str() };
-    struct HksParamSet *genParamSet = nullptr;
-    struct HksParamSet *encryptParamSet = nullptr;
-    uint8_t cipher[AES_COMMON_SIZE] = {0};
-    struct HksBlob cipherText = {AES_COMMON_SIZE, cipher};
+    struct HksBlob keyAlias = { alias.length(), (uint8_t*)alias.c_str() };
+    struct HksBlob inData = { plainData.length(), (uint8_t*)plainData.c_str() };
+    struct HksParamSet* genParamSet = nullptr;
+    struct HksParamSet* encryptParamSet = nullptr;
+    uint8_t cipher[AES_COMMON_SIZE] = { 0 };
+    struct HksBlob cipherText = { AES_COMMON_SIZE, cipher };
     int32_t ohResult = InitParamSet(&genParamSet, g_genEncDecParams, sizeof(g_genEncDecParams) / sizeof(HksParam));
     if (ohResult != HKS_SUCCESS) {
         WVLOG_E("init gen param set failed, error code: %d", ohResult);
@@ -164,8 +113,8 @@ std::string KeystoreAdapterImpl::EncryptKey(const std::string alias, const std::
         HksFreeParamSet(&encryptParamSet);
         return std::string();
     }
-    uint8_t handleE[sizeof(uint64_t)] = {0};
-    struct HksBlob handleEncrypt = {sizeof(uint64_t), handleE};
+    uint8_t handleE[sizeof(uint64_t)] = { 0 };
+    struct HksBlob handleEncrypt = { sizeof(uint64_t), handleE };
     ohResult = HksInit(&keyAlias, encryptParamSet, &handleEncrypt, nullptr);
     if (ohResult != HKS_SUCCESS) {
         WVLOG_E("hks init invoke failed, error code: %d", ohResult);
@@ -188,12 +137,12 @@ std::string KeystoreAdapterImpl::EncryptKey(const std::string alias, const std::
 
 std::string KeystoreAdapterImpl::DecryptKey(const std::string alias, const std::string encryptedData)
 {
-    struct HksBlob keyAlias = { alias.length(), (uint8_t *)alias.c_str() };
-    struct HksBlob cipherText =  { encryptedData.length(), (uint8_t *)encryptedData.c_str() };
-    struct HksParamSet *genParamSet = nullptr;
-    struct HksParamSet *decryptParamSet = nullptr;
-    uint8_t plain[AES_COMMON_SIZE] = {0};
-    struct HksBlob plainText = {AES_COMMON_SIZE, plain};
+    struct HksBlob keyAlias = { alias.length(), (uint8_t*)alias.c_str() };
+    struct HksBlob cipherText = { encryptedData.length(), (uint8_t*)encryptedData.c_str() };
+    struct HksParamSet* genParamSet = nullptr;
+    struct HksParamSet* decryptParamSet = nullptr;
+    uint8_t plain[AES_COMMON_SIZE] = { 0 };
+    struct HksBlob plainText = { AES_COMMON_SIZE, plain };
     int32_t ohResult = InitParamSet(&genParamSet, g_genEncDecParams, sizeof(g_genEncDecParams) / sizeof(HksParam));
     if (ohResult != HKS_SUCCESS) {
         HksFreeParamSet(&genParamSet);
@@ -214,8 +163,8 @@ std::string KeystoreAdapterImpl::DecryptKey(const std::string alias, const std::
         WVLOG_E("hks key is not exist, error code: %d", ohResult);
         return std::string();
     }
-    uint8_t handleD[sizeof(uint64_t)] = {0};
-    struct HksBlob handleDecrypt = {sizeof(uint64_t), handleD};
+    uint8_t handleD[sizeof(uint64_t)] = { 0 };
+    struct HksBlob handleDecrypt = { sizeof(uint64_t), handleD };
     ohResult = HksInit(&keyAlias, decryptParamSet, &handleDecrypt, nullptr);
     if (ohResult != HKS_SUCCESS) {
         HksFreeParamSet(&genParamSet);

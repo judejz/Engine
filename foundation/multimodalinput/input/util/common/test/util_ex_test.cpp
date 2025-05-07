@@ -26,8 +26,8 @@ using namespace OHOS;
 } // namespace
 class UtilExTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 /**
@@ -36,11 +36,10 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UtilExTest, EnumAdd_001, TestSize.Level1)
-{
-    MmiMessageId messageId1 = MmiMessageId::INVALID;
-    auto messageId2 = EnumAdd(messageId1, 1);
-    EXPECT_EQ(messageId2, MmiMessageId::LIBINPUT_EVENT_DEVICE_ADDED);
+HWTEST_F(UtilExTest, EnumAdd_001, TestSize.Level1) {
+  MmiMessageId messageId1 = MmiMessageId::INVALID;
+  auto messageId2 = EnumAdd(messageId1, 1);
+  EXPECT_EQ(messageId2, MmiMessageId::LIBINPUT_EVENT_DEVICE_ADDED);
 }
 
 /**
@@ -49,11 +48,10 @@ HWTEST_F(UtilExTest, EnumAdd_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UtilExTest, EnumAdd_002, TestSize.Level1)
-{
-    MmiMessageId messageId1 = MmiMessageId::LIBINPUT_EVENT_DEVICE_ADDED;
-    auto messageId2 = EnumAdd(messageId1, -1);
-    EXPECT_EQ(messageId2, MmiMessageId::INVALID);
+HWTEST_F(UtilExTest, EnumAdd_002, TestSize.Level1) {
+  MmiMessageId messageId1 = MmiMessageId::LIBINPUT_EVENT_DEVICE_ADDED;
+  auto messageId2 = EnumAdd(messageId1, -1);
+  EXPECT_EQ(messageId2, MmiMessageId::INVALID);
 }
 } // namespace MMI
 } // namespace OHOS

@@ -22,43 +22,48 @@
 #include "ecmascript/tagged_array-inl.h"
 
 namespace panda::ecmascript {
-JSTaggedValue ScopeInfoExtractor::GenerateScopeInfo(JSThread *thread, uint16_t scopeId)
-{
-    EcmaVM *ecmaVm = thread->GetEcmaVM();
-    ObjectFactory *factory = ecmaVm->GetFactory();
+JSTaggedValue ScopeInfoExtractor::GenerateScopeInfo(JSThread *thread,
+                                                    uint16_t scopeId) {
+  EcmaVM *ecmaVm = thread->GetEcmaVM();
+  ObjectFactory *factory = ecmaVm->GetFactory();
 
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    Method *method = FrameHandler(thread).GetMethod();
-    const JSPandaFile *jsPandaFile = method->GetJSPandaFile();
-    ASSERT(jsPandaFile != nullptr);
-    JSHandle<ConstantPool> constpool(thread, method->GetConstantPool());
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  Method *method = FrameHandler(thread).GetMethod();
+  const JSPandaFile *jsPandaFile = method->GetJSPandaFile();
+  ASSERT(jsPandaFile != nullptr);
+  JSHandle<ConstantPool> constpool(thread, method->GetConstantPool());
 
-    JSHandle<TaggedArray> elementsLiteral;
-    if (jsPandaFile->IsNewVersion()) {
-        panda_file::File::EntityId id = constpool->GetEntityId(scopeId);
-        elementsLiteral = LiteralDataExtractor::GetDatasIgnoreType(thread, jsPandaFile, id, constpool);
-    } else {
-        elementsLiteral = LiteralDataExtractor::GetDatasIgnoreType(thread, jsPandaFile, scopeId, constpool);
-    }
+  JSHandle<TaggedArray> elementsLiteral;
+  if (jsPandaFile->IsNewVersion()) {
+    panda_file::File::EntityId id = constpool->GetEntityId(scopeId);
+    elementsLiteral = LiteralDataExtractor::GetDatasIgnoreType(
+        thread, jsPandaFile, id, constpool);
+  } else {
+    elementsLiteral = LiteralDataExtractor::GetDatasIgnoreType(
+        thread, jsPandaFile, scopeId, constpool);
+  }
 
-    ASSERT(elementsLiteral->GetLength() > 0);
+  ASSERT(elementsLiteral->GetLength() > 0);
 
-    auto *scopeDebugInfo = ecmaVm->GetNativeAreaAllocator()->New<ScopeDebugInfo>();
-    if (scopeDebugInfo == nullptr) {
-        return JSTaggedValue::Hole();
-    }
+  auto *scopeDebugInfo =
+      ecmaVm->GetNativeAreaAllocator()->New<ScopeDebugInfo>();
+  if (scopeDebugInfo == nullptr) {
+    return JSTaggedValue::Hole();
+  }
 
-    size_t length = elementsLiteral->GetLength();
-    for (size_t i = 1; i < length; i += 2) {  // 2: Each literal buffer contains a pair of key-value.
-        JSTaggedValue val = elementsLiteral->Get(i);
-        ASSERT(val.IsString());
-        CString name = ConvertToString(EcmaString::Cast(val.GetTaggedObject()));
-        int32_t slot = elementsLiteral->Get(i + 1).GetInt();
-        scopeDebugInfo->scopeInfo.emplace(name, slot);
-    }
+  size_t length = elementsLiteral->GetLength();
+  for (size_t i = 1; i < length;
+       i += 2) { // 2: Each literal buffer contains a pair of key-value.
+    JSTaggedValue val = elementsLiteral->Get(i);
+    ASSERT(val.IsString());
+    CString name = ConvertToString(EcmaString::Cast(val.GetTaggedObject()));
+    int32_t slot = elementsLiteral->Get(i + 1).GetInt();
+    scopeDebugInfo->scopeInfo.emplace(name, slot);
+  }
 
-    JSHandle<JSNativePointer> pointer = factory->NewJSNativePointer(
-        scopeDebugInfo, NativeAreaAllocator::FreeObjectFunc<ScopeDebugInfo>, ecmaVm->GetNativeAreaAllocator());
-    return pointer.GetTaggedValue();
+  JSHandle<JSNativePointer> pointer = factory->NewJSNativePointer(
+      scopeDebugInfo, NativeAreaAllocator::FreeObjectFunc<ScopeDebugInfo>,
+      ecmaVm->GetNativeAreaAllocator());
+  return pointer.GetTaggedValue();
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

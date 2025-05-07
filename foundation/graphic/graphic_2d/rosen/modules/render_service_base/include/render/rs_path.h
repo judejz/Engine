@@ -23,7 +23,6 @@
 #include "common/rs_matrix3.h"
 #include "common/rs_rect.h"
 #include "common/rs_vector2.h"
-
 #include "draw/path.h"
 namespace OHOS {
 namespace Rosen {

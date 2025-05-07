@@ -26,7 +26,7 @@ namespace OHOS::ArkWeb {
 class ArkWebSpanstringConvertHtmlCallback : public virtual ArkWebBaseRefCounted {
 public:
     /*--ark web()--*/
-    virtual ArkWebString SpanstringConvertHtml(const ArkWebUint8Vector &content) = 0;
+    virtual ArkWebString SpanstringConvertHtml(const ArkWebUint8Vector& content) = 0;
 };
 
 } // namespace OHOS::ArkWeb

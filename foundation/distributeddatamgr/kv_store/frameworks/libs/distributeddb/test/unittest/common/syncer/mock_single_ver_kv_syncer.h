@@ -15,55 +15,43 @@
 
 #ifndef MOCK_SINGLE_VER_KV_SYNCER_H
 #define MOCK_SINGLE_VER_KV_SYNCER_H
-#include <gmock/gmock.h>
 #include "single_ver_kv_syncer.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockSingleVerKVSyncer : public SingleVerKVSyncer {
 public:
-    void CallRecordTimeChangeOffset(void *changedOffset)
-    {
-        RecordTimeChangeOffset(changedOffset);
-    }
+  void CallRecordTimeChangeOffset(void *changedOffset) {
+    RecordTimeChangeOffset(changedOffset);
+  }
 
-    void CallTriggerAddSubscribeAsync(ISyncInterface *syncInterface)
-    {
-        SingleVerKVSyncer::TriggerAddSubscribeAsync(syncInterface);
-    }
+  void CallTriggerAddSubscribeAsync(ISyncInterface *syncInterface) {
+    SingleVerKVSyncer::TriggerAddSubscribeAsync(syncInterface);
+  }
 
-    void SetSyncEngine(ISyncEngine *engine)
-    {
-        syncEngine_ = engine;
-    }
+  void SetSyncEngine(ISyncEngine *engine) { syncEngine_ = engine; }
 
-    void CallQueryAutoSync(const InternalSyncParma &param)
-    {
-        SingleVerKVSyncer::QueryAutoSync(param);
-    }
+  void CallQueryAutoSync(const InternalSyncParma &param) {
+    SingleVerKVSyncer::QueryAutoSync(param);
+  }
 
-    void Init(ISyncEngine *engine, ISyncInterface *storage, bool init)
-    {
-        syncEngine_ = engine;
-        syncInterface_ = storage;
-        initialized_ = init;
-    }
+  void Init(ISyncEngine *engine, ISyncInterface *storage, bool init) {
+    syncEngine_ = engine;
+    syncInterface_ = storage;
+    initialized_ = init;
+  }
 
-    int CallStatusCheck() const
-    {
-        return SingleVerKVSyncer::StatusCheck();
-    }
+  int CallStatusCheck() const { return SingleVerKVSyncer::StatusCheck(); }
 
-    void SetMetadata(const std::shared_ptr<Metadata> &metadata)
-    {
-        metadata_ = metadata;
-    }
+  void SetMetadata(const std::shared_ptr<Metadata> &metadata) {
+    metadata_ = metadata;
+  }
 
-    void TestSyncerLock()
-    {
-        LOGD("begin get lock");
-        std::lock_guard<std::mutex> autoLock(syncerLock_);
-        LOGD("get lock success");
-    }
+  void TestSyncerLock() {
+    LOGD("begin get lock");
+    std::lock_guard<std::mutex> autoLock(syncerLock_);
+    LOGD("get lock success");
+  }
 };
-}
+} // namespace DistributedDB
 #endif // MOCK_SINGLE_VER_KV_SYNCER_H

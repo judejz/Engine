@@ -14,8 +14,8 @@
  */
 
 #include "heapprofilertakeheapsnapshot_fuzzer.h"
-#include "ecmascript/napi/include/jsnapi.h"
 #include "agent/heapprofiler_impl.h"
+#include "ecmascript/napi/include/jsnapi.h"
 #include "tooling/dispatcher.h"
 
 using namespace panda;
@@ -25,36 +25,34 @@ using namespace panda::ecmascript::tooling;
 #define MAXBYTELEN sizeof(int32_t)
 
 namespace OHOS {
-    void HeapprofilerTakeHeapSnapshotFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        int32_t input = 0;
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        std::string str(data, data + size);
-        auto req = std::make_unique<DispatchRequest>(str);
-        auto heapProfiler = std::make_unique<HeapProfilerImpl>(vm, nullptr);
-        auto dispatcherImpl =
-            std::make_unique<HeapProfilerImpl::DispatcherImpl>(nullptr, std::move(heapProfiler));
-        dispatcherImpl->TakeHeapSnapshot(*req);
-        JSNApi::DestroyJSVM(vm);
-    }
+void HeapprofilerTakeHeapSnapshotFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  int32_t input = 0;
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  std::string str(data, data + size);
+  auto req = std::make_unique<DispatchRequest>(str);
+  auto heapProfiler = std::make_unique<HeapProfilerImpl>(vm, nullptr);
+  auto dispatcherImpl = std::make_unique<HeapProfilerImpl::DispatcherImpl>(
+      nullptr, std::move(heapProfiler));
+  dispatcherImpl->TakeHeapSnapshot(*req);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::HeapprofilerTakeHeapSnapshotFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::HeapprofilerTakeHeapSnapshotFuzzTest(data, size);
+  return 0;
 }

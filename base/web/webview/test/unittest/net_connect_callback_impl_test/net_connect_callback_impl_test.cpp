@@ -15,8 +15,8 @@
 
 #include <gtest/gtest.h>
 
-#include "core_service_client.h"
 #include "cellular_data_client.h"
+#include "core_service_client.h"
 
 #define private public
 #include "net_connect_callback_impl.h"
@@ -37,7 +37,7 @@ int32_t CellularDataClient::GetDefaultCellularDataSlotId()
 {
     return g_slotId;
 }
-}
+} // namespace Telephony
 namespace NWeb {
 using namespace OHOS::NetManagerStandard;
 class NetConnectCallbackImplTest : public testing::Test {
@@ -48,17 +48,13 @@ public:
     void TearDown();
 };
 
-void NetConnectCallbackImplTest::SetUpTestCase(void)
-{}
+void NetConnectCallbackImplTest::SetUpTestCase(void) {}
 
-void NetConnectCallbackImplTest::TearDownTestCase(void)
-{}
+void NetConnectCallbackImplTest::TearDownTestCase(void) {}
 
-void NetConnectCallbackImplTest::SetUp(void)
-{}
+void NetConnectCallbackImplTest::SetUp(void) {}
 
-void NetConnectCallbackImplTest::TearDown(void)
-{}
+void NetConnectCallbackImplTest::TearDown(void) {}
 
 class NetConnCallbackTest : public NetConnCallback {
 public:
@@ -68,8 +64,8 @@ public:
     {
         return 0;
     }
-    int32_t NetCapabilitiesChange(const NetConnectType &netConnectType,
-        const NetConnectSubtype &netConnectSubtype) override
+    int32_t NetCapabilitiesChange(
+        const NetConnectType& netConnectType, const NetConnectSubtype& netConnectSubtype) override
     {
         return 0;
     }
@@ -81,13 +77,11 @@ public:
     {
         return 0;
     }
-    int32_t OnNetCapabilitiesChanged(
-        const std::shared_ptr<NetCapabilitiesAdapter> capabilities) override
+    int32_t OnNetCapabilitiesChanged(const std::shared_ptr<NetCapabilitiesAdapter> capabilities) override
     {
         return 0;
     }
-    int32_t OnNetConnectionPropertiesChanged(
-        const std::shared_ptr<NetConnectionPropertiesAdapter> properties) override
+    int32_t OnNetConnectionPropertiesChanged(const std::shared_ptr<NetConnectionPropertiesAdapter> properties) override
     {
         return 0;
     }
@@ -150,5 +144,5 @@ HWTEST_F(NetConnectCallbackImplTest, NetConnectCallbackImplTest_002, TestSize.Le
     netAllCap->bearerTypes_.insert(NetBearType::BEARER_WIFI);
     EXPECT_EQ(netConnectCallbackImpl->NetCapabilitiesChange(netHandle, netAllCap), 0);
 }
-}
-}
+} // namespace NWeb
+} // namespace OHOS

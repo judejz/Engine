@@ -25,11 +25,11 @@ namespace HttpClient {
 
 class HttpTime {
 public:
-    static std::string GetNowTimeGMT();
+  static std::string GetNowTimeGMT();
 
-    static time_t GetNowTimeSeconds();
+  static time_t GetNowTimeSeconds();
 
-    static time_t StrTimeToTimestamp(const std::string &time_str);
+  static time_t StrTimeToTimestamp(const std::string &time_str);
 };
 } // namespace HttpClient
 } // namespace NetStack

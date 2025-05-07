@@ -15,63 +15,60 @@
 
 #include "event_queue.h"
 
-
-#include <gtest/gtest.h>
 #include <dlfcn.h>
+#include <gtest/gtest.h>
 #include <string>
 #include <unistd.h>
-
 
 using namespace testing::ext;
 using namespace OHOS;
 using namespace OHOS::AppExecFwk;
 
 typedef void (*Ffrt)();
-typedef bool (*FfrtPostTask)(void* handler, const std::function<void()>& callback,
-    const std::string &name, int64_t delayTime, EventQueue::Priority priority);
-typedef bool (*FfrtSyncPostTask)(void* handler, const std::function<void()>& callback,
-    const std::string &name, EventQueue::Priority priority);
-typedef bool (*RemoveTaskForFFRT)(void* handler, const std::string &name);
-typedef bool (*RemoveAllTaskForFFRT)(void* handler);
+typedef bool (*FfrtPostTask)(void *handler,
+                             const std::function<void()> &callback,
+                             const std::string &name, int64_t delayTime,
+                             EventQueue::Priority priority);
+typedef bool (*FfrtSyncPostTask)(void *handler,
+                                 const std::function<void()> &callback,
+                                 const std::string &name,
+                                 EventQueue::Priority priority);
+typedef bool (*RemoveTaskForFFRT)(void *handler, const std::string &name);
+typedef bool (*RemoveAllTaskForFFRT)(void *handler);
 
 class LibEventHandlerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void LibEventHandlerTest::SetUpTestCase(void)
-{}
+void LibEventHandlerTest::SetUpTestCase(void) {}
 
-void LibEventHandlerTest::TearDownTestCase(void)
-{}
+void LibEventHandlerTest::TearDownTestCase(void) {}
 
-void LibEventHandlerTest::SetUp(void)
-{}
+void LibEventHandlerTest::SetUp(void) {}
 
-void LibEventHandlerTest::TearDown(void)
-{}
+void LibEventHandlerTest::TearDown(void) {}
 
-void* GetTemp(char* func, void* handle)
-{
-    if (!handle) {
-        return nullptr;
-    }
-    void* temp = dlsym(handle, func);
-    return temp;
+void *GetTemp(char *func, void *handle) {
+  if (!handle) {
+    return nullptr;
+  }
+  void *temp = dlsym(handle, func);
+  return temp;
 }
 
-void ExecFfrtNoParam(char* func)
-{
-    void* handle = dlopen("/system/lib64/chipset-pub-sdk/libeventhandler.z.so", RTLD_LAZY);
-    void* temp = GetTemp(func, handle);
-    if (temp) {
-        Ffrt ffrt = reinterpret_cast<Ffrt>(temp);
-        (*ffrt)();
-    }
-    dlclose(handle);
+void ExecFfrtNoParam(char *func) {
+  void *handle =
+      dlopen("/system/lib64/chipset-pub-sdk/libeventhandler.z.so", RTLD_LAZY);
+  void *temp = GetTemp(func, handle);
+  if (temp) {
+    Ffrt ffrt = reinterpret_cast<Ffrt>(temp);
+    (*ffrt)();
+  }
+  dlclose(handle);
 }
 
 /*
@@ -79,10 +76,9 @@ void ExecFfrtNoParam(char* func)
  * @tc.desc: Invoke TraceInfo interface verify whether it is normal
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerTest, Ffrt001, TestSize.Level1)
-{
-    string str = "GetMainEventHandlerForFFRT";
-    ExecFfrtNoParam(str.data());
+HWTEST_F(LibEventHandlerTest, Ffrt001, TestSize.Level1) {
+  string str = "GetMainEventHandlerForFFRT";
+  ExecFfrtNoParam(str.data());
 }
 
 /*
@@ -90,10 +86,9 @@ HWTEST_F(LibEventHandlerTest, Ffrt001, TestSize.Level1)
  * @tc.desc: Invoke TraceInfo interface verify whether it is normal
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerTest, Ffrt002, TestSize.Level1)
-{
-    string str = "GetCurrentEventHandlerForFFRT";
-    ExecFfrtNoParam(str.data());
+HWTEST_F(LibEventHandlerTest, Ffrt002, TestSize.Level1) {
+  string str = "GetCurrentEventHandlerForFFRT";
+  ExecFfrtNoParam(str.data());
 }
 
 /*
@@ -101,19 +96,17 @@ HWTEST_F(LibEventHandlerTest, Ffrt002, TestSize.Level1)
  * @tc.desc: Invoke TraceInfo interface verify whether it is normal
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerTest, Ffrt003, TestSize.Level1)
-{
-    string str = "PostTaskByFFRT";
-    void* handle = dlopen("/system/lib64/chipset-pub-sdk/libeventhandler.z.so", RTLD_LAZY);
-    void* temp = GetTemp(str.data(), handle);
-    if (temp) {
-        auto task = [this]() {
-            return;
-        };
-        FfrtPostTask ffrt = reinterpret_cast<FfrtPostTask>(temp);
-        bool result = (*ffrt)(nullptr, task, "x", 10, EventQueue::Priority::LOW);
-        EXPECT_EQ(false, result);
-    }
+HWTEST_F(LibEventHandlerTest, Ffrt003, TestSize.Level1) {
+  string str = "PostTaskByFFRT";
+  void *handle =
+      dlopen("/system/lib64/chipset-pub-sdk/libeventhandler.z.so", RTLD_LAZY);
+  void *temp = GetTemp(str.data(), handle);
+  if (temp) {
+    auto task = [this]() { return; };
+    FfrtPostTask ffrt = reinterpret_cast<FfrtPostTask>(temp);
+    bool result = (*ffrt)(nullptr, task, "x", 10, EventQueue::Priority::LOW);
+    EXPECT_EQ(false, result);
+  }
 }
 
 /*
@@ -121,19 +114,17 @@ HWTEST_F(LibEventHandlerTest, Ffrt003, TestSize.Level1)
  * @tc.desc: Invoke TraceInfo interface verify whether it is normal
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerTest, Ffrt004, TestSize.Level1)
-{
-    string str = "PostTaskByFFRT";
-    void* handle = dlopen("/system/lib64/chipset-pub-sdk/libeventhandler.z.so", RTLD_LAZY);
-    void* temp = GetTemp(str.data(), handle);
-    if (temp) {
-        auto task = [this]() {
-            return;
-        };
-        FfrtPostTask ffrt = reinterpret_cast<FfrtPostTask>(temp);
-        bool result = (*ffrt)(nullptr, task, "x", 10, EventQueue::Priority::LOW);
-        EXPECT_EQ(false, result);
-    }
+HWTEST_F(LibEventHandlerTest, Ffrt004, TestSize.Level1) {
+  string str = "PostTaskByFFRT";
+  void *handle =
+      dlopen("/system/lib64/chipset-pub-sdk/libeventhandler.z.so", RTLD_LAZY);
+  void *temp = GetTemp(str.data(), handle);
+  if (temp) {
+    auto task = [this]() { return; };
+    FfrtPostTask ffrt = reinterpret_cast<FfrtPostTask>(temp);
+    bool result = (*ffrt)(nullptr, task, "x", 10, EventQueue::Priority::LOW);
+    EXPECT_EQ(false, result);
+  }
 }
 
 /*
@@ -141,15 +132,15 @@ HWTEST_F(LibEventHandlerTest, Ffrt004, TestSize.Level1)
  * @tc.desc: Invoke TraceInfo interface verify whether it is normal
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerTest, Ffrt005, TestSize.Level1)
-{
-    string str = "RemoveTaskForFFRT";
-    void* handle = dlopen("/system/lib64/chipset-pub-sdk/libeventhandler.z.so", RTLD_LAZY);
-    void* temp = GetTemp(str.data(), handle);
-    if (temp) {
-        RemoveTaskForFFRT ffrt = reinterpret_cast<RemoveTaskForFFRT>(temp);
-        (*ffrt)(nullptr, "x");
-    }
+HWTEST_F(LibEventHandlerTest, Ffrt005, TestSize.Level1) {
+  string str = "RemoveTaskForFFRT";
+  void *handle =
+      dlopen("/system/lib64/chipset-pub-sdk/libeventhandler.z.so", RTLD_LAZY);
+  void *temp = GetTemp(str.data(), handle);
+  if (temp) {
+    RemoveTaskForFFRT ffrt = reinterpret_cast<RemoveTaskForFFRT>(temp);
+    (*ffrt)(nullptr, "x");
+  }
 }
 
 /*
@@ -157,13 +148,13 @@ HWTEST_F(LibEventHandlerTest, Ffrt005, TestSize.Level1)
  * @tc.desc: Invoke TraceInfo interface verify whether it is normal
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerTest, Ffrt006, TestSize.Level1)
-{
-    string str = "RemoveTaskForFFRT";
-    void* handle = dlopen("/system/lib64/chipset-pub-sdk/libeventhandler.z.so", RTLD_LAZY);
-    void* temp = GetTemp(str.data(), handle);
-    if (temp) {
-        RemoveAllTaskForFFRT ffrt = reinterpret_cast<RemoveAllTaskForFFRT>(temp);
-        (*ffrt)(nullptr);
-    }
+HWTEST_F(LibEventHandlerTest, Ffrt006, TestSize.Level1) {
+  string str = "RemoveTaskForFFRT";
+  void *handle =
+      dlopen("/system/lib64/chipset-pub-sdk/libeventhandler.z.so", RTLD_LAZY);
+  void *temp = GetTemp(str.data(), handle);
+  if (temp) {
+    RemoveAllTaskForFFRT ffrt = reinterpret_cast<RemoveAllTaskForFFRT>(temp);
+    (*ffrt)(nullptr);
+  }
 }

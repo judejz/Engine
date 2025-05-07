@@ -23,62 +23,52 @@
 #define LOG_TAG "ExtWStream"
 
 namespace {
-    constexpr static size_t SIZE_ZERO = 0;
+constexpr static size_t SIZE_ZERO = 0;
 }
 namespace OHOS {
 namespace ImagePlugin {
 
-ExtWStream::ExtWStream(OutputDataStream *stream) : stream_(stream)
-{
-}
+ExtWStream::ExtWStream(OutputDataStream *stream) : stream_(stream) {}
 
-bool ExtWStream::write(const void* buffer, size_t size) __attribute__((no_sanitize("cfi")))
-{
-    if (stream_ == nullptr) {
-        IMAGE_LOGE("ExtWStream::write stream is nullptr");
-        return false;
-    }
-    return stream_->Write(static_cast<const uint8_t*>(buffer), size);
-}
-
-void ExtWStream::flush()
-{
-    if (stream_ == nullptr) {
-        IMAGE_LOGE("ExtWStream::flush stream is nullptr");
-        return;
-    }
-    stream_->Flush();
-}
-
-size_t ExtWStream::bytesWritten() const
-{
-    if (stream_ == nullptr) {
-        IMAGE_LOGE("ExtWStream::bytesWritten stream is nullptr");
-        return SIZE_ZERO;
-    }
-    size_t written = SIZE_ZERO;
-    stream_->GetCurrentSize(written);
-    return written;
-}
-
-bool MetadataWStream::write(const void *buffer, size_t size)
-{
-    OHOS::Media::byte* bytePtr = reinterpret_cast<OHOS::Media::byte*>(const_cast<void*>(buffer));
-    if (stream_->Write(bytePtr, size) !=0) {
-        return true;
-    }
+bool ExtWStream::write(const void *buffer, size_t size)
+    __attribute__((no_sanitize("cfi"))) {
+  if (stream_ == nullptr) {
+    IMAGE_LOGE("ExtWStream::write stream is nullptr");
     return false;
+  }
+  return stream_->Write(static_cast<const uint8_t *>(buffer), size);
 }
 
-size_t MetadataWStream::bytesWritten() const
-{
-    return stream_->GetSize();
+void ExtWStream::flush() {
+  if (stream_ == nullptr) {
+    IMAGE_LOGE("ExtWStream::flush stream is nullptr");
+    return;
+  }
+  stream_->Flush();
 }
 
-uint8_t* MetadataWStream::GetAddr()
-{
-    return stream_->GetAddr();
+size_t ExtWStream::bytesWritten() const {
+  if (stream_ == nullptr) {
+    IMAGE_LOGE("ExtWStream::bytesWritten stream is nullptr");
+    return SIZE_ZERO;
+  }
+  size_t written = SIZE_ZERO;
+  stream_->GetCurrentSize(written);
+  return written;
 }
+
+bool MetadataWStream::write(const void *buffer, size_t size) {
+  OHOS::Media::byte *bytePtr =
+      reinterpret_cast<OHOS::Media::byte *>(const_cast<void *>(buffer));
+  if (stream_->Write(bytePtr, size) != 0) {
+    return true;
+  }
+  return false;
+}
+
+size_t MetadataWStream::bytesWritten() const { return stream_->GetSize(); }
+
+uint8_t *MetadataWStream::GetAddr() { return stream_->GetAddr(); }
 
 } // namespace ImagePlugin
 } // namespace OHOS

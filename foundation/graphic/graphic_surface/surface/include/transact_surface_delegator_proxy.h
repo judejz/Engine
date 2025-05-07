@@ -19,13 +19,14 @@
 #include <iremote_proxy.h>
 
 namespace OHOS {
-class TransactSurfaceDelegatorProxy : public IRemoteProxy<ITransactSurfaceDelegator> {
+class TransactSurfaceDelegatorProxy
+    : public IRemoteProxy<ITransactSurfaceDelegator> {
 public:
-    explicit TransactSurfaceDelegatorProxy(const sptr<IRemoteObject> &impl);
-    virtual ~TransactSurfaceDelegatorProxy() noexcept = default;
+  explicit TransactSurfaceDelegatorProxy(const sptr<IRemoteObject> &impl);
+  virtual ~TransactSurfaceDelegatorProxy() noexcept = default;
 
 private:
-    static inline BrokerDelegator<TransactSurfaceDelegatorProxy> delegator_;
+  static inline BrokerDelegator<TransactSurfaceDelegatorProxy> delegator_;
 };
 } // namespace OHOS
 #endif // TRANSACT_SURFACE_DELEGATOR_PROXY_H

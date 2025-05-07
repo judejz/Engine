@@ -26,9 +26,9 @@
 #include "ecmascript/js_hclass.h"
 #include "ecmascript/log.h"
 #include "ecmascript/log_wrapper.h"
+#include "ecmascript/on_heap.h"
 #include "ecmascript/pgo_profiler/pgo_context.h"
 #include "ecmascript/pgo_profiler/pgo_utils.h"
-#include "ecmascript/on_heap.h"
 #include "libpandabase/utils/bit_field.h"
 #include "macros.h"
 
@@ -40,581 +40,446 @@ using ApEntityId = pgo::ApEntityId;
 
 class ProfileType {
 public:
-    enum class Kind : uint8_t {
-        ClassId,
-        ObjectLiteralId,
-        ArrayLiteralId,
-        BuiltinsId,
-        LegacyKind = BuiltinsId,
-        MethodId,           // method offset of js function
-        BuiltinFunctionId,  // function index of registered function
-        RecordClassId,
-        PrototypeId,
-        ConstructorId,
-        MegaStateKinds,
-        TotalKinds,
-        UnknowId,
-        GlobalsId,
-        JITClassId,
-        TransitionClassId,      // function class id after set prototype
-        TransitionPrototypeId   // function prototype id after set prototype
-    };
+  enum class Kind : uint8_t {
+    ClassId,
+    ObjectLiteralId,
+    ArrayLiteralId,
+    BuiltinsId,
+    LegacyKind = BuiltinsId,
+    MethodId,          // method offset of js function
+    BuiltinFunctionId, // function index of registered function
+    RecordClassId,
+    PrototypeId,
+    ConstructorId,
+    MegaStateKinds,
+    TotalKinds,
+    UnknowId,
+    GlobalsId,
+    JITClassId,
+    TransitionClassId,    // function class id after set prototype
+    TransitionPrototypeId // function prototype id after set prototype
+  };
 
-    static constexpr uint32_t RECORD_ID_FOR_BUNDLE = 1;
+  static constexpr uint32_t RECORD_ID_FOR_BUNDLE = 1;
 
-    static PUBLIC_API const ProfileType PROFILE_TYPE_NONE;
+  static PUBLIC_API const ProfileType PROFILE_TYPE_NONE;
 
-    static constexpr uint32_t ID_BITFIELD_NUM = 32;  // 0-31
-    static constexpr uint32_t ABC_ID_BITFIELD_NUM = 10; // 32-41
-    static constexpr uint32_t KIND_BITFIELD_NUM = 8;  // 42 - 49
-    using IdBits = BitField<uint32_t, 0, ID_BITFIELD_NUM>;
-    using AbcIdBits = IdBits::NextField<uint32_t, ABC_ID_BITFIELD_NUM>;
-    using KindBits = AbcIdBits::NextField<Kind, KIND_BITFIELD_NUM>;
-    using IsRootBits = KindBits::NextFlag;  // 50
-    using EverOutOfBoundsBits = IsRootBits::NextFlag; // 51
+  static constexpr uint32_t ID_BITFIELD_NUM = 32;     // 0-31
+  static constexpr uint32_t ABC_ID_BITFIELD_NUM = 10; // 32-41
+  static constexpr uint32_t KIND_BITFIELD_NUM = 8;    // 42 - 49
+  using IdBits = BitField<uint32_t, 0, ID_BITFIELD_NUM>;
+  using AbcIdBits = IdBits::NextField<uint32_t, ABC_ID_BITFIELD_NUM>;
+  using KindBits = AbcIdBits::NextField<Kind, KIND_BITFIELD_NUM>;
+  using IsRootBits = KindBits::NextFlag;            // 50
+  using EverOutOfBoundsBits = IsRootBits::NextFlag; // 51
 
-    class BuiltinsId {
-    public:
-        static constexpr uint32_t BUILTINS_ID_NUM = 16;
-        using BuiltinsIdBits = BitField<JSType, 0, BUILTINS_ID_NUM>;
+  class BuiltinsId {
+  public:
+    static constexpr uint32_t BUILTINS_ID_NUM = 16;
+    using BuiltinsIdBits = BitField<JSType, 0, BUILTINS_ID_NUM>;
 
-        explicit BuiltinsId() = default;
-        explicit BuiltinsId(uint32_t id) : id_(id) {}
+    explicit BuiltinsId() = default;
+    explicit BuiltinsId(uint32_t id) : id_(id) {}
 
-        uint32_t GetId() const
-        {
-            return id_;
-        }
+    uint32_t GetId() const { return id_; }
 
-        BuiltinsId SetBuiltinsId(JSType type)
-        {
-            id_ = BuiltinsIdBits::Update(id_, type);
-            return *this;
-        }
-
-        JSType GetBuiltinsId() const
-        {
-            return BuiltinsIdBits::Decode(id_);
-        }
-
-    protected:
-        uint32_t id_ { 0 };
-    };
-
-    class BuiltinsArrayId : public BuiltinsId {
-    public:
-        // BuilitinsArray second bit field
-        static constexpr uint32_t OLD_ELEMENTS_KIND_BITFIELD_NUM = 5;
-        static constexpr uint32_t NEW_ELEMENTS_KIND_BITFIELD_NUM = 5;
-        using OldElementsKindBits = BuiltinsIdBits::NextField<ElementsKind, OLD_ELEMENTS_KIND_BITFIELD_NUM>;
-        using NewElementsKindBits = OldElementsKindBits::NextField<ElementsKind, NEW_ELEMENTS_KIND_BITFIELD_NUM>;
-
-        explicit BuiltinsArrayId() = default;
-        explicit BuiltinsArrayId(uint32_t id) : BuiltinsId(id) {}
-
-        BuiltinsArrayId UpdateElementsKind(ElementsKind kind)
-        {
-            id_ = OldElementsKindBits::Update(id_, kind);
-            return *this;
-        }
-
-        ElementsKind GetElementsKind() const
-        {
-            return OldElementsKindBits::Decode(id_);
-        }
-
-        BuiltinsArrayId UpdateTransitionElementsKind(ElementsKind kind)
-        {
-            id_ = NewElementsKindBits::Update(id_, kind);
-            return *this;
-        }
-
-        ElementsKind GetTransitionElementsKind() const
-        {
-            return NewElementsKindBits::Decode(id_);
-        }
-    };
-
-    class BuiltinsTypedArrayId : public BuiltinsId {
-    public:
-        // BuilitinsTypedArray second bit field
-        static constexpr uint8_t ON_HEAP_MODE_BITFIELD_NUM = 2;
-        using OnHeapModeBits = BuiltinsArrayId::NewElementsKindBits::NextField<OnHeapMode, ON_HEAP_MODE_BITFIELD_NUM>;
-
-        explicit BuiltinsTypedArrayId() = default;
-        explicit BuiltinsTypedArrayId(uint32_t id) : BuiltinsId(id) {}
-
-        BuiltinsTypedArrayId UpdateOnHeapMode(OnHeapMode onHeapMode)
-        {
-            id_ = OnHeapModeBits::Update(id_, onHeapMode);
-            return *this;
-        }
-
-        OnHeapMode GetOnHeapMode() const
-        {
-            return OnHeapModeBits::Decode(id_);
-        }
-    };
-
-    static_assert(KindBits::IsValid(Kind::TotalKinds));
-
-    ProfileType() = default;
-    explicit ProfileType(uint64_t rawType) : type_(rawType) {};
-    ProfileType(PGOContext &context, ProfileTypeRef typeRef, bool *isValid = nullptr);
-    ProfileType(ApEntityId abcId, uint32_t type, Kind kind = Kind::ClassId, bool root = false,
-                bool everOutOfBounds = false)
-    {
-        if (UNLIKELY(!IdBits::IsValid(type))) {
-            type_ = 0;
-        } else {
-            UpdateAbcId(abcId);
-            UpdateId(type);
-            UpdateKind(kind);
-            UpdateIsRootFlag(root);
-            UpdateEverOutOfBounds(everOutOfBounds);
-        }
+    BuiltinsId SetBuiltinsId(JSType type) {
+      id_ = BuiltinsIdBits::Update(id_, type);
+      return *this;
     }
 
-    static ProfileType CreateMegaType()
-    {
-        ProfileType type;
-        type.UpdateKind(Kind::MegaStateKinds);
-        return type;
+    JSType GetBuiltinsId() const { return BuiltinsIdBits::Decode(id_); }
+
+  protected:
+    uint32_t id_{0};
+  };
+
+  class BuiltinsArrayId : public BuiltinsId {
+  public:
+    // BuilitinsArray second bit field
+    static constexpr uint32_t OLD_ELEMENTS_KIND_BITFIELD_NUM = 5;
+    static constexpr uint32_t NEW_ELEMENTS_KIND_BITFIELD_NUM = 5;
+    using OldElementsKindBits =
+        BuiltinsIdBits::NextField<ElementsKind, OLD_ELEMENTS_KIND_BITFIELD_NUM>;
+    using NewElementsKindBits =
+        OldElementsKindBits::NextField<ElementsKind,
+                                       NEW_ELEMENTS_KIND_BITFIELD_NUM>;
+
+    explicit BuiltinsArrayId() = default;
+    explicit BuiltinsArrayId(uint32_t id) : BuiltinsId(id) {}
+
+    BuiltinsArrayId UpdateElementsKind(ElementsKind kind) {
+      id_ = OldElementsKindBits::Update(id_, kind);
+      return *this;
     }
 
-    static ProfileType CreateJITType()
-    {
-        ProfileType type;
-        type.UpdateKind(Kind::JITClassId);
-        return type;
+    ElementsKind GetElementsKind() const {
+      return OldElementsKindBits::Decode(id_);
     }
 
-    static ProfileType CreateBuiltinsArray(ApEntityId abcId, JSType type, ElementsKind kind,
-                                           ElementsKind transitionKind, bool everOutOfBounds)
-    {
-        auto id = BuiltinsArrayId().UpdateElementsKind(kind).UpdateTransitionElementsKind(transitionKind)
-                  .SetBuiltinsId(type).GetId();
-        return ProfileType(abcId, id, Kind::BuiltinsId, false, everOutOfBounds);
+    BuiltinsArrayId UpdateTransitionElementsKind(ElementsKind kind) {
+      id_ = NewElementsKindBits::Update(id_, kind);
+      return *this;
     }
 
-    static ProfileType CreateBuiltinsTypedArray(ApEntityId abcId, JSType type, OnHeapMode onHeap,
-                                                bool everOutOfBounds)
-    {
-        auto id = BuiltinsTypedArrayId().UpdateOnHeapMode(onHeap).SetBuiltinsId(type).GetId();
-        return ProfileType(abcId, id, Kind::BuiltinsId, false, everOutOfBounds);
+    ElementsKind GetTransitionElementsKind() const {
+      return NewElementsKindBits::Decode(id_);
+    }
+  };
+
+  class BuiltinsTypedArrayId : public BuiltinsId {
+  public:
+    // BuilitinsTypedArray second bit field
+    static constexpr uint8_t ON_HEAP_MODE_BITFIELD_NUM = 2;
+    using OnHeapModeBits = BuiltinsArrayId::NewElementsKindBits::NextField<
+        OnHeapMode, ON_HEAP_MODE_BITFIELD_NUM>;
+
+    explicit BuiltinsTypedArrayId() = default;
+    explicit BuiltinsTypedArrayId(uint32_t id) : BuiltinsId(id) {}
+
+    BuiltinsTypedArrayId UpdateOnHeapMode(OnHeapMode onHeapMode) {
+      id_ = OnHeapModeBits::Update(id_, onHeapMode);
+      return *this;
     }
 
-    static ProfileType CreateBuiltins(ApEntityId abcId, JSType type)
-    {
-        auto id = BuiltinsId().SetBuiltinsId(type).GetId();
-        return ProfileType(abcId, id, Kind::BuiltinsId);
-    }
+    OnHeapMode GetOnHeapMode() const { return OnHeapModeBits::Decode(id_); }
+  };
 
-    static ProfileType CreateGlobals(ApEntityId abcId, GlobalIndex globalsId)
-    {
-        auto id = globalsId.GetGlobalIndex();
-        return ProfileType(abcId, id, Kind::GlobalsId);
-    }
+  static_assert(KindBits::IsValid(Kind::TotalKinds));
 
-    ProfileType &Remap(const PGOContext &context);
-
-    bool IsNone() const
-    {
-        return type_ == PROFILE_TYPE_NONE.type_;
+  ProfileType() = default;
+  explicit ProfileType(uint64_t rawType) : type_(rawType){};
+  ProfileType(PGOContext &context, ProfileTypeRef typeRef,
+              bool *isValid = nullptr);
+  ProfileType(ApEntityId abcId, uint32_t type, Kind kind = Kind::ClassId,
+              bool root = false, bool everOutOfBounds = false) {
+    if (UNLIKELY(!IdBits::IsValid(type))) {
+      type_ = 0;
+    } else {
+      UpdateAbcId(abcId);
+      UpdateId(type);
+      UpdateKind(kind);
+      UpdateIsRootFlag(root);
+      UpdateEverOutOfBounds(everOutOfBounds);
     }
+  }
 
-    uint64_t GetRaw() const
-    {
-        return type_;
-    }
+  static ProfileType CreateMegaType() {
+    ProfileType type;
+    type.UpdateKind(Kind::MegaStateKinds);
+    return type;
+  }
 
-    bool IsRootType() const
-    {
-        return IsRootBits::Decode(type_);
-    }
+  static ProfileType CreateJITType() {
+    ProfileType type;
+    type.UpdateKind(Kind::JITClassId);
+    return type;
+  }
 
-    bool IsEverOutOfBounds() const
-    {
-        return EverOutOfBoundsBits::Decode(type_);
-    }
+  static ProfileType CreateBuiltinsArray(ApEntityId abcId, JSType type,
+                                         ElementsKind kind,
+                                         ElementsKind transitionKind,
+                                         bool everOutOfBounds) {
+    auto id = BuiltinsArrayId()
+                  .UpdateElementsKind(kind)
+                  .UpdateTransitionElementsKind(transitionKind)
+                  .SetBuiltinsId(type)
+                  .GetId();
+    return ProfileType(abcId, id, Kind::BuiltinsId, false, everOutOfBounds);
+  }
 
-    bool IsGlobalsType() const
-    {
-        return GetKind() == Kind::GlobalsId;
-    }
+  static ProfileType CreateBuiltinsTypedArray(ApEntityId abcId, JSType type,
+                                              OnHeapMode onHeap,
+                                              bool everOutOfBounds) {
+    auto id = BuiltinsTypedArrayId()
+                  .UpdateOnHeapMode(onHeap)
+                  .SetBuiltinsId(type)
+                  .GetId();
+    return ProfileType(abcId, id, Kind::BuiltinsId, false, everOutOfBounds);
+  }
 
-    bool IsBuiltinsType() const
-    {
-        return GetKind() == Kind::BuiltinsId;
-    }
+  static ProfileType CreateBuiltins(ApEntityId abcId, JSType type) {
+    auto id = BuiltinsId().SetBuiltinsId(type).GetId();
+    return ProfileType(abcId, id, Kind::BuiltinsId);
+  }
 
-    bool IsClassType() const
-    {
-        return GetKind() == Kind::ClassId;
-    }
+  static ProfileType CreateGlobals(ApEntityId abcId, GlobalIndex globalsId) {
+    auto id = globalsId.GetGlobalIndex();
+    return ProfileType(abcId, id, Kind::GlobalsId);
+  }
 
-    bool IsJITClassType() const
-    {
-        return GetKind() == Kind::JITClassId;
-    }
+  ProfileType &Remap(const PGOContext &context);
 
-    bool IsMethodId() const
-    {
-        return GetKind() == Kind::MethodId;
-    }
+  bool IsNone() const { return type_ == PROFILE_TYPE_NONE.type_; }
 
-    bool IsBuiltinFunctionId() const
-    {
-        return GetKind() == Kind::BuiltinFunctionId;
-    }
+  uint64_t GetRaw() const { return type_; }
 
-    bool IsArrayLiteralType() const
-    {
-        return GetKind() == Kind::ArrayLiteralId;
-    }
+  bool IsRootType() const { return IsRootBits::Decode(type_); }
 
-    bool IsObjectLiteralType() const
-    {
-        return GetKind() == Kind::ObjectLiteralId;
-    }
+  bool IsEverOutOfBounds() const { return EverOutOfBoundsBits::Decode(type_); }
 
-    bool IsConstructor() const
-    {
-        return GetKind() == Kind::ConstructorId;
-    }
+  bool IsGlobalsType() const { return GetKind() == Kind::GlobalsId; }
 
-    bool IsPrototype() const
-    {
-        return GetKind() == Kind::PrototypeId;
-    }
+  bool IsBuiltinsType() const { return GetKind() == Kind::BuiltinsId; }
 
-    bool IsTransitionClassType() const
-    {
-        return GetKind() == Kind::TransitionClassId;
-    }
+  bool IsClassType() const { return GetKind() == Kind::ClassId; }
 
-    bool IsTransitionPrototype() const
-    {
-        return GetKind() == Kind::TransitionPrototypeId;
-    }
+  bool IsJITClassType() const { return GetKind() == Kind::JITClassId; }
 
-    bool IsTransitionType() const
-    {
-        return IsTransitionClassType() || IsTransitionPrototype();
-    }
+  bool IsMethodId() const { return GetKind() == Kind::MethodId; }
 
-    bool IsMegaStateType() const
-    {
-        return GetKind() == Kind::MegaStateKinds;
-    }
+  bool IsBuiltinFunctionId() const {
+    return GetKind() == Kind::BuiltinFunctionId;
+  }
 
-    bool IsGeneralizedClassType() const
-    {
-        return IsClassType() || IsTransitionClassType();
-    }
+  bool IsArrayLiteralType() const { return GetKind() == Kind::ArrayLiteralId; }
 
-    bool IsGeneralizedPrototype() const
-    {
-        return IsPrototype() || IsTransitionPrototype();
-    }
+  bool IsObjectLiteralType() const {
+    return GetKind() == Kind::ObjectLiteralId;
+  }
 
-    uint32_t GetId() const
-    {
-        return IdBits::Decode(type_);
-    }
+  bool IsConstructor() const { return GetKind() == Kind::ConstructorId; }
 
-    Kind GetKind() const
-    {
-        return KindBits::Decode(type_);
-    }
+  bool IsPrototype() const { return GetKind() == Kind::PrototypeId; }
 
-    ApEntityId GetAbcId() const
-    {
-        return AbcIdBits::Decode(type_);
-    }
+  bool IsTransitionClassType() const {
+    return GetKind() == Kind::TransitionClassId;
+  }
 
-    void UpdateAbcId(ApEntityId abcId)
-    {
-        type_ = AbcIdBits::Update(type_, abcId);
-    }
+  bool IsTransitionPrototype() const {
+    return GetKind() == Kind::TransitionPrototypeId;
+  }
 
-    bool operator<(const ProfileType &right) const
-    {
-        return type_ < right.type_;
-    }
+  bool IsTransitionType() const {
+    return IsTransitionClassType() || IsTransitionPrototype();
+  }
 
-    bool operator!=(const ProfileType &right) const
-    {
-        return type_ != right.type_;
-    }
+  bool IsMegaStateType() const { return GetKind() == Kind::MegaStateKinds; }
 
-    bool operator==(const ProfileType &right) const
-    {
-        return type_ == right.type_;
-    }
+  bool IsGeneralizedClassType() const {
+    return IsClassType() || IsTransitionClassType();
+  }
 
-    std::string GetTypeString() const
-    {
-        std::stringstream stream;
-        stream << "Type: " << "(isRoot: " << IsRootType() <<
-                ", ever out of bounds: " << IsEverOutOfBounds() <<
-                ", kind: " << std::showbase << std::dec << static_cast<uint32_t>(GetKind()) <<
-                ", abcId: " << GetAbcId() << ", id: " << GetId() << ")";
-        return stream.str();
-    }
+  bool IsGeneralizedPrototype() const {
+    return IsPrototype() || IsTransitionPrototype();
+  }
 
-    friend std::ostream& operator<<(std::ostream& os, const ProfileType& type)
-    {
-        os << type.GetTypeString();
-        return os;
-    }
+  uint32_t GetId() const { return IdBits::Decode(type_); }
 
-    void UpdateId(uint32_t id)
-    {
-        type_ = IdBits::Update(type_, id);
-    }
+  Kind GetKind() const { return KindBits::Decode(type_); }
 
-    void UpdateKind(Kind kind)
-    {
-        type_ = KindBits::Update(type_, kind);
-    }
+  ApEntityId GetAbcId() const { return AbcIdBits::Decode(type_); }
 
-    void UpdateIsRootFlag(bool root)
-    {
-        type_ = IsRootBits::Update(type_, root);
-    }
+  void UpdateAbcId(ApEntityId abcId) {
+    type_ = AbcIdBits::Update(type_, abcId);
+  }
 
-    void UpdateEverOutOfBounds(bool val)
-    {
-        type_ = EverOutOfBoundsBits::Update(type_, val);
-    }
+  bool operator<(const ProfileType &right) const { return type_ < right.type_; }
 
-    bool IsValidCallMethodId() const
-    {
-        return GetCallMethodId() > 0;
-    }
+  bool operator!=(const ProfileType &right) const {
+    return type_ != right.type_;
+  }
 
-    bool IsValidClassConstructorMethodId() const
-    {
-        return GetClassConstructorMethodId() > 0;
-    }
+  bool operator==(const ProfileType &right) const {
+    return type_ == right.type_;
+  }
 
-    uint32_t GetCallMethodId() const
-    {
-        ASSERT(IsMethodId());
-        return GetId();
-    }
+  std::string GetTypeString() const {
+    std::stringstream stream;
+    stream << "Type: "
+           << "(isRoot: " << IsRootType()
+           << ", ever out of bounds: " << IsEverOutOfBounds()
+           << ", kind: " << std::showbase << std::dec
+           << static_cast<uint32_t>(GetKind()) << ", abcId: " << GetAbcId()
+           << ", id: " << GetId() << ")";
+    return stream.str();
+  }
 
-    uint32_t GetClassConstructorMethodId() const
-    {
-        ASSERT(IsClassType());
-        return GetId();
-    }
+  friend std::ostream &operator<<(std::ostream &os, const ProfileType &type) {
+    os << type.GetTypeString();
+    return os;
+  }
 
-    JSType GetBuiltinsType() const
-    {
-        ASSERT(IsBuiltinsType());
-        auto builtinsId = BuiltinsId(GetId());
-        return builtinsId.GetBuiltinsId();
-    }
+  void UpdateId(uint32_t id) { type_ = IdBits::Update(type_, id); }
 
-    GlobalIndex GetGlobalsId() const
-    {
-        ASSERT(IsGlobalsType());
-        auto globalsId = GlobalIndex(GetId());
-        return globalsId;
-    }
+  void UpdateKind(Kind kind) { type_ = KindBits::Update(type_, kind); }
 
-    ElementsKind GetElementsKindBeforeTransition() const
-    {
-        ASSERT(IsBuiltinsArray());
-        auto builtinsArrayId = BuiltinsArrayId(GetId());
-        return builtinsArrayId.GetElementsKind();
-    }
+  void UpdateIsRootFlag(bool root) { type_ = IsRootBits::Update(type_, root); }
 
-    ElementsKind GetElementsKindAfterTransition() const
-    {
-        ASSERT(IsBuiltinsArray());
-        auto builtinsArrayId = BuiltinsArrayId(GetId());
-        return builtinsArrayId.GetTransitionElementsKind();
-    }
+  void UpdateEverOutOfBounds(bool val) {
+    type_ = EverOutOfBoundsBits::Update(type_, val);
+  }
 
-    bool IsBuiltinsMap() const
-    {
-        if (IsBuiltinsType()) {
-            JSType type = GetBuiltinsType();
-            return type == JSType::JS_MAP;
-        }
-        return false;
-    }
+  bool IsValidCallMethodId() const { return GetCallMethodId() > 0; }
 
-    bool IsBuiltinsString() const
-    {
-        if (IsBuiltinsType()) {
-            JSType type = GetBuiltinsType();
-            return type >= JSType::STRING_FIRST && type <= JSType::STRING_LAST;
-        }
-        return false;
-    }
+  bool IsValidClassConstructorMethodId() const {
+    return GetClassConstructorMethodId() > 0;
+  }
 
-    bool IsBuiltinsArray() const
-    {
-        if (IsBuiltinsType()) {
-            JSType type = GetBuiltinsType();
-            return type == JSType::JS_ARRAY;
-        }
-        return false;
-    }
+  uint32_t GetCallMethodId() const {
+    ASSERT(IsMethodId());
+    return GetId();
+  }
 
-    bool IsBuiltinsTypeArray() const
-    {
-        if (IsBuiltinsType()) {
-            JSType type = GetBuiltinsType();
-            return type > JSType::JS_TYPED_ARRAY_FIRST && type <= JSType::JS_TYPED_ARRAY_LAST;
-        }
-        return false;
+  uint32_t GetClassConstructorMethodId() const {
+    ASSERT(IsClassType());
+    return GetId();
+  }
+
+  JSType GetBuiltinsType() const {
+    ASSERT(IsBuiltinsType());
+    auto builtinsId = BuiltinsId(GetId());
+    return builtinsId.GetBuiltinsId();
+  }
+
+  GlobalIndex GetGlobalsId() const {
+    ASSERT(IsGlobalsType());
+    auto globalsId = GlobalIndex(GetId());
+    return globalsId;
+  }
+
+  ElementsKind GetElementsKindBeforeTransition() const {
+    ASSERT(IsBuiltinsArray());
+    auto builtinsArrayId = BuiltinsArrayId(GetId());
+    return builtinsArrayId.GetElementsKind();
+  }
+
+  ElementsKind GetElementsKindAfterTransition() const {
+    ASSERT(IsBuiltinsArray());
+    auto builtinsArrayId = BuiltinsArrayId(GetId());
+    return builtinsArrayId.GetTransitionElementsKind();
+  }
+
+  bool IsBuiltinsMap() const {
+    if (IsBuiltinsType()) {
+      JSType type = GetBuiltinsType();
+      return type == JSType::JS_MAP;
     }
+    return false;
+  }
+
+  bool IsBuiltinsString() const {
+    if (IsBuiltinsType()) {
+      JSType type = GetBuiltinsType();
+      return type >= JSType::STRING_FIRST && type <= JSType::STRING_LAST;
+    }
+    return false;
+  }
+
+  bool IsBuiltinsArray() const {
+    if (IsBuiltinsType()) {
+      JSType type = GetBuiltinsType();
+      return type == JSType::JS_ARRAY;
+    }
+    return false;
+  }
+
+  bool IsBuiltinsTypeArray() const {
+    if (IsBuiltinsType()) {
+      JSType type = GetBuiltinsType();
+      return type > JSType::JS_TYPED_ARRAY_FIRST &&
+             type <= JSType::JS_TYPED_ARRAY_LAST;
+    }
+    return false;
+  }
 
 private:
-    void UpdateId(uint64_t type)
-    {
-        type_ = IdBits::Update(type_, type);
-    }
+  void UpdateId(uint64_t type) { type_ = IdBits::Update(type_, type); }
 
-    uint64_t type_ {0};
+  uint64_t type_{0};
 };
 
 struct HashProfileType {
-    uint64_t operator()(const ProfileType &profileType) const
-    {
-        return profileType.GetRaw();
-    }
+  uint64_t operator()(const ProfileType &profileType) const {
+    return profileType.GetRaw();
+  }
 };
 
 class ProfileTypeRef {
 public:
-    ProfileTypeRef() = default;
-    explicit ProfileTypeRef(ApEntityId type)
-    {
-        UpdateId(type);
-    }
+  ProfileTypeRef() = default;
+  explicit ProfileTypeRef(ApEntityId type) { UpdateId(type); }
 
-    ProfileTypeRef(PGOContext &context, const ProfileType &type);
+  ProfileTypeRef(PGOContext &context, const ProfileType &type);
 
-    ProfileTypeRef &Remap(const PGOContext &context);
+  ProfileTypeRef &Remap(const PGOContext &context);
 
-    bool IsNone() const
-    {
-        return typeId_ == 0;
-    }
+  bool IsNone() const { return typeId_ == 0; }
 
-    bool IsBuiltinsArray() const
-    {
-        return false;
-    }
+  bool IsBuiltinsArray() const { return false; }
 
-    bool IsConstructor() const
-    {
-        return false;
-    }
+  bool IsConstructor() const { return false; }
 
-    bool IsMegaStateType() const
-    {
-        return false;
-    }
+  bool IsMegaStateType() const { return false; }
 
-    ApEntityId GetId() const
-    {
-        return typeId_;
-    }
+  ApEntityId GetId() const { return typeId_; }
 
-    bool operator<(const ProfileTypeRef &right) const
-    {
-        return typeId_ < right.typeId_;
-    }
+  bool operator<(const ProfileTypeRef &right) const {
+    return typeId_ < right.typeId_;
+  }
 
-    bool operator==(const ProfileTypeRef &right) const
-    {
-        return typeId_ == right.typeId_;
-    }
+  bool operator==(const ProfileTypeRef &right) const {
+    return typeId_ == right.typeId_;
+  }
 
-    std::string GetTypeString() const
-    {
-        return std::to_string(typeId_);
-    }
+  std::string GetTypeString() const { return std::to_string(typeId_); }
 
-    void UpdateId(ApEntityId typeId)
-    {
-        typeId_ = typeId;
-    }
+  void UpdateId(ApEntityId typeId) { typeId_ = typeId; }
 
 private:
-    ApEntityId typeId_ {0};
+  ApEntityId typeId_{0};
 };
 static_assert(sizeof(ProfileTypeRef) == sizeof(uint32_t));
 
 class ProfileTypeLegacy {
 public:
-    static constexpr uint32_t ID_BITFIELD_NUM = 29;
-    static constexpr uint32_t KIND_BITFIELD_NUM = 3;
-    using IdBits = BitField<uint32_t, 0, ID_BITFIELD_NUM>;
-    using KindBits = IdBits::NextField<ProfileType::Kind, KIND_BITFIELD_NUM>;
+  static constexpr uint32_t ID_BITFIELD_NUM = 29;
+  static constexpr uint32_t KIND_BITFIELD_NUM = 3;
+  using IdBits = BitField<uint32_t, 0, ID_BITFIELD_NUM>;
+  using KindBits = IdBits::NextField<ProfileType::Kind, KIND_BITFIELD_NUM>;
 
-    // legacy size check. for version lower than WIDE_CLASS_TYPE_MINI_VERSION, we should consider the legacy scenario.
-    static_assert(KindBits::IsValid(ProfileType::Kind::LegacyKind));
+  // legacy size check. for version lower than WIDE_CLASS_TYPE_MINI_VERSION, we
+  // should consider the legacy scenario.
+  static_assert(KindBits::IsValid(ProfileType::Kind::LegacyKind));
 
-    explicit ProfileTypeLegacy(uint32_t type, ProfileType::Kind kind = ProfileType::Kind::ClassId)
-    {
-        if (!IdBits::IsValid(type)) {
-            type_ = 0;
-        } else {
-            UpdateId(type);
-            UpdateKind(kind);
-        }
+  explicit ProfileTypeLegacy(
+      uint32_t type, ProfileType::Kind kind = ProfileType::Kind::ClassId) {
+    if (!IdBits::IsValid(type)) {
+      type_ = 0;
+    } else {
+      UpdateId(type);
+      UpdateKind(kind);
     }
+  }
 
-    explicit ProfileTypeLegacy(ProfileTypeRef profileTypeRef) : type_(profileTypeRef.GetId()) {}
+  explicit ProfileTypeLegacy(ProfileTypeRef profileTypeRef)
+      : type_(profileTypeRef.GetId()) {}
 
-    bool IsNone() const
-    {
-        return type_ == 0;
-    }
+  bool IsNone() const { return type_ == 0; }
 
-    uint32_t GetRaw() const
-    {
-        return type_;
-    }
+  uint32_t GetRaw() const { return type_; }
 
-    uint32_t GetId() const
-    {
-        return IdBits::Decode(type_);
-    }
+  uint32_t GetId() const { return IdBits::Decode(type_); }
 
-    ProfileType::Kind GetKind() const
-    {
-        return KindBits::Decode(type_);
-    }
+  ProfileType::Kind GetKind() const { return KindBits::Decode(type_); }
 
 private:
-    void UpdateId(uint32_t type)
-    {
-        type_ = IdBits::Update(type_, type);
-    }
+  void UpdateId(uint32_t type) { type_ = IdBits::Update(type_, type); }
 
-    void UpdateKind(ProfileType::Kind kind)
-    {
-        type_ = KindBits::Update(type_, kind);
-    }
-    uint32_t type_ {0};
+  void UpdateKind(ProfileType::Kind kind) {
+    type_ = KindBits::Update(type_, kind);
+  }
+  uint32_t type_{0};
 };
 
 class TraProfileType {
 public:
-    TraProfileType(ProfileType root, ProfileType child) : root_(root), child_(child) {}
+  TraProfileType(ProfileType root, ProfileType child)
+      : root_(root), child_(child) {}
 
 private:
-    ProfileType root_;
-    ProfileType child_;
+  ProfileType root_;
+  ProfileType child_;
 };
 } // namespace panda::ecmascript::pgo
-#endif  // ECMASCRIPT_PGO_PROFILER_TYPES_PGO_PROFILE_TYPE_H
+#endif // ECMASCRIPT_PGO_PROFILER_TYPES_PGO_PROFILE_TYPE_H

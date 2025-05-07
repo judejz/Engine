@@ -26,71 +26,72 @@ using mem::MemConfig;
 
 class ProtoMemManager {
 public:
-    explicit ProtoMemManager()
-    {
-        constexpr auto COMPILER_SIZE = 512_MB;
+  explicit ProtoMemManager() {
+    constexpr auto COMPILER_SIZE = 512_MB;
 
-        MemConfig::Initialize(0, 0, COMPILER_SIZE, 0);
-        PoolManager::Initialize(PoolType::MMAP);
-    }
+    MemConfig::Initialize(0, 0, COMPILER_SIZE, 0);
+    PoolManager::Initialize(PoolType::MMAP);
+  }
 
-    NO_COPY_SEMANTIC(ProtoMemManager);
-    NO_MOVE_SEMANTIC(ProtoMemManager);
+  NO_COPY_SEMANTIC(ProtoMemManager);
+  NO_MOVE_SEMANTIC(ProtoMemManager);
 
-    ~ProtoMemManager()
-    {
-        PoolManager::Finalize();
-        MemConfig::Finalize();
-    }
+  ~ProtoMemManager() {
+    PoolManager::Finalize();
+    MemConfig::Finalize();
+  }
 };
 
-int Run(int argc, const char **argv)
-{
-    auto options = std::make_unique<Options>();
-    if (!options->Parse(argc, argv)) {
-        std::cerr << options->ErrorMsg() << std::endl;
-        return 1;
-    }
+int Run(int argc, const char **argv) {
+  auto options = std::make_unique<Options>();
+  if (!options->Parse(argc, argv)) {
+    std::cerr << options->ErrorMsg() << std::endl;
+    return 1;
+  }
 
-    std::string protoPathInput = options->protoPathInput();
-    std::string protoBinSuffix = options->protoBinSuffix();
-    std::string outputFilePath = options->outputFilePath();
-    if (outputFilePath.empty()) {
-        outputFilePath = panda::os::file::File::GetExecutablePath().Value();
-    }
+  std::string protoPathInput = options->protoPathInput();
+  std::string protoBinSuffix = options->protoBinSuffix();
+  std::string outputFilePath = options->outputFilePath();
+  if (outputFilePath.empty()) {
+    outputFilePath = panda::os::file::File::GetExecutablePath().Value();
+  }
 
-    std::vector<std::string> protoFiles;
-    if (!MergeProgram::CollectProtoFiles(protoPathInput, protoBinSuffix, protoFiles)) {
-        return 1;
-    }
+  std::vector<std::string> protoFiles;
+  if (!MergeProgram::CollectProtoFiles(protoPathInput, protoBinSuffix,
+                                       protoFiles)) {
+    return 1;
+  }
 
-    panda::ArenaAllocator allocator(panda::SpaceType::SPACE_TYPE_COMPILER, nullptr, true);
+  panda::ArenaAllocator allocator(panda::SpaceType::SPACE_TYPE_COMPILER,
+                                  nullptr, true);
 
-    std::vector<panda::pandasm::Program *> programs;
-    programs.reserve(protoFiles.size());
-    for (size_t i = 0; i < protoFiles.size(); i++) {
-        auto *prog = allocator.New<panda::pandasm::Program>();
-        programs.emplace_back(prog);
-    }
+  std::vector<panda::pandasm::Program *> programs;
+  programs.reserve(protoFiles.size());
+  for (size_t i = 0; i < protoFiles.size(); i++) {
+    auto *prog = allocator.New<panda::pandasm::Program>();
+    programs.emplace_back(prog);
+  }
 
-    size_t idx = 0;
-    for (auto &protoFile : protoFiles) {
-        proto::ProtobufSnapshotGenerator::GenerateProgram(protoFile, *(programs[idx++]), &allocator);
-    }
+  size_t idx = 0;
+  for (auto &protoFile : protoFiles) {
+    proto::ProtobufSnapshotGenerator::GenerateProgram(
+        protoFile, *(programs[idx++]), &allocator);
+  }
 
-    std::string outputFileName = outputFilePath.append(panda::os::file::File::GetPathDelim()).
-        append(options->outputFileName());
-    if (!panda::pandasm::AsmEmitter::EmitPrograms(panda::os::file::File::GetExtendedFilePath(outputFileName), programs,
-        true)) {
-        return 1;
-    }
+  std::string outputFileName =
+      outputFilePath.append(panda::os::file::File::GetPathDelim())
+          .append(options->outputFileName());
+  if (!panda::pandasm::AsmEmitter::EmitPrograms(
+          panda::os::file::File::GetExtendedFilePath(outputFileName), programs,
+          true)) {
+    return 1;
+  }
 
-    return 0;
+  return 0;
 }
 } // namespace panda::proto
 
-int main(int argc, const char **argv)
-{
-    panda::proto::ProtoMemManager mm;
-    return panda::proto::Run(argc, argv);
+int main(int argc, const char **argv) {
+  panda::proto::ProtoMemManager mm;
+  return panda::proto::Run(argc, argv);
 }

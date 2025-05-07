@@ -15,193 +15,147 @@
 
 #ifndef MAPLEBE_INCLUDE_EH_EH_FUNC_H
 #define MAPLEBE_INCLUDE_EH_EH_FUNC_H
-#include "mir_parser.h"
-#include "mir_function.h"
-#include "lsda.h"
 #include "cg_phase.h"
+#include "lsda.h"
 #include "maple_phase.h"
+#include "mir_function.h"
+#include "mir_parser.h"
 
 namespace maplebe {
 class EHTry {
 public:
-    EHTry(MapleAllocator &alloc, TryNode &tryNode) : tryNode(&tryNode), catchVec(alloc.Adapter()) {}
-    ~EHTry() = default;
+  EHTry(MapleAllocator &alloc, TryNode &tryNode)
+      : tryNode(&tryNode), catchVec(alloc.Adapter()) {}
+  ~EHTry() = default;
 
-    TryNode *GetTryNode() const
-    {
-        return tryNode;
-    }
+  TryNode *GetTryNode() const { return tryNode; }
 
-    void SetEndtryNode(StmtNode &endtryNode)
-    {
-        this->endTryNode = &endtryNode;
-    }
+  void SetEndtryNode(StmtNode &endtryNode) { this->endTryNode = &endtryNode; }
 
-    StmtNode *GetEndtryNode()
-    {
-        return endTryNode;
-    }
+  StmtNode *GetEndtryNode() { return endTryNode; }
 
-    void SetFallthruGoto(StmtNode *fallthruGoto)
-    {
-        this->fallThroughGoto = fallthruGoto;
-    }
+  void SetFallthruGoto(StmtNode *fallthruGoto) {
+    this->fallThroughGoto = fallthruGoto;
+  }
 
-    StmtNode *GetFallthruGoto()
-    {
-        return fallThroughGoto;
-    }
+  StmtNode *GetFallthruGoto() { return fallThroughGoto; }
 
-    size_t GetCatchVecSize() const
-    {
-        return catchVec.size();
-    }
+  size_t GetCatchVecSize() const { return catchVec.size(); }
 
-    void PushBackCatchVec(CatchNode &catchNode)
-    {
-        catchVec.emplace_back(&catchNode);
-    }
+  void PushBackCatchVec(CatchNode &catchNode) {
+    catchVec.emplace_back(&catchNode);
+  }
 
-    CatchNode *GetCatchNodeAt(size_t pos) const
-    {
-        CHECK_FATAL(pos < GetCatchVecSize(), "pos is out of range.");
-        return catchVec.at(pos);
-    }
+  CatchNode *GetCatchNodeAt(size_t pos) const {
+    CHECK_FATAL(pos < GetCatchVecSize(), "pos is out of range.");
+    return catchVec.at(pos);
+  }
 
-    void SetLSDACallSite(LSDACallSite &lsdaCallSite)
-    {
-        this->lsdaCallSite = &lsdaCallSite;
-    }
+  void SetLSDACallSite(LSDACallSite &lsdaCallSite) {
+    this->lsdaCallSite = &lsdaCallSite;
+  }
 
-    void SetCSAction(uint32 action) const
-    {
-        lsdaCallSite->csAction = action;
-    }
+  void SetCSAction(uint32 action) const { lsdaCallSite->csAction = action; }
 
-    void DumpEHTry(const MIRModule &mirModule);
+  void DumpEHTry(const MIRModule &mirModule);
 
 private:
-    TryNode *tryNode;
-    StmtNode *endTryNode = nullptr;
-    StmtNode *fallThroughGoto = nullptr; /* no throw in the try block, the goto stmt to the fall through */
-    MapleVector<CatchNode *> catchVec;
-    LSDACallSite *lsdaCallSite = nullptr; /* one try has a callsite */
+  TryNode *tryNode;
+  StmtNode *endTryNode = nullptr;
+  StmtNode *fallThroughGoto = nullptr; /* no throw in the try block, the goto
+                                          stmt to the fall through */
+  MapleVector<CatchNode *> catchVec;
+  LSDACallSite *lsdaCallSite = nullptr; /* one try has a callsite */
 };
 
 class EHThrow {
 public:
-    explicit EHThrow(UnaryStmtNode &rtNode) : rethrow(&rtNode) {}
-    ~EHThrow() = default;
+  explicit EHThrow(UnaryStmtNode &rtNode) : rethrow(&rtNode) {}
+  ~EHThrow() = default;
 
-    bool HasLSDA() const
-    {
-        return startLabel != nullptr;
-    }
+  bool HasLSDA() const { return startLabel != nullptr; }
 
-    const UnaryStmtNode *GetRethrow() const
-    {
-        return rethrow;
-    }
+  const UnaryStmtNode *GetRethrow() const { return rethrow; }
 
-    LabelNode *GetStartLabel()
-    {
-        return startLabel;
-    }
+  LabelNode *GetStartLabel() { return startLabel; }
 
-    LabelNode *GetEndLabel()
-    {
-        return endLabel;
-    }
+  LabelNode *GetEndLabel() { return endLabel; }
 
-    void ConvertThrowToRethrow(CGFunc &cgFunc);
-    void ConvertThrowToRuntime(CGFunc &cgFunc, BaseNode &arg);
+  void ConvertThrowToRethrow(CGFunc &cgFunc);
+  void ConvertThrowToRuntime(CGFunc &cgFunc, BaseNode &arg);
 
 private:
-    UnaryStmtNode *rethrow;          /* must be a throw stmt */
-    LabelNode *startLabel = nullptr; /* the label that "MCC_RethrowException" or "MCC_ThrowException" begin */
-    LabelNode *endLabel = nullptr;   /* the label that "MCC_RethrowException" or "MCC_ThrowException" end */
+  UnaryStmtNode *rethrow;          /* must be a throw stmt */
+  LabelNode *startLabel = nullptr; /* the label that "MCC_RethrowException" or
+                                      "MCC_ThrowException" begin */
+  LabelNode *endLabel = nullptr;   /* the label that "MCC_RethrowException" or
+                                      "MCC_ThrowException" end */
 };
 
 class EHFunc {
 public:
-    static constexpr uint8 kTypeEncoding = 0x9b; /* same thing as LSDAHeader.kTypeEncoding */
-    explicit EHFunc(CGFunc &func);
-    ~EHFunc() = default;
+  static constexpr uint8 kTypeEncoding =
+      0x9b; /* same thing as LSDAHeader.kTypeEncoding */
+  explicit EHFunc(CGFunc &func);
+  ~EHFunc() = default;
 
-    void InsertEHSwitchTable();
-    void CreateLSDA();
-    bool NeedFullLSDA() const;
-    bool NeedFastLSDA() const;
-    void GenerateCleanupLabel();
-    void MergeCatchToTry(const std::vector<std::pair<LabelIdx, CatchNode *>> &catchVec);
-    void BuildEHTypeTable(const std::vector<std::pair<LabelIdx, CatchNode *>> &catchVec);
-    void CreateTypeInfoSt();
-    void DumpEHFunc() const;
+  void InsertEHSwitchTable();
+  void CreateLSDA();
+  bool NeedFullLSDA() const;
+  bool NeedFastLSDA() const;
+  void GenerateCleanupLabel();
+  void MergeCatchToTry(
+      const std::vector<std::pair<LabelIdx, CatchNode *>> &catchVec);
+  void BuildEHTypeTable(
+      const std::vector<std::pair<LabelIdx, CatchNode *>> &catchVec);
+  void CreateTypeInfoSt();
+  void DumpEHFunc() const;
 
-    bool HasThrow() const
-    {
-        return !rethrowVec.empty();
-    }
+  bool HasThrow() const { return !rethrowVec.empty(); }
 
-    void AddTry(EHTry &ehTry)
-    {
-        tryVec.emplace_back(&ehTry);
-    }
+  void AddTry(EHTry &ehTry) { tryVec.emplace_back(&ehTry); }
 
-    size_t GetEHTyTableSize() const
-    {
-        return ehTyTable.size();
-    }
+  size_t GetEHTyTableSize() const { return ehTyTable.size(); }
 
-    TyIdx &GetEHTyTableMember(int32 index)
-    {
-        CHECK_FATAL(static_cast<size_t>(index) < ehTyTable.size(), "out of ehTyTable");
-        return ehTyTable[index];
-    }
+  TyIdx &GetEHTyTableMember(int32 index) {
+    CHECK_FATAL(static_cast<size_t>(index) < ehTyTable.size(),
+                "out of ehTyTable");
+    return ehTyTable[index];
+  }
 
-    LSDAHeader *GetLSDAHeader()
-    {
-        return lsdaHeader;
-    }
+  LSDAHeader *GetLSDAHeader() { return lsdaHeader; }
 
-    LSDACallSiteTable *GetLSDACallSiteTable()
-    {
-        return lsdaCallSiteTable;
-    }
+  LSDACallSiteTable *GetLSDACallSiteTable() { return lsdaCallSiteTable; }
 
-    const LSDACallSiteTable *GetLSDACallSiteTable() const
-    {
-        return lsdaCallSiteTable;
-    }
+  const LSDACallSiteTable *GetLSDACallSiteTable() const {
+    return lsdaCallSiteTable;
+  }
 
-    const LSDAActionTable *GetLSDAActionTable() const
-    {
-        return lsdaActionTable;
-    }
+  const LSDAActionTable *GetLSDAActionTable() const { return lsdaActionTable; }
 
-    void AddRethrow(EHThrow &rethrow)
-    {
-        rethrowVec.emplace_back(&rethrow);
-    }
+  void AddRethrow(EHThrow &rethrow) { rethrowVec.emplace_back(&rethrow); }
 
 private:
-    void CreateLSDAAction();
-    void InsertDefaultLabelAndAbortFunc(BlockNode &blkNode, SwitchNode &switchNode, const StmtNode &beforeEndLabel);
-    void FillSwitchTable(SwitchNode &switchNode, const EHTry &ehTry);
-    void CreateLSDAHeader();
-    void FillLSDACallSiteTable();
-    LabelIdx CreateLabel(const std::string &cstr);
-    bool HasTry() const;
+  void CreateLSDAAction();
+  void InsertDefaultLabelAndAbortFunc(BlockNode &blkNode,
+                                      SwitchNode &switchNode,
+                                      const StmtNode &beforeEndLabel);
+  void FillSwitchTable(SwitchNode &switchNode, const EHTry &ehTry);
+  void CreateLSDAHeader();
+  void FillLSDACallSiteTable();
+  LabelIdx CreateLabel(const std::string &cstr);
+  bool HasTry() const;
 
-    CGFunc *cgFunc;
-    LabelIdx labelIdx = 0;
-    MapleVector<EHTry *> tryVec;           /* try stmt node */
-    MapleVector<TyIdx> ehTyTable;          /* the type that would emit in LSDA */
-    MapleMap<TyIdx, uint32> ty2IndexTable; /* use the TyIdx to get the index of ehTyTable; */
-    LSDAHeader *lsdaHeader = nullptr;
-    LSDACallSiteTable *lsdaCallSiteTable = nullptr;
-    LSDAActionTable *lsdaActionTable = nullptr;
-    MapleVector<EHThrow *> rethrowVec; /* EHRethrow */
+  CGFunc *cgFunc;
+  LabelIdx labelIdx = 0;
+  MapleVector<EHTry *> tryVec;  /* try stmt node */
+  MapleVector<TyIdx> ehTyTable; /* the type that would emit in LSDA */
+  MapleMap<TyIdx, uint32>
+      ty2IndexTable; /* use the TyIdx to get the index of ehTyTable; */
+  LSDAHeader *lsdaHeader = nullptr;
+  LSDACallSiteTable *lsdaCallSiteTable = nullptr;
+  LSDAActionTable *lsdaActionTable = nullptr;
+  MapleVector<EHThrow *> rethrowVec; /* EHRethrow */
 };
 
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(CgBuildEHFunc, maplebe::CGFunc)

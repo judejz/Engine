@@ -31,39 +31,41 @@ using namespace OHOS::HiviewDFX;
 class PendingJob;
 class EnqueueJobScope {
 public:
-    EnqueueJobScope(const JSHandle<PendingJob> &pendingJob, job::QueueType queueType);
+  EnqueueJobScope(const JSHandle<PendingJob> &pendingJob,
+                  job::QueueType queueType);
 
-    ~EnqueueJobScope();
+  ~EnqueueJobScope();
 };
 
 class ExecuteJobScope {
 public:
-    explicit ExecuteJobScope(const JSHandle<PendingJob> &pendingJob);
+  explicit ExecuteJobScope(const JSHandle<PendingJob> &pendingJob);
 
-    ~ExecuteJobScope();
+  ~ExecuteJobScope();
+
 private:
 #if defined(ENABLE_HITRACE)
-    HiTraceId saveId_;
-    HiTraceId hitraceId_;
+  HiTraceId saveId_;
+  HiTraceId hitraceId_;
 #endif
 };
 
 class EnqueueJobTrace {
 public:
-    EnqueueJobTrace(JSThread *thread, const JSHandle<PendingJob> &pendingJob);
-    ~EnqueueJobTrace();
+  EnqueueJobTrace(JSThread *thread, const JSHandle<PendingJob> &pendingJob);
+  ~EnqueueJobTrace();
 
 private:
-    bool isMicroJobTraceEnable_ {false};
+  bool isMicroJobTraceEnable_{false};
 };
 
 class ExecuteJobTrace {
 public:
-    ExecuteJobTrace(JSThread *thread, const JSHandle<PendingJob> &pendingJob);
-    ~ExecuteJobTrace();
+  ExecuteJobTrace(JSThread *thread, const JSHandle<PendingJob> &pendingJob);
+  ~ExecuteJobTrace();
 
 private:
-    bool isMicroJobTraceEnable_ {false};
+  bool isMicroJobTraceEnable_{false};
 };
-}  // namespace panda::ecmascript::job
-#endif  // ECMASCRIPT_JOBS_HIREACE_SCOPE_H
+} // namespace panda::ecmascript::job
+#endif // ECMASCRIPT_JOBS_HIREACE_SCOPE_H

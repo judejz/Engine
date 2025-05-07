@@ -15,8 +15,8 @@
 
 #include "sensor_adapter_impl.h"
 
-#include <securec.h>
 #include <map>
+#include <securec.h>
 
 #include "nweb_log.h"
 
@@ -32,14 +32,14 @@ SensorTypeId SensorTypeToOhosSensorType(int sensorTypeId)
 {
     SensorTypeId ohosSensorTypeId = SENSOR_TYPE_ID_NONE;
     const static std::map<int32_t, SensorTypeId> TO_OHOS_SENSOR_TYPE_MAP = {
-        {2  /* ACCELEROMETER                     */, SENSOR_TYPE_ID_ACCELEROMETER },
-        {3  /* LINEAR_ACCELERATION               */, SENSOR_TYPE_ID_LINEAR_ACCELERATION },
-        {4  /* GRAVITY                           */, SENSOR_TYPE_ID_GRAVITY },
-        {5  /* GYROSCOPE                         */, SENSOR_TYPE_ID_GYROSCOPE },
-        {6  /* MAGNETOMETER                      */, SENSOR_TYPE_ID_MAGNETIC_FIELD },
-        {8  /* ABSOLUTE_ORIENTATION_EULER_ANGLES}*/, SENSOR_TYPE_ID_ORIENTATION },
-        {9  /* ABSOLUTE_ORIENTATION_QUATERNION}  */, SENSOR_TYPE_ID_ROTATION_VECTOR },
-        {11 /* RELATIVE_ORIENTATION_QUATERNION}  */, SENSOR_TYPE_ID_GAME_ROTATION_VECTOR }
+        { 2 /* ACCELEROMETER                     */, SENSOR_TYPE_ID_ACCELEROMETER },
+        { 3 /* LINEAR_ACCELERATION               */, SENSOR_TYPE_ID_LINEAR_ACCELERATION },
+        { 4 /* GRAVITY                           */, SENSOR_TYPE_ID_GRAVITY },
+        { 5 /* GYROSCOPE                         */, SENSOR_TYPE_ID_GYROSCOPE },
+        { 6 /* MAGNETOMETER                      */, SENSOR_TYPE_ID_MAGNETIC_FIELD },
+        { 8 /* ABSOLUTE_ORIENTATION_EULER_ANGLES}*/, SENSOR_TYPE_ID_ORIENTATION },
+        { 9 /* ABSOLUTE_ORIENTATION_QUATERNION}  */, SENSOR_TYPE_ID_ROTATION_VECTOR },
+        { 11 /* RELATIVE_ORIENTATION_QUATERNION}  */, SENSOR_TYPE_ID_GAME_ROTATION_VECTOR }
     };
     auto checkIter = TO_OHOS_SENSOR_TYPE_MAP.find(sensorTypeId);
     if (checkIter != TO_OHOS_SENSOR_TYPE_MAP.end()) {
@@ -50,16 +50,15 @@ SensorTypeId SensorTypeToOhosSensorType(int sensorTypeId)
 
 std::string SensorTypeToSensorUserName(int sensorTypeId)
 {
-    const static std::map<int32_t, std::string> TO_OHOS_SENSOR_USER_NAME_MAP = {
-        {2  /* ACCELEROMETER                     */, "OhosAccelerometerService" },
-        {3  /* LINEAR_ACCELERATION               */, "OhosLinearAccelerometerService" },
-        {4  /* GRAVITY                           */, "OhosGravityService" },
-        {5  /* GYROSCOPE                         */, "OhosCyroscopeService" },
-        {6  /* MAGNETOMETER                      */, "OhosMagnetometerService" },
-        {8  /* ABSOLUTE_ORIENTATION_EULER_ANGLES}*/, "OhosOrientationService" },
-        {9  /* ABSOLUTE_ORIENTATION_QUATERNION}  */, "OhosRotationVectorService"},
-        {11 /* RELATIVE_ORIENTATION_QUATERNION}  */, "OhosGameRotationVectorService" }
-    };
+    const static std::map<int32_t, std::string> TO_OHOS_SENSOR_USER_NAME_MAP = { { 2 /* ACCELEROMETER */,
+                                                                                     "OhosAccelerometerService" },
+        { 3 /* LINEAR_ACCELERATION               */, "OhosLinearAccelerometerService" },
+        { 4 /* GRAVITY                           */, "OhosGravityService" },
+        { 5 /* GYROSCOPE                         */, "OhosCyroscopeService" },
+        { 6 /* MAGNETOMETER                      */, "OhosMagnetometerService" },
+        { 8 /* ABSOLUTE_ORIENTATION_EULER_ANGLES}*/, "OhosOrientationService" },
+        { 9 /* ABSOLUTE_ORIENTATION_QUATERNION}  */, "OhosRotationVectorService" },
+        { 11 /* RELATIVE_ORIENTATION_QUATERNION}  */, "OhosGameRotationVectorService" } };
     std::string userName = "OhosSensorService";
     auto checkIter = TO_OHOS_SENSOR_USER_NAME_MAP.find(sensorTypeId);
     if (checkIter != TO_OHOS_SENSOR_USER_NAME_MAP.end()) {
@@ -68,13 +67,12 @@ std::string SensorTypeToSensorUserName(int sensorTypeId)
     return userName;
 }
 
-SensorCallbackImpl::SensorCallbackImpl(
-    std::shared_ptr<SensorCallbackAdapter> callbackAdapter)
+SensorCallbackImpl::SensorCallbackImpl(std::shared_ptr<SensorCallbackAdapter> callbackAdapter)
     : callbackAdapter_(callbackAdapter)
 {}
 
-void SensorCallbackImpl::UpdateOhosSensorData(double timestamp,
-    double value1, double value2, double value3, double value4)
+void SensorCallbackImpl::UpdateOhosSensorData(
+    double timestamp, double value1, double value2, double value3, double value4)
 {
     if (callbackAdapter_) {
         callbackAdapter_->UpdateOhosSensorData(timestamp, value1, value2, value3, value4);
@@ -161,8 +159,8 @@ double SensorAdapterImpl::GetOhosSensorMinSupportedFrequency(int32_t sensorTypeI
             break;
         }
     }
-    WVLOG_I("GetOhosSensorMinSupportedFrequency sensorTypeId: %{public}d, minFrequency: %{public}f",
-        sensorTypeId, minFrequency);
+    WVLOG_I("GetOhosSensorMinSupportedFrequency sensorTypeId: %{public}d, minFrequency: %{public}f", sensorTypeId,
+        minFrequency);
     return minFrequency;
 }
 
@@ -190,13 +188,13 @@ double SensorAdapterImpl::GetOhosSensorMaxSupportedFrequency(int32_t sensorTypeI
             break;
         }
     }
-    WVLOG_I("GetOhosSensorMaxSupportedFrequency sensorTypeId: %{public}d, maxFrequency: %{public}f",
-        sensorTypeId, maxFrequency);
+    WVLOG_I("GetOhosSensorMaxSupportedFrequency sensorTypeId: %{public}d, maxFrequency: %{public}f", sensorTypeId,
+        maxFrequency);
     return maxFrequency;
 }
 
-void SensorAdapterImpl::handleAccelerometerData(std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback,
-    SensorEvent* event)
+void SensorAdapterImpl::handleAccelerometerData(
+    std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback, SensorEvent* event)
 {
     if ((event == nullptr) || (callback == nullptr)) {
         WVLOG_E("handleAccelerometerData Error.");
@@ -208,8 +206,8 @@ void SensorAdapterImpl::handleAccelerometerData(std::shared_ptr<OHOS::NWeb::Sens
     }
 }
 
-void SensorAdapterImpl::handleLinearAccelerometerData(std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback,
-    SensorEvent* event)
+void SensorAdapterImpl::handleLinearAccelerometerData(
+    std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback, SensorEvent* event)
 {
     if ((event == nullptr) || (callback == nullptr)) {
         WVLOG_E("handleLinearAccelerometerData Error.");
@@ -221,8 +219,7 @@ void SensorAdapterImpl::handleLinearAccelerometerData(std::shared_ptr<OHOS::NWeb
     }
 }
 
-void SensorAdapterImpl::handleGravityData(std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback,
-    SensorEvent* event)
+void SensorAdapterImpl::handleGravityData(std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback, SensorEvent* event)
 {
     if ((event == nullptr) || (callback == nullptr)) {
         WVLOG_E("handleGravityData Error.");
@@ -234,8 +231,8 @@ void SensorAdapterImpl::handleGravityData(std::shared_ptr<OHOS::NWeb::SensorCall
     }
 }
 
-void SensorAdapterImpl::handleCyroscopeData(std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback,
-    SensorEvent* event)
+void SensorAdapterImpl::handleCyroscopeData(
+    std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback, SensorEvent* event)
 {
     if ((event == nullptr) || (callback == nullptr)) {
         WVLOG_E("handleCyroscopeData Error.");
@@ -247,8 +244,8 @@ void SensorAdapterImpl::handleCyroscopeData(std::shared_ptr<OHOS::NWeb::SensorCa
     }
 }
 
-void SensorAdapterImpl::handleMagnetometerData(std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback,
-    SensorEvent* event)
+void SensorAdapterImpl::handleMagnetometerData(
+    std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback, SensorEvent* event)
 {
     if ((event == nullptr) || (callback == nullptr)) {
         WVLOG_E("handleMagnetometerData Error.");
@@ -260,8 +257,8 @@ void SensorAdapterImpl::handleMagnetometerData(std::shared_ptr<OHOS::NWeb::Senso
     }
 }
 
-void SensorAdapterImpl::handleOrientationData(std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback,
-    SensorEvent* event)
+void SensorAdapterImpl::handleOrientationData(
+    std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback, SensorEvent* event)
 {
     if ((event == nullptr) || (callback == nullptr)) {
         WVLOG_E("handleOrientationData Error.");
@@ -273,8 +270,8 @@ void SensorAdapterImpl::handleOrientationData(std::shared_ptr<OHOS::NWeb::Sensor
     }
 }
 
-void SensorAdapterImpl::handleRotationVectorData(std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback,
-    SensorEvent* event)
+void SensorAdapterImpl::handleRotationVectorData(
+    std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback, SensorEvent* event)
 {
     if ((event == nullptr) || (callback == nullptr)) {
         WVLOG_E("handleRotationVectorData Error.");
@@ -286,8 +283,8 @@ void SensorAdapterImpl::handleRotationVectorData(std::shared_ptr<OHOS::NWeb::Sen
     }
 }
 
-void SensorAdapterImpl::handleGameRotationVectorData(std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback,
-    SensorEvent* event)
+void SensorAdapterImpl::handleGameRotationVectorData(
+    std::shared_ptr<OHOS::NWeb::SensorCallbackImpl> callback, SensorEvent* event)
 {
     if ((event == nullptr) || (callback == nullptr)) {
         WVLOG_E("handleGameRotationVectorData Error.");
@@ -396,8 +393,8 @@ int32_t SensorAdapterImpl::SubscribeOhosSensor(int32_t sensorTypeId, int64_t sam
     return SENSOR_SUCCESS;
 }
 
-int32_t SensorAdapterImpl::RegistOhosSensorCallback(int32_t sensorTypeId,
-    std::shared_ptr<SensorCallbackAdapter> callbackAdapter)
+int32_t SensorAdapterImpl::RegistOhosSensorCallback(
+    int32_t sensorTypeId, std::shared_ptr<SensorCallbackAdapter> callbackAdapter)
 {
     int32_t ohosSensorTypeId = SensorTypeToOhosSensorType(sensorTypeId);
     if (ohosSensorTypeId != SENSOR_TYPE_ID_NONE) {

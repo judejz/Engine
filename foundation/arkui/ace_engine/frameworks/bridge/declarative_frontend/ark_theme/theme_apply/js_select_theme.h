@@ -35,6 +35,6 @@ public:
         SelectModel::GetInstance()->SetFontColor(themeColors->FontPrimary());
     }
 };
-}
+} // namespace OHOS::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_SELECT_THEME_H

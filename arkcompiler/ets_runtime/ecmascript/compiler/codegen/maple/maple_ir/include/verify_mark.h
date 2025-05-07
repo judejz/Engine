@@ -22,21 +22,19 @@ namespace maple {
 #ifdef NOT_USED
 class DoVerifyMark : public ModulePhase {
 public:
-    explicit DoVerifyMark(ModulePhaseID id) : ModulePhase(id) {}
+  explicit DoVerifyMark(ModulePhaseID id) : ModulePhase(id) {}
 
-    AnalysisResult *Run(MIRModule *module, ModuleResultMgr *mgr) override;
+  AnalysisResult *Run(MIRModule *module, ModuleResultMgr *mgr) override;
 
-    std::string PhaseName() const override
-    {
-        return "verifymark";
-    }
+  std::string PhaseName() const override { return "verifymark"; }
 
-    ~DoVerifyMark() override = default;
+  ~DoVerifyMark() override = default;
 
 private:
-    void AddAnnotations(MIRModule &module, const Klass &klass,
-                        const std::vector<const VerifyPragmaInfo *> &pragmaInfoVec);
+  void
+  AddAnnotations(MIRModule &module, const Klass &klass,
+                 const std::vector<const VerifyPragmaInfo *> &pragmaInfoVec);
 };
 #endif
-}  // namespace maple
-#endif  // MAPLEALL_VERIFY_MARK_H
+} // namespace maple
+#endif // MAPLEALL_VERIFY_MARK_H

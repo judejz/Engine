@@ -16,9 +16,9 @@
 #ifndef NET_MANAGER_BASE_TINY_COUNT_DOWN_LATCH_H
 #define NET_MANAGER_BASE_TINY_COUNT_DOWN_LATCH_H
 
-#include <mutex>
-#include <condition_variable>
 #include <chrono>
+#include <condition_variable>
+#include <mutex>
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -29,8 +29,7 @@ public:
     void CountDown();
     int32_t GetCount();
     void Await();
-    template<class Rep, class Period>
-    bool Await(const std::chrono::duration<Rep, Period>& time)
+    template <class Rep, class Period> bool Await(const std::chrono::duration<Rep, Period> &time)
     {
         std::unique_lock<std::mutex> lk(mtx_);
         if (count_ > 0) {
@@ -44,6 +43,6 @@ private:
     std::condition_variable conditionVar_;
     int32_t count_ = 0;
 };
-} // NetManagerStandard
-} // OHOS
+} // namespace NetManagerStandard
+} // namespace OHOS
 #endif

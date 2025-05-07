@@ -13,11 +13,12 @@
  * limitations under the License.
  */
 
+#include "core/components_ng/pattern/search/search_event_hub.h"
+
 #include "base/memory/ace_type.h"
 #include "core/common/recorder/node_data_cache.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/search/search_pattern.h"
-#include "core/components_ng/pattern/search/search_event_hub.h"
 
 namespace OHOS::Ace::NG {
 void SearchEventHub::UpdateChangeEvent(const std::string& value) const

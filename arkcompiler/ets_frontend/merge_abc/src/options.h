@@ -23,45 +23,30 @@
 namespace panda::proto {
 class Options {
 public:
-    Options();
-    NO_COPY_SEMANTIC(Options);
-    NO_MOVE_SEMANTIC(Options);
-    ~Options();
+  Options();
+  NO_COPY_SEMANTIC(Options);
+  NO_MOVE_SEMANTIC(Options);
+  ~Options();
 
-    bool Parse(int argc, const char **argv);
+  bool Parse(int argc, const char **argv);
 
-    const std::string &protoPathInput() const
-    {
-        return protoPathInput_;
-    }
+  const std::string &protoPathInput() const { return protoPathInput_; }
 
-    const std::string &protoBinSuffix() const
-    {
-        return protoBinSuffix_;
-    }
+  const std::string &protoBinSuffix() const { return protoBinSuffix_; }
 
-    const std::string &outputFileName() const
-    {
-        return outputFileName_;
-    }
+  const std::string &outputFileName() const { return outputFileName_; }
 
-    const std::string &outputFilePath() const
-    {
-        return outputFilePath_;
-    }
+  const std::string &outputFilePath() const { return outputFilePath_; }
 
-    const std::string &ErrorMsg() const
-    {
-        return errorMsg_;
-    }
+  const std::string &ErrorMsg() const { return errorMsg_; }
 
 private:
-    panda::PandArgParser *argparser_;
-    std::string errorMsg_;
-    std::string protoBinSuffix_ {"protoBin"};
-    std::string protoPathInput_;
-    std::string outputFileName_ {"modules.abc"};
-    std::string outputFilePath_;
+  panda::PandArgParser *argparser_;
+  std::string errorMsg_;
+  std::string protoBinSuffix_{"protoBin"};
+  std::string protoPathInput_;
+  std::string outputFileName_{"modules.abc"};
+  std::string outputFilePath_;
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

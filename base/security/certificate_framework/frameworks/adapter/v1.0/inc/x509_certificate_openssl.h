@@ -22,7 +22,8 @@
 extern "C" {
 #endif
 
-CfResult OpensslX509CertSpiCreate(const CfEncodingBlob *inStream, HcfX509CertificateSpi **spi);
+CfResult OpensslX509CertSpiCreate(const CfEncodingBlob *inStream,
+                                  HcfX509CertificateSpi **spi);
 
 #ifdef __cplusplus
 }

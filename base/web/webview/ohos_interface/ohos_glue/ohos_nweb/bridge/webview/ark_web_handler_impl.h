@@ -550,13 +550,13 @@ public:
     void KeyboardReDispatch(ArkWebRefPtr<ArkWebKeyEvent> event, bool isUsed) override;
 
     void OnInterceptKeyboardAttach(ArkWebRefPtr<ArkWebCustomKeyboardHandler> keyboardHandler,
-        const ArkWebStringMap &attributes, bool &useSystemKeyboard, int32_t &enterKeyType) override;
+        const ArkWebStringMap& attributes, bool& useSystemKeyboard, int32_t& enterKeyType) override;
 
     void OnCustomKeyboardAttach() override;
 
     void OnCustomKeyboardClose() override;
 
-    void OnAdsBlocked(const ArkWebString &url, const ArkWebStringVector &adsBlocked) override;
+    void OnAdsBlocked(const ArkWebString& url, const ArkWebStringVector& adsBlocked) override;
 
     void OnCursorUpdate(double x, double y, double width, double height) override;
 

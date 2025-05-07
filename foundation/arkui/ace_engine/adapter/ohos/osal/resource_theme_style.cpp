@@ -40,62 +40,22 @@ constexpr char RES_HAP_PATH[] = "/data/storage/el1/bundle/ohos.global.systemres/
 
 const std::string DIMENSION_PATTERN = R"(^([+-]?\d+(\.\d+)?)(px|fp|lpx|vp|%)?)";
 
-static const std::set<std::string> stringAttrs = {
-    "attribute_text_font_family_regular",
-    "attribute_text_font_family_medium",
-    "description_current_location",
-    "description_add_location",
-    "description_select_location",
-    "description_share_location",
-    "description_send_location",
-    "description_locating",
-    "description_location",
-    "description_send_current_location",
-    "description_relocation",
-    "description_punch_in",
-    "description_current_position",
-    "description_paste",
-    "description_download",
-    "description_download_file",
-    "description_save",
-    "description_save_image",
-    "description_save_file",
-    "description_download_and_share",
-    "description_receive",
-    "description_continue_to_receive",
-    "description_save_to_gallery",
-    "description_export_to_gallery",
-    "description_quick_save_to_gallery",
-    "description_quick_resave_to_gallery",
-    "draggable",
-    "divider_shadow_enable",
-    "camera_input",
-    "menu_bg_blur_effect_enable",
-    "menu_double_border_enable",
-    "section_unfocus_effect_enable",
-    "section_unfocus_color",
-    "sheet_type",
-    "sheet_bottom",
-    "multiple_dialog_display",
-    "menu_expand_display",
-    "popup_double_border_enable",
-    "popup_outer_border_color",
-    "popup_inner_border_color",
-    "dialog_expand_display",
-    "show_password_directly",
-    "textfield_show_handle",
-    "dialog_radius_level10",
-    "dialog_icon_primary",
-    "dialog_font_primary",
-    "menu_has_filter",
-    "calendar_picker_dialog_button_transparent",
-    "calendar_picker_dialog_divider_transparent",
-    "textfield_accessibility_property_clear",
-    "textfield_accessibility_show_password",
-    "textfield_accessibility_hide_password",
-    "rich_editor_show_handle",
-    "text_show_handle"
-};
+static const std::set<std::string> stringAttrs = { "attribute_text_font_family_regular",
+    "attribute_text_font_family_medium", "description_current_location", "description_add_location",
+    "description_select_location", "description_share_location", "description_send_location", "description_locating",
+    "description_location", "description_send_current_location", "description_relocation", "description_punch_in",
+    "description_current_position", "description_paste", "description_download", "description_download_file",
+    "description_save", "description_save_image", "description_save_file", "description_download_and_share",
+    "description_receive", "description_continue_to_receive", "description_save_to_gallery",
+    "description_export_to_gallery", "description_quick_save_to_gallery", "description_quick_resave_to_gallery",
+    "draggable", "divider_shadow_enable", "camera_input", "menu_bg_blur_effect_enable", "menu_double_border_enable",
+    "section_unfocus_effect_enable", "section_unfocus_color", "sheet_type", "sheet_bottom", "multiple_dialog_display",
+    "menu_expand_display", "popup_double_border_enable", "popup_outer_border_color", "popup_inner_border_color",
+    "dialog_expand_display", "show_password_directly", "textfield_show_handle", "dialog_radius_level10",
+    "dialog_icon_primary", "dialog_font_primary", "menu_has_filter", "calendar_picker_dialog_button_transparent",
+    "calendar_picker_dialog_divider_transparent", "textfield_accessibility_property_clear",
+    "textfield_accessibility_show_password", "textfield_accessibility_hide_password", "rich_editor_show_handle",
+    "text_show_handle" };
 
 void ParseNumberUnit(const std::string& value, std::string& number, std::string& unit)
 {
@@ -123,7 +83,7 @@ DimensionUnit ParseDimensionUnit(const std::string& unit)
         return DimensionUnit::VP;
     }
 }
-}
+} // namespace
 
 void ResourceThemeStyle::ParseContent()
 {
@@ -165,7 +125,7 @@ void ResourceThemeStyle::ParseContent()
 
 void ResourceThemeStyle::OnParseStyle()
 {
-    for (auto& [patternName, patternMap]: patternAttrs_) {
+    for (auto& [patternName, patternMap] : patternAttrs_) {
         auto patternStyle = AceType::MakeRefPtr<ResourceThemeStyle>(resAdapter_);
         patternStyle->SetName(patternName);
         patternStyle->parentStyle_ = AceType::WeakClaim(this);

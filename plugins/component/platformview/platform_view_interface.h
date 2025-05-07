@@ -50,8 +50,8 @@ public:
         return -1;
     }
     virtual void Dispose() {}
-protected:
 
+protected:
     ACE_DISALLOW_COPY_AND_MOVE(PlatformViewInterface);
 };
 } // namespace OHOS::Ace::NG

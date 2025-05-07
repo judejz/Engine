@@ -17,8 +17,8 @@
  * @addtogroup CryptoSymCipherApi
  * @{
  *
- * @brief Describe the functions provided by the openHarmony symmetric key encryption
- *  and decryption interface for applications.
+ * @brief Describe the functions provided by the openHarmony symmetric key
+ * encryption and decryption interface for applications.
  *
  * @since 12
  */
@@ -50,12 +50,13 @@ extern "C" {
  * @since 12
  */
 typedef enum {
-    /** Indicates the parameters such as iv. */
-    CRYPTO_IV_DATABLOB = 100,
-    /** Indicates the additional Authenticated Data in GCM mode. */
-    CRYPTO_AAD_DATABLOB = 101,
-    /** Indicates the output tag from the encryption operation. The tag is used for integrity check. */
-    CRYPTO_TAG_DATABLOB = 102,
+  /** Indicates the parameters such as iv. */
+  CRYPTO_IV_DATABLOB = 100,
+  /** Indicates the additional Authenticated Data in GCM mode. */
+  CRYPTO_AAD_DATABLOB = 101,
+  /** Indicates the output tag from the encryption operation. The tag is used
+     for integrity check. */
+  CRYPTO_TAG_DATABLOB = 102,
 } CryptoSymCipher_ParamsType;
 
 /**
@@ -76,14 +77,20 @@ typedef struct OH_CryptoSymCipherParams OH_CryptoSymCipherParams;
  * @brief Create a symmetric key cipher params.
  *
  * @param params Indicates the pointer to the cipher params context.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoSymCipherParams_Create(OH_CryptoSymCipherParams **params);
+OH_Crypto_ErrCode
+OH_CryptoSymCipherParams_Create(OH_CryptoSymCipherParams **params);
 
 /**
  * @brief Set a parameter to the cipher params context.
@@ -91,15 +98,22 @@ OH_Crypto_ErrCode OH_CryptoSymCipherParams_Create(OH_CryptoSymCipherParams **par
  * @param params Indicates the parameters context.
  * @param paramsType Set cipher parameters.
  * @param value Indicates the setParam result.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoSymCipherParams_SetParam(OH_CryptoSymCipherParams *params,
-    CryptoSymCipher_ParamsType paramsType, Crypto_DataBlob *value);
+OH_Crypto_ErrCode
+OH_CryptoSymCipherParams_SetParam(OH_CryptoSymCipherParams *params,
+                                  CryptoSymCipher_ParamsType paramsType,
+                                  Crypto_DataBlob *value);
 
 /**
  * @brief Destroy the cipher params context.
@@ -110,72 +124,103 @@ OH_Crypto_ErrCode OH_CryptoSymCipherParams_SetParam(OH_CryptoSymCipherParams *pa
 void OH_CryptoSymCipherParams_Destroy(OH_CryptoSymCipherParams *params);
 
 /**
- * @brief Create a symmetric key cipher context according to the given algorithm name.
+ * @brief Create a symmetric key cipher context according to the given algorithm
+ * name.
  *
- * @param algoName Indicates the algorithm name used to generate the symmetric key cipher context.
- *  Example AES128|GCM|PKCS7.
+ * @param algoName Indicates the algorithm name used to generate the symmetric
+ * key cipher context. Example AES128|GCM|PKCS7.
  * @param ctx Indicates the pointer to the symmetric key cipher context.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCipher **ctx);
+OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName,
+                                            OH_CryptoSymCipher **ctx);
 
 /**
- * @brief Init the crypto operation with the given crypto mode, key and parameters.
+ * @brief Init the crypto operation with the given crypto mode, key and
+ * parameters.
  *
  * @param ctx Indicates the symmetric key cipher context.
  * @param mod Indicates the crypto mode is encryption or decryption.
  * @param key Indicates the symmetric key or the asymmetric key.
  * @param params Indicates the algorithm parameters such as IV.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @see OH_CryptoSymCipher_Update
  * @see OH_CryptoSymCipher_Final
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoSymCipher_Init(OH_CryptoSymCipher *ctx, Crypto_CipherMode mod,
-    OH_CryptoSymKey *key, OH_CryptoSymCipherParams *params);
+OH_Crypto_ErrCode OH_CryptoSymCipher_Init(OH_CryptoSymCipher *ctx,
+                                          Crypto_CipherMode mod,
+                                          OH_CryptoSymKey *key,
+                                          OH_CryptoSymCipherParams *params);
 
 /**
- * @brief Update the crypto operation with the input data, and feed back the encrypted or decrypted data.
+ * @brief Update the crypto operation with the input data, and feed back the
+ * encrypted or decrypted data.
  *
  * @param ctx Indicates the symmetric key cipher context.
  * @param in Indicates the data to be encrypted or decrypted.
  * @param out Indicates the data to be update encrypted or decrypted.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @see OH_CryptoSymCipher_Init
  * @see OH_CryptoSymCipher_Final
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoSymCipher_Update(OH_CryptoSymCipher *ctx, Crypto_DataBlob *in, Crypto_DataBlob *out);
+OH_Crypto_ErrCode OH_CryptoSymCipher_Update(OH_CryptoSymCipher *ctx,
+                                            Crypto_DataBlob *in,
+                                            Crypto_DataBlob *out);
 
 /**
- * @brief Finish the crypto operation, encrypt or decrypt the input data, and then feed back the output data.
+ * @brief Finish the crypto operation, encrypt or decrypt the input data, and
+ * then feed back the output data.
  *
  * @param ctx Indicates the symmetric key cipher context.
  * @param in Indicates the data to be encrypted or decrypted.
  * @param out Indicates the data to be finally encrypted or decrypted.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @see OH_CryptoSymCipher_Init
  * @see OH_CryptoSymCipher_Update
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoSymCipher_Final(OH_CryptoSymCipher *ctx, Crypto_DataBlob *in, Crypto_DataBlob *out);
+OH_Crypto_ErrCode OH_CryptoSymCipher_Final(OH_CryptoSymCipher *ctx,
+                                           Crypto_DataBlob *in,
+                                           Crypto_DataBlob *out);
 
 /**
  * @brief Get the algorithm name of the symmetric key cipher context.
@@ -193,7 +238,6 @@ const char *OH_CryptoSymCipher_GetAlgoName(OH_CryptoSymCipher *ctx);
  * @since 12
  */
 void OH_CryptoSymCipher_Destroy(OH_CryptoSymCipher *ctx);
-
 
 #ifdef __cplusplus
 }

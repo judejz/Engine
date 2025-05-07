@@ -23,13 +23,13 @@ namespace OHOS {
 namespace Media {
 class ImagePackerEx : public ImagePacker {
 public:
-    ImagePackerEx() = default;
-    ~ImagePackerEx() = default;
-    using ImagePacker::StartPacking;
-    uint32_t StartPacking(PackerStream &outputStream, const PackOption &option);
+  ImagePackerEx() = default;
+  ~ImagePackerEx() = default;
+  using ImagePacker::StartPacking;
+  uint32_t StartPacking(PackerStream &outputStream, const PackOption &option);
 
 private:
-    DISALLOW_COPY_AND_MOVE(ImagePackerEx);
+  DISALLOW_COPY_AND_MOVE(ImagePackerEx);
 };
 } // namespace Media
 } // namespace OHOS

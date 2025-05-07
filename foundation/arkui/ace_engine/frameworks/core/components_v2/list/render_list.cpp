@@ -444,7 +444,7 @@ void RenderList::CalculateLanes()
              "%{public}f, maxLaneLength_: %{public}f",
             maxLanes, minLanes, minLaneLength_, maxLaneLength_);
     } while (0);
-    if (lanes != lanes_) {  // if lanes changes, adjust startIndex_
+    if (lanes != lanes_) { // if lanes changes, adjust startIndex_
         lanes_ = lanes;
         if (lanes > 1) {
             size_t startIndex = startIndex_ - GetItemRelativeIndex(startIndex_) % static_cast<size_t>(lanes);
@@ -656,7 +656,7 @@ void RenderList::PerformLayout()
     // Check if reach the end of list
     reachEnd_ = LessOrEqual(curMainPos, mainSize);
     bool noEdgeEffect = (scrollable_ && scrollable_->IsAnimationNotRunning()) ||
-        !(scrollEffect_ && scrollEffect_->IsSpringEffect()) || autoScrollingForItemMove_;
+                        !(scrollEffect_ && scrollEffect_->IsSpringEffect()) || autoScrollingForItemMove_;
     if (noEdgeEffect && reachEnd_) {
         // Adjust end of list to match the end of layout
         if (LessNotEqual(curMainPos, mainSize)) {

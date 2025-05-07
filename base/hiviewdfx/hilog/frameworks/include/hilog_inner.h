@@ -22,8 +22,9 @@
 extern "C" {
 #endif
 
-int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int domain, const char *tag,
-    const char *fmt, va_list ap);
+int HiLogPrintArgs(const LogType type, const LogLevel level,
+                   const unsigned int domain, const char *tag, const char *fmt,
+                   va_list ap);
 
 #ifdef __cplusplus
 }

@@ -16,10 +16,10 @@
 #ifndef RENDER_SERVICE_BASE_SRC_PLATFORM_WINDOWS_RS_SURFACE_FRAME_WINDOWS_H
 #define RENDER_SERVICE_BASE_SRC_PLATFORM_WINDOWS_RS_SURFACE_FRAME_WINDOWS_H
 
-#include "platform/drawing/rs_surface_frame.h"
-
 #include <include/core/SkSurface.h>
 #include <memory>
+
+#include "platform/drawing/rs_surface_frame.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -39,7 +39,7 @@ private:
 
     void CreateSurface();
 
-    RenderContext *renderContext_ = nullptr;
+    RenderContext* renderContext_ = nullptr;
     std::unique_ptr<uint32_t[]> addr_ = nullptr;
     int32_t width_ = 0;
     int32_t height_ = 0;

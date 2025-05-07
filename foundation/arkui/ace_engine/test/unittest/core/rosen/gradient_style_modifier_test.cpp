@@ -15,6 +15,7 @@
 #include <memory>
 
 #include "gtest/gtest.h"
+
 #include "core/components_ng/render/adapter/gradient_style_modifier.h"
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 
@@ -27,8 +28,7 @@ namespace {
 constexpr double MAX_COLOR_STOP = 100.0;
 }
 
-class GradientStyleModifierTest : public testing::Test {
-};
+class GradientStyleModifierTest : public testing::Test {};
 
 /**
  * @tc.name: gradientPropertyTest007

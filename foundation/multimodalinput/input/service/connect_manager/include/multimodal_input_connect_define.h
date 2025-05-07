@@ -21,13 +21,13 @@
 namespace OHOS {
 namespace MMI {
 struct ConnectDefReq {
-    int32_t moduleId;
-    std::string clientName;
+  int32_t moduleId;
+  std::string clientName;
 };
 
 struct ConnectDefResp {
-    int32_t returnCode;
-    int32_t allocedSocketId;
+  int32_t returnCode;
+  int32_t allocedSocketId;
 };
 } // namespace MMI
 } // namespace OHOS

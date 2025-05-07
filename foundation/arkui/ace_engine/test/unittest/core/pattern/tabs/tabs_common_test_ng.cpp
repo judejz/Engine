@@ -21,12 +21,12 @@ namespace {} // namespace
 
 class TabsCommonTestNg : public TabsTestNg {
 public:
-    AssertionResult IsEqualNextFocusNode(FocusStep step,
-        const RefPtr<FrameNode>& currentNode, const RefPtr<FrameNode>& expectNextNode);
+    AssertionResult IsEqualNextFocusNode(
+        FocusStep step, const RefPtr<FrameNode>& currentNode, const RefPtr<FrameNode>& expectNextNode);
 };
 
-AssertionResult TabsCommonTestNg::IsEqualNextFocusNode(FocusStep step,
-    const RefPtr<FrameNode>& currentNode, const RefPtr<FrameNode>& expectNextNode)
+AssertionResult TabsCommonTestNg::IsEqualNextFocusNode(
+    FocusStep step, const RefPtr<FrameNode>& currentNode, const RefPtr<FrameNode>& expectNextNode)
 {
     RefPtr<FocusHub> currentFocusNode = currentNode->GetOrCreateFocusHub();
     currentFocusNode->RequestFocusImmediately();
@@ -286,10 +286,10 @@ HWTEST_F(TabsCommonTestNg, TabBarAccessibilityProperty006, TestSize.Level1)
 }
 
 /**
-* @tc.name: TabBarAccessibilityProperty007
-* @tc.desc: test SetSpecificSupportAction
-* @tc.type: FUNC
-*/
+ * @tc.name: TabBarAccessibilityProperty007
+ * @tc.desc: test SetSpecificSupportAction
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsCommonTestNg, TabBarAccessibilityProperty007, TestSize.Level1)
 {
     /**
@@ -344,10 +344,10 @@ HWTEST_F(TabsCommonTestNg, TabBarAccessibilityProperty008, TestSize.Level1)
 }
 
 /**
-* @tc.name: TabBarAccessibilityProperty009
-* @tc.desc: test SetSpecificSupportAction
-* @tc.type: FUNC
-*/
+ * @tc.name: TabBarAccessibilityProperty009
+ * @tc.desc: test SetSpecificSupportAction
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsCommonTestNg, TabBarAccessibilityProperty009, TestSize.Level1)
 {
     /**

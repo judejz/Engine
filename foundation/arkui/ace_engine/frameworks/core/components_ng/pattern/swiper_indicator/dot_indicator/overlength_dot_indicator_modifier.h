@@ -29,8 +29,7 @@ class OverlengthDotIndicatorModifier : public DotIndicatorModifier {
 
 public:
     OverlengthDotIndicatorModifier()
-        : DotIndicatorModifier(),
-          firstPointOpacity_(AceType::MakeRefPtr<AnimatablePropertyUint8>(0)),
+        : DotIndicatorModifier(), firstPointOpacity_(AceType::MakeRefPtr<AnimatablePropertyUint8>(0)),
           newPointOpacity_(AceType::MakeRefPtr<AnimatablePropertyUint8>(0)),
           unselectedIndicatorWidth_(AceType::MakeRefPtr<AnimatablePropertyVectorFloat>(LinearVector<float>(0))),
           unselectedIndicatorHeight_(AceType::MakeRefPtr<AnimatablePropertyVectorFloat>(LinearVector<float>(0)))
@@ -57,7 +56,7 @@ public:
     {
         realItemCount_ = realItemCount;
     }
-   
+
     void SetMaxDisplayCount(int32_t maxDisplayCount)
     {
         maxDisplayCount_ = maxDisplayCount;
@@ -223,8 +222,8 @@ private:
     LinearVector<float> animationEndIndicatorWidth_ = {};
     LinearVector<float> animationStartIndicatorHeight_ = {};
     LinearVector<float> animationEndIndicatorHeight_ = {};
-    std::pair<float, float> overlongSelectedStartCenterX_ = { 0.0f, 0.0f};
-    std::pair<float, float> overlongSelectedEndCenterX_ = { 0.0f, 0.0f};
+    std::pair<float, float> overlongSelectedStartCenterX_ = { 0.0f, 0.0f };
+    std::pair<float, float> overlongSelectedEndCenterX_ = { 0.0f, 0.0f };
     OffsetF normalMargin_ = { 0, 0 };
 
     int32_t animationStartIndex_ = 0;

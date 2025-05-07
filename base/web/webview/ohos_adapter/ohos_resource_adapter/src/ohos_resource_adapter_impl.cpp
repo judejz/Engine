@@ -25,8 +25,8 @@
 #include "if_system_ability_manager.h"
 #include "iservice_registry.h"
 #include "nweb_log.h"
-#include "system_ability_definition.h"
 #include "ohos_adapter_helper.h"
+#include "system_ability_definition.h"
 
 using namespace OHOS::AbilityBase;
 
@@ -78,15 +78,14 @@ std::shared_ptr<Global::Resource::ResourceManager> GetResourceMgr(
     }
     auto moduleContext = context->CreateModuleContext(bundleName, moduleName);
     if (!moduleContext) {
-        WVLOG_E("Failed to crate module context, bundleName: %{public}s, moduleName: %{public}s.",
-            bundleName.c_str(), moduleName.c_str());
+        WVLOG_E("Failed to crate module context, bundleName: %{public}s, moduleName: %{public}s.", bundleName.c_str(),
+            moduleName.c_str());
         return nullptr;
     }
     return moduleContext->GetResourceManager();
 }
 
-bool ParseRawFile(const std::string& rawFile,
-    std::string& bundleName, std::string& moduleName, std::string& fileName)
+bool ParseRawFile(const std::string& rawFile, std::string& bundleName, std::string& moduleName, std::string& fileName)
 {
     if (rawFile.substr(0, RAWFILE_PREFIX.size()) != RAWFILE_PREFIX) {
         WVLOG_D("ParseRawFile failed, rawfile: %{public}s", rawFile.c_str());
@@ -151,10 +150,10 @@ std::string GetNWebHapPath()
 }
 } // namespace
 
-OhosFileMapperImpl::OhosFileMapperImpl(std::unique_ptr<OHOS::AbilityBase::FileMapper> fileMap,
-    const std::shared_ptr<Extractor>& extractor): extractor_(extractor), fileMap_(std::move(fileMap))
-{
-}
+OhosFileMapperImpl::OhosFileMapperImpl(
+    std::unique_ptr<OHOS::AbilityBase::FileMapper> fileMap, const std::shared_ptr<Extractor>& extractor)
+    : extractor_(extractor), fileMap_(std::move(fileMap))
+{}
 
 int32_t OhosFileMapperImpl::GetFd()
 {
@@ -163,27 +162,27 @@ int32_t OhosFileMapperImpl::GetFd()
 
 int32_t OhosFileMapperImpl::GetOffset()
 {
-    return fileMap_ ? fileMap_->GetOffset(): -1;
+    return fileMap_ ? fileMap_->GetOffset() : -1;
 }
 
 std::string OhosFileMapperImpl::GetFileName()
 {
-    return fileMap_ ? fileMap_->GetFileName(): "";
+    return fileMap_ ? fileMap_->GetFileName() : "";
 }
 
 bool OhosFileMapperImpl::IsCompressed()
 {
-    return fileMap_ ? fileMap_->IsCompressed(): false;
+    return fileMap_ ? fileMap_->IsCompressed() : false;
 }
 
 void* OhosFileMapperImpl::GetDataPtr()
 {
-    return fileMap_ ? fileMap_->GetDataPtr(): nullptr;
+    return fileMap_ ? fileMap_->GetDataPtr() : nullptr;
 }
 
 size_t OhosFileMapperImpl::GetDataLen()
 {
-    return fileMap_ ? fileMap_->GetDataLen(): 0;
+    return fileMap_ ? fileMap_->GetDataLen() : 0;
 }
 
 bool OhosFileMapperImpl::UnzipData(uint8_t** dest, size_t& len)
@@ -224,13 +223,12 @@ void OhosResourceAdapterImpl::Init(const std::string& hapPath)
     }
 }
 
-bool OhosResourceAdapterImpl::GetRawFileData(const std::string& rawFile, size_t& len,
-    uint8_t** dest, bool isSys)
+bool OhosResourceAdapterImpl::GetRawFileData(const std::string& rawFile, size_t& len, uint8_t** dest, bool isSys)
 {
     std::unique_ptr<uint8_t[]> data;
     bool result;
     if (isSys) {
-        result =  GetRawFileData(sysExtractor_, rawFile, len, data);
+        result = GetRawFileData(sysExtractor_, rawFile, len, data);
         if (result) {
             *dest = data.release();
         }
@@ -268,8 +266,8 @@ bool OhosResourceAdapterImpl::GetRawFileData(const std::string& rawFile, size_t&
     return result;
 }
 
-bool OhosResourceAdapterImpl::GetResourceString(const std::string& bundleName,
-    const std::string& moduleName, const int32_t resId, std::string& result)
+bool OhosResourceAdapterImpl::GetResourceString(
+    const std::string& bundleName, const std::string& moduleName, const int32_t resId, std::string& result)
 {
     auto resourceManager = GetResourceMgr(bundleName, moduleName);
     if (!resourceManager) {
@@ -281,22 +279,21 @@ bool OhosResourceAdapterImpl::GetResourceString(const std::string& bundleName,
     return false;
 }
 
-std::shared_ptr<OhosFileMapper> OhosResourceAdapterImpl::GetRawFileMapper(const std::string& rawFile,
-    bool isSys)
+std::shared_ptr<OhosFileMapper> OhosResourceAdapterImpl::GetRawFileMapper(const std::string& rawFile, bool isSys)
 {
-    return GetRawFileMapper(isSys? sysExtractor_: extractor_, rawFile);
+    return GetRawFileMapper(isSys ? sysExtractor_ : extractor_, rawFile);
 }
 
 bool OhosResourceAdapterImpl::IsRawFileExist(const std::string& rawFile, bool isSys)
 {
-    return HasEntry(isSys? sysExtractor_: extractor_, rawFile);
+    return HasEntry(isSys ? sysExtractor_ : extractor_, rawFile);
 }
 
-bool OhosResourceAdapterImpl::GetRawFileLastModTime(const std::string& rawFile,
-    uint16_t& date, uint16_t& time, bool isSys)
+bool OhosResourceAdapterImpl::GetRawFileLastModTime(
+    const std::string& rawFile, uint16_t& date, uint16_t& time, bool isSys)
 {
     FileInfo info;
-    if (GetFileInfo(isSys? sysExtractor_: extractor_, rawFile, info)) {
+    if (GetFileInfo(isSys ? sysExtractor_ : extractor_, rawFile, info)) {
         date = info.lastModDate;
         time = info.lastModTime;
         return true;
@@ -307,7 +304,7 @@ bool OhosResourceAdapterImpl::GetRawFileLastModTime(const std::string& rawFile,
 bool OhosResourceAdapterImpl::GetRawFileLastModTime(const std::string& rawFile, time_t& time, bool isSys)
 {
     FileInfo info;
-    if (GetFileInfo(isSys? sysExtractor_: extractor_, rawFile, info)) {
+    if (GetFileInfo(isSys ? sysExtractor_ : extractor_, rawFile, info)) {
         uint16_t modifiedDate = info.lastModDate;
         uint16_t modifiedTime = info.lastModTime;
         struct tm newTime;
@@ -325,8 +322,8 @@ bool OhosResourceAdapterImpl::GetRawFileLastModTime(const std::string& rawFile, 
 }
 
 // static
-bool OhosResourceAdapterImpl::HasEntry(const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager,
-    const std::string& rawFile)
+bool OhosResourceAdapterImpl::HasEntry(
+    const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager, const std::string& rawFile)
 {
     if (!manager) {
         return false;
@@ -343,13 +340,13 @@ bool OhosResourceAdapterImpl::GetFileInfo(const std::shared_ptr<OHOS::AbilityBas
     return manager->GetFileInfo(rawFile, info);
 }
 
-std::string OhosResourceAdapterImpl::GetModuleName(const char *configStr, size_t len)
+std::string OhosResourceAdapterImpl::GetModuleName(const char* configStr, size_t len)
 {
     if (configStr == nullptr) {
         return std::string();
     }
     std::string config(configStr, len);
-    static const char *key = "\"moduleName\"";
+    static const char* key = "\"moduleName\"";
     auto idx = config.find(key);
     if (idx == std::string::npos) {
         return std::string();
@@ -367,7 +364,7 @@ std::string OhosResourceAdapterImpl::GetModuleName(const char *configStr, size_t
     return retStr;
 }
 
-std::string OhosResourceAdapterImpl::ParseModuleName(const std::shared_ptr<Extractor> &manager)
+std::string OhosResourceAdapterImpl::ParseModuleName(const std::shared_ptr<Extractor>& manager)
 {
     if (manager == nullptr) {
         return std::string();
@@ -380,7 +377,7 @@ std::string OhosResourceAdapterImpl::ParseModuleName(const std::shared_ptr<Extra
         return std::string();
     }
     // parse config.json
-    std::string mName = GetModuleName(reinterpret_cast<char *>(configBuf.get()), len);
+    std::string mName = GetModuleName(reinterpret_cast<char*>(configBuf.get()), len);
     if (mName.size() == 0) {
         WVLOG_E("parse moduleName from config.json error");
         return std::string();
@@ -388,8 +385,8 @@ std::string OhosResourceAdapterImpl::ParseModuleName(const std::shared_ptr<Extra
     return mName;
 }
 
-bool OhosResourceAdapterImpl::GetRawFileData(const std::shared_ptr<Extractor>& manager,
-    const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]>& dest)
+bool OhosResourceAdapterImpl::GetRawFileData(const std::shared_ptr<Extractor>& manager, const std::string& rawFile,
+    size_t& len, std::unique_ptr<uint8_t[]>& dest)
 {
     if (!manager) {
         return false;
@@ -407,8 +404,7 @@ bool OhosResourceAdapterImpl::GetRawFileData(const std::shared_ptr<Extractor>& m
 }
 
 std::shared_ptr<OhosFileMapper> OhosResourceAdapterImpl::GetRawFileMapper(
-    const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager,
-    const std::string& rawFile)
+    const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager, const std::string& rawFile)
 {
     if (!manager) {
         return nullptr;
@@ -424,6 +420,6 @@ std::shared_ptr<OhosFileMapper> OhosResourceAdapterImpl::GetRawFileMapper(
         return nullptr;
     }
     bool isCompressed = fileMap->IsCompressed();
-    return std::make_shared<OhosFileMapperImpl>(std::move(fileMap), isCompressed ? manager: nullptr);
+    return std::make_shared<OhosFileMapperImpl>(std::move(fileMap), isCompressed ? manager : nullptr);
 }
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb

@@ -25,38 +25,34 @@
 
 namespace OHOS {
 namespace MMI {
-template<class T>
-size_t GetObject(T &object, const uint8_t *data, size_t size)
-{
-    size_t objectSize = sizeof(object);
-    if (objectSize > size) {
-        return 0;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
-    if (ret != EOK) {
-        return 0;
-    }
-    return objectSize;
+template <class T>
+size_t GetObject(T &object, const uint8_t *data, size_t size) {
+  size_t objectSize = sizeof(object);
+  if (objectSize > size) {
+    return 0;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
+  if (ret != EOK) {
+    return 0;
+  }
+  return objectSize;
 }
 
-void SetPointerLocationFuzzTest(const uint8_t* data, size_t size)
-{
-    size_t startPos = 0;
-    int32_t pointerX;
-    startPos += GetObject<int32_t>(pointerX, data + startPos, size - startPos);
-    int32_t pointerY;
-    startPos += GetObject<int32_t>(pointerY, data + startPos, size - startPos);
-    MMI_HILOGD("Call InputManager::SetPointerLocation");
-    InputManager::GetInstance()->SetPointerLocation(pointerX, pointerY);
+void SetPointerLocationFuzzTest(const uint8_t *data, size_t size) {
+  size_t startPos = 0;
+  int32_t pointerX;
+  startPos += GetObject<int32_t>(pointerX, data + startPos, size - startPos);
+  int32_t pointerY;
+  startPos += GetObject<int32_t>(pointerY, data + startPos, size - startPos);
+  MMI_HILOGD("Call InputManager::SetPointerLocation");
+  InputManager::GetInstance()->SetPointerLocation(pointerX, pointerY);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::SetPointerLocationFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::SetPointerLocationFuzzTest(data, size);
+  return 0;
 }
-

@@ -47,12 +47,10 @@ bool TouchEventActuator::HandleEvent(const TouchEvent& point)
 
 bool TouchEventActuator::TriggerTouchCallBack(const TouchEvent& point)
 {
-    if (point.type == TouchType::DOWN &&
-        firstInputTimeWithId_.find(point.id) == firstInputTimeWithId_.end()) {
+    if (point.type == TouchType::DOWN && firstInputTimeWithId_.find(point.id) == firstInputTimeWithId_.end()) {
         firstInputTimeWithId_[point.id] = point.time;
     }
-    if (point.type == TouchType::UP &&
-        firstInputTimeWithId_.find(point.id) != firstInputTimeWithId_.end()) {
+    if (point.type == TouchType::UP && firstInputTimeWithId_.find(point.id) != firstInputTimeWithId_.end()) {
         int64_t overTime = GetSysTimestamp();
         int64_t inputTime = static_cast<int64_t>(firstInputTimeWithId_[point.id].time_since_epoch().count());
         if (SystemProperties::GetTraceInputEventEnabled()) {
@@ -82,8 +80,7 @@ bool TouchEventActuator::TriggerTouchCallBack(const TouchEvent& point)
     event.SetDeviceId(lastPoint.deviceId);
     TouchLocationInfo changedInfo("onTouch", lastPoint.originalId);
     PointF lastLocalPoint(lastPoint.x, lastPoint.y);
-    NGGestureRecognizer::Transform(lastLocalPoint, GetAttachedNode(), false,
-        isPostEventResult_, point.postEventNodeId);
+    NGGestureRecognizer::Transform(lastLocalPoint, GetAttachedNode(), false, isPostEventResult_, point.postEventNodeId);
     auto localX = static_cast<float>(lastLocalPoint.GetX());
     auto localY = static_cast<float>(lastLocalPoint.GetY());
     changedInfo.SetLocalLocation(Offset(localX, localY));
@@ -114,8 +111,7 @@ bool TouchEventActuator::TriggerTouchCallBack(const TouchEvent& point)
         float screenX = item.screenX;
         float screenY = item.screenY;
         PointF localPoint(globalX, globalY);
-        NGGestureRecognizer::Transform(localPoint, GetAttachedNode(),
-            false, isPostEventResult_, point.postEventNodeId);
+        NGGestureRecognizer::Transform(localPoint, GetAttachedNode(), false, isPostEventResult_, point.postEventNodeId);
         auto localX = static_cast<float>(localPoint.GetX());
         auto localY = static_cast<float>(localPoint.GetY());
         TouchLocationInfo info("onTouch", item.originalId);
@@ -141,8 +137,7 @@ bool TouchEventActuator::TriggerTouchCallBack(const TouchEvent& point)
         float screenX = item.screenX;
         float screenY = item.screenY;
         PointF localPoint(globalX, globalY);
-        NGGestureRecognizer::Transform(localPoint, GetAttachedNode(), false,
-            isPostEventResult_, point.postEventNodeId);
+        NGGestureRecognizer::Transform(localPoint, GetAttachedNode(), false, isPostEventResult_, point.postEventNodeId);
         auto localX = static_cast<float>(localPoint.GetX());
         auto localY = static_cast<float>(localPoint.GetY());
         TouchLocationInfo historyInfo("onTouch", item.originalId);

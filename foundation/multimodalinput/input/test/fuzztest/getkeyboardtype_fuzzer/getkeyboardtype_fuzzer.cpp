@@ -25,37 +25,34 @@
 
 namespace OHOS {
 namespace MMI {
-template<class T>
-size_t GetObject(const uint8_t *data, size_t size, T &object)
-{
-    size_t objectSize = sizeof(object);
-    if (objectSize > size) {
-        return 0;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
-    if (ret != EOK) {
-        return 0;
-    }
-    return objectSize;
+template <class T>
+size_t GetObject(const uint8_t *data, size_t size, T &object) {
+  size_t objectSize = sizeof(object);
+  if (objectSize > size) {
+    return 0;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
+  if (ret != EOK) {
+    return 0;
+  }
+  return objectSize;
 }
 
-void GetKeyboardTypeFuzzTest(const uint8_t* data, size_t size)
-{
-    int32_t deviceId;
-    size_t startPos = 0;
-    startPos += GetObject<int32_t>(data + startPos, size - startPos, deviceId);
-    auto fun = [](int32_t keyboardType) {
-        MMI_HILOGD("Get keyboard type success");
-    };
-    InputManager::GetInstance()->GetKeyboardType(deviceId, fun);
+void GetKeyboardTypeFuzzTest(const uint8_t *data, size_t size) {
+  int32_t deviceId;
+  size_t startPos = 0;
+  startPos += GetObject<int32_t>(data + startPos, size - startPos, deviceId);
+  auto fun = [](int32_t keyboardType) {
+    MMI_HILOGD("Get keyboard type success");
+  };
+  InputManager::GetInstance()->GetKeyboardType(deviceId, fun);
 }
 } // namespace MMI
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::GetKeyboardTypeFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::GetKeyboardTypeFuzzTest(data, size);
+  return 0;
 }

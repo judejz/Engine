@@ -18,30 +18,29 @@
 #include "utils/utf.h"
 
 namespace OHOS {
-    void UtfFuzzTest(const uint8_t* data, size_t size)
-    {
-        using namespace panda::utf;
+void UtfFuzzTest(const uint8_t *data, size_t size)
+{
+    using namespace panda::utf;
 
-        std::string str(data, data + size);
-        const uint8_t* string_data = CStringAsMutf8(const_cast<char*>(str.c_str()));
+    std::string str(data, data + size);
+    const uint8_t *string_data = CStringAsMutf8(const_cast<char *>(str.c_str()));
 
-        Mutf8AsCString(data);
-        IsAvailableNextUtf16Code(static_cast<uint16_t>(size));
+    Mutf8AsCString(data);
+    IsAvailableNextUtf16Code(static_cast<uint16_t>(size));
 
-        if (IsValidModifiedUTF8(string_data)) {
-            Mutf8Less mutf8Less;
-            mutf8Less(string_data, string_data);
-        }
-
-        SplitUtf16Pair(static_cast<uint32_t>(size));
+    if (IsValidModifiedUTF8(string_data)) {
+        Mutf8Less mutf8Less;
+        mutf8Less(string_data, string_data);
     }
+
+    SplitUtf16Pair(static_cast<uint32_t>(size));
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::UtfFuzzTest(data, size);
     return 0;
 }
-

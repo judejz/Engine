@@ -20,40 +20,42 @@ namespace OHOS {
 namespace AudioStandard {
 
 enum SaSdkAudioVolumeType {
-    /**
-     * Indicates audio streams of voices in calls.
-     */
-    SASDK_STREAM_VOICE_CALL = 0,
-    /**
-     * Indicates audio streams for music.
-     */
-    SASDK_STREAM_MUSIC = 1,
-    /**
-     * Indicates audio streams for ringtones.
-     */
-    SASDK_STREAM_RING = 2,
+  /**
+   * Indicates audio streams of voices in calls.
+   */
+  SASDK_STREAM_VOICE_CALL = 0,
+  /**
+   * Indicates audio streams for music.
+   */
+  SASDK_STREAM_MUSIC = 1,
+  /**
+   * Indicates audio streams for ringtones.
+   */
+  SASDK_STREAM_RING = 2,
 };
 
 /**
- * @brief The AudioSaSdk class is an abstract definition of audio sasdk abilities.
+ * @brief The AudioSaSdk class is an abstract definition of audio sasdk
+ * abilities.
  */
 class AudioSaSdk {
 public:
-    static AudioSaSdk *GetInstance();
+  static AudioSaSdk *GetInstance();
 
-    AudioSaSdk();
+  AudioSaSdk();
 
-    ~AudioSaSdk();
+  ~AudioSaSdk();
 
-    /**
-     * @brief Is stream active.
-     *
-     * @param volumeType audio volume type.
-     * @return Returns <b>true</b> if the rendering is successfully started; returns <b>false</b> otherwise.
-     * @since 11
-     */
-    bool IsStreamActive(SaSdkAudioVolumeType volumeType);
+  /**
+   * @brief Is stream active.
+   *
+   * @param volumeType audio volume type.
+   * @return Returns <b>true</b> if the rendering is successfully started;
+   * returns <b>false</b> otherwise.
+   * @since 11
+   */
+  bool IsStreamActive(SaSdkAudioVolumeType volumeType);
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
-#endif  // AUDIO_SASDK_H
+} // namespace AudioStandard
+} // namespace OHOS
+#endif // AUDIO_SASDK_H

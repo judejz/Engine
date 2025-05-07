@@ -26,12 +26,12 @@ class TabBarPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(TabBarPaintMethod, NodePaintMethod)
 
 public:
-    TabBarPaintMethod(const RefPtr<TabBarModifier>& tabBarModifier,
-        const std::vector<bool>& gradientRegions, const Color& backgroundColor,
-        const IndicatorStyle& indicatorStyle, const OffsetF& indicatorOffset, bool hasIndicator)
-        : tabBarModifier_(tabBarModifier), gradientRegions_(gradientRegions),
-        backgroundColor_(backgroundColor), indicatorStyle_(indicatorStyle),
-        indicatorOffset_(indicatorOffset), hasIndicator_(hasIndicator) {}
+    TabBarPaintMethod(const RefPtr<TabBarModifier>& tabBarModifier, const std::vector<bool>& gradientRegions,
+        const Color& backgroundColor, const IndicatorStyle& indicatorStyle, const OffsetF& indicatorOffset,
+        bool hasIndicator)
+        : tabBarModifier_(tabBarModifier), gradientRegions_(gradientRegions), backgroundColor_(backgroundColor),
+          indicatorStyle_(indicatorStyle), indicatorOffset_(indicatorOffset), hasIndicator_(hasIndicator)
+    {}
     ~TabBarPaintMethod() override = default;
 
     CanvasDrawFunction GetForegroundDrawFunction(PaintWrapper* paintWrapper) override;
@@ -45,10 +45,10 @@ private:
         float shadowMargin, float gradientWidth, float padding);
     static void PaintRightGradient(RSCanvas& context, const RectF& barRect, const Color& backgroundColor,
         float shadowMargin, float gradientWidth, float padding);
-    static void PaintTopGradient(RSCanvas& context, const RectF& barRect, const Color& backgroundColor,
-        float shadowMargin, float gradientWidth);
-    static void PaintBottomGradient(RSCanvas& context, const RectF& barRect, const Color& backgroundColor,
-        float shadowMargin, float gradientWidth);
+    static void PaintTopGradient(
+        RSCanvas& context, const RectF& barRect, const Color& backgroundColor, float shadowMargin, float gradientWidth);
+    static void PaintBottomGradient(
+        RSCanvas& context, const RectF& barRect, const Color& backgroundColor, float shadowMargin, float gradientWidth);
     static void PaintGradientRect(RSCanvas& context, const RSRect& gradientRect, const Color& backgroundColor,
         const RSPoint& startPoint, const RSPoint& endPoint, float shadowMargin, float gradientWidth);
 

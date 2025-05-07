@@ -30,7 +30,7 @@ namespace {
 #if defined(NWEB_ENTERPRISE_DEVICE_MANAGER_ENABLE)
 const char* const BROWSER_POLICY_CHANGED_EVENT = "com.ohos.edm.browserpolicychanged";
 #endif
-}
+} // namespace
 
 // static
 EnterpriseDeviceManagementAdapterImpl& EnterpriseDeviceManagementAdapterImpl::GetInstance()
@@ -41,9 +41,9 @@ EnterpriseDeviceManagementAdapterImpl& EnterpriseDeviceManagementAdapterImpl::Ge
 
 #if defined(NWEB_ENTERPRISE_DEVICE_MANAGER_ENABLE)
 NWebEdmEventSubscriber::NWebEdmEventSubscriber(
-    EventFwk::CommonEventSubscribeInfo& in,
-    std::shared_ptr<EdmPolicyChangedEventCallbackAdapter> eventCallback)
-    : EventFwk::CommonEventSubscriber(in), eventCallback_(eventCallback) {}
+    EventFwk::CommonEventSubscribeInfo& in, std::shared_ptr<EdmPolicyChangedEventCallbackAdapter> eventCallback)
+    : EventFwk::CommonEventSubscriber(in), eventCallback_(eventCallback)
+{}
 
 void NWebEdmEventSubscriber::OnReceiveEvent(const EventFwk::CommonEventData& data)
 {

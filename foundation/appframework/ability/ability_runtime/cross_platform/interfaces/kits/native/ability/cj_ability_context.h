@@ -25,50 +25,50 @@ namespace AbilityRuntime {
 namespace Platform {
 class CJAbilityContext : public FFI::FFIData {
 public:
-    explicit CJAbilityContext(const std::shared_ptr<AbilityContext>& abilityContext)
-        : context_(abilityContext) {};
+    explicit CJAbilityContext(const std::shared_ptr<AbilityContext>& abilityContext) : context_(abilityContext) {};
 
     std::shared_ptr<AbilityContext> GetAbilityContext();
-//     sptr<IRemoteObject> GetToken();
-//     std::string GetPreferencesDir();
-//     std::string GetDatabaseDir();
-//     std::string GetBundleName();
-//     int32_t GetArea();
-//     std::shared_ptr<AppExecFwk::AbilityInfo> GetAbilityInfo();
-//     std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo();
-//     std::shared_ptr<AppExecFwk::Configuration> GetConfiguration();
-//     int32_t StartAbility(const AAFwk::Want& want);
-//     int32_t StartAbility(const AAFwk::Want& want, const AAFwk::StartOptions& startOptions);
-//     int32_t StartAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
-//     int32_t StartAbilityWithAccount(
-//         const AAFwk::Want& want, int32_t accountId, const AAFwk::StartOptions& startOptions);
-//     int32_t StartServiceExtensionAbility(const AAFwk::Want& want);
-//     int32_t StartServiceExtensionAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
-//     int32_t StopServiceExtensionAbility(const AAFwk::Want& want);
-//     int32_t StopServiceExtensionAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
-//     int32_t TerminateSelf();
-//     int32_t TerminateSelfWithResult(const AAFwk::Want& want, int32_t resultCode);
-//     std::tuple<int32_t, bool> IsTerminating();
-//     bool ConnectAbility(const AAFwk::Want& want, int64_t connectionId);
-//     int32_t ConnectAbilityWithAccount(
-//         const AAFwk::Want& want, int32_t accountId, int64_t connectionId);
-//     void DisconnectAbility(const AAFwk::Want& want, int64_t connectionId);
-//     int32_t StartAbilityForResult(const AAFwk::Want& want, int32_t requestCode, RuntimeTask&& task);
-//     int32_t StartAbilityForResult(
-//         const AAFwk::Want& want, const AAFwk::StartOptions& startOptions, int32_t requestCode, RuntimeTask&& task);
-//     int32_t StartAbilityForResultWithAccount(
-//         const AAFwk::Want& want, int32_t accountId, int32_t requestCode, RuntimeTask&& task);
-//     int32_t StartAbilityForResultWithAccount(const AAFwk::Want& want, int32_t accountId,
-//         const AAFwk::StartOptions& startOptions, int32_t requestCode, RuntimeTask&& task);
-//     int32_t RequestPermissionsFromUser(
-//         AppExecFwk::Ability* ability, std::vector<std::string>& permissions, PermissionRequestTask&& task);
-//     void InheritWindowMode(AAFwk::Want& want);
-//     int32_t RequestDialogService(AAFwk::Want& want, RequestDialogResultTask&& task);
+    //     sptr<IRemoteObject> GetToken();
+    //     std::string GetPreferencesDir();
+    //     std::string GetDatabaseDir();
+    //     std::string GetBundleName();
+    //     int32_t GetArea();
+    //     std::shared_ptr<AppExecFwk::AbilityInfo> GetAbilityInfo();
+    //     std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo();
+    //     std::shared_ptr<AppExecFwk::Configuration> GetConfiguration();
+    //     int32_t StartAbility(const AAFwk::Want& want);
+    //     int32_t StartAbility(const AAFwk::Want& want, const AAFwk::StartOptions& startOptions);
+    //     int32_t StartAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
+    //     int32_t StartAbilityWithAccount(
+    //         const AAFwk::Want& want, int32_t accountId, const AAFwk::StartOptions& startOptions);
+    //     int32_t StartServiceExtensionAbility(const AAFwk::Want& want);
+    //     int32_t StartServiceExtensionAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
+    //     int32_t StopServiceExtensionAbility(const AAFwk::Want& want);
+    //     int32_t StopServiceExtensionAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
+    //     int32_t TerminateSelf();
+    //     int32_t TerminateSelfWithResult(const AAFwk::Want& want, int32_t resultCode);
+    //     std::tuple<int32_t, bool> IsTerminating();
+    //     bool ConnectAbility(const AAFwk::Want& want, int64_t connectionId);
+    //     int32_t ConnectAbilityWithAccount(
+    //         const AAFwk::Want& want, int32_t accountId, int64_t connectionId);
+    //     void DisconnectAbility(const AAFwk::Want& want, int64_t connectionId);
+    //     int32_t StartAbilityForResult(const AAFwk::Want& want, int32_t requestCode, RuntimeTask&& task);
+    //     int32_t StartAbilityForResult(
+    //         const AAFwk::Want& want, const AAFwk::StartOptions& startOptions, int32_t requestCode, RuntimeTask&&
+    //         task);
+    //     int32_t StartAbilityForResultWithAccount(
+    //         const AAFwk::Want& want, int32_t accountId, int32_t requestCode, RuntimeTask&& task);
+    //     int32_t StartAbilityForResultWithAccount(const AAFwk::Want& want, int32_t accountId,
+    //         const AAFwk::StartOptions& startOptions, int32_t requestCode, RuntimeTask&& task);
+    //     int32_t RequestPermissionsFromUser(
+    //         AppExecFwk::Ability* ability, std::vector<std::string>& permissions, PermissionRequestTask&& task);
+    //     void InheritWindowMode(AAFwk::Want& want);
+    //     int32_t RequestDialogService(AAFwk::Want& want, RequestDialogResultTask&& task);
 
-// #ifdef SUPPORT_GRAPHICS
-//     int32_t SetMissionLabel(const std::string& label);
-//     int32_t SetMissionIcon(const std::shared_ptr<OHOS::Media::PixelMap>& icon);
-// #endif
+    // #ifdef SUPPORT_GRAPHICS
+    //     int32_t SetMissionLabel(const std::string& label);
+    //     int32_t SetMissionIcon(const std::shared_ptr<OHOS::Media::PixelMap>& icon);
+    // #endif
 
 private:
     std::shared_ptr<AbilityContext> context_;

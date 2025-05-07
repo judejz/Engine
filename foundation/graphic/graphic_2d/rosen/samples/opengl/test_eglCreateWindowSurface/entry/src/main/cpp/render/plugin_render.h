@@ -16,17 +16,17 @@
 #ifndef PLUGIN_RENDER_H
 #define PLUGIN_RENDER_H
 
-#include <string>
-#include <unordered_map>
 #include <ace/xcomponent/native_interface_xcomponent.h>
 #include <napi/native_api.h>
+#include <string>
+#include <unordered_map>
 
 #include "egl_core.h"
 
 namespace OHOS {
 class PluginRender {
 public:
-    explicit PluginRender(const std::string &id);
+    explicit PluginRender(const std::string& id);
     ~PluginRender()
     {
         if (eglcore_ != nullptr) {
@@ -35,16 +35,16 @@ public:
             eglcore_ = nullptr;
         }
     }
-    static PluginRender *GetInstance(std::string &id);
-    static void Release(std::string &id);
+    static PluginRender* GetInstance(std::string& id);
+    static void Release(std::string& id);
     static napi_value NapiDrawRectangle(napi_env env, napi_callback_info info);
     static void Export(napi_env env, napi_value exports);
 
 public:
-    static std::unordered_map<std::string, PluginRender *> instance_;
+    static std::unordered_map<std::string, PluginRender*> instance_;
     static OH_NativeXComponent_Callback callback_;
 
-    EGLCore *eglcore_ = nullptr;
+    EGLCore* eglcore_ = nullptr;
     std::string id_ = "";
 };
 } // namespace OHOS

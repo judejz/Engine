@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-
 #include "gtest/gtest.h"
+
 #include "render/rs_colorful_shadow_filter.h"
 
 using namespace testing;
@@ -87,7 +87,8 @@ HWTEST_F(RSColorfulShadowFilterTest, DrawImageRectTest002, TestSize.Level1)
     RSColorfulShadowFilter shadowFilter(blurRadius, offsetX, offsetY);
 
     Drawing::Canvas canvas;
-    std::shared_ptr<Drawing::Image> image = std::make_shared<Drawing::Image>();;
+    std::shared_ptr<Drawing::Image> image = std::make_shared<Drawing::Image>();
+    ;
     Drawing::Rect src;
     Drawing::Rect dst;
     shadowFilter.DrawImageRect(canvas, image, src, dst);

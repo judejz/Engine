@@ -19,45 +19,45 @@
 
 namespace panda::es2panda::ir {
 
-void TSTemplateLiteralType::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : references_) {
-        cb(it);
-    }
+void TSTemplateLiteralType::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : references_) {
+    cb(it);
+  }
 
-    for (auto *it : quasis_) {
-        cb(it);
-    }
+  for (auto *it : quasis_) {
+    cb(it);
+  }
 }
 
-void TSTemplateLiteralType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSTemplateLiteralType"}, {"references", references_}, {"quasis", quasis_}});
+void TSTemplateLiteralType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSTemplateLiteralType"},
+               {"references", references_},
+               {"quasis", quasis_}});
 }
 
-void TSTemplateLiteralType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSTemplateLiteralType::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSTemplateLiteralType::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    // TODO(huangyu): Implement checker for template literal type
-    return nullptr;
+checker::Type *
+TSTemplateLiteralType::Check([[maybe_unused]] checker::Checker *checker) const {
+  // TODO(huangyu): Implement checker for template literal type
+  return nullptr;
 }
 
-checker::Type *TSTemplateLiteralType::GetType(checker::Checker *checker) const
-{
-    // TODO(huangyu): Implement GetType for template literal type
-    return nullptr;
+checker::Type *TSTemplateLiteralType::GetType(checker::Checker *checker) const {
+  // TODO(huangyu): Implement GetType for template literal type
+  return nullptr;
 }
 
-void TSTemplateLiteralType::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    for (auto iter = references_.begin(); iter != references_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
-    }
+void TSTemplateLiteralType::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  for (auto iter = references_.begin(); iter != references_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+  }
 
-    for (auto iter = quasis_.begin(); iter != quasis_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsTemplateElement();
-    }
+  for (auto iter = quasis_.begin(); iter != quasis_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsTemplateElement();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

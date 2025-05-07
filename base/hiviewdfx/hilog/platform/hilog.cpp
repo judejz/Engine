@@ -18,52 +18,49 @@
 #include <cstdarg>
 #include <cstdio>
 
-int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int domain, const char *tag,
-    const char *fmt, va_list ap);
+int HiLogPrintArgs(const LogType type, const LogLevel level,
+                   const unsigned int domain, const char *tag, const char *fmt,
+                   va_list ap);
 
 namespace OHOS {
 namespace HiviewDFX {
-#define HILOG_VA_ARGS_PROCESS(ret, level) \
-    do { \
-        va_list args; \
-        va_start(args, fmt); \
-        (ret) = ::HiLogPrintArgs(label.type, (level), label.domain, label.tag, fmt, args); \
-        va_end(args); \
-    } while (0)
+#define HILOG_VA_ARGS_PROCESS(ret, level)                                      \
+  do {                                                                         \
+    va_list args;                                                              \
+    va_start(args, fmt);                                                       \
+    (ret) = ::HiLogPrintArgs(label.type, (level), label.domain, label.tag,     \
+                             fmt, args);                                       \
+    va_end(args);                                                              \
+  } while (0)
 
-int HiLog::Debug(const HiLogLabel &label, const char *fmt, ...)
-{
-    int ret;
-    HILOG_VA_ARGS_PROCESS(ret, LOG_DEBUG);
-    return ret;
+int HiLog::Debug(const HiLogLabel &label, const char *fmt, ...) {
+  int ret;
+  HILOG_VA_ARGS_PROCESS(ret, LOG_DEBUG);
+  return ret;
 }
 
-int HiLog::Info(const HiLogLabel &label, const char *fmt, ...)
-{
-    int ret;
-    HILOG_VA_ARGS_PROCESS(ret, LOG_INFO);
-    return ret;
+int HiLog::Info(const HiLogLabel &label, const char *fmt, ...) {
+  int ret;
+  HILOG_VA_ARGS_PROCESS(ret, LOG_INFO);
+  return ret;
 }
 
-int HiLog::Warn(const HiLogLabel &label, const char *fmt, ...)
-{
-    int ret;
-    HILOG_VA_ARGS_PROCESS(ret, LOG_WARN);
-    return ret;
+int HiLog::Warn(const HiLogLabel &label, const char *fmt, ...) {
+  int ret;
+  HILOG_VA_ARGS_PROCESS(ret, LOG_WARN);
+  return ret;
 }
 
-int HiLog::Error(const HiLogLabel &label, const char *fmt, ...)
-{
-    int ret;
-    HILOG_VA_ARGS_PROCESS(ret, LOG_ERROR);
-    return ret;
+int HiLog::Error(const HiLogLabel &label, const char *fmt, ...) {
+  int ret;
+  HILOG_VA_ARGS_PROCESS(ret, LOG_ERROR);
+  return ret;
 }
 
-int HiLog::Fatal(const HiLogLabel &label, const char *fmt, ...)
-{
-    int ret;
-    HILOG_VA_ARGS_PROCESS(ret, LOG_FATAL);
-    return ret;
+int HiLog::Fatal(const HiLogLabel &label, const char *fmt, ...) {
+  int ret;
+  HILOG_VA_ARGS_PROCESS(ret, LOG_FATAL);
+  return ret;
 }
 } // namespace HiviewDFX
 } // namespace OHOS

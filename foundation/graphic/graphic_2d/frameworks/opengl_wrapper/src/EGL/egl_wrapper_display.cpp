@@ -19,49 +19,47 @@
 #if USE_IGRAPHICS_EXTENDS_HOOKS
 #include "egl_wrapper_hook.h"
 #endif
+#include "egl_blob_cache.h"
 #include "egl_wrapper_context.h"
 #include "egl_wrapper_surface.h"
-#include "thread_private_data_ctl.h"
-#include "wrapper_log.h"
-#include "egl_blob_cache.h"
 #include "external_window.h"
 #include "surface.h"
+#include "thread_private_data_ctl.h"
 #include "window.h"
+#include "wrapper_log.h"
 
 namespace OHOS {
-static constexpr const char *VENDOR_VALUE = "OpenHarmony";
-static constexpr const char *VERSION_VALUE_1_4 = "1.4 OpenHarmony EGL";
-static constexpr const char *VERSION_VALUE_1_5 = "1.5 OpenHarmony EGL";
-static constexpr const char *CLIENT_API_VALUE = "OpenGL_ES";
-static constexpr const char *EXTENSION_VALUE =
-    "EGL_KHR_mutable_render_buffer "
-    "EGL_KHR_config_attribs "
-    "EGL_KHR_image_base "
-    "EGL_KHR_gl_colorspace "
-    "EGL_KHR_get_all_proc_addresses "
-    "EGL_KHR_no_config_context "
-    "EGL_IMG_context_priority "
-    "EGL_EXT_pixel_format_float "
-    "EGL_ARM_pixmap_multisample_discard "
-    "EGL_EXT_protected_content "
-    "EGL_ARM_implicit_external_sync "
-    "EGL_KHR_gl_texture_2D_image "
-    "EGL_KHR_gl_renderbuffer_image "
-    "EGL_KHR_create_context "
-    "EGL_KHR_surfaceless_context "
-    "EGL_KHR_gl_texture_cubemap_image "
-    "EGL_EXT_create_context_robustness "
-    "EGL_EXT_image_gl_colorspace "
-    "EGL_EXT_platform_base "
-    "EGL_ANDROID_presentation_time "
-    "EGL_ANDROID_get_native_client_buffer "
-    "EGL_ANDROID_native_fence_sync "
-    "EGL_KHR_partial_update "
-    "EGL_KHR_image "
-    "EGL_KHR_fence_sync "
-    "EGL_KHR_wait_sync "
-    "EGL_EXT_protected_surface "
-;
+static constexpr const char* VENDOR_VALUE = "OpenHarmony";
+static constexpr const char* VERSION_VALUE_1_4 = "1.4 OpenHarmony EGL";
+static constexpr const char* VERSION_VALUE_1_5 = "1.5 OpenHarmony EGL";
+static constexpr const char* CLIENT_API_VALUE = "OpenGL_ES";
+static constexpr const char* EXTENSION_VALUE = "EGL_KHR_mutable_render_buffer "
+                                               "EGL_KHR_config_attribs "
+                                               "EGL_KHR_image_base "
+                                               "EGL_KHR_gl_colorspace "
+                                               "EGL_KHR_get_all_proc_addresses "
+                                               "EGL_KHR_no_config_context "
+                                               "EGL_IMG_context_priority "
+                                               "EGL_EXT_pixel_format_float "
+                                               "EGL_ARM_pixmap_multisample_discard "
+                                               "EGL_EXT_protected_content "
+                                               "EGL_ARM_implicit_external_sync "
+                                               "EGL_KHR_gl_texture_2D_image "
+                                               "EGL_KHR_gl_renderbuffer_image "
+                                               "EGL_KHR_create_context "
+                                               "EGL_KHR_surfaceless_context "
+                                               "EGL_KHR_gl_texture_cubemap_image "
+                                               "EGL_EXT_create_context_robustness "
+                                               "EGL_EXT_image_gl_colorspace "
+                                               "EGL_EXT_platform_base "
+                                               "EGL_ANDROID_presentation_time "
+                                               "EGL_ANDROID_get_native_client_buffer "
+                                               "EGL_ANDROID_native_fence_sync "
+                                               "EGL_KHR_partial_update "
+                                               "EGL_KHR_image "
+                                               "EGL_KHR_fence_sync "
+                                               "EGL_KHR_wait_sync "
+                                               "EGL_EXT_protected_surface ";
 
 EglWrapperDisplay EglWrapperDisplay::wrapperDisp_;
 
@@ -75,7 +73,7 @@ EglWrapperDisplay::~EglWrapperDisplay()
     WLOGD("");
 }
 
-void EglWrapperDisplay::UpdateQueryValue(EGLint *major, EGLint *minor)
+void EglWrapperDisplay::UpdateQueryValue(EGLint* major, EGLint* minor)
 {
     if (minor != nullptr && major != nullptr) {
         // 1 is major version, 5 is minor version.
@@ -86,7 +84,7 @@ void EglWrapperDisplay::UpdateQueryValue(EGLint *major, EGLint *minor)
     extensionValue_ = EXTENSION_VALUE;
 }
 
-EGLBoolean EglWrapperDisplay::Init(EGLint *major, EGLint *minor)
+EGLBoolean EglWrapperDisplay::Init(EGLint* major, EGLint* minor)
 {
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
     if (refCnt_ > 0) { // wait other thread init.
@@ -136,7 +134,7 @@ EGLBoolean EglWrapperDisplay::Terminate()
         WLOGI("display is not Init.");
         return EGL_TRUE;
     }
-    
+
     refCnt_--;
     if (refCnt_ > 0) {
         return EGL_TRUE;
@@ -155,12 +153,11 @@ EGLBoolean EglWrapperDisplay::Terminate()
     return EGL_FALSE;
 }
 
-EGLBoolean EglWrapperDisplay::InternalMakeCurrent(
-    EglWrapperSurface *draw, EglWrapperSurface *read, EglWrapperContext *ctx,
-    bool isAfterHook, EglWrapperContext *curCtx)
+EGLBoolean EglWrapperDisplay::InternalMakeCurrent(EglWrapperSurface* draw, EglWrapperSurface* read,
+    EglWrapperContext* ctx, bool isAfterHook, EglWrapperContext* curCtx)
 {
     WLOGD("");
-    EGLContext actualCtx  = EGL_NO_CONTEXT;
+    EGLContext actualCtx = EGL_NO_CONTEXT;
     EGLSurface actualDraw = EGL_NO_SURFACE;
     EGLSurface actualRead = EGL_NO_SURFACE;
     if (draw != nullptr) {
@@ -180,7 +177,7 @@ EGLBoolean EglWrapperDisplay::InternalMakeCurrent(
     if (table->isLoad && table->egl.eglMakeCurrent) {
         ret = table->egl.eglMakeCurrent(disp_, actualDraw, actualRead, actualCtx);
         if (ret == EGL_TRUE) {
-            GlHookTable *hookTable = &gGlHookNoContext;
+            GlHookTable* hookTable = &gGlHookNoContext;
             if (ctx != nullptr) {
                 hookTable = &gWrapperHook.gl;
                 ctx->SetCurrentSurface(draw, read);
@@ -200,9 +197,8 @@ EGLBoolean EglWrapperDisplay::InternalMakeCurrent(
 }
 
 #if USE_IGRAPHICS_EXTENDS_HOOKS
-void EglWrapperDisplay::ChooseHookTable(bool isAfterHook,
-    const EglWrapperContext *ctx, const EglWrapperContext *curCtx,
-    GlHookTable **ppHookTable)
+void EglWrapperDisplay::ChooseHookTable(
+    bool isAfterHook, const EglWrapperContext* ctx, const EglWrapperContext* curCtx, GlHookTable** ppHookTable)
 {
     if (ppHookTable == nullptr) {
         return;
@@ -225,9 +221,9 @@ EGLBoolean EglWrapperDisplay::MakeCurrent(EGLSurface draw, EGLSurface read, EGLC
 {
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperContext *ctxPtr = nullptr;
-    EglWrapperSurface *surDrawPtr = nullptr;
-    EglWrapperSurface *surReadPtr = nullptr;
+    EglWrapperContext* ctxPtr = nullptr;
+    EglWrapperSurface* surDrawPtr = nullptr;
+    EglWrapperSurface* surReadPtr = nullptr;
 
     if (ctx != EGL_NO_CONTEXT) {
         ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
@@ -274,12 +270,12 @@ EGLBoolean EglWrapperDisplay::MakeCurrentAfterHook(EGLSurface draw, EGLSurface r
 {
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperContext *ctxPtr = nullptr;
-    EglWrapperSurface *surDrawPtr = nullptr;
-    EglWrapperSurface *surReadPtr = nullptr;
+    EglWrapperContext* ctxPtr = nullptr;
+    EglWrapperSurface* surDrawPtr = nullptr;
+    EglWrapperSurface* surReadPtr = nullptr;
 
     EGLContext curC = ThreadPrivateDataCtl::GetContext();
-    EglWrapperContext *curCtx = EglWrapperContext::GetWrapperContext(curC);
+    EglWrapperContext* curCtx = EglWrapperContext::GetWrapperContext(curC);
 
     if (ctx != EGL_NO_CONTEXT) {
         ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
@@ -321,10 +317,10 @@ EGLBoolean EglWrapperDisplay::MakeCurrentAfterHook(EGLSurface draw, EGLSurface r
 }
 #endif
 
-EglWrapperDisplay *EglWrapperDisplay::GetWrapperDisplay(EGLDisplay display)
+EglWrapperDisplay* EglWrapperDisplay::GetWrapperDisplay(EGLDisplay display)
 {
     WLOGD("");
-    EglWrapperDisplay *disp = reinterpret_cast<EglWrapperDisplay *>(display);
+    EglWrapperDisplay* disp = reinterpret_cast<EglWrapperDisplay*>(display);
     if (disp == &wrapperDisp_) {
         return disp;
     }
@@ -332,8 +328,8 @@ EglWrapperDisplay *EglWrapperDisplay::GetWrapperDisplay(EGLDisplay display)
     return nullptr;
 }
 
-EGLDisplay EglWrapperDisplay::GetEglNativeDisplay(EGLenum platform,
-    EGLNativeDisplayType disp, const EGLAttrib *attribList)
+EGLDisplay EglWrapperDisplay::GetEglNativeDisplay(
+    EGLenum platform, EGLNativeDisplayType disp, const EGLAttrib* attribList)
 {
     WLOGD("");
     EglWrapperDispatchTablePtr table = &gWrapperHook;
@@ -362,8 +358,7 @@ EGLDisplay EglWrapperDisplay::GetEglNativeDisplay(EGLenum platform,
     return (disp_ == EGL_NO_DISPLAY) ? disp_ : (EGLDisplay)&wrapperDisp_;
 }
 
-EGLDisplay EglWrapperDisplay::GetEglNativeDisplayExt(EGLenum platform,
-    void *disp, const EGLint *attribList)
+EGLDisplay EglWrapperDisplay::GetEglNativeDisplayExt(EGLenum platform, void* disp, const EGLint* attribList)
 {
     WLOGD("");
     EglWrapperDispatchTablePtr table = &gWrapperHook;
@@ -376,15 +371,13 @@ EGLDisplay EglWrapperDisplay::GetEglNativeDisplayExt(EGLenum platform,
     return (disp_ == EGL_NO_DISPLAY) ? disp_ : (EGLDisplay)&wrapperDisp_;
 }
 
-EGLDisplay EglWrapperDisplay::GetEglDisplay(EGLenum platform,
-    EGLNativeDisplayType disp, const EGLAttrib *attribList)
+EGLDisplay EglWrapperDisplay::GetEglDisplay(EGLenum platform, EGLNativeDisplayType disp, const EGLAttrib* attribList)
 {
     WLOGD("");
     return wrapperDisp_.GetEglNativeDisplay(platform, disp, attribList);
 }
 
-EGLDisplay EglWrapperDisplay::GetEglDisplayExt(EGLenum platform,
-    void *disp, const EGLint *attribList)
+EGLDisplay EglWrapperDisplay::GetEglDisplayExt(EGLenum platform, void* disp, const EGLint* attribList)
 {
     return wrapperDisp_.GetEglNativeDisplayExt(platform, disp, attribList);
 }
@@ -402,7 +395,7 @@ bool EglWrapperDisplay::ValidateEglSurface(EGLSurface surf)
 }
 
 #if USE_IGRAPHICS_EXTENDS_HOOKS
-int EglWrapperDisplay::ChooseGlesVersion(const EGLint *attribList)
+int EglWrapperDisplay::ChooseGlesVersion(const EGLint* attribList)
 {
     int version = EglWrapperDispatchTable::GLESV1_INDEX;
     if (attribList) {
@@ -418,14 +411,14 @@ int EglWrapperDisplay::ChooseGlesVersion(const EGLint *attribList)
 }
 #endif
 
-EGLContext EglWrapperDisplay::CreateEglContext(EGLConfig config, EGLContext shareList, const EGLint *attribList)
+EGLContext EglWrapperDisplay::CreateEglContext(EGLConfig config, EGLContext shareList, const EGLint* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
     EGLContext shareCtx = EGL_NO_CONTEXT;
     if (shareList != EGL_NO_CONTEXT) {
-        EglWrapperContext *ctxPtr = EglWrapperContext::GetWrapperContext(shareList);
+        EglWrapperContext* ctxPtr = EglWrapperContext::GetWrapperContext(shareList);
         if (!CheckObject(ctxPtr)) {
             WLOGE("EGLContext is invalid.");
             ThreadPrivateDataCtl::SetError(EGL_BAD_CONTEXT);
@@ -458,7 +451,7 @@ EGLBoolean EglWrapperDisplay::DestroyEglContext(EGLContext context)
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperContext *ctxPtr = EglWrapperContext::GetWrapperContext(context);
+    EglWrapperContext* ctxPtr = EglWrapperContext::GetWrapperContext(context);
     if (!CheckObject(ctxPtr)) {
         WLOGE("EGLContext is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_CONTEXT);
@@ -482,7 +475,7 @@ EGLBoolean EglWrapperDisplay::DestroyEglContext(EGLContext context)
     return ret;
 }
 
-EGLSurface EglWrapperDisplay::CreateEglSurface(EGLConfig config, NativeWindowType window, const EGLint *attribList)
+EGLSurface EglWrapperDisplay::CreateEglSurface(EGLConfig config, NativeWindowType window, const EGLint* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
@@ -513,7 +506,7 @@ EGLBoolean EglWrapperDisplay::DestroyEglSurface(EGLSurface surf)
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -537,13 +530,13 @@ EGLBoolean EglWrapperDisplay::DestroyEglSurface(EGLSurface surf)
     return ret;
 }
 
-void EglWrapperDisplay::AddObject(EglWrapperObject *obj)
+void EglWrapperDisplay::AddObject(EglWrapperObject* obj)
 {
     std::lock_guard<std::mutex> lock(lockMutex_);
     objects_.insert(obj);
 }
 
-void EglWrapperDisplay::RemoveObject(EglWrapperObject *obj)
+void EglWrapperDisplay::RemoveObject(EglWrapperObject* obj)
 {
     std::lock_guard<std::mutex> lock(lockMutex_);
     objects_.erase(obj);
@@ -558,7 +551,7 @@ void EglWrapperDisplay::ClearObjects()
     objects_.clear();
 }
 
-bool EglWrapperDisplay::CheckObject(EglWrapperObject *obj)
+bool EglWrapperDisplay::CheckObject(EglWrapperObject* obj)
 {
     std::lock_guard<std::mutex> lock(lockMutex_);
     if (objects_.find(obj) != objects_.end()) {
@@ -574,7 +567,7 @@ EGLBoolean EglWrapperDisplay::CopyBuffers(EGLSurface surf, NativePixmapType targ
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -592,7 +585,7 @@ EGLBoolean EglWrapperDisplay::CopyBuffers(EGLSurface surf, NativePixmapType targ
     return ret;
 }
 
-EGLSurface EglWrapperDisplay::CreatePbufferSurface(EGLConfig config, const EGLint *attribList)
+EGLSurface EglWrapperDisplay::CreatePbufferSurface(EGLConfig config, const EGLint* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
@@ -612,8 +605,8 @@ EGLSurface EglWrapperDisplay::CreatePbufferSurface(EGLConfig config, const EGLin
     return EGL_NO_SURFACE;
 }
 
-EGLSurface EglWrapperDisplay::CreatePixmapSurface(EGLConfig config,
-    EGLNativePixmapType pixmap, const EGLint* attribList)
+EGLSurface EglWrapperDisplay::CreatePixmapSurface(
+    EGLConfig config, EGLNativePixmapType pixmap, const EGLint* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
@@ -633,12 +626,12 @@ EGLSurface EglWrapperDisplay::CreatePixmapSurface(EGLConfig config,
     return EGL_NO_SURFACE;
 }
 
-EGLBoolean EglWrapperDisplay::QueryContext(EGLContext ctx, EGLint attribute, EGLint *value)
+EGLBoolean EglWrapperDisplay::QueryContext(EGLContext ctx, EGLint attribute, EGLint* value)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperContext *ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
+    EglWrapperContext* ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
     if (!CheckObject(ctxPtr)) {
         WLOGE("EGLContext is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_CONTEXT);
@@ -648,8 +641,7 @@ EGLBoolean EglWrapperDisplay::QueryContext(EGLContext ctx, EGLint attribute, EGL
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglQueryContext) {
-        ret = table->egl.eglQueryContext(disp_,
-            ctxPtr->GetEglContext(), attribute, value);
+        ret = table->egl.eglQueryContext(disp_, ctxPtr->GetEglContext(), attribute, value);
     } else {
         WLOGE("eglQueryContext is invalid.");
     }
@@ -657,12 +649,12 @@ EGLBoolean EglWrapperDisplay::QueryContext(EGLContext ctx, EGLint attribute, EGL
     return ret;
 }
 
-EGLBoolean EglWrapperDisplay::QuerySurface(EGLSurface surf, EGLint attribute, EGLint *value)
+EGLBoolean EglWrapperDisplay::QuerySurface(EGLSurface surf, EGLint attribute, EGLint* value)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -672,8 +664,7 @@ EGLBoolean EglWrapperDisplay::QuerySurface(EGLSurface surf, EGLint attribute, EG
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglQuerySurface) {
-        ret = table->egl.eglQuerySurface(disp_,
-            surfPtr->GetEglSurface(), attribute, value);
+        ret = table->egl.eglQuerySurface(disp_, surfPtr->GetEglSurface(), attribute, value);
     } else {
         WLOGE("eglQuerySurface is invalid.");
     }
@@ -686,7 +677,7 @@ EGLBoolean EglWrapperDisplay::SwapBuffers(EGLSurface surf)
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
     if (!CheckObject(surfPtr)) {
         if (surfPtr != nullptr && surfPtr->GetEglSurface() == nullptr) {
             WLOGE("INparament is invalid.");
@@ -713,7 +704,7 @@ EGLBoolean EglWrapperDisplay::BindTexImage(EGLSurface surf, EGLint buffer)
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -736,7 +727,7 @@ EGLBoolean EglWrapperDisplay::ReleaseTexImage(EGLSurface surf, EGLint buffer)
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -759,7 +750,7 @@ EGLBoolean EglWrapperDisplay::SurfaceAttrib(EGLSurface surf, EGLint attribute, E
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -769,8 +760,7 @@ EGLBoolean EglWrapperDisplay::SurfaceAttrib(EGLSurface surf, EGLint attribute, E
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglSurfaceAttrib) {
-        ret = table->egl.eglSurfaceAttrib(disp_,
-            surfPtr->GetEglSurface(), attribute, value);
+        ret = table->egl.eglSurfaceAttrib(disp_, surfPtr->GetEglSurface(), attribute, value);
     } else {
         WLOGE("eglSurfaceAttrib is invalid.");
     }
@@ -779,16 +769,14 @@ EGLBoolean EglWrapperDisplay::SurfaceAttrib(EGLSurface surf, EGLint attribute, E
 }
 
 EGLSurface EglWrapperDisplay::CreatePbufferFromClientBuffer(
-    EGLenum buftype, EGLClientBuffer buffer,
-    EGLConfig config, const EGLint *attribList)
+    EGLenum buftype, EGLClientBuffer buffer, EGLConfig config, const EGLint* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglCreatePbufferFromClientBuffer) {
-        EGLSurface surf = table->egl.eglCreatePbufferFromClientBuffer(
-            disp_, buftype, buffer, config, attribList);
+        EGLSurface surf = table->egl.eglCreatePbufferFromClientBuffer(disp_, buftype, buffer, config, attribList);
         if (surf != EGL_NO_SURFACE) {
             return new EglWrapperSurface(this, surf);
         } else {
@@ -801,15 +789,15 @@ EGLSurface EglWrapperDisplay::CreatePbufferFromClientBuffer(
     return EGL_NO_SURFACE;
 }
 
-EGLImage EglWrapperDisplay::CreateImage(EGLContext ctx, EGLenum target,
-    EGLClientBuffer buffer, const EGLAttrib *attribList)
+EGLImage EglWrapperDisplay::CreateImage(
+    EGLContext ctx, EGLenum target, EGLClientBuffer buffer, const EGLAttrib* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EGLContext actualCtx  = EGL_NO_CONTEXT;
+    EGLContext actualCtx = EGL_NO_CONTEXT;
     if (ctx != EGL_NO_CONTEXT) {
-        EglWrapperContext *ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
+        EglWrapperContext* ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
         if (CheckObject(ctxPtr)) {
             actualCtx = ctxPtr->GetEglContext();
         }
@@ -841,8 +829,8 @@ EGLBoolean EglWrapperDisplay::DestroyImage(EGLImage img)
     return ret;
 }
 
-EGLSurface EglWrapperDisplay::CreatePlatformWindowSurface(EGLConfig config,
-    void *nativeWindow, const EGLAttrib *attribList)
+EGLSurface EglWrapperDisplay::CreatePlatformWindowSurface(
+    EGLConfig config, void* nativeWindow, const EGLAttrib* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
@@ -855,8 +843,7 @@ EGLSurface EglWrapperDisplay::CreatePlatformWindowSurface(EGLConfig config,
 
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglCreatePlatformWindowSurface) {
-        EGLSurface surf = table->egl.eglCreatePlatformWindowSurface(disp_,
-            config, nativeWindow, attribList);
+        EGLSurface surf = table->egl.eglCreatePlatformWindowSurface(disp_, config, nativeWindow, attribList);
         if (surf != EGL_NO_SURFACE) {
             return new EglWrapperSurface(this, surf);
         } else {
@@ -869,8 +856,8 @@ EGLSurface EglWrapperDisplay::CreatePlatformWindowSurface(EGLConfig config,
     return EGL_NO_SURFACE;
 }
 
-EGLSurface EglWrapperDisplay::CreatePlatformPixmapSurface(EGLConfig config,
-    void *nativePixmap, const EGLAttrib *attribList)
+EGLSurface EglWrapperDisplay::CreatePlatformPixmapSurface(
+    EGLConfig config, void* nativePixmap, const EGLAttrib* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
@@ -883,8 +870,7 @@ EGLSurface EglWrapperDisplay::CreatePlatformPixmapSurface(EGLConfig config,
 
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglCreatePlatformPixmapSurface) {
-        EGLSurface surf = table->egl.eglCreatePlatformPixmapSurface(disp_,
-            config, nativePixmap, attribList);
+        EGLSurface surf = table->egl.eglCreatePlatformPixmapSurface(disp_, config, nativePixmap, attribList);
         if (surf != EGL_NO_SURFACE) {
             return new EglWrapperSurface(this, surf);
         } else {
@@ -897,12 +883,12 @@ EGLSurface EglWrapperDisplay::CreatePlatformPixmapSurface(EGLConfig config,
     return EGL_NO_SURFACE;
 }
 
-EGLBoolean EglWrapperDisplay::LockSurfaceKHR(EGLSurface surf, const EGLint *attribList)
+EGLBoolean EglWrapperDisplay::LockSurfaceKHR(EGLSurface surf, const EGLint* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -912,8 +898,7 @@ EGLBoolean EglWrapperDisplay::LockSurfaceKHR(EGLSurface surf, const EGLint *attr
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglLockSurfaceKHR) {
-        ret = table->egl.eglLockSurfaceKHR(disp_,
-            surfPtr->GetEglSurface(), attribList);
+        ret = table->egl.eglLockSurfaceKHR(disp_, surfPtr->GetEglSurface(), attribList);
     } else {
         WLOGE("eglLockSurfaceKHR is invalid.");
     }
@@ -926,7 +911,7 @@ EGLBoolean EglWrapperDisplay::UnlockSurfaceKHR(EGLSurface surf)
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -944,15 +929,15 @@ EGLBoolean EglWrapperDisplay::UnlockSurfaceKHR(EGLSurface surf)
     return ret;
 }
 
-EGLImageKHR EglWrapperDisplay::CreateImageKHR(EGLContext ctx, EGLenum target,
-    EGLClientBuffer buffer, const EGLint *attribList)
+EGLImageKHR EglWrapperDisplay::CreateImageKHR(
+    EGLContext ctx, EGLenum target, EGLClientBuffer buffer, const EGLint* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EGLContext actualCtx  = EGL_NO_CONTEXT;
+    EGLContext actualCtx = EGL_NO_CONTEXT;
     if (ctx != EGL_NO_CONTEXT) {
-        EglWrapperContext *ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
+        EglWrapperContext* ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
         if (CheckObject(ctxPtr)) {
             actualCtx = ctxPtr->GetEglContext();
         }
@@ -984,16 +969,15 @@ EGLBoolean EglWrapperDisplay::DestroyImageKHR(EGLImageKHR img)
     return ret;
 }
 
-EGLSurface EglWrapperDisplay::CreateStreamProducerSurfaceKHR(EGLConfig config,
-    EGLStreamKHR stream, const EGLint *attribList)
+EGLSurface EglWrapperDisplay::CreateStreamProducerSurfaceKHR(
+    EGLConfig config, EGLStreamKHR stream, const EGLint* attribList)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglCreateStreamProducerSurfaceKHR) {
-        EGLSurface surf = table->egl.eglCreateStreamProducerSurfaceKHR(
-            disp_, config, stream, attribList);
+        EGLSurface surf = table->egl.eglCreateStreamProducerSurfaceKHR(disp_, config, stream, attribList);
         if (surf != EGL_NO_SURFACE) {
             return new EglWrapperSurface(this, surf);
         } else {
@@ -1006,12 +990,12 @@ EGLSurface EglWrapperDisplay::CreateStreamProducerSurfaceKHR(EGLConfig config,
     return EGL_NO_SURFACE;
 }
 
-EGLBoolean EglWrapperDisplay::SwapBuffersWithDamageKHR(EGLSurface draw, EGLint *rects, EGLint nRects)
+EGLBoolean EglWrapperDisplay::SwapBuffersWithDamageKHR(EGLSurface draw, EGLint* rects, EGLint nRects)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfacePtr = EglWrapperSurface::GetWrapperSurface(draw);
+    EglWrapperSurface* surfacePtr = EglWrapperSurface::GetWrapperSurface(draw);
     if (!CheckObject(surfacePtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -1027,8 +1011,7 @@ EGLBoolean EglWrapperDisplay::SwapBuffersWithDamageKHR(EGLSurface draw, EGLint *
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglSwapBuffersWithDamageKHR) {
-        ret = table->egl.eglSwapBuffersWithDamageKHR(
-            disp_, surfacePtr->GetEglSurface(), rects, nRects);
+        ret = table->egl.eglSwapBuffersWithDamageKHR(disp_, surfacePtr->GetEglSurface(), rects, nRects);
     } else {
         WLOGE("eglSwapBuffersWithDamageKHR is invalid.");
     }
@@ -1036,12 +1019,12 @@ EGLBoolean EglWrapperDisplay::SwapBuffersWithDamageKHR(EGLSurface draw, EGLint *
     return ret;
 }
 
-EGLBoolean EglWrapperDisplay::SetDamageRegionKHR(EGLSurface surf, EGLint *rects, EGLint nRects)
+EGLBoolean EglWrapperDisplay::SetDamageRegionKHR(EGLSurface surf, EGLint* rects, EGLint nRects)
 {
     WLOGD("");
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surf);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -1057,8 +1040,7 @@ EGLBoolean EglWrapperDisplay::SetDamageRegionKHR(EGLSurface surf, EGLint *rects,
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglSetDamageRegionKHR) {
-        ret = table->egl.eglSetDamageRegionKHR(
-            disp_, surfPtr->GetEglSurface(), rects, nRects);
+        ret = table->egl.eglSetDamageRegionKHR(disp_, surfPtr->GetEglSurface(), rects, nRects);
     } else {
         WLOGE("eglSetDamageRegionKHR is invalid.");
     }
@@ -1070,7 +1052,7 @@ EGLBoolean EglWrapperDisplay::GetCompositorTimingSupportedANDROID(EGLSurface sur
 {
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surface);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surface);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -1097,7 +1079,7 @@ EGLBoolean EglWrapperDisplay::GetFrameTimestampSupportedANDROID(EGLSurface surfa
 {
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surface);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surface);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -1131,7 +1113,7 @@ EGLBoolean EglWrapperDisplay::PresentationTimeANDROID(EGLSurface surface, EGLnse
 {
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surface);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surface);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -1143,16 +1125,16 @@ EGLBoolean EglWrapperDisplay::PresentationTimeANDROID(EGLSurface surface, EGLnse
         return EGL_FALSE;
     }
 
-    if (NativeWindowHandleOpt(reinterpret_cast<OHNativeWindow*>(surfPtr->GetNativeWindow()),
-        SET_UI_TIMESTAMP, time) != 0) {
+    if (NativeWindowHandleOpt(reinterpret_cast<OHNativeWindow*>(surfPtr->GetNativeWindow()), SET_UI_TIMESTAMP, time) !=
+        0) {
         WLOGE("NativeWindowHandleOpt SET_UI_TIMESTAMP failed.");
         return EGL_FALSE;
     }
     return EGL_TRUE;
 }
 
-EGLSurface EglWrapperDisplay::CreatePlatformWindowSurfaceEXT(EGLConfig config, void *nativeWindow,
-    const EGLint *attribList)
+EGLSurface EglWrapperDisplay::CreatePlatformWindowSurfaceEXT(
+    EGLConfig config, void* nativeWindow, const EGLint* attribList)
 {
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
@@ -1164,8 +1146,7 @@ EGLSurface EglWrapperDisplay::CreatePlatformWindowSurfaceEXT(EGLConfig config, v
 
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglCreatePlatformWindowSurfaceEXT) {
-        EGLSurface surf = table->egl.eglCreatePlatformWindowSurfaceEXT(
-            disp_, config, nativeWindow, attribList);
+        EGLSurface surf = table->egl.eglCreatePlatformWindowSurfaceEXT(disp_, config, nativeWindow, attribList);
         if (surf != EGL_NO_SURFACE) {
             return new EglWrapperSurface(this, surf);
         } else {
@@ -1178,8 +1159,8 @@ EGLSurface EglWrapperDisplay::CreatePlatformWindowSurfaceEXT(EGLConfig config, v
     return EGL_NO_SURFACE;
 }
 
-EGLSurface EglWrapperDisplay::CreatePlatformPixmapSurfaceEXT(EGLConfig config, void *nativePixmap,
-    const EGLint *attribList)
+EGLSurface EglWrapperDisplay::CreatePlatformPixmapSurfaceEXT(
+    EGLConfig config, void* nativePixmap, const EGLint* attribList)
 {
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
@@ -1191,8 +1172,7 @@ EGLSurface EglWrapperDisplay::CreatePlatformPixmapSurfaceEXT(EGLConfig config, v
 
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglCreatePlatformPixmapSurfaceEXT) {
-        EGLSurface surf = table->egl.eglCreatePlatformPixmapSurfaceEXT(
-            disp_, config, nativePixmap, attribList);
+        EGLSurface surf = table->egl.eglCreatePlatformPixmapSurfaceEXT(disp_, config, nativePixmap, attribList);
         if (surf != EGL_NO_SURFACE) {
             return new EglWrapperSurface(this, surf);
         } else {
@@ -1204,11 +1184,11 @@ EGLSurface EglWrapperDisplay::CreatePlatformPixmapSurfaceEXT(EGLConfig config, v
     return EGL_NO_SURFACE;
 }
 
-EGLBoolean EglWrapperDisplay::SwapBuffersWithDamageEXT(EGLSurface surface, const EGLint *rects, EGLint nRects)
+EGLBoolean EglWrapperDisplay::SwapBuffersWithDamageEXT(EGLSurface surface, const EGLint* rects, EGLint nRects)
 {
     std::lock_guard<std::recursive_mutex> lock(refLockMutex_);
 
-    EglWrapperSurface *surfPtr = EglWrapperSurface::GetWrapperSurface(surface);
+    EglWrapperSurface* surfPtr = EglWrapperSurface::GetWrapperSurface(surface);
     if (!CheckObject(surfPtr)) {
         WLOGE("EGLSurface is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_SURFACE);
@@ -1224,8 +1204,7 @@ EGLBoolean EglWrapperDisplay::SwapBuffersWithDamageEXT(EGLSurface surface, const
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglSwapBuffersWithDamageEXT) {
-        ret = table->egl.eglSwapBuffersWithDamageEXT(
-            disp_, surfPtr->GetEglSurface(), rects, nRects);
+        ret = table->egl.eglSwapBuffersWithDamageEXT(disp_, surfPtr->GetEglSurface(), rects, nRects);
     } else {
         WLOGE("eglSwapBuffersWithDamageEXT is invalid.");
     }

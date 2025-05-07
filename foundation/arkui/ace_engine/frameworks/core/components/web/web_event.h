@@ -30,13 +30,7 @@ enum DialogEventType {
     DIALOG_EVENT_PROMPT = 3
 };
 
-enum class NativeEmbedStatus {
-    CREATE = 0,
-    UPDATE = 1,
-    DESTROY = 2,
-    ENTER_BFCACHE = 3,
-    LEAVE_BFCACHE = 4
-};
+enum class NativeEmbedStatus { CREATE = 0, UPDATE = 1, DESTROY = 2, ENTER_BFCACHE = 3, LEAVE_BFCACHE = 4 };
 
 enum class NavigationType {
     NAVIGATION_TYPE_UNKNOWN = 0,
@@ -72,8 +66,9 @@ public:
 class WebConsoleMessageParam : public WebConsoleLog {
     DECLARE_ACE_TYPE(WebConsoleMessageParam, AceType)
 public:
-    WebConsoleMessageParam(std::string message, std::string sourceId, int lineNumber, int messageLevel) :
-                        message_(message), sourceId_(sourceId), lineNumber_(lineNumber), messageLevel_(messageLevel) {}
+    WebConsoleMessageParam(std::string message, std::string sourceId, int lineNumber, int messageLevel)
+        : message_(message), sourceId_(sourceId), lineNumber_(lineNumber), messageLevel_(messageLevel)
+    {}
     ~WebConsoleMessageParam() = default;
 
     std::string GetLog() override
@@ -514,7 +509,8 @@ class ACE_EXPORT WebSslErrorEvent : public BaseEventInfo {
 
 public:
     WebSslErrorEvent(const RefPtr<SslErrorResult>& result, int32_t error)
-        : BaseEventInfo("WebSslErrorEvent"), result_(result), error_(error) {}
+        : BaseEventInfo("WebSslErrorEvent"), result_(result), error_(error)
+    {}
     ~WebSslErrorEvent() = default;
 
     const RefPtr<SslErrorResult>& GetResult() const
@@ -546,21 +542,11 @@ class ACE_EXPORT WebAllSslErrorEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(WebAllSslErrorEvent, BaseEventInfo);
 
 public:
-    WebAllSslErrorEvent(const RefPtr<AllSslErrorResult>& result,
-                        int32_t error,
-                        const std::string& url,
-                        const std::string& originalUrl,
-                        const std::string& referrer,
-                        bool isFatalError,
-                        bool isMainFrame
-    )
-        : BaseEventInfo("WebAllSslErrorEvent"), result_(result),
-                                                error_(error),
-                                                url_(url),
-                                                originalUrl_(originalUrl),
-                                                referrer_(referrer),
-                                                isFatalError_(isFatalError),
-                                                isMainFrame_(isMainFrame) {}
+    WebAllSslErrorEvent(const RefPtr<AllSslErrorResult>& result, int32_t error, const std::string& url,
+        const std::string& originalUrl, const std::string& referrer, bool isFatalError, bool isMainFrame)
+        : BaseEventInfo("WebAllSslErrorEvent"), result_(result), error_(error), url_(url), originalUrl_(originalUrl),
+          referrer_(referrer), isFatalError_(isFatalError), isMainFrame_(isMainFrame)
+    {}
     ~WebAllSslErrorEvent() = default;
 
     const RefPtr<AllSslErrorResult>& GetResult() const
@@ -623,12 +609,11 @@ class ACE_EXPORT WebSslSelectCertEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(WebSslSelectCertEvent, BaseEventInfo);
 
 public:
-    WebSslSelectCertEvent(const RefPtr<SslSelectCertResult>& result,
-        const std::string& host, int port,
-        const std::vector<std::string>& keyTypes,
-        const std::vector<std::string>& issuers)
-        : BaseEventInfo("WebSslSelectCertEvent"),
-        result_(result), host_(host), port_(port), keyTypes_(keyTypes), issuers_(issuers) {}
+    WebSslSelectCertEvent(const RefPtr<SslSelectCertResult>& result, const std::string& host, int port,
+        const std::vector<std::string>& keyTypes, const std::vector<std::string>& issuers)
+        : BaseEventInfo("WebSslSelectCertEvent"), result_(result), host_(host), port_(port), keyTypes_(keyTypes),
+          issuers_(issuers)
+    {}
 
     ~WebSslSelectCertEvent() = default;
 
@@ -743,7 +728,7 @@ public:
     WebCustomKeyboardHandler() = default;
     ~WebCustomKeyboardHandler() = default;
 
-    virtual void InsertText(const std::string &text) = 0;
+    virtual void InsertText(const std::string& text) = 0;
     virtual void DeleteForward(int32_t length) = 0;
     virtual void DeleteBackward(int32_t length) = 0;
     virtual void SendFunctionKey(int32_t key) = 0;
@@ -787,8 +772,7 @@ class ACE_EXPORT ContextMenuHideEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(ContextMenuHideEvent, BaseEventInfo);
 
 public:
-    explicit ContextMenuHideEvent(const std::string& info) : BaseEventInfo("ContextMenuHideEvent"), info_(info)
-    {}
+    explicit ContextMenuHideEvent(const std::string& info) : BaseEventInfo("ContextMenuHideEvent"), info_(info) {}
     ~ContextMenuHideEvent() = default;
 
     const std::string& GetInfo() const
@@ -850,8 +834,7 @@ class ACE_EXPORT FullScreenEnterEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(FullScreenEnterEvent, BaseEventInfo);
 
 public:
-    FullScreenEnterEvent(
-        const RefPtr<FullScreenExitHandler>& handler, int videoNaturalWidth, int videoNaturalHeight)
+    FullScreenEnterEvent(const RefPtr<FullScreenExitHandler>& handler, int videoNaturalWidth, int videoNaturalHeight)
         : BaseEventInfo("FullScreenEnterEvent"), handler_(handler), videoNaturalWidth_(videoNaturalWidth),
           videoNaturalHeight_(videoNaturalHeight)
     {}
@@ -883,7 +866,8 @@ class ACE_EXPORT FullScreenExitEvent : public BaseEventInfo {
 
 public:
     explicit FullScreenExitEvent(bool fullscreen = false)
-        : BaseEventInfo("FullScreenExitEvent"), fullscreen_(fullscreen) {}
+        : BaseEventInfo("FullScreenExitEvent"), fullscreen_(fullscreen)
+    {}
     ~FullScreenExitEvent() = default;
 
     bool IsFullScreen() const
@@ -915,8 +899,9 @@ class ACE_EXPORT LoadInterceptEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(LoadInterceptEvent, BaseEventInfo);
 
 public:
-    explicit LoadInterceptEvent(const RefPtr<WebRequest>& request) :
-        BaseEventInfo("LoadInterceptEvent"), request_(request) {}
+    explicit LoadInterceptEvent(const RefPtr<WebRequest>& request)
+        : BaseEventInfo("LoadInterceptEvent"), request_(request)
+    {}
     ~LoadInterceptEvent() = default;
 
     const RefPtr<WebRequest>& GetRequest() const
@@ -932,8 +917,9 @@ class ACE_EXPORT LoadOverrideEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(LoadOverrideEvent, BaseEventInfo);
 
 public:
-    explicit LoadOverrideEvent(const RefPtr<WebRequest>& request) :
-        BaseEventInfo("LoadOverrideEvent"), request_(request) {}
+    explicit LoadOverrideEvent(const RefPtr<WebRequest>& request)
+        : BaseEventInfo("LoadOverrideEvent"), request_(request)
+    {}
     ~LoadOverrideEvent() = default;
 
     const RefPtr<WebRequest>& GetRequest() const
@@ -950,10 +936,10 @@ class ACE_EXPORT InterceptKeyboardEvent : public BaseEventInfo {
 
 public:
     explicit InterceptKeyboardEvent(const RefPtr<WebCustomKeyboardHandler>& customKeyboardHandler,
-        const std::map<std::string, std::string> attributes) :
-        BaseEventInfo("InterceptKeyboardEvent"),
-        customKeyboardHandler_(customKeyboardHandler),
-        attributes_(attributes) {}
+        const std::map<std::string, std::string> attributes)
+        : BaseEventInfo("InterceptKeyboardEvent"), customKeyboardHandler_(customKeyboardHandler),
+          attributes_(attributes)
+    {}
     ~InterceptKeyboardEvent() = default;
 
     const RefPtr<WebCustomKeyboardHandler>& GetCustomKeyboardHandler() const
@@ -975,10 +961,9 @@ class ACE_EXPORT WebAppLinkEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(WebAppLinkEvent, BaseEventInfo);
 
 public:
-    explicit WebAppLinkEvent(
-        const std::string& url,
-        const RefPtr<WebAppLinkCallback>& callback) :
-        BaseEventInfo("WebAppLinkEvent"), url_(url), callback_(callback) {}
+    explicit WebAppLinkEvent(const std::string& url, const RefPtr<WebAppLinkCallback>& callback)
+        : BaseEventInfo("WebAppLinkEvent"), url_(url), callback_(callback)
+    {}
     ~WebAppLinkEvent() = default;
 
     const RefPtr<WebAppLinkCallback>& GetCallback() const
@@ -1123,7 +1108,8 @@ class ACE_EXPORT ReceivedErrorEvent : public BaseEventInfo {
 
 public:
     ReceivedErrorEvent(const RefPtr<WebRequest>& request, const RefPtr<WebError>& error)
-        : BaseEventInfo("ReceivedErrorEvent"), request_(request), error_(error) {}
+        : BaseEventInfo("ReceivedErrorEvent"), request_(request), error_(error)
+    {}
     ~ReceivedErrorEvent() = default;
 
     const RefPtr<WebRequest>& GetRequest() const
@@ -1146,7 +1132,8 @@ class ACE_EXPORT ReceivedHttpErrorEvent : public BaseEventInfo {
 
 public:
     ReceivedHttpErrorEvent(const RefPtr<WebRequest>& request, const RefPtr<WebResponse>& response)
-        : BaseEventInfo("ReceivedHttpErrorEvent"), request_(request), response_(response) {}
+        : BaseEventInfo("ReceivedHttpErrorEvent"), request_(request), response_(response)
+    {}
     ~ReceivedHttpErrorEvent() = default;
 
     const RefPtr<WebRequest>& GetRequest() const
@@ -1169,7 +1156,8 @@ class ACE_EXPORT OnInterceptRequestEvent : public BaseEventInfo {
 
 public:
     OnInterceptRequestEvent(const RefPtr<WebRequest>& request)
-        : BaseEventInfo("OnInterceptRequestEvent"), request_(request) {}
+        : BaseEventInfo("OnInterceptRequestEvent"), request_(request)
+    {}
     ~OnInterceptRequestEvent() = default;
 
     const RefPtr<WebRequest>& GetRequest() const
@@ -1278,7 +1266,8 @@ class ACE_EXPORT FileSelectorEvent : public BaseEventInfo {
 
 public:
     FileSelectorEvent(const RefPtr<WebFileSelectorParam>& param, const RefPtr<FileSelectorResult>& result)
-        : BaseEventInfo("FileSelectorEvent"), param_(param), result_(result) {}
+        : BaseEventInfo("FileSelectorEvent"), param_(param), result_(result)
+    {}
     ~FileSelectorEvent() = default;
 
     const RefPtr<WebFileSelectorParam>& GetParam() const
@@ -1401,7 +1390,8 @@ class ACE_EXPORT ContextMenuEvent : public BaseEventInfo {
 
 public:
     ContextMenuEvent(const RefPtr<WebContextMenuParam>& param, const RefPtr<ContextMenuResult>& result)
-        : BaseEventInfo("ContextShowEvent"), param_(param), result_(result) {}
+        : BaseEventInfo("ContextShowEvent"), param_(param), result_(result)
+    {}
     ~ContextMenuEvent() = default;
 
     const RefPtr<WebContextMenuParam>& GetParam() const
@@ -1454,10 +1444,11 @@ class ACE_EXPORT WebWindowNewEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(WebWindowNewEvent, BaseEventInfo);
 
 public:
-    WebWindowNewEvent(const std::string& targetUrl, bool isAlert, bool isUserTrigger,
-        const RefPtr<WebWindowNewHandler>& handler)
-        : BaseEventInfo("WebWindowNewEvent"), targetUrl_(targetUrl), isAlert_(isAlert),
-          isUserTrigger_(isUserTrigger), handler_(handler) {}
+    WebWindowNewEvent(
+        const std::string& targetUrl, bool isAlert, bool isUserTrigger, const RefPtr<WebWindowNewHandler>& handler)
+        : BaseEventInfo("WebWindowNewEvent"), targetUrl_(targetUrl), isAlert_(isAlert), isUserTrigger_(isUserTrigger),
+          handler_(handler)
+    {}
     ~WebWindowNewEvent() = default;
 
     const std::string& GetTargetUrl() const
@@ -1479,6 +1470,7 @@ public:
     {
         return handler_;
     }
+
 private:
     std::string targetUrl_;
     bool isAlert_;
@@ -1498,9 +1490,7 @@ class ACE_EXPORT PageVisibleEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(PageVisibleEvent, BaseEventInfo);
 
 public:
-    PageVisibleEvent(const std::string& url)
-        : BaseEventInfo("PageVisibleEvent"), url_(url)
-    {}
+    PageVisibleEvent(const std::string& url) : BaseEventInfo("PageVisibleEvent"), url_(url) {}
 
     ~PageVisibleEvent() = default;
 
@@ -1529,7 +1519,8 @@ class ACE_EXPORT DataResubmittedEvent : public BaseEventInfo {
 
 public:
     DataResubmittedEvent(const RefPtr<DataResubmitted>& handler)
-        : BaseEventInfo("DataResubmittedEvent"), handler_(handler) {}
+        : BaseEventInfo("DataResubmittedEvent"), handler_(handler)
+    {}
     ~DataResubmittedEvent() = default;
 
     const RefPtr<DataResubmitted>& GetHandler() const
@@ -1560,7 +1551,8 @@ class ACE_EXPORT FaviconReceivedEvent : public BaseEventInfo {
 
 public:
     FaviconReceivedEvent(const RefPtr<WebFaviconReceived>& handler)
-        : BaseEventInfo("FaviconReceivedEvent"), handler_(handler) {}
+        : BaseEventInfo("FaviconReceivedEvent"), handler_(handler)
+    {}
     ~FaviconReceivedEvent() = default;
 
     const RefPtr<WebFaviconReceived>& GetHandler() const
@@ -1766,30 +1758,35 @@ class ACE_EXPORT NavigationEntryCommittedEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(NavigationEntryCommittedEvent, BaseEventInfo);
 
 public:
-    NavigationEntryCommittedEvent(const std::string& url, NavigationType type,
-        bool isMainFrame, bool isSameDocument, bool didReplaceEntry)
-        : BaseEventInfo("NavigationEntryCommittedEvent"), url_(url), type_(type),
-          isMainFrame_(isMainFrame), isSameDocument_(isSameDocument),
-          didReplaceEntry_(didReplaceEntry) {}
+    NavigationEntryCommittedEvent(
+        const std::string& url, NavigationType type, bool isMainFrame, bool isSameDocument, bool didReplaceEntry)
+        : BaseEventInfo("NavigationEntryCommittedEvent"), url_(url), type_(type), isMainFrame_(isMainFrame),
+          isSameDocument_(isSameDocument), didReplaceEntry_(didReplaceEntry)
+    {}
     ~NavigationEntryCommittedEvent() = default;
 
-    const std::string& GetUrl() const {
+    const std::string& GetUrl() const
+    {
         return url_;
     }
 
-    NavigationType GetNavigationType() const {
+    NavigationType GetNavigationType() const
+    {
         return type_;
     }
 
-    bool IsMainFrame() const {
+    bool IsMainFrame() const
+    {
         return isMainFrame_;
     }
 
-    bool IsSameDocument() const {
+    bool IsSameDocument() const
+    {
         return isSameDocument_;
     }
 
-    bool DidReplaceEntry() const {
+    bool DidReplaceEntry() const
+    {
         return didReplaceEntry_;
     }
 
@@ -1805,10 +1802,9 @@ class ACE_EXPORT IntelligentTrackingPreventionResultEvent : public BaseEventInfo
     DECLARE_RELATIONSHIP_OF_CLASSES(IntelligentTrackingPreventionResultEvent, BaseEventInfo);
 
 public:
-    IntelligentTrackingPreventionResultEvent(
-        const std::string& websiteHost, const std::string& trackerHost)
-        : BaseEventInfo("IntelligentTrackingPreventionResultEvent"),
-          host_(websiteHost), trackerHost_(trackerHost) {}
+    IntelligentTrackingPreventionResultEvent(const std::string& websiteHost, const std::string& trackerHost)
+        : BaseEventInfo("IntelligentTrackingPreventionResultEvent"), host_(websiteHost), trackerHost_(trackerHost)
+    {}
 
     ~IntelligentTrackingPreventionResultEvent() = default;
 
@@ -1844,10 +1840,11 @@ class ACE_EXPORT NativeEmbedDataInfo : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(NativeEmbedDataInfo, BaseEventInfo)
 
 public:
-    NativeEmbedDataInfo(NativeEmbedStatus status, const std::string& surfaceId,
-        const std::string& embedId, const EmbedInfo& embedInfo)
-        : BaseEventInfo("NativeEmbedDataInfo"), status_(status),
-        surfaceId_(surfaceId), embedId_(embedId), embedInfo_(embedInfo) {}
+    NativeEmbedDataInfo(
+        NativeEmbedStatus status, const std::string& surfaceId, const std::string& embedId, const EmbedInfo& embedInfo)
+        : BaseEventInfo("NativeEmbedDataInfo"), status_(status), surfaceId_(surfaceId), embedId_(embedId),
+          embedInfo_(embedInfo)
+    {}
     ~NativeEmbedDataInfo() = default;
 
     NativeEmbedStatus GetStatus() const
@@ -1881,8 +1878,8 @@ class ACE_EXPORT NativeEmbedVisibilityInfo : public BaseEventInfo {
 
 public:
     NativeEmbedVisibilityInfo(bool visibility, const std::string& embed_id)
-        : BaseEventInfo("NativeEmbedVisibilityInfo"), visibility_(visibility),
-        embed_id_(embed_id) {}
+        : BaseEventInfo("NativeEmbedVisibilityInfo"), visibility_(visibility), embed_id_(embed_id)
+    {}
     ~NativeEmbedVisibilityInfo() = default;
 
     bool GetVisibility() const
@@ -1942,8 +1939,8 @@ class ACE_EXPORT ViewportFitChangedEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(ViewportFitChangedEvent, BaseEventInfo);
 
 public:
-    ViewportFitChangedEvent(int32_t viewportFit)
-        : BaseEventInfo("ViewportFitChangedEvent"), viewportFit_(viewportFit) {}
+    ViewportFitChangedEvent(int32_t viewportFit) : BaseEventInfo("ViewportFitChangedEvent"), viewportFit_(viewportFit)
+    {}
     ~ViewportFitChangedEvent() = default;
 
     int32_t GetViewportFit() const
@@ -1959,8 +1956,9 @@ class ACE_EXPORT AdsBlockedEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(AdsBlockedEvent, BaseEventInfo);
 
 public:
-    AdsBlockedEvent(const std::string& url, const std::vector<std::string>& adsBlocked) :
-        BaseEventInfo("AdsBlockedEvent"), url_(url), adsBlocked_(adsBlocked) {}
+    AdsBlockedEvent(const std::string& url, const std::vector<std::string>& adsBlocked)
+        : BaseEventInfo("AdsBlockedEvent"), url_(url), adsBlocked_(adsBlocked)
+    {}
     ~AdsBlockedEvent() = default;
 
     const std::string& GetUrl() const

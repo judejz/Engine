@@ -741,7 +741,6 @@ HWTEST_F(RSRenderServiceVisitorTest, ProcessDisplayRenderNode010, TestSize.Level
     RSRenderServiceVisitor rsRenderServiceVisitor(true);
     auto screenManager = CreateOrGetScreenManager();
 
-
     auto rsScreen = std::make_unique<impl::RSScreen>(0, false, HdiOutput::CreateHdiOutput(0), nullptr);
     auto csurface = IConsumerSurface::Create();
     auto producer = csurface->GetProducer();

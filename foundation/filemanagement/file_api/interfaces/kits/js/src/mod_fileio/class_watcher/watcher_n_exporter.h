@@ -23,17 +23,17 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 class WatcherNExporter final : public NExporter {
 public:
-    inline static const std::string className_ = "Watcher";
+  inline static const std::string className_ = "Watcher";
 
-    bool Export() override;
-    std::string GetClassName() override;
+  bool Export() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static napi_value Stop(napi_env env, napi_callback_info info);
-    static napi_value StopSync(napi_env env, napi_callback_info info);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static napi_value Stop(napi_env env, napi_callback_info info);
+  static napi_value StopSync(napi_env env, napi_callback_info info);
 
-    WatcherNExporter(napi_env env, napi_value exports);
-    ~WatcherNExporter() override;
+  WatcherNExporter(napi_env env, napi_value exports);
+  ~WatcherNExporter() override;
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

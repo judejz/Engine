@@ -16,17 +16,19 @@
 #ifndef UDMF_DATA_CONVERSION_H
 #define UDMF_DATA_CONVERSION_H
 
-#include "unified_data.h"
+#include "error_code.h"
 #include "udmf.h"
 #include "udmf_capi_common.h"
-#include "error_code.h"
+#include "unified_data.h"
 
 namespace OHOS::UDMF {
-    class API_EXPORT NdkDataConversion {
-    public:
-        static Status GetNativeUnifiedData(OH_UdmfData* ndkData, std::shared_ptr<UnifiedData>& data);
-        static Status GetNdkUnifiedData(std::shared_ptr<UnifiedData> data, OH_UdmfData* ndkData);
-    };
-}
+class API_EXPORT NdkDataConversion {
+public:
+  static Status GetNativeUnifiedData(OH_UdmfData *ndkData,
+                                     std::shared_ptr<UnifiedData> &data);
+  static Status GetNdkUnifiedData(std::shared_ptr<UnifiedData> data,
+                                  OH_UdmfData *ndkData);
+};
+} // namespace OHOS::UDMF
 
 #endif // UDMF_DATA_CONVERSION_H

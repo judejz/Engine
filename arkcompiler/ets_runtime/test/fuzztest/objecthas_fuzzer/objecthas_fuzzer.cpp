@@ -22,35 +22,33 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void ObjectHasFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        uint32_t key = 0;
-        size_t maxByteLen = 4;
-        if (size > maxByteLen) {
-            size = maxByteLen;
-        }
-        if (memcpy_s(&key, maxByteLen, data, size) != EOK) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        Local<ObjectRef> object = ObjectRef::New(vm);
-        Local<JSValueRef> value(JSValueRef::Undefined(vm));
-        object->Set(vm, key, value);
-        object->Has(vm, key);
-        JSNApi::DestroyJSVM(vm);
-    }
+void ObjectHasFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  uint32_t key = 0;
+  size_t maxByteLen = 4;
+  if (size > maxByteLen) {
+    size = maxByteLen;
+  }
+  if (memcpy_s(&key, maxByteLen, data, size) != EOK) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  Local<ObjectRef> object = ObjectRef::New(vm);
+  Local<JSValueRef> value(JSValueRef::Undefined(vm));
+  object->Set(vm, key, value);
+  object->Has(vm, key);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ObjectHasFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ObjectHasFuzzTest(data, size);
+  return 0;
 }

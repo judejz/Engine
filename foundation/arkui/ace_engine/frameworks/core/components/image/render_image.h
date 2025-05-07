@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_IMAGE_RENDER_IMAGE_H
 
 #include "base/resource/internal_resource.h"
-#include "core/components/box/drag_drop_event.h"
 #include "core/common/clipboard/clipboard.h"
+#include "core/components/box/drag_drop_event.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/alignment.h"
 #include "core/components/common/properties/border.h"
@@ -416,6 +416,7 @@ protected:
     Border border_;
     std::vector<float> colorfilter_;
     float blurRadius_;
+
 private:
     void UpdateOverlay();
     void HandleOnCopy();

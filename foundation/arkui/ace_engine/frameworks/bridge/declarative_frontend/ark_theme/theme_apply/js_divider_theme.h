@@ -32,6 +32,6 @@ public:
         DividerModel::GetInstance()->DividerColor(themeColors->CompDivider());
     }
 };
-}
+} // namespace OHOS::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_DIVIDER_THEME_H

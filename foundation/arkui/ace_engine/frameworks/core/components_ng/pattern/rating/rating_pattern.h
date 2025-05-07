@@ -33,7 +33,6 @@
 namespace OHOS::Ace::NG {
 class InspectorFilter;
 
-
 class RatingPattern : public Pattern {
     DECLARE_ACE_TYPE(RatingPattern, Pattern);
 

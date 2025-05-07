@@ -85,7 +85,7 @@ public:
         }
     }
 
-    static BasicBlock* GetDeadBranch(IfImmInst *inst)
+    static BasicBlock *GetDeadBranch(IfImmInst *inst)
     {
         auto input_inst = inst->GetInput(0).GetInst();
         ASSERT(input_inst->IsConst() || IsIntrinsicConstInst(input_inst));
@@ -151,7 +151,7 @@ HWTEST_F(BranchEliminationTest, branch_elimination_test_001, TestSize.Level1)
 {
     std::string pfile_unopt = GRAPH_TEST_ABC_DIR "branchElimination.abc";
     options.SetCompilerUseSafepoint(false);
-    graph_test_.TestBuildGraphFromFile(pfile_unopt, [](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile_unopt, [](Graph *graph, std::string &method_name) {
         if (method_name == "func_main_0") {
             return;
         }

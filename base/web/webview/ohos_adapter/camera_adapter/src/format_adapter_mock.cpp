@@ -37,20 +37,12 @@ VideoPixelFormatAdapter FormatAdapterImpl::GetPixelFormat()
     return VideoPixelFormatAdapter::FORMAT_UNKNOWN;
 }
 
-void FormatAdapterImpl::SetWidth(uint32_t width)
-{
-}
+void FormatAdapterImpl::SetWidth(uint32_t width) {}
 
-void FormatAdapterImpl::SetHeight(uint32_t height)
-{
-}
+void FormatAdapterImpl::SetHeight(uint32_t height) {}
 
-void FormatAdapterImpl::SetFrameRate(float frameRate)
-{
-}
+void FormatAdapterImpl::SetFrameRate(float frameRate) {}
 
-void FormatAdapterImpl::SetPixelFormat(VideoPixelFormatAdapter format)
-{
-}
+void FormatAdapterImpl::SetPixelFormat(VideoPixelFormatAdapter format) {}
 
 } // namespace OHOS::NWeb

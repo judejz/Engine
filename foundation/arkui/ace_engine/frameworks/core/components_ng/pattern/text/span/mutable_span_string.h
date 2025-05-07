@@ -49,9 +49,9 @@ public:
 private:
     WeakPtr<SpanWatcher> watcher_;
     void KeepSpansOrder();
-    std::list<RefPtr<NG::SpanItem>>::iterator HandleSpanOperation(
-        std::list<RefPtr<NG::SpanItem>>::iterator it, int32_t start, int32_t length,
-        const std::string& other, SpanStringOperation op, const std::pair<int32_t, int32_t>& intersection);
+    std::list<RefPtr<NG::SpanItem>>::iterator HandleSpanOperation(std::list<RefPtr<NG::SpanItem>>::iterator it,
+        int32_t start, int32_t length, const std::string& other, SpanStringOperation op,
+        const std::pair<int32_t, int32_t>& intersection);
     void ApplyReplaceStringToSpans(int32_t start, int32_t length, const std::string& other, SpanStringOperation op);
     void ApplyInsertStringToSpans(int32_t start, const std::string& other);
     void ApplyReplaceStringToSpanBase(int32_t start, int32_t length, const std::string& other, SpanStringOperation op);
@@ -65,8 +65,8 @@ private:
     void InsertStringAroundSpecialNode(int32_t start, const std::string& str, AroundSpecialNode aroundMode);
     void RemoveSpecialpanText();
     void RemoveSpecialSpans(int32_t start, int32_t length);
-    void ProcessSpanBaseList(std::list<RefPtr<SpanBase>>& spans, int32_t start,
-        int32_t end, const std::string& other, SpanStringOperation op, SpanType spanType);
+    void ProcessSpanBaseList(std::list<RefPtr<SpanBase>>& spans, int32_t start, int32_t end, const std::string& other,
+        SpanStringOperation op, SpanType spanType);
 };
 } // namespace OHOS::Ace
 

@@ -23,19 +23,21 @@
 #include "libpandabase/macros.h"
 
 namespace panda::ecmascript {
-JSHandle<JSStringIterator> JSStringIterator::CreateStringIterator(const JSThread *thread,
-                                                                  const JSHandle<EcmaString> &string)
-{
-    // 1. Assert: Type(string) is String.
-    // 2. Let iterator be ObjectCreate(%StringIteratorPrototype%, [[IteratedString]], [[StringIteratorNextIndex]] ?.)
-    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-    JSHandle<JSFunction> strIterCtor(env->GetStringIterator());
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSStringIterator> iterator(factory->NewJSObjectByConstructor(strIterCtor));
-    // 3. Set iterator’s [[IteratedString]] internal slot to string.
-    // 4. Set iterator’s [[StringIteratorNextIndex]] internal slot to 0.
-    iterator->SetIteratedString(thread, string);
-    iterator->SetStringIteratorNextIndex(0);
-    return iterator;
+JSHandle<JSStringIterator>
+JSStringIterator::CreateStringIterator(const JSThread *thread,
+                                       const JSHandle<EcmaString> &string) {
+  // 1. Assert: Type(string) is String.
+  // 2. Let iterator be ObjectCreate(%StringIteratorPrototype%,
+  // [[IteratedString]], [[StringIteratorNextIndex]] ?.)
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+  JSHandle<JSFunction> strIterCtor(env->GetStringIterator());
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSStringIterator> iterator(
+      factory->NewJSObjectByConstructor(strIterCtor));
+  // 3. Set iterator’s [[IteratedString]] internal slot to string.
+  // 4. Set iterator’s [[StringIteratorNextIndex]] internal slot to 0.
+  iterator->SetIteratedString(thread, string);
+  iterator->SetStringIteratorNextIndex(0);
+  return iterator;
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

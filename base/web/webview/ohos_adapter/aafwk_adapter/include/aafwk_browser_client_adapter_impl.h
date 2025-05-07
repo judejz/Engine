@@ -17,17 +17,18 @@
 #define AAFWK_BROWSER_CLIENT_ADAPTER_IMPL_H
 
 #include <memory>
-#include "aafwk_render_scheduler_host_adapter.h"
+
 #include "aafwk_browser_client_adapter.h"
+#include "aafwk_render_scheduler_host_adapter.h"
 #include "ibrowser.h"
 #include "iconsumer_surface.h"
-#include "irender_scheduler.h"
 #include "iremote_proxy.h"
+#include "irender_scheduler.h"
 
 namespace OHOS::NWeb {
 class BrowserClient : public IRemoteProxy<IBrowser> {
 public:
-    explicit BrowserClient(const sptr<IRemoteObject> &impl);
+    explicit BrowserClient(const sptr<IRemoteObject>& impl);
 
     virtual ~BrowserClient() = default;
 
@@ -38,8 +39,9 @@ public:
     virtual void PassSurface(sptr<Surface> surface, int64_t surface_id) override;
 
     virtual void DestroyRenderSurface(int32_t surface_id) override;
+
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+    bool WriteInterfaceToken(MessageParcel& data);
     static inline BrokerDelegator<BrowserClient> delegator_;
 };
 
@@ -53,17 +55,18 @@ public:
 
     void* QueryRenderSurface(int32_t surface_id) override;
 
-    void ReportThread(ResSchedStatusAdapter status, int32_t process_id, int32_t thread_id,
-                      ResSchedRoleAdapter role) override;
+    void ReportThread(
+        ResSchedStatusAdapter status, int32_t process_id, int32_t thread_id, ResSchedRoleAdapter role) override;
 
     void PassSurface(int64_t surface_id) override;
 
     void DestroyRenderSurface(int32_t surface_id) override;
 
     sptr<IBrowser> browserHost_;
+
 private:
     std::map<int32_t, OHNativeWindow*> window_map_;
     std::mutex window_map_mutex_;
 };
-} // namespace content
+} // namespace OHOS::NWeb
 #endif // AAFWK_BROWSER_CLIENT_ADAPTER_IMPL_H

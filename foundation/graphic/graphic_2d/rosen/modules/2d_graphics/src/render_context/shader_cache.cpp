@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2022 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2022 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "shader_cache.h"
 
@@ -22,8 +22,9 @@
 #include <random>
 #include <thread>
 #include <tuple>
-#include "rs_trace.h"
+
 #include "render_context_log.h"
+#include "rs_trace.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -110,7 +111,7 @@ std::shared_ptr<Drawing::Data> ShaderCache::Load(const Drawing::Data& key)
     }
     CacheData::ErrorCode errorCode = CacheData::ErrorCode::NO_ERR;
     size_t valueSize = 0;
-    std::tuple<CacheData::ErrorCode, size_t> res = {errorCode, valueSize};
+    std::tuple<CacheData::ErrorCode, size_t> res = { errorCode, valueSize };
     res = cacheData_->Get(key.GetData(), keySize, valueBuffer, bufferSize_);
     errorCode = std::get<0>(res);
     valueSize = std::get<1>(res);
@@ -229,5 +230,5 @@ void ShaderCache::CleanAllShaders() const
         cacheData_->Clear();
     }
 }
-}   // namespace Rosen
-}   // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS

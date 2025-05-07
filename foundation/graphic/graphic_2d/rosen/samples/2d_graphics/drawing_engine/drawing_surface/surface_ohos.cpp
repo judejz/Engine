@@ -26,8 +26,7 @@
 
 namespace OHOS {
 namespace Rosen {
-SurfaceOhos::SurfaceOhos(const sptr<Surface>& producer)
-    : producer_(producer)
+SurfaceOhos::SurfaceOhos(const sptr<Surface>& producer) : producer_(producer)
 {
     producer_->SetQueueSize(5);
 }

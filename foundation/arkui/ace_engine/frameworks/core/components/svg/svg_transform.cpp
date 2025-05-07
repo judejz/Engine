@@ -79,8 +79,8 @@ Matrix4 SvgTransform::CreateMatrix4(const std::string& transform)
             mat = Matrix4::CreateSkew(0, StringToFloat(numVec[0].c_str()));
         } else if (type == TRANSFORM_MATRIX && numVec.size() == 6) {
             mat = Matrix4::CreateMatrix2D(StringToFloat(numVec[0].c_str()), StringToFloat(numVec[1].c_str()),
-                                          StringToFloat(numVec[2].c_str()), StringToFloat(numVec[3].c_str()),
-                                          StringToFloat(numVec[4].c_str()), StringToFloat(numVec[5].c_str()));
+                StringToFloat(numVec[2].c_str()), StringToFloat(numVec[3].c_str()), StringToFloat(numVec[4].c_str()),
+                StringToFloat(numVec[5].c_str()));
         } else {
             continue;
         }
@@ -149,9 +149,8 @@ std::map<std::string, std::vector<float>> SvgTransform::CreateMap(const std::str
             if (numVec.size() == 1) {
                 mapTrans[TRANSFORM_TRANSLATE] = { StringToFloat(numVec[0].c_str()), 0, 0 };
             } else {
-                mapTrans[TRANSFORM_TRANSLATE] = {
-                    StringToFloat(numVec[0].c_str()), StringToFloat(numVec[1].c_str()), 0
-                };
+                mapTrans[TRANSFORM_TRANSLATE] = { StringToFloat(numVec[0].c_str()), StringToFloat(numVec[1].c_str()),
+                    0 };
             }
         } else if (type == TRANSFORM_SCALE) {
             if (numVec.size() == 1) {
@@ -161,11 +160,10 @@ std::map<std::string, std::vector<float>> SvgTransform::CreateMap(const std::str
             }
         } else if (type == TRANSFORM_ROTATE) {
             if (numVec.size() == 1) {
-                mapTrans[TRANSFORM_ROTATE] = { StringToFloat(numVec[0].c_str())};
+                mapTrans[TRANSFORM_ROTATE] = { StringToFloat(numVec[0].c_str()) };
             } else if (numVec.size() >= 3) {
-                mapTrans[TRANSFORM_ROTATE] = {
-                    StringToFloat(numVec[0].c_str()), StringToFloat(numVec[1].c_str()), StringToFloat(numVec[2].c_str())
-                };
+                mapTrans[TRANSFORM_ROTATE] = { StringToFloat(numVec[0].c_str()), StringToFloat(numVec[1].c_str()),
+                    StringToFloat(numVec[2].c_str()) };
             }
         } else if (type == TRANSFORM_SKEWX) {
             if (mapTrans.find(TRANSFORM_SKEW) != mapTrans.end()) {
@@ -180,10 +178,9 @@ std::map<std::string, std::vector<float>> SvgTransform::CreateMap(const std::str
             }
             mapTrans[TRANSFORM_SKEW] = { 0, StringToFloat(numVec[0].c_str()) };
         } else if (type == TRANSFORM_MATRIX && numVec.size() >= 6) {
-            mapTrans[TRANSFORM_MATRIX] = {
-                StringToFloat(numVec[0].c_str()), StringToFloat(numVec[1].c_str()), StringToFloat(numVec[2].c_str()),
-                StringToFloat(numVec[3].c_str()), StringToFloat(numVec[4].c_str()), StringToFloat(numVec[5].c_str())
-            };
+            mapTrans[TRANSFORM_MATRIX] = { StringToFloat(numVec[0].c_str()), StringToFloat(numVec[1].c_str()),
+                StringToFloat(numVec[2].c_str()), StringToFloat(numVec[3].c_str()), StringToFloat(numVec[4].c_str()),
+                StringToFloat(numVec[5].c_str()) };
         }
     }
     return mapTrans;
@@ -195,18 +192,18 @@ bool SvgTransform::SetProperty(const std::string& type, const std::vector<float>
     if ((type == TRANSFORM_SCALE || type == TRANSFORM_TRANSLATE) && from.size() >= 2 && to.size() >= 2) {
         float x = from[0] + (to[0] - from[0]) * value;
         float y = from[1] + (to[1] - from[1]) * value;
-        transformAttrs[type] = { x, y, 1};
+        transformAttrs[type] = { x, y, 1 };
     } else if (type == TRANSFORM_ROTATE && from.size() >= 3 && to.size() >= 3) {
         float rotate = from[0] + (to[0] - from[0]) * value;
         float centerX = from[1] + (to[1] - from[1]) * value;
         float centerY = from[2] + (to[2] - from[2]) * value;
-        transformAttrs[TRANSFORM_ROTATE] = { rotate, centerX, centerY};
+        transformAttrs[TRANSFORM_ROTATE] = { rotate, centerX, centerY };
     } else if (type == TRANSFORM_SKEWX && from.size() >= 1 && to.size() >= 1) {
         float skewX = from[0] + (to[0] - from[0]) * value;
         if (transformAttrs.find(TRANSFORM_SKEW) != transformAttrs.end()) {
             transformAttrs[TRANSFORM_SKEW][0] = skewX;
         } else {
-            transformAttrs[TRANSFORM_SKEW] = { skewX, 0.0f};
+            transformAttrs[TRANSFORM_SKEW] = { skewX, 0.0f };
         }
     } else if (type == TRANSFORM_SKEWY && from.size() >= 1 && to.size() >= 1) {
         float skewY = from[0] + (to[0] - from[0]) * value;

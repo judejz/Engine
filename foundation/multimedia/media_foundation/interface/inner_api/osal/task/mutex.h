@@ -17,9 +17,9 @@
 #define HISTREAMER_FOUNDATION_OSAL_MUTEX_H
 
 #ifdef MEDIA_FOUNDATION_FFRT
-    #include "ffrt_inner.h"
+#include "ffrt_inner.h"
 #else
-    #include <pthread.h>
+#include <pthread.h>
 #endif
 
 namespace OHOS {
@@ -30,41 +30,41 @@ using Mutex = ffrt::mutex;
 #else
 class Mutex {
 public:
-    Mutex();
+  Mutex();
 
-    virtual ~Mutex();
+  virtual ~Mutex();
 
-    Mutex(const Mutex&) = delete;
+  Mutex(const Mutex &) = delete;
 
-    Mutex operator=(const Mutex&) = delete;
+  Mutex operator=(const Mutex &) = delete;
 
-    virtual void lock();
+  virtual void lock();
 
-    bool try_lock();
+  bool try_lock();
 
-    void unlock();
+  void unlock();
 
 private:
-    pthread_mutex_t nativeHandle_;
-    bool created_;
-    friend class ConditionVariable;
+  pthread_mutex_t nativeHandle_;
+  bool created_;
+  friend class ConditionVariable;
 };
 
 class FairMutex : public Mutex {
 public:
-    FairMutex();
+  FairMutex();
 
-    virtual ~FairMutex();
+  virtual ~FairMutex();
 
-    FairMutex(const FairMutex&) = delete;
+  FairMutex(const FairMutex &) = delete;
 
-    FairMutex operator=(const FairMutex&) = delete;
+  FairMutex operator=(const FairMutex &) = delete;
 
-    void lock() override;
+  void lock() override;
 
 private:
-    pthread_mutex_t failLockHandle_;
-    bool created_{false};
+  pthread_mutex_t failLockHandle_;
+  bool created_{false};
 };
 #endif
 } // namespace Media

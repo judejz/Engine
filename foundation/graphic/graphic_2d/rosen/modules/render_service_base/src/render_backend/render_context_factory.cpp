@@ -15,10 +15,10 @@
 
 #include "render_context_factory.h"
 
-#include "utils/log.h"
-
 #include "ohos/render_context_ohos_gl.h"
 #include "ohos/render_context_ohos_raster.h"
+
+#include "utils/log.h"
 #ifdef RS_ENABLE_VK
 #include "ohos/render_context_ohos_vk.h"
 #endif
@@ -46,5 +46,5 @@ std::shared_ptr<RenderContextBase> RenderContextBaseFactory::CreateRenderContext
 #endif
     return renderContext;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

@@ -26,73 +26,74 @@ class EarlyElimination;
 
 class DependInfoNode : public ChunkObject {
 public:
-    DependInfoNode(Chunk* chunk) : chunk_(chunk) {}
-    ~DependInfoNode() = default;
+  DependInfoNode(Chunk *chunk) : chunk_(chunk) {}
+  ~DependInfoNode() = default;
 
-    GateRef LookupFrameState() const;
-    GateRef LookupNode(EarlyElimination* elimination, GateRef gate);
-    GateRef LookupCheckedNode(EarlyElimination* elimination, GateRef gate);
-    DependInfoNode* UpdateNode(GateRef gate);
-    DependInfoNode* UpdateFrameState(GateRef framestate);
-    DependInfoNode* UpdateStoreProperty(EarlyElimination* elimination, GateRef gate);
-    bool Equals(DependInfoNode* that);
-    void Merge(EarlyElimination* elimination, DependInfoNode* that);
-    void GetGates(std::vector<GateRef>& gates) const;
-    void CopyFrom(DependInfoNode *other)
-    {
-        head_ = other->head_;
-        size_ = other->size_;
-        frameState_ = other->frameState_;
-    }
+  GateRef LookupFrameState() const;
+  GateRef LookupNode(EarlyElimination *elimination, GateRef gate);
+  GateRef LookupCheckedNode(EarlyElimination *elimination, GateRef gate);
+  DependInfoNode *UpdateNode(GateRef gate);
+  DependInfoNode *UpdateFrameState(GateRef framestate);
+  DependInfoNode *UpdateStoreProperty(EarlyElimination *elimination,
+                                      GateRef gate);
+  bool Equals(DependInfoNode *that);
+  void Merge(EarlyElimination *elimination, DependInfoNode *that);
+  void GetGates(std::vector<GateRef> &gates) const;
+  void CopyFrom(DependInfoNode *other) {
+    head_ = other->head_;
+    size_ = other->size_;
+    frameState_ = other->frameState_;
+  }
+
 private:
-    struct Node {
-        Node(GateRef gate, Node* next) : gate(gate), next(next) {}
-        GateRef gate;
-        Node *next;
-    };
+  struct Node {
+    Node(GateRef gate, Node *next) : gate(gate), next(next) {}
+    GateRef gate;
+    Node *next;
+  };
 
-    GateRef frameState_ {Circuit::NullGate()};
-    Node *head_{nullptr};
-    size_t size_ {0};
-    Chunk* chunk_;
+  GateRef frameState_{Circuit::NullGate()};
+  Node *head_{nullptr};
+  size_t size_{0};
+  Chunk *chunk_;
 };
 
 class EarlyElimination : public PassVisitor {
 public:
-    EarlyElimination(Circuit* circuit, RPOVisitor* visitor, Chunk* chunk, bool enableMemoryAnalysis)
-        : PassVisitor(circuit, chunk, visitor), dependChains_(chunk), renames_(chunk),
-          enableMemoryAnalysis_(enableMemoryAnalysis) {}
+  EarlyElimination(Circuit *circuit, RPOVisitor *visitor, Chunk *chunk,
+                   bool enableMemoryAnalysis)
+      : PassVisitor(circuit, chunk, visitor), dependChains_(chunk),
+        renames_(chunk), enableMemoryAnalysis_(enableMemoryAnalysis) {}
 
-    ~EarlyElimination() = default;
+  ~EarlyElimination() = default;
 
-    void Initialize() override;
-    GateRef VisitGate(GateRef gate) override;
-    bool CheckReplacement(GateRef lhs, GateRef rhs);
-    bool CheckRenameReplacement(GateRef lhs, GateRef rhs);
-    bool MayAccessOneMemory(GateRef lhs, GateRef rhs);
-    bool CompareOrder(GateRef lhs, GateRef rhs);
+  void Initialize() override;
+  GateRef VisitGate(GateRef gate) override;
+  bool CheckReplacement(GateRef lhs, GateRef rhs);
+  bool CheckRenameReplacement(GateRef lhs, GateRef rhs);
+  bool MayAccessOneMemory(GateRef lhs, GateRef rhs);
+  bool CompareOrder(GateRef lhs, GateRef rhs);
+
 private:
+  DependInfoNode *GetDependChain(GateRef dependIn) {
+    size_t idx = acc_.GetId(dependIn);
+    ASSERT(idx <= circuit_->GetMaxGateId());
+    return dependChains_[idx];
+  }
 
-    DependInfoNode* GetDependChain(GateRef dependIn)
-    {
-        size_t idx = acc_.GetId(dependIn);
-        ASSERT(idx <= circuit_->GetMaxGateId());
-        return dependChains_[idx];
-    }
+  GateRef VisitDependEntry(GateRef gate);
+  GateRef UpdateDependChain(GateRef gate, DependInfoNode *dependInfo);
+  DependInfoNode *UpdateWrite(GateRef gate, DependInfoNode *dependInfo);
+  GateRef TryEliminateGate(GateRef gate);
+  GateRef TryEliminateFrameState(GateRef gate);
+  GateRef TryEliminateOther(GateRef gate);
+  GateRef TryEliminateDependSelector(GateRef gate);
+  DependInfoNode *GetLoopDependInfo(GateRef depend);
+  GateRef Rename(GateRef gate);
 
-    GateRef VisitDependEntry(GateRef gate);
-    GateRef UpdateDependChain(GateRef gate, DependInfoNode* dependInfo);
-    DependInfoNode* UpdateWrite(GateRef gate, DependInfoNode* dependInfo);
-    GateRef TryEliminateGate(GateRef gate);
-    GateRef TryEliminateFrameState(GateRef gate);
-    GateRef TryEliminateOther(GateRef gate);
-    GateRef TryEliminateDependSelector(GateRef gate);
-    DependInfoNode* GetLoopDependInfo(GateRef depend);
-    GateRef Rename(GateRef gate);
-
-    ChunkVector<DependInfoNode*> dependChains_;
-    ChunkVector<GateRef> renames_;
-    bool enableMemoryAnalysis_ {true};
+  ChunkVector<DependInfoNode *> dependChains_;
+  ChunkVector<GateRef> renames_;
+  bool enableMemoryAnalysis_{true};
 };
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_EARLY_ELIMINATION_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_EARLY_ELIMINATION_H

@@ -22,8 +22,8 @@
 #include "line_breaker.h"
 #include "measurer.h"
 #include "texgine/any_span.h"
-#include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
+#include "texgine_exception.h"
 #ifdef LOGGER_ENABLE_SCOPE
 #include "texgine/utils/trace.h"
 #endif
@@ -39,11 +39,11 @@ namespace TextEngine {
 #define TEXTOVERFLOWER 1
 
 namespace {
-void DumpLineMetrics(const std::vector<LineMetrics> &lineMetrics)
+void DumpLineMetrics(const std::vector<LineMetrics>& lineMetrics)
 {
     LOGSCOPED(sl, LOGEX_FUNC_LINE_DEBUG(), "DumpLineMetrics");
-    for (const auto &metric : lineMetrics) {
-        for (const auto &span : metric.lineSpans) {
+    for (const auto& metric : lineMetrics) {
+        for (const auto& span : metric.lineSpans) {
             span.Dump();
         }
     }
@@ -65,20 +65,20 @@ double Shaper::GetMaxIntrinsicWidth() const
     return maxIntrinsicWidth_;
 }
 
-void Shaper::SetIndents(const std::vector<float> &indents)
+void Shaper::SetIndents(const std::vector<float>& indents)
 {
     indents_ = indents;
 }
 
-std::vector<LineMetrics> Shaper::CreateEllipsisSpan(const TypographyStyle &ys, const TextStyle &textStyle,
-    const std::shared_ptr<FontProviders> &fontProviders)
+std::vector<LineMetrics> Shaper::CreateEllipsisSpan(
+    const TypographyStyle& ys, const TextStyle& textStyle, const std::shared_ptr<FontProviders>& fontProviders)
 {
     if (ys.ellipsis.empty()) {
         return {};
     }
 
-    std::vector<VariantSpan> spans = {TextSpan::MakeFromText(ys.ellipsis)};
-    for (auto &span : spans) {
+    std::vector<VariantSpan> spans = { TextSpan::MakeFromText(ys.ellipsis) };
+    for (auto& span : spans) {
         span.SetTextStyle(textStyle);
     }
     auto ys2 = ys;
@@ -87,19 +87,19 @@ std::vector<LineMetrics> Shaper::CreateEllipsisSpan(const TypographyStyle &ys, c
     return DoShapeBeforeEllipsis(spans, ys2, fontProviders, MAXWIDTH);
 }
 
-void Shaper::SetEllipsisProperty(std::vector<VariantSpan> &ellipsisSpans,
-    std::vector<LineMetrics> &ellipsisMertics, double &ellipsisWidth)
+void Shaper::SetEllipsisProperty(
+    std::vector<VariantSpan>& ellipsisSpans, std::vector<LineMetrics>& ellipsisMertics, double& ellipsisWidth)
 {
-    for (auto &metric : ellipsisMertics) {
-        for (auto &es : metric.lineSpans) {
+    for (auto& metric : ellipsisMertics) {
+        for (auto& es : metric.lineSpans) {
             ellipsisWidth += es.GetWidth();
             ellipsisSpans.push_back(es);
         }
     }
 }
 
-void Shaper::ConsiderEllipsis(const TypographyStyle &tstyle,
-    const std::shared_ptr<FontProviders> &fontProviders, const double widthLimit)
+void Shaper::ConsiderEllipsis(
+    const TypographyStyle& tstyle, const std::shared_ptr<FontProviders>& fontProviders, const double widthLimit)
 {
     didExceedMaxLines_ = false;
     auto maxLines = tstyle.maxLines;
@@ -120,13 +120,13 @@ void Shaper::ConsiderEllipsis(const TypographyStyle &tstyle,
         }
     }
 
-    const auto &textStyle = lineMetrics_.back().lineSpans.back().GetTextStyle();
+    const auto& textStyle = lineMetrics_.back().lineSpans.back().GetTextStyle();
     std::vector<LineMetrics> ellipsisMertics = CreateEllipsisSpan(tstyle, textStyle, fontProviders);
     double ellipsisWidth = 0.0;
     std::vector<VariantSpan> ellipsisSpans;
     SetEllipsisProperty(ellipsisSpans, ellipsisMertics, ellipsisWidth);
 
-    EllipsisParams params{ellipsisSpans, ellipsisWidth, maxLines, widthLimit};
+    EllipsisParams params { ellipsisSpans, ellipsisWidth, maxLines, widthLimit };
     if (maxLines == 1) { // single line
         switch (tstyle.ellipsisModal) {
             case EllipsisModal::HEAD:
@@ -157,8 +157,8 @@ void Shaper::ComputeIntrinsicWidth(const size_t maxLines)
     maxIntrinsicWidth_ = 0.0;
     minIntrinsicWidth_ = 0.0;
     double lastInvisibleWidth = 0;
-    for (const auto &line : lineMetrics_) {
-        for (const auto &span : line.lineSpans) {
+    for (const auto& line : lineMetrics_) {
+        for (const auto& span : line.lineSpans) {
             if (span == nullptr) {
                 continue;
             }
@@ -179,8 +179,8 @@ void Shaper::ComputeIntrinsicWidth(const size_t maxLines)
     }
 }
 
-std::vector<LineMetrics> Shaper::DoShapeBeforeEllipsis(std::vector<VariantSpan> spans, const TypographyStyle &tstyle,
-    const std::shared_ptr<FontProviders> &fontProviders, const double widthLimit)
+std::vector<LineMetrics> Shaper::DoShapeBeforeEllipsis(std::vector<VariantSpan> spans, const TypographyStyle& tstyle,
+    const std::shared_ptr<FontProviders>& fontProviders, const double widthLimit)
 {
     TextBreaker tb;
     tb.SetWidthLimit(widthLimit);
@@ -202,32 +202,32 @@ std::vector<LineMetrics> Shaper::DoShapeBeforeEllipsis(std::vector<VariantSpan> 
     return lb.BreakLines(newSpans, tstyle, widthLimit, indents_);
 }
 
-std::vector<LineMetrics> Shaper::DoShape(const std::vector<VariantSpan> &spans, const TypographyStyle &tstyle,
-    const std::shared_ptr<FontProviders> &fontProviders, const double widthLimit)
+std::vector<LineMetrics> Shaper::DoShape(const std::vector<VariantSpan>& spans, const TypographyStyle& tstyle,
+    const std::shared_ptr<FontProviders>& fontProviders, const double widthLimit)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("Shaper::DoShape");
 #endif
 
-    lineMetrics_= DoShapeBeforeEllipsis(spans, tstyle, fontProviders, widthLimit);
+    lineMetrics_ = DoShapeBeforeEllipsis(spans, tstyle, fontProviders, widthLimit);
     ComputeIntrinsicWidth(tstyle.maxLines);
     ConsiderEllipsis(tstyle, fontProviders, widthLimit);
 
     TextMerger tm;
-    for (auto &metric : lineMetrics_) {
+    for (auto& metric : lineMetrics_) {
         auto res = tm.MergeSpans(metric.lineSpans);
         std::swap(res, metric.lineSpans);
     }
 
     TextReverser tr;
-    for (auto &metric : lineMetrics_) {
+    for (auto& metric : lineMetrics_) {
         tr.ReverseRTLText(metric.lineSpans);
         tr.ProcessTypoDirection(metric.lineSpans, tstyle.direction);
     }
 
     TextShaper textShaper;
-    for (const auto &metric : lineMetrics_) {
-        for (const auto &span : metric.lineSpans) {
+    for (const auto& metric : lineMetrics_) {
+        for (const auto& span : metric.lineSpans) {
             textShaper.Shape(span, tstyle, fontProviders);
         }
     }
@@ -235,17 +235,17 @@ std::vector<LineMetrics> Shaper::DoShape(const std::vector<VariantSpan> &spans, 
     return lineMetrics_;
 }
 
-void Shaper::ConsiderHeadEllipsis(const TypographyStyle &ys, const std::shared_ptr<FontProviders> &fontProviders,
-    EllipsisParams params)
+void Shaper::ConsiderHeadEllipsis(
+    const TypographyStyle& ys, const std::shared_ptr<FontProviders>& fontProviders, EllipsisParams params)
 {
     bool isErase = false;
-    auto &lastLine = lineMetrics_.back();
+    auto& lastLine = lineMetrics_.back();
     double lastLineWidth = lastLine.GetAllSpanWidth();
     if (params.maxLines < lineMetrics_.size()) {
         if (params.ellipsisWidth > 0) {
             // lineMetrics_.size() - 2 is the index of second to last
             while (!lineMetrics_[lineMetrics_.size() - 2].lineSpans.empty() &&
-                lastLineWidth + params.ellipsisWidth < params.widthLimit) {
+                   lastLineWidth + params.ellipsisWidth < params.widthLimit) {
                 // lineMetrics_.size() - 2 is the index of second to last
                 auto lastSpan = lineMetrics_[lineMetrics_.size() - 2].lineSpans.back();
                 // lineMetrics_.size() - 2 is the index of second to last
@@ -264,7 +264,7 @@ void Shaper::ConsiderHeadEllipsis(const TypographyStyle &ys, const std::shared_p
         return;
     }
 
-    std::vector<VariantSpan> &lastLineSpans = lineMetrics_.back().lineSpans;
+    std::vector<VariantSpan>& lastLineSpans = lineMetrics_.back().lineSpans;
     auto ts = lastLineSpans.front().TryToTextSpan();
     if (ts == nullptr) {
         if (lastLineWidth + params.ellipsisWidth > params.widthLimit) {
@@ -290,11 +290,11 @@ void Shaper::ConsiderHeadEllipsis(const TypographyStyle &ys, const std::shared_p
     }
 }
 
-void Shaper::ConsiderLastLine(const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders,
+void Shaper::ConsiderLastLine(const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders,
     EllipsisParams params, const bool isErase)
 {
     // maxLines - 1 is the index of last LineMetrics
-    auto &lastLine = params.maxLines < lineMetrics_.size() ? lineMetrics_[params.maxLines - 1] : lineMetrics_.back();
+    auto& lastLine = params.maxLines < lineMetrics_.size() ? lineMetrics_[params.maxLines - 1] : lineMetrics_.back();
     double lastLineWidth = lastLine.GetAllSpanWidth();
     bool isExceed = (static_cast<int>(lastLineWidth + params.ellipsisWidth) > static_cast<int>(params.widthLimit));
     if (isExceed) {
@@ -305,26 +305,23 @@ void Shaper::ConsiderLastLine(const TypographyStyle &style, const std::shared_pt
             std::vector<LineMetrics> partlySpan = CreatePartlySpan(true, style, fontProviders, lastSpan, exceedWidth);
             if (!partlySpan.empty()) {
                 std::vector<VariantSpan> partlyLineSpans = partlySpan.front().lineSpans;
-                lastLine.lineSpans.insert(lastLine.lineSpans.end(), partlyLineSpans.begin(),
-                    partlyLineSpans.end());
+                lastLine.lineSpans.insert(lastLine.lineSpans.end(), partlyLineSpans.begin(), partlyLineSpans.end());
             }
             lastLineWidth = lastLine.GetAllSpanWidth();
             isExceed = (static_cast<int>(lastLineWidth + params.ellipsisWidth) > static_cast<int>(params.widthLimit));
         }
-        lastLine.lineSpans.insert(lastLine.lineSpans.end(), params.ellipsisSpans.begin(),
-            params.ellipsisSpans.end());
+        lastLine.lineSpans.insert(lastLine.lineSpans.end(), params.ellipsisSpans.begin(), params.ellipsisSpans.end());
     } else if (isErase) {
-        lastLine.lineSpans.insert(lastLine.lineSpans.end(), params.ellipsisSpans.begin(),
-            params.ellipsisSpans.end());
+        lastLine.lineSpans.insert(lastLine.lineSpans.end(), params.ellipsisSpans.begin(), params.ellipsisSpans.end());
     }
 }
 
-void Shaper::ConsiderTailEllipsis(const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders,
-    EllipsisParams params)
+void Shaper::ConsiderTailEllipsis(
+    const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders, EllipsisParams params)
 {
     bool isErase = false;
     // maxLines - 1 is the index of last LineMetrics
-    auto &lastLine = params.maxLines < lineMetrics_.size() ? lineMetrics_[params.maxLines - 1] : lineMetrics_.back();
+    auto& lastLine = params.maxLines < lineMetrics_.size() ? lineMetrics_[params.maxLines - 1] : lineMetrics_.back();
     double lastLineWidth = lastLine.GetAllSpanWidth();
     params.widthLimit -= lastLine.indent;
     if (params.maxLines < lineMetrics_.size()) {
@@ -345,19 +342,19 @@ void Shaper::ConsiderTailEllipsis(const TypographyStyle &style, const std::share
     if (ts == nullptr) {
         if (lastLineWidth + params.ellipsisWidth > params.widthLimit) {
             lastLine.lineSpans.pop_back();
-            lastLine.lineSpans.insert(lastLine.lineSpans.end(), params.ellipsisSpans.begin(),
-                params.ellipsisSpans.end());
+            lastLine.lineSpans.insert(
+                lastLine.lineSpans.end(), params.ellipsisSpans.begin(), params.ellipsisSpans.end());
         } else if (isErase) {
-            lastLine.lineSpans.insert(lastLine.lineSpans.end(), params.ellipsisSpans.begin(),
-                params.ellipsisSpans.end());
+            lastLine.lineSpans.insert(
+                lastLine.lineSpans.end(), params.ellipsisSpans.begin(), params.ellipsisSpans.end());
         }
     } else {
         ConsiderLastLine(style, fontProviders, params, isErase);
     }
 }
 
-std::vector<LineMetrics> Shaper::CreatePartlySpan(const bool cutRight, const TypographyStyle &ys,
-    const std::shared_ptr<FontProviders> &fontProviders, const VariantSpan &span, const double exceedWidth)
+std::vector<LineMetrics> Shaper::CreatePartlySpan(const bool cutRight, const TypographyStyle& ys,
+    const std::shared_ptr<FontProviders>& fontProviders, const VariantSpan& span, const double exceedWidth)
 {
     auto textSpan = span.TryToTextSpan();
     if (textSpan == nullptr) {
@@ -382,19 +379,19 @@ std::vector<LineMetrics> Shaper::CreatePartlySpan(const bool cutRight, const Typ
 
     if (startIndex < endIndex) {
         // endIndex - 1 is the index of end
-        std::vector<uint16_t> chars = textSpan->cgs_.GetCharsToU16(startIndex,
-            endIndex - 1 >= 0 ? endIndex - 1 : 0, SpacesModel::NORMAL);
+        std::vector<uint16_t> chars =
+            textSpan->cgs_.GetCharsToU16(startIndex, endIndex - 1 >= 0 ? endIndex - 1 : 0, SpacesModel::NORMAL);
         VariantSpan partlySpan(TextSpan::MakeFromText(chars));
         partlySpan.SetTextStyle(span.GetTextStyle());
-        std::vector<VariantSpan> spans = {partlySpan};
+        std::vector<VariantSpan> spans = { partlySpan };
         return DoShapeBeforeEllipsis(spans, ys, fontProviders, MAXWIDTH);
     } else {
         return {};
     }
 }
 
-bool Shaper::CalcCharsIndex(const std::shared_ptr<TextSpan> textSpan, size_t &leftIndex,
-    size_t &rightIndex, size_t &maxIndex, const int avalibleWidth) const
+bool Shaper::CalcCharsIndex(const std::shared_ptr<TextSpan> textSpan, size_t& leftIndex, size_t& rightIndex,
+    size_t& maxIndex, const int avalibleWidth) const
 {
     if (textSpan == nullptr) {
         return false;
@@ -436,8 +433,8 @@ bool Shaper::CalcCharsIndex(const std::shared_ptr<TextSpan> textSpan, size_t &le
     return isNormal;
 }
 
-void Shaper::SplitJointLeftSpans(const EllipsisParams &params, const size_t leftIndex,
-    const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders, const VariantSpan &span)
+void Shaper::SplitJointLeftSpans(const EllipsisParams& params, const size_t leftIndex, const TypographyStyle& style,
+    const std::shared_ptr<FontProviders>& fontProviders, const VariantSpan& span)
 {
     std::shared_ptr<TextSpan> textSpan = span.TryToTextSpan();
     if (textSpan == nullptr) {
@@ -448,14 +445,14 @@ void Shaper::SplitJointLeftSpans(const EllipsisParams &params, const size_t left
     std::vector<uint16_t> leftGroups = textSpan->cgs_.GetCharsToU16(0, leftIndex, SpacesModel::NORMAL);
     VariantSpan leftSpan(TextSpan::MakeFromText(leftGroups));
     leftSpan.SetTextStyle(span.GetTextStyle());
-    std::vector<VariantSpan> leftVariantSpans = {leftSpan};
+    std::vector<VariantSpan> leftVariantSpans = { leftSpan };
     lineMetrics_ = DoShapeBeforeEllipsis(leftVariantSpans, style, fontProviders, params.widthLimit);
-    lineMetrics_.back().lineSpans.insert(lineMetrics_.back().lineSpans.end(),
-        params.ellipsisSpans.begin(), params.ellipsisSpans.end());
+    lineMetrics_.back().lineSpans.insert(
+        lineMetrics_.back().lineSpans.end(), params.ellipsisSpans.begin(), params.ellipsisSpans.end());
 }
 
-void Shaper::SplitJointRightSpans(const EllipsisParams &params, const size_t rightIndex,
-    const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders, const VariantSpan &span)
+void Shaper::SplitJointRightSpans(const EllipsisParams& params, const size_t rightIndex, const TypographyStyle& style,
+    const std::shared_ptr<FontProviders>& fontProviders, const VariantSpan& span)
 {
     std::shared_ptr<TextSpan> textSpan = span.TryToTextSpan();
     if (textSpan == nullptr) {
@@ -463,25 +460,25 @@ void Shaper::SplitJointRightSpans(const EllipsisParams &params, const size_t rig
     }
     size_t maxIndex = textSpan->cgs_.GetSize();
     // maxIndex - 1 means last index of the array,false means handles spaces at the end of the right index of the array
-    std::vector<uint16_t> rightGroups = textSpan->cgs_.GetCharsToU16(rightIndex,
-        maxIndex - 1 >= 0 ? maxIndex - 1 : 0, SpacesModel::NORMAL);
+    std::vector<uint16_t> rightGroups =
+        textSpan->cgs_.GetCharsToU16(rightIndex, maxIndex - 1 >= 0 ? maxIndex - 1 : 0, SpacesModel::NORMAL);
     VariantSpan rightSpan(TextSpan::MakeFromText(rightGroups));
     rightSpan.SetTextStyle(span.GetTextStyle());
-    std::vector<VariantSpan> rightVariantSpans = {rightSpan};
+    std::vector<VariantSpan> rightVariantSpans = { rightSpan };
     if (style.ellipsisModal == EllipsisModal::HEAD) {
         lineMetrics_ = DoShapeBeforeEllipsis(rightVariantSpans, style, fontProviders, params.widthLimit);
-        lineMetrics_.front().lineSpans.insert(lineMetrics_.front().lineSpans.begin(),
-            params.ellipsisSpans.begin(), params.ellipsisSpans.end());
+        lineMetrics_.front().lineSpans.insert(
+            lineMetrics_.front().lineSpans.begin(), params.ellipsisSpans.begin(), params.ellipsisSpans.end());
     } else if (style.ellipsisModal == EllipsisModal::MIDDLE) {
-        std::vector<LineMetrics> rightLineMetrics = DoShapeBeforeEllipsis(rightVariantSpans,
-            style, fontProviders, params.widthLimit);
+        std::vector<LineMetrics> rightLineMetrics =
+            DoShapeBeforeEllipsis(rightVariantSpans, style, fontProviders, params.widthLimit);
         lineMetrics_.back().lineSpans.insert(lineMetrics_.back().lineSpans.end(),
             rightLineMetrics.front().lineSpans.begin(), rightLineMetrics.front().lineSpans.end());
     }
 }
 
-bool Shaper::CalcMidSpanIndex(const std::vector<VariantSpan> &spans, size_t &leftIndex, size_t &rightIndex,
-    struct SpansWidth &spansWidth, const int avalibleWidth)
+bool Shaper::CalcMidSpanIndex(const std::vector<VariantSpan>& spans, size_t& leftIndex, size_t& rightIndex,
+    struct SpansWidth& spansWidth, const int avalibleWidth)
 {
     double leftSpansWidth = 0.0;
     double rightSpansWidth = 0.0;
@@ -516,14 +513,14 @@ bool Shaper::CalcMidSpanIndex(const std::vector<VariantSpan> &spans, size_t &lef
     return isNormal;
 }
 
-void Shaper::ConsideMidSpanEllipsis(const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders,
-    const EllipsisParams &params, const std::vector<VariantSpan> &spans)
+void Shaper::ConsideMidSpanEllipsis(const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders,
+    const EllipsisParams& params, const std::vector<VariantSpan>& spans)
 {
     struct SpansWidth spansWidth;
     size_t leftIndex = 0;
     size_t rightIndex = spans.size();
     int avalibleWidth = static_cast<int>(params.widthLimit - params.ellipsisWidth);
-    auto &firstLineSpans = lineMetrics_.front().lineSpans;
+    auto& firstLineSpans = lineMetrics_.front().lineSpans;
     if (!CalcMidSpanIndex(spans, leftIndex, rightIndex, spansWidth, avalibleWidth)) {
         firstLineSpans = params.ellipsisSpans;
         lineMetrics_.erase(lineMetrics_.begin() + params.maxLines, lineMetrics_.end());
@@ -557,8 +554,8 @@ void Shaper::ConsideMidSpanEllipsis(const TypographyStyle &style, const std::sha
     if (isLeft) {
         if (!partlySpan.empty()) {
             std::vector<VariantSpan> partlyLineSpans = partlySpan.front().lineSpans;
-            firstLineSpans.insert(firstLineSpans.end() - params.ellipsisSpans.size(),
-                partlyLineSpans.begin(), partlyLineSpans.end());
+            firstLineSpans.insert(
+                firstLineSpans.end() - params.ellipsisSpans.size(), partlyLineSpans.begin(), partlyLineSpans.end());
         }
     } else {
         if (!partlySpan.empty()) {
@@ -571,8 +568,8 @@ void Shaper::ConsideMidSpanEllipsis(const TypographyStyle &style, const std::sha
     }
 }
 
-void Shaper::GetLoopNum(VariantSpan &span, std::vector<VariantSpan> &spans,
-    int &loopNum, int &breakPos, bool &haveAnySpan)
+void Shaper::GetLoopNum(
+    VariantSpan& span, std::vector<VariantSpan>& spans, int& loopNum, int& breakPos, bool& haveAnySpan)
 {
     auto textSpan = span.TryToTextSpan();
     if (textSpan && textSpan->cgs_.GetSize()) {
@@ -591,7 +588,7 @@ void Shaper::GetLoopNum(VariantSpan &span, std::vector<VariantSpan> &spans,
     }
 }
 
-void Shaper::GetAllTextSpan(std::vector<VariantSpan> &spans, int &loopNum, int &breakPos)
+void Shaper::GetAllTextSpan(std::vector<VariantSpan>& spans, int& loopNum, int& breakPos)
 {
     bool haveAnySpan = false;
     for (auto metric : lineMetrics_) {
@@ -607,8 +604,8 @@ void Shaper::GetAllTextSpan(std::vector<VariantSpan> &spans, int &loopNum, int &
     }
 }
 
-bool Shaper::HaveExceedWidth(const std::vector<VariantSpan> &spans, struct SpanPosition &spanPos,
-    const int &charsWidth, struct SpansWidth &spanWidth)
+bool Shaper::HaveExceedWidth(const std::vector<VariantSpan>& spans, struct SpanPosition& spanPos, const int& charsWidth,
+    struct SpansWidth& spanWidth)
 {
     if (charsWidth > spanPos.avalibleWidth) {
         spanPos.rightCharIndex++;
@@ -623,8 +620,8 @@ bool Shaper::HaveExceedWidth(const std::vector<VariantSpan> &spans, struct SpanP
     return false;
 }
 
-bool Shaper::CalcAvalibleWidth(const std::vector<VariantSpan> &spans, struct SpanPosition &spanPos,
-    bool &isLeft, int &charsWidth, struct SpansWidth &spanWidth)
+bool Shaper::CalcAvalibleWidth(const std::vector<VariantSpan>& spans, struct SpanPosition& spanPos, bool& isLeft,
+    int& charsWidth, struct SpansWidth& spanWidth)
 {
     if (isLeft) {
         auto leftSpanCharGroups = spans.at(spanPos.leftSpanIndex).TryToTextSpan()->cgs_;
@@ -667,8 +664,8 @@ bool Shaper::CalcAvalibleWidth(const std::vector<VariantSpan> &spans, struct Spa
     return false;
 }
 
-bool Shaper::CalcSpanPosition(const std::vector<VariantSpan> &spans, struct SpanPosition &spanPos,
-    const int &breakPos, const int loopNum)
+bool Shaper::CalcSpanPosition(
+    const std::vector<VariantSpan>& spans, struct SpanPosition& spanPos, const int& breakPos, const int loopNum)
 {
     spanPos.leftSpanIndex = 0;
     spanPos.rightSpanIndex = spans.size() - 1 >= 0 ? spans.size() - 1 : 0;
@@ -710,8 +707,8 @@ bool Shaper::CalcSpanPosition(const std::vector<VariantSpan> &spans, struct Span
     return isNormal;
 }
 
-void Shaper::JointCriticalLeftSpans(const std::vector<VariantSpan> &spans, std::vector<VariantSpan> &leftLineSpans,
-    struct SpanPosition &spanPos, const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders)
+void Shaper::JointCriticalLeftSpans(const std::vector<VariantSpan>& spans, std::vector<VariantSpan>& leftLineSpans,
+    struct SpanPosition& spanPos, const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders)
 {
     auto leftCharGroupsRange = spans.at(spanPos.leftSpanIndex).TryToTextSpan()->cgs_.GetRange();
     auto leftEnd = leftCharGroupsRange.end;
@@ -727,7 +724,7 @@ void Shaper::JointCriticalLeftSpans(const std::vector<VariantSpan> &spans, std::
         }
         VariantSpan leftSpan(TextSpan::MakeFromText(subChars));
         leftSpan.SetTextStyle(spans.at(spanPos.leftSpanIndex).GetTextStyle());
-        std::vector<VariantSpan> newSpans = {leftSpan};
+        std::vector<VariantSpan> newSpans = { leftSpan };
         std::vector<LineMetrics> partlySpan = DoShapeBeforeEllipsis(newSpans, style, fontProviders, MAXWIDTH);
         if (!partlySpan.empty()) {
             std::vector<VariantSpan> partlyLineSpans = partlySpan.front().lineSpans;
@@ -736,8 +733,8 @@ void Shaper::JointCriticalLeftSpans(const std::vector<VariantSpan> &spans, std::
     }
 }
 
-void Shaper::SplitJointLeftLineSpans(const std::vector<VariantSpan> &spans, std::vector<VariantSpan> &leftLineSpans,
-    struct SpanPosition &spanPos, const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders)
+void Shaper::SplitJointLeftLineSpans(const std::vector<VariantSpan>& spans, std::vector<VariantSpan>& leftLineSpans,
+    struct SpanPosition& spanPos, const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders)
 {
     for (size_t index = 0; index <= spanPos.leftSpanIndex; index++) {
         if (index == spanPos.leftSpanIndex) {
@@ -748,18 +745,18 @@ void Shaper::SplitJointLeftLineSpans(const std::vector<VariantSpan> &spans, std:
     }
 }
 
-void Shaper::JointRightLineSpans(const std::vector<VariantSpan> &spans, std::vector<VariantSpan> &rightLineSpans,
-    struct SpanPosition &spanPos, const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders)
+void Shaper::JointRightLineSpans(const std::vector<VariantSpan>& spans, std::vector<VariantSpan>& rightLineSpans,
+    struct SpanPosition& spanPos, const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders)
 {
-    const auto &rightCharGroupsRange = spans.at(spanPos.curIndex).TryToTextSpan()->cgs_.GetRange();
+    const auto& rightCharGroupsRange = spans.at(spanPos.curIndex).TryToTextSpan()->cgs_.GetRange();
     auto rightEnd = rightCharGroupsRange.end;
     rightEnd--;
 
     if ((spanPos.curIndex > spanPos.rightSpanIndex && spanPos.curIndex <= spanPos.maxSpanIndex) ||
         (spanPos.curIndex != spanPos.leftSpanIndex && spanPos.curIndex == spanPos.maxSpanIndex &&
-        spanPos.rightCharIndex == rightCharGroupsRange.start)) {
+            spanPos.rightCharIndex == rightCharGroupsRange.start)) {
         rightLineSpans.insert(rightLineSpans.end(), spans.at(spanPos.curIndex));
-    } else if ((spanPos.rightCharIndex >  rightCharGroupsRange.start) && (spanPos.rightCharIndex <= rightEnd)) {
+    } else if ((spanPos.rightCharIndex > rightCharGroupsRange.start) && (spanPos.rightCharIndex <= rightEnd)) {
         std::vector<uint16_t> subChars =
             spans.at(spanPos.curIndex).TryToTextSpan()->cgs_.GetSubCharsToU16(spanPos.rightCharIndex, rightEnd);
         if (subChars.empty()) {
@@ -767,7 +764,7 @@ void Shaper::JointRightLineSpans(const std::vector<VariantSpan> &spans, std::vec
         }
         VariantSpan rightSpan(TextSpan::MakeFromText(subChars));
         rightSpan.SetTextStyle(spans.at(spanPos.curIndex).GetTextStyle());
-        std::vector<VariantSpan> newSpans = {rightSpan};
+        std::vector<VariantSpan> newSpans = { rightSpan };
         std::vector<LineMetrics> partlySpan = DoShapeBeforeEllipsis(newSpans, style, fontProviders, MAXWIDTH);
         if (!partlySpan.empty()) {
             std::vector<VariantSpan> partlyLineSpans = partlySpan.front().lineSpans;
@@ -776,8 +773,8 @@ void Shaper::JointRightLineSpans(const std::vector<VariantSpan> &spans, std::vec
     }
 }
 
-void Shaper::SplitJointRightLineSpans(const std::vector<VariantSpan> &spans, std::vector<VariantSpan> &rightLineSpans,
-    struct SpanPosition &spanPos, const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders)
+void Shaper::SplitJointRightLineSpans(const std::vector<VariantSpan>& spans, std::vector<VariantSpan>& rightLineSpans,
+    struct SpanPosition& spanPos, const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders)
 {
     for (size_t index = spanPos.rightSpanIndex; index <= spanPos.maxSpanIndex; index++) {
         if (index == spanPos.leftSpanIndex || (index != spanPos.leftSpanIndex && index == spanPos.maxSpanIndex)) {
@@ -789,15 +786,15 @@ void Shaper::SplitJointRightLineSpans(const std::vector<VariantSpan> &spans, std
     }
 }
 
-void Shaper::SplitJointSpans(const std::vector<VariantSpan> &spans, const EllipsisParams &params,
-    struct SpanPosition &spanPos, const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders)
+void Shaper::SplitJointSpans(const std::vector<VariantSpan>& spans, const EllipsisParams& params,
+    struct SpanPosition& spanPos, const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders)
 {
     if ((spanPos.leftSpanIndex == spanPos.rightSpanIndex) && (spanPos.leftCharIndex == spanPos.rightCharIndex)) {
         std::vector<VariantSpan> lineSpans;
         for (size_t i = 0; i < spans.size(); i++) {
             lineSpans.insert(lineSpans.end(), spans.at(i));
         }
-        auto &firstLineSpans = lineMetrics_.front().lineSpans;
+        auto& firstLineSpans = lineMetrics_.front().lineSpans;
         firstLineSpans = lineSpans;
         lineMetrics_.erase(lineMetrics_.begin() + params.maxLines, lineMetrics_.end());
         firstLineSpans.insert(firstLineSpans.end(), params.ellipsisSpans.begin(), params.ellipsisSpans.end());
@@ -805,9 +802,9 @@ void Shaper::SplitJointSpans(const std::vector<VariantSpan> &spans, const Ellips
         std::vector<VariantSpan> leftLineSpans;
         SplitJointLeftLineSpans(spans, leftLineSpans, spanPos, style, fontProviders);
 
-        auto &firstLineSpans = lineMetrics_.front().lineSpans;
+        auto& firstLineSpans = lineMetrics_.front().lineSpans;
         if (leftLineSpans.empty()) {
-            firstLineSpans= params.ellipsisSpans;
+            firstLineSpans = params.ellipsisSpans;
             lineMetrics_.erase(lineMetrics_.begin() + params.maxLines, lineMetrics_.end());
             return;
         } else {
@@ -824,8 +821,8 @@ void Shaper::SplitJointSpans(const std::vector<VariantSpan> &spans, const Ellips
     }
 }
 
-void Shaper::ConsiderMiddleEllipsis(const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders,
-    EllipsisParams params)
+void Shaper::ConsiderMiddleEllipsis(
+    const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders, EllipsisParams params)
 {
     if (params.maxLines >= lineMetrics_.size() || params.ellipsisSpans.empty()) {
         return;
@@ -857,8 +854,8 @@ void Shaper::ConsiderMiddleEllipsis(const TypographyStyle &style, const std::sha
         textSpan = spans.at(spanPos.leftSpanIndex).TryToTextSpan();
     }
 
-    if ((!isNormal) || (!spanPos.leftSpanIndex && textSpan != nullptr &&
-        spanPos.leftCharIndex < textSpan->cgs_.GetRange().start)) {
+    if ((!isNormal) ||
+        (!spanPos.leftSpanIndex && textSpan != nullptr && spanPos.leftCharIndex < textSpan->cgs_.GetRange().start)) {
         lineMetrics_.front().lineSpans = params.ellipsisSpans;
         lineMetrics_.erase(lineMetrics_.begin() + params.maxLines, lineMetrics_.end());
         return;

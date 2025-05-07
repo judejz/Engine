@@ -20,36 +20,33 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TSNamespaceExportDeclaration : public Statement {
 public:
-    explicit TSNamespaceExportDeclaration(Identifier *id)
-        : Statement(AstNodeType::TS_NAMESPACE_EXPORT_DECLARATION), id_(id)
-    {
-    }
+  explicit TSNamespaceExportDeclaration(Identifier *id)
+      : Statement(AstNodeType::TS_NAMESPACE_EXPORT_DECLARATION), id_(id) {}
 
-    const Identifier *Id() const
-    {
-        return id_;
-    }
+  const Identifier *Id() const { return id_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Identifier *id_;
+  Identifier *id_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

@@ -16,29 +16,27 @@
 #include "ecmascript/compiler/ir_builder.h"
 
 namespace panda::ecmascript::kungfu {
-bool IsAddIntergerType(MachineType machineType)
-{
-    switch (machineType) {
-        case MachineType::I8:
-        case MachineType::I16:
-        case MachineType::I32:
-        case MachineType::I64:
-        case MachineType::ARCH:
-            return true;
-        default:
-            return false;
-    }
+bool IsAddIntergerType(MachineType machineType) {
+  switch (machineType) {
+  case MachineType::I8:
+  case MachineType::I16:
+  case MachineType::I32:
+  case MachineType::I64:
+  case MachineType::ARCH:
+    return true;
+  default:
+    return false;
+  }
 }
 
-bool IsMulIntergerType(MachineType machineType)
-{
-    switch (machineType) {
-        case MachineType::I32:
-        case MachineType::I64:
-        case MachineType::ARCH:
-            return true;
-        default:
-            return false;
-    }
+bool IsMulIntergerType(MachineType machineType) {
+  switch (machineType) {
+  case MachineType::I32:
+  case MachineType::I64:
+  case MachineType::ARCH:
+    return true;
+  default:
+    return false;
+  }
 }
-}  // namespace panda::ecmascript::kungfu
+} // namespace panda::ecmascript::kungfu

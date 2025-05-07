@@ -17,9 +17,9 @@
 #define FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_INPUT_H
 
 #include "core/components/button/button_component.h"
+#include "core/components/checkable/checkable_component.h"
 #include "core/components/common/properties/border.h"
 #include "core/components/common/properties/input_option.h"
-#include "core/components/checkable/checkable_component.h"
 #include "core/pipeline/base/component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 #include "frameworks/bridge/common/dom/dom_text.h"

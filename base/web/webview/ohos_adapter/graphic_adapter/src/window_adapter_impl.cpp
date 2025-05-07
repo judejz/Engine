@@ -17,8 +17,8 @@
 
 #include <cstdarg>
 
-#include "foundation/graphic/graphic_surface/interfaces/inner_api/surface/window.h"
 #include "foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface.h"
+#include "foundation/graphic/graphic_surface/interfaces/inner_api/surface/window.h"
 #include "foundation/graphic/graphic_surface/surface/include/native_window.h"
 #include "nweb_log.h"
 
@@ -65,7 +65,7 @@ void WindowAdapterImpl::NativeWindowSurfaceCleanCacheWithPara(NWebNativeWindow w
         WVLOG_D("window or surface is null, no need to clean surface cache");
         return;
     }
-    
+
     // eglDestroySurface has disconnected the surface link
     GSError ret = nativeWindow->surface->Connect();
     if (ret == (int32_t)GSERROR_OK) {

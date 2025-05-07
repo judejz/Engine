@@ -24,7 +24,7 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-IndexUtil::IndexUtil(const std::string &localeTag)
+IndexUtil::IndexUtil(const std::string& localeTag)
 {
     UErrorCode status = U_ZERO_ERROR;
     if (localeTag == "") {
@@ -39,9 +39,7 @@ IndexUtil::IndexUtil(const std::string &localeTag)
     }
 }
 
-IndexUtil::~IndexUtil()
-{
-}
+IndexUtil::~IndexUtil() {}
 
 std::vector<std::string> IndexUtil::GetIndexList()
 {
@@ -62,7 +60,7 @@ std::vector<std::string> IndexUtil::GetIndexList()
     return indexList;
 }
 
-void IndexUtil::AddLocale(const std::string &localeTag)
+void IndexUtil::AddLocale(const std::string& localeTag)
 {
     UErrorCode status = U_ZERO_ERROR;
     icu::Locale locale(localeTag.c_str());
@@ -71,7 +69,7 @@ void IndexUtil::AddLocale(const std::string &localeTag)
     }
 }
 
-std::string IndexUtil::GetIndex(const std::string &String)
+std::string IndexUtil::GetIndex(const std::string& String)
 {
     if (!createSuccess) {
         return "";

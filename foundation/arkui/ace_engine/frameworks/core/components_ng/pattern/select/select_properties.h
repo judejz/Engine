@@ -31,10 +31,9 @@ struct SelectDivider final {
     bool operator==(const SelectDivider& itemDivider) const
     {
         return (strokeWidth == itemDivider.strokeWidth) && (startMargin == itemDivider.startMargin) &&
-               (endMargin == itemDivider.endMargin) && (color == itemDivider.color) &&
-               (isRtl == itemDivider.isRtl);
+               (endMargin == itemDivider.endMargin) && (color == itemDivider.color) && (isRtl == itemDivider.isRtl);
     }
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SELECT_SELECT_PROPERTIES_H

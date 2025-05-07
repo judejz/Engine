@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "device_config_file_parser.h"
 
@@ -26,16 +26,16 @@ using namespace testing::ext;
 
 class DeviceConfigFileParserTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 class MockLibinputDevice {
 public:
-    virtual uint32_t libinput_device_get_id_vendor() const { return 123; }
-    virtual uint32_t libinput_device_get_id_product() const { return 456; }
-    virtual uint32_t libinput_device_get_id_version() const { return 789; }
-    virtual const char* LibinputDeviceGetName() const { return "MockDevice"; }
+  virtual uint32_t libinput_device_get_id_vendor() const { return 123; }
+  virtual uint32_t libinput_device_get_id_product() const { return 456; }
+  virtual uint32_t libinput_device_get_id_version() const { return 789; }
+  virtual const char *LibinputDeviceGetName() const { return "MockDevice"; }
 };
 
 /**
@@ -44,17 +44,18 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(DeviceConfigFileParserTest, DeviceConfigFileParserTest_CombDeviceFileName_001, TestSize.Level1)
-{
-    class MockLibinputDeviceNullName : public MockLibinputDevice {
-    public:
-        const char* LibinputDeviceGetName() const override { return nullptr; }
-    };
+HWTEST_F(DeviceConfigFileParserTest,
+         DeviceConfigFileParserTest_CombDeviceFileName_001, TestSize.Level1) {
+  class MockLibinputDeviceNullName : public MockLibinputDevice {
+  public:
+    const char *LibinputDeviceGetName() const override { return nullptr; }
+  };
 
-    MockLibinputDeviceNullName mockDevice;
-    DeviceConfigManagement configManager;
-    std::string fileName = configManager.CombDeviceFileName(reinterpret_cast<struct libinput_device*>(&mockDevice));
-    EXPECT_NE(fileName, "63373_13888_63373_x");
+  MockLibinputDeviceNullName mockDevice;
+  DeviceConfigManagement configManager;
+  std::string fileName = configManager.CombDeviceFileName(
+      reinterpret_cast<struct libinput_device *>(&mockDevice));
+  EXPECT_NE(fileName, "63373_13888_63373_x");
 }
 
 /**
@@ -63,13 +64,13 @@ HWTEST_F(DeviceConfigFileParserTest, DeviceConfigFileParserTest_CombDeviceFileNa
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(DeviceConfigFileParserTest, DeviceConfigFileParserTest_ConfigItemName2Id_001, TestSize.Level1)
-{
-    DeviceConfigManagement configManager;
-    ConfigFileItem ret = configManager.ConfigItemName2Id("speed");
-    EXPECT_EQ(ret, ConfigFileItem::POINTER_SPEED);
-    ret = configManager.ConfigItemName2Id("invalid_name");
-    EXPECT_EQ(ret, ConfigFileItem::INVALID);
+HWTEST_F(DeviceConfigFileParserTest,
+         DeviceConfigFileParserTest_ConfigItemName2Id_001, TestSize.Level1) {
+  DeviceConfigManagement configManager;
+  ConfigFileItem ret = configManager.ConfigItemName2Id("speed");
+  EXPECT_EQ(ret, ConfigFileItem::POINTER_SPEED);
+  ret = configManager.ConfigItemName2Id("invalid_name");
+  EXPECT_EQ(ret, ConfigFileItem::INVALID);
 }
 
 /**
@@ -78,17 +79,18 @@ HWTEST_F(DeviceConfigFileParserTest, DeviceConfigFileParserTest_ConfigItemName2I
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(DeviceConfigFileParserTest, DeviceConfigFileParserTest_ReadConfigFile_001, TestSize.Level1)
-{
-    DeviceConfigManagement configManager;
-    std::map<ConfigFileItem, int32_t> configList = configManager.ReadConfigFile("empty.txt");
-    EXPECT_TRUE(configList.empty());
-    configList = configManager.ReadConfigFile("comment.cfg");
-    EXPECT_TRUE(configList.empty());
-    configList = configManager.ReadConfigFile("no_valid_line.txt");
-    EXPECT_TRUE(configList.empty());
-    configList = configManager.ReadConfigFile("valid.cfg");
-    EXPECT_TRUE(configList.empty());
+HWTEST_F(DeviceConfigFileParserTest,
+         DeviceConfigFileParserTest_ReadConfigFile_001, TestSize.Level1) {
+  DeviceConfigManagement configManager;
+  std::map<ConfigFileItem, int32_t> configList =
+      configManager.ReadConfigFile("empty.txt");
+  EXPECT_TRUE(configList.empty());
+  configList = configManager.ReadConfigFile("comment.cfg");
+  EXPECT_TRUE(configList.empty());
+  configList = configManager.ReadConfigFile("no_valid_line.txt");
+  EXPECT_TRUE(configList.empty());
+  configList = configManager.ReadConfigFile("valid.cfg");
+  EXPECT_TRUE(configList.empty());
 }
 
 /**
@@ -97,12 +99,12 @@ HWTEST_F(DeviceConfigFileParserTest, DeviceConfigFileParserTest_ReadConfigFile_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(DeviceConfigFileParserTest, DeviceConfigFileParserTest_GetVendorConfig_002, TestSize.Level1)
-{
-    DeviceConfigManagement configManager;
-    struct libinput_device *device = nullptr;
-    VendorConfig vendorconfig = configManager.GetVendorConfig(device);
-    EXPECT_EQ(vendorconfig.pointerSpeed, -1);
+HWTEST_F(DeviceConfigFileParserTest,
+         DeviceConfigFileParserTest_GetVendorConfig_002, TestSize.Level1) {
+  DeviceConfigManagement configManager;
+  struct libinput_device *device = nullptr;
+  VendorConfig vendorconfig = configManager.GetVendorConfig(device);
+  EXPECT_EQ(vendorconfig.pointerSpeed, -1);
 }
 } // namespace MMI
 } // namespace OHOS

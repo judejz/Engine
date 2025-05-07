@@ -17,78 +17,37 @@
 #include "db_errno.h"
 
 namespace DistributedDB {
-KvDBWindowedResultSet::KvDBWindowedResultSet()
-    : window_(nullptr)
-{
+KvDBWindowedResultSet::KvDBWindowedResultSet() : window_(nullptr) {}
+
+KvDBWindowedResultSet::~KvDBWindowedResultSet() { window_ = nullptr; }
+
+int KvDBWindowedResultSet::Open(bool isMemDb) { return -E_NOT_SUPPORT; }
+
+int KvDBWindowedResultSet::GetCount() const { return 0; }
+
+int KvDBWindowedResultSet::GetPosition() const {
+  return -1; // return invalid position
 }
 
-KvDBWindowedResultSet::~KvDBWindowedResultSet()
-{
-    window_ = nullptr;
+int KvDBWindowedResultSet::Move(int offset) const { return -E_NOT_SUPPORT; }
+
+int KvDBWindowedResultSet::MoveTo(int position) const { return -E_NOT_SUPPORT; }
+
+int KvDBWindowedResultSet::MoveToFirst() { return -E_NOT_SUPPORT; }
+
+int KvDBWindowedResultSet::MoveToLast() { return -E_NOT_SUPPORT; }
+
+bool KvDBWindowedResultSet::IsFirst() const { return -E_NOT_SUPPORT; }
+
+bool KvDBWindowedResultSet::IsLast() const { return -E_NOT_SUPPORT; }
+
+bool KvDBWindowedResultSet::IsBeforeFirst() const { return -E_NOT_SUPPORT; }
+
+bool KvDBWindowedResultSet::IsAfterLast() const { return -E_NOT_SUPPORT; }
+
+int KvDBWindowedResultSet::GetEntry(Entry &entry) const {
+  return -E_NOT_SUPPORT;
 }
 
-int KvDBWindowedResultSet::Open(bool isMemDb)
-{
-    return -E_NOT_SUPPORT;
-}
-
-int KvDBWindowedResultSet::GetCount() const
-{
-    return 0;
-}
-
-int KvDBWindowedResultSet::GetPosition() const
-{
-    return -1; // return invalid position
-}
-
-int KvDBWindowedResultSet::Move(int offset) const
-{
-    return -E_NOT_SUPPORT;
-}
-
-int KvDBWindowedResultSet::MoveTo(int position) const
-{
-    return -E_NOT_SUPPORT;
-}
-
-int KvDBWindowedResultSet::MoveToFirst()
-{
-    return -E_NOT_SUPPORT;
-}
-
-int KvDBWindowedResultSet::MoveToLast()
-{
-    return -E_NOT_SUPPORT;
-}
-
-bool KvDBWindowedResultSet::IsFirst() const
-{
-    return -E_NOT_SUPPORT;
-}
-
-bool KvDBWindowedResultSet::IsLast() const
-{
-    return -E_NOT_SUPPORT;
-}
-
-bool KvDBWindowedResultSet::IsBeforeFirst() const
-{
-    return -E_NOT_SUPPORT;
-}
-
-bool KvDBWindowedResultSet::IsAfterLast() const
-{
-    return -E_NOT_SUPPORT;
-}
-
-int KvDBWindowedResultSet::GetEntry(Entry &entry) const
-{
-    return -E_NOT_SUPPORT;
-}
-
-int KvDBWindowedResultSet::Close()
-{
-    return E_OK;
-}
+int KvDBWindowedResultSet::Close() { return E_OK; }
 } // namespace DistributedDB

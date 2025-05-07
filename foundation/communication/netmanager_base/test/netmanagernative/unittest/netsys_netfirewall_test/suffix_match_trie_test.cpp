@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "suffix_match_trie.h"
+#include <gtest/gtest.h>
 
 using namespace std;
 using namespace testing::ext;
@@ -27,7 +27,7 @@ static const string TEST_DOMAIN_STR1 = "mony.com";
 static const string TEST_DOMAIN_STR2 = "test.harmony.com";
 static const string TEST_DOMAIN_STR3 = "test.openharmony.com";
 static const string TEST_DOMAIN_STR4 = "test.openharMONY.Com";
-}
+} // namespace
 
 class SuffixMatchTrieTest : public testing::Test {
 public:

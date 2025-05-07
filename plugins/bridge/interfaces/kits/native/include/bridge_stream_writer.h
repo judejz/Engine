@@ -29,7 +29,10 @@ public:
     explicit BridgeStreamWriter(std::vector<uint8_t>* bytebuffer) : bytes_(bytebuffer) {}
     virtual ~BridgeStreamWriter() = default;
 
-    void WriteByte(uint8_t byte) { bytes_->push_back(byte); }
+    void WriteByte(uint8_t byte)
+    {
+        bytes_->push_back(byte);
+    }
 
     void WriteBytes(const uint8_t* bytes, size_t length)
     {
@@ -68,5 +71,5 @@ public:
 private:
     std::vector<uint8_t>* bytes_;
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

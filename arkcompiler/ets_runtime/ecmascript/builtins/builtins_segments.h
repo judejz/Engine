@@ -21,11 +21,11 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsSegments : public base::BuiltinsBase {
 public:
-    // 18.5.2(1) %SegmentsPrototype%.containing ( index )
-    static JSTaggedValue Containing(EcmaRuntimeCallInfo *argv);
+  // 18.5.2(1) %SegmentsPrototype%.containing ( index )
+  static JSTaggedValue Containing(EcmaRuntimeCallInfo *argv);
 
-    // 18.5.2(2) %SegmentsPrototype% [ @@iterator ] ( )
-    static JSTaggedValue GetSegmentIterator(EcmaRuntimeCallInfo *argv);
+  // 18.5.2(2) %SegmentsPrototype% [ @@iterator ] ( )
+  static JSTaggedValue GetSegmentIterator(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_SEGMENTS_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_SEGMENTS_H

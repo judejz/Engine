@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_OVER_INDICATOR_DOT_INDICATOR_PAINT_METHOD_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_OVER_INDICATOR_DOT_INDICATOR_PAINT_METHOD_H
 
+#include "core/components_ng/pattern/swiper_indicator/dot_indicator/dot_indicator_paint_method.h"
 #include "core/components_ng/pattern/swiper_indicator/dot_indicator/overlength_dot_indicator_modifier.h"
 #include "core/components_ng/render/paint_wrapper.h"
-#include "core/components_ng/pattern/swiper_indicator/dot_indicator/dot_indicator_paint_method.h"
 namespace OHOS::Ace::NG {
 constexpr int32_t DISPLAY_COUNT_MIN = 6;
 constexpr int32_t DISPLAY_COUNT_MAX = 9;
@@ -72,8 +72,7 @@ private:
         const LinearVector<float>& endVectorBlackPointCenterX) override;
     std::tuple<std::pair<float, float>, LinearVector<float>> CalculateLongPointCenterX(
         const PaintWrapper* paintWrapper) override;
-    std::pair<float, float> ForwardCalculation(
-        const LinearVector<float>& itemHalfSizes, float startCenterX,
+    std::pair<float, float> ForwardCalculation(const LinearVector<float>& itemHalfSizes, float startCenterX,
         float endCenterX, float space, int32_t index) override;
     void UpdateNormalIndicator(LinearVector<float>& itemHalfSizes, const PaintWrapper* paintWrapper) override;
     void AnalysisIndexRange(int32_t& nposStation);
@@ -91,7 +90,7 @@ private:
     int32_t animationStartIndex_ = 0;
     int32_t animationEndIndex_ = 0;
     bool keepStatus_ = false;
-    std::pair<float, float> overlongSelectedCenterX_ = { 0.0f, 0.0f};
+    std::pair<float, float> overlongSelectedCenterX_ = { 0.0f, 0.0f };
     ACE_DISALLOW_COPY_AND_MOVE(OverlengthDotIndicatorPaintMethod);
 };
 } // namespace OHOS::Ace::NG

@@ -16,43 +16,40 @@
 #ifndef MOCK_SINGLE_VER_DATA_SYNC_H
 #define MOCK_SINGLE_VER_DATA_SYNC_H
 
-#include <gmock/gmock.h>
 #include "single_ver_data_sync.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockSingleVerDataSync : public SingleVerDataSync {
 public:
-    int CallRequestStart(SingleVerSyncTaskContext *context, int mode)
-    {
-        return SingleVerDataSync::RequestStart(context, mode);
-    }
+  int CallRequestStart(SingleVerSyncTaskContext *context, int mode) {
+    return SingleVerDataSync::RequestStart(context, mode);
+  }
 
-    int CallPullRequestStart(SingleVerSyncTaskContext *context)
-    {
-        return SingleVerDataSync::PullRequestStart(context);
-    }
+  int CallPullRequestStart(SingleVerSyncTaskContext *context) {
+    return SingleVerDataSync::PullRequestStart(context);
+  }
 
-    void CallUpdateSendInfo(SyncTimeRange dataTimeRange, SingleVerSyncTaskContext *context)
-    {
-        SingleVerDataSync::UpdateSendInfo(dataTimeRange, context);
-    }
+  void CallUpdateSendInfo(SyncTimeRange dataTimeRange,
+                          SingleVerSyncTaskContext *context) {
+    SingleVerDataSync::UpdateSendInfo(dataTimeRange, context);
+  }
 
-    int CallRemoveDeviceDataIfNeed(SingleVerSyncTaskContext *context)
-    {
-        return SingleVerDataSync::RemoveDeviceDataIfNeed(context);
-    }
+  int CallRemoveDeviceDataIfNeed(SingleVerSyncTaskContext *context) {
+    return SingleVerDataSync::RemoveDeviceDataIfNeed(context);
+  }
 
-    int CallDoAbilitySyncIfNeed(SingleVerSyncTaskContext *context, const Message *message, bool isControlMsg)
-    {
-        return SingleVerDataSync::DoAbilitySyncIfNeed(context, message, isControlMsg);
-    }
+  int CallDoAbilitySyncIfNeed(SingleVerSyncTaskContext *context,
+                              const Message *message, bool isControlMsg) {
+    return SingleVerDataSync::DoAbilitySyncIfNeed(context, message,
+                                                  isControlMsg);
+  }
 
-    void SetCommunicatorHandle(ICommunicator *communicator)
-    {
-        communicateHandle_ = communicator;
-    }
+  void SetCommunicatorHandle(ICommunicator *communicator) {
+    communicateHandle_ = communicator;
+  }
 
-    MOCK_METHOD1(RemoveDeviceDataIfNeed, int(SingleVerSyncTaskContext *));
+  MOCK_METHOD1(RemoveDeviceDataIfNeed, int(SingleVerSyncTaskContext *));
 };
 } // namespace DistributedDB
-#endif  // #define MOCK_SINGLE_VER_DATA_SYNC_H
+#endif // #define MOCK_SINGLE_VER_DATA_SYNC_H

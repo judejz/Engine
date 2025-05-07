@@ -146,9 +146,9 @@ protected:
     RefPtr<DragRecognizer> dragRecognizer_;
     RefPtr<ScrollPositionController> controller_;
     RefPtr<TextComponent> bubbleText_;
-    RefPtr<RenderBox> bubbleBox_;                   // reference of the bubble box render node
-    RefPtr<RenderDisplay> bubbleDisplay_;           // reference of the bubble box render node
-    RefPtr<Animator> bubbleController_; // control bubble appear and disappear
+    RefPtr<RenderBox> bubbleBox_;         // reference of the bubble box render node
+    RefPtr<RenderDisplay> bubbleDisplay_; // reference of the bubble box render node
+    RefPtr<Animator> bubbleController_;   // control bubble appear and disappear
     Offset touchPostion_;
     std::list<RefPtr<RenderNode>> items_;
 };

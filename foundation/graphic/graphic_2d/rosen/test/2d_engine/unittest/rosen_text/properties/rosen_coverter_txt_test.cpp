@@ -19,8 +19,8 @@
 #include "rosen_converter_txt.h"
 #include "text_style.h"
 #else
-#include "txt/convert.h"
 #include "rosen_text/text_style.h"
+#include "txt/convert.h"
 #endif
 
 #ifndef USE_GRAPHIC_TEXT_GINE
@@ -32,8 +32,7 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-class OH_Drawing_RosenConverterTest : public testing::Test {
-};
+class OH_Drawing_RosenConverterTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_RosenConverterTest001
@@ -579,4 +578,4 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest014, TestSi
     TypographyProperties::PositionAndAffinity TxtConvertPosAndAffinity();
 #endif
 }
-}
+} // namespace OHOS

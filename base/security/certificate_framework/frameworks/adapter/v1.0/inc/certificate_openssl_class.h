@@ -16,11 +16,11 @@
 #ifndef CF_CERTIFICATE_OEPNSSL_CLASS_H
 #define CF_CERTIFICATE_OEPNSSL_CLASS_H
 
-#include "pub_key.h"
 #include "pri_key.h"
+#include "pub_key.h"
 #include "x509_certificate_spi.h"
-#include "x509_crl_entry.h"
 #include "x509_crl.h"
+#include "x509_crl_entry.h"
 #include "x509_crl_spi.h"
 
 #include <openssl/bn.h>
@@ -30,40 +30,40 @@
 #include <openssl/x509.h>
 
 typedef struct {
-    HcfPubKey base;
+  HcfPubKey base;
 
-    uint32_t bits;
+  uint32_t bits;
 
-    RSA *pk;
+  RSA *pk;
 } HcfOpensslRsaPubKey;
 #define OPENSSL_RSA_PUBKEY_CLASS "OPENSSL.RSA.PUB_KEY"
 
 typedef struct {
-    HcfPriKey base;
+  HcfPriKey base;
 
-    uint32_t bits;
+  uint32_t bits;
 
-    RSA *sk;
+  RSA *sk;
 } HcfOpensslRsaPriKey;
 #define OPENSSL_RSA_PRIKEY_CLASS "OPENSSL.RSA.PRI_KEY"
 
 typedef struct {
-    HcfX509CertificateSpi base;
-    X509 *x509;
+  HcfX509CertificateSpi base;
+  X509 *x509;
 } HcfOpensslX509Cert;
 #define X509_CERT_OPENSSL_CLASS "X509CertOpensslClass"
 
 typedef struct {
-    HcfX509CrlEntry base;
-    X509_REVOKED *rev;
-    CfBlob *certIssuer;
+  HcfX509CrlEntry base;
+  X509_REVOKED *rev;
+  CfBlob *certIssuer;
 } HcfX509CRLEntryOpensslImpl;
 #define X509_CRL_ENTRY_OPENSSL_CLASS "X509CrlEntryOpensslClass"
 
 typedef struct {
-    HcfX509Crl base;
-    HcfX509CrlSpi *spiObj;
-    const char *certType;
+  HcfX509Crl base;
+  HcfX509CrlSpi *spiObj;
+  const char *certType;
 } HcfX509CrlImpl;
 #define X509_CRL_OPENSSL_CLASS "X509CrlOpensslClass"
 

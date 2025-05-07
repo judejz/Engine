@@ -24,7 +24,8 @@
 extern "C" {
 #endif
 
-HcfResult HcfKeyAgreementSpiEcdhCreate(HcfKeyAgreementParams *params, HcfKeyAgreementSpi **returnObj);
+HcfResult HcfKeyAgreementSpiEcdhCreate(HcfKeyAgreementParams *params,
+                                       HcfKeyAgreementSpi **returnObj);
 
 #ifdef __cplusplus
 }

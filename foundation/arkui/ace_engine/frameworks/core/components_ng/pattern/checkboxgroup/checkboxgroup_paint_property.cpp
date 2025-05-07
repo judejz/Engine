@@ -40,15 +40,14 @@ void CheckBoxGroupPaintProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, c
     json->PutExtAttr("selectAll", GetCheckBoxGroupSelect().value_or(false) ? "true" : "false", filter);
     json->PutExtAttr("selectedColor",
         GetCheckBoxGroupSelectedColor().value_or(DEFAULT_GROUP_SELECTED_COLOR).ColorToString().c_str(), filter);
-    json->PutExtAttr("unselectedColor", GetCheckBoxGroupUnSelectedColor().value_or(
-        checkboxTheme->GetInactiveColor()).ColorToString().c_str(), filter);
+    json->PutExtAttr("unselectedColor",
+        GetCheckBoxGroupUnSelectedColor().value_or(checkboxTheme->GetInactiveColor()).ColorToString().c_str(), filter);
     auto markJsValue = JsonUtil::Create(true);
-    markJsValue->Put("strokeColor", GetCheckBoxGroupCheckMarkColor().value_or(
-        checkboxTheme->GetPointColor()).ColorToString().c_str());
-    markJsValue->Put("size", GetCheckBoxGroupCheckMarkSize().value_or(
-        DEFAULT_CHECKMARK_SIZE).ToString().c_str());
-    markJsValue->Put("strokeWidth", GetCheckBoxGroupCheckMarkWidth().value_or(
-        checkboxTheme->GetCheckStroke()).ToString().c_str());
+    markJsValue->Put("strokeColor",
+        GetCheckBoxGroupCheckMarkColor().value_or(checkboxTheme->GetPointColor()).ColorToString().c_str());
+    markJsValue->Put("size", GetCheckBoxGroupCheckMarkSize().value_or(DEFAULT_CHECKMARK_SIZE).ToString().c_str());
+    markJsValue->Put(
+        "strokeWidth", GetCheckBoxGroupCheckMarkWidth().value_or(checkboxTheme->GetCheckStroke()).ToString().c_str());
     json->PutExtAttr("mark", markJsValue->ToString().c_str(), filter);
     if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
         json->Put("checkboxShape",

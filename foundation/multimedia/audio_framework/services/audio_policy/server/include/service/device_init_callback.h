@@ -18,8 +18,8 @@
 
 #include "audio_policy_service.h"
 #ifdef FEATURE_DEVICE_MANAGER
-#include "device_manager_callback.h"
 #include "device_manager.h"
+#include "device_manager_callback.h"
 #endif
 
 namespace OHOS {
@@ -27,24 +27,29 @@ namespace AudioStandard {
 #ifdef FEATURE_DEVICE_MANAGER
 class DeviceInitCallBack : public DistributedHardware::DmInitCallback {
 public:
-    explicit DeviceInitCallBack() = default;
-    ~DeviceInitCallBack() override {};
-    void OnRemoteDied() override {};
+  explicit DeviceInitCallBack() = default;
+  ~DeviceInitCallBack() override{};
+  void OnRemoteDied() override{};
 };
 #endif
 
 #ifdef FEATURE_DEVICE_MANAGER
-class DeviceStatusCallbackImpl : public DistributedHardware::DeviceStatusCallback {
+class DeviceStatusCallbackImpl
+    : public DistributedHardware::DeviceStatusCallback {
 public:
-    explicit DeviceStatusCallbackImpl();
-    ~DeviceStatusCallbackImpl() override {};
-    void OnDeviceChanged(const DistributedHardware::DmDeviceBasicInfo &dmDeviceBasicInfo) override;
-    void OnDeviceOnline(const DistributedHardware::DmDeviceBasicInfo &deviceBasicInfo) override {};
-    void OnDeviceOffline(const DistributedHardware::DmDeviceBasicInfo &deviceBasicInfo) override {};
-    void OnDeviceReady(const DistributedHardware::DmDeviceBasicInfo &deviceBasicInfo) override {};
+  explicit DeviceStatusCallbackImpl();
+  ~DeviceStatusCallbackImpl() override{};
+  void OnDeviceChanged(
+      const DistributedHardware::DmDeviceBasicInfo &dmDeviceBasicInfo) override;
+  void OnDeviceOnline(
+      const DistributedHardware::DmDeviceBasicInfo &deviceBasicInfo) override{};
+  void OnDeviceOffline(
+      const DistributedHardware::DmDeviceBasicInfo &deviceBasicInfo) override{};
+  void OnDeviceReady(
+      const DistributedHardware::DmDeviceBasicInfo &deviceBasicInfo) override{};
 
 private:
-    AudioPolicyService& audioPolicyService_;
+  AudioPolicyService &audioPolicyService_;
 };
 #endif
 

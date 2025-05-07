@@ -17,9 +17,10 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXTTIMER_TEXTTIMER_COMPONENT_H
 
 #include <string>
-#include "core/components_v2/common/common_def.h"
+
 #include "core/components/declaration/texttimer/texttimer_declaration.h"
 #include "core/components/texttimer/texttimer_controller.h"
+#include "core/components_v2/common/common_def.h"
 #include "core/pipeline/base/render_component.h"
 #include "core/pipeline/base/sole_child_component.h"
 

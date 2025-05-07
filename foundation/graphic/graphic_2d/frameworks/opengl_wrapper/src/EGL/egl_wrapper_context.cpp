@@ -16,7 +16,7 @@
 
 #include "wrapper_log.h"
 namespace OHOS {
-EglWrapperContext::EglWrapperContext(EglWrapperDisplay *disp, EGLContext context, EGLint version)
+EglWrapperContext::EglWrapperContext(EglWrapperDisplay* disp, EGLContext context, EGLint version)
     : EglWrapperObject(disp), context_(context), read_(nullptr), draw_(nullptr), version_(version)
 {
     WLOGD("");
@@ -37,10 +37,10 @@ void EglWrapperContext::SetCurrentSurface(EGLSurface draw, EGLSurface read)
     read_ = read;
 }
 
-EglWrapperContext *EglWrapperContext::GetWrapperContext(EGLContext ctx)
+EglWrapperContext* EglWrapperContext::GetWrapperContext(EGLContext ctx)
 {
     WLOGD("");
-    return reinterpret_cast<EglWrapperContext *>(ctx);
+    return reinterpret_cast<EglWrapperContext*>(ctx);
 }
 
 EGLSurface EglWrapperContext::GetCurrentSurface(EGLint type) const

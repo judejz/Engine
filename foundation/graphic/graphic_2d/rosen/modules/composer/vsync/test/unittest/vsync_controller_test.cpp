@@ -31,7 +31,7 @@ public:
 class VSyncControllerCallback : public VSyncController::Callback {
 public:
     void OnVSyncEvent(int64_t now, int64_t period, uint32_t refreshRate, VSyncMode vsyncMode) override;
-    void OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>> &refreshRates) override;
+    void OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>>& refreshRates) override;
 };
 
 void VSyncControllerTest::SetUpTestCase()
@@ -50,16 +50,15 @@ void VSyncControllerTest::TearDownTestCase()
 
 void VSyncControllerCallback::OnVSyncEvent(int64_t now, int64_t period, uint32_t refreshRate, VSyncMode vsyncMode) {}
 
-void VSyncControllerCallback::OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>> &refreshRates)
-{
-}
+void VSyncControllerCallback::OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>>& refreshRates)
+{}
 
 /*
-* Function: SetEnable
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetEnable
+ * Function: SetEnable
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetEnable
  */
 HWTEST_F(VSyncControllerTest, SetEnable001, Function | MediumTest | Level2)
 {
@@ -68,12 +67,12 @@ HWTEST_F(VSyncControllerTest, SetEnable001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetCallback001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. generate a VSyncControllerCallback obj
-*                  2. call SetCallback
+ * Function: SetCallback001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. generate a VSyncControllerCallback obj
+ *                  2. call SetCallback
  */
 HWTEST_F(VSyncControllerTest, SetCallback001, Function | MediumTest | Level2)
 {
@@ -83,11 +82,11 @@ HWTEST_F(VSyncControllerTest, SetCallback001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetCallback002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetCallback with nullptr
+ * Function: SetCallback002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetCallback with nullptr
  */
 HWTEST_F(VSyncControllerTest, SetCallback002, Function | MediumTest | Level2)
 {
@@ -95,11 +94,11 @@ HWTEST_F(VSyncControllerTest, SetCallback002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetPhaseOffset001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetPhaseOffset
+ * Function: SetPhaseOffset001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetPhaseOffset
  */
 HWTEST_F(VSyncControllerTest, SetPhaseOffset001, Function | MediumTest | Level2)
 {
@@ -107,11 +106,11 @@ HWTEST_F(VSyncControllerTest, SetPhaseOffset001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetEnable002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetEnable
+ * Function: SetEnable002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetEnable
  */
 HWTEST_F(VSyncControllerTest, SetEnable002, Function | MediumTest | Level2)
 {
@@ -120,14 +119,14 @@ HWTEST_F(VSyncControllerTest, SetEnable002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetPhaseOffset002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetPhaseOffset
+ * Function: SetPhaseOffset002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetPhaseOffset
  */
 HWTEST_F(VSyncControllerTest, SetPhaseOffset002, Function | MediumTest | Level2)
 {
     ASSERT_EQ(VSyncControllerTest::vsyncController_->SetPhaseOffset(2), VSYNC_ERROR_INVALID_OPERATING);
 }
-}
+} // namespace OHOS::Rosen

@@ -14,40 +14,41 @@
  */
 #ifndef OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_STORE_RESULT_SET_H
 #define OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_STORE_RESULT_SET_H
-#include <memory>
-#include <shared_mutex>
 #include "convertor.h"
 #include "kv_store_nb_delegate.h"
 #include "kv_store_result_set.h"
 #include "kvstore_result_set.h"
+#include <memory>
+#include <shared_mutex>
 namespace OHOS::DistributedKv {
 class StoreResultSet : public KvStoreResultSet {
 public:
-    using DBResultSet = DistributedDB::KvStoreResultSet;
-    using DBStore = DistributedDB::KvStoreNbDelegate;
-    using DBEntry = DistributedDB::Entry;
-    StoreResultSet(DBResultSet *impl, std::shared_ptr<DBStore> dbStore, const Convertor &convert);
-    ~StoreResultSet();
-    int GetCount() const override;
-    int GetPosition() const override;
-    bool MoveToFirst() override;
-    bool MoveToLast() override;
-    bool MoveToNext() override;
-    bool MoveToPrevious() override;
-    bool Move(int offset) override;
-    bool MoveToPosition(int position) override;
-    bool IsFirst() const override;
-    bool IsLast() const override;
-    bool IsBeforeFirst() const override;
-    bool IsAfterLast() const override;
-    Status GetEntry(Entry &entry) const override;
-    Status Close() override;
+  using DBResultSet = DistributedDB::KvStoreResultSet;
+  using DBStore = DistributedDB::KvStoreNbDelegate;
+  using DBEntry = DistributedDB::Entry;
+  StoreResultSet(DBResultSet *impl, std::shared_ptr<DBStore> dbStore,
+                 const Convertor &convert);
+  ~StoreResultSet();
+  int GetCount() const override;
+  int GetPosition() const override;
+  bool MoveToFirst() override;
+  bool MoveToLast() override;
+  bool MoveToNext() override;
+  bool MoveToPrevious() override;
+  bool Move(int offset) override;
+  bool MoveToPosition(int position) override;
+  bool IsFirst() const override;
+  bool IsLast() const override;
+  bool IsBeforeFirst() const override;
+  bool IsAfterLast() const override;
+  Status GetEntry(Entry &entry) const override;
+  Status Close() override;
 
 private:
-    mutable std::shared_mutex mutex_;
-    DBResultSet *impl_;
-    std::shared_ptr<DBStore> dbStore_;
-    const Convertor &convert_;
+  mutable std::shared_mutex mutex_;
+  DBResultSet *impl_;
+  std::shared_ptr<DBStore> dbStore_;
+  const Convertor &convert_;
 };
 } // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_STORE_RESULT_SET_H

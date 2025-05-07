@@ -17,48 +17,52 @@
 #define ECMASCRIPT_JS_ASYNC_FUNCTION_H
 
 #include "ecmascript/ecma_macros.h"
-#include "ecmascript/js_tagged_value.h"
 #include "ecmascript/js_function.h"
+#include "ecmascript/js_tagged_value.h"
 
 namespace panda::ecmascript {
 class JSAsyncAwaitStatusFunction : public JSFunction {
 public:
-    CAST_CHECK(JSAsyncAwaitStatusFunction, IsJSAsyncAwaitStatusFunction);
+  CAST_CHECK(JSAsyncAwaitStatusFunction, IsJSAsyncAwaitStatusFunction);
 
-    static JSHandle<JSTaggedValue> AsyncFunctionAwaitFulfilled(JSThread *thread,
-                                                               const JSHandle<JSAsyncAwaitStatusFunction> &func,
-                                                               const JSHandle<JSTaggedValue> &value);
+  static JSHandle<JSTaggedValue>
+  AsyncFunctionAwaitFulfilled(JSThread *thread,
+                              const JSHandle<JSAsyncAwaitStatusFunction> &func,
+                              const JSHandle<JSTaggedValue> &value);
 
-    static JSHandle<JSTaggedValue> AsyncFunctionAwaitRejected(JSThread *thread,
-                                                              const JSHandle<JSAsyncAwaitStatusFunction> &func,
-                                                              const JSHandle<JSTaggedValue> &reason);
+  static JSHandle<JSTaggedValue>
+  AsyncFunctionAwaitRejected(JSThread *thread,
+                             const JSHandle<JSAsyncAwaitStatusFunction> &func,
+                             const JSHandle<JSTaggedValue> &reason);
 
-    static constexpr size_t ASYNC_CONTEXT_OFFSET = JSFunction::SIZE;
-    ACCESSORS(AsyncContext, ASYNC_CONTEXT_OFFSET, SIZE);
+  static constexpr size_t ASYNC_CONTEXT_OFFSET = JSFunction::SIZE;
+  ACCESSORS(AsyncContext, ASYNC_CONTEXT_OFFSET, SIZE);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSFunction, ASYNC_CONTEXT_OFFSET, SIZE)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSFunction, ASYNC_CONTEXT_OFFSET, SIZE)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
 
 class JSAsyncFunction : public JSFunction {
 public:
-    static JSAsyncFunction *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsJSAsyncFunction());
-        return static_cast<JSAsyncFunction *>(object);
-    }
+  static JSAsyncFunction *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsJSAsyncFunction());
+    return static_cast<JSAsyncFunction *>(object);
+  }
 
-    static void AsyncFunctionAwait(JSThread *thread, const JSHandle<JSTaggedValue> &asyncFuncObj,
-                                   const JSHandle<JSTaggedValue> &value);
-    static void AsyncFunctionAwait(JSThread *thread, const JSHandle<JSAsyncFuncObject> &asyncFuncObj,
-                                   const JSHandle<JSTaggedValue> &value);
-    static constexpr size_t SIZE = JSFunction::SIZE;
+  static void AsyncFunctionAwait(JSThread *thread,
+                                 const JSHandle<JSTaggedValue> &asyncFuncObj,
+                                 const JSHandle<JSTaggedValue> &value);
+  static void
+  AsyncFunctionAwait(JSThread *thread,
+                     const JSHandle<JSAsyncFuncObject> &asyncFuncObj,
+                     const JSHandle<JSTaggedValue> &value);
+  static constexpr size_t SIZE = JSFunction::SIZE;
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSFunction, SIZE, SIZE)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSFunction, SIZE, SIZE)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_ASYNC_FUNCTION_H
+#endif // ECMASCRIPT_JS_ASYNC_FUNCTION_H

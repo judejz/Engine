@@ -15,11 +15,11 @@
 
 #include "napi_web_download_delegate.h"
 
+#include <cstring>
 #include <js_native_api.h>
 #include <js_native_api_types.h>
 #include <napi/native_api.h>
 #include <securec.h>
-#include <cstring>
 
 #include "nweb_log.h"
 #include "web_download_delegate.h"
@@ -30,13 +30,13 @@ napi_value NapiWebDownloadDelegate::JS_DownloadBeforeStart(napi_env env, napi_ca
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadDelegate::JS_DownloadBeforeStart");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadDelegate *webDownloadDelegate = nullptr;
+    void* data = nullptr;
+    WebDownloadDelegate* webDownloadDelegate = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadDelegate);
+    napi_unwrap(env, thisVar, (void**)&webDownloadDelegate);
     if (!webDownloadDelegate) {
         WVLOG_E("[DOWNLOAD] webDownloadDelegate is null");
         return thisVar;
@@ -53,13 +53,13 @@ napi_value NapiWebDownloadDelegate::JS_DownloadDidUpdate(napi_env env, napi_call
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadDelegate::JS_DownloadDidUpdate");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadDelegate *webDownloadDelegate = nullptr;
+    void* data = nullptr;
+    WebDownloadDelegate* webDownloadDelegate = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadDelegate);
+    napi_unwrap(env, thisVar, (void**)&webDownloadDelegate);
     if (!webDownloadDelegate) {
         WVLOG_E("[DOWNLOAD] webDownloadDelegate is null");
         return thisVar;
@@ -75,13 +75,13 @@ napi_value NapiWebDownloadDelegate::JS_DownloadDidFinish(napi_env env, napi_call
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadDelegate::JS_DownloadDidFinish");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadDelegate *webDownloadDelegate = nullptr;
+    void* data = nullptr;
+    WebDownloadDelegate* webDownloadDelegate = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadDelegate);
+    napi_unwrap(env, thisVar, (void**)&webDownloadDelegate);
     if (!webDownloadDelegate) {
         WVLOG_E("[DOWNLOAD] webDownloadDelegate is null");
         return thisVar;
@@ -97,13 +97,13 @@ napi_value NapiWebDownloadDelegate::JS_DownloadDidFail(napi_env env, napi_callba
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadDelegate::JS_DownloadDidFail");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadDelegate *webDownloadDelegate = nullptr;
+    void* data = nullptr;
+    WebDownloadDelegate* webDownloadDelegate = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadDelegate);
+    napi_unwrap(env, thisVar, (void**)&webDownloadDelegate);
     if (!webDownloadDelegate) {
         WVLOG_E("[DOWNLOAD] webDownloadDelegate is null");
         return thisVar;
@@ -118,13 +118,13 @@ napi_value NapiWebDownloadDelegate::JS_DownloadDidFail(napi_env env, napi_callba
 napi_value NapiWebDownloadDelegate::JS_Constructor(napi_env env, napi_callback_info cbinfo)
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadDelegate::JS_Constructor");
-    WebDownloadDelegate *delegate = new WebDownloadDelegate(env);
+    WebDownloadDelegate* delegate = new WebDownloadDelegate(env);
     napi_value thisVar = nullptr;
     napi_get_cb_info(env, cbinfo, nullptr, nullptr, &thisVar, nullptr);
     napi_wrap(
         env, thisVar, delegate,
-        [](napi_env /* env */, void *data, void * /* hint */) {
-            WebDownloadDelegate *delegate = (WebDownloadDelegate *)data;
+        [](napi_env /* env */, void* data, void* /* hint */) {
+            WebDownloadDelegate* delegate = (WebDownloadDelegate*)data;
             delete delegate;
         },
         nullptr, nullptr);

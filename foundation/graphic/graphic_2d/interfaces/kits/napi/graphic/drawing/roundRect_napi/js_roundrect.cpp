@@ -14,6 +14,7 @@
  */
 
 #include "js_roundrect.h"
+
 #include "js_common.h"
 #include "js_drawing_utils.h"
 #include "native_value.h"
@@ -32,7 +33,7 @@ napi_value JsRoundRect::Init(napi_env env, napi_value exportObj)
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("JsRoundRect::Init Failed to define RoundRect class");
         return nullptr;
@@ -57,7 +58,7 @@ napi_value JsRoundRect::Constructor(napi_env env, napi_callback_info info)
 {
     size_t argCount = ARGC_THREE;
     napi_value jsThis = nullptr;
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argCount, argv, &jsThis, nullptr);
     if (status != napi_ok) {
         ROSEN_LOGE("JsRoundRect::Constructor failed to napi_get_cb_info");
@@ -67,11 +68,11 @@ napi_value JsRoundRect::Constructor(napi_env env, napi_callback_info info)
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_THREE);
     napi_valuetype valueType = napi_undefined;
     if (argv[0] == nullptr || napi_typeof(env, argv[0], &valueType) != napi_ok || valueType != napi_object) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "JsRoundRect::Constructor Argv[0] is invalid.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "JsRoundRect::Constructor Argv[0] is invalid.");
     }
 
-    double ltrb[ARGC_FOUR] = {0};
+    double ltrb[ARGC_FOUR] = { 0 };
     if (!ConvertFromJsRect(env, argv[ARGC_ZERO], ltrb, ARGC_FOUR)) {
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
             "Incorrect parameter0 type. The type of left, top, right and bottom must be number.");
@@ -84,8 +85,7 @@ napi_value JsRoundRect::Constructor(napi_env env, napi_callback_info info)
     GET_DOUBLE_PARAM(ARGC_TWO, yRad);
 
     JsRoundRect* jsRoundRect = new JsRoundRect(drawingRect, xRad, yRad);
-    status = napi_wrap(env, jsThis, jsRoundRect,
-                       JsRoundRect::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, jsRoundRect, JsRoundRect::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsRoundRect;
         ROSEN_LOGE("JsRoundRect::Constructor Failed to wrap native instance");

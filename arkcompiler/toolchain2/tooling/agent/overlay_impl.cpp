@@ -21,32 +21,32 @@
 #include "ecmascript/napi/include/dfx_jsnapi.h"
 
 namespace panda::ecmascript::tooling {
-void OverlayImpl::DispatcherImpl::Dispatch(const DispatchRequest &request)
-{
-    Method method = GetMethodEnum(request.GetMethod());
-    LOG_DEBUGGER(INFO) << "dispatch [" << request.GetMethod() << "] to OverlayImpl";
-    switch (method) {
-        case Method::DISABLE:
-            Disable(request);
-            break;
-        default:
-            SendResponse(request, DispatchResponse::Fail("Unknown method: " + request.GetMethod()));
-            break;
-    }
+void OverlayImpl::DispatcherImpl::Dispatch(const DispatchRequest &request) {
+  Method method = GetMethodEnum(request.GetMethod());
+  LOG_DEBUGGER(INFO) << "dispatch [" << request.GetMethod()
+                     << "] to OverlayImpl";
+  switch (method) {
+  case Method::DISABLE:
+    Disable(request);
+    break;
+  default:
+    SendResponse(request, DispatchResponse::Fail("Unknown method: " +
+                                                 request.GetMethod()));
+    break;
+  }
 }
 
-OverlayImpl::DispatcherImpl::Method OverlayImpl::DispatcherImpl::GetMethodEnum(const std::string& method)
-{
-    if (method == "disable") {
-        return Method::DISABLE;
-    } else {
-        return Method::UNKNOWN;
-    }
+OverlayImpl::DispatcherImpl::Method
+OverlayImpl::DispatcherImpl::GetMethodEnum(const std::string &method) {
+  if (method == "disable") {
+    return Method::DISABLE;
+  } else {
+    return Method::UNKNOWN;
+  }
 }
 
-void OverlayImpl::DispatcherImpl::Disable(const DispatchRequest &request)
-{
-    DispatchResponse response = DispatchResponse::Ok();
-    SendResponse(request, response);
+void OverlayImpl::DispatcherImpl::Disable(const DispatchRequest &request) {
+  DispatchResponse response = DispatchResponse::Ok();
+  SendResponse(request, response);
 }
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling

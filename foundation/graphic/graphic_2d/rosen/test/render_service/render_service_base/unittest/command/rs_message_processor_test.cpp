@@ -14,9 +14,9 @@
  */
 
 #include "gtest/gtest.h"
+#include "include/command/rs_command_templates.h"
 
 #include "command/rs_message_processor.h"
-#include "include/command/rs_command_templates.h"
 
 using namespace testing;
 using namespace testing::ext;

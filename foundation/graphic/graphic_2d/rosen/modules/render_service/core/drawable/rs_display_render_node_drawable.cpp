@@ -48,11 +48,12 @@
 #ifdef OHOS_BUILD_ENABLE_MAGICCURSOR
 #include "pipeline/pointer_render/rs_pointer_render_manager.h"
 #endif
+#include "static_factory.h"
+
 #include "platform/common/rs_log.h"
 #include "platform/ohos/rs_jank_stats.h"
 #include "property/rs_point_light_manager.h"
 #include "screen_manager/rs_screen_manager.h"
-#include "static_factory.h"
 // dfx
 #include "drawable/dfx/rs_dirty_rects_dfx.h"
 #include "drawable/dfx/rs_skp_capture_dfx.h"
@@ -91,14 +92,14 @@ Drawing::Region GetFlippedRegion(std::vector<RectI>& rects, ScreenInfo& screenIn
 #endif
         Drawing::Region tmpRegion;
         tmpRegion.SetRect(Drawing::RectI(r.left_, topAfterFilp, r.left_ + r.width_, topAfterFilp + r.height_));
-        RS_OPTIONAL_TRACE_NAME_FMT("GetFlippedRegion orig ltrb[%d %d %d %d] to fliped rect ltrb[%d %d %d %d]",
-            r.left_, r.top_, r.left_ + r.width_, r.top_ + r.height_, r.left_, topAfterFilp, r.left_ + r.width_,
+        RS_OPTIONAL_TRACE_NAME_FMT("GetFlippedRegion orig ltrb[%d %d %d %d] to fliped rect ltrb[%d %d %d %d]", r.left_,
+            r.top_, r.left_ + r.width_, r.top_ + r.height_, r.left_, topAfterFilp, r.left_ + r.width_,
             topAfterFilp + r.height_);
         region.Op(tmpRegion, Drawing::RegionOp::UNION);
     }
     return region;
 }
-}
+} // namespace
 class RSOverDrawDfx {
 public:
     explicit RSOverDrawDfx(std::shared_ptr<RSPaintFilterCanvas> curCanvas)
@@ -111,6 +112,7 @@ public:
     {
         FinishOverDraw();
     }
+
 private:
     void StartOverDraw()
     {
@@ -166,22 +168,19 @@ private:
     std::shared_ptr<Drawing::OverDrawCanvas> overdrawCanvas_ = nullptr;
 };
 
-void DoScreenRcdTask(std::shared_ptr<RSProcessor>& processor, std::unique_ptr<RcdInfo>& rcdInfo,
-    const ScreenInfo& screenInfo)
+void DoScreenRcdTask(
+    std::shared_ptr<RSProcessor>& processor, std::unique_ptr<RcdInfo>& rcdInfo, const ScreenInfo& screenInfo)
 {
     if (screenInfo.state != ScreenState::HDI_OUTPUT_ENABLE) {
         RS_LOGD("DoScreenRcdTask is not at HDI_OUPUT mode");
         return;
     }
     if (RSSingleton<RoundCornerDisplay>::GetInstance().GetRcdEnable()) {
-        RSSingleton<RoundCornerDisplay>::GetInstance().RunHardwareTask(
-            [&processor, &rcdInfo]() {
-                auto hardInfo = RSSingleton<RoundCornerDisplay>::GetInstance().GetHardwareInfo();
-                rcdInfo->processInfo = {processor, hardInfo.topLayer, hardInfo.bottomLayer,
-                    hardInfo.resourceChanged};
-                RSRcdRenderManager::GetInstance().DoProcessRenderTask(rcdInfo->processInfo);
-            }
-        );
+        RSSingleton<RoundCornerDisplay>::GetInstance().RunHardwareTask([&processor, &rcdInfo]() {
+            auto hardInfo = RSSingleton<RoundCornerDisplay>::GetInstance().GetHardwareInfo();
+            rcdInfo->processInfo = { processor, hardInfo.topLayer, hardInfo.bottomLayer, hardInfo.resourceChanged };
+            RSRcdRenderManager::GetInstance().DoProcessRenderTask(rcdInfo->processInfo);
+        });
     }
 }
 
@@ -197,8 +196,8 @@ RSRenderNodeDrawable::Ptr RSDisplayRenderNodeDrawable::OnGenerate(std::shared_pt
     return new RSDisplayRenderNodeDrawable(std::move(node));
 }
 
-static std::vector<RectI> MergeDirtyHistory(RSDisplayRenderNodeDrawable& displayDrawable,
-    int32_t bufferAge, ScreenInfo& screenInfo, RSDirtyRectsDfx& rsDirtyRectsDfx, RSDisplayRenderParams& params)
+static std::vector<RectI> MergeDirtyHistory(RSDisplayRenderNodeDrawable& displayDrawable, int32_t bufferAge,
+    ScreenInfo& screenInfo, RSDirtyRectsDfx& rsDirtyRectsDfx, RSDisplayRenderParams& params)
 {
     // renderThreadParams/dirtyManager not null in caller
     auto dirtyManager = displayDrawable.GetSyncDirtyManager();
@@ -208,14 +207,14 @@ static std::vector<RectI> MergeDirtyHistory(RSDisplayRenderNodeDrawable& display
         curAllSurfaceDrawables, RSUniRenderThread::Instance().GetDrawStatusVec(), false);
     const auto clipRectThreshold = RSSystemProperties::GetClipRectThreshold();
     if (clipRectThreshold < 1.f) {
-        Occlusion::Region allDirtyRegion{ Occlusion::Rect{ dirtyManager->GetDirtyRegion() } };
+        Occlusion::Region allDirtyRegion { Occlusion::Rect { dirtyManager->GetDirtyRegion() } };
         allDirtyRegion.OrSelf(dirtyRegion);
         auto bound = allDirtyRegion.GetBound();
         if (allDirtyRegion.GetSize() > 1 && !bound.IsEmpty() &&
             allDirtyRegion.Area() > bound.Area() * clipRectThreshold) {
             dirtyManager->MergeDirtyRectAfterMergeHistory(bound.ToRectI());
-            RS_OPTIONAL_TRACE_NAME_FMT("dirty expand: %s to %s",
-                allDirtyRegion.GetRegionInfo().c_str(), bound.GetRectInfo().c_str());
+            RS_OPTIONAL_TRACE_NAME_FMT(
+                "dirty expand: %s to %s", allDirtyRegion.GetRegionInfo().c_str(), bound.GetRectInfo().c_str());
         }
     }
     RSUniRenderUtil::SetAllSurfaceDrawableGlobalDityRegion(curAllSurfaceDrawables, dirtyManager->GetDirtyRegion());
@@ -235,8 +234,8 @@ static std::vector<RectI> MergeDirtyHistory(RSDisplayRenderNodeDrawable& display
     return rects;
 }
 
-static std::vector<RectI> MergeDirtyHistoryInVirtual(RSDisplayRenderNodeDrawable& displayDrawable,
-    int32_t bufferAge, ScreenInfo& screenInfo)
+static std::vector<RectI> MergeDirtyHistoryInVirtual(
+    RSDisplayRenderNodeDrawable& displayDrawable, int32_t bufferAge, ScreenInfo& screenInfo)
 {
     auto params = static_cast<RSDisplayRenderParams*>(displayDrawable.GetRenderParams().get());
     auto& renderThreadParams = RSUniRenderThread::Instance().GetRSRenderThreadParams();
@@ -285,8 +284,8 @@ std::unique_ptr<RSRenderFrame> RSDisplayRenderNodeDrawable::RequestFrame(
         RS_LOGE("RSDisplayRenderNodeDrawable::RequestFrame No RSSurface found");
         return nullptr;
     }
-    auto bufferConfig = RSBaseRenderUtil::GetFrameBufferRequestConfig(params.GetScreenInfo(), true, false,
-        params.GetNewColorSpace(), params.GetNewPixelFormat());
+    auto bufferConfig = RSBaseRenderUtil::GetFrameBufferRequestConfig(
+        params.GetScreenInfo(), true, false, params.GetNewColorSpace(), params.GetNewPixelFormat());
     RS_LOGD("RequestFrame colorspace is %{public}d, pixelformat is %{public}d", params.GetNewColorSpace(),
         params.GetNewPixelFormat());
     auto renderFrame = renderEngine->RequestFrame(std::static_pointer_cast<RSSurfaceOhos>(rsSurface), bufferConfig);
@@ -444,8 +443,8 @@ void RSDisplayRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
     }
     RSPointLightManager::Instance()->SetScreenRotation(screenRotation);
     const RectI& dirtyRegion = GetSyncDirtyManager()->GetCurrentFrameDirtyRegion();
-    RS_TRACE_NAME_FMT("RSDisplayRenderNodeDrawable [%" PRIu64 "] %d %d %d %d", paramScreenId,
-        dirtyRegion.left_, dirtyRegion.top_, dirtyRegion.width_, dirtyRegion.height_);
+    RS_TRACE_NAME_FMT("RSDisplayRenderNodeDrawable [%" PRIu64 "] %d %d %d %d", paramScreenId, dirtyRegion.left_,
+        dirtyRegion.top_, dirtyRegion.width_, dirtyRegion.height_);
     RS_LOGD("RSDisplayRenderNodeDrawable::OnDraw node: %{public}" PRIu64 "", GetId());
     sptr<RSScreenManager> screenManager = CreateOrGetScreenManager();
     if (!screenManager) {
@@ -483,8 +482,8 @@ void RSDisplayRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
             return;
         }
 
-        if (!processor->InitForRenderThread(*this,
-            mirrorParams ? mirrorParams->GetScreenId() : INVALID_SCREEN_ID, renderEngine)) {
+        if (!processor->InitForRenderThread(
+                *this, mirrorParams ? mirrorParams->GetScreenId() : INVALID_SCREEN_ID, renderEngine)) {
             RS_LOGE("RSDisplayRenderNodeDrawable::OnDraw processor init failed!");
             return;
         }
@@ -570,8 +569,8 @@ void RSDisplayRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
         damageRegionrects = MergeDirtyHistory(*this, renderFrame->GetBufferAge(), screenInfo, rsDirtyRectsDfx, *params);
         uniParam->Reset();
         clipRegion = GetFlippedRegion(damageRegionrects, screenInfo);
-        RS_OPTIONAL_TRACE_NAME_FMT("SetDamageRegion damageRegionrects num: %lu, info: %s",
-            damageRegionrects.size(), RectVectorToString(damageRegionrects).c_str());
+        RS_OPTIONAL_TRACE_NAME_FMT("SetDamageRegion damageRegionrects num: %lu, info: %s", damageRegionrects.size(),
+            RectVectorToString(damageRegionrects).c_str());
         if (!uniParam->IsRegionDebugEnabled()) {
             renderFrame->SetDamageRegion(damageRegionrects);
         }
@@ -646,8 +645,8 @@ void RSDisplayRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
             SwitchColorFilter(*curCanvas_);
         }
         rsDirtyRectsDfx.OnDraw(curCanvas_);
-        if ((RSSystemProperties::IsFoldScreenFlag() || RSSystemProperties::IsTabletType())
-            && !params->IsRotationChanged()) {
+        if ((RSSystemProperties::IsFoldScreenFlag() || RSSystemProperties::IsTabletType()) &&
+            !params->IsRotationChanged()) {
             offscreenSurface_ = nullptr;
         }
 
@@ -721,10 +720,8 @@ void RSDisplayRenderNodeDrawable::DrawMirrorScreen(
     }
 
     auto hardwareDrawables = uniParam->GetHardwareEnabledTypeDrawables();
-    if (mirroredParams->GetSecurityDisplay() != params.GetSecurityDisplay() &&
-        specialLayerType_ != NO_SPECIAL_LAYER) {
-        DrawMirror(params, virtualProcesser,
-            &RSDisplayRenderNodeDrawable::OnCapture, *uniParam);
+    if (mirroredParams->GetSecurityDisplay() != params.GetSecurityDisplay() && specialLayerType_ != NO_SPECIAL_LAYER) {
+        DrawMirror(params, virtualProcesser, &RSDisplayRenderNodeDrawable::OnCapture, *uniParam);
     } else {
         DrawMirrorCopy(*mirroredDrawable, params, virtualProcesser, *uniParam);
     }
@@ -740,13 +737,14 @@ void RSDisplayRenderNodeDrawable::UpdateDisplayDirtyManager(int32_t bufferage, b
 int32_t RSDisplayRenderNodeDrawable::GetSpecialLayerType(RSDisplayRenderParams& params)
 {
     auto hasGeneralSpecialLayer = params.HasSecurityLayer() || params.HasSkipLayer() || params.HasProtectedLayer() ||
-        RSUniRenderThread::Instance().IsCurtainScreenOn() || params.GetHDRPresent();
+                                  RSUniRenderThread::Instance().IsCurtainScreenOn() || params.GetHDRPresent();
     if (RSUniRenderThread::GetCaptureParam().isSnapshot_) {
-        return hasGeneralSpecialLayer ? HAS_SPECIAL_LAYER :
-            (params.HasCaptureWindow() ? CAPTURE_WINDOW : NO_SPECIAL_LAYER);
+        return hasGeneralSpecialLayer ? HAS_SPECIAL_LAYER
+                                      : (params.HasCaptureWindow() ? CAPTURE_WINDOW : NO_SPECIAL_LAYER);
     }
-    auto uniParam = RSUniRenderThread::Instance().GetRSRenderThreadParams() ?
-       RSUniRenderThread::Instance().GetRSRenderThreadParams().get() : nullptr;
+    auto uniParam = RSUniRenderThread::Instance().GetRSRenderThreadParams()
+                        ? RSUniRenderThread::Instance().GetRSRenderThreadParams().get()
+                        : nullptr;
     if (hasGeneralSpecialLayer || (uniParam && !uniParam->GetWhiteList().empty()) || !currentBlackList_.empty()) {
         return HAS_SPECIAL_LAYER;
     } else if (params.HasCaptureWindow()) {
@@ -777,8 +775,8 @@ std::vector<RectI> RSDisplayRenderNodeDrawable::CalculateVirtualDirty(
     }
 
     int32_t bufferAge = virtualProcesser->GetBufferAge();
-    int32_t actualAge = curScreenInfo.skipFrameInterval ?
-        static_cast<int32_t>(curScreenInfo.skipFrameInterval) * bufferAge : bufferAge;
+    int32_t actualAge =
+        curScreenInfo.skipFrameInterval ? static_cast<int32_t>(curScreenInfo.skipFrameInterval) * bufferAge : bufferAge;
     std::vector<RectI> damageRegionRects = MergeDirtyHistoryInVirtual(*mirroredDrawable, actualAge, mainScreenInfo);
     std::shared_ptr<RSObjAbsGeometry> tmpGeo = std::make_shared<RSObjAbsGeometry>();
     for (auto& rect : damageRegionRects) {
@@ -888,9 +886,9 @@ void RSDisplayRenderNodeDrawable::DrawMirror(RSDisplayRenderParams& params,
     uniParam.SetSecExemption(false);
 }
 
-void RSDisplayRenderNodeDrawable::DrawMirrorCopy(
-    RSDisplayRenderNodeDrawable& mirrorDrawable, RSDisplayRenderParams& params,
-    std::shared_ptr<RSUniRenderVirtualProcessor> virtualProcesser, RSRenderThreadParams& uniParam)
+void RSDisplayRenderNodeDrawable::DrawMirrorCopy(RSDisplayRenderNodeDrawable& mirrorDrawable,
+    RSDisplayRenderParams& params, std::shared_ptr<RSUniRenderVirtualProcessor> virtualProcesser,
+    RSRenderThreadParams& uniParam)
 {
     auto cacheImage = mirrorDrawable.GetCacheImgForCapture();
     bool isOpDropped = uniParam.IsOpDropped();
@@ -899,8 +897,7 @@ void RSDisplayRenderNodeDrawable::DrawMirrorCopy(
     virtualProcesser->CalculateTransform(mirrorDrawable);
     RSDirtyRectsDfx rsDirtyRectsDfx(*this);
     if (uniParam.IsVirtualDirtyEnabled()) {
-        auto dirtyRects = CalculateVirtualDirty(
-            virtualProcesser, params, virtualProcesser->GetCanvasMatrix());
+        auto dirtyRects = CalculateVirtualDirty(virtualProcesser, params, virtualProcesser->GetCanvasMatrix());
         rsDirtyRectsDfx.SetVirtualDirtyRects(dirtyRects, params.GetScreenInfo());
     } else {
         std::vector<RectI> emptyRects = {};
@@ -984,12 +981,12 @@ void RSDisplayRenderNodeDrawable::WiredScreenProjection(
     } else {
         RS_TRACE_NAME("DrawWiredMirrorCopy with displaySurface");
         bool forceCPU = false;
-        auto drawParams = RSUniRenderUtil::CreateBufferDrawParam(
-            *mirroredDrawable->GetRSSurfaceHandlerOnDraw(), forceCPU);
+        auto drawParams =
+            RSUniRenderUtil::CreateBufferDrawParam(*mirroredDrawable->GetRSSurfaceHandlerOnDraw(), forceCPU);
         auto renderEngine = RSUniRenderThread::Instance().GetRenderEngine();
         drawParams.isMirror = true;
-        renderEngine->DrawDisplayNodeWithParams(*curCanvas_,
-            *mirroredDrawable->GetRSSurfaceHandlerOnDraw(), drawParams);
+        renderEngine->DrawDisplayNodeWithParams(
+            *curCanvas_, *mirroredDrawable->GetRSSurfaceHandlerOnDraw(), drawParams);
     }
     curCanvas_->Restore();
     rsDirtyRectsDfx.OnDrawVirtual(curCanvas_);
@@ -1021,8 +1018,8 @@ std::vector<RectI> RSDisplayRenderNodeDrawable::CalculateVirtualDirtyForWiredScr
     }
     int32_t bufferAge = renderFrame->GetBufferAge();
     auto curScreenInfo = params.GetScreenInfo();
-    int32_t actualAge = curScreenInfo.skipFrameInterval ?
-        static_cast<int32_t>(curScreenInfo.skipFrameInterval) * bufferAge : bufferAge;
+    int32_t actualAge =
+        curScreenInfo.skipFrameInterval ? static_cast<int32_t>(curScreenInfo.skipFrameInterval) * bufferAge : bufferAge;
     ScreenInfo mainScreenInfo = screenManager->QueryScreenInfo(mirroredParams->GetScreenId());
     std::shared_ptr<RSObjAbsGeometry> tmpGeo = std::make_shared<RSObjAbsGeometry>();
     // merge history dirty and map to mirrored wired screen by matrix
@@ -1074,8 +1071,9 @@ void RSDisplayRenderNodeDrawable::ScaleAndRotateMirrorForWiredScreen(RSDisplayRe
         if (screenCorrection != ScreenRotation::INVALID_SCREEN_ROTATION &&
             screenCorrection != ScreenRotation::ROTATION_0) {
             // Recaculate rotation if mirrored screen has additional rotation angle
-            rotation = static_cast<ScreenRotation>((static_cast<int>(rotation) + SCREEN_ROTATION_NUM
-                - static_cast<int>(screenCorrection)) % SCREEN_ROTATION_NUM);
+            rotation = static_cast<ScreenRotation>(
+                (static_cast<int>(rotation) + SCREEN_ROTATION_NUM - static_cast<int>(screenCorrection)) %
+                SCREEN_ROTATION_NUM);
         }
     }
     if (rotation == ScreenRotation::ROTATION_90 || rotation == ScreenRotation::ROTATION_270) {
@@ -1106,8 +1104,7 @@ void RSDisplayRenderNodeDrawable::ResetRotateIfNeed(RSDisplayRenderNodeDrawable&
     RSUniRenderVirtualProcessor& mirroredProcessor, Drawing::Region& clipRegion)
 {
     Drawing::Matrix invertMatrix;
-    if (mirroredDrawable.GetResetRotate() &&
-        mirroredProcessor.GetScreenTransformMatrix().Invert(invertMatrix)) {
+    if (mirroredDrawable.GetResetRotate() && mirroredProcessor.GetScreenTransformMatrix().Invert(invertMatrix)) {
         // If both canvas and skImage have rotated, we need to reset the canvas
         curCanvas_->ConcatMatrix(invertMatrix);
 
@@ -1159,8 +1156,8 @@ void RSDisplayRenderNodeDrawable::OnCapture(Drawing::Canvas& canvas)
         RS_LOGD("RSDisplayRenderNodeDrawable::OnCapture: \
             process RSDisplayRenderNode(id:[%{public}" PRIu64 "]) Not using UniRender buffer.",
             params->GetId());
-        RS_TRACE_NAME("Process RSDisplayRenderNodeDrawable[" +
-            std::to_string(params->GetScreenId()) + "] Not using UniRender buffer.");
+        RS_TRACE_NAME("Process RSDisplayRenderNodeDrawable[" + std::to_string(params->GetScreenId()) +
+                      "] Not using UniRender buffer.");
 
         // Adding matrix affine transformation logic
         if (!UNLIKELY(RSUniRenderThread::GetCaptureParam().isMirror_)) {
@@ -1214,7 +1211,8 @@ void RSDisplayRenderNodeDrawable::DrawHardwareEnabledNodes(Drawing::Canvas& canv
     if (colorFilterMode >= ColorFilterMode::INVERT_COLOR_ENABLE_MODE &&
         colorFilterMode <= ColorFilterMode::INVERT_DALTONIZATION_TRITANOMALY_MODE) {
         RS_LOGD("RSDisplayRenderNodeDrawable::DrawHardwareEnabledNodes: \
-            SetColorFilterModeToPaint mode:%{public}d.", static_cast<int32_t>(colorFilterMode));
+            SetColorFilterModeToPaint mode:%{public}d.",
+            static_cast<int32_t>(colorFilterMode));
         RSBaseRenderUtil::SetColorFilterModeToPaint(colorFilterMode, drawParams.paint);
     }
 
@@ -1283,19 +1281,17 @@ void RSDisplayRenderNodeDrawable::SwitchColorFilter(RSPaintFilterCanvas& canvas)
     }
 
     Drawing::AutoCanvasRestore acr(*curCanvas_, true);
-    RS_TRACE_NAME_FMT("RSDisplayRenderNodeDrawable::SetColorFilterModeToPaint mode:%d",
-        static_cast<int32_t>(colorFilterMode));
+    RS_TRACE_NAME_FMT(
+        "RSDisplayRenderNodeDrawable::SetColorFilterModeToPaint mode:%d", static_cast<int32_t>(colorFilterMode));
     Drawing::Brush brush;
     RSBaseRenderUtil::SetColorFilterModeToPaint(colorFilterMode, brush);
-#if defined (RS_ENABLE_GL) || defined (RS_ENABLE_VK)
+#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
 #ifdef NEW_RENDER_CONTEXT
     RSTagTracker tagTracker(
-        renderEngine->GetDrawingContext()->GetDrawingContext(),
-        RSTagTracker::TAG_SAVELAYER_COLOR_FILTER);
+        renderEngine->GetDrawingContext()->GetDrawingContext(), RSTagTracker::TAG_SAVELAYER_COLOR_FILTER);
 #else
     RSTagTracker tagTracker(
-        renderEngine->GetRenderContext()->GetDrGPUContext(),
-        RSTagTracker::TAG_SAVELAYER_COLOR_FILTER);
+        renderEngine->GetRenderContext()->GetDrGPUContext(), RSTagTracker::TAG_SAVELAYER_COLOR_FILTER);
 #endif
 #endif
     Drawing::SaveLayerOps slr(nullptr, &brush, Drawing::SaveLayerOps::INIT_WITH_PREVIOUS);
@@ -1339,10 +1335,9 @@ void RSDisplayRenderNodeDrawable::FindHardwareEnabledNodes(RSDisplayRenderParams
     }
 }
 
-
 void RSDisplayRenderNodeDrawable::AdjustZOrderAndDrawSurfaceNode(
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>& drawables,
-    Drawing::Canvas& canvas, RSDisplayRenderParams& params) const
+    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>& drawables, Drawing::Canvas& canvas,
+    RSDisplayRenderParams& params) const
 {
     if (!RSSystemProperties::GetHardwareComposerEnabled()) {
         RS_LOGW("RSDisplayRenderNodeDrawable::AdjustZOrderAndDrawSurfaceNode: \
@@ -1354,8 +1349,8 @@ void RSDisplayRenderNodeDrawable::AdjustZOrderAndDrawSurfaceNode(
     std::stable_sort(drawables.begin(), drawables.end(), [](const auto& first, const auto& second) -> bool {
         auto firstDrawable = std::static_pointer_cast<RSSurfaceRenderNodeDrawable>(first);
         auto secondDrawable = std::static_pointer_cast<RSSurfaceRenderNodeDrawable>(second);
-        if (!firstDrawable || !firstDrawable->GetRenderParams() ||
-            !secondDrawable || !secondDrawable->GetRenderParams()) {
+        if (!firstDrawable || !firstDrawable->GetRenderParams() || !secondDrawable ||
+            !secondDrawable->GetRenderParams()) {
             return false;
         }
         return firstDrawable->GetRenderParams()->GetLayerInfo().zOrder <
@@ -1447,8 +1442,8 @@ void RSDisplayRenderNodeDrawable::ClearTransparentBeforeSaveLayer()
     }
 }
 
-void RSDisplayRenderNodeDrawable::PrepareOffscreenRender(const RSDisplayRenderNodeDrawable& displayDrawable,
-    bool useFixedSize)
+void RSDisplayRenderNodeDrawable::PrepareOffscreenRender(
+    const RSDisplayRenderNodeDrawable& displayDrawable, bool useFixedSize)
 {
     // params not null in caller
     auto params = static_cast<RSDisplayRenderParams*>(displayDrawable.GetRenderParams().get());
@@ -1460,8 +1455,8 @@ void RSDisplayRenderNodeDrawable::PrepareOffscreenRender(const RSDisplayRenderNo
     int32_t offscreenWidth = static_cast<int32_t>(screenInfo.width);
     int32_t offscreenHeight = static_cast<int32_t>(screenInfo.height);
     // use fixed surface size in order to reduce create texture
-    if (useFixedSize && (RSSystemProperties::IsFoldScreenFlag() || RSSystemProperties::IsTabletType())
-        && params->IsRotationChanged()) {
+    if (useFixedSize && (RSSystemProperties::IsFoldScreenFlag() || RSSystemProperties::IsTabletType()) &&
+        params->IsRotationChanged()) {
         useFixedOffscreenSurfaceSize_ = true;
         int32_t maxRenderSize =
             static_cast<int32_t>(std::max(params->GetScreenInfo().width, params->GetScreenInfo().height));
@@ -1492,7 +1487,7 @@ void RSDisplayRenderNodeDrawable::PrepareOffscreenRender(const RSDisplayRenderNo
     } else {
         offscreenSurface_ = curCanvas_->GetSurface()->MakeSurface(offscreenWidth, offscreenHeight);
     }
-    
+
     if (offscreenSurface_ == nullptr) {
         RS_LOGE("RSDisplayRenderNodeDrawable::PrepareOffscreenRender, offscreenSurface is nullptr");
         curCanvas_->ClipRect(Drawing::Rect(0, 0, offscreenWidth, offscreenHeight), Drawing::ClipOp::INTERSECT, false);
@@ -1553,14 +1548,15 @@ bool RSDisplayRenderNodeDrawable::SkipDisplayIfScreenOff() const
     ScreenId id = renderParams_->GetScreenId();
     auto disableRenderControlScreensCount = screenManager->GetDisableRenderControlScreensCount();
     auto isScreenOff = screenManager->IsScreenPowerOff(id);
-    RS_TRACE_NAME_FMT("RSDisplayRenderNodeDrawable Screen_[%" PRIu64 "] disableRenderControl:[%d], PowerOff:[%d]",
-        id, disableRenderControlScreensCount, isScreenOff);
+    RS_TRACE_NAME_FMT("RSDisplayRenderNodeDrawable Screen_[%" PRIu64 "] disableRenderControl:[%d], PowerOff:[%d]", id,
+        disableRenderControlScreensCount, isScreenOff);
     if (disableRenderControlScreensCount != 0 || !isScreenOff) {
         return false;
     }
     if (screenManager->GetPowerOffNeedProcessOneFrame()) {
         RS_LOGI("RSDisplayRenderNodeDrawable::SkipRenderFrameIfScreenOff screen_%{public}" PRIu64
-            " power off, one more frame.", id);
+                " power off, one more frame.",
+            id);
         screenManager->ResetPowerOffNeedProcessOneFrame();
         return false;
     }
@@ -1607,8 +1603,9 @@ bool RSDisplayRenderNodeDrawable::SkipFrame(uint32_t refreshRate, uint32_t skipF
     if (refreshRate == 0 || skipFrameInterval <= 1) {
         return false;
     }
-    int64_t currentTime = std::chrono::duration_cast<std::chrono::nanoseconds>(
-        std::chrono::steady_clock::now().time_since_epoch()).count();
+    int64_t currentTime =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+            .count();
     int64_t refreshInterval = currentTime - lastRefreshTime_;
     // 1000000000ns == 1s, 110/100 allows 10% over.
     bool needSkip = refreshInterval < (1000000000LL / refreshRate) * (skipFrameInterval - 1) * 110 / 100;

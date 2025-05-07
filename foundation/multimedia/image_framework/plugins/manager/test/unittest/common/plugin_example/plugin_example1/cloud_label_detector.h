@@ -21,16 +21,18 @@
 
 namespace OHOS {
 namespace PluginExample {
-class CloudLabelDetector final: public AbsImageDetector, public OHOS::MultimediaPlugin::PluginClassBase {
+class CloudLabelDetector final
+    : public AbsImageDetector,
+      public OHOS::MultimediaPlugin::PluginClassBase {
 public:
-    CloudLabelDetector();
-    ~CloudLabelDetector();
+  CloudLabelDetector();
+  ~CloudLabelDetector();
 
-    bool Prepare() override;
-    std::string Process() override;
+  bool Prepare() override;
+  std::string Process() override;
 
 private:
-    static const std::string RESULT_STR;
+  static const std::string RESULT_STR;
 };
 } // namespace PluginExample
 } // namespace OHOS

@@ -33,12 +33,11 @@ public:
     void Dump() override;
     std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-
     std::string GetIsCountDown() const;
     std::string GetCount() const;
     std::string GetFormat() const;
-    std::string GetFontColor () const;
-    std::string GetFontSize () const;
+    std::string GetFontColor() const;
+    std::string GetFontSize() const;
     std::string GetFontWeight() const;
     std::string GetFontStyle() const;
     std::string GetFontFamily() const;

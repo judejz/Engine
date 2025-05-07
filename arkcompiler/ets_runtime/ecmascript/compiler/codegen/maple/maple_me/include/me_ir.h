@@ -15,410 +15,254 @@
 
 #ifndef MAPLE_ME_INCLUDE_ME_IR_H
 #define MAPLE_ME_INCLUDE_ME_IR_H
-#include <array>
-#include "orig_symbol.h"
 #include "bb.h"
+#include "orig_symbol.h"
+#include <array>
 
 namespace maple {
-class PhiNode;    // circular dependency exists, no other choice
-class MeStmt;     // circular dependency exists, no other choice
-class IRMap;      // circular dependency exists, no other choice
-class SSATab;     // circular dependency exists, no other choice
-class VarMeExpr;  // circular dependency exists, no other choice
-class Dominance;  // circular dependency exists, no other choice
+class PhiNode;   // circular dependency exists, no other choice
+class MeStmt;    // circular dependency exists, no other choice
+class IRMap;     // circular dependency exists, no other choice
+class SSATab;    // circular dependency exists, no other choice
+class VarMeExpr; // circular dependency exists, no other choice
+class Dominance; // circular dependency exists, no other choice
 using MeStmtPtr = MeStmt *;
 enum MeExprOp : uint8 {
-    kMeOpUnknown,
-    kMeOpVar,
-    kMeOpIvar,
-    kMeOpAddrof,
-    kMeOpAddroffunc,
-    kMeOpAddroflabel,
-    kMeOpGcmalloc,
-    kMeOpReg,
-    kMeOpConst,
-    kMeOpConststr,
-    kMeOpConststr16,
-    kMeOpSizeoftype,
-    kMeOpFieldsDist,
-    kMeOpOp,
-};  // cache the op to avoid dynamic cast
+  kMeOpUnknown,
+  kMeOpVar,
+  kMeOpIvar,
+  kMeOpAddrof,
+  kMeOpAddroffunc,
+  kMeOpAddroflabel,
+  kMeOpGcmalloc,
+  kMeOpReg,
+  kMeOpConst,
+  kMeOpConststr,
+  kMeOpConststr16,
+  kMeOpSizeoftype,
+  kMeOpFieldsDist,
+  kMeOpOp,
+}; // cache the op to avoid dynamic cast
 
 constexpr int kInvalidExprID = -1;
 class MeExpr {
 public:
-    MeExpr(int32 exprId, MeExprOp meop, Opcode op, PrimType t, size_t n)
-        : op(op), primType(t), numOpnds(n), meOp(meop), exprID(exprId)
-    {
-    }
+  MeExpr(int32 exprId, MeExprOp meop, Opcode op, PrimType t, size_t n)
+      : op(op), primType(t), numOpnds(n), meOp(meop), exprID(exprId) {}
 
-    virtual ~MeExpr() = default;
+  virtual ~MeExpr() = default;
 
-    void SetOp(Opcode opcode)
-    {
-        op = opcode;
-    }
+  void SetOp(Opcode opcode) { op = opcode; }
 
-    void SetPtyp(PrimType primTypeVal)
-    {
-        primType = primTypeVal;
-    }
+  void SetPtyp(PrimType primTypeVal) { primType = primTypeVal; }
 
-    void SetNumOpnds(uint8 val)
-    {
-        numOpnds = val;
-    }
+  void SetNumOpnds(uint8 val) { numOpnds = val; }
 
-    void SetTreeID(uint32 val)
-    {
-        treeID = val;
-    }
+  void SetTreeID(uint32 val) { treeID = val; }
 
-    void SetNext(MeExpr *nextPara)
-    {
-        next = nextPara;
-    }
+  void SetNext(MeExpr *nextPara) { next = nextPara; }
 
-    Opcode GetOp() const
-    {
-        return op;
-    }
+  Opcode GetOp() const { return op; }
 
-    PrimType GetPrimType() const
-    {
-        return primType;
-    }
+  PrimType GetPrimType() const { return primType; }
 
-    uint8 GetNumOpnds() const
-    {
-        return numOpnds;
-    }
+  uint8 GetNumOpnds() const { return numOpnds; }
 
-    MeExprOp GetMeOp() const
-    {
-        return meOp;
-    }
+  MeExprOp GetMeOp() const { return meOp; }
 
-    int32 GetExprID() const
-    {
-        return exprID;
-    }
+  int32 GetExprID() const { return exprID; }
 
-    uint32 GetTreeID() const
-    {
-        return treeID;
-    }
+  uint32 GetTreeID() const { return treeID; }
 
-    MeExpr *GetNext() const
-    {
-        return next;
-    }
+  MeExpr *GetNext() const { return next; }
 
-    virtual void Dump(const IRMap *, int32 indent = 0) const
-    {
-        (void)indent;
-    }
+  virtual void Dump(const IRMap *, int32 indent = 0) const { (void)indent; }
 
-    virtual uint8 GetDepth() const
-    {
-        return 0;
-    }
+  virtual uint8 GetDepth() const { return 0; }
 
-    virtual bool IsZero() const
-    {
-        return false;
-    }
+  virtual bool IsZero() const { return false; }
 
-    virtual bool IsIntZero() const
-    {
-        return false;
-    }
+  virtual bool IsIntZero() const { return false; }
 
-    virtual bool IsUseSameSymbol(const MeExpr &expr) const
-    {
-        return exprID == expr.exprID;
-    }
+  virtual bool IsUseSameSymbol(const MeExpr &expr) const {
+    return exprID == expr.exprID;
+  }
 
-    virtual BaseNode &EmitExpr(SSATab &) = 0;
-    bool IsLeaf() const
-    {
-        return numOpnds == 0;
-    }
+  virtual BaseNode &EmitExpr(SSATab &) = 0;
+  bool IsLeaf() const { return numOpnds == 0; }
 
-    bool IsScalar() const
-    {
-        return meOp == kMeOpVar || meOp == kMeOpReg;
-    }
+  bool IsScalar() const { return meOp == kMeOpVar || meOp == kMeOpReg; }
 
-    bool IsGcmalloc() const
-    {
-        return op == OP_gcmalloc || op == OP_gcmallocjarray || op == OP_gcpermalloc || op == OP_gcpermallocjarray;
-    }
+  bool IsGcmalloc() const {
+    return op == OP_gcmalloc || op == OP_gcmallocjarray ||
+           op == OP_gcpermalloc || op == OP_gcpermallocjarray;
+  }
 
-    virtual bool IsVolatile() const
-    {
-        return false;
-    }
+  virtual bool IsVolatile() const { return false; }
 
-    bool IsTheSameWorkcand(const MeExpr &) const;
-    virtual void SetDefByStmt(MeStmt &) {}
+  bool IsTheSameWorkcand(const MeExpr &) const;
+  virtual void SetDefByStmt(MeStmt &) {}
 
-    virtual MeExpr *GetOpnd(size_t) const
-    {
-        return nullptr;
-    }
+  virtual MeExpr *GetOpnd(size_t) const { return nullptr; }
 
-    virtual void SetOpnd(size_t, MeExpr *)
-    {
-        DEBUG_ASSERT(false, "Should not reach here");
-    }
+  virtual void SetOpnd(size_t, MeExpr *) {
+    DEBUG_ASSERT(false, "Should not reach here");
+  }
 
-    virtual MeExpr *GetIdenticalExpr(MeExpr &, bool) const
-    {
-        DEBUG_ASSERT(false, "Should not reach here");
-        return nullptr;
-    }
+  virtual MeExpr *GetIdenticalExpr(MeExpr &, bool) const {
+    DEBUG_ASSERT(false, "Should not reach here");
+    return nullptr;
+  }
 
-    virtual MIRType *GetType() const
-    {
-        return nullptr;
-    }
+  virtual MIRType *GetType() const { return nullptr; }
 
-    // in the expression; nullptr otherwise
-    bool SymAppears(OStIdx oidx);  // check if symbol appears in the expression
-    bool HasIvar() const;          // whether there is any iread node in the expression
-    bool Pure() const
-    {
-        return !kOpcodeInfo.NotPure(op);
-    }
+  // in the expression; nullptr otherwise
+  bool SymAppears(OStIdx oidx); // check if symbol appears in the expression
+  bool HasIvar() const; // whether there is any iread node in the expression
+  bool Pure() const { return !kOpcodeInfo.NotPure(op); }
 
-    virtual bool IsSameVariableValue(const VarMeExpr &) const;
-    MeExpr *ResolveMeExprValue();
-    bool IsAllOpndsIdentical(const MeExpr &meExpr) const;
-    virtual uint32 GetHashIndex() const
-    {
-        return 0;
-    }
-    virtual bool HasAddressValue()
-    {
-        return false;
-    }
-    virtual bool StrengthReducible()
-    {
-        return false;
-    }
-    virtual int64 SRMultiplier(OriginalSt *ost)
-    {
-        (void)ost;
-        return 1;
-    }
+  virtual bool IsSameVariableValue(const VarMeExpr &) const;
+  MeExpr *ResolveMeExprValue();
+  bool IsAllOpndsIdentical(const MeExpr &meExpr) const;
+  virtual uint32 GetHashIndex() const { return 0; }
+  virtual bool HasAddressValue() { return false; }
+  virtual bool StrengthReducible() { return false; }
+  virtual int64 SRMultiplier(OriginalSt *ost) {
+    (void)ost;
+    return 1;
+  }
 
-    virtual bool IsOpMeExpr() const
-    {
-        return false;
-    }
+  virtual bool IsOpMeExpr() const { return false; }
 
 protected:
-    MeExpr *FindSymAppearance(OStIdx oidx);  // find the appearance of the symbol
+  MeExpr *FindSymAppearance(OStIdx oidx); // find the appearance of the symbol
 
-    Opcode op;
-    PrimType primType;
-    uint8 numOpnds;
-    MeExprOp meOp;
-    int32 exprID;
-    uint32 treeID = 0;  // for bookkeeping purpose during SSAPRE
-    MeExpr *next = nullptr;
+  Opcode op;
+  PrimType primType;
+  uint8 numOpnds;
+  MeExprOp meOp;
+  int32 exprID;
+  uint32 treeID = 0; // for bookkeeping purpose during SSAPRE
+  MeExpr *next = nullptr;
 };
 
 enum MeDefBy {
-    kDefByNo,
-    kDefByStmt,
-    kDefByPhi,
-    kDefByChi,
-    kDefByMustDef  // only applies to callassigned and its siblings
+  kDefByNo,
+  kDefByStmt,
+  kDefByPhi,
+  kDefByChi,
+  kDefByMustDef // only applies to callassigned and its siblings
 };
 
-class ChiMeNode;      // circular dependency exists, no other choice
-class MustDefMeNode;  // circular dependency exists, no other choice
-class IassignMeStmt;  // circular dependency exists, no other choice
+class ChiMeNode;     // circular dependency exists, no other choice
+class MustDefMeNode; // circular dependency exists, no other choice
+class IassignMeStmt; // circular dependency exists, no other choice
 
 // base class for VarMeExpr and RegMeExpr
 class ScalarMeExpr : public MeExpr {
 public:
-    ScalarMeExpr(int32 exprid, OriginalSt *origSt, uint32 vidx, MeExprOp meop, Opcode o, PrimType ptyp)
-        : MeExpr(exprid, meop, o, ptyp, 0), ost(origSt), vstIdx(vidx), defBy(kDefByNo)
-    {
-        def.defStmt = nullptr;
-    }
+  ScalarMeExpr(int32 exprid, OriginalSt *origSt, uint32 vidx, MeExprOp meop,
+               Opcode o, PrimType ptyp)
+      : MeExpr(exprid, meop, o, ptyp, 0), ost(origSt), vstIdx(vidx),
+        defBy(kDefByNo) {
+    def.defStmt = nullptr;
+  }
 
-    ~ScalarMeExpr() = default;
+  ~ScalarMeExpr() = default;
 
-    bool IsIdentical(MeExpr &) const
-    {
-        CHECK_FATAL(false, "ScalarMeExpr::IsIdentical() should not be called");
-        return true;
-    }
+  bool IsIdentical(MeExpr &) const {
+    CHECK_FATAL(false, "ScalarMeExpr::IsIdentical() should not be called");
+    return true;
+  }
 
-    bool IsUseSameSymbol(const MeExpr &) const override;
+  bool IsUseSameSymbol(const MeExpr &) const override;
 
-    void SetDefByStmt(MeStmt &defStmt) override
-    {
-        defBy = kDefByStmt;
-        def.defStmt = &defStmt;
-    }
+  void SetDefByStmt(MeStmt &defStmt) override {
+    defBy = kDefByStmt;
+    def.defStmt = &defStmt;
+  }
 
-    MePhiNode *GetMePhiDef() const
-    {
-        return IsDefByPhi() ? def.defPhi : nullptr;
-    }
+  MePhiNode *GetMePhiDef() const { return IsDefByPhi() ? def.defPhi : nullptr; }
 
-    bool IsDefByNo() const
-    {
-        return defBy == kDefByNo;
-    }
+  bool IsDefByNo() const { return defBy == kDefByNo; }
 
-    bool IsDefByPhi() const
-    {
-        return defBy == kDefByPhi;
-    }
+  bool IsDefByPhi() const { return defBy == kDefByPhi; }
 
-    bool IsDefByChi() const
-    {
-        return defBy == kDefByChi;
-    }
+  bool IsDefByChi() const { return defBy == kDefByChi; }
 
-    bool IsDefByStmt() const
-    {
-        return defBy == kDefByStmt;
-    }
+  bool IsDefByStmt() const { return defBy == kDefByStmt; }
 
-    bool IsDefByMustDef() const
-    {
-        return defBy == kDefByMustDef;
-    }
+  bool IsDefByMustDef() const { return defBy == kDefByMustDef; }
 
-    BB *DefByBB() const;
+  BB *DefByBB() const;
 
-    OriginalSt *GetOst() const
-    {
-        return ost;
-    }
+  OriginalSt *GetOst() const { return ost; }
 
-    void SetOst(OriginalSt *o)
-    {
-        ost = o;
-    }
+  void SetOst(OriginalSt *o) { ost = o; }
 
-    OStIdx GetOstIdx() const
-    {
-        return ost->GetIndex();
-    }
+  OStIdx GetOstIdx() const { return ost->GetIndex(); }
 
-    size_t GetVstIdx() const
-    {
-        return vstIdx;
-    }
+  size_t GetVstIdx() const { return vstIdx; }
 
-    void SetVstIdx(size_t vstIdxVal)
-    {
-        vstIdx = static_cast<uint32>(vstIdxVal);
-    }
+  void SetVstIdx(size_t vstIdxVal) { vstIdx = static_cast<uint32>(vstIdxVal); }
 
-    MeDefBy GetDefBy() const
-    {
-        return defBy;
-    }
+  MeDefBy GetDefBy() const { return defBy; }
 
-    void SetDefBy(MeDefBy defByVal)
-    {
-        defBy = defByVal;
-    }
+  void SetDefBy(MeDefBy defByVal) { defBy = defByVal; }
 
-    MeStmt *GetDefStmt() const
-    {
-        return def.defStmt;
-    }
+  MeStmt *GetDefStmt() const { return def.defStmt; }
 
-    void SetDefStmt(MeStmt *defStmt)
-    {
-        def.defStmt = defStmt;
-    }
+  void SetDefStmt(MeStmt *defStmt) { def.defStmt = defStmt; }
 
-    MePhiNode &GetDefPhi()
-    {
-        return *def.defPhi;
-    }
+  MePhiNode &GetDefPhi() { return *def.defPhi; }
 
-    const MePhiNode &GetDefPhi() const
-    {
-        return *def.defPhi;
-    }
+  const MePhiNode &GetDefPhi() const { return *def.defPhi; }
 
-    void SetDefPhi(MePhiNode &defPhi)
-    {
-        def.defPhi = &defPhi;
-    }
+  void SetDefPhi(MePhiNode &defPhi) { def.defPhi = &defPhi; }
 
-    ChiMeNode &GetDefChi()
-    {
-        return *def.defChi;
-    }
+  ChiMeNode &GetDefChi() { return *def.defChi; }
 
-    const ChiMeNode &GetDefChi() const
-    {
-        return *def.defChi;
-    }
+  const ChiMeNode &GetDefChi() const { return *def.defChi; }
 
-    void SetDefChi(ChiMeNode &defChi)
-    {
-        def.defChi = &defChi;
-    }
+  void SetDefChi(ChiMeNode &defChi) { def.defChi = &defChi; }
 
-    MustDefMeNode &GetDefMustDef()
-    {
-        return *def.defMustDef;
-    }
+  MustDefMeNode &GetDefMustDef() { return *def.defMustDef; }
 
-    const MustDefMeNode &GetDefMustDef() const
-    {
-        return *def.defMustDef;
-    }
+  const MustDefMeNode &GetDefMustDef() const { return *def.defMustDef; }
 
-    void SetDefMustDef(MustDefMeNode &defMustDef)
-    {
-        def.defMustDef = &defMustDef;
-    }
+  void SetDefMustDef(MustDefMeNode &defMustDef) {
+    def.defMustDef = &defMustDef;
+  }
 
-    PregIdx GetRegIdx() const
-    {
-        DEBUG_ASSERT(ost->IsPregOst(), "GetPregIdx: not a preg");
-        return ost->GetPregIdx();
-    }
+  PregIdx GetRegIdx() const {
+    DEBUG_ASSERT(ost->IsPregOst(), "GetPregIdx: not a preg");
+    return ost->GetPregIdx();
+  }
 
-    bool IsNormalReg() const
-    {
-        DEBUG_ASSERT(ost->IsPregOst(), "GetPregIdx: not a preg");
-        return ost->GetPregIdx() >= 0;
-    }
+  bool IsNormalReg() const {
+    DEBUG_ASSERT(ost->IsPregOst(), "GetPregIdx: not a preg");
+    return ost->GetPregIdx() >= 0;
+  }
 
-    MeStmt *GetDefByMeStmt() const;
-    BB *GetDefByBBMeStmt(const Dominance &, MeStmtPtr &) const;
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    BaseNode &EmitExpr(SSATab &) override;
-    bool IsSameVariableValue(const VarMeExpr &) const override;
-    ScalarMeExpr *FindDefByStmt(std::set<ScalarMeExpr *> &visited);
-    bool IsZeroVersion() const;
+  MeStmt *GetDefByMeStmt() const;
+  BB *GetDefByBBMeStmt(const Dominance &, MeStmtPtr &) const;
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  BaseNode &EmitExpr(SSATab &) override;
+  bool IsSameVariableValue(const VarMeExpr &) const override;
+  ScalarMeExpr *FindDefByStmt(std::set<ScalarMeExpr *> &visited);
+  bool IsZeroVersion() const;
 
 protected:
-    OriginalSt *ost;
-    uint32 vstIdx;  // the index in MEOptimizer's VersionStTable, 0 if not in VersionStTable
-    MeDefBy defBy : 3;
-    union {
-        MeStmt *defStmt;  // definition stmt of this var
-        MePhiNode *defPhi;
-        ChiMeNode *defChi;          // definition node by Chi
-        MustDefMeNode *defMustDef;  // definition by callassigned
-    } def;
+  OriginalSt *ost;
+  uint32 vstIdx; // the index in MEOptimizer's VersionStTable, 0 if not in
+                 // VersionStTable
+  MeDefBy defBy : 3;
+  union {
+    MeStmt *defStmt; // definition stmt of this var
+    MePhiNode *defPhi;
+    ChiMeNode *defChi;         // definition node by Chi
+    MustDefMeNode *defMustDef; // definition by callassigned
+  } def;
 };
 
 using RegMeExpr = ScalarMeExpr;
@@ -426,3100 +270,2127 @@ using RegMeExpr = ScalarMeExpr;
 // represant dread
 class VarMeExpr final : public ScalarMeExpr {
 public:
-    VarMeExpr(int32 exprid, OriginalSt *ost, size_t vidx, PrimType ptyp)
-        : ScalarMeExpr(exprid, ost, vidx, kMeOpVar, OP_dread, ptyp)
-    {
-    }
+  VarMeExpr(int32 exprid, OriginalSt *ost, size_t vidx, PrimType ptyp)
+      : ScalarMeExpr(exprid, ost, vidx, kMeOpVar, OP_dread, ptyp) {}
 
-    ~VarMeExpr() = default;
+  ~VarMeExpr() = default;
 
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    BaseNode &EmitExpr(SSATab &) override;
-    bool IsValidVerIdx(const SSATab &ssaTab) const;
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  BaseNode &EmitExpr(SSATab &) override;
+  bool IsValidVerIdx(const SSATab &ssaTab) const;
 
-    bool IsVolatile() const override;
-    // indicate if the variable is local variable but not a function formal variable
-    bool IsPureLocal(const MIRFunction &) const;
-    bool IsSameVariableValue(const VarMeExpr &) const override;
-    VarMeExpr &ResolveVarMeValue();
-    bool PointsToStringLiteral();
+  bool IsVolatile() const override;
+  // indicate if the variable is local variable but not a function formal
+  // variable
+  bool IsPureLocal(const MIRFunction &) const;
+  bool IsSameVariableValue(const VarMeExpr &) const override;
+  VarMeExpr &ResolveVarMeValue();
+  bool PointsToStringLiteral();
 
-    FieldID GetFieldID() const
-    {
-        return GetOst()->GetFieldID();
-    }
+  FieldID GetFieldID() const { return GetOst()->GetFieldID(); }
 
-    TyIdx GetInferredTyIdx() const
-    {
-        return inferredTyIdx;
-    }
+  TyIdx GetInferredTyIdx() const { return inferredTyIdx; }
 
-    void SetInferredTyIdx(TyIdx inferredTyIdxVal)
-    {
-        inferredTyIdx = inferredTyIdxVal;
-    }
-    bool GetMaybeNull() const
-    {
-        return maybeNull;
-    }
+  void SetInferredTyIdx(TyIdx inferredTyIdxVal) {
+    inferredTyIdx = inferredTyIdxVal;
+  }
+  bool GetMaybeNull() const { return maybeNull; }
 
-    void SetMaybeNull(bool maybeNullVal)
-    {
-        maybeNull = maybeNullVal;
-    }
+  void SetMaybeNull(bool maybeNullVal) { maybeNull = maybeNullVal; }
 
-    bool GetNoDelegateRC() const
-    {
-        return noDelegateRC;
-    }
+  bool GetNoDelegateRC() const { return noDelegateRC; }
 
-    void SetNoDelegateRC(bool noDelegateRCVal)
-    {
-        noDelegateRC = noDelegateRCVal;
-    }
+  void SetNoDelegateRC(bool noDelegateRCVal) { noDelegateRC = noDelegateRCVal; }
 
-    bool GetNoSubsumeRC() const
-    {
-        return noSubsumeRC;
-    }
+  bool GetNoSubsumeRC() const { return noSubsumeRC; }
 
-    void SetNoSubsumeRC(bool noSubsumeRCVal)
-    {
-        noSubsumeRC = noSubsumeRCVal;
-    }
+  void SetNoSubsumeRC(bool noSubsumeRCVal) { noSubsumeRC = noSubsumeRCVal; }
 
-    MIRType *GetType() const override
-    {
-        return GlobalTables::GetTypeTable().GetTypeFromTyIdx(ost->GetTyIdx());
-    }
+  MIRType *GetType() const override {
+    return GlobalTables::GetTypeTable().GetTypeFromTyIdx(ost->GetTyIdx());
+  }
 
-    bool HasAddressValue() override
-    {
-        return MustBeAddress(GetPrimType()) || GetType()->GetKind() == kTypePointer;
-    }
+  bool HasAddressValue() override {
+    return MustBeAddress(GetPrimType()) || GetType()->GetKind() == kTypePointer;
+  }
 
 private:
-    bool noDelegateRC = false;  // true if this cannot be optimized by delegaterc
-    bool noSubsumeRC = false;   // true if this cannot be optimized by subsumrc
-    TyIdx inferredTyIdx {0};    /* Non zero if it has a known type (allocation type is seen). */
-    bool maybeNull = true;      // false if definitely not null
+  bool noDelegateRC = false; // true if this cannot be optimized by delegaterc
+  bool noSubsumeRC = false;  // true if this cannot be optimized by subsumrc
+  TyIdx inferredTyIdx{
+      0}; /* Non zero if it has a known type (allocation type is seen). */
+  bool maybeNull = true; // false if definitely not null
 };
 
 class MePhiNode {
 public:
-    explicit MePhiNode(MapleAllocator *alloc) : opnds(kOperandNumBinary, nullptr, alloc->Adapter())
-    {
-        opnds.pop_back();
-        opnds.pop_back();
-    }
+  explicit MePhiNode(MapleAllocator *alloc)
+      : opnds(kOperandNumBinary, nullptr, alloc->Adapter()) {
+    opnds.pop_back();
+    opnds.pop_back();
+  }
 
-    MePhiNode(ScalarMeExpr *expr, MapleAllocator *alloc)
-        : lhs(expr), opnds(kOperandNumBinary, nullptr, alloc->Adapter())
-    {
-        expr->SetDefPhi(*this);
-        expr->SetDefBy(kDefByPhi);
-        opnds.pop_back();
-        opnds.pop_back();
-    }
+  MePhiNode(ScalarMeExpr *expr, MapleAllocator *alloc)
+      : lhs(expr), opnds(kOperandNumBinary, nullptr, alloc->Adapter()) {
+    expr->SetDefPhi(*this);
+    expr->SetDefBy(kDefByPhi);
+    opnds.pop_back();
+    opnds.pop_back();
+  }
 
-    ~MePhiNode() = default;
+  ~MePhiNode() = default;
 
-    void UpdateLHS(ScalarMeExpr &expr)
-    {
-        lhs = &expr;
-        expr.SetDefBy(kDefByPhi);
-        expr.SetDefPhi(*this);
-    }
+  void UpdateLHS(ScalarMeExpr &expr) {
+    lhs = &expr;
+    expr.SetDefBy(kDefByPhi);
+    expr.SetDefPhi(*this);
+  }
 
-    void Dump(const IRMap *irMap) const;
+  void Dump(const IRMap *irMap) const;
 
-    ScalarMeExpr *GetOpnd(size_t idx) const
-    {
-        DEBUG_ASSERT(idx < opnds.size(), "out of range in MeVarPhiNode::GetOpnd");
-        return opnds.at(idx);
-    }
+  ScalarMeExpr *GetOpnd(size_t idx) const {
+    DEBUG_ASSERT(idx < opnds.size(), "out of range in MeVarPhiNode::GetOpnd");
+    return opnds.at(idx);
+  }
 
-    void SetOpnd(size_t idx, ScalarMeExpr *opnd)
-    {
-        CHECK_FATAL(idx < opnds.size(), "out of range in MePhiNode::SetOpnd");
-        opnds[idx] = opnd;
-    }
+  void SetOpnd(size_t idx, ScalarMeExpr *opnd) {
+    CHECK_FATAL(idx < opnds.size(), "out of range in MePhiNode::SetOpnd");
+    opnds[idx] = opnd;
+  }
 
-    const MapleVector<ScalarMeExpr *> &GetOpnds() const
-    {
-        return opnds;
-    }
+  const MapleVector<ScalarMeExpr *> &GetOpnds() const { return opnds; }
 
-    MapleVector<ScalarMeExpr *> &GetOpnds()
-    {
-        return opnds;
-    }
+  MapleVector<ScalarMeExpr *> &GetOpnds() { return opnds; }
 
-    void SetIsLive(bool isLiveVal)
-    {
-        isLive = isLiveVal;
-    }
+  void SetIsLive(bool isLiveVal) { isLive = isLiveVal; }
 
-    bool GetIsLive() const
-    {
-        return isLive;
-    }
+  bool GetIsLive() const { return isLive; }
 
-    void SetDefBB(BB *defBBVal)
-    {
-        defBB = defBBVal;
-    }
+  void SetDefBB(BB *defBBVal) { defBB = defBBVal; }
 
-    BB *GetDefBB()
-    {
-        return defBB;
-    }
+  BB *GetDefBB() { return defBB; }
 
-    const BB *GetDefBB() const
-    {
-        return defBB;
-    }
+  const BB *GetDefBB() const { return defBB; }
 
-    ScalarMeExpr *GetLHS()
-    {
-        return lhs;
-    }
+  ScalarMeExpr *GetLHS() { return lhs; }
 
-    void SetLHS(ScalarMeExpr *value)
-    {
-        value->SetDefBy(kDefByPhi);
-        value->SetDefPhi(*this);
-        lhs = value;
-    }
+  void SetLHS(ScalarMeExpr *value) {
+    value->SetDefBy(kDefByPhi);
+    value->SetDefPhi(*this);
+    lhs = value;
+  }
 
-    void SetPiAdded()
-    {
-        isPiAdded = true;
-    }
+  void SetPiAdded() { isPiAdded = true; }
 
-    bool IsPiAdded() const
-    {
-        return isPiAdded;
-    }
+  bool IsPiAdded() const { return isPiAdded; }
 
-    bool UseReg() const
-    {
-        return lhs->GetMeOp() == kMeOpReg;
-    }
+  bool UseReg() const { return lhs->GetMeOp() == kMeOpReg; }
 
 private:
-    ScalarMeExpr *lhs = nullptr;
-    MapleVector<ScalarMeExpr *> opnds;
-    bool isLive = true;
-    BB *defBB = nullptr;  // the bb that defines this phi
-    bool isPiAdded = false;
+  ScalarMeExpr *lhs = nullptr;
+  MapleVector<ScalarMeExpr *> opnds;
+  bool isLive = true;
+  BB *defBB = nullptr; // the bb that defines this phi
+  bool isPiAdded = false;
 };
 
 class ConstMeExpr : public MeExpr {
 public:
-    ConstMeExpr(int32 exprID, MIRConst *constValParam, PrimType t)
-        : MeExpr(exprID, kMeOpConst, OP_constval, t, 0), constVal(constValParam)
-    {
+  ConstMeExpr(int32 exprID, MIRConst *constValParam, PrimType t)
+      : MeExpr(exprID, kMeOpConst, OP_constval, t, 0), constVal(constValParam) {
+  }
+
+  ~ConstMeExpr() = default;
+
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  BaseNode &EmitExpr(SSATab &) override;
+  bool GeZero() const;
+  bool GtZero() const;
+  bool IsZero() const override;
+  bool IsIntZero() const override;
+  bool IsOne() const;
+  // Get int value represented by IntVal class
+  IntVal GetIntValue() const;
+  // Get value extended by its sign
+  int64 GetExtIntValue() const;
+  // Get zero extended value
+  uint64 GetZXTIntValue() const;
+  // Get sign extended value
+  int64 GetSXTIntValue() const;
+
+  MIRConst *GetConstVal() { return constVal; }
+
+  const MIRConst *GetConstVal() const { return constVal; }
+
+  MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
+
+  uint32 GetHashIndex() const override {
+    CHECK_FATAL(constVal != nullptr, "constVal is null");
+    if (constVal->GetKind() == kConstInt) {
+      auto *intConst = safe_cast<MIRIntConst>(constVal);
+      CHECK_NULL_FATAL(intConst);
+      return intConst->GetExtValue();
     }
-
-    ~ConstMeExpr() = default;
-
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    BaseNode &EmitExpr(SSATab &) override;
-    bool GeZero() const;
-    bool GtZero() const;
-    bool IsZero() const override;
-    bool IsIntZero() const override;
-    bool IsOne() const;
-    // Get int value represented by IntVal class
-    IntVal GetIntValue() const;
-    // Get value extended by its sign
-    int64 GetExtIntValue() const;
-    // Get zero extended value
-    uint64 GetZXTIntValue() const;
-    // Get sign extended value
-    int64 GetSXTIntValue() const;
-
-    MIRConst *GetConstVal()
-    {
-        return constVal;
+    if (constVal->GetKind() == kConstFloatConst) {
+      auto *floatConst = safe_cast<MIRFloatConst>(constVal);
+      CHECK_NULL_FATAL(floatConst);
+      return floatConst->GetIntValue();
     }
-
-    const MIRConst *GetConstVal() const
-    {
-        return constVal;
+    if (constVal->GetKind() == kConstDoubleConst) {
+      auto *doubleConst = safe_cast<MIRDoubleConst>(constVal);
+      CHECK_NULL_FATAL(doubleConst);
+      return doubleConst->GetIntValue();
     }
-
-    MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
-
-    uint32 GetHashIndex() const override
-    {
-        CHECK_FATAL(constVal != nullptr, "constVal is null");
-        if (constVal->GetKind() == kConstInt) {
-            auto *intConst = safe_cast<MIRIntConst>(constVal);
-            CHECK_NULL_FATAL(intConst);
-            return intConst->GetExtValue();
-        }
-        if (constVal->GetKind() == kConstFloatConst) {
-            auto *floatConst = safe_cast<MIRFloatConst>(constVal);
-            CHECK_NULL_FATAL(floatConst);
-            return floatConst->GetIntValue();
-        }
-        if (constVal->GetKind() == kConstDoubleConst) {
-            auto *doubleConst = safe_cast<MIRDoubleConst>(constVal);
-            CHECK_NULL_FATAL(doubleConst);
-            return doubleConst->GetIntValue();
-        }
-        if (constVal->GetKind() == kConstLblConst) {
-            auto *lblConst = safe_cast<MIRLblConst>(constVal);
-            CHECK_NULL_FATAL(lblConst);
-            return lblConst->GetValue();
-        }
-        DEBUG_ASSERT(false, "ComputeHash: const type not yet implemented");
-        return 0;
+    if (constVal->GetKind() == kConstLblConst) {
+      auto *lblConst = safe_cast<MIRLblConst>(constVal);
+      CHECK_NULL_FATAL(lblConst);
+      return lblConst->GetValue();
     }
+    DEBUG_ASSERT(false, "ComputeHash: const type not yet implemented");
+    return 0;
+  }
 
 private:
-    MIRConst *constVal;
+  MIRConst *constVal;
 };
 
 class ConststrMeExpr : public MeExpr {
 public:
-    ConststrMeExpr(int32 exprID, UStrIdx idx, PrimType t)
-        : MeExpr(exprID, kMeOpConststr, OP_conststr, t, 0), strIdx(idx)
-    {
-    }
+  ConststrMeExpr(int32 exprID, UStrIdx idx, PrimType t)
+      : MeExpr(exprID, kMeOpConststr, OP_conststr, t, 0), strIdx(idx) {}
 
-    ~ConststrMeExpr() = default;
+  ~ConststrMeExpr() = default;
 
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    BaseNode &EmitExpr(SSATab &) override;
-    MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  BaseNode &EmitExpr(SSATab &) override;
+  MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
 
-    UStrIdx GetStrIdx() const
-    {
-        return strIdx;
-    }
+  UStrIdx GetStrIdx() const { return strIdx; }
 
-    uint32 GetHashIndex() const override
-    {
-        constexpr uint32 kConststrHashShift = 6;
-        return static_cast<uint32>(strIdx) << kConststrHashShift;
-    }
+  uint32 GetHashIndex() const override {
+    constexpr uint32 kConststrHashShift = 6;
+    return static_cast<uint32>(strIdx) << kConststrHashShift;
+  }
 
 private:
-    UStrIdx strIdx;
+  UStrIdx strIdx;
 };
 
 class Conststr16MeExpr : public MeExpr {
 public:
-    Conststr16MeExpr(int32 exprID, U16StrIdx idx, PrimType t)
-        : MeExpr(exprID, kMeOpConststr16, OP_conststr16, t, 0), strIdx(idx)
-    {
-    }
+  Conststr16MeExpr(int32 exprID, U16StrIdx idx, PrimType t)
+      : MeExpr(exprID, kMeOpConststr16, OP_conststr16, t, 0), strIdx(idx) {}
 
-    ~Conststr16MeExpr() = default;
+  ~Conststr16MeExpr() = default;
 
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    BaseNode &EmitExpr(SSATab &) override;
-    MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  BaseNode &EmitExpr(SSATab &) override;
+  MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
 
-    U16StrIdx GetStrIdx()
-    {
-        return strIdx;
-    }
+  U16StrIdx GetStrIdx() { return strIdx; }
 
-    uint32 GetHashIndex() const override
-    {
-        constexpr uint32 kConststr16HashShift = 6;
-        return static_cast<uint32>(strIdx) << kConststr16HashShift;
-    }
+  uint32 GetHashIndex() const override {
+    constexpr uint32 kConststr16HashShift = 6;
+    return static_cast<uint32>(strIdx) << kConststr16HashShift;
+  }
 
 private:
-    U16StrIdx strIdx;
+  U16StrIdx strIdx;
 };
 
 class SizeoftypeMeExpr : public MeExpr {
 public:
-    SizeoftypeMeExpr(int32 exprid, PrimType t, TyIdx idx)
-        : MeExpr(exprid, kMeOpSizeoftype, OP_sizeoftype, t, 0), tyIdx(idx)
-    {
-    }
+  SizeoftypeMeExpr(int32 exprid, PrimType t, TyIdx idx)
+      : MeExpr(exprid, kMeOpSizeoftype, OP_sizeoftype, t, 0), tyIdx(idx) {}
 
-    ~SizeoftypeMeExpr() = default;
+  ~SizeoftypeMeExpr() = default;
 
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    BaseNode &EmitExpr(SSATab &) override;
-    MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  BaseNode &EmitExpr(SSATab &) override;
+  MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
 
-    TyIdx GetTyIdx() const
-    {
-        return tyIdx;
-    }
+  TyIdx GetTyIdx() const { return tyIdx; }
 
-    uint32 GetHashIndex() const override
-    {
-        constexpr uint32 sizeoftypeHashShift = 5;
-        return static_cast<uint32>(tyIdx) << sizeoftypeHashShift;
-    }
+  uint32 GetHashIndex() const override {
+    constexpr uint32 sizeoftypeHashShift = 5;
+    return static_cast<uint32>(tyIdx) << sizeoftypeHashShift;
+  }
 
 private:
-    TyIdx tyIdx;
+  TyIdx tyIdx;
 };
 
 class FieldsDistMeExpr : public MeExpr {
 public:
-    FieldsDistMeExpr(int32 exprid, PrimType t, TyIdx idx, FieldID f1, FieldID f2)
-        : MeExpr(exprid, kMeOpFieldsDist, OP_fieldsdist, t, 0), tyIdx(idx), fieldID1(f1), fieldID2(f2)
-    {
-    }
+  FieldsDistMeExpr(int32 exprid, PrimType t, TyIdx idx, FieldID f1, FieldID f2)
+      : MeExpr(exprid, kMeOpFieldsDist, OP_fieldsdist, t, 0), tyIdx(idx),
+        fieldID1(f1), fieldID2(f2) {}
 
-    ~FieldsDistMeExpr() = default;
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    BaseNode &EmitExpr(SSATab &) override;
-    MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
+  ~FieldsDistMeExpr() = default;
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  BaseNode &EmitExpr(SSATab &) override;
+  MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
 
-    TyIdx GetTyIdx() const
-    {
-        return tyIdx;
-    }
+  TyIdx GetTyIdx() const { return tyIdx; }
 
-    FieldID GetFieldID1() const
-    {
-        return fieldID1;
-    }
+  FieldID GetFieldID1() const { return fieldID1; }
 
-    FieldID GetFieldID2() const
-    {
-        return fieldID2;
-    }
+  FieldID GetFieldID2() const { return fieldID2; }
 
-    uint32 GetHashIndex() const override
-    {
-        constexpr uint32 kFieldsDistHashShift = 5;
-        constexpr uint32 kTyIdxShiftFactor = 10;
-        return (static_cast<uint32>(tyIdx) << kTyIdxShiftFactor) +
-               (static_cast<uint32>(fieldID1) << kFieldsDistHashShift) + fieldID2;
-    }
+  uint32 GetHashIndex() const override {
+    constexpr uint32 kFieldsDistHashShift = 5;
+    constexpr uint32 kTyIdxShiftFactor = 10;
+    return (static_cast<uint32>(tyIdx) << kTyIdxShiftFactor) +
+           (static_cast<uint32>(fieldID1) << kFieldsDistHashShift) + fieldID2;
+  }
 
 private:
-    TyIdx tyIdx;
-    FieldID fieldID1;
-    FieldID fieldID2;
+  TyIdx tyIdx;
+  FieldID fieldID1;
+  FieldID fieldID2;
 };
 
 class AddrofMeExpr : public MeExpr {
 public:
-    AddrofMeExpr(int32 exprid, PrimType t, OStIdx idx)
-        : MeExpr(exprid, kMeOpAddrof, OP_addrof, t, 0), ostIdx(idx), fieldID(0)
-    {
-    }
+  AddrofMeExpr(int32 exprid, PrimType t, OStIdx idx)
+      : MeExpr(exprid, kMeOpAddrof, OP_addrof, t, 0), ostIdx(idx), fieldID(0) {}
 
-    ~AddrofMeExpr() = default;
+  ~AddrofMeExpr() = default;
 
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    bool IsUseSameSymbol(const MeExpr &) const override;
-    BaseNode &EmitExpr(SSATab &) override;
-    MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  bool IsUseSameSymbol(const MeExpr &) const override;
+  BaseNode &EmitExpr(SSATab &) override;
+  MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
 
-    OStIdx GetOstIdx() const
-    {
-        return ostIdx;
-    }
+  OStIdx GetOstIdx() const { return ostIdx; }
 
-    FieldID GetFieldID() const
-    {
-        return fieldID;
-    }
+  FieldID GetFieldID() const { return fieldID; }
 
-    void SetFieldID(FieldID fieldIDVal)
-    {
-        fieldID = fieldIDVal;
-    }
+  void SetFieldID(FieldID fieldIDVal) { fieldID = fieldIDVal; }
 
-    uint32 GetHashIndex() const override
-    {
-        constexpr uint32 addrofHashShift = 4;
-        return static_cast<uint32>(ostIdx) << addrofHashShift;
-    }
+  uint32 GetHashIndex() const override {
+    constexpr uint32 addrofHashShift = 4;
+    return static_cast<uint32>(ostIdx) << addrofHashShift;
+  }
 
-    bool HasAddressValue() override
-    {
-        return true;
-    }
+  bool HasAddressValue() override { return true; }
 
 private:
-    OStIdx ostIdx;  // the index in MEOptimizer: OriginalStTable;
-    FieldID fieldID;
+  OStIdx ostIdx; // the index in MEOptimizer: OriginalStTable;
+  FieldID fieldID;
 };
 
 class AddroffuncMeExpr : public MeExpr {
 public:
-    AddroffuncMeExpr(int32 exprID, PUIdx puIdx)
-        : MeExpr(exprID, kMeOpAddroffunc, OP_addroffunc, PTY_ptr, 0), puIdx(puIdx)
-    {
-    }
+  AddroffuncMeExpr(int32 exprID, PUIdx puIdx)
+      : MeExpr(exprID, kMeOpAddroffunc, OP_addroffunc, PTY_ptr, 0),
+        puIdx(puIdx) {}
 
-    ~AddroffuncMeExpr() = default;
+  ~AddroffuncMeExpr() = default;
 
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    BaseNode &EmitExpr(SSATab &) override;
-    MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  BaseNode &EmitExpr(SSATab &) override;
+  MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
 
-    PUIdx GetPuIdx() const
-    {
-        return puIdx;
-    }
+  PUIdx GetPuIdx() const { return puIdx; }
 
-    uint32 GetHashIndex() const override
-    {
-        constexpr uint32 addroffuncHashShift = 5;
-        return puIdx << addroffuncHashShift;
-    }
+  uint32 GetHashIndex() const override {
+    constexpr uint32 addroffuncHashShift = 5;
+    return puIdx << addroffuncHashShift;
+  }
 
-    MIRType *GetType() const override
-    {
-        MIRFunction *func = GlobalTables::GetFunctionTable().GetFunctionFromPuidx(puIdx);
-        return GlobalTables::GetTypeTable().GetOrCreatePointerType(*func->GetMIRFuncType(), PTY_ptr);
-    }
+  MIRType *GetType() const override {
+    MIRFunction *func =
+        GlobalTables::GetFunctionTable().GetFunctionFromPuidx(puIdx);
+    return GlobalTables::GetTypeTable().GetOrCreatePointerType(
+        *func->GetMIRFuncType(), PTY_ptr);
+  }
 
 private:
-    PUIdx puIdx;
+  PUIdx puIdx;
 };
 
 class AddroflabelMeExpr : public MeExpr {
 public:
-    LabelIdx labelIdx;
+  LabelIdx labelIdx;
 
-    AddroflabelMeExpr(int32 exprid, LabelIdx lidx)
-        : MeExpr(exprid, kMeOpAddroflabel, OP_addroflabel, PTY_ptr, 0), labelIdx(lidx)
-    {
+  AddroflabelMeExpr(int32 exprid, LabelIdx lidx)
+      : MeExpr(exprid, kMeOpAddroflabel, OP_addroflabel, PTY_ptr, 0),
+        labelIdx(lidx) {}
+
+  ~AddroflabelMeExpr() {}
+
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  bool IsIdentical(const MeExpr *meexpr) const {
+    if (meexpr->GetOp() != GetOp()) {
+      return false;
     }
-
-    ~AddroflabelMeExpr() {}
-
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    bool IsIdentical(const MeExpr *meexpr) const
-    {
-        if (meexpr->GetOp() != GetOp()) {
-            return false;
-        }
-        const AddroflabelMeExpr *x = static_cast<const AddroflabelMeExpr *>(meexpr);
-        if (labelIdx != x->labelIdx) {
-            return false;
-        }
-        return true;
+    const AddroflabelMeExpr *x = static_cast<const AddroflabelMeExpr *>(meexpr);
+    if (labelIdx != x->labelIdx) {
+      return false;
     }
-    BaseNode &EmitExpr(SSATab &) override;
-    MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
+    return true;
+  }
+  BaseNode &EmitExpr(SSATab &) override;
+  MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
 
-    uint32 GetHashIndex() const override
-    {
-        constexpr uint32 shiftNum = 4;
-        return labelIdx << shiftNum;
-    }
+  uint32 GetHashIndex() const override {
+    constexpr uint32 shiftNum = 4;
+    return labelIdx << shiftNum;
+  }
 };
 
 class GcmallocMeExpr : public MeExpr {
 public:
-    GcmallocMeExpr(int32 exprid, Opcode o, PrimType t, TyIdx tyid) : MeExpr(exprid, kMeOpGcmalloc, o, t, 0), tyIdx(tyid)
-    {
-    }
+  GcmallocMeExpr(int32 exprid, Opcode o, PrimType t, TyIdx tyid)
+      : MeExpr(exprid, kMeOpGcmalloc, o, t, 0), tyIdx(tyid) {}
 
-    ~GcmallocMeExpr() = default;
+  ~GcmallocMeExpr() = default;
 
-    void Dump(const IRMap *, int32 indent = 0) const;
-    BaseNode &EmitExpr(SSATab &);
+  void Dump(const IRMap *, int32 indent = 0) const;
+  BaseNode &EmitExpr(SSATab &);
 
-    TyIdx GetTyIdx() const
-    {
-        return tyIdx;
-    }
+  TyIdx GetTyIdx() const { return tyIdx; }
 
-    uint32 GetHashIndex() const
-    {
-        constexpr uint32 kGcmallocHashShift = 4;
-        return static_cast<uint32>(tyIdx) << kGcmallocHashShift;
-    }
+  uint32 GetHashIndex() const {
+    constexpr uint32 kGcmallocHashShift = 4;
+    return static_cast<uint32>(tyIdx) << kGcmallocHashShift;
+  }
 
 private:
-    TyIdx tyIdx;
+  TyIdx tyIdx;
 };
 
 class OpMeExpr : public MeExpr {
 public:
-    OpMeExpr(int32 exprID, Opcode o, PrimType t, size_t n) : MeExpr(exprID, kMeOpOp, o, t, n), tyIdx(TyIdx(0)) {}
+  OpMeExpr(int32 exprID, Opcode o, PrimType t, size_t n)
+      : MeExpr(exprID, kMeOpOp, o, t, n), tyIdx(TyIdx(0)) {}
 
-    // unary
-    OpMeExpr(int32 exprID, Opcode o, PrimType t, MeExpr *opnd0) : MeExpr(exprID, kMeOpOp, o, t, 1), tyIdx(TyIdx(0))
-    {
-        SetOpnd(0, opnd0);
-    }
+  // unary
+  OpMeExpr(int32 exprID, Opcode o, PrimType t, MeExpr *opnd0)
+      : MeExpr(exprID, kMeOpOp, o, t, 1), tyIdx(TyIdx(0)) {
+    SetOpnd(0, opnd0);
+  }
 
-    // binary
-    OpMeExpr(int32 exprID, Opcode o, PrimType t, MeExpr *opnd0, MeExpr *opnd1, bool order = true)
-        : MeExpr(exprID, kMeOpOp, o, t, 2), tyIdx(TyIdx(0)) // 2 operand
-    {
-        if (order == true) {
-            SetOpnd(0, opnd0);
-            SetOpnd(1, opnd1);
-        } else {
-            SetOpnd(0, opnd1);
-            SetOpnd(1, opnd0);
-        }
-        hasAddressValue = opnd0->HasAddressValue() || opnd1->HasAddressValue();
+  // binary
+  OpMeExpr(int32 exprID, Opcode o, PrimType t, MeExpr *opnd0, MeExpr *opnd1,
+           bool order = true)
+      : MeExpr(exprID, kMeOpOp, o, t, 2), tyIdx(TyIdx(0)) // 2 operand
+  {
+    if (order == true) {
+      SetOpnd(0, opnd0);
+      SetOpnd(1, opnd1);
+    } else {
+      SetOpnd(0, opnd1);
+      SetOpnd(1, opnd0);
     }
+    hasAddressValue = opnd0->HasAddressValue() || opnd1->HasAddressValue();
+  }
 
-    OpMeExpr(const OpMeExpr &opMeExpr, int32 exprID)
-        : MeExpr(exprID, kMeOpOp, opMeExpr.GetOp(), opMeExpr.GetPrimType(), opMeExpr.GetNumOpnds()),
-          opnds(opMeExpr.opnds),
-          opndType(opMeExpr.opndType),
-          bitsOffset(opMeExpr.bitsOffset),
-          bitsSize(opMeExpr.bitsSize),
-          depth(opMeExpr.depth),
-          tyIdx(opMeExpr.tyIdx),
-          fieldID(opMeExpr.fieldID),
-          hasAddressValue(opMeExpr.hasAddressValue)
-    {
-    }
+  OpMeExpr(const OpMeExpr &opMeExpr, int32 exprID)
+      : MeExpr(exprID, kMeOpOp, opMeExpr.GetOp(), opMeExpr.GetPrimType(),
+               opMeExpr.GetNumOpnds()),
+        opnds(opMeExpr.opnds), opndType(opMeExpr.opndType),
+        bitsOffset(opMeExpr.bitsOffset), bitsSize(opMeExpr.bitsSize),
+        depth(opMeExpr.depth), tyIdx(opMeExpr.tyIdx), fieldID(opMeExpr.fieldID),
+        hasAddressValue(opMeExpr.hasAddressValue) {}
 
-    ~OpMeExpr() = default;
+  ~OpMeExpr() = default;
 
-    OpMeExpr(const OpMeExpr &) = delete;
-    OpMeExpr &operator=(const OpMeExpr &) = delete;
+  OpMeExpr(const OpMeExpr &) = delete;
+  OpMeExpr &operator=(const OpMeExpr &) = delete;
 
-    bool IsIdentical(const OpMeExpr &meexpr) const;
-    bool IsAllOpndsIdentical(const OpMeExpr &meExpr) const;
-    bool IsCompareIdentical(const OpMeExpr &meExpr) const;
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    bool IsUseSameSymbol(const MeExpr &) const override;
-    MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
-    BaseNode &EmitExpr(SSATab &) override;
-    uint8 GetDepth() const override
-    {
-        return depth;
-    }
-    MeExpr *GetOpnd(size_t i) const override
-    {
-        CHECK_FATAL(i < kOperandNumTernary, "OpMeExpr cannot have more than 3 operands");
-        return opnds[i];
-    }
+  bool IsIdentical(const OpMeExpr &meexpr) const;
+  bool IsAllOpndsIdentical(const OpMeExpr &meExpr) const;
+  bool IsCompareIdentical(const OpMeExpr &meExpr) const;
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  bool IsUseSameSymbol(const MeExpr &) const override;
+  MeExpr *GetIdenticalExpr(MeExpr &expr, bool) const override;
+  BaseNode &EmitExpr(SSATab &) override;
+  uint8 GetDepth() const override { return depth; }
+  MeExpr *GetOpnd(size_t i) const override {
+    CHECK_FATAL(i < kOperandNumTernary,
+                "OpMeExpr cannot have more than 3 operands");
+    return opnds[i];
+  }
 
-    void SetOpnd(size_t idx, MeExpr *x) override
-    {
-        CHECK_FATAL(idx < kOperandNumTernary, "out of range in  OpMeExpr::SetOpnd");
-        opnds[idx] = x;
-        if (depth <= x->GetDepth()) {
-            depth = x->GetDepth();
-            if (depth != UINT8_MAX) {
-                depth++;
-            }
-        }
+  void SetOpnd(size_t idx, MeExpr *x) override {
+    CHECK_FATAL(idx < kOperandNumTernary, "out of range in  OpMeExpr::SetOpnd");
+    opnds[idx] = x;
+    if (depth <= x->GetDepth()) {
+      depth = x->GetDepth();
+      if (depth != UINT8_MAX) {
+        depth++;
+      }
     }
+  }
 
-    PrimType GetOpndType()
-    {
-        return opndType;
-    }
+  PrimType GetOpndType() { return opndType; }
 
-    PrimType GetOpndType() const
-    {
-        return opndType;
-    }
+  PrimType GetOpndType() const { return opndType; }
 
-    void SetOpndType(PrimType opndTypeVal)
-    {
-        opndType = opndTypeVal;
-    }
+  void SetOpndType(PrimType opndTypeVal) { opndType = opndTypeVal; }
 
-    uint8 GetBitsOffSet() const
-    {
-        return bitsOffset;
-    }
+  uint8 GetBitsOffSet() const { return bitsOffset; }
 
-    void SetBitsOffSet(uint8 bitsOffSetVal)
-    {
-        bitsOffset = bitsOffSetVal;
-    }
+  void SetBitsOffSet(uint8 bitsOffSetVal) { bitsOffset = bitsOffSetVal; }
 
-    uint8 GetBitsSize() const
-    {
-        return bitsSize;
-    }
+  uint8 GetBitsSize() const { return bitsSize; }
 
-    void SetBitsSize(uint8 bitsSizeVal)
-    {
-        bitsSize = bitsSizeVal;
-    }
+  void SetBitsSize(uint8 bitsSizeVal) { bitsSize = bitsSizeVal; }
 
-    TyIdx GetTyIdx() const
-    {
-        return tyIdx;
-    }
+  TyIdx GetTyIdx() const { return tyIdx; }
 
-    void SetTyIdx(TyIdx tyIdxVal)
-    {
-        tyIdx = tyIdxVal;
-    }
+  void SetTyIdx(TyIdx tyIdxVal) { tyIdx = tyIdxVal; }
 
-    FieldID GetFieldID() const
-    {
-        return fieldID;
-    }
+  FieldID GetFieldID() const { return fieldID; }
 
-    void SetFieldID(FieldID fieldIDVal)
-    {
-        fieldID = fieldIDVal;
-    }
+  void SetFieldID(FieldID fieldIDVal) { fieldID = fieldIDVal; }
 
-    uint32 GetHashIndex() const override
-    {
-        uint32 hashIdx = static_cast<uint32>(GetOp());
-        constexpr uint32 kOpMeHashShift = 3;
-        for (const auto &opnd : opnds) {
-            if (opnd == nullptr) {
-                break;
-            }
-            hashIdx += static_cast<uint32>(opnd->GetExprID()) << kOpMeHashShift;
-        }
-        return hashIdx;
+  uint32 GetHashIndex() const override {
+    uint32 hashIdx = static_cast<uint32>(GetOp());
+    constexpr uint32 kOpMeHashShift = 3;
+    for (const auto &opnd : opnds) {
+      if (opnd == nullptr) {
+        break;
+      }
+      hashIdx += static_cast<uint32>(opnd->GetExprID()) << kOpMeHashShift;
     }
+    return hashIdx;
+  }
 
-    MIRType *GetType() const override
-    {
-        if (tyIdx != TyIdx(0)) {
-            return GlobalTables::GetTypeTable().GetTypeFromTyIdx(tyIdx);
-        }
-        return nullptr;
+  MIRType *GetType() const override {
+    if (tyIdx != TyIdx(0)) {
+      return GlobalTables::GetTypeTable().GetTypeFromTyIdx(tyIdx);
     }
-    void SetHasAddressValue()
-    {
-        if (hasAddressValue) {
-            return;
-        }
-        if (op != OP_select) {
-            hasAddressValue = opnds[0]->HasAddressValue();
-            if (!hasAddressValue && numOpnds > 1) {
-                hasAddressValue = opnds[1]->HasAddressValue();
-            }
-        } else {
-            hasAddressValue = opnds[1]->HasAddressValue() || opnds[kThirdOpnd]->HasAddressValue();
-        }
+    return nullptr;
+  }
+  void SetHasAddressValue() {
+    if (hasAddressValue) {
+      return;
     }
-    bool HasAddressValue() override
-    {
-        return hasAddressValue || op == OP_iaddrof;
+    if (op != OP_select) {
+      hasAddressValue = opnds[0]->HasAddressValue();
+      if (!hasAddressValue && numOpnds > 1) {
+        hasAddressValue = opnds[1]->HasAddressValue();
+      }
+    } else {
+      hasAddressValue =
+          opnds[1]->HasAddressValue() || opnds[kThirdOpnd]->HasAddressValue();
     }
-    bool StrengthReducible() override;
-    int64 SRMultiplier(OriginalSt *ost) override;
+  }
+  bool HasAddressValue() override {
+    return hasAddressValue || op == OP_iaddrof;
+  }
+  bool StrengthReducible() override;
+  int64 SRMultiplier(OriginalSt *ost) override;
 
-    bool IsOpMeExpr() const override
-    {
-        return true;
-    }
+  bool IsOpMeExpr() const override { return true; }
 
 private:
-    std::array<MeExpr *, kOperandNumTernary> opnds = {nullptr};  // kid
-    PrimType opndType = kPtyInvalid;                             // from type
-    uint8 bitsOffset = 0;
-    uint8 bitsSize = 0;
-    uint8 depth = 0;
-    TyIdx tyIdx;
-    FieldID fieldID = 0;  // this is also used to store puIdx
+  std::array<MeExpr *, kOperandNumTernary> opnds = {nullptr}; // kid
+  PrimType opndType = kPtyInvalid;                            // from type
+  uint8 bitsOffset = 0;
+  uint8 bitsSize = 0;
+  uint8 depth = 0;
+  TyIdx tyIdx;
+  FieldID fieldID = 0; // this is also used to store puIdx
 public:
-    bool hasAddressValue = false;  // used only when op is ADD or SUB
+  bool hasAddressValue = false; // used only when op is ADD or SUB
 };
 
 class IvarMeExpr : public MeExpr {
 public:
-    IvarMeExpr(MapleAllocator *alloc, int32 exprid, PrimType t, TyIdx tidx, FieldID fid, Opcode op)
-        : MeExpr(exprid, kMeOpIvar, op, t, 1), tyIdx(tidx), fieldID(fid), muList(1, nullptr, alloc->Adapter())
-    {
-    }
+  IvarMeExpr(MapleAllocator *alloc, int32 exprid, PrimType t, TyIdx tidx,
+             FieldID fid, Opcode op)
+      : MeExpr(exprid, kMeOpIvar, op, t, 1), tyIdx(tidx), fieldID(fid),
+        muList(1, nullptr, alloc->Adapter()) {}
 
-    IvarMeExpr(MapleAllocator *alloc, int32 exprid, PrimType t, TyIdx tidx, FieldID fid)
-        : IvarMeExpr(alloc, exprid, t, tidx, fid, OP_iread)
-    {
-    }
+  IvarMeExpr(MapleAllocator *alloc, int32 exprid, PrimType t, TyIdx tidx,
+             FieldID fid)
+      : IvarMeExpr(alloc, exprid, t, tidx, fid, OP_iread) {}
 
-    IvarMeExpr(MapleAllocator *alloc, int32 exprid, const IvarMeExpr &ivarme)
-        : MeExpr(exprid, kMeOpIvar, ivarme.op, ivarme.GetPrimType(), 1),
-          defStmt(ivarme.defStmt),
-          base(ivarme.base),
-          tyIdx(ivarme.tyIdx),
-          fieldID(ivarme.fieldID),
-          offset(ivarme.offset),
-          volatileFromBaseSymbol(ivarme.volatileFromBaseSymbol),
-          muList(ivarme.muList, alloc->Adapter())
-    {
-    }
+  IvarMeExpr(MapleAllocator *alloc, int32 exprid, const IvarMeExpr &ivarme)
+      : MeExpr(exprid, kMeOpIvar, ivarme.op, ivarme.GetPrimType(), 1),
+        defStmt(ivarme.defStmt), base(ivarme.base), tyIdx(ivarme.tyIdx),
+        fieldID(ivarme.fieldID), offset(ivarme.offset),
+        volatileFromBaseSymbol(ivarme.volatileFromBaseSymbol),
+        muList(ivarme.muList, alloc->Adapter()) {}
 
-    IvarMeExpr() = delete;  // Disable default ctor
+  IvarMeExpr() = delete; // Disable default ctor
 
-    ~IvarMeExpr() = default;
+  ~IvarMeExpr() = default;
 
-    void Dump(const IRMap *, int32 indent = 0) const override;
-    uint8 GetDepth() const override
-    {
-        return base->GetDepth() + 1;
-    }
-    BaseNode &EmitExpr(SSATab &) override;
-    bool IsVolatile() const override;
-    bool IsFinal();
-    bool IsRCWeak() const;
-    bool IsUseSameSymbol(const MeExpr &) const override;
-    bool IsIdentical(IvarMeExpr &expr, bool inConstructor) const;
-    bool IsMuListIdentical(IvarMeExpr &expr) const;
-    MeExpr *GetIdenticalExpr(MeExpr &expr, bool inConstructor) const override;
-    MeExpr *GetOpnd(size_t) const override
-    {
-        return base;
-    }
+  void Dump(const IRMap *, int32 indent = 0) const override;
+  uint8 GetDepth() const override { return base->GetDepth() + 1; }
+  BaseNode &EmitExpr(SSATab &) override;
+  bool IsVolatile() const override;
+  bool IsFinal();
+  bool IsRCWeak() const;
+  bool IsUseSameSymbol(const MeExpr &) const override;
+  bool IsIdentical(IvarMeExpr &expr, bool inConstructor) const;
+  bool IsMuListIdentical(IvarMeExpr &expr) const;
+  MeExpr *GetIdenticalExpr(MeExpr &expr, bool inConstructor) const override;
+  MeExpr *GetOpnd(size_t) const override { return base; }
 
-    IassignMeStmt *GetDefStmt() const
-    {
-        return defStmt;
-    }
+  IassignMeStmt *GetDefStmt() const { return defStmt; }
 
-    void SetDefStmt(IassignMeStmt *defStmtPara)
-    {
-        defStmt = defStmtPara;
-    }
+  void SetDefStmt(IassignMeStmt *defStmtPara) { defStmt = defStmtPara; }
 
-    const MeExpr *GetBase() const
-    {
-        return base;
-    }
+  const MeExpr *GetBase() const { return base; }
 
-    MeExpr *GetBase()
-    {
-        return base;
-    }
+  MeExpr *GetBase() { return base; }
 
-    void SetBase(MeExpr *value)
-    {
-        base = value;
-    }
+  void SetBase(MeExpr *value) { base = value; }
 
-    TyIdx GetTyIdx() const
-    {
-        return tyIdx;
-    }
+  TyIdx GetTyIdx() const { return tyIdx; }
 
-    void SetTyIdx(TyIdx tyIdxVal)
-    {
-        tyIdx = tyIdxVal;
-    }
+  void SetTyIdx(TyIdx tyIdxVal) { tyIdx = tyIdxVal; }
 
-    TyIdx GetInferredTyIdx() const
-    {
-        return inferredTyIdx;
-    }
+  TyIdx GetInferredTyIdx() const { return inferredTyIdx; }
 
-    void SetInferredTyidx(TyIdx inferredTyIdxVal)
-    {
-        inferredTyIdx = inferredTyIdxVal;
-    }
+  void SetInferredTyidx(TyIdx inferredTyIdxVal) {
+    inferredTyIdx = inferredTyIdxVal;
+  }
 
-    FieldID GetFieldID() const
-    {
-        return fieldID;
-    }
+  FieldID GetFieldID() const { return fieldID; }
 
-    void SetFieldID(FieldID fieldIDVal)
-    {
-        fieldID = fieldIDVal;
-    }
+  void SetFieldID(FieldID fieldIDVal) { fieldID = fieldIDVal; }
 
-    int32 GetOffset() const
-    {
-        return offset;
-    }
+  int32 GetOffset() const { return offset; }
 
-    void SetOffset(int32 val)
-    {
-        offset = val;
-    }
+  void SetOffset(int32 val) { offset = val; }
 
-    bool GetMaybeNull() const
-    {
-        return maybeNull;
-    }
+  bool GetMaybeNull() const { return maybeNull; }
 
-    void SetMaybeNull(bool maybeNullVal)
-    {
-        maybeNull = maybeNullVal;
-    }
+  void SetMaybeNull(bool maybeNullVal) { maybeNull = maybeNullVal; }
 
-    bool GetVolatileFromBaseSymbol() const
-    {
-        return volatileFromBaseSymbol;
-    }
+  bool GetVolatileFromBaseSymbol() const { return volatileFromBaseSymbol; }
 
-    void SetVolatileFromBaseSymbol(bool value)
-    {
-        volatileFromBaseSymbol = value;
-    }
+  void SetVolatileFromBaseSymbol(bool value) { volatileFromBaseSymbol = value; }
 
-    MapleVector<ScalarMeExpr *> &GetMuList()
-    {
-        return muList;
-    }
+  MapleVector<ScalarMeExpr *> &GetMuList() { return muList; }
 
-    const MapleVector<ScalarMeExpr *> &GetMuList() const
-    {
-        return muList;
-    }
+  const MapleVector<ScalarMeExpr *> &GetMuList() const { return muList; }
 
-    ScalarMeExpr *GetUniqueMu()
-    {
-        CHECK_FATAL(muList.size() == 1, "scalar ivar should has only 1 mu");
-        return muList[0];
-    }
+  ScalarMeExpr *GetUniqueMu() {
+    CHECK_FATAL(muList.size() == 1, "scalar ivar should has only 1 mu");
+    return muList[0];
+  }
 
-    const ScalarMeExpr *GetUniqueMu() const
-    {
-        CHECK_FATAL(muList.size() == 1, "scalar ivar should has only 1 mu");
-        return muList[0];
-    }
+  const ScalarMeExpr *GetUniqueMu() const {
+    CHECK_FATAL(muList.size() == 1, "scalar ivar should has only 1 mu");
+    return muList[0];
+  }
 
-    void SetMuItem(size_t i, ScalarMeExpr *muVal)
-    {
-        CHECK_FATAL(i < muList.size(), "container check");
-        muList[i] = muVal;
-    }
+  void SetMuItem(size_t i, ScalarMeExpr *muVal) {
+    CHECK_FATAL(i < muList.size(), "container check");
+    muList[i] = muVal;
+  }
 
-    void SetMuList(const MapleVector<ScalarMeExpr *> &inputMuList)
-    {
-        size_t len = inputMuList.size();
-        if (muList.size() != len) {
-            muList.resize(len, nullptr);
-        }
-        for (size_t i = 0; i < len; ++i) {
-            muList[i] = inputMuList[i];
-        }
+  void SetMuList(const MapleVector<ScalarMeExpr *> &inputMuList) {
+    size_t len = inputMuList.size();
+    if (muList.size() != len) {
+      muList.resize(len, nullptr);
     }
+    for (size_t i = 0; i < len; ++i) {
+      muList[i] = inputMuList[i];
+    }
+  }
 
-    void SetMuList(const std::vector<ScalarMeExpr *> &inputMuList)
-    {
-        size_t len = inputMuList.size();
-        if (muList.size() != len) {
-            muList.resize(len, nullptr);
-        }
-        for (size_t i = 0; i < len; ++i) {
-            muList[i] = inputMuList[i];
-        }
+  void SetMuList(const std::vector<ScalarMeExpr *> &inputMuList) {
+    size_t len = inputMuList.size();
+    if (muList.size() != len) {
+      muList.resize(len, nullptr);
     }
+    for (size_t i = 0; i < len; ++i) {
+      muList[i] = inputMuList[i];
+    }
+  }
 
-    uint32 GetMuCount() const
-    {
-        return static_cast<uint32>(muList.size());
-    }
+  uint32 GetMuCount() const { return static_cast<uint32>(muList.size()); }
 
-    bool HasMultipleMu() const
-    {
-        return muList.size() > 1;
-    }
+  bool HasMultipleMu() const { return muList.size() > 1; }
 
-    uint32 GetHashIndex() const override
-    {
-        constexpr uint32 kIvarHashShift = 4;
-        return static_cast<uint32>(op) + static_cast<uint32>(fieldID) + static_cast<uint32>(offset) +
-               (static_cast<uint32>(base->GetExprID()) << kIvarHashShift);
-    }
+  uint32 GetHashIndex() const override {
+    constexpr uint32 kIvarHashShift = 4;
+    return static_cast<uint32>(op) + static_cast<uint32>(fieldID) +
+           static_cast<uint32>(offset) +
+           (static_cast<uint32>(base->GetExprID()) << kIvarHashShift);
+  }
 
-    MIRType *GetType() const override
-    {
-        MIRPtrType *ptrtype = static_cast<MIRPtrType *>(GlobalTables::GetTypeTable().GetTypeFromTyIdx(tyIdx));
-        if (fieldID == 0) {
-            return ptrtype->GetPointedType();
-        }
-        return GlobalTables::GetTypeTable().GetTypeFromTyIdx(ptrtype->GetPointedTyIdxWithFieldID(fieldID));
+  MIRType *GetType() const override {
+    MIRPtrType *ptrtype = static_cast<MIRPtrType *>(
+        GlobalTables::GetTypeTable().GetTypeFromTyIdx(tyIdx));
+    if (fieldID == 0) {
+      return ptrtype->GetPointedType();
     }
+    return GlobalTables::GetTypeTable().GetTypeFromTyIdx(
+        ptrtype->GetPointedTyIdxWithFieldID(fieldID));
+  }
 
-    bool HasAddressValue() override
-    {
-        return GetType()->GetKind() == kTypePointer;
-    }
+  bool HasAddressValue() override {
+    return GetType()->GetKind() == kTypePointer;
+  }
 
 private:
-    IassignMeStmt *defStmt = nullptr;
-    MeExpr *base = nullptr;
-    TyIdx tyIdx {0};
-    TyIdx inferredTyIdx {0};  // may be a subclass of above tyIdx
-    FieldID fieldID = 0;
-    int32 offset = 0;
-    bool maybeNull = true;                // false if definitely not null
-    bool volatileFromBaseSymbol = false;  // volatile due to its base symbol being volatile
+  IassignMeStmt *defStmt = nullptr;
+  MeExpr *base = nullptr;
+  TyIdx tyIdx{0};
+  TyIdx inferredTyIdx{0}; // may be a subclass of above tyIdx
+  FieldID fieldID = 0;
+  int32 offset = 0;
+  bool maybeNull = true; // false if definitely not null
+  bool volatileFromBaseSymbol =
+      false; // volatile due to its base symbol being volatile
 public:
-    bool simplifiedWithConstOffset = false;
+  bool simplifiedWithConstOffset = false;
 
 private:
-    // muList size must be >= 1, can not be empty
-    MapleVector<ScalarMeExpr *> muList;  // vector type ivar may have multiple mu, non-vector type ivar has only 1 mu
+  // muList size must be >= 1, can not be empty
+  MapleVector<ScalarMeExpr *> muList; // vector type ivar may have multiple mu,
+                                      // non-vector type ivar has only 1 mu
 };
 
 class MeStmt {
 public:
-    explicit MeStmt(const StmtNode *sst)
-    {
-        DEBUG_ASSERT(sst != nullptr, "StmtNode nullptr check");
-        op = sst->GetOpCode();
-        srcPos = sst->GetSrcPos();
-        originalId = sst->GetOriginalID();
-        meStmtId = sst->GetStmtID();
-        if (sst->IsInSafeRegion()) {
-            SetInSafeRegion();
-        }
+  explicit MeStmt(const StmtNode *sst) {
+    DEBUG_ASSERT(sst != nullptr, "StmtNode nullptr check");
+    op = sst->GetOpCode();
+    srcPos = sst->GetSrcPos();
+    originalId = sst->GetOriginalID();
+    meStmtId = sst->GetStmtID();
+    if (sst->IsInSafeRegion()) {
+      SetInSafeRegion();
     }
+  }
 
-    explicit MeStmt(Opcode op1) : op(op1) {}
+  explicit MeStmt(Opcode op1) : op(op1) {}
 
-    virtual ~MeStmt() = default;
+  virtual ~MeStmt() = default;
 
-    bool GetIsLive() const
-    {
-        return isLive;
+  bool GetIsLive() const { return isLive; }
+
+  void SetIsLive(bool value) { isLive = value; }
+
+  virtual void Dump(const IRMap *) const;
+  MeStmt *GetNextMeStmt() const;
+  virtual size_t NumMeStmtOpnds() const { return 0; }
+
+  virtual MeExpr *GetOpnd(size_t) const { return nullptr; }
+
+  virtual void SetOpnd(size_t, MeExpr *) {}
+
+  bool IsReturn() const {
+    return op == OP_gosub || op == OP_retsub || op == OP_throw ||
+           op == OP_return;
+  }
+
+  bool IsCondBr() const { return op == OP_brtrue || op == OP_brfalse; }
+
+  bool IsAssign() const {
+    return op == OP_dassign || op == OP_maydassign || op == OP_iassign ||
+           op == OP_regassign || op == OP_piassign;
+  }
+
+  virtual MIRType *GetReturnType() const { return nullptr; }
+
+  void EmitCallReturnVector(CallReturnVector &nRets);
+  virtual MapleVector<MustDefMeNode> *GetMustDefList() { return nullptr; }
+
+  const virtual MapleVector<MustDefMeNode> &GetMustDefList() const {
+    CHECK_FATAL(false, "should be implemented");
+  }
+
+  const virtual ScalarMeExpr *GetAssignedLHS() const { return nullptr; }
+
+  virtual ScalarMeExpr *GetAssignedLHS() { return nullptr; }
+
+  virtual MapleMap<OStIdx, ChiMeNode *> *GetChiList() { return nullptr; }
+
+  virtual MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() { return nullptr; }
+
+  void CopyBase(const MeStmt &meStmt) {
+    bb = meStmt.bb;
+    srcPos = meStmt.srcPos;
+    isLive = meStmt.isLive;
+    originalId = meStmt.originalId;
+    meStmtId = meStmt.meStmtId;
+    stmtAttrs = meStmt.stmtAttrs;
+  }
+
+  bool IsTheSameWorkcand(const MeStmt &) const;
+  virtual bool NeedDecref() const { return false; }
+
+  virtual void EnableNeedDecref() {}
+
+  virtual void DisableNeedDecref() {}
+
+  virtual bool NeedIncref() const { return false; }
+
+  virtual void SetNeedIncref(bool) {}
+
+  virtual void EnableNeedIncref() {}
+
+  virtual void DisableNeedIncref() {}
+
+  virtual ScalarMeExpr *GetLHS() const { return nullptr; }
+
+  virtual MeExpr *GetRHS() const { return nullptr; }
+
+  virtual ScalarMeExpr *GetVarLHS() const { return nullptr; }
+
+  virtual ScalarMeExpr *GetVarLHS() { return nullptr; }
+
+  virtual MeExpr *GetLHSRef(bool) { return nullptr; }
+
+  virtual StmtNode &EmitStmt(SSATab &ssaTab);
+
+  void RemoveNode() {
+    // remove this node from the double link list
+    if (prev != nullptr) {
+      prev->next = next;
     }
-
-    void SetIsLive(bool value)
-    {
-        isLive = value;
+    if (next != nullptr) {
+      next->prev = prev;
     }
+  }
 
-    virtual void Dump(const IRMap *) const;
-    MeStmt *GetNextMeStmt() const;
-    virtual size_t NumMeStmtOpnds() const
-    {
-        return 0;
+  void AddNext(MeStmt *node) {
+    // add node to the next of this list
+    node->next = next;
+    node->prev = this;
+    if (next != nullptr) {
+      next->prev = node;
     }
+    next = node;
+  }
 
-    virtual MeExpr *GetOpnd(size_t) const
-    {
-        return nullptr;
+  void AddPrev(MeStmt *node) {
+    // add node to the prev of this list
+    node->prev = prev;
+    node->next = this;
+    if (prev != nullptr) {
+      prev->next = node;
     }
+    prev = node;
+  }
 
-    virtual void SetOpnd(size_t, MeExpr *) {}
+  const BB *GetBB() const { return bb; }
+  BB *GetBB() { return bb; }
 
-    bool IsReturn() const
-    {
-        return op == OP_gosub || op == OP_retsub || op == OP_throw || op == OP_return;
-    }
+  void SetBB(BB *curBB) { bb = curBB; }
 
-    bool IsCondBr() const
-    {
-        return op == OP_brtrue || op == OP_brfalse;
-    }
+  const SrcPosition &GetSrcPosition() const { return srcPos; }
 
-    bool IsAssign() const
-    {
-        return op == OP_dassign || op == OP_maydassign || op == OP_iassign || op == OP_regassign || op == OP_piassign;
-    }
+  void SetSrcPos(SrcPosition pos) { srcPos = pos; }
 
-    virtual MIRType *GetReturnType() const
-    {
-        return nullptr;
-    }
+  void CopyInfo(const MeStmt &stmt) {
+    this->srcPos = stmt.srcPos;
+    this->originalId = stmt.originalId;
+    this->meStmtId = stmt.meStmtId;
+    this->stmtAttrs = stmt.stmtAttrs;
+  }
 
-    void EmitCallReturnVector(CallReturnVector &nRets);
-    virtual MapleVector<MustDefMeNode> *GetMustDefList()
-    {
-        return nullptr;
-    }
+  void SetPrev(MeStmt *v) { prev = v; }
 
-    const virtual MapleVector<MustDefMeNode> &GetMustDefList() const
-    {
-        CHECK_FATAL(false, "should be implemented");
-    }
+  void SetNext(MeStmt *n) { next = n; }
 
-    const virtual ScalarMeExpr *GetAssignedLHS() const
-    {
-        return nullptr;
-    }
+  MeStmt *GetPrev() const { return prev; }
 
-    virtual ScalarMeExpr *GetAssignedLHS()
-    {
-        return nullptr;
-    }
+  MeStmt *GetNext() const { return next; }
 
-    virtual MapleMap<OStIdx, ChiMeNode *> *GetChiList()
-    {
-        return nullptr;
-    }
+  Opcode GetOp() const { return op; }
 
-    virtual MapleMap<OStIdx, ScalarMeExpr *> *GetMuList()
-    {
-        return nullptr;
-    }
+  void SetOp(Opcode currOp) { op = currOp; }
 
-    void CopyBase(const MeStmt &meStmt)
-    {
-        bb = meStmt.bb;
-        srcPos = meStmt.srcPos;
-        isLive = meStmt.isLive;
-        originalId = meStmt.originalId;
-        meStmtId = meStmt.meStmtId;
-        stmtAttrs = meStmt.stmtAttrs;
-    }
+  uint32 GetOriginalId() const { return originalId; }
 
-    bool IsTheSameWorkcand(const MeStmt &) const;
-    virtual bool NeedDecref() const
-    {
-        return false;
-    }
+  void SetOriginalId(uint32 id) { originalId = id; }
 
-    virtual void EnableNeedDecref() {}
+  uint32 GetMeStmtId() const { return meStmtId; }
 
-    virtual void DisableNeedDecref() {}
+  void SetMeStmtId(uint32 id) { meStmtId = id; }
 
-    virtual bool NeedIncref() const
-    {
-        return false;
-    }
+  bool IsInSafeRegion() const {
+    return stmtAttrs.GetAttr(STMTATTR_insaferegion);
+  }
 
-    virtual void SetNeedIncref(bool) {}
+  void SetInSafeRegion() { stmtAttrs.SetAttr(STMTATTR_insaferegion); }
 
-    virtual void EnableNeedIncref() {}
+  void CopySafeRegionAttr(const StmtAttrs &stmtAttr) {
+    this->stmtAttrs.AppendAttr(
+        stmtAttr.GetTargetAttrFlag(STMTATTR_insaferegion));
+  }
 
-    virtual void DisableNeedIncref() {}
-
-    virtual ScalarMeExpr *GetLHS() const
-    {
-        return nullptr;
-    }
-
-    virtual MeExpr *GetRHS() const
-    {
-        return nullptr;
-    }
-
-    virtual ScalarMeExpr *GetVarLHS() const
-    {
-        return nullptr;
-    }
-
-    virtual ScalarMeExpr *GetVarLHS()
-    {
-        return nullptr;
-    }
-
-    virtual MeExpr *GetLHSRef(bool)
-    {
-        return nullptr;
-    }
-
-    virtual StmtNode &EmitStmt(SSATab &ssaTab);
-
-    void RemoveNode()
-    {
-        // remove this node from the double link list
-        if (prev != nullptr) {
-            prev->next = next;
-        }
-        if (next != nullptr) {
-            next->prev = prev;
-        }
-    }
-
-    void AddNext(MeStmt *node)
-    {
-        // add node to the next of this list
-        node->next = next;
-        node->prev = this;
-        if (next != nullptr) {
-            next->prev = node;
-        }
-        next = node;
-    }
-
-    void AddPrev(MeStmt *node)
-    {
-        // add node to the prev of this list
-        node->prev = prev;
-        node->next = this;
-        if (prev != nullptr) {
-            prev->next = node;
-        }
-        prev = node;
-    }
-
-    const BB *GetBB() const
-    {
-        return bb;
-    }
-    BB *GetBB()
-    {
-        return bb;
-    }
-
-    void SetBB(BB *curBB)
-    {
-        bb = curBB;
-    }
-
-    const SrcPosition &GetSrcPosition() const
-    {
-        return srcPos;
-    }
-
-    void SetSrcPos(SrcPosition pos)
-    {
-        srcPos = pos;
-    }
-
-    void CopyInfo(const MeStmt &stmt)
-    {
-        this->srcPos = stmt.srcPos;
-        this->originalId = stmt.originalId;
-        this->meStmtId = stmt.meStmtId;
-        this->stmtAttrs = stmt.stmtAttrs;
-    }
-
-    void SetPrev(MeStmt *v)
-    {
-        prev = v;
-    }
-
-    void SetNext(MeStmt *n)
-    {
-        next = n;
-    }
-
-    MeStmt *GetPrev() const
-    {
-        return prev;
-    }
-
-    MeStmt *GetNext() const
-    {
-        return next;
-    }
-
-    Opcode GetOp() const
-    {
-        return op;
-    }
-
-    void SetOp(Opcode currOp)
-    {
-        op = currOp;
-    }
-
-    uint32 GetOriginalId() const
-    {
-        return originalId;
-    }
-
-    void SetOriginalId(uint32 id)
-    {
-        originalId = id;
-    }
-
-    uint32 GetMeStmtId() const
-    {
-        return meStmtId;
-    }
-
-    void SetMeStmtId(uint32 id)
-    {
-        meStmtId = id;
-    }
-
-    bool IsInSafeRegion() const
-    {
-        return stmtAttrs.GetAttr(STMTATTR_insaferegion);
-    }
-
-    void SetInSafeRegion()
-    {
-        stmtAttrs.SetAttr(STMTATTR_insaferegion);
-    }
-
-    void CopySafeRegionAttr(const StmtAttrs &stmtAttr)
-    {
-        this->stmtAttrs.AppendAttr(stmtAttr.GetTargetAttrFlag(STMTATTR_insaferegion));
-    }
-
-    const StmtAttrs &GetStmtAttr() const
-    {
-        return stmtAttrs;
-    }
+  const StmtAttrs &GetStmtAttr() const { return stmtAttrs; }
 
 protected:
-    StmtAttrs stmtAttrs;
+  StmtAttrs stmtAttrs;
 
 private:
-    uint32 originalId = 0xdeadbeef;
-    uint32 meStmtId = 0xdeadbeef;
-    Opcode op;
-    bool isLive = true;
-    BB *bb = nullptr;
-    SrcPosition srcPos;
-    MeStmt *prev = nullptr;
-    MeStmt *next = nullptr;
+  uint32 originalId = 0xdeadbeef;
+  uint32 meStmtId = 0xdeadbeef;
+  Opcode op;
+  bool isLive = true;
+  BB *bb = nullptr;
+  SrcPosition srcPos;
+  MeStmt *prev = nullptr;
+  MeStmt *next = nullptr;
 };
 
 class ChiMeNode {
 public:
-    explicit ChiMeNode(MeStmt *meStmt) : base(meStmt) {}
+  explicit ChiMeNode(MeStmt *meStmt) : base(meStmt) {}
 
-    ~ChiMeNode() = default;
+  ~ChiMeNode() = default;
 
-    bool GetIsLive() const
-    {
-        return isLive;
-    }
+  bool GetIsLive() const { return isLive; }
 
-    void SetIsLive(bool value)
-    {
-        isLive = value;
-    }
+  void SetIsLive(bool value) { isLive = value; }
 
-    ScalarMeExpr *GetRHS()
-    {
-        return rhs;
-    }
+  ScalarMeExpr *GetRHS() { return rhs; }
 
-    const ScalarMeExpr *GetRHS() const
-    {
-        return rhs;
-    }
+  const ScalarMeExpr *GetRHS() const { return rhs; }
 
-    void SetRHS(ScalarMeExpr *value)
-    {
-        rhs = value;
-    }
+  void SetRHS(ScalarMeExpr *value) { rhs = value; }
 
-    ScalarMeExpr *GetLHS() const
-    {
-        return lhs;
-    }
+  ScalarMeExpr *GetLHS() const { return lhs; }
 
-    void SetLHS(ScalarMeExpr *value)
-    {
-        lhs = value;
-    }
+  void SetLHS(ScalarMeExpr *value) { lhs = value; }
 
-    void Dump(const IRMap *irMap) const;
+  void Dump(const IRMap *irMap) const;
 
-    MeStmt *GetBase() const
-    {
-        return base;
-    }
+  MeStmt *GetBase() const { return base; }
 
-    void SetBase(MeStmt *value)
-    {
-        base = value;
-    }
+  void SetBase(MeStmt *value) { base = value; }
 
 private:
-    ScalarMeExpr *rhs = nullptr;
-    ScalarMeExpr *lhs = nullptr;
-    MeStmt *base;
-    bool isLive = true;
+  ScalarMeExpr *rhs = nullptr;
+  ScalarMeExpr *lhs = nullptr;
+  MeStmt *base;
+  bool isLive = true;
 };
 
 class MustDefMeNode {
 public:
-    MustDefMeNode(ScalarMeExpr *x, MeStmt *meStmt) : lhs(x), base(meStmt)
-    {
-        x->SetDefBy(kDefByMustDef);
-        x->SetDefMustDef(*this);
+  MustDefMeNode(ScalarMeExpr *x, MeStmt *meStmt) : lhs(x), base(meStmt) {
+    x->SetDefBy(kDefByMustDef);
+    x->SetDefMustDef(*this);
+  }
+
+  const ScalarMeExpr *GetLHS() const { return lhs; }
+
+  ScalarMeExpr *GetLHS() { return lhs; }
+
+  void SetLHS(ScalarMeExpr *value) { lhs = value; }
+
+  const MeStmt *GetBase() const { return base; }
+
+  MeStmt *GetBase() { return base; }
+
+  void SetBase(MeStmt *value) { base = value; }
+
+  bool GetIsLive() const { return isLive; }
+
+  void SetIsLive(bool value) { isLive = value; }
+
+  MustDefMeNode(const MustDefMeNode &mustDef) {
+    lhs = mustDef.lhs;
+    base = mustDef.base;
+    isLive = mustDef.isLive;
+    UpdateLHS(*lhs);
+  }
+
+  MustDefMeNode &operator=(const MustDefMeNode &mustDef) {
+    if (&mustDef != this) {
+      lhs = mustDef.lhs;
+      base = mustDef.base;
+      isLive = mustDef.isLive;
+      UpdateLHS(*lhs);
     }
+    return *this;
+  }
 
-    const ScalarMeExpr *GetLHS() const
-    {
-        return lhs;
-    }
+  void UpdateLHS(ScalarMeExpr &x) {
+    lhs = &x;
+    x.SetDefBy(kDefByMustDef);
+    x.SetDefMustDef(*this);
+  }
 
-    ScalarMeExpr *GetLHS()
-    {
-        return lhs;
-    }
+  ~MustDefMeNode() = default;
 
-    void SetLHS(ScalarMeExpr *value)
-    {
-        lhs = value;
-    }
-
-    const MeStmt *GetBase() const
-    {
-        return base;
-    }
-
-    MeStmt *GetBase()
-    {
-        return base;
-    }
-
-    void SetBase(MeStmt *value)
-    {
-        base = value;
-    }
-
-    bool GetIsLive() const
-    {
-        return isLive;
-    }
-
-    void SetIsLive(bool value)
-    {
-        isLive = value;
-    }
-
-    MustDefMeNode(const MustDefMeNode &mustDef)
-    {
-        lhs = mustDef.lhs;
-        base = mustDef.base;
-        isLive = mustDef.isLive;
-        UpdateLHS(*lhs);
-    }
-
-    MustDefMeNode &operator=(const MustDefMeNode &mustDef)
-    {
-        if (&mustDef != this) {
-            lhs = mustDef.lhs;
-            base = mustDef.base;
-            isLive = mustDef.isLive;
-            UpdateLHS(*lhs);
-        }
-        return *this;
-    }
-
-    void UpdateLHS(ScalarMeExpr &x)
-    {
-        lhs = &x;
-        x.SetDefBy(kDefByMustDef);
-        x.SetDefMustDef(*this);
-    }
-
-    ~MustDefMeNode() = default;
-
-    void Dump(const IRMap *) const;
+  void Dump(const IRMap *) const;
 
 private:
-    ScalarMeExpr *lhs;  // could be var or register, can we make this private?
-    MeStmt *base;
-    bool isLive = true;
+  ScalarMeExpr *lhs; // could be var or register, can we make this private?
+  MeStmt *base;
+  bool isLive = true;
 };
 
 class PiassignMeStmt : public MeStmt {
 public:
-    explicit PiassignMeStmt(MapleAllocator *) : MeStmt(OP_piassign) {}
-    ~PiassignMeStmt() = default;
+  explicit PiassignMeStmt(MapleAllocator *) : MeStmt(OP_piassign) {}
+  ~PiassignMeStmt() = default;
 
-    void SetLHS(VarMeExpr &l)
-    {
-        lhs = &l;
-    }
+  void SetLHS(VarMeExpr &l) { lhs = &l; }
 
-    void SetRHS(VarMeExpr &r)
-    {
-        rhs = &r;
-    }
+  void SetRHS(VarMeExpr &r) { rhs = &r; }
 
-    void SetGeneratedBy(MeStmt &meStmt)
-    {
-        generatedBy = &meStmt;
-    }
+  void SetGeneratedBy(MeStmt &meStmt) { generatedBy = &meStmt; }
 
-    VarMeExpr *GetLHS() const
-    {
-        return lhs;
-    }
+  VarMeExpr *GetLHS() const { return lhs; }
 
-    VarMeExpr *GetRHS() const
-    {
-        return rhs;
-    }
+  VarMeExpr *GetRHS() const { return rhs; }
 
-    MeStmt *GetGeneratedBy() const
-    {
-        return generatedBy;
-    }
+  MeStmt *GetGeneratedBy() const { return generatedBy; }
 
-    void SetIsToken(bool t)
-    {
-        isToken = t;
-    }
+  void SetIsToken(bool t) { isToken = t; }
 
-    bool GetIsToken() const
-    {
-        return isToken;
-    }
+  bool GetIsToken() const { return isToken; }
 
-    void Dump(const IRMap *) const;
+  void Dump(const IRMap *) const;
 
 private:
-    VarMeExpr *rhs = nullptr;
-    VarMeExpr *lhs = nullptr;
-    MeStmt *generatedBy = nullptr;
-    bool isToken = false;
+  VarMeExpr *rhs = nullptr;
+  VarMeExpr *lhs = nullptr;
+  MeStmt *generatedBy = nullptr;
+  bool isToken = false;
 };
 
 class AssignMeStmt : public MeStmt {
 public:
-    explicit AssignMeStmt(const StmtNode *stt) : MeStmt(stt) {}
+  explicit AssignMeStmt(const StmtNode *stt) : MeStmt(stt) {}
 
-    AssignMeStmt(Opcode op, ScalarMeExpr *theLhs, MeExpr *rhsVal) : MeStmt(op), rhs(rhsVal), lhs(theLhs) {}
+  AssignMeStmt(Opcode op, ScalarMeExpr *theLhs, MeExpr *rhsVal)
+      : MeStmt(op), rhs(rhsVal), lhs(theLhs) {}
 
-    ~AssignMeStmt() = default;
+  ~AssignMeStmt() = default;
 
-    size_t NumMeStmtOpnds() const
-    {
-        return kOperandNumUnary;
-    }
+  size_t NumMeStmtOpnds() const { return kOperandNumUnary; }
 
-    MeExpr *GetOpnd(size_t) const
-    {
-        return rhs;
-    }
+  MeExpr *GetOpnd(size_t) const { return rhs; }
 
-    void SetOpnd(size_t, MeExpr *val)
-    {
-        rhs = val;
-    }
+  void SetOpnd(size_t, MeExpr *val) { rhs = val; }
 
-    void Dump(const IRMap *) const;
+  void Dump(const IRMap *) const;
 
-    bool NeedIncref() const
-    {
-        return needIncref;
-    }
+  bool NeedIncref() const { return needIncref; }
 
-    void SetNeedIncref(bool value = true)
-    {
-        needIncref = value;
-    }
+  void SetNeedIncref(bool value = true) { needIncref = value; }
 
-    void EnableNeedIncref()
-    {
-        needIncref = true;
-    }
+  void EnableNeedIncref() { needIncref = true; }
 
-    void DisableNeedIncref()
-    {
-        needIncref = false;
-    }
+  void DisableNeedIncref() { needIncref = false; }
 
-    bool NeedDecref() const
-    {
-        return needDecref;
-    }
+  bool NeedDecref() const { return needDecref; }
 
-    void SetNeedDecref(bool value)
-    {
-        needDecref = value;
-    }
+  void SetNeedDecref(bool value) { needDecref = value; }
 
-    void EnableNeedDecref()
-    {
-        needDecref = true;
-    }
+  void EnableNeedDecref() { needDecref = true; }
 
-    void DisableNeedDecref()
-    {
-        needDecref = false;
-    }
+  void DisableNeedDecref() { needDecref = false; }
 
-    ScalarMeExpr *GetLHS() const
-    {
-        return lhs;
-    }
+  ScalarMeExpr *GetLHS() const { return lhs; }
 
-    MeExpr *GetRHS() const
-    {
-        return rhs;
-    }
+  MeExpr *GetRHS() const { return rhs; }
 
-    void SetRHS(MeExpr *value)
-    {
-        rhs = value;
-    }
+  void SetRHS(MeExpr *value) { rhs = value; }
 
-    void SetLHS(ScalarMeExpr *value)
-    {
-        lhs = value;
-    }
+  void SetLHS(ScalarMeExpr *value) { lhs = value; }
 
-    void UpdateLhs(ScalarMeExpr *var)
-    {
-        lhs = var;
-        var->SetDefBy(kDefByStmt);
-        var->SetDefStmt(this);
-    }
+  void UpdateLhs(ScalarMeExpr *var) {
+    lhs = var;
+    var->SetDefBy(kDefByStmt);
+    var->SetDefStmt(this);
+  }
 
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 protected:
-    MeExpr *rhs = nullptr;
-    ScalarMeExpr *lhs = nullptr;
-    bool needIncref = false;  // to be determined by analyzerc phase
-    bool needDecref = false;  // to be determined by analyzerc phase
+  MeExpr *rhs = nullptr;
+  ScalarMeExpr *lhs = nullptr;
+  bool needIncref = false; // to be determined by analyzerc phase
+  bool needDecref = false; // to be determined by analyzerc phase
 public:
-    bool isIncDecStmt = false;  // has the form of an increment or decrement stmt
+  bool isIncDecStmt = false; // has the form of an increment or decrement stmt
 };
 
 class DassignMeStmt : public AssignMeStmt {
 public:
-    DassignMeStmt(MapleAllocator *alloc, const StmtNode *stt)
-        : AssignMeStmt(stt), chiList(std::less<OStIdx>(), alloc->Adapter())
-    {
-    }
+  DassignMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : AssignMeStmt(stt), chiList(std::less<OStIdx>(), alloc->Adapter()) {}
 
-    DassignMeStmt(MapleAllocator *alloc, VarMeExpr *theLhs, MeExpr *rhsVal)
-        : AssignMeStmt(OP_dassign, theLhs, rhsVal), chiList(std::less<OStIdx>(), alloc->Adapter())
-    {
-    }
+  DassignMeStmt(MapleAllocator *alloc, VarMeExpr *theLhs, MeExpr *rhsVal)
+      : AssignMeStmt(OP_dassign, theLhs, rhsVal),
+        chiList(std::less<OStIdx>(), alloc->Adapter()) {}
 
-    DassignMeStmt(MapleAllocator *alloc, const DassignMeStmt *dass)
-        : AssignMeStmt(dass->GetOp(), dass->GetLHS(), dass->GetRHS()), chiList(std::less<OStIdx>(), alloc->Adapter())
-    {
-    }
+  DassignMeStmt(MapleAllocator *alloc, const DassignMeStmt *dass)
+      : AssignMeStmt(dass->GetOp(), dass->GetLHS(), dass->GetRHS()),
+        chiList(std::less<OStIdx>(), alloc->Adapter()) {}
 
-    ~DassignMeStmt() = default;
+  ~DassignMeStmt() = default;
 
-    MapleMap<OStIdx, ChiMeNode *> *GetChiList()
-    {
-        return &chiList;
-    }
+  MapleMap<OStIdx, ChiMeNode *> *GetChiList() { return &chiList; }
 
-    void SetChiList(const MapleMap<OStIdx, ChiMeNode *> &value)
-    {
-        chiList = value;
-    }
+  void SetChiList(const MapleMap<OStIdx, ChiMeNode *> &value) {
+    chiList = value;
+  }
 
-    bool Propagated() const
-    {
-        return propagated;
-    }
+  bool Propagated() const { return propagated; }
 
-    void SetPropagated(bool value)
-    {
-        propagated = value;
-    }
+  void SetPropagated(bool value) { propagated = value; }
 
-    bool GetWasMayDassign() const
-    {
-        return wasMayDassign;
-    }
+  bool GetWasMayDassign() const { return wasMayDassign; }
 
-    void SetWasMayDassign(bool value)
-    {
-        wasMayDassign = value;
-    }
+  void SetWasMayDassign(bool value) { wasMayDassign = value; }
 
-    void Dump(const IRMap *) const;
+  void Dump(const IRMap *) const;
 
-    ScalarMeExpr *GetVarLHS() const
-    {
-        return static_cast<VarMeExpr *>(lhs);
-    }
+  ScalarMeExpr *GetVarLHS() const { return static_cast<VarMeExpr *>(lhs); }
 
-    ScalarMeExpr *GetVarLHS()
-    {
-        return static_cast<VarMeExpr *>(lhs);
-    }
+  ScalarMeExpr *GetVarLHS() { return static_cast<VarMeExpr *>(lhs); }
 
-    bool GetOmitEmit() const
-    {
-        return omitEmit;
-    }
+  bool GetOmitEmit() const { return omitEmit; }
 
-    void SetOmitEmit(bool val)
-    {
-        omitEmit = val;
-    }
+  void SetOmitEmit(bool val) { omitEmit = val; }
 
-    bool GetEmitDassignoff() const
-    {
-        return emitDassignoff;
-    }
+  bool GetEmitDassignoff() const { return emitDassignoff; }
 
-    void SetEmitDassignoff(bool val)
-    {
-        emitDassignoff = val;
-    }
+  void SetEmitDassignoff(bool val) { emitDassignoff = val; }
 
-    MeExpr *GetLHSRef(bool excludeLocalRefVar);
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  MeExpr *GetLHSRef(bool excludeLocalRefVar);
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 private:
-    MapleMap<OStIdx, ChiMeNode *> chiList;
-    bool propagated = false;      // the RHS has been propagated forward
-    bool wasMayDassign = false;   // was converted back to dassign by may2dassign phase
-    bool emitDassignoff = false;  // Emit Iassignoff instead
-    bool omitEmit = false;        // Skip this stmt instead
+  MapleMap<OStIdx, ChiMeNode *> chiList;
+  bool propagated = false; // the RHS has been propagated forward
+  bool wasMayDassign =
+      false; // was converted back to dassign by may2dassign phase
+  bool emitDassignoff = false; // Emit Iassignoff instead
+  bool omitEmit = false;       // Skip this stmt instead
 };
 
 class MaydassignMeStmt : public MeStmt {
 public:
-    MaydassignMeStmt(MapleAllocator *alloc, const StmtNode *stt)
-        : MeStmt(stt), chiList(std::less<OStIdx>(), alloc->Adapter())
-    {
-    }
+  MaydassignMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : MeStmt(stt), chiList(std::less<OStIdx>(), alloc->Adapter()) {}
 
-    MaydassignMeStmt(MapleAllocator *alloc, MaydassignMeStmt &maydass)
-        : MeStmt(maydass.GetOp()),
-          rhs(maydass.GetRHS()),
-          mayDSSym(maydass.GetMayDassignSym()),
-          fieldID(maydass.GetFieldID()),
-          chiList(std::less<OStIdx>(), alloc->Adapter()),
-          needDecref(maydass.NeedDecref()),
-          needIncref(maydass.NeedIncref())
-    {
-    }
+  MaydassignMeStmt(MapleAllocator *alloc, MaydassignMeStmt &maydass)
+      : MeStmt(maydass.GetOp()), rhs(maydass.GetRHS()),
+        mayDSSym(maydass.GetMayDassignSym()), fieldID(maydass.GetFieldID()),
+        chiList(std::less<OStIdx>(), alloc->Adapter()),
+        needDecref(maydass.NeedDecref()), needIncref(maydass.NeedIncref()) {}
 
-    ~MaydassignMeStmt() = default;
+  ~MaydassignMeStmt() = default;
 
-    size_t NumMeStmtOpnds() const
-    {
-        return kOperandNumUnary;
-    }
+  size_t NumMeStmtOpnds() const { return kOperandNumUnary; }
 
-    MeExpr *GetOpnd(size_t) const
-    {
-        return rhs;
-    }
+  MeExpr *GetOpnd(size_t) const { return rhs; }
 
-    void SetOpnd(size_t, MeExpr *val)
-    {
-        rhs = val;
-    }
+  void SetOpnd(size_t, MeExpr *val) { rhs = val; }
 
-    MapleMap<OStIdx, ChiMeNode *> *GetChiList()
-    {
-        return &chiList;
-    }
+  MapleMap<OStIdx, ChiMeNode *> *GetChiList() { return &chiList; }
 
-    void SetChiList(const MapleMap<OStIdx, ChiMeNode *> &value)
-    {
-        chiList = value;
-    }
+  void SetChiList(const MapleMap<OStIdx, ChiMeNode *> &value) {
+    chiList = value;
+  }
 
-    bool NeedDecref() const
-    {
-        return needDecref;
-    }
+  bool NeedDecref() const { return needDecref; }
 
-    void EnableNeedDecref()
-    {
-        needDecref = true;
-    }
+  void EnableNeedDecref() { needDecref = true; }
 
-    void DisableNeedDecref()
-    {
-        needDecref = false;
-    }
+  void DisableNeedDecref() { needDecref = false; }
 
-    bool NeedIncref() const
-    {
-        return needIncref;
-    }
+  bool NeedIncref() const { return needIncref; }
 
-    void SetNeedIncref(bool val = true)
-    {
-        needIncref = val;
-    }
+  void SetNeedIncref(bool val = true) { needIncref = val; }
 
-    void EnableNeedIncref()
-    {
-        needIncref = true;
-    }
+  void EnableNeedIncref() { needIncref = true; }
 
-    void DisableNeedIncref()
-    {
-        needIncref = false;
-    }
+  void DisableNeedIncref() { needIncref = false; }
 
-    OriginalSt *GetMayDassignSym()
-    {
-        return mayDSSym;
-    }
+  OriginalSt *GetMayDassignSym() { return mayDSSym; }
 
-    const OriginalSt *GetMayDassignSym() const
-    {
-        return mayDSSym;
-    }
+  const OriginalSt *GetMayDassignSym() const { return mayDSSym; }
 
-    void SetMayDassignSym(OriginalSt *sym)
-    {
-        mayDSSym = sym;
-    }
+  void SetMayDassignSym(OriginalSt *sym) { mayDSSym = sym; }
 
-    FieldID GetFieldID() const
-    {
-        return fieldID;
-    }
+  FieldID GetFieldID() const { return fieldID; }
 
-    void SetFieldID(FieldID fieldIDVal)
-    {
-        fieldID = fieldIDVal;
-    }
+  void SetFieldID(FieldID fieldIDVal) { fieldID = fieldIDVal; }
 
-    void Dump(const IRMap *) const;
-    ScalarMeExpr *GetLHS() const
-    {
-        return chiList.find(mayDSSym->GetIndex())->second->GetLHS();
-    }
+  void Dump(const IRMap *) const;
+  ScalarMeExpr *GetLHS() const {
+    return chiList.find(mayDSSym->GetIndex())->second->GetLHS();
+  }
 
-    MeExpr *GetRHS() const
-    {
-        return rhs;
-    }
+  MeExpr *GetRHS() const { return rhs; }
 
-    void SetRHS(MeExpr *value)
-    {
-        rhs = value;
-    }
+  void SetRHS(MeExpr *value) { rhs = value; }
 
-    ScalarMeExpr *GetVarLHS() const
-    {
-        return chiList.find(mayDSSym->GetIndex())->second->GetLHS();
-    }
+  ScalarMeExpr *GetVarLHS() const {
+    return chiList.find(mayDSSym->GetIndex())->second->GetLHS();
+  }
 
-    ScalarMeExpr *GetVarLHS()
-    {
-        return chiList.find(mayDSSym->GetIndex())->second->GetLHS();
-    }
+  ScalarMeExpr *GetVarLHS() {
+    return chiList.find(mayDSSym->GetIndex())->second->GetLHS();
+  }
 
-    MeExpr *GetLHSRef(bool excludeLocalRefVar);
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  MeExpr *GetLHSRef(bool excludeLocalRefVar);
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 private:
-    MeExpr *rhs = nullptr;
-    OriginalSt *mayDSSym = nullptr;
-    FieldID fieldID = 0;
-    MapleMap<OStIdx, ChiMeNode *> chiList;
-    bool needDecref = false;  // to be determined by analyzerc phase
-    bool needIncref = false;  // to be determined by analyzerc phase
+  MeExpr *rhs = nullptr;
+  OriginalSt *mayDSSym = nullptr;
+  FieldID fieldID = 0;
+  MapleMap<OStIdx, ChiMeNode *> chiList;
+  bool needDecref = false; // to be determined by analyzerc phase
+  bool needIncref = false; // to be determined by analyzerc phase
 };
 
 class IassignMeStmt : public MeStmt {
 public:
-    IassignMeStmt(MapleAllocator *alloc, const StmtNode *stt)
-        : MeStmt(stt), chiList(std::less<OStIdx>(), alloc->Adapter())
-    {
-    }
+  IassignMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : MeStmt(stt), chiList(std::less<OStIdx>(), alloc->Adapter()) {}
 
-    IassignMeStmt(MapleAllocator *, const IassignMeStmt &iss)
-        : MeStmt(iss), tyIdx(iss.tyIdx), lhsVar(iss.lhsVar), rhs(iss.rhs), chiList(iss.chiList)
-    {
-    }
+  IassignMeStmt(MapleAllocator *, const IassignMeStmt &iss)
+      : MeStmt(iss), tyIdx(iss.tyIdx), lhsVar(iss.lhsVar), rhs(iss.rhs),
+        chiList(iss.chiList) {}
 
-    IassignMeStmt(MapleAllocator *, TyIdx tidx, IvarMeExpr *l, MeExpr *r, const MapleMap<OStIdx, ChiMeNode *> *clist)
-        : MeStmt(OP_iassign), tyIdx(tidx), lhsVar(l), rhs(r), chiList(*clist)
-    {
-        l->SetDefStmt(this);
-    }
+  IassignMeStmt(MapleAllocator *, TyIdx tidx, IvarMeExpr *l, MeExpr *r,
+                const MapleMap<OStIdx, ChiMeNode *> *clist)
+      : MeStmt(OP_iassign), tyIdx(tidx), lhsVar(l), rhs(r), chiList(*clist) {
+    l->SetDefStmt(this);
+  }
 
-    IassignMeStmt(MapleAllocator *alloc, TyIdx tidx, IvarMeExpr &l, MeExpr &r)
-        : MeStmt(OP_iassign), tyIdx(tidx), lhsVar(&l), rhs(&r), chiList(std::less<OStIdx>(), alloc->Adapter())
-    {
-        l.SetDefStmt(this);
-    }
+  IassignMeStmt(MapleAllocator *alloc, TyIdx tidx, IvarMeExpr &l, MeExpr &r)
+      : MeStmt(OP_iassign), tyIdx(tidx), lhsVar(&l), rhs(&r),
+        chiList(std::less<OStIdx>(), alloc->Adapter()) {
+    l.SetDefStmt(this);
+  }
 
-    ~IassignMeStmt() = default;
+  ~IassignMeStmt() = default;
 
-    TyIdx GetTyIdx() const
-    {
-        return tyIdx;
-    }
+  TyIdx GetTyIdx() const { return tyIdx; }
 
-    void SetTyIdx(TyIdx idx)
-    {
-        tyIdx = idx;
-    }
+  void SetTyIdx(TyIdx idx) { tyIdx = idx; }
 
-    size_t NumMeStmtOpnds() const
-    {
-        return kOperandNumBinary;
-    }
+  size_t NumMeStmtOpnds() const { return kOperandNumBinary; }
 
-    MeExpr *GetOpnd(size_t idx) const
-    {
-        return idx == 0 ? lhsVar->GetBase() : rhs;
-    }
+  MeExpr *GetOpnd(size_t idx) const {
+    return idx == 0 ? lhsVar->GetBase() : rhs;
+  }
 
-    void SetOpnd(size_t idx, MeExpr *val)
-    {
-        if (idx == 0) {
-            lhsVar->SetBase(val);
-        } else {
-            rhs = val;
-        }
+  void SetOpnd(size_t idx, MeExpr *val) {
+    if (idx == 0) {
+      lhsVar->SetBase(val);
+    } else {
+      rhs = val;
     }
+  }
 
-    MapleMap<OStIdx, ChiMeNode *> *GetChiList()
-    {
-        return &chiList;
-    }
-    const MapleMap<OStIdx, ChiMeNode *> *GetChiList() const
-    {
-        return &chiList;
-    }
+  MapleMap<OStIdx, ChiMeNode *> *GetChiList() { return &chiList; }
+  const MapleMap<OStIdx, ChiMeNode *> *GetChiList() const { return &chiList; }
 
-    void SetChiList(const MapleMap<OStIdx, ChiMeNode *> &value)
-    {
-        chiList = value;
-    }
+  void SetChiList(const MapleMap<OStIdx, ChiMeNode *> &value) {
+    chiList = value;
+  }
 
-    MeExpr *GetLHSRef(bool excludeLocalRefVar);
-    bool NeedDecref() const
-    {
-        return needDecref;
-    }
+  MeExpr *GetLHSRef(bool excludeLocalRefVar);
+  bool NeedDecref() const { return needDecref; }
 
-    void EnableNeedDecref()
-    {
-        needDecref = true;
-    }
+  void EnableNeedDecref() { needDecref = true; }
 
-    void DisableNeedDecref()
-    {
-        needDecref = false;
-    }
+  void DisableNeedDecref() { needDecref = false; }
 
-    bool NeedIncref() const
-    {
-        return needIncref;
-    }
+  bool NeedIncref() const { return needIncref; }
 
-    void SetNeedIncref(bool val = true)
-    {
-        needIncref = val;
-    }
+  void SetNeedIncref(bool val = true) { needIncref = val; }
 
-    void EnableNeedIncref()
-    {
-        needIncref = true;
-    }
+  void EnableNeedIncref() { needIncref = true; }
 
-    void DisableNeedIncref()
-    {
-        needIncref = false;
-    }
+  void DisableNeedIncref() { needIncref = false; }
 
-    void Dump(const IRMap *) const;
-    MeExpr *GetRHS() const
-    {
-        return rhs;
-    }
+  void Dump(const IRMap *) const;
+  MeExpr *GetRHS() const { return rhs; }
 
-    void SetRHS(MeExpr *val)
-    {
-        rhs = val;
-    }
+  void SetRHS(MeExpr *val) { rhs = val; }
 
-    IvarMeExpr *GetLHSVal() const
-    {
-        return lhsVar;
-    }
+  IvarMeExpr *GetLHSVal() const { return lhsVar; }
 
-    void SetLHSVal(IvarMeExpr *val)
-    {
-        lhsVar = val;
-        tyIdx = val->GetTyIdx();
-    }
+  void SetLHSVal(IvarMeExpr *val) {
+    lhsVar = val;
+    tyIdx = val->GetTyIdx();
+  }
 
-    bool GetOmitEmit() const
-    {
-        return omitEmit;
-    }
+  bool GetOmitEmit() const { return omitEmit; }
 
-    void SetOmitEmit(bool val)
-    {
-        omitEmit = val;
-    }
+  void SetOmitEmit(bool val) { omitEmit = val; }
 
-    bool GetEmitIassignoff() const
-    {
-        return emitIassignoff;
-    }
+  bool GetEmitIassignoff() const { return emitIassignoff; }
 
-    void SetEmitIassignoff(bool val)
-    {
-        emitIassignoff = val;
-    }
+  void SetEmitIassignoff(bool val) { emitIassignoff = val; }
 
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 private:
-    TyIdx tyIdx {0};
-    IvarMeExpr *lhsVar = nullptr;
-    MeExpr *rhs = nullptr;
-    MapleMap<OStIdx, ChiMeNode *> chiList;
-    bool needDecref = false;      // to be determined by analyzerc phase
-    bool needIncref = false;      // to be determined by analyzerc phase
-    bool emitIassignoff = false;  // Emit Iassignoff instead
-    bool omitEmit = false;        // Skip this stmt instead
+  TyIdx tyIdx{0};
+  IvarMeExpr *lhsVar = nullptr;
+  MeExpr *rhs = nullptr;
+  MapleMap<OStIdx, ChiMeNode *> chiList;
+  bool needDecref = false;     // to be determined by analyzerc phase
+  bool needIncref = false;     // to be determined by analyzerc phase
+  bool emitIassignoff = false; // Emit Iassignoff instead
+  bool omitEmit = false;       // Skip this stmt instead
 };
 
 class NaryMeStmt : public MeStmt {
 public:
-    NaryMeStmt(MapleAllocator *alloc, const StmtNode *stt) : MeStmt(stt), opnds(alloc->Adapter()) {}
+  NaryMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : MeStmt(stt), opnds(alloc->Adapter()) {}
 
-    NaryMeStmt(MapleAllocator *alloc, Opcode op) : MeStmt(op), opnds(alloc->Adapter()) {}
+  NaryMeStmt(MapleAllocator *alloc, Opcode op)
+      : MeStmt(op), opnds(alloc->Adapter()) {}
 
-    NaryMeStmt(MapleAllocator *alloc, const NaryMeStmt *nstmt) : MeStmt(nstmt->GetOp()), opnds(alloc->Adapter())
-    {
-        for (MeExpr *o : nstmt->opnds) {
-            opnds.push_back(o);
-        }
+  NaryMeStmt(MapleAllocator *alloc, const NaryMeStmt *nstmt)
+      : MeStmt(nstmt->GetOp()), opnds(alloc->Adapter()) {
+    for (MeExpr *o : nstmt->opnds) {
+      opnds.push_back(o);
     }
+  }
 
-    virtual ~NaryMeStmt() = default;
+  virtual ~NaryMeStmt() = default;
 
-    size_t NumMeStmtOpnds() const
-    {
-        return opnds.size();
-    }
+  size_t NumMeStmtOpnds() const { return opnds.size(); }
 
-    MeExpr *GetOpnd(size_t idx) const
-    {
-        DEBUG_ASSERT(idx < opnds.size(), "out of range in NaryMeStmt::GetOpnd");
-        return opnds.at(idx);
-    }
+  MeExpr *GetOpnd(size_t idx) const {
+    DEBUG_ASSERT(idx < opnds.size(), "out of range in NaryMeStmt::GetOpnd");
+    return opnds.at(idx);
+  }
 
-    void SetOpnd(size_t idx, MeExpr *val)
-    {
-        opnds[idx] = val;
-    }
+  void SetOpnd(size_t idx, MeExpr *val) { opnds[idx] = val; }
 
-    const MapleVector<MeExpr *> &GetOpnds() const
-    {
-        return opnds;
-    }
+  const MapleVector<MeExpr *> &GetOpnds() const { return opnds; }
 
-    void PushBackOpnd(MeExpr *val)
-    {
-        opnds.push_back(val);
-    }
+  void PushBackOpnd(MeExpr *val) { opnds.push_back(val); }
 
-    void PopBackOpnd()
-    {
-        opnds.pop_back();
-    }
+  void PopBackOpnd() { opnds.pop_back(); }
 
-    void SetOpnds(const MapleVector<MeExpr *> &opndsVal)
-    {
-        opnds = opndsVal;
-    }
+  void SetOpnds(const MapleVector<MeExpr *> &opndsVal) { opnds = opndsVal; }
 
-    void EraseOpnds(const MapleVector<MeExpr *>::const_iterator begin, const MapleVector<MeExpr *>::const_iterator end)
-    {
-        (void)opnds.erase(begin, end);
-    }
+  void EraseOpnds(const MapleVector<MeExpr *>::const_iterator begin,
+                  const MapleVector<MeExpr *>::const_iterator end) {
+    (void)opnds.erase(begin, end);
+  }
 
-    void EraseOpnds(const MapleVector<MeExpr *>::const_iterator it)
-    {
-        (void)opnds.erase(it);
-    }
+  void EraseOpnds(const MapleVector<MeExpr *>::const_iterator it) {
+    (void)opnds.erase(it);
+  }
 
-    void InsertOpnds(const MapleVector<MeExpr *>::const_iterator begin, MeExpr *expr)
-    {
-        (void)opnds.insert(begin, expr);
-    }
+  void InsertOpnds(const MapleVector<MeExpr *>::const_iterator begin,
+                   MeExpr *expr) {
+    (void)opnds.insert(begin, expr);
+  }
 
-    void DumpOpnds(const IRMap *) const;
-    void Dump(const IRMap *) const;
-    virtual MapleMap<OStIdx, ScalarMeExpr *> *GetMuList()
-    {
-        return nullptr;
-    }
+  void DumpOpnds(const IRMap *) const;
+  void Dump(const IRMap *) const;
+  virtual MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() { return nullptr; }
 
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 private:
-    MapleVector<MeExpr *> opnds;
+  MapleVector<MeExpr *> opnds;
 };
 
 class MuChiMePart {
 public:
-    explicit MuChiMePart(MapleAllocator *alloc)
-        : muList(std::less<OStIdx>(), alloc->Adapter()), chiList(std::less<OStIdx>(), alloc->Adapter())
-    {
-    }
+  explicit MuChiMePart(MapleAllocator *alloc)
+      : muList(std::less<OStIdx>(), alloc->Adapter()),
+        chiList(std::less<OStIdx>(), alloc->Adapter()) {}
 
-    virtual MapleMap<OStIdx, ChiMeNode *> *GetChiList()
-    {
-        return &chiList;
-    }
+  virtual MapleMap<OStIdx, ChiMeNode *> *GetChiList() { return &chiList; }
 
-    void SetChiList(const MapleMap<OStIdx, ChiMeNode *> &value)
-    {
-        chiList = value;
-    }
+  void SetChiList(const MapleMap<OStIdx, ChiMeNode *> &value) {
+    chiList = value;
+  }
 
-    virtual ~MuChiMePart() = default;
+  virtual ~MuChiMePart() = default;
 
 protected:
-    MapleMap<OStIdx, ScalarMeExpr *> muList;
-    MapleMap<OStIdx, ChiMeNode *> chiList;
+  MapleMap<OStIdx, ScalarMeExpr *> muList;
+  MapleMap<OStIdx, ChiMeNode *> chiList;
 };
 
 class AssignedPart {
 public:
-    explicit AssignedPart(MapleAllocator *alloc) : mustDefList(alloc->Adapter()) {}
+  explicit AssignedPart(MapleAllocator *alloc)
+      : mustDefList(alloc->Adapter()) {}
 
-    AssignedPart(MapleAllocator *alloc, MeStmt *defStmt, const MapleVector<MustDefMeNode> &mustDefList)
-        : mustDefList(alloc->Adapter())
-    {
-        for (auto &mustDef : mustDefList) {
-            auto newMustDefNode = alloc->GetMemPool()->New<MustDefMeNode>(mustDef);
-            newMustDefNode->SetBase(defStmt);
-            this->mustDefList.push_back(*newMustDefNode);
-        }
+  AssignedPart(MapleAllocator *alloc, MeStmt *defStmt,
+               const MapleVector<MustDefMeNode> &mustDefList)
+      : mustDefList(alloc->Adapter()) {
+    for (auto &mustDef : mustDefList) {
+      auto newMustDefNode = alloc->GetMemPool()->New<MustDefMeNode>(mustDef);
+      newMustDefNode->SetBase(defStmt);
+      this->mustDefList.push_back(*newMustDefNode);
     }
+  }
 
-    virtual ~AssignedPart() = default;
+  virtual ~AssignedPart() = default;
 
-    void DumpAssignedPart(const IRMap *irMap) const;
-    VarMeExpr *GetAssignedPartLHSRef(bool excludeLocalRefVar);
+  void DumpAssignedPart(const IRMap *irMap) const;
+  VarMeExpr *GetAssignedPartLHSRef(bool excludeLocalRefVar);
 
 protected:
-    MapleVector<MustDefMeNode> mustDefList;
-    bool needDecref = false;  // to be determined by analyzerc phase
-    bool needIncref = false;  // to be determined by analyzerc phase
+  MapleVector<MustDefMeNode> mustDefList;
+  bool needDecref = false; // to be determined by analyzerc phase
+  bool needIncref = false; // to be determined by analyzerc phase
 };
 
 class CallMeStmt : public NaryMeStmt, public MuChiMePart, public AssignedPart {
 public:
-    CallMeStmt(MapleAllocator *alloc, const StmtNode *stt)
-        : NaryMeStmt(alloc, stt),
-          MuChiMePart(alloc),
-          AssignedPart(alloc),
-          puIdx(static_cast<const CallNode *>(stt)->GetPUIdx()),
-          stmtID(stt->GetStmtID()),
-          tyIdx(static_cast<const CallNode *>(stt)->GetTyIdx())
-    {
+  CallMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : NaryMeStmt(alloc, stt), MuChiMePart(alloc), AssignedPart(alloc),
+        puIdx(static_cast<const CallNode *>(stt)->GetPUIdx()),
+        stmtID(stt->GetStmtID()),
+        tyIdx(static_cast<const CallNode *>(stt)->GetTyIdx()) {}
+
+  CallMeStmt(MapleAllocator *alloc, Opcode op)
+      : NaryMeStmt(alloc, op), MuChiMePart(alloc), AssignedPart(alloc) {}
+
+  CallMeStmt(MapleAllocator *alloc, Opcode op, PUIdx idx)
+      : NaryMeStmt(alloc, op), MuChiMePart(alloc), AssignedPart(alloc),
+        puIdx(idx) {}
+
+  CallMeStmt(MapleAllocator *alloc, const NaryMeStmt *cstmt, PUIdx idx)
+      : NaryMeStmt(alloc, cstmt), MuChiMePart(alloc), AssignedPart(alloc),
+        puIdx(idx) {}
+
+  CallMeStmt(MapleAllocator *alloc, const CallMeStmt *cstmt)
+      : NaryMeStmt(alloc, cstmt), MuChiMePart(alloc),
+        AssignedPart(alloc, this, cstmt->mustDefList),
+        puIdx(cstmt->GetPUIdx()) {}
+
+  virtual ~CallMeStmt() = default;
+
+  PUIdx GetPUIdx() const { return puIdx; }
+
+  void SetPUIdx(PUIdx idx) { puIdx = idx; }
+
+  TyIdx GetTyIdx() const { return tyIdx; }
+
+  uint32 GetStmtID() const { return stmtID; }
+
+  void Dump(const IRMap *) const;
+  MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() { return &muList; }
+
+  MapleMap<OStIdx, ChiMeNode *> *GetChiList() { return &chiList; }
+
+  MapleVector<MustDefMeNode> *GetMustDefList() { return &mustDefList; }
+
+  const MapleVector<MustDefMeNode> &GetMustDefList() const {
+    return mustDefList;
+  }
+
+  MustDefMeNode &GetMustDefListItem(int i) { return mustDefList[i]; }
+
+  size_t MustDefListSize() const { return mustDefList.size(); }
+
+  const ScalarMeExpr *GetAssignedLHS() const {
+    return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
+  }
+
+  ScalarMeExpr *GetAssignedLHS() {
+    return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
+  }
+
+  MeExpr *GetLHSRef(bool excludeLocalRefVar) {
+    return GetAssignedPartLHSRef(excludeLocalRefVar);
+  }
+
+  ScalarMeExpr *GetVarLHS() {
+    if (mustDefList.empty() ||
+        mustDefList.front().GetLHS()->GetMeOp() != kMeOpVar) {
+      return nullptr;
     }
+    return static_cast<VarMeExpr *>(mustDefList.front().GetLHS());
+  }
 
-    CallMeStmt(MapleAllocator *alloc, Opcode op) : NaryMeStmt(alloc, op), MuChiMePart(alloc), AssignedPart(alloc) {}
+  bool NeedDecref() const { return needDecref; }
 
-    CallMeStmt(MapleAllocator *alloc, Opcode op, PUIdx idx)
-        : NaryMeStmt(alloc, op), MuChiMePart(alloc), AssignedPart(alloc), puIdx(idx)
-    {
-    }
+  void EnableNeedDecref() { needDecref = true; }
 
-    CallMeStmt(MapleAllocator *alloc, const NaryMeStmt *cstmt, PUIdx idx)
-        : NaryMeStmt(alloc, cstmt), MuChiMePart(alloc), AssignedPart(alloc), puIdx(idx)
-    {
-    }
+  void DisableNeedDecref() { needDecref = false; }
 
-    CallMeStmt(MapleAllocator *alloc, const CallMeStmt *cstmt)
-        : NaryMeStmt(alloc, cstmt),
-          MuChiMePart(alloc),
-          AssignedPart(alloc, this, cstmt->mustDefList),
-          puIdx(cstmt->GetPUIdx())
-    {
-    }
+  bool NeedIncref() const { return needIncref; }
 
-    virtual ~CallMeStmt() = default;
+  void EnableNeedIncref() { needIncref = true; }
 
-    PUIdx GetPUIdx() const
-    {
-        return puIdx;
-    }
+  void DisableNeedIncref() { needIncref = false; }
 
-    void SetPUIdx(PUIdx idx)
-    {
-        puIdx = idx;
-    }
+  MIRType *GetReturnType() const {
+    MIRFunction *callee =
+        GlobalTables::GetFunctionTable().GetFunctionFromPuidx(puIdx);
+    return callee->GetReturnType();
+  }
 
-    TyIdx GetTyIdx() const
-    {
-        return tyIdx;
-    }
+  const MIRFunction &GetTargetFunction() const;
+  MIRFunction &GetTargetFunction();
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
-    uint32 GetStmtID() const
-    {
-        return stmtID;
-    }
-
-    void Dump(const IRMap *) const;
-    MapleMap<OStIdx, ScalarMeExpr *> *GetMuList()
-    {
-        return &muList;
-    }
-
-    MapleMap<OStIdx, ChiMeNode *> *GetChiList()
-    {
-        return &chiList;
-    }
-
-    MapleVector<MustDefMeNode> *GetMustDefList()
-    {
-        return &mustDefList;
-    }
-
-    const MapleVector<MustDefMeNode> &GetMustDefList() const
-    {
-        return mustDefList;
-    }
-
-    MustDefMeNode &GetMustDefListItem(int i)
-    {
-        return mustDefList[i];
-    }
-
-    size_t MustDefListSize() const
-    {
-        return mustDefList.size();
-    }
-
-    const ScalarMeExpr *GetAssignedLHS() const
-    {
-        return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
-    }
-
-    ScalarMeExpr *GetAssignedLHS()
-    {
-        return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
-    }
-
-    MeExpr *GetLHSRef(bool excludeLocalRefVar)
-    {
-        return GetAssignedPartLHSRef(excludeLocalRefVar);
-    }
-
-    ScalarMeExpr *GetVarLHS()
-    {
-        if (mustDefList.empty() || mustDefList.front().GetLHS()->GetMeOp() != kMeOpVar) {
-            return nullptr;
-        }
-        return static_cast<VarMeExpr *>(mustDefList.front().GetLHS());
-    }
-
-    bool NeedDecref() const
-    {
-        return needDecref;
-    }
-
-    void EnableNeedDecref()
-    {
-        needDecref = true;
-    }
-
-    void DisableNeedDecref()
-    {
-        needDecref = false;
-    }
-
-    bool NeedIncref() const
-    {
-        return needIncref;
-    }
-
-    void EnableNeedIncref()
-    {
-        needIncref = true;
-    }
-
-    void DisableNeedIncref()
-    {
-        needIncref = false;
-    }
-
-    MIRType *GetReturnType() const
-    {
-        MIRFunction *callee = GlobalTables::GetFunctionTable().GetFunctionFromPuidx(puIdx);
-        return callee->GetReturnType();
-    }
-
-    const MIRFunction &GetTargetFunction() const;
-    MIRFunction &GetTargetFunction();
-    StmtNode &EmitStmt(SSATab &ssaTab);
-
-    void SetCallReturn(ScalarMeExpr &);
+  void SetCallReturn(ScalarMeExpr &);
 
 private:
-    PUIdx puIdx = 0;
-    // Used in trim call graph
-    uint32 stmtID = 0;
-    TyIdx tyIdx;
+  PUIdx puIdx = 0;
+  // Used in trim call graph
+  uint32 stmtID = 0;
+  TyIdx tyIdx;
 };
 
 class IcallMeStmt : public NaryMeStmt, public MuChiMePart, public AssignedPart {
 public:
-    IcallMeStmt(MapleAllocator *alloc, const StmtNode *stt)
-        : NaryMeStmt(alloc, stt),
-          MuChiMePart(alloc),
-          AssignedPart(alloc),
-          retTyIdx(static_cast<const IcallNode *>(stt)->GetRetTyIdx()),
-          stmtID(stt->GetStmtID())
-    {
+  IcallMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : NaryMeStmt(alloc, stt), MuChiMePart(alloc), AssignedPart(alloc),
+        retTyIdx(static_cast<const IcallNode *>(stt)->GetRetTyIdx()),
+        stmtID(stt->GetStmtID()) {}
+
+  IcallMeStmt(MapleAllocator *alloc, Opcode op)
+      : NaryMeStmt(alloc, op), MuChiMePart(alloc), AssignedPart(alloc) {}
+
+  IcallMeStmt(MapleAllocator *alloc, const IcallMeStmt *cstmt)
+      : NaryMeStmt(alloc, cstmt), MuChiMePart(alloc),
+        AssignedPart(alloc, this, cstmt->mustDefList),
+        retTyIdx(cstmt->retTyIdx), stmtID(cstmt->stmtID) {}
+
+  IcallMeStmt(MapleAllocator *alloc, const NaryMeStmt *nary, TyIdx idx,
+              uint32 id)
+      : NaryMeStmt(alloc, nary), MuChiMePart(alloc), AssignedPart(alloc),
+        retTyIdx(idx), stmtID(id) {}
+
+  virtual ~IcallMeStmt() = default;
+
+  void Dump(const IRMap *) const;
+  MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() { return &muList; }
+
+  MapleMap<OStIdx, ChiMeNode *> *GetChiList() { return &chiList; }
+
+  MapleVector<MustDefMeNode> *GetMustDefList() { return &mustDefList; }
+
+  const MapleVector<MustDefMeNode> &GetMustDefList() const {
+    return mustDefList;
+  }
+
+  const ScalarMeExpr *GetAssignedLHS() const {
+    return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
+  }
+
+  ScalarMeExpr *GetAssignedLHS() {
+    return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
+  }
+
+  ScalarMeExpr *GetVarLHS() {
+    if (mustDefList.empty() ||
+        mustDefList.front().GetLHS()->GetMeOp() != kMeOpVar) {
+      return nullptr;
     }
+    return static_cast<VarMeExpr *>(mustDefList.front().GetLHS());
+  }
 
-    IcallMeStmt(MapleAllocator *alloc, Opcode op) : NaryMeStmt(alloc, op), MuChiMePart(alloc), AssignedPart(alloc) {}
+  MeExpr *GetLHSRef(bool excludeLocalRefVar) {
+    return GetAssignedPartLHSRef(excludeLocalRefVar);
+  }
 
-    IcallMeStmt(MapleAllocator *alloc, const IcallMeStmt *cstmt)
-        : NaryMeStmt(alloc, cstmt),
-          MuChiMePart(alloc),
-          AssignedPart(alloc, this, cstmt->mustDefList),
-          retTyIdx(cstmt->retTyIdx),
-          stmtID(cstmt->stmtID)
-    {
-    }
+  bool NeedDecref() const { return needDecref; }
 
-    IcallMeStmt(MapleAllocator *alloc, const NaryMeStmt *nary, TyIdx idx, uint32 id)
-        : NaryMeStmt(alloc, nary), MuChiMePart(alloc), AssignedPart(alloc), retTyIdx(idx), stmtID(id)
-    {
-    }
+  void EnableNeedDecref() { needDecref = true; }
 
-    virtual ~IcallMeStmt() = default;
+  void DisableNeedDecref() { needDecref = false; }
 
-    void Dump(const IRMap *) const;
-    MapleMap<OStIdx, ScalarMeExpr *> *GetMuList()
-    {
-        return &muList;
-    }
+  bool NeedIncref() const { return needIncref; }
 
-    MapleMap<OStIdx, ChiMeNode *> *GetChiList()
-    {
-        return &chiList;
-    }
+  void EnableNeedIncref() { needIncref = true; }
 
-    MapleVector<MustDefMeNode> *GetMustDefList()
-    {
-        return &mustDefList;
-    }
+  void DisableNeedIncref() { needIncref = false; }
 
-    const MapleVector<MustDefMeNode> &GetMustDefList() const
-    {
-        return mustDefList;
-    }
+  MIRType *GetReturnType() const {
+    return GlobalTables::GetTypeTable().GetTypeFromTyIdx(retTyIdx);
+  }
 
-    const ScalarMeExpr *GetAssignedLHS() const
-    {
-        return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
-    }
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
-    ScalarMeExpr *GetAssignedLHS()
-    {
-        return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
-    }
+  TyIdx GetRetTyIdx() const { return retTyIdx; }
 
-    ScalarMeExpr *GetVarLHS()
-    {
-        if (mustDefList.empty() || mustDefList.front().GetLHS()->GetMeOp() != kMeOpVar) {
-            return nullptr;
-        }
-        return static_cast<VarMeExpr *>(mustDefList.front().GetLHS());
-    }
+  void SetRetTyIdx(TyIdx idx) { retTyIdx = idx; }
 
-    MeExpr *GetLHSRef(bool excludeLocalRefVar)
-    {
-        return GetAssignedPartLHSRef(excludeLocalRefVar);
-    }
-
-    bool NeedDecref() const
-    {
-        return needDecref;
-    }
-
-    void EnableNeedDecref()
-    {
-        needDecref = true;
-    }
-
-    void DisableNeedDecref()
-    {
-        needDecref = false;
-    }
-
-    bool NeedIncref() const
-    {
-        return needIncref;
-    }
-
-    void EnableNeedIncref()
-    {
-        needIncref = true;
-    }
-
-    void DisableNeedIncref()
-    {
-        needIncref = false;
-    }
-
-    MIRType *GetReturnType() const
-    {
-        return GlobalTables::GetTypeTable().GetTypeFromTyIdx(retTyIdx);
-    }
-
-    StmtNode &EmitStmt(SSATab &ssaTab);
-
-    TyIdx GetRetTyIdx() const
-    {
-        return retTyIdx;
-    }
-
-    void SetRetTyIdx(TyIdx idx)
-    {
-        retTyIdx = idx;
-    }
-
-    uint32 GetStmtID() const
-    {
-        return stmtID;
-    }
+  uint32 GetStmtID() const { return stmtID; }
 
 private:
-    // return type for callee
-    TyIdx retTyIdx {0};
-    // Used in trim call graph
-    uint32 stmtID = 0;
+  // return type for callee
+  TyIdx retTyIdx{0};
+  // Used in trim call graph
+  uint32 stmtID = 0;
 };
 
-class IntrinsiccallMeStmt : public NaryMeStmt, public MuChiMePart, public AssignedPart {
+class IntrinsiccallMeStmt : public NaryMeStmt,
+                            public MuChiMePart,
+                            public AssignedPart {
 public:
-    IntrinsiccallMeStmt(MapleAllocator *alloc, const StmtNode *stt)
-        : NaryMeStmt(alloc, stt),
-          MuChiMePart(alloc),
-          AssignedPart(alloc),
-          intrinsic(static_cast<const IntrinsiccallNode *>(stt)->GetIntrinsic()),
-          tyIdx(static_cast<const IntrinsiccallNode *>(stt)->GetTyIdx()),
-          retPType(stt->GetPrimType())
-    {
+  IntrinsiccallMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : NaryMeStmt(alloc, stt), MuChiMePart(alloc), AssignedPart(alloc),
+        intrinsic(static_cast<const IntrinsiccallNode *>(stt)->GetIntrinsic()),
+        tyIdx(static_cast<const IntrinsiccallNode *>(stt)->GetTyIdx()),
+        retPType(stt->GetPrimType()) {}
+
+  IntrinsiccallMeStmt(MapleAllocator *alloc, Opcode op, MIRIntrinsicID id,
+                      TyIdx tyid = TyIdx())
+      : NaryMeStmt(alloc, op), MuChiMePart(alloc), AssignedPart(alloc),
+        intrinsic(id), tyIdx(tyid) {}
+
+  IntrinsiccallMeStmt(MapleAllocator *alloc, const IntrinsiccallMeStmt *intrn)
+      : NaryMeStmt(alloc, intrn), MuChiMePart(alloc),
+        AssignedPart(alloc, this, intrn->mustDefList),
+        intrinsic(intrn->GetIntrinsic()), tyIdx(intrn->tyIdx),
+        retPType(intrn->retPType) {}
+
+  IntrinsiccallMeStmt(MapleAllocator *alloc, const NaryMeStmt *nary,
+                      MIRIntrinsicID id, TyIdx idx, PrimType type)
+      : NaryMeStmt(alloc, nary), MuChiMePart(alloc), AssignedPart(alloc),
+        intrinsic(id), tyIdx(idx), retPType(type) {}
+
+  virtual ~IntrinsiccallMeStmt() = default;
+
+  void Dump(const IRMap *) const;
+  MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() { return &muList; }
+
+  MapleMap<OStIdx, ChiMeNode *> *GetChiList() { return &chiList; }
+
+  MIRType *GetReturnType() const {
+    if (!mustDefList.empty()) {
+      return GlobalTables::GetTypeTable().GetPrimType(
+          mustDefList.front().GetLHS()->GetPrimType());
     }
+    return GlobalTables::GetTypeTable().GetPrimType(retPType);
+  }
 
-    IntrinsiccallMeStmt(MapleAllocator *alloc, Opcode op, MIRIntrinsicID id, TyIdx tyid = TyIdx())
-        : NaryMeStmt(alloc, op), MuChiMePart(alloc), AssignedPart(alloc), intrinsic(id), tyIdx(tyid)
-    {
-    }
+  MapleVector<MustDefMeNode> *GetMustDefList() { return &mustDefList; }
 
-    IntrinsiccallMeStmt(MapleAllocator *alloc, const IntrinsiccallMeStmt *intrn)
-        : NaryMeStmt(alloc, intrn),
-          MuChiMePart(alloc),
-          AssignedPart(alloc, this, intrn->mustDefList),
-          intrinsic(intrn->GetIntrinsic()),
-          tyIdx(intrn->tyIdx),
-          retPType(intrn->retPType)
-    {
-    }
+  const MapleVector<MustDefMeNode> &GetMustDefList() const {
+    return mustDefList;
+  }
 
-    IntrinsiccallMeStmt(MapleAllocator *alloc, const NaryMeStmt *nary, MIRIntrinsicID id, TyIdx idx, PrimType type)
-        : NaryMeStmt(alloc, nary), MuChiMePart(alloc), AssignedPart(alloc), intrinsic(id), tyIdx(idx), retPType(type)
-    {
-    }
+  MustDefMeNode &GetMustDefListItem(int i) { return mustDefList[i]; }
 
-    virtual ~IntrinsiccallMeStmt() = default;
+  const ScalarMeExpr *GetAssignedLHS() const {
+    return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
+  }
 
-    void Dump(const IRMap *) const;
-    MapleMap<OStIdx, ScalarMeExpr *> *GetMuList()
-    {
-        return &muList;
-    }
+  ScalarMeExpr *GetAssignedLHS() {
+    return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
+  }
 
-    MapleMap<OStIdx, ChiMeNode *> *GetChiList()
-    {
-        return &chiList;
-    }
+  MeExpr *GetLHSRef(bool excludeLocalRefVar) {
+    return GetAssignedPartLHSRef(excludeLocalRefVar);
+  }
 
-    MIRType *GetReturnType() const
-    {
-        if (!mustDefList.empty()) {
-            return GlobalTables::GetTypeTable().GetPrimType(mustDefList.front().GetLHS()->GetPrimType());
-        }
-        return GlobalTables::GetTypeTable().GetPrimType(retPType);
-    }
+  bool NeedDecref() const { return needDecref; }
 
-    MapleVector<MustDefMeNode> *GetMustDefList()
-    {
-        return &mustDefList;
-    }
+  void EnableNeedDecref() { needDecref = true; }
 
-    const MapleVector<MustDefMeNode> &GetMustDefList() const
-    {
-        return mustDefList;
-    }
+  void DisableNeedDecref() { needDecref = false; }
 
-    MustDefMeNode &GetMustDefListItem(int i)
-    {
-        return mustDefList[i];
-    }
+  bool NeedIncref() const { return needIncref; }
 
-    const ScalarMeExpr *GetAssignedLHS() const
-    {
-        return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
-    }
+  void EnableNeedIncref() { needIncref = true; }
 
-    ScalarMeExpr *GetAssignedLHS()
-    {
-        return mustDefList.empty() ? nullptr : mustDefList.front().GetLHS();
-    }
+  void DisableNeedIncref() { needIncref = false; }
 
-    MeExpr *GetLHSRef(bool excludeLocalRefVar)
-    {
-        return GetAssignedPartLHSRef(excludeLocalRefVar);
-    }
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
-    bool NeedDecref() const
-    {
-        return needDecref;
-    }
+  MIRIntrinsicID GetIntrinsic() const { return intrinsic; }
 
-    void EnableNeedDecref()
-    {
-        needDecref = true;
-    }
+  void SetIntrinsic(MIRIntrinsicID id) { intrinsic = id; }
 
-    void DisableNeedDecref()
-    {
-        needDecref = false;
-    }
+  TyIdx GetTyIdx() const { return tyIdx; }
 
-    bool NeedIncref() const
-    {
-        return needIncref;
-    }
-
-    void EnableNeedIncref()
-    {
-        needIncref = true;
-    }
-
-    void DisableNeedIncref()
-    {
-        needIncref = false;
-    }
-
-    StmtNode &EmitStmt(SSATab &ssaTab);
-
-    MIRIntrinsicID GetIntrinsic() const
-    {
-        return intrinsic;
-    }
-
-    void SetIntrinsic(MIRIntrinsicID id)
-    {
-        intrinsic = id;
-    }
-
-    TyIdx GetTyIdx() const
-    {
-        return tyIdx;
-    }
-
-    PrimType GetReturnPrimType() const
-    {
-        return retPType;
-    }
+  PrimType GetReturnPrimType() const { return retPType; }
 
 private:
-    MIRIntrinsicID intrinsic;
-    TyIdx tyIdx;
-    // Used to store return value type
-    PrimType retPType = kPtyInvalid;
+  MIRIntrinsicID intrinsic;
+  TyIdx tyIdx;
+  // Used to store return value type
+  PrimType retPType = kPtyInvalid;
 };
 
 class AsmMeStmt : public NaryMeStmt, public MuChiMePart, public AssignedPart {
 public:
-    AsmMeStmt(MapleAllocator *alloc, const StmtNode *stt)
-        : NaryMeStmt(alloc, stt),
-          MuChiMePart(alloc),
-          AssignedPart(alloc),
-          asmString(alloc->GetMemPool()),
-          inputConstraints(alloc->Adapter()),
-          outputConstraints(alloc->Adapter()),
-          clobberList(alloc->Adapter()),
-          gotoLabels(alloc->Adapter()),
-          qualifiers(static_cast<const AsmNode *>(stt)->qualifiers)
-    {
-        asmString = static_cast<const AsmNode *>(stt)->asmString;
-        inputConstraints = static_cast<const AsmNode *>(stt)->inputConstraints;
-        outputConstraints = static_cast<const AsmNode *>(stt)->outputConstraints;
-        clobberList = static_cast<const AsmNode *>(stt)->clobberList;
-        gotoLabels = static_cast<const AsmNode *>(stt)->gotoLabels;
-    }
+  AsmMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : NaryMeStmt(alloc, stt), MuChiMePart(alloc), AssignedPart(alloc),
+        asmString(alloc->GetMemPool()), inputConstraints(alloc->Adapter()),
+        outputConstraints(alloc->Adapter()), clobberList(alloc->Adapter()),
+        gotoLabels(alloc->Adapter()),
+        qualifiers(static_cast<const AsmNode *>(stt)->qualifiers) {
+    asmString = static_cast<const AsmNode *>(stt)->asmString;
+    inputConstraints = static_cast<const AsmNode *>(stt)->inputConstraints;
+    outputConstraints = static_cast<const AsmNode *>(stt)->outputConstraints;
+    clobberList = static_cast<const AsmNode *>(stt)->clobberList;
+    gotoLabels = static_cast<const AsmNode *>(stt)->gotoLabels;
+  }
 
-    AsmMeStmt(MapleAllocator *alloc, const AsmMeStmt *stt)
-        : NaryMeStmt(alloc, stt),
-          MuChiMePart(alloc),
-          AssignedPart(alloc),
-          asmString(alloc->GetMemPool()),
-          inputConstraints(alloc->Adapter()),
-          outputConstraints(alloc->Adapter()),
-          clobberList(alloc->Adapter()),
-          gotoLabels(alloc->Adapter()),
-          qualifiers(stt->qualifiers)
-    {
-        asmString = stt->asmString;
-        inputConstraints = stt->inputConstraints;
-        outputConstraints = stt->outputConstraints;
-        clobberList = stt->clobberList;
-        gotoLabels = stt->gotoLabels;
-    }
+  AsmMeStmt(MapleAllocator *alloc, const AsmMeStmt *stt)
+      : NaryMeStmt(alloc, stt), MuChiMePart(alloc), AssignedPart(alloc),
+        asmString(alloc->GetMemPool()), inputConstraints(alloc->Adapter()),
+        outputConstraints(alloc->Adapter()), clobberList(alloc->Adapter()),
+        gotoLabels(alloc->Adapter()), qualifiers(stt->qualifiers) {
+    asmString = stt->asmString;
+    inputConstraints = stt->inputConstraints;
+    outputConstraints = stt->outputConstraints;
+    clobberList = stt->clobberList;
+    gotoLabels = stt->gotoLabels;
+  }
 
-    virtual ~AsmMeStmt() = default;
-    void Dump(const IRMap *) const;
-    MapleMap<OStIdx, ScalarMeExpr *> *GetMuList()
-    {
-        return &muList;
-    }
-    MapleMap<OStIdx, ChiMeNode *> *GetChiList()
-    {
-        return &chiList;
-    }
-    MapleVector<MustDefMeNode> *GetMustDefList()
-    {
-        return &mustDefList;
-    }
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  virtual ~AsmMeStmt() = default;
+  void Dump(const IRMap *) const;
+  MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() { return &muList; }
+  MapleMap<OStIdx, ChiMeNode *> *GetChiList() { return &chiList; }
+  MapleVector<MustDefMeNode> *GetMustDefList() { return &mustDefList; }
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
-    MapleString asmString;
-    MapleVector<UStrIdx> inputConstraints;   // length is numOpnds
-    MapleVector<UStrIdx> outputConstraints;  // length is returnValues.size()
-    MapleVector<UStrIdx> clobberList;
-    MapleVector<LabelIdx> gotoLabels;
-    uint32 qualifiers;
+  MapleString asmString;
+  MapleVector<UStrIdx> inputConstraints;  // length is numOpnds
+  MapleVector<UStrIdx> outputConstraints; // length is returnValues.size()
+  MapleVector<UStrIdx> clobberList;
+  MapleVector<LabelIdx> gotoLabels;
+  uint32 qualifiers;
 };
 
 class RetMeStmt : public NaryMeStmt {
 public:
-    RetMeStmt(MapleAllocator *alloc, const StmtNode *stt)
-        : NaryMeStmt(alloc, stt), muList(std::less<OStIdx>(), alloc->Adapter())
-    {
-    }
+  RetMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : NaryMeStmt(alloc, stt), muList(std::less<OStIdx>(), alloc->Adapter()) {}
 
-    ~RetMeStmt() = default;
+  ~RetMeStmt() = default;
 
-    void Dump(const IRMap *) const;
-    MapleMap<OStIdx, ScalarMeExpr *> *GetMuList()
-    {
-        return &muList;
-    }
+  void Dump(const IRMap *) const;
+  MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() { return &muList; }
 
 private:
-    MapleMap<OStIdx, ScalarMeExpr *> muList;
+  MapleMap<OStIdx, ScalarMeExpr *> muList;
 };
 
 // eval, free, decref, incref, decrefreset, assertnonnull, igoto
 class UnaryMeStmt : public MeStmt {
 public:
-    explicit UnaryMeStmt(const StmtNode *stt) : MeStmt(stt) {}
+  explicit UnaryMeStmt(const StmtNode *stt) : MeStmt(stt) {}
 
-    explicit UnaryMeStmt(Opcode o) : MeStmt(o) {}
+  explicit UnaryMeStmt(Opcode o) : MeStmt(o) {}
 
-    explicit UnaryMeStmt(const UnaryMeStmt *umestmt) : MeStmt(umestmt->GetOp()), opnd(umestmt->opnd) {}
+  explicit UnaryMeStmt(const UnaryMeStmt *umestmt)
+      : MeStmt(umestmt->GetOp()), opnd(umestmt->opnd) {}
 
-    virtual ~UnaryMeStmt() = default;
+  virtual ~UnaryMeStmt() = default;
 
-    size_t NumMeStmtOpnds() const
-    {
-        return kOperandNumUnary;
-    }
+  size_t NumMeStmtOpnds() const { return kOperandNumUnary; }
 
-    MeExpr *GetOpnd(size_t) const
-    {
-        return opnd;
-    }
+  MeExpr *GetOpnd(size_t) const { return opnd; }
 
-    void SetOpnd(size_t, MeExpr *val)
-    {
-        opnd = val;
-    }
+  void SetOpnd(size_t, MeExpr *val) { opnd = val; }
 
-    MeExpr *GetOpnd() const
-    {
-        return opnd;
-    }
+  MeExpr *GetOpnd() const { return opnd; }
 
-    void SetMeStmtOpndValue(MeExpr *val)
-    {
-        opnd = val;
-    }
+  void SetMeStmtOpndValue(MeExpr *val) { opnd = val; }
 
-    void Dump(const IRMap *) const;
+  void Dump(const IRMap *) const;
 
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 private:
-    MeExpr *opnd = nullptr;
+  MeExpr *opnd = nullptr;
 };
 
 class SafetyCallCheckMeStmt {
 public:
-    SafetyCallCheckMeStmt(GStrIdx funcNameIdx, size_t paramIndex, GStrIdx stmtFuncNameIdx)
-        : funcNameIdx(funcNameIdx), paramIndex(paramIndex), stmtFuncNameIdx(stmtFuncNameIdx)
-    {
-    }
-    explicit SafetyCallCheckMeStmt(const SafetyCallCheckMeStmt &stmt)
-        : funcNameIdx(stmt.GetFuncNameIdx()),
-          paramIndex(stmt.GetParamIndex()),
-          stmtFuncNameIdx(stmt.GetStmtFuncNameIdx())
-    {
-    }
+  SafetyCallCheckMeStmt(GStrIdx funcNameIdx, size_t paramIndex,
+                        GStrIdx stmtFuncNameIdx)
+      : funcNameIdx(funcNameIdx), paramIndex(paramIndex),
+        stmtFuncNameIdx(stmtFuncNameIdx) {}
+  explicit SafetyCallCheckMeStmt(const SafetyCallCheckMeStmt &stmt)
+      : funcNameIdx(stmt.GetFuncNameIdx()), paramIndex(stmt.GetParamIndex()),
+        stmtFuncNameIdx(stmt.GetStmtFuncNameIdx()) {}
 
-    virtual ~SafetyCallCheckMeStmt() = default;
+  virtual ~SafetyCallCheckMeStmt() = default;
 
-    const std::string &GetFuncName() const
-    {
-        return GlobalTables::GetStrTable().GetStringFromStrIdx(funcNameIdx);
-    }
+  const std::string &GetFuncName() const {
+    return GlobalTables::GetStrTable().GetStringFromStrIdx(funcNameIdx);
+  }
 
-    const std::string &GetStmtFuncName() const
-    {
-        return GlobalTables::GetStrTable().GetStringFromStrIdx(stmtFuncNameIdx);
-    }
+  const std::string &GetStmtFuncName() const {
+    return GlobalTables::GetStrTable().GetStringFromStrIdx(stmtFuncNameIdx);
+  }
 
-    GStrIdx GetFuncNameIdx() const
-    {
-        return funcNameIdx;
-    }
+  GStrIdx GetFuncNameIdx() const { return funcNameIdx; }
 
-    size_t GetParamIndex() const
-    {
-        return paramIndex;
-    }
+  size_t GetParamIndex() const { return paramIndex; }
 
-    GStrIdx GetStmtFuncNameIdx() const
-    {
-        return stmtFuncNameIdx;
-    }
+  GStrIdx GetStmtFuncNameIdx() const { return stmtFuncNameIdx; }
 
 private:
-    GStrIdx funcNameIdx;
-    size_t paramIndex;
-    GStrIdx stmtFuncNameIdx;
+  GStrIdx funcNameIdx;
+  size_t paramIndex;
+  GStrIdx stmtFuncNameIdx;
 };
 
 class SafetyCheckMeStmt {
 public:
-    explicit SafetyCheckMeStmt(GStrIdx funcNameIdx) : funcNameIdx(funcNameIdx) {}
-    explicit SafetyCheckMeStmt(const SafetyCheckMeStmt &stmt) : funcNameIdx(stmt.GetFuncNameIdx()) {}
-    SafetyCheckMeStmt() {}
+  explicit SafetyCheckMeStmt(GStrIdx funcNameIdx) : funcNameIdx(funcNameIdx) {}
+  explicit SafetyCheckMeStmt(const SafetyCheckMeStmt &stmt)
+      : funcNameIdx(stmt.GetFuncNameIdx()) {}
+  SafetyCheckMeStmt() {}
 
-    virtual ~SafetyCheckMeStmt() = default;
+  virtual ~SafetyCheckMeStmt() = default;
 
-    const std::string &GetFuncName() const
-    {
-        return GlobalTables::GetStrTable().GetStringFromStrIdx(funcNameIdx);
-    }
+  const std::string &GetFuncName() const {
+    return GlobalTables::GetStrTable().GetStringFromStrIdx(funcNameIdx);
+  }
 
-    GStrIdx GetFuncNameIdx() const
-    {
-        return funcNameIdx;
-    }
+  GStrIdx GetFuncNameIdx() const { return funcNameIdx; }
 
 private:
-    GStrIdx funcNameIdx;
+  GStrIdx funcNameIdx;
 };
 
 class AssertNonnullMeStmt : public UnaryMeStmt, public SafetyCheckMeStmt {
 public:
-    explicit AssertNonnullMeStmt(const AssertNonnullStmtNode *stt)
-        : UnaryMeStmt(stt), SafetyCheckMeStmt(stt->GetFuncNameIdx())
-    {
-    }
-    explicit AssertNonnullMeStmt(const UnaryStmtNode *stt) : UnaryMeStmt(stt), SafetyCheckMeStmt() {}
-    explicit AssertNonnullMeStmt(const AssertNonnullMeStmt &stt)
-        : UnaryMeStmt(&stt), SafetyCheckMeStmt(static_cast<const SafetyCheckMeStmt &>(stt))
-    {
-    }
-    ~AssertNonnullMeStmt() = default;
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  explicit AssertNonnullMeStmt(const AssertNonnullStmtNode *stt)
+      : UnaryMeStmt(stt), SafetyCheckMeStmt(stt->GetFuncNameIdx()) {}
+  explicit AssertNonnullMeStmt(const UnaryStmtNode *stt)
+      : UnaryMeStmt(stt), SafetyCheckMeStmt() {}
+  explicit AssertNonnullMeStmt(const AssertNonnullMeStmt &stt)
+      : UnaryMeStmt(&stt),
+        SafetyCheckMeStmt(static_cast<const SafetyCheckMeStmt &>(stt)) {}
+  ~AssertNonnullMeStmt() = default;
+  StmtNode &EmitStmt(SSATab &ssaTab);
 };
 
-class CallAssertNonnullMeStmt : public UnaryMeStmt, public SafetyCallCheckMeStmt {
+class CallAssertNonnullMeStmt : public UnaryMeStmt,
+                                public SafetyCallCheckMeStmt {
 public:
-    explicit CallAssertNonnullMeStmt(const CallAssertNonnullStmtNode *stt)
-        : UnaryMeStmt(stt),
-          SafetyCallCheckMeStmt(stt->GetFuncNameIdx(), stt->GetParamIndex(), stt->GetStmtFuncNameIdx())
-    {
-    }
-    CallAssertNonnullMeStmt(Opcode o, GStrIdx funcNameIdx, size_t paramIndex, GStrIdx stmtFuncNameIdx)
-        : UnaryMeStmt(o), SafetyCallCheckMeStmt(funcNameIdx, paramIndex, stmtFuncNameIdx)
-    {
-    }
-    explicit CallAssertNonnullMeStmt(const CallAssertNonnullMeStmt &stt)
-        : UnaryMeStmt(stt), SafetyCallCheckMeStmt(static_cast<const SafetyCallCheckMeStmt &>(stt))
-    {
-    }
-    explicit CallAssertNonnullMeStmt(const CallAssertNonnullMeStmt *stt)
-        : UnaryMeStmt(*stt), SafetyCallCheckMeStmt(static_cast<const SafetyCallCheckMeStmt &>(*stt))
-    {
-    }
-    ~CallAssertNonnullMeStmt() = default;
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  explicit CallAssertNonnullMeStmt(const CallAssertNonnullStmtNode *stt)
+      : UnaryMeStmt(stt),
+        SafetyCallCheckMeStmt(stt->GetFuncNameIdx(), stt->GetParamIndex(),
+                              stt->GetStmtFuncNameIdx()) {}
+  CallAssertNonnullMeStmt(Opcode o, GStrIdx funcNameIdx, size_t paramIndex,
+                          GStrIdx stmtFuncNameIdx)
+      : UnaryMeStmt(o),
+        SafetyCallCheckMeStmt(funcNameIdx, paramIndex, stmtFuncNameIdx) {}
+  explicit CallAssertNonnullMeStmt(const CallAssertNonnullMeStmt &stt)
+      : UnaryMeStmt(stt),
+        SafetyCallCheckMeStmt(static_cast<const SafetyCallCheckMeStmt &>(stt)) {
+  }
+  explicit CallAssertNonnullMeStmt(const CallAssertNonnullMeStmt *stt)
+      : UnaryMeStmt(*stt),
+        SafetyCallCheckMeStmt(
+            static_cast<const SafetyCallCheckMeStmt &>(*stt)) {}
+  ~CallAssertNonnullMeStmt() = default;
+  StmtNode &EmitStmt(SSATab &ssaTab);
 };
 
 class AssertBoundaryMeStmt : public NaryMeStmt, public SafetyCheckMeStmt {
 public:
-    AssertBoundaryMeStmt(MapleAllocator *alloc, const AssertBoundaryStmtNode *stt)
-        : NaryMeStmt(alloc, stt), SafetyCheckMeStmt(stt->GetFuncNameIdx())
-    {
-    }
-    AssertBoundaryMeStmt(MapleAllocator *alloc, const AssertBoundaryMeStmt &stt)
-        : NaryMeStmt(alloc, static_cast<const NaryMeStmt *>(&stt)),
-          SafetyCheckMeStmt(static_cast<const SafetyCheckMeStmt &>(stt))
-    {
-    }
-    ~AssertBoundaryMeStmt() = default;
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  AssertBoundaryMeStmt(MapleAllocator *alloc, const AssertBoundaryStmtNode *stt)
+      : NaryMeStmt(alloc, stt), SafetyCheckMeStmt(stt->GetFuncNameIdx()) {}
+  AssertBoundaryMeStmt(MapleAllocator *alloc, const AssertBoundaryMeStmt &stt)
+      : NaryMeStmt(alloc, static_cast<const NaryMeStmt *>(&stt)),
+        SafetyCheckMeStmt(static_cast<const SafetyCheckMeStmt &>(stt)) {}
+  ~AssertBoundaryMeStmt() = default;
+  StmtNode &EmitStmt(SSATab &ssaTab);
 };
 
-class CallAssertBoundaryMeStmt : public NaryMeStmt, public SafetyCallCheckMeStmt {
+class CallAssertBoundaryMeStmt : public NaryMeStmt,
+                                 public SafetyCallCheckMeStmt {
 public:
-    CallAssertBoundaryMeStmt(MapleAllocator *alloc, const CallAssertBoundaryStmtNode *stt)
-        : NaryMeStmt(alloc, stt),
-          SafetyCallCheckMeStmt(stt->GetFuncNameIdx(), stt->GetParamIndex(), stt->GetStmtFuncNameIdx())
-    {
-    }
-    CallAssertBoundaryMeStmt(MapleAllocator *alloc, const CallAssertBoundaryMeStmt &stt)
-        : NaryMeStmt(alloc, static_cast<const NaryMeStmt *>(&stt)),
-          SafetyCallCheckMeStmt(static_cast<const SafetyCallCheckMeStmt &>(stt))
-    {
-    }
-    ~CallAssertBoundaryMeStmt() = default;
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  CallAssertBoundaryMeStmt(MapleAllocator *alloc,
+                           const CallAssertBoundaryStmtNode *stt)
+      : NaryMeStmt(alloc, stt),
+        SafetyCallCheckMeStmt(stt->GetFuncNameIdx(), stt->GetParamIndex(),
+                              stt->GetStmtFuncNameIdx()) {}
+  CallAssertBoundaryMeStmt(MapleAllocator *alloc,
+                           const CallAssertBoundaryMeStmt &stt)
+      : NaryMeStmt(alloc, static_cast<const NaryMeStmt *>(&stt)),
+        SafetyCallCheckMeStmt(static_cast<const SafetyCallCheckMeStmt &>(stt)) {
+  }
+  ~CallAssertBoundaryMeStmt() = default;
+  StmtNode &EmitStmt(SSATab &ssaTab);
 };
 
 class GotoMeStmt : public MeStmt {
 public:
-    explicit GotoMeStmt(const StmtNode *stt) : MeStmt(stt), offset(static_cast<const GotoNode *>(stt)->GetOffset()) {}
-    explicit GotoMeStmt(const GotoMeStmt &condGoto) : MeStmt(MeStmt(condGoto.GetOp())), offset(condGoto.GetOffset()) {}
-    explicit GotoMeStmt(uint32 o) : MeStmt(OP_goto), offset(o) {}
+  explicit GotoMeStmt(const StmtNode *stt)
+      : MeStmt(stt), offset(static_cast<const GotoNode *>(stt)->GetOffset()) {}
+  explicit GotoMeStmt(const GotoMeStmt &condGoto)
+      : MeStmt(MeStmt(condGoto.GetOp())), offset(condGoto.GetOffset()) {}
+  explicit GotoMeStmt(uint32 o) : MeStmt(OP_goto), offset(o) {}
 
-    ~GotoMeStmt() = default;
+  ~GotoMeStmt() = default;
 
-    uint32 GetOffset() const
-    {
-        return offset;
-    }
+  uint32 GetOffset() const { return offset; }
 
-    void SetOffset(uint32 o)
-    {
-        offset = o;
-    }
+  void SetOffset(uint32 o) { offset = o; }
 
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 private:
-    uint32 offset;  // the label
+  uint32 offset; // the label
 };
 
 class CondGotoMeStmt : public UnaryMeStmt {
 public:
-    explicit CondGotoMeStmt(const StmtNode *stt)
-        : UnaryMeStmt(stt),
-          offset(static_cast<const CondGotoNode *>(stt)->GetOffset()),
-          branchProb(static_cast<const CondGotoNode *>(stt)->GetBranchProb())
-    {
+  explicit CondGotoMeStmt(const StmtNode *stt)
+      : UnaryMeStmt(stt),
+        offset(static_cast<const CondGotoNode *>(stt)->GetOffset()),
+        branchProb(static_cast<const CondGotoNode *>(stt)->GetBranchProb()) {}
+
+  explicit CondGotoMeStmt(const CondGotoMeStmt &condGoto)
+      : UnaryMeStmt(static_cast<const UnaryMeStmt *>(&condGoto)),
+        offset(condGoto.GetOffset()), branchProb(condGoto.branchProb) {}
+
+  CondGotoMeStmt(const UnaryMeStmt &unaryMeStmt, uint32 o)
+      : UnaryMeStmt(&unaryMeStmt), offset(o) {}
+
+  ~CondGotoMeStmt() = default;
+
+  uint32 GetOffset() const { return offset; }
+
+  void SetOffset(uint32 currOffset) { offset = currOffset; }
+
+  bool IsBranchProbValid() const {
+    return branchProb > 0 && branchProb < CondGotoNode::probAll;
+  }
+
+  int32 GetBranchProb() const { return branchProb; }
+
+  void SetBranchProb(int32 prob) { branchProb = prob; }
+
+  void ReverseBranchProb() {
+    if (IsBranchProbValid()) {
+      branchProb = CondGotoNode::probAll - branchProb;
     }
+  }
 
-    explicit CondGotoMeStmt(const CondGotoMeStmt &condGoto)
-        : UnaryMeStmt(static_cast<const UnaryMeStmt *>(&condGoto)),
-          offset(condGoto.GetOffset()),
-          branchProb(condGoto.branchProb)
-    {
+  void InvalidateBranchProb() {
+    if (IsBranchProbValid()) {
+      branchProb = -1;
     }
+  }
 
-    CondGotoMeStmt(const UnaryMeStmt &unaryMeStmt, uint32 o) : UnaryMeStmt(&unaryMeStmt), offset(o) {}
-
-    ~CondGotoMeStmt() = default;
-
-    uint32 GetOffset() const
-    {
-        return offset;
-    }
-
-    void SetOffset(uint32 currOffset)
-    {
-        offset = currOffset;
-    }
-
-    bool IsBranchProbValid() const
-    {
-        return branchProb > 0 && branchProb < CondGotoNode::probAll;
-    }
-
-    int32 GetBranchProb() const
-    {
-        return branchProb;
-    }
-
-    void SetBranchProb(int32 prob)
-    {
-        branchProb = prob;
-    }
-
-    void ReverseBranchProb()
-    {
-        if (IsBranchProbValid()) {
-            branchProb = CondGotoNode::probAll - branchProb;
-        }
-    }
-
-    void InvalidateBranchProb()
-    {
-        if (IsBranchProbValid()) {
-            branchProb = -1;
-        }
-    }
-
-    void Dump(const IRMap *) const;
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  void Dump(const IRMap *) const;
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 private:
-    uint32 offset;          // the label
-    int32 branchProb = -1;  // branch probability, a negative number indicates that the probability is invalid
+  uint32 offset;         // the label
+  int32 branchProb = -1; // branch probability, a negative number indicates that
+                         // the probability is invalid
 };
 
 class JsTryMeStmt : public MeStmt {
 public:
-    explicit JsTryMeStmt(const StmtNode *stt)
-        : MeStmt(stt),
-          catchOffset(static_cast<const JsTryNode *>(stt)->GetCatchOffset()),
-          finallyOffset(static_cast<const JsTryNode *>(stt)->GetFinallyOffset())
-    {
-    }
+  explicit JsTryMeStmt(const StmtNode *stt)
+      : MeStmt(stt),
+        catchOffset(static_cast<const JsTryNode *>(stt)->GetCatchOffset()),
+        finallyOffset(static_cast<const JsTryNode *>(stt)->GetFinallyOffset()) {
+  }
 
-    ~JsTryMeStmt() = default;
+  ~JsTryMeStmt() = default;
 
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 private:
-    uint16 catchOffset;
-    uint16 finallyOffset;
+  uint16 catchOffset;
+  uint16 finallyOffset;
 };
 
 class TryMeStmt : public MeStmt {
 public:
-    TryMeStmt(MapleAllocator *alloc, const StmtNode *stt) : MeStmt(stt), offsets(alloc->Adapter()) {}
+  TryMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : MeStmt(stt), offsets(alloc->Adapter()) {}
 
-    ~TryMeStmt() = default;
+  ~TryMeStmt() = default;
 
-    void OffsetsPushBack(LabelIdx curr)
-    {
-        offsets.push_back(curr);
-    }
+  void OffsetsPushBack(LabelIdx curr) { offsets.push_back(curr); }
 
-    const MapleVector<LabelIdx> &GetOffsets() const
-    {
-        return offsets;
-    }
+  const MapleVector<LabelIdx> &GetOffsets() const { return offsets; }
 
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 private:
-    MapleVector<LabelIdx> offsets;
+  MapleVector<LabelIdx> offsets;
 };
 
 class CatchMeStmt : public MeStmt {
 public:
-    CatchMeStmt(MapleAllocator *alloc, const StmtNode *stt) : MeStmt(stt), exceptionTyIdxVec(alloc->Adapter())
-    {
-        for (auto it : static_cast<const CatchNode *>(stt)->GetExceptionTyIdxVec()) {
-            exceptionTyIdxVec.push_back(it);
-        }
+  CatchMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : MeStmt(stt), exceptionTyIdxVec(alloc->Adapter()) {
+    for (auto it :
+         static_cast<const CatchNode *>(stt)->GetExceptionTyIdxVec()) {
+      exceptionTyIdxVec.push_back(it);
     }
+  }
 
-    ~CatchMeStmt() = default;
+  ~CatchMeStmt() = default;
 
-    StmtNode &EmitStmt(SSATab &ssaTab);
-    const MapleVector<TyIdx> &GetExceptionTyIdxVec() const
-    {
-        return exceptionTyIdxVec;
-    }
+  StmtNode &EmitStmt(SSATab &ssaTab);
+  const MapleVector<TyIdx> &GetExceptionTyIdxVec() const {
+    return exceptionTyIdxVec;
+  }
 
 private:
-    MapleVector<TyIdx> exceptionTyIdxVec;
+  MapleVector<TyIdx> exceptionTyIdxVec;
 };
 
 class CppCatchMeStmt : public MeStmt {
 public:
-    TyIdx exceptionTyIdx;
+  TyIdx exceptionTyIdx;
 
-    CppCatchMeStmt(const MapleAllocator *alloc, const StmtNode *stt) : MeStmt(stt)
-    {
-        (void)alloc;
-    }
+  CppCatchMeStmt(const MapleAllocator *alloc, const StmtNode *stt)
+      : MeStmt(stt) {
+    (void)alloc;
+  }
 
-    ~CppCatchMeStmt() = default;
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  ~CppCatchMeStmt() = default;
+  StmtNode &EmitStmt(SSATab &ssaTab);
 };
 
 class SwitchMeStmt : public UnaryMeStmt {
 public:
-    SwitchMeStmt(MapleAllocator *alloc, StmtNode *stt)
-        : UnaryMeStmt(stt),
-          defaultLabel(static_cast<SwitchNode *>(stt)->GetDefaultLabel()),
-          switchTable(alloc->Adapter())
-    {
-        switchTable = static_cast<SwitchNode *>(stt)->GetSwitchTable();
-    }
+  SwitchMeStmt(MapleAllocator *alloc, StmtNode *stt)
+      : UnaryMeStmt(stt),
+        defaultLabel(static_cast<SwitchNode *>(stt)->GetDefaultLabel()),
+        switchTable(alloc->Adapter()) {
+    switchTable = static_cast<SwitchNode *>(stt)->GetSwitchTable();
+  }
 
-    ~SwitchMeStmt() = default;
+  ~SwitchMeStmt() = default;
 
-    LabelIdx GetDefaultLabel() const
-    {
-        return defaultLabel;
-    }
+  LabelIdx GetDefaultLabel() const { return defaultLabel; }
 
-    void SetDefaultLabel(LabelIdx curr)
-    {
-        defaultLabel = curr;
-    }
+  void SetDefaultLabel(LabelIdx curr) { defaultLabel = curr; }
 
-    void SetCaseLabel(size_t caseIdx, LabelIdx label)
-    {
-        switchTable[caseIdx].second = label;
-    }
+  void SetCaseLabel(size_t caseIdx, LabelIdx label) {
+    switchTable[caseIdx].second = label;
+  }
 
-    CaseVector &GetSwitchTable()
-    {
-        return switchTable;
-    }
+  CaseVector &GetSwitchTable() { return switchTable; }
 
-    void Dump(const IRMap *) const;
-    StmtNode &EmitStmt(SSATab &ssatab);
+  void Dump(const IRMap *) const;
+  StmtNode &EmitStmt(SSATab &ssatab);
 
 private:
-    LabelIdx defaultLabel;
-    CaseVector switchTable;
+  LabelIdx defaultLabel;
+  CaseVector switchTable;
 };
 
 class CommentMeStmt : public MeStmt {
 public:
-    CommentMeStmt(const MapleAllocator *alloc, const StmtNode *stt) : MeStmt(stt), comment(alloc->GetMemPool())
-    {
-        comment = static_cast<const CommentNode *>(stt)->GetComment();
-    }
+  CommentMeStmt(const MapleAllocator *alloc, const StmtNode *stt)
+      : MeStmt(stt), comment(alloc->GetMemPool()) {
+    comment = static_cast<const CommentNode *>(stt)->GetComment();
+  }
 
-    ~CommentMeStmt() = default;
+  ~CommentMeStmt() = default;
 
-    StmtNode &EmitStmt(SSATab &ssaTab);
-    const MapleString &GetComment()
-    {
-        return comment;
-    }
-    const MapleString &GetComment() const
-    {
-        return comment;
-    }
+  StmtNode &EmitStmt(SSATab &ssaTab);
+  const MapleString &GetComment() { return comment; }
+  const MapleString &GetComment() const { return comment; }
 
 private:
-    MapleString comment;
+  MapleString comment;
 };
 
 class WithMuMeStmt : public MeStmt {
 public:
-    WithMuMeStmt(MapleAllocator *alloc, const StmtNode *stt)
-        : MeStmt(stt), muList(std::less<OStIdx>(), alloc->Adapter())
-    {
-    }
+  WithMuMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : MeStmt(stt), muList(std::less<OStIdx>(), alloc->Adapter()) {}
 
-    virtual ~WithMuMeStmt() = default;
+  virtual ~WithMuMeStmt() = default;
 
-    MapleMap<OStIdx, ScalarMeExpr *> *GetMuList()
-    {
-        return &muList;
-    }
+  MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() { return &muList; }
 
-    const MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() const
-    {
-        return &muList;
-    }
+  const MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() const { return &muList; }
 
 private:
-    MapleMap<OStIdx, ScalarMeExpr *> muList;
+  MapleMap<OStIdx, ScalarMeExpr *> muList;
 };
 
 class GosubMeStmt : public WithMuMeStmt {
 public:
-    GosubMeStmt(MapleAllocator *alloc, const StmtNode *stt)
-        : WithMuMeStmt(alloc, stt), offset(static_cast<const GotoNode *>(stt)->GetOffset())
-    {
-    }
+  GosubMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : WithMuMeStmt(alloc, stt),
+        offset(static_cast<const GotoNode *>(stt)->GetOffset()) {}
 
-    ~GosubMeStmt() = default;
+  ~GosubMeStmt() = default;
 
-    void Dump(const IRMap *) const;
-    StmtNode &EmitStmt(SSATab &ssatab);
+  void Dump(const IRMap *) const;
+  StmtNode &EmitStmt(SSATab &ssatab);
 
 private:
-    uint32 offset;  // the label
+  uint32 offset; // the label
 };
 
 class ThrowMeStmt : public WithMuMeStmt {
 public:
-    ThrowMeStmt(MapleAllocator *alloc, const StmtNode *stt) : WithMuMeStmt(alloc, stt) {}
+  ThrowMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : WithMuMeStmt(alloc, stt) {}
 
-    ~ThrowMeStmt() = default;
+  ~ThrowMeStmt() = default;
 
-    size_t NumMeStmtOpnds() const
-    {
-        return kOperandNumUnary;
-    }
+  size_t NumMeStmtOpnds() const { return kOperandNumUnary; }
 
-    MeExpr *GetOpnd(size_t) const
-    {
-        return opnd;
-    }
+  MeExpr *GetOpnd(size_t) const { return opnd; }
 
-    void SetOpnd(size_t, MeExpr *val)
-    {
-        opnd = val;
-    }
+  void SetOpnd(size_t, MeExpr *val) { opnd = val; }
 
-    MeExpr *GetOpnd() const
-    {
-        return opnd;
-    }
+  MeExpr *GetOpnd() const { return opnd; }
 
-    void SetMeStmtOpndValue(MeExpr *val)
-    {
-        opnd = val;
-    }
+  void SetMeStmtOpndValue(MeExpr *val) { opnd = val; }
 
-    void Dump(const IRMap *) const;
-    StmtNode &EmitStmt(SSATab &ssaTab);
+  void Dump(const IRMap *) const;
+  StmtNode &EmitStmt(SSATab &ssaTab);
 
 private:
-    MeExpr *opnd = nullptr;
+  MeExpr *opnd = nullptr;
 };
 
 class SyncMeStmt : public NaryMeStmt, public MuChiMePart {
 public:
-    SyncMeStmt(MapleAllocator *alloc, const StmtNode *stt) : NaryMeStmt(alloc, stt), MuChiMePart(alloc) {}
+  SyncMeStmt(MapleAllocator *alloc, const StmtNode *stt)
+      : NaryMeStmt(alloc, stt), MuChiMePart(alloc) {}
 
-    ~SyncMeStmt() = default;
+  ~SyncMeStmt() = default;
 
-    void Dump(const IRMap *) const;
-    MapleMap<OStIdx, ScalarMeExpr *> *GetMuList()
-    {
-        return &muList;
-    }
+  void Dump(const IRMap *) const;
+  MapleMap<OStIdx, ScalarMeExpr *> *GetMuList() { return &muList; }
 
-    MapleMap<OStIdx, ChiMeNode *> *GetChiList()
-    {
-        return &chiList;
-    }
+  MapleMap<OStIdx, ChiMeNode *> *GetChiList() { return &chiList; }
 };
 
-MapleMap<OStIdx, ChiMeNode *> *GenericGetChiListFromVarMeExpr(ScalarMeExpr &expr);
-void DumpMuList(const IRMap *irMap, const MapleMap<OStIdx, ScalarMeExpr *> &muList);
-void DumpChiList(const IRMap *irMap, const MapleMap<OStIdx, ChiMeNode *> &chiList);
+MapleMap<OStIdx, ChiMeNode *> *
+GenericGetChiListFromVarMeExpr(ScalarMeExpr &expr);
+void DumpMuList(const IRMap *irMap,
+                const MapleMap<OStIdx, ScalarMeExpr *> &muList);
+void DumpChiList(const IRMap *irMap,
+                 const MapleMap<OStIdx, ChiMeNode *> &chiList);
 class DumpOptions {
 public:
-    static bool GetSimpleDump()
-    {
-        return simpleDump;
-    }
+  static bool GetSimpleDump() { return simpleDump; }
 
-    static int GetDumpVsyNum()
-    {
-        return dumpVsymNum;
-    }
+  static int GetDumpVsyNum() { return dumpVsymNum; }
 
 private:
-    static bool simpleDump;
-    static int dumpVsymNum;
+  static bool simpleDump;
+  static int dumpVsymNum;
 };
-}  // namespace maple
+} // namespace maple
 #define LOAD_SAFE_CAST_FOR_ME_EXPR
 #define LOAD_SAFE_CAST_FOR_ME_STMT
 #include "me_safe_cast_traits.def"
-#endif  // MAPLE_ME_INCLUDE_ME_IR_H
+#endif // MAPLE_ME_INCLUDE_ME_IR_H

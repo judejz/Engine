@@ -32,8 +32,8 @@ class DisassemblerGetFileNameTest : public testing::Test {
 public:
     static void SetUpTestCase(void)
     {
-        std::filesystem::path file_name{ FILE_NAME };
-        std::filesystem::path src_file_name{ SOURCE_FILE_PATH };
+        std::filesystem::path file_name {FILE_NAME};
+        std::filesystem::path src_file_name {SOURCE_FILE_PATH};
         if (std::filesystem::exists(file_name)) {
             std::filesystem::remove(file_name);
         }
@@ -42,10 +42,10 @@ public:
 
     static void TearDownTestCase(void)
     {
-        std::filesystem::path file_name{ FILE_NAME };
+        std::filesystem::path file_name {FILE_NAME};
         std::filesystem::remove(file_name);
     };
-    
+
     void SetUp() {};
     void TearDown() {};
 
@@ -56,11 +56,11 @@ public:
 };
 
 /**
-* @tc.name: disassembler_getfilename_test_001
-* @tc.desc: test disasm with relative path.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_getfilename_test_001
+ * @tc.desc: test disasm with relative path.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerGetFileNameTest, disassembler_getfilename_test_001, TestSize.Level1)
 {
     panda::disasm::Disassembler disasm {};
@@ -71,11 +71,11 @@ HWTEST_F(DisassemblerGetFileNameTest, disassembler_getfilename_test_001, TestSiz
 }
 
 /**
-* @tc.name: disassembler_getfilename_test_002
-* @tc.desc: test disasm with file name.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_getfilename_test_002
+ * @tc.desc: test disasm with file name.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerGetFileNameTest, disassembler_getfilename_test_002, TestSize.Level1)
 {
     panda::disasm::Disassembler disasm {};
@@ -86,11 +86,11 @@ HWTEST_F(DisassemblerGetFileNameTest, disassembler_getfilename_test_002, TestSiz
 }
 
 /**
-* @tc.name: disassembler_getfilename_test_003
-* @tc.desc: test disasm with absolute path.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_getfilename_test_003
+ * @tc.desc: test disasm with absolute path.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerGetFileNameTest, disassembler_getfilename_test_003, TestSize.Level1)
 {
     panda::disasm::Disassembler disasm {};
@@ -99,4 +99,4 @@ HWTEST_F(DisassemblerGetFileNameTest, disassembler_getfilename_test_003, TestSiz
     disasm.Serialize(ss);
     EXPECT_TRUE(Find(ss, CHECK_MESSAGE));
 }
-};
+};  // namespace panda::disasm

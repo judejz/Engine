@@ -15,9 +15,9 @@
 
 #include "drawing_font.h"
 
+#include "drawing_canvas_utils.h"
 #include "src/utils/SkUTF.h"
 
-#include "drawing_canvas_utils.h"
 #include "text/font.h"
 
 using namespace OHOS;
@@ -166,7 +166,7 @@ void OH_Drawing_FontSetTypeface(OH_Drawing_Font* cFont, OH_Drawing_Typeface* cTy
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
-    font->SetTypeface(std::shared_ptr<Typeface>{CastToTypeface(cTypeface), [](auto p) {}});
+    font->SetTypeface(std::shared_ptr<Typeface> { CastToTypeface(cTypeface), [](auto p) {} });
 }
 
 OH_Drawing_Typeface* OH_Drawing_FontGetTypeface(OH_Drawing_Font* cFont)
@@ -199,8 +199,8 @@ float OH_Drawing_FontGetTextSize(const OH_Drawing_Font* cFont)
     return font->GetSize();
 }
 
-int OH_Drawing_FontCountText(OH_Drawing_Font* cFont, const void* text, size_t byteLength,
-    OH_Drawing_TextEncoding encoding)
+int OH_Drawing_FontCountText(
+    OH_Drawing_Font* cFont, const void* text, size_t byteLength, OH_Drawing_TextEncoding encoding)
 {
     if (cFont == nullptr || text == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -217,8 +217,8 @@ uint32_t OH_Drawing_FontTextToGlyphs(const OH_Drawing_Font* cFont, const void* t
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
-    return CastToFont(*cFont).TextToGlyphs(text, byteLength,
-        static_cast<TextEncoding>(encoding), glyphs, maxGlyphCount);
+    return CastToFont(*cFont).TextToGlyphs(
+        text, byteLength, static_cast<TextEncoding>(encoding), glyphs, maxGlyphCount);
 }
 
 void OH_Drawing_FontGetWidths(const OH_Drawing_Font* cFont, const uint16_t* glyphs, int count, float* widths)
@@ -230,8 +230,8 @@ void OH_Drawing_FontGetWidths(const OH_Drawing_Font* cFont, const uint16_t* glyp
     CastToFont(*cFont).GetWidths(glyphs, count, widths);
 }
 
-OH_Drawing_ErrorCode OH_Drawing_FontMeasureSingleCharacter(const OH_Drawing_Font* cFont, const char* str,
-    float* textWidth)
+OH_Drawing_ErrorCode OH_Drawing_FontMeasureSingleCharacter(
+    const OH_Drawing_Font* cFont, const char* str, float* textWidth)
 {
     if (cFont == nullptr || str == nullptr || textWidth == nullptr) {
         return OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -253,8 +253,8 @@ OH_Drawing_ErrorCode OH_Drawing_FontMeasureText(const OH_Drawing_Font* cFont, co
         return OH_DRAWING_ERROR_INVALID_PARAMETER;
     }
 
-    *textWidth = CastToFont(*cFont).MeasureText(text, byteLength,
-        static_cast<TextEncoding>(encoding), reinterpret_cast<Drawing::Rect*>(bounds));
+    *textWidth = CastToFont(*cFont).MeasureText(
+        text, byteLength, static_cast<TextEncoding>(encoding), reinterpret_cast<Drawing::Rect*>(bounds));
     return OH_DRAWING_SUCCESS;
 }
 

@@ -20,30 +20,29 @@
 
 namespace panda::es2panda::ir {
 
-void TSTypeParameterInstantiation::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : params_) {
-        cb(it);
-    }
+void TSTypeParameterInstantiation::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : params_) {
+    cb(it);
+  }
 }
 
-void TSTypeParameterInstantiation::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSTypeParameterInstantiation"}, {"params", params_}});
+void TSTypeParameterInstantiation::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSTypeParameterInstantiation"}, {"params", params_}});
 }
 
-void TSTypeParameterInstantiation::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSTypeParameterInstantiation::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSTypeParameterInstantiation::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *TSTypeParameterInstantiation::Check(
+    [[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSTypeParameterInstantiation::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    for (auto iter = params_.begin(); iter != params_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
-    }
+void TSTypeParameterInstantiation::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  for (auto iter = params_.begin(); iter != params_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

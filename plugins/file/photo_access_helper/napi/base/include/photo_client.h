@@ -19,29 +19,28 @@
 #include <string>
 #include <vector>
 
+#include "datashare_predicates.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "result_set.h"
-#include "datashare_predicates.h"
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 class PhotoClient {
 public:
     EXPORT PhotoClient() {}
     EXPORT virtual ~PhotoClient() {}
 
     static std::shared_ptr<PhotoClient> GetInstance();
-    virtual std::shared_ptr<ResultSet> QueryAlbum(DataShare::DataSharePredicates &predicates,
-        std::vector<std::string> &columns, int &errCode) = 0;
-    virtual std::shared_ptr<ResultSet> Query(DataShare::DataSharePredicates &predicates,
-        std::vector<std::string> &columns, int &errCode) = 0;
-    virtual int Update(std::string &uri, const std::string &predicates,
-        const std::string &value) = 0;
-    virtual void startPhotoPicker(std::string &type) = 0;
+    virtual std::shared_ptr<ResultSet> QueryAlbum(
+        DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode) = 0;
+    virtual std::shared_ptr<ResultSet> Query(
+        DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode) = 0;
+    virtual int Update(std::string& uri, const std::string& predicates, const std::string& value) = 0;
+    virtual void startPhotoPicker(std::string& type) = 0;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_USER_PHOTO_CLIENT_H

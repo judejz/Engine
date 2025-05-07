@@ -15,46 +15,40 @@
 
 #include "tsTypeQuery.h"
 
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void TSTypeQuery::Iterate(const NodeTraverser &cb) const
-{
-    cb(exprName_);
-}
+void TSTypeQuery::Iterate(const NodeTraverser &cb) const { cb(exprName_); }
 
-void TSTypeQuery::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSTypeQuery"}, {"exprName", exprName_}});
+void TSTypeQuery::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSTypeQuery"}, {"exprName", exprName_}});
 }
 
 void TSTypeQuery::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSTypeQuery::Check(checker::Checker *checker) const
-{
-    GetType(checker);
-    return nullptr;
+checker::Type *TSTypeQuery::Check(checker::Checker *checker) const {
+  GetType(checker);
+  return nullptr;
 }
 
-checker::Type *TSTypeQuery::GetType(checker::Checker *checker) const
-{
-    auto found = checker->NodeCache().find(this);
-    if (found != checker->NodeCache().end()) {
-        return found->second;
-    }
+checker::Type *TSTypeQuery::GetType(checker::Checker *checker) const {
+  auto found = checker->NodeCache().find(this);
+  if (found != checker->NodeCache().end()) {
+    return found->second;
+  }
 
-    checker::Type *type = exprName_->Check(checker);
+  checker::Type *type = exprName_->Check(checker);
 
-    checker->NodeCache().insert({this, type});
+  checker->NodeCache().insert({this, type});
 
-    return type;
+  return type;
 }
 
-void TSTypeQuery::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    exprName_ = std::get<ir::AstNode *>(cb(exprName_))->AsExpression();
+void TSTypeQuery::UpdateSelf(const NodeUpdater &cb,
+                             [[maybe_unused]] binder::Binder *binder) {
+  exprName_ = std::get<ir::AstNode *>(cb(exprName_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -23,6 +23,6 @@ namespace OHOS {
 namespace Media {
 bool FuzzAvmetadataStub(uint8_t *data, size_t size);
 }
-}
+} // namespace OHOS
 
 #endif // AVMETADATASTUB_FUZZER_H

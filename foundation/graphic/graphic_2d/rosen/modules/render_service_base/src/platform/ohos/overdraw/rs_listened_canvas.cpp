@@ -24,7 +24,7 @@ RSListenedCanvas::RSListenedCanvas(Drawing::Canvas& canvas) : RSPaintFilterCanva
 
 RSListenedCanvas::RSListenedCanvas(Drawing::Surface& surface) : RSPaintFilterCanvas(&surface) {}
 
-void RSListenedCanvas::SetListener(const std::shared_ptr<RSCanvasListener> &listener)
+void RSListenedCanvas::SetListener(const std::shared_ptr<RSCanvasListener>& listener)
 {
     listener_ = listener;
 }
@@ -171,8 +171,8 @@ void RSListenedCanvas::DrawImage(const Image& image, const scalar px, const scal
     }
 }
 
-void RSListenedCanvas::DrawImageRect(const Image& image, const Rect& src, const Rect& dst,
-    const SamplingOptions& sampling, SrcRectConstraint constraint)
+void RSListenedCanvas::DrawImageRect(
+    const Image& image, const Rect& src, const Rect& dst, const SamplingOptions& sampling, SrcRectConstraint constraint)
 {
     RSPaintFilterCanvas::DrawImageRect(image, src, dst, sampling, constraint);
     if (listener_ != nullptr) {

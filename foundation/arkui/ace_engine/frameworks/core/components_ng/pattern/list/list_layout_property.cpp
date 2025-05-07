@@ -44,8 +44,8 @@ void ListLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Ins
     json->PutExtAttr("contentStartOffset", std::to_string(propContentStartOffset_.value_or(0)).c_str(), filter);
     json->PutExtAttr("contentEndOffset", std::to_string(propContentEndOffset_.value_or(0)).c_str(), filter);
     json->PutExtAttr("initialIndex", std::to_string(propInitialIndex_.value_or(0)).c_str(), filter);
-    json->PutExtAttr("listDirection", propListDirection_.value_or(Axis::VERTICAL) == Axis::VERTICAL
-                                   ? "Axis.Vertical" : "Axis.Horizontal", filter);
+    json->PutExtAttr("listDirection",
+        propListDirection_.value_or(Axis::VERTICAL) == Axis::VERTICAL ? "Axis.Vertical" : "Axis.Horizontal", filter);
     json->PutExtAttr("editMode", propEditMode_.value_or(false), filter);
     json->PutExtAttr("chainAnimation", propChainAnimation_.value_or(false), filter);
     auto divider = JsonUtil::Create(true);
@@ -57,12 +57,12 @@ void ListLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Ins
     }
     json->PutExtAttr("divider", divider, filter);
     json->PutExtAttr("lanes", std::to_string(propLanes_.value_or(0)).c_str(), filter);
-    json->PutExtAttr("laneMinLength",
-        propLaneMinLength_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-    json->PutExtAttr("laneMaxLength",
-        propLaneMaxLength_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-    json->PutExtAttr("laneGutter",
-        propLaneGutter_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+    json->PutExtAttr(
+        "laneMinLength", propLaneMinLength_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+    json->PutExtAttr(
+        "laneMaxLength", propLaneMaxLength_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+    json->PutExtAttr(
+        "laneGutter", propLaneGutter_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
     if (propListItemAlign_.value_or(V2::ListItemAlign::START) == V2::ListItemAlign::START) {
         json->PutExtAttr("alignListItem", "ListItemAlign.Start", filter);
     } else if (propListItemAlign_.value_or(V2::ListItemAlign::START) == V2::ListItemAlign::CENTER) {
@@ -114,4 +114,4 @@ void ListLayoutProperty::FromJson(const std::unique_ptr<JsonValue>& json)
     }
     LayoutProperty::FromJson(json);
 }
-}
+} // namespace OHOS::Ace::NG

@@ -36,79 +36,107 @@ namespace OHOS {
 namespace MMI {
 class JsCommon {
 public:
-    static bool TypeOf(napi_env env, napi_value value, napi_valuetype type);
+  static bool TypeOf(napi_env env, napi_value value, napi_valuetype type);
 };
 
 struct AsyncContext : RefBase {
-    napi_env env { nullptr };
-    napi_async_work work { nullptr };
-    napi_deferred deferred { nullptr };
-    napi_ref callback { nullptr };
-    int32_t errorCode { -1 };
-    StreamBuffer reserve;
-    AsyncContext(napi_env env) : env(env) {}
-    ~AsyncContext();
+  napi_env env{nullptr};
+  napi_async_work work{nullptr};
+  napi_deferred deferred{nullptr};
+  napi_ref callback{nullptr};
+  int32_t errorCode{-1};
+  StreamBuffer reserve;
+  AsyncContext(napi_env env) : env(env) {}
+  ~AsyncContext();
 };
 
 class JsPointerManager final {
 public:
-    JsPointerManager() = default;
-    ~JsPointerManager() = default;
-    DISALLOW_COPY_AND_MOVE(JsPointerManager);
+  JsPointerManager() = default;
+  ~JsPointerManager() = default;
+  DISALLOW_COPY_AND_MOVE(JsPointerManager);
 
-    void ResetEnv();
-    napi_value SetPointerVisible(napi_env env, bool visible, napi_value handle = nullptr);
-    napi_value SetPointerVisibleSync(napi_env env, bool visible);
-    napi_value IsPointerVisible(napi_env env, napi_value handle = nullptr);
-    napi_value IsPointerVisibleSync(napi_env env);
-    napi_value SetPointerColor(napi_env env, int32_t color, napi_value handle = nullptr);
-    napi_value GetPointerColor(napi_env env, napi_value handle = nullptr);
-    napi_value SetPointerColorSync(napi_env env, int32_t color);
-    napi_value GetPointerColorSync(napi_env env);
-    napi_value SetPointerSpeed(napi_env env, int32_t pointerSpeed, napi_value handle = nullptr);
-    napi_value SetPointerSpeedSync(napi_env env, int32_t pointerSpeed);
-    napi_value GetPointerSpeed(napi_env env, napi_value handle = nullptr);
-    napi_value GetPointerSpeedSync(napi_env env);
-    napi_value SetPointerStyle(napi_env env, int32_t windowid, int32_t pointerStyle, napi_value handle = nullptr);
-    napi_value SetPointerStyleSync(napi_env env, int32_t windowid, int32_t pointerStyle);
-    napi_value GetPointerStyle(napi_env env, int32_t windowid, napi_value handle = nullptr);
-    napi_value GetPointerStyleSync(napi_env env, int32_t windowid);
-    napi_value SetPointerLocation(napi_env env, int32_t x, int32_t y, napi_value handle = nullptr);
-    napi_value EnterCaptureMode(napi_env env, int32_t windowId, napi_value handle = nullptr);
-    napi_value LeaveCaptureMode(napi_env env, int32_t windowId, napi_value handle = nullptr);
-    napi_value SetMouseScrollRows(napi_env env, int32_t rows, napi_value handle = nullptr);
-    napi_value GetMouseScrollRows(napi_env env, napi_value handle = nullptr);
-    napi_value SetCustomCursor(napi_env env, int32_t windowId, void* pixelMap, CursorFocus focus);
-    napi_value SetCustomCursorSync(napi_env env, int32_t windowId, void* pixelMap, CursorFocus focus);
-    napi_value SetPointerSize(napi_env env, int32_t size, napi_value handle = nullptr);
-    napi_value GetPointerSize(napi_env env, napi_value handle = nullptr);
-    napi_value SetPointerSizeSync(napi_env env, int32_t size);
-    napi_value GetPointerSizeSync(napi_env env);
-    napi_value SetMousePrimaryButton(napi_env env, int32_t primaryButton, napi_value handle = nullptr);
-    napi_value GetMousePrimaryButton(napi_env env, napi_value handle = nullptr);
-    napi_value SetHoverScrollState(napi_env env, bool state, napi_value handle = nullptr);
-    napi_value GetHoverScrollState(napi_env env, napi_value handle = nullptr);
-    napi_value SetTouchpadScrollSwitch(napi_env env, bool switchFlag, napi_value handle = nullptr);
-    napi_value GetTouchpadScrollSwitch(napi_env env, napi_value handle = nullptr);
-    napi_value SetTouchpadScrollDirection(napi_env env, bool state, napi_value handle = nullptr);
-    napi_value GetTouchpadScrollDirection(napi_env env, napi_value handle = nullptr);
-    napi_value SetTouchpadTapSwitch(napi_env env, bool switchFlag, napi_value handle = nullptr);
-    napi_value GetTouchpadTapSwitch(napi_env env, napi_value handle = nullptr);
-    napi_value SetTouchpadPointerSpeed(napi_env env, int32_t speed, napi_value handle = nullptr);
-    napi_value GetTouchpadPointerSpeed(napi_env env, napi_value handle = nullptr);
-    napi_value SetTouchpadPinchSwitch(napi_env env, bool switchFlag, napi_value handle = nullptr);
-    napi_value GetTouchpadPinchSwitch(napi_env env, napi_value handle = nullptr);
-    napi_value SetTouchpadSwipeSwitch(napi_env env, bool switchFlag, napi_value handle = nullptr);
-    napi_value GetTouchpadSwipeSwitch(napi_env env, napi_value handle = nullptr);
-    napi_value SetTouchpadRightClickType(napi_env env, int32_t type, napi_value handle = nullptr);
-    napi_value GetTouchpadRightClickType(napi_env env, napi_value handle = nullptr);
-    napi_value SetTouchpadRotateSwitch(napi_env env, bool rotateSwitch, napi_value handle = nullptr);
-    napi_value GetTouchpadRotateSwitch(napi_env env, napi_value handle = nullptr);
+  void ResetEnv();
+  napi_value SetPointerVisible(napi_env env, bool visible,
+                               napi_value handle = nullptr);
+  napi_value SetPointerVisibleSync(napi_env env, bool visible);
+  napi_value IsPointerVisible(napi_env env, napi_value handle = nullptr);
+  napi_value IsPointerVisibleSync(napi_env env);
+  napi_value SetPointerColor(napi_env env, int32_t color,
+                             napi_value handle = nullptr);
+  napi_value GetPointerColor(napi_env env, napi_value handle = nullptr);
+  napi_value SetPointerColorSync(napi_env env, int32_t color);
+  napi_value GetPointerColorSync(napi_env env);
+  napi_value SetPointerSpeed(napi_env env, int32_t pointerSpeed,
+                             napi_value handle = nullptr);
+  napi_value SetPointerSpeedSync(napi_env env, int32_t pointerSpeed);
+  napi_value GetPointerSpeed(napi_env env, napi_value handle = nullptr);
+  napi_value GetPointerSpeedSync(napi_env env);
+  napi_value SetPointerStyle(napi_env env, int32_t windowid,
+                             int32_t pointerStyle, napi_value handle = nullptr);
+  napi_value SetPointerStyleSync(napi_env env, int32_t windowid,
+                                 int32_t pointerStyle);
+  napi_value GetPointerStyle(napi_env env, int32_t windowid,
+                             napi_value handle = nullptr);
+  napi_value GetPointerStyleSync(napi_env env, int32_t windowid);
+  napi_value SetPointerLocation(napi_env env, int32_t x, int32_t y,
+                                napi_value handle = nullptr);
+  napi_value EnterCaptureMode(napi_env env, int32_t windowId,
+                              napi_value handle = nullptr);
+  napi_value LeaveCaptureMode(napi_env env, int32_t windowId,
+                              napi_value handle = nullptr);
+  napi_value SetMouseScrollRows(napi_env env, int32_t rows,
+                                napi_value handle = nullptr);
+  napi_value GetMouseScrollRows(napi_env env, napi_value handle = nullptr);
+  napi_value SetCustomCursor(napi_env env, int32_t windowId, void *pixelMap,
+                             CursorFocus focus);
+  napi_value SetCustomCursorSync(napi_env env, int32_t windowId, void *pixelMap,
+                                 CursorFocus focus);
+  napi_value SetPointerSize(napi_env env, int32_t size,
+                            napi_value handle = nullptr);
+  napi_value GetPointerSize(napi_env env, napi_value handle = nullptr);
+  napi_value SetPointerSizeSync(napi_env env, int32_t size);
+  napi_value GetPointerSizeSync(napi_env env);
+  napi_value SetMousePrimaryButton(napi_env env, int32_t primaryButton,
+                                   napi_value handle = nullptr);
+  napi_value GetMousePrimaryButton(napi_env env, napi_value handle = nullptr);
+  napi_value SetHoverScrollState(napi_env env, bool state,
+                                 napi_value handle = nullptr);
+  napi_value GetHoverScrollState(napi_env env, napi_value handle = nullptr);
+  napi_value SetTouchpadScrollSwitch(napi_env env, bool switchFlag,
+                                     napi_value handle = nullptr);
+  napi_value GetTouchpadScrollSwitch(napi_env env, napi_value handle = nullptr);
+  napi_value SetTouchpadScrollDirection(napi_env env, bool state,
+                                        napi_value handle = nullptr);
+  napi_value GetTouchpadScrollDirection(napi_env env,
+                                        napi_value handle = nullptr);
+  napi_value SetTouchpadTapSwitch(napi_env env, bool switchFlag,
+                                  napi_value handle = nullptr);
+  napi_value GetTouchpadTapSwitch(napi_env env, napi_value handle = nullptr);
+  napi_value SetTouchpadPointerSpeed(napi_env env, int32_t speed,
+                                     napi_value handle = nullptr);
+  napi_value GetTouchpadPointerSpeed(napi_env env, napi_value handle = nullptr);
+  napi_value SetTouchpadPinchSwitch(napi_env env, bool switchFlag,
+                                    napi_value handle = nullptr);
+  napi_value GetTouchpadPinchSwitch(napi_env env, napi_value handle = nullptr);
+  napi_value SetTouchpadSwipeSwitch(napi_env env, bool switchFlag,
+                                    napi_value handle = nullptr);
+  napi_value GetTouchpadSwipeSwitch(napi_env env, napi_value handle = nullptr);
+  napi_value SetTouchpadRightClickType(napi_env env, int32_t type,
+                                       napi_value handle = nullptr);
+  napi_value GetTouchpadRightClickType(napi_env env,
+                                       napi_value handle = nullptr);
+  napi_value SetTouchpadRotateSwitch(napi_env env, bool rotateSwitch,
+                                     napi_value handle = nullptr);
+  napi_value GetTouchpadRotateSwitch(napi_env env, napi_value handle = nullptr);
 
 private:
-    napi_value SetTouchpadData(napi_env env, napi_value handle, int32_t errorCode);
-    napi_value GetTouchpadBoolData(napi_env env, napi_value handle, bool data, int32_t errorCode);
-    napi_value GetTouchpadInt32Data(napi_env env, napi_value handle, int32_t data, int32_t errorCode);
+  napi_value SetTouchpadData(napi_env env, napi_value handle,
+                             int32_t errorCode);
+  napi_value GetTouchpadBoolData(napi_env env, napi_value handle, bool data,
+                                 int32_t errorCode);
+  napi_value GetTouchpadInt32Data(napi_env env, napi_value handle, int32_t data,
+                                  int32_t errorCode);
 };
 } // namespace MMI
 } // namespace OHOS

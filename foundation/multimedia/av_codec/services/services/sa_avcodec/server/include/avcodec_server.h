@@ -21,30 +21,33 @@
 #include "nocopyable.h"
 #include "system_ability.h"
 
-
 namespace OHOS {
 namespace MediaAVCodec {
 class AVCodecServer : public SystemAbility, public AVCodecServiceStub {
-    DECLARE_SYSTEM_ABILITY(AVCodecServer);
-public:
-    explicit AVCodecServer(int32_t systemAbilityId, bool runOnCreate = true);
-    ~AVCodecServer();
+  DECLARE_SYSTEM_ABILITY(AVCodecServer);
 
-    // IStandardAVCodecService override
-    int32_t GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-                                const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &stubObject) override;
+public:
+  explicit AVCodecServer(int32_t systemAbilityId, bool runOnCreate = true);
+  ~AVCodecServer();
+
+  // IStandardAVCodecService override
+  int32_t
+  GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
+                      const sptr<IRemoteObject> &listener,
+                      sptr<IRemoteObject> &stubObject) override;
 
 protected:
-    // SystemAbility override
-    void OnDump() override;
-    void OnStart() override;
-    void OnStop() override;
-    std::optional<AVCodecServerManager::StubType> SwitchSystemId(
-        IStandardAVCodecService::AVCodecSystemAbility subSystemId);
-    int32_t Dump(int32_t fd, const std::vector<std::u16string> &args) override;
+  // SystemAbility override
+  void OnDump() override;
+  void OnStart() override;
+  void OnStop() override;
+  std::optional<AVCodecServerManager::StubType>
+  SwitchSystemId(IStandardAVCodecService::AVCodecSystemAbility subSystemId);
+  int32_t Dump(int32_t fd, const std::vector<std::u16string> &args) override;
 
 private:
-    void OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId) override;
+  void OnAddSystemAbility(int32_t systemAbilityId,
+                          const std::string &deviceId) override;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

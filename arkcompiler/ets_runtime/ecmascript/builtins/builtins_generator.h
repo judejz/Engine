@@ -22,20 +22,20 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsGenerator : public base::BuiltinsBase {
 public:
-    // 26.2.1.1 GeneratorFunction(p1, p2, … , pn, body)
-    static JSTaggedValue GeneratorFunctionConstructor(EcmaRuntimeCallInfo *argv);
+  // 26.2.1.1 GeneratorFunction(p1, p2, … , pn, body)
+  static JSTaggedValue GeneratorFunctionConstructor(EcmaRuntimeCallInfo *argv);
 
-    // 26.4.1.2 Generator.prototype.next(value)
-    static JSTaggedValue GeneratorPrototypeNext(EcmaRuntimeCallInfo *argv);
+  // 26.4.1.2 Generator.prototype.next(value)
+  static JSTaggedValue GeneratorPrototypeNext(EcmaRuntimeCallInfo *argv);
 
-    // 26.4.1.3 Generator.prototype.return(value)
-    static JSTaggedValue GeneratorPrototypeReturn(EcmaRuntimeCallInfo *argv);
+  // 26.4.1.3 Generator.prototype.return(value)
+  static JSTaggedValue GeneratorPrototypeReturn(EcmaRuntimeCallInfo *argv);
 
-    // 26.4.1.4 Generator.prototype.throw(exception)
-    static JSTaggedValue GeneratorPrototypeThrow(EcmaRuntimeCallInfo *argv);
+  // 26.4.1.4 Generator.prototype.throw(exception)
+  static JSTaggedValue GeneratorPrototypeThrow(EcmaRuntimeCallInfo *argv);
 
-    // 26.4.1.5 Generator.prototype[@@toStringTag]
+  // 26.4.1.5 Generator.prototype[@@toStringTag]
 };
-}  // namespace panda::ecmascript::builtins
+} // namespace panda::ecmascript::builtins
 
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_GENERATOR_H
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_GENERATOR_H

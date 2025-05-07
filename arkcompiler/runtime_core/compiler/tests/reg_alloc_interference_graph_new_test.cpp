@@ -60,8 +60,8 @@ public:
     // To prevent adding "remove edge" interfaces to main code,
     // edge removing is simulated via building new graph without it.
     InterferenceGraph BuildSubgraph(InterferenceGraph &orig_ig, ArenaAllocator *alloc,
-                                    std::pair<unsigned, unsigned> *edges, size_t count,
-                                    ArenaVector<unsigned> &peo, size_t peo_count)
+                                    std::pair<unsigned, unsigned> *edges, size_t count, ArenaVector<unsigned> &peo,
+                                    size_t peo_count)
     {
         InterferenceGraph ig(alloc);
         ig.Reserve(orig_ig.Size());
@@ -305,11 +305,11 @@ HWTEST_F(RegAllocInterferenceTest, reg_alloc_interference_test_012, TestSize.Lev
     ArenaAllocator allocator {SpaceType::SPACE_TYPE_COMPILER};
     InterferenceGraph ig(&allocator);
     ig.Reserve(DEFAULT_CAPACITY);
-    
+
     for (size_t i = 0; i < DEFAULT_CAPACITY; i++) {
         ig.AllocNode();
     }
-    
+
     for (size_t i = 0; i < DEFAULT_CAPACITY; i++) {
         auto x = test_edges[i].first;
         auto y = test_edges[i].second;
@@ -516,46 +516,48 @@ HWTEST_F(RegAllocInterferenceTest, reg_alloc_interference_test_015, TestSize.Lev
 
     std::stringstream out;
     ig.Dump("ig_with_phisical", false, out);
-    std::string expect_str1 = "Nodes: 14\n"
-                              "\n\n"
-                              "graph ig_with_phisical {\n"
-                              "node [colorscheme=spectral9]\n"
-                              "0 [color=0, xlabel=\"0\", tooltip=\" {inst v0}\", shape=\"hexagon\"]\n"
-                              "1 [color=1, xlabel=\"1\", tooltip=\"[1:1) {inst v1}\", shape=\"ellipse\"]\n"
-                              "2 [color=2, xlabel=\"2\", tooltip=\"[2:2) {inst v2}\", shape=\"ellipse\"]\n"
-                              "3 [color=1, xlabel=\"1\", tooltip=\"[3:3) {inst v3}\", shape=\"ellipse\"]\n"
-                              "4 [color=0, xlabel=\"0\", tooltip=\"[4:4) {inst v4}\", shape=\"ellipse\"]\n"
-                              "5 [color=2, xlabel=\"2\", tooltip=\"[5:5) {inst v5}\", shape=\"ellipse\"]\n"
-                              "6 [color=1, xlabel=\"1\", tooltip=\"[6:6) {inst v6}\", shape=\"ellipse\"]\n"
-                              "7 [color=0, xlabel=\"0\", tooltip=\"[7:7) {inst v7}\", shape=\"ellipse\"]\n"
-                              "8 [color=0, xlabel=\"0\", tooltip=\"[8:8) {inst v8}\", shape=\"ellipse\"]\n"
-                              "9 [color=1, xlabel=\"1\", tooltip=\"[9:9) {inst v9}\", shape=\"ellipse\"]\n"
-                              "10 [color=2, xlabel=\"2\", tooltip=\"[10:10) {inst v10}\", shape=\"ellipse\"]\n"
-                              "11 [color=3, xlabel=\"6\", tooltip=\"[11:11) {inst v11}\", shape=\"box\"]\n"
-                              "12 [color=4, xlabel=\"7\", tooltip=\"[12:12) {inst v12}\", shape=\"box\"]\n"
-                              "13 [color=5, xlabel=\"8\", tooltip=\"[13:13) {inst v13}\", shape=\"box\"]\n"
-                              "1--0\n2--0\n2--1\n3--0\n3--2\n4--3\n6--5\n7--5\n7--6\n9--8\n10--8\n10--9\n"
-                              "12--0\n12--11\n}\n";
+    std::string expect_str1 =
+        "Nodes: 14\n"
+        "\n\n"
+        "graph ig_with_phisical {\n"
+        "node [colorscheme=spectral9]\n"
+        "0 [color=0, xlabel=\"0\", tooltip=\" {inst v0}\", shape=\"hexagon\"]\n"
+        "1 [color=1, xlabel=\"1\", tooltip=\"[1:1) {inst v1}\", shape=\"ellipse\"]\n"
+        "2 [color=2, xlabel=\"2\", tooltip=\"[2:2) {inst v2}\", shape=\"ellipse\"]\n"
+        "3 [color=1, xlabel=\"1\", tooltip=\"[3:3) {inst v3}\", shape=\"ellipse\"]\n"
+        "4 [color=0, xlabel=\"0\", tooltip=\"[4:4) {inst v4}\", shape=\"ellipse\"]\n"
+        "5 [color=2, xlabel=\"2\", tooltip=\"[5:5) {inst v5}\", shape=\"ellipse\"]\n"
+        "6 [color=1, xlabel=\"1\", tooltip=\"[6:6) {inst v6}\", shape=\"ellipse\"]\n"
+        "7 [color=0, xlabel=\"0\", tooltip=\"[7:7) {inst v7}\", shape=\"ellipse\"]\n"
+        "8 [color=0, xlabel=\"0\", tooltip=\"[8:8) {inst v8}\", shape=\"ellipse\"]\n"
+        "9 [color=1, xlabel=\"1\", tooltip=\"[9:9) {inst v9}\", shape=\"ellipse\"]\n"
+        "10 [color=2, xlabel=\"2\", tooltip=\"[10:10) {inst v10}\", shape=\"ellipse\"]\n"
+        "11 [color=3, xlabel=\"6\", tooltip=\"[11:11) {inst v11}\", shape=\"box\"]\n"
+        "12 [color=4, xlabel=\"7\", tooltip=\"[12:12) {inst v12}\", shape=\"box\"]\n"
+        "13 [color=5, xlabel=\"8\", tooltip=\"[13:13) {inst v13}\", shape=\"box\"]\n"
+        "1--0\n2--0\n2--1\n3--0\n3--2\n4--3\n6--5\n7--5\n7--6\n9--8\n10--8\n10--9\n"
+        "12--0\n12--11\n}\n";
     EXPECT_EQ(out.str(), expect_str1);
 
     out.str("");
     ig.Dump("ig_without_phisical", true, out);
-    std::string expect_str2 = "Nodes: 14\n"
-                              "\n\n"
-                              "graph ig_without_phisical {\n"
-                              "node [colorscheme=spectral9]\n"
-                              "0 [color=0, xlabel=\"0\", tooltip=\" {inst v0}\", shape=\"hexagon\"]\n"
-                              "1 [color=1, xlabel=\"1\", tooltip=\"[1:1) {inst v1}\", shape=\"ellipse\"]\n"
-                              "2 [color=2, xlabel=\"2\", tooltip=\"[2:2) {inst v2}\", shape=\"ellipse\"]\n"
-                              "3 [color=1, xlabel=\"1\", tooltip=\"[3:3) {inst v3}\", shape=\"ellipse\"]\n"
-                              "4 [color=0, xlabel=\"0\", tooltip=\"[4:4) {inst v4}\", shape=\"ellipse\"]\n"
-                              "5 [color=2, xlabel=\"2\", tooltip=\"[5:5) {inst v5}\", shape=\"ellipse\"]\n"
-                              "6 [color=1, xlabel=\"1\", tooltip=\"[6:6) {inst v6}\", shape=\"ellipse\"]\n"
-                              "7 [color=0, xlabel=\"0\", tooltip=\"[7:7) {inst v7}\", shape=\"ellipse\"]\n"
-                              "8 [color=0, xlabel=\"0\", tooltip=\"[8:8) {inst v8}\", shape=\"ellipse\"]\n"
-                              "9 [color=1, xlabel=\"1\", tooltip=\"[9:9) {inst v9}\", shape=\"ellipse\"]\n"
-                              "10 [color=2, xlabel=\"2\", tooltip=\"[10:10) {inst v10}\", shape=\"ellipse\"]\n"
-                              "1--0\n2--0\n2--1\n3--0\n3--2\n4--3\n6--5\n7--5\n7--6\n9--8\n10--8\n10--9\n}\n";
+    std::string expect_str2 =
+        "Nodes: 14\n"
+        "\n\n"
+        "graph ig_without_phisical {\n"
+        "node [colorscheme=spectral9]\n"
+        "0 [color=0, xlabel=\"0\", tooltip=\" {inst v0}\", shape=\"hexagon\"]\n"
+        "1 [color=1, xlabel=\"1\", tooltip=\"[1:1) {inst v1}\", shape=\"ellipse\"]\n"
+        "2 [color=2, xlabel=\"2\", tooltip=\"[2:2) {inst v2}\", shape=\"ellipse\"]\n"
+        "3 [color=1, xlabel=\"1\", tooltip=\"[3:3) {inst v3}\", shape=\"ellipse\"]\n"
+        "4 [color=0, xlabel=\"0\", tooltip=\"[4:4) {inst v4}\", shape=\"ellipse\"]\n"
+        "5 [color=2, xlabel=\"2\", tooltip=\"[5:5) {inst v5}\", shape=\"ellipse\"]\n"
+        "6 [color=1, xlabel=\"1\", tooltip=\"[6:6) {inst v6}\", shape=\"ellipse\"]\n"
+        "7 [color=0, xlabel=\"0\", tooltip=\"[7:7) {inst v7}\", shape=\"ellipse\"]\n"
+        "8 [color=0, xlabel=\"0\", tooltip=\"[8:8) {inst v8}\", shape=\"ellipse\"]\n"
+        "9 [color=1, xlabel=\"1\", tooltip=\"[9:9) {inst v9}\", shape=\"ellipse\"]\n"
+        "10 [color=2, xlabel=\"2\", tooltip=\"[10:10) {inst v10}\", shape=\"ellipse\"]\n"
+        "1--0\n2--0\n2--1\n3--0\n3--2\n4--3\n6--5\n7--5\n7--6\n9--8\n10--8\n10--9\n}\n";
     EXPECT_EQ(out.str(), expect_str2);
 }
 
@@ -572,11 +574,12 @@ HWTEST_F(RegAllocInterferenceTest, reg_alloc_interference_test_016, TestSize.Lev
 
     std::stringstream out;
     ig.Dump("empty_ig", true, out);
-    std::string expect_str = "Nodes: 0\n"
-                             "\n\n"
-                             "graph empty_ig {\n"
-                             "node [colorscheme=spectral9]\n"
-                             "}\n";
+    std::string expect_str =
+        "Nodes: 0\n"
+        "\n\n"
+        "graph empty_ig {\n"
+        "node [colorscheme=spectral9]\n"
+        "}\n";
     EXPECT_EQ(out.str(), expect_str);
 }
 
@@ -610,15 +613,16 @@ HWTEST_F(RegAllocInterferenceTest, reg_alloc_interference_test_017, TestSize.Lev
 
     std::stringstream out;
     ig.Dump("same_color_error", false, out);
-    std::string expect_str = "Nodes: 2\n"
-                             "\n\n"
-                             "graph same_color_error {\n"
-                             "node [colorscheme=spectral9]\n"
-                             "0 [color=0, xlabel=\"3\", tooltip=\" {inst v0}\", shape=\"ellipse\"]\n"
-                             "1 [color=0, xlabel=\"3\", tooltip=\"[1:1) {inst v1}\", shape=\"ellipse\"]\n"
-                             "Error: Same color\n"
-                             "1--0\n"
-                             "}\n";
+    std::string expect_str =
+        "Nodes: 2\n"
+        "\n\n"
+        "graph same_color_error {\n"
+        "node [colorscheme=spectral9]\n"
+        "0 [color=0, xlabel=\"3\", tooltip=\" {inst v0}\", shape=\"ellipse\"]\n"
+        "1 [color=0, xlabel=\"3\", tooltip=\"[1:1) {inst v1}\", shape=\"ellipse\"]\n"
+        "Error: Same color\n"
+        "1--0\n"
+        "}\n";
     EXPECT_EQ(out.str(), expect_str);
 }
 }  // namespace panda::compiler

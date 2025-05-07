@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "rs_ui_share_context.h"
+
 #include "pipeline/rs_render_thread.h"
 
 namespace OHOS {
@@ -43,5 +44,5 @@ EGLContext RSUIShareContext::GetRsRenderContext() const
     return context->GetEGLContext();
 #endif
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

@@ -16,30 +16,30 @@
 #ifndef NET_ACCESS_POLICY_RDB_H
 #define NET_ACCESS_POLICY_RDB_H
 
+#include "net_access_policy.h"
 #include "rdb_errno.h"
 #include "rdb_helper.h"
 #include "rdb_open_callback.h"
+#include "rdb_predicates.h"
+#include "rdb_sql_utils.h"
 #include "rdb_store.h"
 #include "result_set.h"
-#include "rdb_sql_utils.h"
-#include "net_access_policy.h"
-#include "rdb_predicates.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 namespace NetAccessPolicyRdbFiledConst {
-    const std::string FILED_UID = "uid";
-    const std::string FILED_WIFI_POLICY = "wifiPolicy";
-    const std::string FILED_CELLULAR_POLICY = "cellularPolicy";
-    const std::string FILED_SET_FROM_CONFIG_FLAG = "setFromConfigFlag";
-    const std::string FILED_IS_BROKER = "isBroker";
+const std::string FILED_UID = "uid";
+const std::string FILED_WIFI_POLICY = "wifiPolicy";
+const std::string FILED_CELLULAR_POLICY = "cellularPolicy";
+const std::string FILED_SET_FROM_CONFIG_FLAG = "setFromConfigFlag";
+const std::string FILED_IS_BROKER = "isBroker";
 
-    constexpr int32_t FILED_COLUMN_INDEX_ZERO = 0;
-    constexpr int32_t FILED_COLUMN_INDEX_ONE = 1;
-    constexpr int32_t FILED_COLUMN_INDEX_TWO = 2;
-    constexpr int32_t FILED_COLUMN_INDEX_THREE = 3;
-    constexpr int32_t FILED_COLUMN_INDEX_FOUR = 4;
-}
+constexpr int32_t FILED_COLUMN_INDEX_ZERO = 0;
+constexpr int32_t FILED_COLUMN_INDEX_ONE = 1;
+constexpr int32_t FILED_COLUMN_INDEX_TWO = 2;
+constexpr int32_t FILED_COLUMN_INDEX_THREE = 3;
+constexpr int32_t FILED_COLUMN_INDEX_FOUR = 4;
+} // namespace NetAccessPolicyRdbFiledConst
 
 typedef struct NetAccessPolicyData {
     int32_t uid;
@@ -47,11 +47,11 @@ typedef struct NetAccessPolicyData {
     int32_t cellularPolicy;
     int32_t setFromConfigFlag;
     int32_t isBroker;
-}NetAccessPolicyData;
+} NetAccessPolicyData;
 
 class NetAccessPolicyRDB {
 public:
-    static NetAccessPolicyRDB& GetInstance();
+    static NetAccessPolicyRDB &GetInstance();
     NetAccessPolicyRDB() = default;
     ~NetAccessPolicyRDB() = default;
     int32_t InitRdbStore();
@@ -69,6 +69,7 @@ public:
     public:
         int32_t OnCreate(NativeRdb::RdbStore &rdbStore) override;
         int32_t OnUpgrade(NativeRdb::RdbStore &rdbStore, int32_t oldVersion, int32_t newVersion) override;
+
     private:
         void UpgradeDbVersionTo(NativeRdb::RdbStore &store, int newVersion);
         void AddIsBroker(NativeRdb::RdbStore &store, int newVersion);
@@ -76,7 +77,7 @@ public:
     friend class RdbDataOpenCallback;
 
 private:
-    std::shared_ptr<NativeRdb::RdbStore> rdbStore_ { nullptr };
+    std::shared_ptr<NativeRdb::RdbStore> rdbStore_{nullptr};
     NetAccessPolicyData policy_;
 };
 } // namespace NetManagerStandard

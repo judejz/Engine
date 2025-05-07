@@ -18,56 +18,46 @@
 #include "result.h"
 
 namespace OHOS {
-    namespace CryptoFramework {
-        MacImpl::MacImpl(HcfMac *macObj)
-        {
-            macObj_ = macObj;
-        }
+namespace CryptoFramework {
+MacImpl::MacImpl(HcfMac *macObj) { macObj_ = macObj; }
 
-        MacImpl::~MacImpl()
-        {
-            HcfObjDestroy(this->macObj_);
-        }
+MacImpl::~MacImpl() { HcfObjDestroy(this->macObj_); }
 
-        HcfResult MacImpl::MacInit(HcfSymKey *symKey)
-        {
-            if (macObj_ == nullptr) {
-                LOGE("fail to get mac obj!");
-                return HCF_ERR_MALLOC;
-            }
-            HcfResult res = macObj_->init(macObj_, symKey);
-            return res;
-        }
-
-        HcfResult MacImpl::MacUpdate(HcfBlob *input)
-        {
-            if (macObj_ == nullptr) {
-                LOGE("fail to get mac obj!");
-                return HCF_ERR_MALLOC;
-            }
-            HcfResult res = macObj_->update(macObj_, input);
-            return res;
-        }
-
-        HcfResult MacImpl::MacDoFinal(HcfBlob *output)
-        {
-            if (macObj_ == nullptr) {
-                LOGE("fail to get mac obj!");
-                return HCF_ERR_MALLOC;
-            }
-            HcfResult res = macObj_->doFinal(macObj_, output);
-            return res;
-        }
-
-        uint32_t MacImpl::GetMacLength()
-        {
-            if (macObj_ == nullptr) {
-                LOGE("fail to get mac obj!");
-                return HCF_ERR_MALLOC;
-            }
-            uint32_t retLen = macObj_->getMacLength(macObj_);
-            return retLen;
-        }
-
-    }
+HcfResult MacImpl::MacInit(HcfSymKey *symKey) {
+  if (macObj_ == nullptr) {
+    LOGE("fail to get mac obj!");
+    return HCF_ERR_MALLOC;
+  }
+  HcfResult res = macObj_->init(macObj_, symKey);
+  return res;
 }
+
+HcfResult MacImpl::MacUpdate(HcfBlob *input) {
+  if (macObj_ == nullptr) {
+    LOGE("fail to get mac obj!");
+    return HCF_ERR_MALLOC;
+  }
+  HcfResult res = macObj_->update(macObj_, input);
+  return res;
+}
+
+HcfResult MacImpl::MacDoFinal(HcfBlob *output) {
+  if (macObj_ == nullptr) {
+    LOGE("fail to get mac obj!");
+    return HCF_ERR_MALLOC;
+  }
+  HcfResult res = macObj_->doFinal(macObj_, output);
+  return res;
+}
+
+uint32_t MacImpl::GetMacLength() {
+  if (macObj_ == nullptr) {
+    LOGE("fail to get mac obj!");
+    return HCF_ERR_MALLOC;
+  }
+  uint32_t retLen = macObj_->getMacLength(macObj_);
+  return retLen;
+}
+
+} // namespace CryptoFramework
+} // namespace OHOS

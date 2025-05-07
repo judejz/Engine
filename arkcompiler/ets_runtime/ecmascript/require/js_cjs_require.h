@@ -16,25 +16,25 @@
 #ifndef ECMASCRIPT_REQUIRE_CJS_REQUIRE_H
 #define ECMASCRIPT_REQUIRE_CJS_REQUIRE_H
 
+#include "ecmascript/ecma_runtime_call_info.h"
 #include "ecmascript/js_object.h"
 #include "ecmascript/js_tagged_value.h"
-#include "ecmascript/ecma_runtime_call_info.h"
 
 namespace panda::ecmascript {
 class CjsRequire final : public JSObject {
 public:
-    CAST_CHECK(CjsRequire, IsCjsRequire);
+  CAST_CHECK(CjsRequire, IsCjsRequire);
 
-    // Instantiate member
-    static constexpr size_t JS_CJS_REQUIRE_OFFSET = JSObject::SIZE;
-    ACCESSORS(Cache, JS_CJS_REQUIRE_OFFSET, CACHE_OFFSET)
-    ACCESSORS(Parent, CACHE_OFFSET, SIZE)
+  // Instantiate member
+  static constexpr size_t JS_CJS_REQUIRE_OFFSET = JSObject::SIZE;
+  ACCESSORS(Cache, JS_CJS_REQUIRE_OFFSET, CACHE_OFFSET)
+  ACCESSORS(Parent, CACHE_OFFSET, SIZE)
 
-    DECL_DUMP()
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, JS_CJS_REQUIRE_OFFSET, SIZE)
+  DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, JS_CJS_REQUIRE_OFFSET, SIZE)
 
-    static JSTaggedValue Main(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Resolve(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Main(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Resolve(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_REQUIRE_JS_CJS_REQUIRE_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_REQUIRE_JS_CJS_REQUIRE_H

@@ -32,255 +32,237 @@ namespace NativePreferences {
 
 ExecutorPool PreferencesBase::executorPool_ = ExecutorPool(1, 0);
 
-PreferencesBase::PreferencesBase(const Options &options) : options_(options)
-{
+PreferencesBase::PreferencesBase(const Options &options) : options_(options) {}
+
+PreferencesBase::~PreferencesBase() {}
+
+PreferencesValue PreferencesBase::Get(const std::string &key,
+                                      const PreferencesValue &defValue) {
+  return defValue;
 }
 
-PreferencesBase::~PreferencesBase()
-{
+int PreferencesBase::Put(const std::string &key,
+                         const PreferencesValue &value) {
+  return E_OK;
 }
 
-PreferencesValue PreferencesBase::Get(const std::string &key, const PreferencesValue &defValue)
-{
+int PreferencesBase::GetInt(const std::string &key, const int &defValue = {}) {
+  PreferencesValue preferencesValue = Get(key, defValue);
+  if (!preferencesValue.IsInt()) {
     return defValue;
+  }
+  return preferencesValue;
 }
 
-int PreferencesBase::Put(const std::string &key, const PreferencesValue &value)
-{
+std::string PreferencesBase::GetString(const std::string &key,
+                                       const std::string &defValue = {}) {
+  PreferencesValue preferencesValue = Get(key, defValue);
+  if (!preferencesValue.IsString()) {
+    return defValue;
+  }
+  return preferencesValue;
+}
+bool PreferencesBase::GetBool(const std::string &key,
+                              const bool &defValue = {}) {
+  PreferencesValue preferencesValue = Get(key, defValue);
+  if (!preferencesValue.IsBool()) {
+    return defValue;
+  }
+  return preferencesValue;
+}
+float PreferencesBase::GetFloat(const std::string &key,
+                                const float &defValue = {}) {
+  PreferencesValue preferencesValue = Get(key, defValue);
+  if (!preferencesValue.IsFloat()) {
+    return defValue;
+  }
+  return preferencesValue;
+}
+
+double PreferencesBase::GetDouble(const std::string &key,
+                                  const double &defValue = {}) {
+  PreferencesValue preferencesValue = Get(key, defValue);
+  if (!preferencesValue.IsDouble()) {
+    return defValue;
+  }
+  return preferencesValue;
+}
+
+int64_t PreferencesBase::GetLong(const std::string &key,
+                                 const int64_t &defValue = {}) {
+  PreferencesValue preferencesValue = Get(key, defValue);
+  if (!preferencesValue.IsLong()) {
+    return defValue;
+  }
+  return preferencesValue;
+}
+
+std::map<std::string, PreferencesValue> PreferencesBase::GetAll() { return {}; }
+
+bool PreferencesBase::HasKey(const std::string &key) { return true; }
+
+int PreferencesBase::PutInt(const std::string &key, int value) {
+  return Put(key, value);
+}
+
+int PreferencesBase::PutString(const std::string &key,
+                               const std::string &value) {
+  return Put(key, value);
+}
+
+int PreferencesBase::PutBool(const std::string &key, bool value) {
+  return Put(key, value);
+}
+
+int PreferencesBase::PutLong(const std::string &key, int64_t value) {
+  return Put(key, value);
+}
+
+int PreferencesBase::PutFloat(const std::string &key, float value) {
+  return Put(key, value);
+}
+int PreferencesBase::PutDouble(const std::string &key, double value) {
+  return Put(key, value);
+}
+int PreferencesBase::Delete(const std::string &key) { return E_OK; }
+
+int PreferencesBase::Clear() { return E_OK; }
+
+void PreferencesBase::Flush() {}
+
+int PreferencesBase::FlushSync() { return E_OK; }
+
+int PreferencesBase::RegisterObserver(
+    std::shared_ptr<PreferencesObserver> preferencesObserver,
+    RegisterMode mode) {
+  std::unique_lock<std::shared_mutex> writeLock(obseverMetux_);
+  if (mode == RegisterMode::LOCAL_CHANGE) {
+    std::weak_ptr<PreferencesObserver> weakPreferencesObserver =
+        preferencesObserver;
+    localObservers_.push_back(weakPreferencesObserver);
+  } else if (mode == RegisterMode::MULTI_PRECESS_CHANGE) {
+    auto dataObsMgrClient = DataObsMgrClient::GetInstance();
+    if (dataObsMgrClient == nullptr) {
+      return E_GET_DATAOBSMGRCLIENT_FAIL;
+    }
+    sptr<DataPreferencesObserverStub> observer(
+        new (std::nothrow) DataPreferencesObserverStub(preferencesObserver));
+    int errcode = dataObsMgrClient->RegisterObserver(MakeUri(), observer);
+    if (errcode != 0) {
+      LOG_ERROR(
+          "RegisterObserver multiProcessChange failed, errCode %{public}d",
+          errcode);
+      return errcode;
+    }
+    multiProcessObservers_.push_back(observer);
+  }
+  LOG_INFO("The local observer subscribed succeeded.");
+  return E_OK;
+}
+
+int PreferencesBase::UnRegisterDataObserver(
+    std::shared_ptr<PreferencesObserver> preferencesObserver,
+    const std::vector<std::string> &keys) {
+  std::unique_lock<std::shared_mutex> writeLock(obseverMetux_);
+  auto it = dataObserversMap_.find(preferencesObserver);
+  if (it == dataObserversMap_.end()) {
     return E_OK;
-}
-
-int PreferencesBase::GetInt(const std::string &key, const int &defValue = {})
-{
-    PreferencesValue preferencesValue = Get(key, defValue);
-    if (!preferencesValue.IsInt()) {
-        return defValue;
+  }
+  for (const auto &key : keys) {
+    auto keyIt = it->second.find(key);
+    if (keyIt != it->second.end()) {
+      it->second.erase(key);
     }
-    return preferencesValue;
-}
-
-std::string PreferencesBase::GetString(const std::string &key, const std::string &defValue = {})
-{
-    PreferencesValue preferencesValue = Get(key, defValue);
-    if (!preferencesValue.IsString()) {
-        return defValue;
-    }
-    return preferencesValue;
-}
-bool PreferencesBase::GetBool(const std::string &key, const bool &defValue = {})
-{
-    PreferencesValue preferencesValue = Get(key, defValue);
-    if (!preferencesValue.IsBool()) {
-        return defValue;
-    }
-    return preferencesValue;
-}
-float PreferencesBase::GetFloat(const std::string &key, const float &defValue = {})
-{
-    PreferencesValue preferencesValue = Get(key, defValue);
-    if (!preferencesValue.IsFloat()) {
-        return defValue;
-    }
-    return preferencesValue;
-}
-
-double PreferencesBase::GetDouble(const std::string &key, const double &defValue = {})
-{
-    PreferencesValue preferencesValue = Get(key, defValue);
-    if (!preferencesValue.IsDouble()) {
-        return defValue;
-    }
-    return preferencesValue;
-}
-
-int64_t PreferencesBase::GetLong(const std::string &key, const int64_t &defValue = {})
-{
-    PreferencesValue preferencesValue = Get(key, defValue);
-    if (!preferencesValue.IsLong()) {
-        return defValue;
-    }
-    return preferencesValue;
-}
-
-std::map<std::string, PreferencesValue> PreferencesBase::GetAll()
-{
-    return {};
-}
-
-bool PreferencesBase::HasKey(const std::string &key)
-{
-    return true;
-}
-
-int PreferencesBase::PutInt(const std::string &key, int value)
-{
-    return Put(key, value);
-}
-
-int PreferencesBase::PutString(const std::string &key, const std::string &value)
-{
-    return Put(key, value);
-}
-
-int PreferencesBase::PutBool(const std::string &key, bool value)
-{
-    return Put(key, value);
-}
-
-int PreferencesBase::PutLong(const std::string &key, int64_t value)
-{
-    return Put(key, value);
-}
-
-int PreferencesBase::PutFloat(const std::string &key, float value)
-{
-    return Put(key, value);
-}
-int PreferencesBase::PutDouble(const std::string &key, double value)
-{
-    return Put(key, value);
-}
-int PreferencesBase::Delete(const std::string &key)
-{
+  }
+  LOG_DEBUG("UnRegisterObserver keysSize:%{public}zu, curSize:%{public}zu",
+            keys.size(), it->second.size());
+  if (keys.empty()) {
+    it->second.clear();
+  }
+  if (it->second.empty()) {
+    it = dataObserversMap_.erase(it);
+    LOG_DEBUG("UnRegisterObserver finish. obSize:%{public}zu",
+              dataObserversMap_.size());
     return E_OK;
+  }
+  LOG_DEBUG(
+      "UnRegisterObserver finish, observer need reserve. obSize:%{public}zu",
+      dataObserversMap_.size());
+  return E_OBSERVER_RESERVE;
 }
 
-int PreferencesBase::Clear()
-{
-    return E_OK;
+std::string PreferencesBase::GetGroupId() const { return options_.dataGroupId; }
+
+int PreferencesBase::CloseDb() { return E_OK; }
+
+int PreferencesBase::RegisterDataObserver(
+    std::shared_ptr<PreferencesObserver> preferencesObserver,
+    const std::vector<std::string> &keys) {
+  std::unique_lock<std::shared_mutex> writeLock(obseverMetux_);
+  auto it = dataObserversMap_.find(preferencesObserver);
+  if (it == dataObserversMap_.end()) {
+    std::set<std::string> callKeys(keys.begin(), keys.end());
+    std::weak_ptr<PreferencesObserver> weakPreferencesObserver =
+        preferencesObserver;
+    dataObserversMap_.insert({weakPreferencesObserver, std::move(callKeys)});
+  } else {
+    it->second.insert(keys.begin(), keys.end());
+  }
+  return E_OK;
 }
 
-void PreferencesBase::Flush()
-{
-}
-
-int PreferencesBase::FlushSync()
-{
-    return E_OK;
-}
-
-int PreferencesBase::RegisterObserver(std::shared_ptr<PreferencesObserver> preferencesObserver, RegisterMode mode)
-{
-    std::unique_lock<std::shared_mutex> writeLock(obseverMetux_);
-    if (mode == RegisterMode::LOCAL_CHANGE) {
-        std::weak_ptr<PreferencesObserver> weakPreferencesObserver = preferencesObserver;
-        localObservers_.push_back(weakPreferencesObserver);
-    } else if (mode == RegisterMode::MULTI_PRECESS_CHANGE) {
-        auto dataObsMgrClient = DataObsMgrClient::GetInstance();
-        if (dataObsMgrClient == nullptr) {
-            return E_GET_DATAOBSMGRCLIENT_FAIL;
-        }
-        sptr<DataPreferencesObserverStub> observer(new (std::nothrow) DataPreferencesObserverStub(preferencesObserver));
-        int errcode = dataObsMgrClient->RegisterObserver(MakeUri(), observer);
-        if (errcode != 0) {
-            LOG_ERROR("RegisterObserver multiProcessChange failed, errCode %{public}d", errcode);
-            return errcode;
-        }
-        multiProcessObservers_.push_back(observer);
-    }
-    LOG_INFO("The local observer subscribed succeeded.");
-    return E_OK;
-}
-
-int PreferencesBase::UnRegisterDataObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
-    const std::vector<std::string> &keys)
-{
-    std::unique_lock<std::shared_mutex> writeLock(obseverMetux_);
-    auto it = dataObserversMap_.find(preferencesObserver);
-    if (it == dataObserversMap_.end()) {
-        return E_OK;
-    }
-    for (const auto &key : keys) {
-        auto keyIt = it->second.find(key);
-        if (keyIt != it->second.end()) {
-            it->second.erase(key);
-        }
-    }
-    LOG_DEBUG("UnRegisterObserver keysSize:%{public}zu, curSize:%{public}zu", keys.size(), it->second.size());
-    if (keys.empty()) {
-        it->second.clear();
-    }
-    if (it->second.empty()) {
-        it = dataObserversMap_.erase(it);
-        LOG_DEBUG("UnRegisterObserver finish. obSize:%{public}zu", dataObserversMap_.size());
-        return E_OK;
-    }
-    LOG_DEBUG("UnRegisterObserver finish, observer need reserve. obSize:%{public}zu", dataObserversMap_.size());
-    return E_OBSERVER_RESERVE;
-}
-
-std::string PreferencesBase::GetGroupId() const
-{
-    return options_.dataGroupId;
-}
-
-int PreferencesBase::CloseDb()
-{
-    return E_OK;
-}
-
-int PreferencesBase::RegisterDataObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
-    const std::vector<std::string> &keys)
-{
-    std::unique_lock<std::shared_mutex> writeLock(obseverMetux_);
-    auto it = dataObserversMap_.find(preferencesObserver);
-    if (it == dataObserversMap_.end()) {
-        std::set<std::string> callKeys(keys.begin(), keys.end());
-        std::weak_ptr<PreferencesObserver> weakPreferencesObserver = preferencesObserver;
-        dataObserversMap_.insert({weakPreferencesObserver, std::move(callKeys)});
-    } else {
-        it->second.insert(keys.begin(), keys.end());
+int PreferencesBase::UnRegisterObserver(
+    std::shared_ptr<PreferencesObserver> preferencesObserver,
+    RegisterMode mode) {
+  std::unique_lock<std::shared_mutex> writeLock(obseverMetux_);
+  if (mode == RegisterMode::LOCAL_CHANGE) {
+    for (auto it = localObservers_.begin(); it != localObservers_.end(); ++it) {
+      std::weak_ptr<PreferencesObserver> weakPreferencesObserver = *it;
+      std::shared_ptr<PreferencesObserver> sharedObserver =
+          weakPreferencesObserver.lock();
+      if (!sharedObserver || sharedObserver == preferencesObserver) {
+        localObservers_.erase(it);
+        break;
+      }
     }
     return E_OK;
+  }
+  for (auto it = multiProcessObservers_.begin();
+       it != multiProcessObservers_.end(); ++it) {
+    std::shared_ptr<PreferencesObserver> sharedObserver =
+        (*it)->preferencesObserver_.lock();
+    if (!sharedObserver || sharedObserver == preferencesObserver) {
+      auto dataObsMgrClient = DataObsMgrClient::GetInstance();
+      if (dataObsMgrClient == nullptr) {
+        return E_GET_DATAOBSMGRCLIENT_FAIL;
+      }
+      int errcode = dataObsMgrClient->UnregisterObserver(MakeUri(), *it);
+      if (errcode != 0) {
+        LOG_ERROR(
+            "UnRegisterObserver multiProcessChange failed, errCode %{public}d",
+            errcode);
+        return errcode;
+      }
+      multiProcessObservers_.erase(it);
+      break;
+    }
+  }
+  LOG_INFO("The observer unsubscribed succeeded.");
+  return E_OK;
 }
 
-int PreferencesBase::UnRegisterObserver(std::shared_ptr<PreferencesObserver> preferencesObserver, RegisterMode mode)
-{
-    std::unique_lock<std::shared_mutex> writeLock(obseverMetux_);
-    if (mode == RegisterMode::LOCAL_CHANGE) {
-        for (auto it = localObservers_.begin(); it != localObservers_.end(); ++it) {
-            std::weak_ptr<PreferencesObserver> weakPreferencesObserver = *it;
-            std::shared_ptr<PreferencesObserver> sharedObserver = weakPreferencesObserver.lock();
-            if (!sharedObserver || sharedObserver == preferencesObserver) {
-                localObservers_.erase(it);
-                break;
-            }
-        }
-        return E_OK;
-    }
-    for (auto it = multiProcessObservers_.begin(); it != multiProcessObservers_.end(); ++it) {
-        std::shared_ptr<PreferencesObserver> sharedObserver = (*it)->preferencesObserver_.lock();
-        if (!sharedObserver || sharedObserver == preferencesObserver) {
-            auto dataObsMgrClient = DataObsMgrClient::GetInstance();
-            if (dataObsMgrClient == nullptr) {
-                return E_GET_DATAOBSMGRCLIENT_FAIL;
-            }
-            int errcode = dataObsMgrClient->UnregisterObserver(MakeUri(), *it);
-            if (errcode != 0) {
-                LOG_ERROR("UnRegisterObserver multiProcessChange failed, errCode %{public}d", errcode);
-                return errcode;
-            }
-            multiProcessObservers_.erase(it);
-            break;
-        }
-    }
-    LOG_INFO("The observer unsubscribed succeeded.");
-    return E_OK;
-}
+Uri PreferencesBase::MakeUri(const std::string &key) {
+  std::string uriStr;
+  if (options_.dataGroupId.empty()) {
+    uriStr = STR_SCHEME + options_.bundleName + STR_SLASH + options_.filePath;
+  } else {
+    uriStr = STR_SCHEME + options_.dataGroupId + STR_SLASH + options_.filePath;
+  }
 
-Uri PreferencesBase::MakeUri(const std::string &key)
-{
-    std::string uriStr;
-    if (options_.dataGroupId.empty()) {
-        uriStr = STR_SCHEME + options_.bundleName + STR_SLASH + options_.filePath;
-    } else {
-        uriStr = STR_SCHEME + options_.dataGroupId + STR_SLASH + options_.filePath;
-    }
-
-    if (!key.empty()) {
-        uriStr = uriStr + STR_QUERY + key;
-    }
-    return Uri(uriStr);
+  if (!key.empty()) {
+    uriStr = uriStr + STR_QUERY + key;
+  }
+  return Uri(uriStr);
 }
 } // End of namespace NativePreferences
 } // End of namespace OHOS

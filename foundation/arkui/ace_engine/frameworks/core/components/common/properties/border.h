@@ -41,8 +41,8 @@ public:
     }
     Border(const BorderEdge& left, const BorderEdge& top, const BorderEdge& right, const BorderEdge& bottom);
 
-    Border(const BorderImageEdge& leftImage, const BorderImageEdge& topImage,
-        const BorderImageEdge& rightImage, const BorderImageEdge& bottomImage);
+    Border(const BorderImageEdge& leftImage, const BorderImageEdge& topImage, const BorderImageEdge& rightImage,
+        const BorderImageEdge& bottomImage);
 
     ~Border() = default;
 
@@ -62,8 +62,8 @@ public:
     }
     bool BorderImageIsValid() const
     {
-        return borderImageLeft_.IsValid() && borderImageRight_.IsValid() &&
-               borderImageBottom_.IsValid() && borderImageTop_.IsValid();
+        return borderImageLeft_.IsValid() && borderImageRight_.IsValid() && borderImageBottom_.IsValid() &&
+               borderImageTop_.IsValid();
     }
 
     bool IsAllSolidStyle() const

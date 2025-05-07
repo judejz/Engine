@@ -27,6 +27,6 @@ constexpr size_t TRANSFORMED_CHAR_NUM = 4;
 std::string Base64Encode(const std::string &inputString);
 std::string Base64Decode(const std::string &base64String);
 
-}  // namespace panda::es2panda::util
+} // namespace panda::es2panda::util
 
 #endif

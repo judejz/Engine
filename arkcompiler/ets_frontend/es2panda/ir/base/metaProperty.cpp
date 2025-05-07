@@ -16,53 +16,51 @@
 #include "metaProperty.h"
 
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
 void MetaProperty::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void MetaProperty::Dump(ir::AstDumper *dumper) const
-{
-    const char *kind = nullptr;
+void MetaProperty::Dump(ir::AstDumper *dumper) const {
+  const char *kind = nullptr;
 
-    switch (kind_) {
-        case MetaPropertyKind::NEW_TARGET: {
-            kind = "new.Target";
-            break;
-        }
-        case MetaPropertyKind::IMPORT_META: {
-            kind = "import.Meta";
-            break;
-        }
-        default: {
-            UNREACHABLE();
-        }
-    }
+  switch (kind_) {
+  case MetaPropertyKind::NEW_TARGET: {
+    kind = "new.Target";
+    break;
+  }
+  case MetaPropertyKind::IMPORT_META: {
+    kind = "import.Meta";
+    break;
+  }
+  default: {
+    UNREACHABLE();
+  }
+  }
 
-    dumper->Add({{"type", "MetaProperty"}, {"kind", kind}});
+  dumper->Add({{"type", "MetaProperty"}, {"kind", kind}});
 }
 
-void MetaProperty::Compile(compiler::PandaGen *pg) const
-{
-    if (kind_ == ir::MetaProperty::MetaPropertyKind::NEW_TARGET) {
-        pg->GetNewTarget(this);
-        return;
-    }
+void MetaProperty::Compile(compiler::PandaGen *pg) const {
+  if (kind_ == ir::MetaProperty::MetaPropertyKind::NEW_TARGET) {
+    pg->GetNewTarget(this);
+    return;
+  }
 
-    if (kind_ == ir::MetaProperty::MetaPropertyKind::IMPORT_META) {
-        // TODO()
-        pg->Unimplemented();
-    }
+  if (kind_ == ir::MetaProperty::MetaPropertyKind::IMPORT_META) {
+    // TODO()
+    pg->Unimplemented();
+  }
 }
 
-checker::Type *MetaProperty::Check(checker::Checker *checker) const
-{
-    // TODO(aszilagyi)
-    return checker->GlobalAnyType();
+checker::Type *MetaProperty::Check(checker::Checker *checker) const {
+  // TODO(aszilagyi)
+  return checker->GlobalAnyType();
 }
 
-void MetaProperty::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void MetaProperty::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                              [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

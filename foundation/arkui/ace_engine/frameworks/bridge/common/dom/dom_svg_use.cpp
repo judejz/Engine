@@ -21,7 +21,6 @@ namespace OHOS::Ace::Framework {
 
 DOMSvgUse::DOMSvgUse(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
 
-
 RefPtr<Component> DOMSvgUse::GetSpecializedComponent()
 {
     return useComponent_;

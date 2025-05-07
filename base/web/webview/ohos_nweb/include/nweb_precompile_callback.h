@@ -24,18 +24,20 @@ public:
     NWebPrecompileCallback() = default;
     ~NWebPrecompileCallback() = default;
 
-    void OnReceiveValue(std::shared_ptr<NWebMessage> value) override {
+    void OnReceiveValue(std::shared_ptr<NWebMessage> value) override
+    {
         if (callback_) {
             callback_(value->GetInt64());
         }
     }
 
-    void SetCallback(const std::function<void(int64_t)> &&callback) {
+    void SetCallback(const std::function<void(int64_t)>&& callback)
+    {
         callback_ = callback;
     }
 
 private:
     std::function<void(int64_t)> callback_;
 };
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 #endif // NWEB_PRECOMPILE_CALLBACK_H

@@ -44,7 +44,6 @@
 #include "core/image/image_source_info.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-
 namespace OHOS::Ace::NG {
 namespace {
 constexpr char SPLIT_LEFT_KEY[] = "container_modal_split_left_button";

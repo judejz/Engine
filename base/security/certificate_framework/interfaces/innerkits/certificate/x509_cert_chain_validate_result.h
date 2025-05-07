@@ -20,8 +20,8 @@
 
 typedef struct HcfX509CertChainValidateResult HcfX509CertChainValidateResult;
 struct HcfX509CertChainValidateResult {
-    HcfX509TrustAnchor *trustAnchor; // X509TrustAnchor
-    HcfX509Certificate *entityCert;  // entityCert: X509Cert
+  HcfX509TrustAnchor *trustAnchor; // X509TrustAnchor
+  HcfX509Certificate *entityCert;  // entityCert: X509Cert
 };
 
 #endif // X509_CERT_CHAIN_VALIDATE_RESULT_H

@@ -15,8 +15,6 @@
 
 #include "core/components/scene_viewer/rosen_render_scene_viewer.h"
 
-#include "base/log/ace_trace.h"
-#include "core/pipeline/base/rosen_render_context.h"
 #include "graphics_manager.h"
 #include "graphics_task.h"
 #include "include/core/SkFont.h"
@@ -25,10 +23,13 @@
 #include "render_service_client/core/ui/rs_ui_director.h"
 #include "render_service_client/core/ui/rs_ui_share_context.h"
 
+#include "base/log/ace_trace.h"
+#include "core/pipeline/base/rosen_render_context.h"
+
 namespace OHOS::Ace {
 
-RosenRenderSceneViewer::RosenRenderSceneViewer(uint32_t key) : RenderSceneViewer(key),
-    textureLayer_(std::make_shared<OHOS::Render3D::TextureLayer>())
+RosenRenderSceneViewer::RosenRenderSceneViewer(uint32_t key)
+    : RenderSceneViewer(key), textureLayer_(std::make_shared<OHOS::Render3D::TextureLayer>())
 {
     auto pipelineContext = GetContext().Upgrade();
     if (pipelineContext == nullptr) {
@@ -36,7 +37,7 @@ RosenRenderSceneViewer::RosenRenderSceneViewer(uint32_t key) : RenderSceneViewer
         return;
     }
 
-    const auto &rsUIDirector = pipelineContext->GetRSUIDirector();
+    const auto& rsUIDirector = pipelineContext->GetRSUIDirector();
     if (rsUIDirector == nullptr) {
         LOGE("SceneView RosenRender RSUIDirector null");
         return;

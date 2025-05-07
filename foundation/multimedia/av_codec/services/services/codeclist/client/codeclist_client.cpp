@@ -14,69 +14,74 @@
  */
 
 #include "codeclist_client.h"
-#include "avcodec_log.h"
 #include "avcodec_errors.h"
+#include "avcodec_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK,
+                                               "CodecListClient"};
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
 using namespace Media;
-std::shared_ptr<CodecListClient> CodecListClient::Create(const sptr<IStandardCodecListService> &ipcProxy)
-{
-    CHECK_AND_RETURN_RET_LOG(ipcProxy != nullptr, nullptr, "Create codeclist client failed: ipcProxy is nullptr");
-    std::shared_ptr<CodecListClient> codecList = std::make_shared<CodecListClient>(ipcProxy);
-    return codecList;
+std::shared_ptr<CodecListClient>
+CodecListClient::Create(const sptr<IStandardCodecListService> &ipcProxy) {
+  CHECK_AND_RETURN_RET_LOG(
+      ipcProxy != nullptr, nullptr,
+      "Create codeclist client failed: ipcProxy is nullptr");
+  std::shared_ptr<CodecListClient> codecList =
+      std::make_shared<CodecListClient>(ipcProxy);
+  return codecList;
 }
 
-CodecListClient::CodecListClient(const sptr<IStandardCodecListService> &ipcProxy) : codecListProxy_(ipcProxy)
-{
-    AVCODEC_LOGD("Create CodecListClient instances successful");
+CodecListClient::CodecListClient(
+    const sptr<IStandardCodecListService> &ipcProxy)
+    : codecListProxy_(ipcProxy) {
+  AVCODEC_LOGD("Create CodecListClient instances successful");
 }
 
-CodecListClient::~CodecListClient()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (codecListProxy_ != nullptr) {
-        (void)codecListProxy_->DestroyStub();
-    }
-    AVCODEC_LOGD("Destroy codecListClient instances successful");
+CodecListClient::~CodecListClient() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (codecListProxy_ != nullptr) {
+    (void)codecListProxy_->DestroyStub();
+  }
+  AVCODEC_LOGD("Destroy codecListClient instances successful");
 }
 
-void CodecListClient::AVCodecServerDied()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    codecListProxy_ = nullptr;
+void CodecListClient::AVCodecServerDied() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  codecListProxy_ = nullptr;
 }
 
-bool CodecListClient::IsServiceDied()
-{
-    return codecListProxy_ == nullptr;
+bool CodecListClient::IsServiceDied() { return codecListProxy_ == nullptr; }
+
+std::string CodecListClient::FindDecoder(const Format &format) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  CHECK_AND_RETURN_RET_LOG(
+      codecListProxy_ != nullptr, "",
+      "Find decoder failed: codeclist service does not exist.");
+  return codecListProxy_->FindDecoder(format);
 }
 
-std::string CodecListClient::FindDecoder(const Format &format)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(codecListProxy_ != nullptr, "", "Find decoder failed: codeclist service does not exist.");
-    return codecListProxy_->FindDecoder(format);
+std::string CodecListClient::FindEncoder(const Format &format) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  CHECK_AND_RETURN_RET_LOG(
+      codecListProxy_ != nullptr, "",
+      "Find encoder failed: codeclist service does not exist.");
+  return codecListProxy_->FindEncoder(format);
 }
 
-std::string CodecListClient::FindEncoder(const Format &format)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(codecListProxy_ != nullptr, "", "Find encoder failed: codeclist service does not exist.");
-    return codecListProxy_->FindEncoder(format);
-}
-
-int32_t CodecListClient::GetCapability(CapabilityData &capabilityData, const std::string &mime, const bool isEncoder,
-                                       const AVCodecCategory &category)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(codecListProxy_ != nullptr, AVCS_ERR_NO_MEMORY,
-                             "Get capability failed: codeclist service does not exist.");
-    return codecListProxy_->GetCapability(capabilityData, mime, isEncoder, category);
+int32_t CodecListClient::GetCapability(CapabilityData &capabilityData,
+                                       const std::string &mime,
+                                       const bool isEncoder,
+                                       const AVCodecCategory &category) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  CHECK_AND_RETURN_RET_LOG(
+      codecListProxy_ != nullptr, AVCS_ERR_NO_MEMORY,
+      "Get capability failed: codeclist service does not exist.");
+  return codecListProxy_->GetCapability(capabilityData, mime, isEncoder,
+                                        category);
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

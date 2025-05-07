@@ -20,8 +20,9 @@
 #include <vector>
 
 #include "include/core/SkFontMgr.h"
-#include "text/font_mgr.h"
 #include "utils.h"
+
+#include "text/font_mgr.h"
 
 namespace OHOS {
 namespace Rosen {

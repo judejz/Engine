@@ -16,10 +16,10 @@
 #ifndef DISTRIBUTEDDATAMGR_NATIVERDB_RDB_PLATFORM_H
 #define DISTRIBUTEDDATAMGR_NATIVERDB_RDB_PLATFORM_H
 
+#include "unistd.h"
 #include <cstdint>
 #include <string>
 #include <sys/stat.h>
-#include "unistd.h"
 #ifdef WINDOWS_PLATFORM
 #include <dir.h>
 #endif
@@ -27,30 +27,28 @@
 namespace OHOS {
 namespace NativeRdb {
 static constexpr mode_t DIR_RIGHT = 0771;
-static UNUSED_FUNCTION uint32_t GetUid()
-{
+static UNUSED_FUNCTION uint32_t GetUid() {
 #ifdef WINDOWS_PLATFORM
-    return 0;
+  return 0;
 #else
-    return getuid();
+  return getuid();
 #endif
 }
 
-static UNUSED_FUNCTION int MkDir(const std::string &filePath, mode_t dirRight = DIR_RIGHT)
-{
+static UNUSED_FUNCTION int MkDir(const std::string &filePath,
+                                 mode_t dirRight = DIR_RIGHT) {
 #ifdef WINDOWS_PLATFORM
-    return mkdir(filePath.c_str());
+  return mkdir(filePath.c_str());
 #else
-    return mkdir(filePath.c_str(), dirRight);
+  return mkdir(filePath.c_str(), dirRight);
 #endif
 }
 
-static UNUSED_FUNCTION uint64_t GetThreadId()
-{
+static UNUSED_FUNCTION uint64_t GetThreadId() {
 #ifdef WINDOWS_PLATFORM
-    return 0;
+  return 0;
 #else
-    return (uint64_t)pthread_self();
+  return (uint64_t)pthread_self();
 #endif
 }
 

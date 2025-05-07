@@ -109,7 +109,7 @@ public:
     bool IsTablet() const
     {
         return SystemProperties::GetDeviceType() == DeviceType::TABLET ||
-            SystemProperties::GetDeviceType() == DeviceType::TWO_IN_ONE;
+               SystemProperties::GetDeviceType() == DeviceType::TWO_IN_ONE;
     }
     void CalculateRatingSize();
     void FireChangeEvent();
@@ -153,14 +153,11 @@ protected:
     void AnimateMouseHoverEnter() override;
     void AnimateMouseHoverExit() override;
     virtual bool HandleMouseEvent(const MouseEvent& event) override;
-    virtual void PaintFocus(
-        const Offset& offset, double rrectRadius, const Size& boardSize, RenderContext& context) {}
+    virtual void PaintFocus(const Offset& offset, double rrectRadius, const Size& boardSize, RenderContext& context) {}
 #ifndef USE_ROSEN_DRAWING
-    virtual void PaintFocus(
-        const Offset& offset, double rrectRadius, const Size& boardSize, SkCanvas* canvas) {}
+    virtual void PaintFocus(const Offset& offset, double rrectRadius, const Size& boardSize, SkCanvas* canvas) {}
 #else
-    virtual void PaintFocus(
-        const Offset& offset, double rrectRadius, const Size& boardSize, RSCanvas* canvas) {}
+    virtual void PaintFocus(const Offset& offset, double rrectRadius, const Size& boardSize, RSCanvas* canvas) {}
 #endif
     static void ConstrainScore(double& score, double lowerBoundary, double upperBoundary);
 

@@ -31,25 +31,28 @@
 namespace OHOS {
 namespace Media {
 namespace {
-    using uint_8 = byte;
+using uint_8 = byte;
 }
 class TiffParser {
 public:
-    // For tiff exif, decode exif buffer to ExifData struct.
-    static void Decode(const unsigned char *dataPtr, const uint32_t &size, ExifData **exifData);
-    // For tiff exif, encode ExifData struct to exif buffer
-    static void Encode(unsigned char **dataPtr, uint32_t &size, ExifData *exifData);
+  // For tiff exif, decode exif buffer to ExifData struct.
+  static void Decode(const unsigned char *dataPtr, const uint32_t &size,
+                     ExifData **exifData);
+  // For tiff exif, encode ExifData struct to exif buffer
+  static void Encode(unsigned char **dataPtr, uint32_t &size,
+                     ExifData *exifData);
 
-    // For jpeg exif, decode exif buffer to ExifData struct
-    static void DecodeJpegExif(const unsigned char *dataPtr, const uint32_t &size, ExifData **exifData);
-    // For jpeg exif, encode ExifData struct to exif buffer
-    static void EncodeJpegExif(unsigned char **dataPtr, uint32_t &size, ExifData *exifData);
+  // For jpeg exif, decode exif buffer to ExifData struct
+  static void DecodeJpegExif(const unsigned char *dataPtr, const uint32_t &size,
+                             ExifData **exifData);
+  // For jpeg exif, encode ExifData struct to exif buffer
+  static void EncodeJpegExif(unsigned char **dataPtr, uint32_t &size,
+                             ExifData *exifData);
 
-    // For tiff, find tiff header pos
-    static size_t FindTiffPos(const DataBuf &dataBuf);
-    static size_t FindTiffPos(const byte *dataBuf, size_t bufLength);
+  // For tiff, find tiff header pos
+  static size_t FindTiffPos(const DataBuf &dataBuf);
+  static size_t FindTiffPos(const byte *dataBuf, size_t bufLength);
 };
-
 
 } // namespace Media
 } // namespace OHOS

@@ -21,62 +21,51 @@
 namespace OHOS {
 namespace Media {
 namespace OSAL {
-ScopedLock::ScopedLock() : mutex_(nullptr)
-{
-}
+ScopedLock::ScopedLock() : mutex_(nullptr) {}
 
-ScopedLock::ScopedLock(Mutex& mutex) : mutex_(&mutex)
-{
-    mutex_->Lock();
-}
+ScopedLock::ScopedLock(Mutex &mutex) : mutex_(&mutex) { mutex_->Lock(); }
 
-ScopedLock::~ScopedLock()
-{
-    if (mutex_ != nullptr) {
-        mutex_->Unlock();
-        mutex_ = nullptr;
-    }
-}
-
-ScopedLock::ScopedLock(ScopedLock&& other) noexcept
-{
+ScopedLock::~ScopedLock() {
+  if (mutex_ != nullptr) {
+    mutex_->Unlock();
     mutex_ = nullptr;
-    *this = std::move(other);
+  }
 }
 
-ScopedLock& ScopedLock::operator=(ScopedLock&& other) noexcept
-{
-    if (this != &other) {
-        if (mutex_) {
-            mutex_->Unlock();
-        }
-        mutex_ = other.mutex_;
-        other.mutex_ = nullptr;
-    }
-    return *this;
+ScopedLock::ScopedLock(ScopedLock &&other) noexcept {
+  mutex_ = nullptr;
+  *this = std::move(other);
 }
 
-void ScopedLock::Lock()
-{
-    if (mutex_ != nullptr) {
-        mutex_->Lock();
+ScopedLock &ScopedLock::operator=(ScopedLock &&other) noexcept {
+  if (this != &other) {
+    if (mutex_) {
+      mutex_->Unlock();
     }
+    mutex_ = other.mutex_;
+    other.mutex_ = nullptr;
+  }
+  return *this;
 }
 
-bool ScopedLock::TryLock()
-{
-    bool ret = false;
-    if (mutex_ != nullptr) {
-        ret = mutex_->TryLock();
-    }
-    return ret;
+void ScopedLock::Lock() {
+  if (mutex_ != nullptr) {
+    mutex_->Lock();
+  }
 }
 
-void ScopedLock::Unlock()
-{
-    if (mutex_ != nullptr) {
-        mutex_->Unlock();
-    }
+bool ScopedLock::TryLock() {
+  bool ret = false;
+  if (mutex_ != nullptr) {
+    ret = mutex_->TryLock();
+  }
+  return ret;
+}
+
+void ScopedLock::Unlock() {
+  if (mutex_ != nullptr) {
+    mutex_->Unlock();
+  }
 }
 } // namespace OSAL
 } // namespace Media

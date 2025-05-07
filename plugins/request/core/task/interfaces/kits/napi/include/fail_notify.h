@@ -16,9 +16,10 @@
 #ifndef PLUGINS_REQUEST_FAIL_NOTIFY_H
 #define PLUGINS_REQUEST_FAIL_NOTIFY_H
 
-#include "js_notify.h"
-#include <string>
 #include <map>
+#include <string>
+
+#include "js_notify.h"
 
 namespace OHOS::Plugin::Request {
 class FailNotify : public JsNotify {
@@ -26,7 +27,8 @@ public:
     explicit FailNotify(napi_env env, napi_value cb, Version version, Action action);
     virtual ~FailNotify() = default;
 
-    void HandleCallback(napi_env env, napi_value cb, const std::string &param) override;
+    void HandleCallback(napi_env env, napi_value cb, const std::string& param) override;
+
 private:
     static std::map<Reason, DownloadErrorCode> failMap_;
 };

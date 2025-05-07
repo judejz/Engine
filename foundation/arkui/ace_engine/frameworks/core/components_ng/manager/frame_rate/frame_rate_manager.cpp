@@ -88,6 +88,6 @@ std::pair<int32_t, int32_t> FrameRateManager::GetExpectedRate()
         expectedRate = animateRate_;
         rateType = UI_ANIMATION_FRAME_RATE_TYPE;
     }
-    return {expectedRate, rateType};
+    return { expectedRate, rateType };
 }
 } // namespace OHOS::Ace::NG

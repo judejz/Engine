@@ -16,6 +16,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_list_item_ffi.h"
 
 #include "cj_lambda.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/common/container.h"
 #include "core/components_ng/pattern/list/list_item_model.h"
@@ -68,15 +69,14 @@ void FfiOHOSAceFrameworkListItemSetOnSelect(void (*callback)(bool flag))
     ListItemModel::GetInstance()->SetSelectCallback(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkListItemSetSwipeAction(void (*startBuilder)(), void (*endBuilder)(),
-    void (*onIndexChange)(int32_t index), int32_t edgeEffect)
+void FfiOHOSAceFrameworkListItemSetSwipeAction(
+    void (*startBuilder)(), void (*endBuilder)(), void (*onIndexChange)(int32_t index), int32_t edgeEffect)
 {
     if (!Utils::CheckParamsValid(edgeEffect, SWIPE_EDGE_EFFECT.size())) {
         LOGE("invalid value for font swipeEdgeAction");
         return;
     }
-    ListItemModel::GetInstance()->SetSwiperAction(
-        CJLambda::Create(startBuilder), CJLambda::Create(endBuilder),
+    ListItemModel::GetInstance()->SetSwiperAction(CJLambda::Create(startBuilder), CJLambda::Create(endBuilder),
         CJLambda::Create(onIndexChange), SWIPE_EDGE_EFFECT[edgeEffect]);
 }
 }

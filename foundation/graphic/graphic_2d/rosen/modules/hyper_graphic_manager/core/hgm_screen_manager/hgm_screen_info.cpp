@@ -24,7 +24,7 @@ HgmScreenInfo& HgmScreenInfo::GetInstance()
     return instance;
 }
 
-HgmScreenInfo::~HgmScreenInfo() { }
+HgmScreenInfo::~HgmScreenInfo() {}
 
 HgmScreenType HgmScreenInfo::GetScreenType(ScreenId screenId)
 {
@@ -40,7 +40,7 @@ bool HgmScreenInfo::IsLtpoType(HgmScreenType screenType)
     return false;
 }
 
-void HgmScreenInfo::Init() { }
+void HgmScreenInfo::Init() {}
 
 int32_t HgmScreenInfo::GetPanelInfo(std::string& panelInfo)
 {

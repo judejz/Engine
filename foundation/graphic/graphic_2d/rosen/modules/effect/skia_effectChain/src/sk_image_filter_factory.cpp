@@ -14,8 +14,9 @@
  */
 
 #include "sk_image_filter_factory.h"
-#include "include/effects/SkImageFilters.h"
+
 #include "include/core/SkColorFilter.h"
+#include "include/effects/SkImageFilters.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -47,24 +48,16 @@ sk_sp<SkImageFilter> SKImageFilterFactory::Blur(float radius, TileMode tileMode)
 
 sk_sp<SkImageFilter> SKImageFilterFactory::Brightness(float degree)
 {
-    float matrix[20] = {
-        1, 0, 0, 0, degree,
-        0, 1, 0, 0, degree,
-        0, 0, 1, 0, degree,
-        0, 0, 0, 1, 0
-    };
+    float matrix[20] = { 1, 0, 0, 0, degree, 0, 1, 0, 0, degree, 0, 0, 1, 0, degree, 0, 0, 0, 1, 0 };
 
     return SkImageFilters::ColorFilter(SkColorFilters::Matrix(matrix), nullptr);
 }
 
 sk_sp<SkImageFilter> SKImageFilterFactory::Grayscale()
 {
-    float matrix[20] = {
-        GRAYSCALE_PARAONE, GRAYSCALE_PARATWO, GRAYSCALE_PARATHREE, 0, 0,
-        GRAYSCALE_PARAONE, GRAYSCALE_PARATWO, GRAYSCALE_PARATHREE, 0, 0,
-        GRAYSCALE_PARAONE, GRAYSCALE_PARATWO, GRAYSCALE_PARATHREE, 0, 0,
-        0, 0, 0, 1, 0
-    };
+    float matrix[20] = { GRAYSCALE_PARAONE, GRAYSCALE_PARATWO, GRAYSCALE_PARATHREE, 0, 0, GRAYSCALE_PARAONE,
+        GRAYSCALE_PARATWO, GRAYSCALE_PARATHREE, 0, 0, GRAYSCALE_PARAONE, GRAYSCALE_PARATWO, GRAYSCALE_PARATHREE, 0, 0,
+        0, 0, 0, 1, 0 };
 
     return SkImageFilters::ColorFilter(SkColorFilters::Matrix(matrix), nullptr);
 }
@@ -72,19 +65,14 @@ sk_sp<SkImageFilter> SKImageFilterFactory::Grayscale()
 sk_sp<SkImageFilter> SKImageFilterFactory::Invert()
 {
     /* invert matrix */
-    float matrix[20] = {
-        -1.0, 0, 0, 0, 1,
-        0, -1.0, 0, 0, 1,
-        0, 0, -1.0, 0, 1,
-        0, 0, 0, 1, 0
-    };
+    float matrix[20] = { -1.0, 0, 0, 0, 1, 0, -1.0, 0, 0, 1, 0, 0, -1.0, 0, 1, 0, 0, 0, 1, 0 };
 
     return SkImageFilters::ColorFilter(SkColorFilters::Matrix(matrix), nullptr);
 }
 
-sk_sp<SkImageFilter> SKImageFilterFactory::ApplyColorMatrix(const PixelColorMatrix &matrix)
+sk_sp<SkImageFilter> SKImageFilterFactory::ApplyColorMatrix(const PixelColorMatrix& matrix)
 {
     return SkImageFilters::ColorFilter(SkColorFilters::Matrix(matrix.val), nullptr);
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

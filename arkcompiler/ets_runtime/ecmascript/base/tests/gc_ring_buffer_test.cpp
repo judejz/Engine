@@ -20,76 +20,73 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base;
 
 namespace panda::test {
-class GCRingBufferTest : public BaseTestWithScope<false> {
-};
+class GCRingBufferTest : public BaseTestWithScope<false> {};
 
 /**
  * @tc.name: Push
- * @tc.desc: Define a fixed length container for storing int type data, call the push function to assign a value
- *           to each position of the container, and when the maximum length is reached, overwrite the original
- *           value from scratch.
+ * @tc.desc: Define a fixed length container for storing int type data, call the
+ * push function to assign a value to each position of the container, and when
+ * the maximum length is reached, overwrite the original value from scratch.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(GCRingBufferTest, Push)
-{
-    constexpr int LENGTH = 10;
-    GCRingBuffer<int, LENGTH> gcBuffer;
-    EXPECT_EQ(gcBuffer.Count(), 0);
-    for (int i = 0; i < 2 * LENGTH; i++) {
-        gcBuffer.Push(i);
-    }
-    EXPECT_EQ(gcBuffer.Count(), LENGTH);
+HWTEST_F_L0(GCRingBufferTest, Push) {
+  constexpr int LENGTH = 10;
+  GCRingBuffer<int, LENGTH> gcBuffer;
+  EXPECT_EQ(gcBuffer.Count(), 0);
+  for (int i = 0; i < 2 * LENGTH; i++) {
+    gcBuffer.Push(i);
+  }
+  EXPECT_EQ(gcBuffer.Count(), LENGTH);
 }
 
-static int SumCallback(const int initial, int elements)
-{
-    return initial + elements;
+static int SumCallback(const int initial, int elements) {
+  return initial + elements;
 }
 
 /**
  * @tc.name: Sum
- * @tc.desc: The "Sum" function calculates the sum of stored data by calling the callback function.
+ * @tc.desc: The "Sum" function calculates the sum of stored data by calling the
+ * callback function.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(GCRingBufferTest, Sum)
-{
-    constexpr int LENGTH = 10;
-    GCRingBuffer<int, LENGTH> gcBuffer;
+HWTEST_F_L0(GCRingBufferTest, Sum) {
+  constexpr int LENGTH = 10;
+  GCRingBuffer<int, LENGTH> gcBuffer;
 
-    for (int i = 0; i < LENGTH; i++) {
-        gcBuffer.Push(i);
-    }
-    EXPECT_EQ(gcBuffer.Sum(SumCallback, 0), 45);
+  for (int i = 0; i < LENGTH; i++) {
+    gcBuffer.Push(i);
+  }
+  EXPECT_EQ(gcBuffer.Sum(SumCallback, 0), 45);
 
-    for (int i = 0; i < LENGTH; i++) {
-        gcBuffer.Push(1);
-    }
-    EXPECT_EQ(gcBuffer.Count(), LENGTH);
-    EXPECT_EQ(gcBuffer.Sum(SumCallback, 0), 10);
+  for (int i = 0; i < LENGTH; i++) {
+    gcBuffer.Push(1);
+  }
+  EXPECT_EQ(gcBuffer.Count(), LENGTH);
+  EXPECT_EQ(gcBuffer.Sum(SumCallback, 0), 10);
 }
 
 /**
  * @tc.name: Reset
- * @tc.desc: Set the subscript of the start position and the subscript of the end position of the container to zero.
- *           The next time you store data, store it from the first position. then call the "Count" function to check
- *           whether the count of the container is zero.
+ * @tc.desc: Set the subscript of the start position and the subscript of the
+ * end position of the container to zero. The next time you store data, store it
+ * from the first position. then call the "Count" function to check whether the
+ * count of the container is zero.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(GCRingBufferTest, Reset)
-{
-    constexpr int LENGTH = 10;
-    GCRingBuffer<int, LENGTH> gcBuffer;
+HWTEST_F_L0(GCRingBufferTest, Reset) {
+  constexpr int LENGTH = 10;
+  GCRingBuffer<int, LENGTH> gcBuffer;
 
-    for (int i = 0; i < LENGTH; i++) {
-        gcBuffer.Reset();
-        gcBuffer.Push(i);
-    }
-    EXPECT_EQ(gcBuffer.Count(), 1);
-    // reset count to zero
+  for (int i = 0; i < LENGTH; i++) {
     gcBuffer.Reset();
-    EXPECT_EQ(gcBuffer.Count(), 0);
+    gcBuffer.Push(i);
+  }
+  EXPECT_EQ(gcBuffer.Count(), 1);
+  // reset count to zero
+  gcBuffer.Reset();
+  EXPECT_EQ(gcBuffer.Count(), 0);
 }
-} // namespace panda::ecmascript
+} // namespace panda::test

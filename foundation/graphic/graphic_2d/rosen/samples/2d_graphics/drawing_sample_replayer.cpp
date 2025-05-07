@@ -17,17 +17,15 @@
 namespace fs = std::filesystem;
 #include <iostream>
 #include <string>
-
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/types.h>
-#include <unistd.h>
 #include <unique_fd.h>
+#include <unistd.h>
+
 #include "directory_ex.h"
-
-#include "window.h"
-
 #include "drawing_sample_replayer.h"
+#include "window.h"
 
 namespace OHOS::Rosen {
 
@@ -194,7 +192,7 @@ bool DrawingSampleReplayer::PrepareNativeEGLSetup()
 
     std::cout << "Width: " << width_ << "  -  Height: " << height_ << std::endl;
 
-    RSSurfaceNodeConfig surfaceNodeConfig = {"DrawingEngineSample"};
+    RSSurfaceNodeConfig surfaceNodeConfig = { "DrawingEngineSample" };
     RSSurfaceNodeType surfaceNodeType = RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE;
     surfaceNode_ = RSSurfaceNode::Create(surfaceNodeConfig, surfaceNodeType);
     if (!surfaceNode_) {
@@ -240,7 +238,7 @@ void DrawingSampleReplayer::SetCaptureMode(CaptureMode mode)
 
 } // namespace OHOS::Rosen
 
-int32_t main(int32_t argc, char *argv[])
+int32_t main(int32_t argc, char* argv[])
 {
     OHOS::Rosen::DrawingSampleReplayer replayer;
     std::string replayType = "default";

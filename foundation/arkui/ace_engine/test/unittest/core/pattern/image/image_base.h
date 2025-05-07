@@ -25,6 +25,7 @@
 #define private public
 #define protected public
 
+#include "interfaces/native/node/resource.h"
 #include "test/mock/base/mock_task_executor.h"
 #include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/common/mock_theme_manager.h"
@@ -51,13 +52,12 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/layout/layout_wrapper_node.h"
 #include "core/components_ng/pattern/image/image_model_ng.h"
+#include "core/components_ng/pattern/image/image_modifier.h"
 #include "core/components_ng/pattern/image/image_paint_method.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
-#include "core/components_ng/pattern/image/image_modifier.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/event/mouse_event.h"
 #include "core/image/image_source_info.h"
-#include "interfaces/native/node/resource.h"
 
 #undef private
 #undef protected
@@ -130,9 +130,8 @@ public:
     static RefPtr<FrameNode> CreatePixelMapAnimator(int32_t number = 1);
 };
 
-template <class LayoutPropertyCls = ImageLayoutProperty,
-          class PatternCls = ImagePattern,
-          class RenderPropertyCls = ImageRenderProperty>
+template<class LayoutPropertyCls = ImageLayoutProperty, class PatternCls = ImagePattern,
+    class RenderPropertyCls = ImageRenderProperty>
 auto GetCompoment()
 {
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
@@ -147,7 +146,7 @@ auto GetCompoment()
 }
 
 std::vector<RefPtr<UINode>> PopUINodes();
-void PushUINodes(std::vector<RefPtr<UINode>> &vec);
+void PushUINodes(std::vector<RefPtr<UINode>>& vec);
 } // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_TEXTFIELD_TEXTINPUT_TEST_NG_H

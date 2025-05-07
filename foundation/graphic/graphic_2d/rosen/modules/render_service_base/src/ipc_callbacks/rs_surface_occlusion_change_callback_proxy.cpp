@@ -24,8 +24,7 @@ namespace OHOS {
 namespace Rosen {
 RSSurfaceOcclusionChangeCallbackProxy::RSSurfaceOcclusionChangeCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSISurfaceOcclusionChangeCallback>(impl)
-{
-}
+{}
 
 void RSSurfaceOcclusionChangeCallbackProxy::OnSurfaceOcclusionVisibleChanged(float visibleAreaRatio)
 {
@@ -39,8 +38,8 @@ void RSSurfaceOcclusionChangeCallbackProxy::OnSurfaceOcclusionVisibleChanged(flo
 
     option.SetFlags(MessageOption::TF_ASYNC);
     data.WriteFloat(visibleAreaRatio);
-    uint32_t code = static_cast<uint32_t>(
-        RSISurfaceOcclusionChangeCallbackInterfaceCode::ON_SURFACE_OCCLUSION_VISIBLE_CHANGED);
+    uint32_t code =
+        static_cast<uint32_t>(RSISurfaceOcclusionChangeCallbackInterfaceCode::ON_SURFACE_OCCLUSION_VISIBLE_CHANGED);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         ROSEN_LOGE("RSSurfaceOcclusionChangeCallbackProxy::OnSurfaceOcclusionVisibleChanged error = %d", err);

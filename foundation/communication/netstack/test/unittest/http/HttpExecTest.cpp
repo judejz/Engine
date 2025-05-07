@@ -13,60 +13,57 @@
  * limitations under the License.
  */
 
-
-#include <cstring>
 #include "gtest/gtest.h"
+#include <cstring>
 
 #ifdef GTEST_API_
 #define private public
 #endif
 
-#include "http_exec.h"
-#include "http_async_work.h"
-#include "netstack_log.h"
 #include "constant.h"
-#include "secure_char.h"
 #include "curl/curl.h"
+#include "http_async_work.h"
+#include "http_exec.h"
+#include "netstack_log.h"
+#include "secure_char.h"
 
 using namespace OHOS::NetStack;
 using namespace OHOS::NetStack::Http;
 
 class HttpExecTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
+  static void SetUpTestCase() {}
 
-    static void TearDownTestCase() {}
+  static void TearDownTestCase() {}
 
-    virtual void SetUp() {}
+  virtual void SetUp() {}
 
-    virtual void TearDown() {}
+  virtual void TearDown() {}
 };
 
 namespace {
 using namespace std;
 using namespace testing::ext;
 
+HWTEST_F(HttpExecTest, SetOption001, TestSize.Level1) {
+  auto handle = curl_easy_init();
 
-HWTEST_F(HttpExecTest, SetOption001, TestSize.Level1)
-{
-    auto handle = curl_easy_init();
+  napi_env env = nullptr;
+  EventManager manager;
+  OHOS::NetStack::Http::RequestContext context(env, &manager);
 
-    napi_env env = nullptr;
-    EventManager manager;
-    OHOS::NetStack::Http::RequestContext context(env, &manager);
-
-    EXPECT_TRUE(HttpExec::SetOption(handle, &context, context.GetCurlHeaderList()));
+  EXPECT_TRUE(
+      HttpExec::SetOption(handle, &context, context.GetCurlHeaderList()));
 }
 
-HWTEST_F(HttpExecTest, SetServerSSLCertOption001, TestSize.Level1)
-{
-    auto handle = curl_easy_init();
+HWTEST_F(HttpExecTest, SetServerSSLCertOption001, TestSize.Level1) {
+  auto handle = curl_easy_init();
 
-    napi_env env = nullptr;
-    EventManager manager;
-    OHOS::NetStack::Http::RequestContext context(env, &manager);
+  napi_env env = nullptr;
+  EventManager manager;
+  OHOS::NetStack::Http::RequestContext context(env, &manager);
 
-    EXPECT_TRUE(HttpExec::SetServerSSLCertOption(handle, &context));
+  EXPECT_TRUE(HttpExec::SetServerSSLCertOption(handle, &context));
 }
 
 } // namespace

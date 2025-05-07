@@ -14,12 +14,13 @@
  */
 
 #include <memory>
+
 #include "gtest/gtest.h"
 #include "limit_number.h"
+#include "rs_test_util.h"
 
 #include "pipeline/rs_render_service_listener.h"
 #include "pipeline/rs_surface_render_node.h"
-#include "rs_test_util.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -86,7 +87,7 @@ HWTEST_F(RSRenderServiceListenerTest, OnCleanCache001, TestSize.Level1)
     std::weak_ptr<RSSurfaceRenderNode> wp;
     std::shared_ptr<RSRenderServiceListener> rsListener = std::make_shared<RSRenderServiceListener>(wp);
     rsListener->OnCleanCache();
-    
+
     std::shared_ptr<RSSurfaceRenderNode> node = RSTestUtil::CreateSurfaceNode();
     rsListener = std::make_shared<RSRenderServiceListener>(node);
     rsListener->OnCleanCache();

@@ -167,12 +167,7 @@ enum class CompositeOperation {
     XOR,
 };
 
-enum class PaintStyle {
-    NONE = 0,
-    Color,
-    Gradient,
-    ImagePattern
-};
+enum class PaintStyle { NONE = 0, Color, Gradient, ImagePattern };
 
 class PaintState {
 public:

@@ -17,7 +17,8 @@
  * @addtogroup CryptoSymKeyApi
  * @{
  *
- * @brief Describe openHarmony symmetric key related features interfaces provide for applications.
+ * @brief Describe openHarmony symmetric key related features interfaces provide
+ * for applications.
  *
  * @since 12
  */
@@ -57,32 +58,47 @@ typedef struct OH_CryptoSymKey OH_CryptoSymKey;
 typedef struct OH_CryptoSymKeyGenerator OH_CryptoSymKeyGenerator;
 
 /**
- * @brief Create a symmetric key generator according to the given algorithm name. Example AES256.
+ * @brief Create a symmetric key generator according to the given algorithm
+ * name. Example AES256.
  *
  * @param algoName Indicates the algorithm name for generating the generator.
  * @param ctx Indicates the pointer to the symmetric key generator context.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Create(const char *algoName, OH_CryptoSymKeyGenerator **ctx);
+OH_Crypto_ErrCode
+OH_CryptoSymKeyGenerator_Create(const char *algoName,
+                                OH_CryptoSymKeyGenerator **ctx);
 
 /**
  * @brief Generate a symmetric key.
  *
  * @param ctx Indicates the Symmetric key generator context.
  * @param keyCtx Indicates the pointer to the symmetric key context.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Generate(OH_CryptoSymKeyGenerator *ctx, OH_CryptoSymKey **keyCtx);
+OH_Crypto_ErrCode
+OH_CryptoSymKeyGenerator_Generate(OH_CryptoSymKeyGenerator *ctx,
+                                  OH_CryptoSymKey **keyCtx);
 
 /**
  * @brief Convert the symmetric key data to a key.
@@ -90,15 +106,22 @@ OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Generate(OH_CryptoSymKeyGenerator *ct
  * @param ctx Indicates the symmetric key generator context.
  * @param keyData Indicates the data to generate the Symkey.
  * @param keyCtx Indicates the pointer to the symmetric key context.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Convert(OH_CryptoSymKeyGenerator *ctx,
-    const Crypto_DataBlob *keyData, OH_CryptoSymKey **keyCtx);
+OH_Crypto_ErrCode
+OH_CryptoSymKeyGenerator_Convert(OH_CryptoSymKeyGenerator *ctx,
+                                 const Crypto_DataBlob *keyData,
+                                 OH_CryptoSymKey **keyCtx);
 
 /**
  * @brief Get the algorithm name of the symmetric key generator.
@@ -131,14 +154,20 @@ const char *OH_CryptoSymKey_GetAlgoName(OH_CryptoSymKey *keyCtx);
  *
  * @param keyCtx Indicates the symmetric key context.
  * @param out Indicate to obtain the result.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoSymKey_GetKeyData(OH_CryptoSymKey *keyCtx, Crypto_DataBlob *out);
+OH_Crypto_ErrCode OH_CryptoSymKey_GetKeyData(OH_CryptoSymKey *keyCtx,
+                                             Crypto_DataBlob *out);
 
 /**
  * @brief Destroy the symmetric key.

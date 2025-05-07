@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
+#include "nweb_hisysevent.h"
+
 #include "ability_manager_client.h"
 #include "application_context.h"
 #include "hisysevent.h"
-#include "nweb_hisysevent.h"
 
 namespace OHOS::NWeb {
 namespace {
@@ -33,7 +34,7 @@ enum EventType {
     SECURITY,
     BEHAVIOR,
 };
-}
+} // namespace
 
 constexpr char INSTANCE_INITIALIZE_TIME[] = "INSTANCE_INITIALIZE_TIME";
 constexpr char INSTANCE_ID[] = "INSTANCE_ID";

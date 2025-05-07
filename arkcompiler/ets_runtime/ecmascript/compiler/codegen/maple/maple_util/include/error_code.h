@@ -20,17 +20,17 @@
 
 namespace maple {
 enum ErrorCode {
-    kErrorNoError,
-    kErrorExit,
-    kErrorExitHelp,
-    kErrorInvalidParameter,
-    kErrorInitFail,
-    kErrorFileNotFound,
-    kErrorToolNotFound,
-    kErrorCompileFail,
-    kErrorNotImplement
+  kErrorNoError,
+  kErrorExit,
+  kErrorExitHelp,
+  kErrorInvalidParameter,
+  kErrorInitFail,
+  kErrorFileNotFound,
+  kErrorToolNotFound,
+  kErrorCompileFail,
+  kErrorNotImplement
 };
 
 void PrintErrorMessage(int ret);
-}  // namespace maple
-#endif  // MAPLE_UTIL_INCLUDE_ERROR_CODE_H
+} // namespace maple
+#endif // MAPLE_UTIL_INCLUDE_ERROR_CODE_H

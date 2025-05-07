@@ -16,6 +16,7 @@
 #include "recording/mem_allocator.h"
 
 #include "securec.h"
+
 #include "utils/log.h"
 
 namespace OHOS {
@@ -90,7 +91,7 @@ bool MemAllocator::Resize(size_t size)
     if (size > LARGE_MALLOC) {
         LOGW("MemAllocator::Resize this time malloc large memory, size:%{public}zu", size);
     }
-    char* newData = new(std::nothrow) char[size];
+    char* newData = new (std::nothrow) char[size];
     if (!newData) {
         return false;
     }

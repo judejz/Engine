@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
+#include "image_dfx.h"
 #include <gtest/gtest.h>
 #include <string>
-#include "image_dfx.h"
 
 using namespace OHOS::Media;
 using namespace testing::ext;
@@ -23,9 +23,9 @@ namespace OHOS {
 namespace Multimedia {
 static const std::string ERROR_MESSAGE = "ImageEventTest SetDecodeErrorMsg";
 class ImageEventTest : public testing::Test {
-    public:
-        ImageEventTest() {}
-        ~ImageEventTest() {}
+public:
+  ImageEventTest() {}
+  ~ImageEventTest() {}
 };
 
 /**
@@ -33,12 +33,11 @@ class ImageEventTest : public testing::Test {
  * @tc.desc: SetDecodeErrorMsg
  * @tc.type: FUNC
  */
-HWTEST_F(ImageEventTest, ImageEvent001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent001 start";
-    ImageEvent imageEvent;
-    imageEvent.SetDecodeErrorMsg(ERROR_MESSAGE);
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent001 end";
+HWTEST_F(ImageEventTest, ImageEvent001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent001 start";
+  ImageEvent imageEvent;
+  imageEvent.SetDecodeErrorMsg(ERROR_MESSAGE);
+  GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent001 end";
 }
 
 /**
@@ -46,12 +45,11 @@ HWTEST_F(ImageEventTest, ImageEvent001, TestSize.Level3)
  * @tc.desc: SetIncrementalDecode
  * @tc.type: FUNC
  */
-HWTEST_F(ImageEventTest, ImageEvent002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent002 start";
-    ImageEvent imageEvent;
-    imageEvent.SetIncrementalDecode();
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent002 end";
+HWTEST_F(ImageEventTest, ImageEvent002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent002 start";
+  ImageEvent imageEvent;
+  imageEvent.SetIncrementalDecode();
+  GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent002 end";
 }
 
 /**
@@ -59,12 +57,11 @@ HWTEST_F(ImageEventTest, ImageEvent002, TestSize.Level3)
  * @tc.desc: ReportDecodeInfo
  * @tc.type: FUNC
  */
-HWTEST_F(ImageEventTest, ImageEvent003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent003 start";
-    ImageEvent imageEvent;
-    imageEvent.ReportDecodeInfo();
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent003 end";
+HWTEST_F(ImageEventTest, ImageEvent003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent003 start";
+  ImageEvent imageEvent;
+  imageEvent.ReportDecodeInfo();
+  GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent003 end";
 }
 
 /**
@@ -72,12 +69,11 @@ HWTEST_F(ImageEventTest, ImageEvent003, TestSize.Level3)
  * @tc.desc: ReportDecodeFault
  * @tc.type: FUNC
  */
-HWTEST_F(ImageEventTest, ImageEvent004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent004 start";
-    ImageEvent imageEvent;
-    imageEvent.ReportDecodeFault();
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent004 end";
+HWTEST_F(ImageEventTest, ImageEvent004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent004 start";
+  ImageEvent imageEvent;
+  imageEvent.ReportDecodeFault();
+  GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent004 end";
 }
 } // namespace Multimedia
 } // namespace OHOS

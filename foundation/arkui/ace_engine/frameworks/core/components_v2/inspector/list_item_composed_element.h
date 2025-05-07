@@ -43,6 +43,6 @@ public:
     void UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_LIST_ITEM_COMPOSED_ELEMENT_H

@@ -20,8 +20,9 @@
 #include <mutex>
 #include <unordered_map>
 
-#include "ipc_callbacks/rs_ihgm_config_change_callback.h"
 #include "refbase.h"
+
+#include "ipc_callbacks/rs_ihgm_config_change_callback.h"
 
 namespace OHOS::Rosen {
 class HgmConfigCallbackManager : public RefBase {
@@ -29,8 +30,8 @@ public:
     static sptr<HgmConfigCallbackManager> GetInstance() noexcept;
 
     // non-copyable
-    HgmConfigCallbackManager(const HgmConfigCallbackManager &) = delete;
-    HgmConfigCallbackManager &operator=(const HgmConfigCallbackManager &) = delete;
+    HgmConfigCallbackManager(const HgmConfigCallbackManager&) = delete;
+    HgmConfigCallbackManager& operator=(const HgmConfigCallbackManager&) = delete;
 
     void RegisterHgmConfigChangeCallback(pid_t pid, const sptr<RSIHgmConfigChangeCallback>& callback);
     void RegisterHgmRefreshRateModeChangeCallback(pid_t pid, const sptr<RSIHgmConfigChangeCallback>& callback);

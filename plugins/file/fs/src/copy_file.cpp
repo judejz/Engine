@@ -35,14 +35,14 @@ using namespace OHOS::FileManagement::LibN;
 #ifdef IOS_PLATFORM
 static NError ReadWriteFileCore(FileInfo& srcFdg, FileInfo& destFdg, int64_t size)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!read_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
     }
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> write_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> write_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!write_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -77,8 +77,8 @@ static NError ReadWriteFileCore(FileInfo& srcFdg, FileInfo& destFdg, int64_t siz
 #else
 static NError SendFileCore(FileInfo& srcFdg, FileInfo& destFdg, size_t size)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> sendfile_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> sendfile_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!sendfile_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -86,8 +86,8 @@ static NError SendFileCore(FileInfo& srcFdg, FileInfo& destFdg, size_t size)
     int64_t offset = 0;
     int ret = 0;
     while (size > MAX_SIZE) {
-        ret = uv_fs_sendfile(nullptr, sendfile_req.get(), destFdg.fdg->GetFD(), srcFdg.fdg->GetFD(),
-            offset, MAX_SIZE, nullptr);
+        ret = uv_fs_sendfile(
+            nullptr, sendfile_req.get(), destFdg.fdg->GetFD(), srcFdg.fdg->GetFD(), offset, MAX_SIZE, nullptr);
         if (ret < 0) {
             HILOGE("Failed to sendfile by ret : %{public}d", ret);
             return NError(ret);
@@ -95,8 +95,7 @@ static NError SendFileCore(FileInfo& srcFdg, FileInfo& destFdg, size_t size)
         offset += MAX_SIZE;
         size -= MAX_SIZE;
     }
-    ret = uv_fs_sendfile(nullptr, sendfile_req.get(), destFdg.fdg->GetFD(), srcFdg.fdg->GetFD(),
-        offset, size, nullptr);
+    ret = uv_fs_sendfile(nullptr, sendfile_req.get(), destFdg.fdg->GetFD(), srcFdg.fdg->GetFD(), offset, size, nullptr);
     if (ret < 0) {
         HILOGE("Failed to sendfile by ret : %{public}d", ret);
         return NError(ret);
@@ -107,8 +106,8 @@ static NError SendFileCore(FileInfo& srcFdg, FileInfo& destFdg, size_t size)
 
 static NError TruncateCore(const FileInfo& fileInfo)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> ftruncate_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> ftruncate_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!ftruncate_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -123,8 +122,8 @@ static NError TruncateCore(const FileInfo& fileInfo)
 
 static NError OpenCore(FileInfo& fileInfo, const int flags, const int mode)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!open_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -150,8 +149,8 @@ static NError OpenFile(FileInfo& srcFile, FileInfo& destFile)
             return openResult;
         }
     }
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> fstat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> fstat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!fstat_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -162,8 +161,7 @@ static NError OpenFile(FileInfo& srcFile, FileInfo& destFile)
         return NError(ret);
     }
     if (destFile.isPath) {
-        auto openResult = OpenCore(destFile, UV_FS_O_RDWR | UV_FS_O_CREAT |
-            UV_FS_O_TRUNC, fstat_req->statbuf.st_mode);
+        auto openResult = OpenCore(destFile, UV_FS_O_RDWR | UV_FS_O_CREAT | UV_FS_O_TRUNC, fstat_req->statbuf.st_mode);
         if (openResult) {
             return openResult;
         }
@@ -281,9 +279,7 @@ napi_value CopyFile::Async(napi_env env, napi_callback_info info)
         NError(ENOMEM).ThrowErr(env);
         return nullptr;
     }
-    auto cbExec = [para]() -> NError {
-        return OpenFile(para->src_, para->dest_);
-    };
+    auto cbExec = [para]() -> NError { return OpenFile(para->src_, para->dest_); };
 
     auto cbCompl = [](napi_env env, NError err) -> NVal {
         if (err) {
@@ -293,8 +289,8 @@ napi_value CopyFile::Async(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO || (funcArg.GetArgc() == NARG_CNT::THREE &&
-        !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::TWO ||
+        (funcArg.GetArgc() == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_COPYFILE_NAME, cbExec, cbCompl).val_;
     } else {
         NVal cb(env, funcArg[((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::FOURTH)]);

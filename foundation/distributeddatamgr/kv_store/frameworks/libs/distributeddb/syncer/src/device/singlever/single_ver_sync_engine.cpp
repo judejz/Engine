@@ -21,103 +21,103 @@
 #include "single_ver_sync_task_context.h"
 
 namespace DistributedDB {
-ISyncTaskContext *SingleVerSyncEngine::CreateSyncTaskContext()
-{
-    SingleVerSyncTaskContext *context = nullptr;
-    switch (syncInterface_->GetInterfaceType()) {
-        case ISyncInterface::SYNC_SVD:
-            context = new (std::nothrow) SingleVerKvSyncTaskContext();
-            break;
+ISyncTaskContext *SingleVerSyncEngine::CreateSyncTaskContext() {
+  SingleVerSyncTaskContext *context = nullptr;
+  switch (syncInterface_->GetInterfaceType()) {
+  case ISyncInterface::SYNC_SVD:
+    context = new (std::nothrow) SingleVerKvSyncTaskContext();
+    break;
 #ifdef RELATIONAL_STORE
-        case ISyncInterface::SYNC_RELATION:
-            context = new (std::nothrow) SingleVerRelationalSyncTaskContext();
-            break;
+  case ISyncInterface::SYNC_RELATION:
+    context = new (std::nothrow) SingleVerRelationalSyncTaskContext();
+    break;
 #endif
-        default:
-            break;
-    }
+  default:
+    break;
+  }
 
-    if (context == nullptr) {
-        LOGE("[SingleVerSyncEngine][CreateSyncTaskContext] create failed, may be out of memory");
-        return nullptr;
-    }
-    context->SetSyncRetry(GetSyncRetry());
-    context->EnableClearRemoteStaleData(needClearRemoteStaleData_);
-    context->SetSubscribeManager(subManager_);
-    return context;
+  if (context == nullptr) {
+    LOGE("[SingleVerSyncEngine][CreateSyncTaskContext] create failed, may be "
+         "out of memory");
+    return nullptr;
+  }
+  context->SetSyncRetry(GetSyncRetry());
+  context->EnableClearRemoteStaleData(needClearRemoteStaleData_);
+  context->SetSubscribeManager(subManager_);
+  return context;
 }
 
-void SingleVerSyncEngine::EnableClearRemoteStaleData(bool enable)
-{
-    LOGI("[SingleVerSyncEngine][EnableClearRemoteStaleData] enabled %d", enable);
-    needClearRemoteStaleData_ = enable;
-    std::unique_lock<std::mutex> lock(contextMapLock_);
-    for (auto &iter : syncTaskContextMap_) {
-        auto context = static_cast<SingleVerSyncTaskContext *>(iter.second);
-        if (context != nullptr) {
-            context->EnableClearRemoteStaleData(enable);
-        }
+void SingleVerSyncEngine::EnableClearRemoteStaleData(bool enable) {
+  LOGI("[SingleVerSyncEngine][EnableClearRemoteStaleData] enabled %d", enable);
+  needClearRemoteStaleData_ = enable;
+  std::unique_lock<std::mutex> lock(contextMapLock_);
+  for (auto &iter : syncTaskContextMap_) {
+    auto context = static_cast<SingleVerSyncTaskContext *>(iter.second);
+    if (context != nullptr) {
+      context->EnableClearRemoteStaleData(enable);
     }
+  }
 }
 
-int SingleVerSyncEngine::StartAutoSubscribeTimer()
-{
-    if (syncInterface_->IsSupportSubscribe() == -E_NOT_SUPPORT) {
-        LOGI("[StartAutoSubscribeTimer] no need to start subscribe timer");
-        return E_OK;
-    }
-
-    std::lock_guard<std::mutex> lockGuard(timerLock_);
-    if (subscribeTimerId_ > 0) {
-        LOGI("[SingleSyncEngine] subscribeTimerId is already set");
-        return -E_INTERNAL_ERROR;
-    }
-    TimerId timerId = 0;
-    TimerAction timeOutCallback = [this](TimerId id) { return SubscribeTimeOut(id); };
-    int errCode = RuntimeContext::GetInstance()->SetTimer(SUBSCRIBE_TRIGGER_TIME_OUT, timeOutCallback, nullptr,
-        timerId);
-    if (errCode != E_OK) {
-        return errCode;
-    }
-    subscribeTimerId_ = timerId;
-    LOGI("[SingleSyncEngine] start auto subscribe timerId=%" PRIu64 " finished", timerId);
-    return errCode;
-}
-
-void SingleVerSyncEngine::StopAutoSubscribeTimer()
-{
-    TimerId subscribeTimerId = 0u;
-    {
-        std::lock_guard<std::mutex> lockGuard(timerLock_);
-        if (subscribeTimerId_ == 0) {
-            return;
-        }
-        subscribeTimerId = subscribeTimerId_;
-        subscribeTimerId_ = 0;
-    }
-    RuntimeContext::GetInstance()->RemoveTimer(subscribeTimerId, true);
-    LOGI("[SingleSyncEngine] stop auto subscribe timerId=%" PRIu64 " finished", subscribeTimerId);
-}
-
-int SingleVerSyncEngine::SubscribeTimeOut(TimerId id)
-{
-    if (!queryAutoSyncCallback_) {
-        return E_OK;
-    }
-    std::lock_guard<std::mutex> lockGuard(timerLock_);
-    std::map<std::string, std::vector<QuerySyncObject>> allSyncQueries;
-    GetAllUnFinishSubQueries(allSyncQueries);
-    if (allSyncQueries.empty()) {
-        return E_OK;
-    }
-    for (const auto &item : allSyncQueries) {
-        for (const auto &query : item.second) {
-            InternalSyncParma param;
-            GetSubscribeSyncParam(item.first, query, param);
-            queryAutoSyncCallback_(param);
-        }
-    }
+int SingleVerSyncEngine::StartAutoSubscribeTimer() {
+  if (syncInterface_->IsSupportSubscribe() == -E_NOT_SUPPORT) {
+    LOGI("[StartAutoSubscribeTimer] no need to start subscribe timer");
     return E_OK;
+  }
+
+  std::lock_guard<std::mutex> lockGuard(timerLock_);
+  if (subscribeTimerId_ > 0) {
+    LOGI("[SingleSyncEngine] subscribeTimerId is already set");
+    return -E_INTERNAL_ERROR;
+  }
+  TimerId timerId = 0;
+  TimerAction timeOutCallback = [this](TimerId id) {
+    return SubscribeTimeOut(id);
+  };
+  int errCode = RuntimeContext::GetInstance()->SetTimer(
+      SUBSCRIBE_TRIGGER_TIME_OUT, timeOutCallback, nullptr, timerId);
+  if (errCode != E_OK) {
+    return errCode;
+  }
+  subscribeTimerId_ = timerId;
+  LOGI("[SingleSyncEngine] start auto subscribe timerId=%" PRIu64 " finished",
+       timerId);
+  return errCode;
+}
+
+void SingleVerSyncEngine::StopAutoSubscribeTimer() {
+  TimerId subscribeTimerId = 0u;
+  {
+    std::lock_guard<std::mutex> lockGuard(timerLock_);
+    if (subscribeTimerId_ == 0) {
+      return;
+    }
+    subscribeTimerId = subscribeTimerId_;
+    subscribeTimerId_ = 0;
+  }
+  RuntimeContext::GetInstance()->RemoveTimer(subscribeTimerId, true);
+  LOGI("[SingleSyncEngine] stop auto subscribe timerId=%" PRIu64 " finished",
+       subscribeTimerId);
+}
+
+int SingleVerSyncEngine::SubscribeTimeOut(TimerId id) {
+  if (!queryAutoSyncCallback_) {
+    return E_OK;
+  }
+  std::lock_guard<std::mutex> lockGuard(timerLock_);
+  std::map<std::string, std::vector<QuerySyncObject>> allSyncQueries;
+  GetAllUnFinishSubQueries(allSyncQueries);
+  if (allSyncQueries.empty()) {
+    return E_OK;
+  }
+  for (const auto &item : allSyncQueries) {
+    for (const auto &query : item.second) {
+      InternalSyncParma param;
+      GetSubscribeSyncParam(item.first, query, param);
+      queryAutoSyncCallback_(param);
+    }
+  }
+  return E_OK;
 }
 DEFINE_OBJECT_TAG_FACILITIES(SingleVerSyncEngine);
 } // namespace DistributedDB

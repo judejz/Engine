@@ -22,12 +22,11 @@
 #include "core/components/text/text_element.h"
 #include "core/components_v2/inspector/utils.h"
 
-
 namespace OHOS::Ace::V2 {
 
-const std::unordered_map<std::string, std::function<std::string(const CustomDialogComposedElement &)>> CREATE_JSON_MAP {
-    {"open", [](const CustomDialogComposedElement &inspector) { return inspector.Open(); }}
-    };
+const std::unordered_map<std::string, std::function<std::string(const CustomDialogComposedElement&)>> CREATE_JSON_MAP {
+    { "open", [](const CustomDialogComposedElement& inspector) { return inspector.Open(); } }
+};
 
 void CustomDialogComposedElement::Dump()
 {
@@ -38,7 +37,7 @@ void CustomDialogComposedElement::Dump()
 std::unique_ptr<JsonValue> CustomDialogComposedElement::ToJsonObject() const
 {
     auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto &value : CREATE_JSON_MAP) {
+    for (const auto& value : CREATE_JSON_MAP) {
         resultJson->Put(value.first.c_str(), value.second(*this).c_str());
     }
     return resultJson;

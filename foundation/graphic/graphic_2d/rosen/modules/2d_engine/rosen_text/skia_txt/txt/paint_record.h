@@ -19,10 +19,10 @@
 #include <optional>
 
 #include "include/core/SkColor.h"
+#include "symbol_engine/hm_symbol_txt.h"
 
 #include "draw/brush.h"
 #include "draw/pen.h"
-#include "symbol_engine/hm_symbol_txt.h"
 
 namespace OHOS {
 namespace Rosen {

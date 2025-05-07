@@ -16,11 +16,11 @@
 #ifndef POST_PROCESSING_DYNAMIC_INTERFACE_H
 #define POST_PROCESSING_DYNAMIC_INTERFACE_H
 
+#include "avcodec_errors.h"
+#include "dynamic_interface_types.h"
+#include "utils.h"
 #include <array>
 #include <type_traits>
-#include "avcodec_errors.h"
-#include "utils.h"
-#include "dynamic_interface_types.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
@@ -28,42 +28,46 @@ namespace PostProcessing {
 
 class DynamicInterface {
 public:
-    ~DynamicInterface();
+  ~DynamicInterface();
 
-    bool Load();
-    void Unload();
+  bool Load();
+  void Unload();
 
-    template<DynamicInterfaceName E, typename... Args, typename RetT = DynamicInterfaceReturnType<E, Args...>>
-    RetT Invoke(Args&& ... args)
-    {
-        constexpr DynamicInterfaceIndexType<E> I = DynamicInterfaceIndexValue<E>;
-        AVCODEC_LOGD("Invoke %{public}s", DYNAMIC_INTERFACE_SYMBOLS[I]);
-        auto interface = reinterpret_cast<DynamicInterfaceFuncTypes::Get<I>>(interfaces_[I]);
-        if constexpr (std::is_void_v<RetT>) {
-            CHECK_AND_RETURN_LOG(interface != nullptr, "Interface not found.");
-            interface(std::forward<Args>(args)...);
-        } else if constexpr (std::is_pointer_v<RetT>) {
-            CHECK_AND_RETURN_RET_LOG(interface != nullptr, nullptr, "Interface not found.");
-            return interface(std::forward<Args>(args)...);
-        } else if constexpr (std::is_integral_v<RetT>) {
-            CHECK_AND_RETURN_RET_LOG(interface != nullptr, AVCS_ERR_INVALID_VAL, "Interface not found.");
-            return interface(std::forward<Args>(args)...);
-        }
+  template <DynamicInterfaceName E, typename... Args,
+            typename RetT = DynamicInterfaceReturnType<E, Args...>>
+  RetT Invoke(Args &&...args) {
+    constexpr DynamicInterfaceIndexType<E> I = DynamicInterfaceIndexValue<E>;
+    AVCODEC_LOGD("Invoke %{public}s", DYNAMIC_INTERFACE_SYMBOLS[I]);
+    auto interface =
+        reinterpret_cast<DynamicInterfaceFuncTypes::Get<I>>(interfaces_[I]);
+    if constexpr (std::is_void_v<RetT>) {
+      CHECK_AND_RETURN_LOG(interface != nullptr, "Interface not found.");
+      interface(std::forward<Args>(args)...);
+    } else if constexpr (std::is_pointer_v<RetT>) {
+      CHECK_AND_RETURN_RET_LOG(interface != nullptr, nullptr,
+                               "Interface not found.");
+      return interface(std::forward<Args>(args)...);
+    } else if constexpr (std::is_integral_v<RetT>) {
+      CHECK_AND_RETURN_RET_LOG(interface != nullptr, AVCS_ERR_INVALID_VAL,
+                               "Interface not found.");
+      return interface(std::forward<Args>(args)...);
     }
+  }
+
 private:
-    bool OpenLibrary();
-    void CloseLibrary();
-    bool ReadSymbols();
-    void ClearSymbols();
+  bool OpenLibrary();
+  void CloseLibrary();
+  bool ReadSymbols();
+  void ClearSymbols();
 
-    void* lib_{nullptr};
-    std::array<void*, DYNAMIC_INTERFACE_NUM> interfaces_{nullptr};
+  void *lib_{nullptr};
+  std::array<void *, DYNAMIC_INTERFACE_NUM> interfaces_{nullptr};
 
-    static constexpr HiviewDFX::HiLogLabel LABEL{LogLabel("DynamicInterface")};
+  static constexpr HiviewDFX::HiLogLabel LABEL{LogLabel("DynamicInterface")};
 };
 
 } // namespace PostProcessing
 } // namespace MediaAVCodec
-} // OHOS
+} // namespace OHOS
 
 #endif // POST_PROCESSING_DYNAMIC_INTERFACE_H

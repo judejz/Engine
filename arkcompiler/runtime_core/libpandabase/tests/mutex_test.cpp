@@ -192,4 +192,4 @@ HWTEST_F(MutexTest, LockForOtherTest, testing::ext::TestSize.Level0)
     delete lock;
 }
 
-}  // namespace panda
+}  // namespace panda::test

@@ -31,8 +31,8 @@ typedef struct HcfParamsSpec HcfParamsSpec;
  * @version 1.0
  */
 struct HcfParamsSpec {
-    /** Get the actual type of the current algorithm parameter. */
-    const char *(*getType)(void);
+  /** Get the actual type of the current algorithm parameter. */
+  const char *(*getType)(void);
 };
 
 #endif

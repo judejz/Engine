@@ -19,26 +19,22 @@
 namespace OHOS {
 namespace AppExecFwk {
 EXTERN_C_START
-static napi_value Init(napi_env env, napi_value exports)
-{
-    EmitterInit(env, exports);
-    return exports;
+static napi_value Init(napi_env env, napi_value exports) {
+  EmitterInit(env, exports);
+  return exports;
 }
 EXTERN_C_END
 
-static napi_module _module = {
-    .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = Init,
-    .nm_modname = "events.emitter",
-    .nm_priv = ((void *)0),
-    .reserved = {0}
-};
+static napi_module _module = {.nm_version = 1,
+                              .nm_flags = 0,
+                              .nm_filename = nullptr,
+                              .nm_register_func = Init,
+                              .nm_modname = "events.emitter",
+                              .nm_priv = ((void *)0),
+                              .reserved = {0}};
 
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    napi_module_register(&_module);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  napi_module_register(&_module);
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

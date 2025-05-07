@@ -16,41 +16,52 @@
 #ifndef XML_PARSE_H
 #define XML_PARSE_H
 
+#include "avcodec_info.h"
 #include <libxml/parser.h>
 #include <libxml/tree.h>
-#include <vector>
 #include <string>
 #include <unordered_map>
-#include "avcodec_info.h"
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 using namespace MediaAVCodec;
 class __attribute__((visibility("default"))) XmlParser {
 public:
-    virtual ~XmlParser();
-    virtual bool LoadConfiguration(const char *xmlPath) final;
-    virtual bool Parse() final;
-    virtual void Destroy() final;
+  virtual ~XmlParser();
+  virtual bool LoadConfiguration(const char *xmlPath) final;
+  virtual bool Parse() final;
+  virtual void Destroy() final;
 
 protected:
-    xmlDoc *mDoc_ = nullptr;
-    virtual bool ParseInternal(xmlNode *node) = 0;
-    virtual bool SetCapabilityIntData(std::unordered_map<std::string, int32_t&> dataMap,
-        const std::string &capabilityKey, const std::string &capabilityValue) const = 0;
-    virtual bool SetCapabilityVectorData(std::unordered_map<std::string, std::vector<int32_t>&> dataMap,
-        const std::string &capabilityKey, const std::string &capabilityValue) const = 0;
-    virtual bool IsNumberArray(const std::vector<std::string> &strArray) const final;
-    virtual bool TransStrAsRange(const std::string &str, Range &range) const final;
-    virtual std::vector<int32_t> TransStrAsIntegerArray(const std::vector<std::string> &spilt) const final;
-    virtual bool SpiltKeyList(
-        const std::string &str, const std::string &delim, std::vector<std::string> &spilt) const final;
-    virtual bool SetCapabilityStringData(std::unordered_map<std::string, std::string&> dataMap,
-        const std::string &capabilityKey, const std::string &capabilityValue) const final;
-    virtual bool SetCapabilityRangeData(std::unordered_map<std::string, Range&> dataMap,
-        const std::string &capabilityKey, const std::string &capabilityValue) const final;
+  xmlDoc *mDoc_ = nullptr;
+  virtual bool ParseInternal(xmlNode *node) = 0;
+  virtual bool
+  SetCapabilityIntData(std::unordered_map<std::string, int32_t &> dataMap,
+                       const std::string &capabilityKey,
+                       const std::string &capabilityValue) const = 0;
+  virtual bool SetCapabilityVectorData(
+      std::unordered_map<std::string, std::vector<int32_t> &> dataMap,
+      const std::string &capabilityKey,
+      const std::string &capabilityValue) const = 0;
+  virtual bool
+  IsNumberArray(const std::vector<std::string> &strArray) const final;
+  virtual bool TransStrAsRange(const std::string &str,
+                               Range &range) const final;
+  virtual std::vector<int32_t>
+  TransStrAsIntegerArray(const std::vector<std::string> &spilt) const final;
+  virtual bool SpiltKeyList(const std::string &str, const std::string &delim,
+                            std::vector<std::string> &spilt) const final;
+  virtual bool SetCapabilityStringData(
+      std::unordered_map<std::string, std::string &> dataMap,
+      const std::string &capabilityKey,
+      const std::string &capabilityValue) const final;
+  virtual bool
+  SetCapabilityRangeData(std::unordered_map<std::string, Range &> dataMap,
+                         const std::string &capabilityKey,
+                         const std::string &capabilityValue) const final;
 };
-}  //  namespace Media
-}  //  namespace OHOS
+} //  namespace Media
+} //  namespace OHOS
 
-#endif  //  XML_PARSE_H
+#endif //  XML_PARSE_H

@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+#include <gtest/gtest.h>
+
 #include "hdi_backend.h"
 #include "mock_hdi_device.h"
-#include <gtest/gtest.h>
 
 using namespace testing;
 using namespace testing::ext;
@@ -41,14 +42,14 @@ void HdiBackendTest::TearDownTestCase() {}
 
 namespace {
 /*
-* Function: SetHdiBackendDevice001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetHdiBackendDevice
-*                  2. check ret
-*/
-HWTEST_F(HdiBackendTest, SetHdiBackendDevice001, Function | MediumTest| Level3)
+ * Function: SetHdiBackendDevice001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetHdiBackendDevice
+ *                  2. check ret
+ */
+HWTEST_F(HdiBackendTest, SetHdiBackendDevice001, Function | MediumTest | Level3)
 {
     // hdiDeviceMock_ is nullptr
     ASSERT_EQ(HdiBackendTest::hdiBackend_->SetHdiBackendDevice(nullptr), ROSEN_ERROR_INVALID_ARGUMENTS);
@@ -59,81 +60,81 @@ HWTEST_F(HdiBackendTest, SetHdiBackendDevice001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: RegScreenHotplug001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegScreenHotplug(nullptr, nullptr)
-*                  2. check ret
-*/
-HWTEST_F(HdiBackendTest, RegScreenHotplug001, Function | MediumTest| Level3)
+ * Function: RegScreenHotplug001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegScreenHotplug(nullptr, nullptr)
+ *                  2. check ret
+ */
+HWTEST_F(HdiBackendTest, RegScreenHotplug001, Function | MediumTest | Level3)
 {
     ASSERT_EQ(HdiBackendTest::hdiBackend_->RegScreenHotplug(nullptr, nullptr), ROSEN_ERROR_INVALID_ARGUMENTS);
 }
 
 /*
-* Function: RegScreenHotplug002
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegScreenHotplug(func, nullptr)
-*                  2. check ret
-*/
-HWTEST_F(HdiBackendTest, RegScreenHotplug002, Function | MediumTest| Level3)
+ * Function: RegScreenHotplug002
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegScreenHotplug(func, nullptr)
+ *                  2. check ret
+ */
+HWTEST_F(HdiBackendTest, RegScreenHotplug002, Function | MediumTest | Level3)
 {
-    auto func = [](OutputPtr &, bool, void*) -> void {};
+    auto func = [](OutputPtr&, bool, void*) -> void {};
     ASSERT_EQ(HdiBackendTest::hdiBackend_->RegScreenHotplug(func, nullptr), ROSEN_ERROR_OK);
 }
 
 /*
-* Function: RegPrepareComplete001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegPrepareComplete(nullptr, nullptr)
-*                  2. check ret
-*/
-HWTEST_F(HdiBackendTest, RegPrepareComplete001, Function | MediumTest| Level3)
+ * Function: RegPrepareComplete001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegPrepareComplete(nullptr, nullptr)
+ *                  2. check ret
+ */
+HWTEST_F(HdiBackendTest, RegPrepareComplete001, Function | MediumTest | Level3)
 {
     ASSERT_EQ(HdiBackendTest::hdiBackend_->RegPrepareComplete(nullptr, nullptr), ROSEN_ERROR_INVALID_ARGUMENTS);
 }
 
 /*
-* Function: RegPrepareComplete002
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegPrepareComplete(func, nullptr)
-*                  2. check ret
-*/
-HWTEST_F(HdiBackendTest, RegPrepareComplete002, Function | MediumTest| Level3)
+ * Function: RegPrepareComplete002
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegPrepareComplete(func, nullptr)
+ *                  2. check ret
+ */
+HWTEST_F(HdiBackendTest, RegPrepareComplete002, Function | MediumTest | Level3)
 {
-    auto func = [](sptr<Surface> &, const struct PrepareCompleteParam &param, void* data) -> void {};
+    auto func = [](sptr<Surface>&, const struct PrepareCompleteParam& param, void* data) -> void {};
     ASSERT_EQ(HdiBackendTest::hdiBackend_->RegPrepareComplete(func, nullptr), ROSEN_ERROR_OK);
 }
 
 /*
-* Function: RegHwcDeadListener001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegHwcDeadListener
-*                  2. check ret
-*/
-HWTEST_F(HdiBackendTest, RegHwcDeadListener001, Function | MediumTest| Level3)
+ * Function: RegHwcDeadListener001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegHwcDeadListener
+ *                  2. check ret
+ */
+HWTEST_F(HdiBackendTest, RegHwcDeadListener001, Function | MediumTest | Level3)
 {
     ASSERT_EQ(HdiBackendTest::hdiBackend_->RegHwcDeadListener(nullptr, nullptr), ROSEN_ERROR_INVALID_ARGUMENTS);
 }
 
 /*
-* Function: RegHwcDeadListener002
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegHwcDeadListener
-*                  2. check ret
-*/
-HWTEST_F(HdiBackendTest, RegHwcDeadListener002, Function | MediumTest| Level3)
+ * Function: RegHwcDeadListener002
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegHwcDeadListener
+ *                  2. check ret
+ */
+HWTEST_F(HdiBackendTest, RegHwcDeadListener002, Function | MediumTest | Level3)
 {
     auto func = [](void* data) -> void {};
     EXPECT_CALL(*hdiDeviceMock_, RegHwcDeadCallback(_, _)).WillRepeatedly(testing::Return(false));
@@ -146,14 +147,14 @@ HWTEST_F(HdiBackendTest, RegHwcDeadListener002, Function | MediumTest| Level3)
 }
 
 /*
-* Function: OnPrepareComplete001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OnPrepareComplete() with invalid param
-*                  2. no crash
-*/
-HWTEST_F(HdiBackendTest, OnPrepareComplete001, Function | MediumTest| Level3)
+ * Function: OnPrepareComplete001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OnPrepareComplete() with invalid param
+ *                  2. no crash
+ */
+HWTEST_F(HdiBackendTest, OnPrepareComplete001, Function | MediumTest | Level3)
 {
     OutputPtr output = HdiOutput::CreateHdiOutput(0);
     ASSERT_NE(output, nullptr);

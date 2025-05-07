@@ -24,27 +24,19 @@ using namespace testing::ext;
 }
 class MouseDeviceStateTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void MouseDeviceStateTest::SetUpTestCase(void)
-{
-}
+void MouseDeviceStateTest::SetUpTestCase(void) {}
 
-void MouseDeviceStateTest::TearDownTestCase(void)
-{
-}
+void MouseDeviceStateTest::TearDownTestCase(void) {}
 
-void MouseDeviceStateTest::SetUp()
-{
-}
+void MouseDeviceStateTest::SetUp() {}
 
-void MouseDeviceStateTest::TearDown()
-{
-}
+void MouseDeviceStateTest::TearDown() {}
 
 /**
  * @tc.name: MouseDeviceStateTest_GetMouseCoordsX_001
@@ -52,10 +44,10 @@ void MouseDeviceStateTest::TearDown()
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_GetMouseCoordsX_001, TestSize.Level1)
-{
-    int32_t idNames = 0;
-    ASSERT_EQ(MouseState->GetMouseCoordsX(), idNames);
+HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_GetMouseCoordsX_001,
+         TestSize.Level1) {
+  int32_t idNames = 0;
+  ASSERT_EQ(MouseState->GetMouseCoordsX(), idNames);
 }
 
 /**
@@ -64,16 +56,17 @@ HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_GetMouseCoordsX_001, TestSiz
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_IsLeftBtnPressed_002, TestSize.Level1)
-{
-    int32_t x = 0;
-    int32_t y = 0;
-    MouseState->SetMouseCoords(x, y);
-    bool isPress = false;
-    ASSERT_EQ(MouseState->IsLeftBtnPressed(), isPress);
-    MouseState->MouseBtnStateCounts(MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE, BUTTON_STATE_PRESSED);
-    isPress = true;
-    ASSERT_EQ(MouseState->IsLeftBtnPressed(), isPress);
+HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_IsLeftBtnPressed_002,
+         TestSize.Level1) {
+  int32_t x = 0;
+  int32_t y = 0;
+  MouseState->SetMouseCoords(x, y);
+  bool isPress = false;
+  ASSERT_EQ(MouseState->IsLeftBtnPressed(), isPress);
+  MouseState->MouseBtnStateCounts(MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE,
+                                  BUTTON_STATE_PRESSED);
+  isPress = true;
+  ASSERT_EQ(MouseState->IsLeftBtnPressed(), isPress);
 }
 
 /**
@@ -82,13 +75,14 @@ HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_IsLeftBtnPressed_002, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_GetPressedButtons_003, TestSize.Level1)
-{
-    MouseState->MouseBtnStateCounts(MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE, BUTTON_STATE_PRESSED);
-    std::vector<int32_t> pressedButtons;
-    MouseState->GetPressedButtons(pressedButtons);
-    std::vector<int32_t> idNames = {PointerEvent::MOUSE_BUTTON_LEFT};
-    ASSERT_EQ(pressedButtons, idNames);
+HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_GetPressedButtons_003,
+         TestSize.Level1) {
+  MouseState->MouseBtnStateCounts(MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE,
+                                  BUTTON_STATE_PRESSED);
+  std::vector<int32_t> pressedButtons;
+  MouseState->GetPressedButtons(pressedButtons);
+  std::vector<int32_t> idNames = {PointerEvent::MOUSE_BUTTON_LEFT};
+  ASSERT_EQ(pressedButtons, idNames);
 }
 
 /**
@@ -97,11 +91,11 @@ HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_GetPressedButtons_003, TestS
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_LibinputChangeToPointer_004, TestSize.Level1)
-{
-    const uint32_t keyValue = MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE;
-    int32_t idNames = PointerEvent::MOUSE_BUTTON_LEFT;
-    ASSERT_EQ(MouseState->LibinputChangeToPointer(keyValue), idNames);
+HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_LibinputChangeToPointer_004,
+         TestSize.Level1) {
+  const uint32_t keyValue = MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE;
+  int32_t idNames = PointerEvent::MOUSE_BUTTON_LEFT;
+  ASSERT_EQ(MouseState->LibinputChangeToPointer(keyValue), idNames);
 }
-}
-}
+} // namespace MMI
+} // namespace OHOS

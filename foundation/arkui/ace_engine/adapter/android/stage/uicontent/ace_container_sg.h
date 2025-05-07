@@ -20,9 +20,11 @@
 #include <memory>
 
 #include "ability_context.h"
-#include "adapter/android/entrance/java/jni/virtual_rs_window.h"
+#include "native_engine/native_reference.h"
+#include "native_engine/native_value.h"
 
 #include "adapter/android/entrance/java/jni/ace_resource_register.h"
+#include "adapter/android/entrance/java/jni/virtual_rs_window.h"
 #include "adapter/android/stage/uicontent/platform_event_callback.h"
 #include "base/resource/asset_manager.h"
 #include "base/thread/task_executor.h"
@@ -32,9 +34,6 @@
 #include "core/common/container.h"
 #include "core/common/js_message_dispatcher.h"
 #include "core/common/platform_bridge.h"
-
-#include "native_engine/native_reference.h"
-#include "native_engine/native_value.h"
 
 namespace OHOS::Ace::Platform {
 using UIEnvCallback = std::function<void(const OHOS::Ace::RefPtr<OHOS::Ace::PipelineContext>& context)>;
@@ -258,8 +257,8 @@ public:
 
     void UpdateResourceConfiguration(const std::string& jsonStr) override {};
 
-    void UpdateConfiguration(const std::string& colorMode,
-        const std::string& direction, const std::string& densityDpi, const std::string& languageTag);
+    void UpdateConfiguration(const std::string& colorMode, const std::string& direction, const std::string& densityDpi,
+        const std::string& languageTag);
 
     uintptr_t GetMutilModalPtr() const override
     {
@@ -285,10 +284,9 @@ public:
     static void OnActive(int32_t instanceId);
     static void OnInactive(int32_t instanceId);
     static bool OnBackPressed(int32_t instanceId);
-    static bool RunPage(int32_t instanceId, int32_t pageId, const std::string& content,
-        const std::string& params, bool isNamedRouter = false);
-    static void SetView(AceView* view, double density,
-        int32_t width, int32_t height, OHOS::Rosen::Window* rsWindow);
+    static bool RunPage(int32_t instanceId, int32_t pageId, const std::string& content, const std::string& params,
+        bool isNamedRouter = false);
+    static void SetView(AceView* view, double density, int32_t width, int32_t height, OHOS::Rosen::Window* rsWindow);
 
     static void SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> uiWindow);
     static sptr<OHOS::Rosen::Window> GetUIWindow(int32_t instanceId);

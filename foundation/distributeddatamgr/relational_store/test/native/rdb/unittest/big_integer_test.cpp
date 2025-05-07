@@ -25,19 +25,15 @@ using namespace OHOS::NativeRdb;
 namespace Test {
 class BigIntegerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp(void){};
-    void TearDown(void){};
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp(void){};
+  void TearDown(void){};
 };
 
-void BigIntegerTest::SetUpTestCase(void)
-{
-}
+void BigIntegerTest::SetUpTestCase(void) {}
 
-void BigIntegerTest::TearDownTestCase(void)
-{
-}
+void BigIntegerTest::TearDownTestCase(void) {}
 
 /**
  * @tc.name: RdbStore_SqliteUtils_001
@@ -51,10 +47,9 @@ bool BigInteger::operator==(const BigInteger& other)
 }
  * @tc.type: FUNC
  */
-HWTEST_F(BigIntegerTest, Big_Integer_001, TestSize.Level1)
-{
-    BigInteger bigInt1 = BigInteger(100);
-    BigInteger bigInt2 = BigInteger(-100);
-    EXPECT_FALSE(bigInt1 == bigInt2);
+HWTEST_F(BigIntegerTest, Big_Integer_001, TestSize.Level1) {
+  BigInteger bigInt1 = BigInteger(100);
+  BigInteger bigInt2 = BigInteger(-100);
+  EXPECT_FALSE(bigInt1 == bigInt2);
 }
 } // namespace Test

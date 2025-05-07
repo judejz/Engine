@@ -22,8 +22,8 @@ namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFile {
 struct CommonFunc {
-    static std::tuple<bool, napi_ref, napi_ref, napi_ref> GetCallbackHandles(napi_env env,
-                                                                             napi_value object);
+  static std::tuple<bool, napi_ref, napi_ref, napi_ref>
+  GetCallbackHandles(napi_env env, napi_value object);
 };
 } // namespace ModuleFile
 } // namespace DistributedFS

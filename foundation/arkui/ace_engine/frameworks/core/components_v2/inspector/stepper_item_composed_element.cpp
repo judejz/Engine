@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "core/components_v2/inspector/stepper_item_composed_element.h"
 
 #include "base/log/dump_log.h"

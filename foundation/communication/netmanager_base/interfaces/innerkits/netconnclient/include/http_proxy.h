@@ -16,18 +16,18 @@
 #ifndef NETMANAGER_BASE_HTTP_PROXY_H
 #define NETMANAGER_BASE_HTTP_PROXY_H
 
-#include <string>
 #include <list>
 #include <optional>
+#include <string>
 
+#include "netmanager_secure_data.h"
 #include "parcel.h"
 #include "securec.h"
-#include "netmanager_secure_data.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 class NetConnService;
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 class NET_SYMBOL_VISIBLE HttpProxy final : public Parcelable {
 public:
     friend class NetConnService;

@@ -13,13 +13,14 @@
  * limitations under the License.
  */
 
-#include "base/utils/utils.h"
 #include "core/common/anr_thread.h"
 
 #include "xcollie/watchdog.h"
 
+#include "base/utils/utils.h"
+
 namespace OHOS::Ace {
-namespace  {
+namespace {
 constexpr uint64_t SECOND_TO_MILLISECOND = 1000;
 } // namespace
 

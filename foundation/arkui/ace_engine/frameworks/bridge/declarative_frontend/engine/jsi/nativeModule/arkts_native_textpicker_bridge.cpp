@@ -460,4 +460,3 @@ ArkUINativeModuleValue TextPickerBridge::ResetGradientHeight(ArkUIRuntimeCallInf
     return panda::JSValueRef::Undefined(vm);
 }
 } // namespace OHOS::Ace::NG
-

@@ -49,41 +49,40 @@ CanvasDrawFunction TextPickerPaintMethod::GetForegroundDrawFunction(PaintWrapper
     CHECK_NULL_RETURN(textPickerPattern, nullptr);
     auto fontScale = textPickerPattern->GetPaintDividerSpacing();
 
-    return
-        [weak = WeakClaim(this), layoutProperty, frameRect,
-            fontScale, enabled = enabled_, pattern = pattern_](RSCanvas& canvas) {
-            auto picker = weak.Upgrade();
-            CHECK_NULL_VOID(picker);
-            auto textPickerPattern = DynamicCast<TextPickerPattern>(pattern.Upgrade());
-            CHECK_NULL_VOID(textPickerPattern);
+    return [weak = WeakClaim(this), layoutProperty, frameRect, fontScale, enabled = enabled_, pattern = pattern_](
+               RSCanvas& canvas) {
+        auto picker = weak.Upgrade();
+        CHECK_NULL_VOID(picker);
+        auto textPickerPattern = DynamicCast<TextPickerPattern>(pattern.Upgrade());
+        CHECK_NULL_VOID(textPickerPattern);
 
-            PaddingPropertyF padding = layoutProperty->CreatePaddingAndBorder();
-            RectF contentRect = { padding.left.value_or(0), padding.top.value_or(0),
-                frameRect.Width() - padding.Width(), frameRect.Height() - padding.Height() };
+        PaddingPropertyF padding = layoutProperty->CreatePaddingAndBorder();
+        RectF contentRect = { padding.left.value_or(0), padding.top.value_or(0), frameRect.Width() - padding.Width(),
+            frameRect.Height() - padding.Height() };
 
-            double dividerHeight = picker->defaultPickerItemHeight_ * fontScale;
-            if (textPickerPattern->GetResizeFlag()) {
-                dividerHeight = textPickerPattern->GetResizePickerItemHeight() * fontScale;
-            }
+        double dividerHeight = picker->defaultPickerItemHeight_ * fontScale;
+        if (textPickerPattern->GetResizeFlag()) {
+            dividerHeight = textPickerPattern->GetResizePickerItemHeight() * fontScale;
+        }
 
-            if (contentRect.Width() >= 0.0f && (contentRect.Height() >= dividerHeight)) {
-                if (textPickerPattern->GetCustomDividerFlag()) {
-                    auto divider = textPickerPattern->GetDivider();
-                    auto textDirection = layoutProperty->GetNonAutoLayoutDirection();
-                    divider.isRtl = (textDirection == TextDirection::RTL) ? true : false;
-                    picker->PaintCustomDividerLines(canvas, contentRect, frameRect, divider, dividerHeight);
-                } else {
-                    picker->PaintDefaultDividerLines(canvas, contentRect, dividerHeight);
-                }
+        if (contentRect.Width() >= 0.0f && (contentRect.Height() >= dividerHeight)) {
+            if (textPickerPattern->GetCustomDividerFlag()) {
+                auto divider = textPickerPattern->GetDivider();
+                auto textDirection = layoutProperty->GetNonAutoLayoutDirection();
+                divider.isRtl = (textDirection == TextDirection::RTL) ? true : false;
+                picker->PaintCustomDividerLines(canvas, contentRect, frameRect, divider, dividerHeight);
+            } else {
+                picker->PaintDefaultDividerLines(canvas, contentRect, dividerHeight);
             }
-            if (!enabled) {
-                picker->PaintDisable(canvas, frameRect.Width(), frameRect.Height());
-            }
-        };
+        }
+        if (!enabled) {
+            picker->PaintDisable(canvas, frameRect.Width(), frameRect.Height());
+        }
+    };
 }
 
-void TextPickerPaintMethod::PaintCustomDividerLines(RSCanvas& canvas, const RectF &contentRect, const RectF &frameRect,
-    const ItemDivider &divider, double dividerHeight)
+void TextPickerPaintMethod::PaintCustomDividerLines(RSCanvas& canvas, const RectF& contentRect, const RectF& frameRect,
+    const ItemDivider& divider, double dividerHeight)
 {
     DividerInfo info;
     if (NeedPaintDividerLines(contentRect, divider, dividerHeight, info)) {
@@ -93,8 +92,7 @@ void TextPickerPaintMethod::PaintCustomDividerLines(RSCanvas& canvas, const Rect
     }
 }
 
-void TextPickerPaintMethod::PaintDefaultDividerLines(RSCanvas& canvas, const RectF &contentRect,
-    double dividerHeight)
+void TextPickerPaintMethod::PaintDefaultDividerLines(RSCanvas& canvas, const RectF& contentRect, double dividerHeight)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -110,7 +108,7 @@ void TextPickerPaintMethod::PaintDefaultDividerLines(RSCanvas& canvas, const Rec
         dividerLength -= PICKER_DIALOG_DIVIDER_MARGIN.ConvertToPx() * DOUBLE;
         dividerMargin += PICKER_DIALOG_DIVIDER_MARGIN.ConvertToPx();
     }
-    
+
     DividerInfo info;
     info.dividerColor = dividerColor;
     info.dividerWidth = dividerLineWidth;
@@ -120,7 +118,7 @@ void TextPickerPaintMethod::PaintDefaultDividerLines(RSCanvas& canvas, const Rec
     PaintDividerLines(canvas, contentRect, info);
 }
 
-bool TextPickerPaintMethod::SetStrokeWidth(const ItemDivider &divider, double dividerHeight, DividerInfo& info)
+bool TextPickerPaintMethod::SetStrokeWidth(const ItemDivider& divider, double dividerHeight, DividerInfo& info)
 {
     if (divider.strokeWidth.ConvertToPx() > dividerHeight / DOUBLE) {
         auto pipeline = PipelineContext::GetCurrentContext();
@@ -143,8 +141,8 @@ bool TextPickerPaintMethod::SetStrokeWidth(const ItemDivider &divider, double di
     return true;
 }
 
-bool TextPickerPaintMethod::NeedPaintDividerLines(const RectF &contentRect, const ItemDivider &divider,
-    double dividerHeight, DividerInfo& info)
+bool TextPickerPaintMethod::NeedPaintDividerLines(
+    const RectF& contentRect, const ItemDivider& divider, double dividerHeight, DividerInfo& info)
 {
     if (!SetStrokeWidth(divider, dividerHeight, info)) {
         return false;
@@ -185,8 +183,8 @@ bool TextPickerPaintMethod::NeedPaintDividerLines(const RectF &contentRect, cons
     return true;
 }
 
-void TextPickerPaintMethod::PaintDividerLines(RSCanvas& canvas, const RectF& contentRect, const DividerInfo &info,
-    bool isDefaultLine)
+void TextPickerPaintMethod::PaintDividerLines(
+    RSCanvas& canvas, const RectF& contentRect, const DividerInfo& info, bool isDefaultLine)
 {
     double upperLine = 0.0f;
     double downLine = 0.0f;
@@ -195,7 +193,7 @@ void TextPickerPaintMethod::PaintDividerLines(RSCanvas& canvas, const RectF& con
         downLine = (contentRect.Height() + info.dividerHeight) / DOUBLE + contentRect.GetY();
     } else {
         upperLine = (contentRect.Height() - info.dividerHeight - info.dividerWidth) / DOUBLE + contentRect.GetY();
-        downLine = (contentRect.Height() + info.dividerHeight  - info.dividerWidth) / DOUBLE + contentRect.GetY();
+        downLine = (contentRect.Height() + info.dividerHeight - info.dividerWidth) / DOUBLE + contentRect.GetY();
     }
     OffsetF offset = OffsetF(info.dividerMargin, upperLine);
     PaintLine(offset, info, canvas);
@@ -203,13 +201,13 @@ void TextPickerPaintMethod::PaintDividerLines(RSCanvas& canvas, const RectF& con
     PaintLine(offsetY, info, canvas);
 }
 
-void TextPickerPaintMethod::PaintLine(const OffsetF& offset, const DividerInfo &info, RSCanvas& canvas)
+void TextPickerPaintMethod::PaintLine(const OffsetF& offset, const DividerInfo& info, RSCanvas& canvas)
 {
     canvas.Save();
     RSBrush brush;
     brush.SetColor(info.dividerColor.GetValue());
     canvas.AttachBrush(brush);
-    
+
     auto startPointX = offset.GetX();
     auto startPointY = offset.GetY();
     auto endPointX = offset.GetX() + info.dividerLength;

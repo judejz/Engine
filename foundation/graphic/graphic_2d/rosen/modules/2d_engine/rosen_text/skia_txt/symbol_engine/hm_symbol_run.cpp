@@ -14,15 +14,16 @@
  */
 
 #include "hm_symbol_run.h"
-#include "draw/path.h"
+
 #include "hm_symbol_node_build.h"
+
+#include "draw/path.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
-static const std::vector<RSEffectStrategy> COMMON_ANIMATION_TYPES = {
-    RSEffectStrategy::SCALE, RSEffectStrategy::APPEAR, RSEffectStrategy::DISAPPEAR,
-    RSEffectStrategy::BOUNCE, RSEffectStrategy::REPLACE_APPEAR};
+static const std::vector<RSEffectStrategy> COMMON_ANIMATION_TYPES = { RSEffectStrategy::SCALE, RSEffectStrategy::APPEAR,
+    RSEffectStrategy::DISAPPEAR, RSEffectStrategy::BOUNCE, RSEffectStrategy::REPLACE_APPEAR };
 
 RSSymbolLayers HMSymbolRun::GetSymbolLayers(uint16_t glyphId, const HMSymbolTxt& symbolText)
 {
@@ -51,8 +52,8 @@ RSSymbolLayers HMSymbolRun::GetSymbolLayers(uint16_t glyphId, const HMSymbolTxt&
     return symbolInfo;
 }
 
-void HMSymbolRun::SetSymbolRenderColor(const RSSymbolRenderingStrategy& renderMode,
-    const std::vector<RSSColor>& colors, RSSymbolLayers& symbolInfo)
+void HMSymbolRun::SetSymbolRenderColor(
+    const RSSymbolRenderingStrategy& renderMode, const std::vector<RSSColor>& colors, RSSymbolLayers& symbolInfo)
 {
     if (colors.empty()) {
         return;
@@ -120,8 +121,8 @@ void HMSymbolRun::DrawSymbol(RSCanvas* canvas, RSTextBlob* blob, const RSPoint& 
     }
 }
 
-bool HMSymbolRun::SymbolAnimation(const RSHMSymbolData& symbol, uint16_t glyphid,
-    const std::pair<float, float>& offset, const HMSymbolTxt& symbolTxt)
+bool HMSymbolRun::SymbolAnimation(
+    const RSHMSymbolData& symbol, uint16_t glyphid, const std::pair<float, float>& offset, const HMSymbolTxt& symbolTxt)
 {
     RSEffectStrategy effectMode = symbolTxt.GetEffectStrategy();
     uint16_t animationMode = symbolTxt.GetAnimationMode();
@@ -135,7 +136,8 @@ bool HMSymbolRun::SymbolAnimation(const RSHMSymbolData& symbol, uint16_t glyphid
         }
 
         if (std::find(COMMON_ANIMATION_TYPES.begin(), COMMON_ANIMATION_TYPES.end(), effectMode) !=
-            COMMON_ANIMATION_TYPES.end() && animationSetting.groupSettings.size() == 1) {
+                COMMON_ANIMATION_TYPES.end() &&
+            animationSetting.groupSettings.size() == 1) {
             animationMode = 1; // the 1 is wholeSymbol effect
         }
     }
@@ -160,15 +162,15 @@ void HMSymbolRun::ClearSymbolAnimation(const RSHMSymbolData& symbol, const std::
     symbolNode.ClearAnimation();
 }
 
-bool HMSymbolRun::GetAnimationGroups(uint16_t glyphid, const RSEffectStrategy effectStrategy,
-    RSAnimationSetting& animationOut)
+bool HMSymbolRun::GetAnimationGroups(
+    uint16_t glyphid, const RSEffectStrategy effectStrategy, RSAnimationSetting& animationOut)
 {
     auto symbolInfoOrigin = RSHmSymbolConfig_OHOS::GetSymbolLayersGroups(glyphid);
     RSAnimationType animationType = static_cast<RSAnimationType>(effectStrategy);
 
-    for (auto& animationSetting: symbolInfoOrigin.animationSettings) {
-        if (std::find(animationSetting.animationTypes.begin(), animationSetting.animationTypes.end(),
-            animationType) == animationSetting.animationTypes.end()) {
+    for (auto& animationSetting : symbolInfoOrigin.animationSettings) {
+        if (std::find(animationSetting.animationTypes.begin(), animationSetting.animationTypes.end(), animationType) ==
+            animationSetting.animationTypes.end()) {
             continue;
         }
         if (!animationSetting.groupSettings.empty()) {
@@ -178,6 +180,6 @@ bool HMSymbolRun::GetAnimationGroups(uint16_t glyphid, const RSEffectStrategy ef
     }
     return false;
 }
-}
-}
-}
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS

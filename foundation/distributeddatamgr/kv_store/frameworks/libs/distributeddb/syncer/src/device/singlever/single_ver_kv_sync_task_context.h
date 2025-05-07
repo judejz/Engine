@@ -21,22 +21,23 @@
 namespace DistributedDB {
 class SingleVerKvSyncTaskContext : public SingleVerSyncTaskContext {
 public:
+  explicit SingleVerKvSyncTaskContext();
 
-    explicit SingleVerKvSyncTaskContext();
+  DISABLE_COPY_ASSIGN_MOVE(SingleVerKvSyncTaskContext);
 
-    DISABLE_COPY_ASSIGN_MOVE(SingleVerKvSyncTaskContext);
+  std::string GetQuerySyncId() const override;
+  std::string GetDeleteSyncId() const override;
 
-    std::string GetQuerySyncId() const override;
-    std::string GetDeleteSyncId() const override;
+  void SetSyncStrategy(const SyncStrategy &strategy, bool isSchemaSync);
+  std::pair<bool, bool>
+  GetSchemaSyncStatus(QuerySyncObject &querySyncObject) const override;
 
-    void SetSyncStrategy(const SyncStrategy &strategy, bool isSchemaSync);
-    std::pair<bool, bool> GetSchemaSyncStatus(QuerySyncObject &querySyncObject) const override;
 protected:
-    ~SingleVerKvSyncTaskContext() override;
+  ~SingleVerKvSyncTaskContext() override;
 
-    mutable std::mutex syncStrategyMutex_;
-    SyncStrategy syncStrategy_;
-    std::atomic<bool> isSchemaSync_ = false;
+  mutable std::mutex syncStrategyMutex_;
+  SyncStrategy syncStrategy_;
+  std::atomic<bool> isSchemaSync_ = false;
 };
-}
+} // namespace DistributedDB
 #endif // SINGLE_VER_KV_SYNC_TASK_CONTEXT_H

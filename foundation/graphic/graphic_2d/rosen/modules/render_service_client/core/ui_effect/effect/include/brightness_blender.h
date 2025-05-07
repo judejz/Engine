@@ -16,6 +16,7 @@
 #define UIEFFECT_EFFECT_BRIGHTNESS_BLENDER_H
 
 #include "blender.h"
+
 #include "common/rs_vector3.h"
 
 namespace OHOS {

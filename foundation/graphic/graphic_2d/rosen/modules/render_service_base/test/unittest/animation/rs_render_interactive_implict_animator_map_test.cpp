@@ -15,8 +15,8 @@
 
 #include "gtest/gtest.h"
 
-#include "animation/rs_render_interactive_implict_animator_map.h"
 #include "animation/rs_render_interactive_implict_animator.h"
+#include "animation/rs_render_interactive_implict_animator_map.h"
 #include "pipeline/rs_canvas_render_node.h"
 #include "pipeline/rs_context.h"
 

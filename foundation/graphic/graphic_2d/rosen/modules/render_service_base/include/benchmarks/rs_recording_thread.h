@@ -20,19 +20,22 @@
 
 #include <cstdint>
 #include <sys/stat.h>
-#include "benchmarks/file_utils.h"
-#include "common/rs_common_def.h"
-#include "common/rs_macros.h"
-#include "event_handler.h"
+
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
+#include "benchmarks/file_utils.h"
+#include "event_handler.h"
 #include "include/core/SkSurface.h"
+
+#include "common/rs_common_def.h"
+#include "common/rs_macros.h"
 #if defined(NEW_SKIA)
 #include "include/gpu/GrDirectContext.h"
 #else
 #include "include/gpu/GrContext.h"
 #endif
 #include "recording/draw_cmd_list.h"
+
 #include "render_context/render_context.h"
 
 namespace OHOS::Rosen {
@@ -44,16 +47,16 @@ public:
         HIGH_SPPED_RECORDING,
     };
 
-    RSRecordingThread(RenderContext* context) : renderContext_(context){};
+    RSRecordingThread(RenderContext* context) : renderContext_(context) {};
     ~RSRecordingThread();
 
     static RSRecordingThread& Instance(RenderContext* context);
     void Start();
     bool IsIdle();
-    void PostTask(const std::function<void()> & task);
+    void PostTask(const std::function<void()>& task);
     bool CheckAndRecording();
     void FinishRecordingOneFrame();
-    void RecordingToFile(const std::shared_ptr<Drawing::DrawCmdList> & drawCmdList);
+    void RecordingToFile(const std::shared_ptr<Drawing::DrawCmdList>& drawCmdList);
     [[nodiscard]] int GetCurDumpFrame() const
     {
         return curDumpFrame_;
@@ -70,7 +73,7 @@ private:
     std::shared_ptr<Drawing::GPUContext> CreateShareGrContext();
 
     const static size_t RECORDING_PARCEL_CAPCITY = 234 * 1000 * 1024;
-    RenderContext *renderContext_ = nullptr;
+    RenderContext* renderContext_ = nullptr;
 #ifdef RS_ENABLE_GL
     EGLContext eglShareContext_ = EGL_NO_CONTEXT;
 #endif

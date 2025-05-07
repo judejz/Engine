@@ -28,60 +28,57 @@ namespace panda {
 namespace ecmascript {
 constexpr size_t MEM_MAX_FILE_SIZE = 1u;
 
-std::shared_ptr<ZipFileReader> ZipFileReader::CreateZipFileReader(const std::string &filePath)
-{
-    size_t fileSize = GetFileLen(filePath);
-    if (fileSize == 0) {
-        return nullptr;
-    }
-
-    std::shared_ptr<ZipFileReader> result;
-    if (fileSize <= MEM_MAX_FILE_SIZE) {
-        result = std::make_shared<ZipFileReaderMem>(filePath);
-    } else {
-        result = std::make_shared<ZipFileReaderIo>(filePath);
-    }
-
-    result->fileLen_ = fileSize;
-    if (result->init()) {
-        return result;
-    }
+std::shared_ptr<ZipFileReader>
+ZipFileReader::CreateZipFileReader(const std::string &filePath) {
+  size_t fileSize = GetFileLen(filePath);
+  if (fileSize == 0) {
     return nullptr;
+  }
+
+  std::shared_ptr<ZipFileReader> result;
+  if (fileSize <= MEM_MAX_FILE_SIZE) {
+    result = std::make_shared<ZipFileReaderMem>(filePath);
+  } else {
+    result = std::make_shared<ZipFileReaderIo>(filePath);
+  }
+
+  result->fileLen_ = fileSize;
+  if (result->init()) {
+    return result;
+  }
+  return nullptr;
 }
 
-ZipFileReader::~ZipFileReader()
-{
-    if (fd_ >= 0 && closable_) {
-        close(fd_);
-        fd_ = -1;
-    }
+ZipFileReader::~ZipFileReader() {
+  if (fd_ >= 0 && closable_) {
+    close(fd_);
+    fd_ = -1;
+  }
 }
 
-size_t ZipFileReader::GetFileLen(const std::string &filePath)
-{
-    if (filePath.empty()) {
-        return 0;
-    }
-
-    struct stat fileStat{};
-    if (stat(filePath.c_str(), &fileStat) == 0) {
-        return fileStat.st_size;
-    }
-
+size_t ZipFileReader::GetFileLen(const std::string &filePath) {
+  if (filePath.empty()) {
     return 0;
+  }
+
+  struct stat fileStat {};
+  if (stat(filePath.c_str(), &fileStat) == 0) {
+    return fileStat.st_size;
+  }
+
+  return 0;
 }
 
-bool ZipFileReader::init()
-{
-    if (filePath_.empty()) {
-        return false;
-    }
-    fd_ = open(filePath_.c_str(), O_RDONLY);
-    if (fd_ < 0) {
-        return false;
-    }
+bool ZipFileReader::init() {
+  if (filePath_.empty()) {
+    return false;
+  }
+  fd_ = open(filePath_.c_str(), O_RDONLY);
+  if (fd_ < 0) {
+    return false;
+  }
 
-    return true;
+  return true;
 }
-}
-}
+} // namespace ecmascript
+} // namespace panda

@@ -82,9 +82,9 @@ public:
      */
     void Or(const Bitmap &other);
 
-    bool operator == (const Bitmap &other) const;
+    bool operator==(const Bitmap &other) const;
 
-    Bitmap &operator = (const Bitmap &other);
+    Bitmap &operator=(const Bitmap &other);
 
 private:
     /**
@@ -155,7 +155,7 @@ private:
 };
 
 struct BitmapHash {
-    uint64_t operator () (const Bitmap &bitmap) const
+    uint64_t operator()(const Bitmap &bitmap) const
     {
         return bitmap.SpecialHash();
     }
@@ -610,7 +610,7 @@ private:
      * @param list segment and rule bitmap map list
      */
     void GetMapList(uint16_t start, uint16_t end, const Bitmap &bitmap, std::vector<uint32_t> &indexs,
-        std::vector<SegmentBitmap> &list)
+                    std::vector<SegmentBitmap> &list)
     {
         uint32_t tmpStart = start;
         for (auto index : indexs) {

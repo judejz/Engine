@@ -47,8 +47,8 @@ RefPtr<SecurityComponentTheme> SecurityComponentModelNG::GetTheme()
     return pipeline->GetTheme<SecurityComponentTheme>();
 }
 
-void SecurityComponentModelNG::InitLayoutProperty(RefPtr<FrameNode>& node, int32_t text, int32_t icon,
-    int32_t backgroundType)
+void SecurityComponentModelNG::InitLayoutProperty(
+    RefPtr<FrameNode>& node, int32_t text, int32_t icon, int32_t backgroundType)
 {
     auto property = node->GetLayoutProperty<SecurityComponentLayoutProperty>();
     CHECK_NULL_VOID(property);
@@ -74,8 +74,8 @@ void SecurityComponentModelNG::InitLayoutProperty(RefPtr<FrameNode>& node, int32
 }
 
 RefPtr<FrameNode> SecurityComponentModelNG::CreateNode(const std::string& tag, int32_t nodeId,
-    SecurityComponentElementStyle& style,
-    const std::function<RefPtr<Pattern>(void)>& patternCreator, bool isArkuiComponent)
+    SecurityComponentElementStyle& style, const std::function<RefPtr<Pattern>(void)>& patternCreator,
+    bool isArkuiComponent)
 {
     ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", tag.c_str(), nodeId);
     auto frameNode = FrameNode::GetOrCreateFrameNode(tag, nodeId, patternCreator);
@@ -84,8 +84,7 @@ RefPtr<FrameNode> SecurityComponentModelNG::CreateNode(const std::string& tag, i
     if (frameNode->GetChildren().empty()) {
         bool isButtonVisible = (style.backgroundType != BUTTON_TYPE_NULL);
         auto buttonNode = FrameNode::CreateFrameNode(
-            V2::BUTTON_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-            AceType::MakeRefPtr<ButtonPattern>());
+            V2::BUTTON_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ButtonPattern>());
         buttonNode->SetInternal();
 
         if (isButtonVisible) {
@@ -127,23 +126,19 @@ RefPtr<FrameNode> SecurityComponentModelNG::CreateNode(const std::string& tag, i
     return frameNode;
 }
 
-void SecurityComponentModelNG::CreateCommon(const std::string& tag, int32_t text, int32_t icon,
-    int32_t backgroundType, const std::function<RefPtr<Pattern>(void)>& patternCreator, bool isArkuiComponent)
+void SecurityComponentModelNG::CreateCommon(const std::string& tag, int32_t text, int32_t icon, int32_t backgroundType,
+    const std::function<RefPtr<Pattern>(void)>& patternCreator, bool isArkuiComponent)
 {
     auto stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
-    SecurityComponentElementStyle style = {
-        .text = text,
-        .icon = icon,
-        .backgroundType = backgroundType
-    };
+    SecurityComponentElementStyle style = { .text = text, .icon = icon, .backgroundType = backgroundType };
     auto frameNode = CreateNode(tag, nodeId, style, patternCreator, isArkuiComponent);
     CHECK_NULL_VOID(frameNode);
     stack->Push(frameNode);
 }
 
-void SecurityComponentModelNG::SetDefaultTextStyle(const RefPtr<FrameNode>& textNode, const std::string& text,
-    bool isButtonVisible)
+void SecurityComponentModelNG::SetDefaultTextStyle(
+    const RefPtr<FrameNode>& textNode, const std::string& text, bool isButtonVisible)
 {
     auto secCompTheme = GetTheme();
     CHECK_NULL_VOID(secCompTheme);
@@ -165,8 +160,8 @@ void SecurityComponentModelNG::SetDefaultTextStyle(const RefPtr<FrameNode>& text
     }
 }
 
-void SecurityComponentModelNG::SetDefaultIconStyle(const RefPtr<FrameNode>& imageNode, InternalResource::ResourceId id,
-    bool isButtonVisible)
+void SecurityComponentModelNG::SetDefaultIconStyle(
+    const RefPtr<FrameNode>& imageNode, InternalResource::ResourceId id, bool isButtonVisible)
 {
     auto secCompTheme = GetTheme();
     CHECK_NULL_VOID(secCompTheme);
@@ -187,8 +182,7 @@ void SecurityComponentModelNG::SetDefaultIconStyle(const RefPtr<FrameNode>& imag
     ImageModelNG::SetMatchTextDirection(Referenced::RawPtr(imageNode), true);
 }
 
-void SecurityComponentModelNG::SetDefaultBackgroundButton(const RefPtr<FrameNode>& buttonNode,
-    int32_t type)
+void SecurityComponentModelNG::SetDefaultBackgroundButton(const RefPtr<FrameNode>& buttonNode, int32_t type)
 {
     auto buttonLayoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
     CHECK_NULL_VOID(buttonLayoutProperty);
@@ -354,8 +348,7 @@ void SecurityComponentModelNG::SetBackgroundBorderRadius(const Dimension& value)
 }
 
 void SecurityComponentModelNG::SetBackgroundPadding(const std::optional<Dimension>& left,
-    const std::optional<Dimension>& right, const std::optional<Dimension>& top,
-    const std::optional<Dimension>& bottom)
+    const std::optional<Dimension>& right, const std::optional<Dimension>& top, const std::optional<Dimension>& bottom)
 {
     if (!IsBackgroundVisible()) {
         LOGW("Can not set background padding without background");
@@ -365,22 +358,18 @@ void SecurityComponentModelNG::SetBackgroundPadding(const std::optional<Dimensio
     auto secCompTheme = GetTheme();
     CHECK_NULL_VOID(secCompTheme);
     if (left.has_value()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(SecurityComponentLayoutProperty,
-            BackgroundLeftPadding, left.value());
+        ACE_UPDATE_LAYOUT_PROPERTY(SecurityComponentLayoutProperty, BackgroundLeftPadding, left.value());
     }
 
     if (right.has_value()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(SecurityComponentLayoutProperty,
-            BackgroundRightPadding, right.value());
+        ACE_UPDATE_LAYOUT_PROPERTY(SecurityComponentLayoutProperty, BackgroundRightPadding, right.value());
     }
     if (top.has_value()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(SecurityComponentLayoutProperty,
-            BackgroundTopPadding, top.value());
+        ACE_UPDATE_LAYOUT_PROPERTY(SecurityComponentLayoutProperty, BackgroundTopPadding, top.value());
     }
 
     if (bottom.has_value()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(SecurityComponentLayoutProperty,
-            BackgroundBottomPadding, bottom.value());
+        ACE_UPDATE_LAYOUT_PROPERTY(SecurityComponentLayoutProperty, BackgroundBottomPadding, bottom.value());
     }
 }
 

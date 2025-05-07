@@ -16,44 +16,31 @@
 #include "parcel.h"
 
 namespace OHOS {
-Parcelable::Parcelable() : Parcelable(false)
-{}
+Parcelable::Parcelable() : Parcelable(false) {}
 
-Parcelable::Parcelable(bool asRemote)
-{}
+Parcelable::Parcelable(bool asRemote) {}
 
-Parcel::Parcel(Allocator *allocator)
-{}
+Parcel::Parcel(Allocator *allocator) {}
 
-Parcel::~Parcel()
-{}
+Parcel::~Parcel() {}
 
-size_t Parcel::GetDataCapacity() const
-{
-    return 0;
+size_t Parcel::GetDataCapacity() const { return 0; }
+
+bool Parcel::SetDataCapacity(size_t newCapacity) {
+  (void)newCapacity;
+  return false;
 }
 
-bool Parcel::SetDataCapacity(size_t newCapacity)
-{
-    (void) newCapacity;
-    return false;
+bool Parcel::WriteUnpadBuffer(const void *data, size_t size) {
+  (void)data;
+  (void)size;
+  return false;
 }
 
-bool Parcel::WriteUnpadBuffer(const void *data, size_t size)
-{
-    (void) data;
-    (void) size;
-    return false;
-}
+bool Parcel::WriteInt32(int32_t value) { return Write<int32_t>(value); }
 
-bool Parcel::WriteInt32(int32_t value)
-{
-    return Write<int32_t>(value);
+const uint8_t *Parcel::ReadBuffer(size_t length) {
+  (void)length;
+  return nullptr;
 }
-
-const uint8_t *Parcel::ReadBuffer(size_t length)
-{
-    (void) length;
-    return nullptr;
-}
-}  // namespace OHOS
+} // namespace OHOS

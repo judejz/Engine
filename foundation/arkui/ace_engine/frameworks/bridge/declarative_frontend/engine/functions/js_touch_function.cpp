@@ -14,10 +14,10 @@
  */
 
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_touch_function.h"
-#include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 
 #include "base/log/log.h"
 #include "bridge/declarative_frontend/engine/functions/js_function.h"
+#include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_register.h"
 
 namespace OHOS::Ace::Framework {
@@ -82,13 +82,10 @@ JSRef<JSObject> JsTouchFunction::CreateJSEventInfo(TouchEventInfo& info)
     eventObj->SetPropertyObject("changedTouches", changeTouchArr);
     eventObj->SetProperty<double>("axisVertical", 0.0f);
     eventObj->SetProperty<double>("axisHorizontal", 0.0f);
+    eventObj->SetPropertyObject("stopPropagation", JSRef<JSFunc>::New<FunctionCallback>(JsStopPropagation));
+    eventObj->SetPropertyObject("getHistoricalPoints", JSRef<JSFunc>::New<FunctionCallback>(JsGetHistoricalPoints));
     eventObj->SetPropertyObject(
-        "stopPropagation", JSRef<JSFunc>::New<FunctionCallback>(JsStopPropagation));
-    eventObj->SetPropertyObject(
-        "getHistoricalPoints", JSRef<JSFunc>::New<FunctionCallback>(JsGetHistoricalPoints));
-    eventObj->SetPropertyObject(
-        "getModifierKeyState",
-        JSRef<JSFunc>::New<FunctionCallback>(NG::ArkTSUtils::JsGetModifierKeyState));
+        "getModifierKeyState", JSRef<JSFunc>::New<FunctionCallback>(NG::ArkTSUtils::JsGetModifierKeyState));
     eventObj->SetPropertyObject("preventDefault", JSRef<JSFunc>::New<FunctionCallback>(JsPreventDefault));
     eventObj->Wrap<TouchEventInfo>(&info);
     return eventObj;

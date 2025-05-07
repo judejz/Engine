@@ -23,9 +23,7 @@ namespace OHOS::Ace {
 class ViewportConfig {
 public:
     ViewportConfig() = default;
-    ViewportConfig(int32_t width, int32_t height, float density)
-        : width_(width), height_(height), density_(density)
-    {}
+    ViewportConfig(int32_t width, int32_t height, float density) : width_(width), height_(height), density_(density) {}
     ~ViewportConfig() = default;
 
     void SetSize(int32_t width, int32_t height)
@@ -92,13 +90,9 @@ public:
 
     bool operator==(const ViewportConfig& other) const
     {
-        return width_ == other.Width() &&
-            height_ == other.Height() &&
-            posX_ == other.Left() &&
-            posY_ == other.Top() &&
-            density_ == other.Density() &&
-            orientation_ == other.Orientation() &&
-            transform_ == other.TransformHint();
+        return width_ == other.Width() && height_ == other.Height() && posX_ == other.Left() && posY_ == other.Top() &&
+               density_ == other.Density() && orientation_ == other.Orientation() &&
+               transform_ == other.TransformHint();
     }
 
     bool operator!=(const ViewportConfig& other) const

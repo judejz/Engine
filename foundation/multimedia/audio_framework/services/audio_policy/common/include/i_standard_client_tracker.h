@@ -25,29 +25,31 @@ namespace OHOS {
 namespace AudioStandard {
 class IStandardClientTracker : public IRemoteBroker {
 public:
-    virtual ~IStandardClientTracker() = default;
+  virtual ~IStandardClientTracker() = default;
 
-    virtual void PausedStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal) = 0;
-    virtual void ResumeStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal) = 0;
-    virtual void SetLowPowerVolumeImpl(float volume) = 0;
-    virtual void GetLowPowerVolumeImpl(float& volume) = 0;
-    virtual void SetOffloadModeImpl(int32_t state, bool isAppBack) = 0;
-    virtual void UnsetOffloadModeImpl() = 0;
-    virtual void GetSingleStreamVolumeImpl(float& volume) = 0;
+  virtual void PausedStreamImpl(
+      const StreamSetStateEventInternal &streamSetStateEventInternal) = 0;
+  virtual void ResumeStreamImpl(
+      const StreamSetStateEventInternal &streamSetStateEventInternal) = 0;
+  virtual void SetLowPowerVolumeImpl(float volume) = 0;
+  virtual void GetLowPowerVolumeImpl(float &volume) = 0;
+  virtual void SetOffloadModeImpl(int32_t state, bool isAppBack) = 0;
+  virtual void UnsetOffloadModeImpl() = 0;
+  virtual void GetSingleStreamVolumeImpl(float &volume) = 0;
 
-    enum AudioClientTrackerMsg {
-        ON_ERROR = 0,
-        ON_INIT,
-        SETLOWPOWERVOL,
-        GETLOWPOWERVOL,
-        PAUSEDSTREAM,
-        RESUMESTREAM,
-        GETSINGLESTREAMVOL,
-        SETOFFLOADMODE,
-        UNSETOFFLOADMODE,
-    };
+  enum AudioClientTrackerMsg {
+    ON_ERROR = 0,
+    ON_INIT,
+    SETLOWPOWERVOL,
+    GETLOWPOWERVOL,
+    PAUSEDSTREAM,
+    RESUMESTREAM,
+    GETSINGLESTREAMVOL,
+    SETOFFLOADMODE,
+    UNSETOFFLOADMODE,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardClientTracker");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardClientTracker");
 };
 } // namespace AudioStandard
 } // namespace OHOS

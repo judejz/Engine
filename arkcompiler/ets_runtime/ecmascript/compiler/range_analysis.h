@@ -26,38 +26,37 @@
 namespace panda::ecmascript::kungfu {
 class RangeAnalysis : public PassVisitor {
 public:
-    RangeAnalysis(Circuit* circuit, RPOVisitor* visitor, Chunk* chunk, ChunkVector<TypeInfo>& typeInfos,
-                  ChunkVector<RangeInfo>& rangeInfos)
-        : PassVisitor(circuit, chunk, visitor), acc_(circuit), builder_(circuit),
-          typeInfos_(typeInfos), rangeInfos_(rangeInfos) {}
-    GateRef VisitGate(GateRef gate);
-    void PrintRangeInfo() const;
+  RangeAnalysis(Circuit *circuit, RPOVisitor *visitor, Chunk *chunk,
+                ChunkVector<TypeInfo> &typeInfos,
+                ChunkVector<RangeInfo> &rangeInfos)
+      : PassVisitor(circuit, chunk, visitor), acc_(circuit), builder_(circuit),
+        typeInfos_(typeInfos), rangeInfos_(rangeInfos) {}
+  GateRef VisitGate(GateRef gate);
+  void PrintRangeInfo() const;
 
 private:
-    GateRef VisitPhi(GateRef gate);
-    GateRef VisitTypedBinaryOp(GateRef gate);
-    GateRef VisitTypedUnaryOp(GateRef gate);
-    GateRef VisitConstant(GateRef gate);
-    GateRef VisitOthers(GateRef gate);
-    GateRef VisitIndexCheck(GateRef gate);
-    GateRef VisitLoadArrayLength(GateRef gate);
-    GateRef VisitLoadStringLength(GateRef gate);
-    GateRef VisitLoadMapSize(GateRef gate);
-    GateRef VisitLoadTypedArrayLength(GateRef gate);
-    GateRef VisitRangeGuard(GateRef gate);
-    template<TypedBinOp Op>
-    RangeInfo GetRangeOfCalculate(GateRef gate);
-    template<TypedBinOp Op>
-    RangeInfo GetRangeOfShift(GateRef gate);
-    RangeInfo TryGetRangeOfBranch(GateRef state, GateRef value);
-    RangeInfo GetRangeOfCompare(GateRef gate, GateRef value, bool flag);
-    GateRef UpdateRange(GateRef gate, const RangeInfo& info);
-    RangeInfo GetRange(GateRef gate) const;
-    bool IsInt32Type(GateRef gate) const;
-    GateAccessor acc_;
-    CircuitBuilder builder_;
-    ChunkVector<TypeInfo>& typeInfos_;
-    ChunkVector<RangeInfo>& rangeInfos_;
+  GateRef VisitPhi(GateRef gate);
+  GateRef VisitTypedBinaryOp(GateRef gate);
+  GateRef VisitTypedUnaryOp(GateRef gate);
+  GateRef VisitConstant(GateRef gate);
+  GateRef VisitOthers(GateRef gate);
+  GateRef VisitIndexCheck(GateRef gate);
+  GateRef VisitLoadArrayLength(GateRef gate);
+  GateRef VisitLoadStringLength(GateRef gate);
+  GateRef VisitLoadMapSize(GateRef gate);
+  GateRef VisitLoadTypedArrayLength(GateRef gate);
+  GateRef VisitRangeGuard(GateRef gate);
+  template <TypedBinOp Op> RangeInfo GetRangeOfCalculate(GateRef gate);
+  template <TypedBinOp Op> RangeInfo GetRangeOfShift(GateRef gate);
+  RangeInfo TryGetRangeOfBranch(GateRef state, GateRef value);
+  RangeInfo GetRangeOfCompare(GateRef gate, GateRef value, bool flag);
+  GateRef UpdateRange(GateRef gate, const RangeInfo &info);
+  RangeInfo GetRange(GateRef gate) const;
+  bool IsInt32Type(GateRef gate) const;
+  GateAccessor acc_;
+  CircuitBuilder builder_;
+  ChunkVector<TypeInfo> &typeInfos_;
+  ChunkVector<RangeInfo> &rangeInfos_;
 };
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_RANGE_ANALYSIS_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_RANGE_ANALYSIS_H

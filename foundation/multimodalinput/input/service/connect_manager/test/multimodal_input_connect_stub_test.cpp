@@ -16,8 +16,8 @@
 #include <gtest/gtest.h>
 #include <libinput.h>
 
-#include "multimodal_input_connect_stub.h"
 #include "mmi_service.h"
+#include "multimodal_input_connect_stub.h"
 
 namespace OHOS {
 namespace MMI {
@@ -27,10 +27,10 @@ using namespace testing::ext;
 
 class MultimodalInputConnectStubTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
-    void SetUp() {}
-    void TearDoen() {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
+  void SetUp() {}
+  void TearDoen() {}
 };
 
 /**
@@ -39,52 +39,60 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ALLOC_SOCKET_FD);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubHandleAllocSocketFd(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ADD_INPUT_EVENT_FILTER);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubAddInputEventFilter(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::RMV_INPUT_EVENT_FILTER);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubRemoveInputEventFilter(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_SCROLL_ROWS);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetMouseScrollRows(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_MOUSE_SCROLL_ROWS);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetMouseScrollRows(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_SIZE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetPointerSize(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_SIZE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetPointerSize(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_CUSTOM_CURSOR);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetCustomCursor(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_001, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::ALLOC_SOCKET_FD);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubHandleAllocSocketFd(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::ADD_INPUT_EVENT_FILTER);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubAddInputEventFilter(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::RMV_INPUT_EVENT_FILTER);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubRemoveInputEventFilter(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_MOUSE_SCROLL_ROWS);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetMouseScrollRows(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_MOUSE_SCROLL_ROWS);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetMouseScrollRows(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_POINTER_SIZE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetPointerSize(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_POINTER_SIZE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetPointerSize(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_CUSTOM_CURSOR);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetCustomCursor(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -93,52 +101,60 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_002, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_ICON);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubSetMouseIcon(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_PRIMARY_BUTTON);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetMousePrimaryButton(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_MOUSE_PRIMARY_BUTTON);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetMousePrimaryButton(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_HOVER_SCROLL_STATE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetHoverScrollState(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_HOVER_SCROLL_STATE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetHoverScrollState(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_VISIBLE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetPointerVisible(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_STYLE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetPointerStyle(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NOTIFY_NAP_ONLINE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubNotifyNapOnline(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_002, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_MOUSE_ICON);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubSetMouseIcon(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_MOUSE_PRIMARY_BUTTON);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetMousePrimaryButton(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_MOUSE_PRIMARY_BUTTON);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetMousePrimaryButton(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_HOVER_SCROLL_STATE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetHoverScrollState(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_HOVER_SCROLL_STATE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetHoverScrollState(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_POINTER_VISIBLE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetPointerVisible(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_POINTER_STYLE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetPointerStyle(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::NOTIFY_NAP_ONLINE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubNotifyNapOnline(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -147,52 +163,60 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_003, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::RMV_INPUT_EVENT_OBSERVER);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubRemoveInputEventObserver(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_NAP_STATUS);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetNapStatus(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::CLEAN_WIDNOW_STYLE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubClearWindowPointerStyle(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_STYLE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetPointerStyle(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::IS_POINTER_VISIBLE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubIsPointerVisible(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::REGISTER_DEV_MONITOR);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubRegisterInputDeviceMonitor(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::REGISTER_DEV_MONITOR);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubRegisterInputDeviceMonitor(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::UNREGISTER_DEV_MONITOR);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubUnregisterInputDeviceMonitor(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_003, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::RMV_INPUT_EVENT_OBSERVER);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubRemoveInputEventObserver(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_NAP_STATUS);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetNapStatus(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::CLEAN_WIDNOW_STYLE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubClearWindowPointerStyle(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_POINTER_STYLE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetPointerStyle(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::IS_POINTER_VISIBLE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubIsPointerVisible(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::REGISTER_DEV_MONITOR);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubRegisterInputDeviceMonitor(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::REGISTER_DEV_MONITOR);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubRegisterInputDeviceMonitor(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::UNREGISTER_DEV_MONITOR);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubUnregisterInputDeviceMonitor(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -201,52 +225,59 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_004, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_DEVICE_IDS);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubGetDeviceIds(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_DEVICE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetDevice(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SUPPORT_KEYS);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSupportKeys(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEYBOARD_TYPE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetKeyboardType(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_COLOR);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetPointerColor(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_COLOR);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetPointerColor(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_SPEED);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetPointerSpeed(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_SPEED);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetPointerSpeed(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_004, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_DEVICE_IDS);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubGetDeviceIds(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_DEVICE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetDevice(data, reply);
+  EXPECT_EQ(ret, temp);
+  code =
+      static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SUPPORT_KEYS);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSupportKeys(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_KEYBOARD_TYPE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetKeyboardType(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_POINTER_COLOR);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetPointerColor(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_POINTER_COLOR);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetPointerColor(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_POINTER_SPEED);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetPointerSpeed(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_POINTER_SPEED);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetPointerSpeed(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -255,52 +286,60 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_005, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SUBSCRIBE_KEY_EVENT);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubSubscribeKeyEvent(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::UNSUBSCRIBE_KEY_EVENT);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubUnsubscribeKeyEvent(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SUBSCRIBE_SWITCH_EVENT);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSubscribeSwitchEvent(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::UNSUBSCRIBE_SWITCH_EVENT);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubUnsubscribeSwitchEvent(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::MARK_PROCESSED);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubMarkProcessed(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ADD_INPUT_HANDLER);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubAddInputHandler(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::REMOVE_INPUT_HANDLER);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubRemoveInputHandler(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::MARK_EVENT_CONSUMED);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubMarkEventConsumed(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_005, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SUBSCRIBE_KEY_EVENT);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubSubscribeKeyEvent(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::UNSUBSCRIBE_KEY_EVENT);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubUnsubscribeKeyEvent(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SUBSCRIBE_SWITCH_EVENT);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSubscribeSwitchEvent(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::UNSUBSCRIBE_SWITCH_EVENT);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubUnsubscribeSwitchEvent(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::MARK_PROCESSED);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubMarkProcessed(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::ADD_INPUT_HANDLER);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubAddInputHandler(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::REMOVE_INPUT_HANDLER);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubRemoveInputHandler(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::MARK_EVENT_CONSUMED);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubMarkEventConsumed(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -309,52 +348,60 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_006, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::MOVE_MOUSE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubMoveMouseEvent(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::INJECT_KEY_EVENT);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubInjectKeyEvent(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::INJECT_POINTER_EVENT);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubInjectPointerEvent(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_ANR_OBSERVER);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetAnrListener(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_DISPLAY_BIND_INFO);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetDisplayBindInfo(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_ALL_NAPSTATUS_DATA);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetAllMmiSubscribedEvents(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_DISPLAY_BIND);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetDisplayBind(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_FUNCTION_KEY_STATE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetFunctionKeyState(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_006, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code =
+      static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::MOVE_MOUSE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubMoveMouseEvent(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::INJECT_KEY_EVENT);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubInjectKeyEvent(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::INJECT_POINTER_EVENT);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubInjectPointerEvent(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_ANR_OBSERVER);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetAnrListener(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_DISPLAY_BIND_INFO);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetDisplayBindInfo(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_ALL_NAPSTATUS_DATA);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetAllMmiSubscribedEvents(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_DISPLAY_BIND);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetDisplayBind(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_FUNCTION_KEY_STATE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetFunctionKeyState(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -363,52 +410,60 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_007, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_FUNCTION_KEY_STATE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubSetFunctionKeyState(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_LOCATION);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetPointerLocation(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_CAPTURE_MODE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetMouseCaptureMode(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_WINDOW_PID);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetWindowPid(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::APPEND_EXTRA_DATA);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubAppendExtraData(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ENABLE_INPUT_DEVICE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubEnableInputDevice(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ENABLE_COMBINE_KEY);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubEnableCombineKey(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_KEY_DOWN_DURATION);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetKeyDownDuration(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_007, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_FUNCTION_KEY_STATE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubSetFunctionKeyState(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_POINTER_LOCATION);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetPointerLocation(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_CAPTURE_MODE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetMouseCaptureMode(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_WINDOW_PID);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetWindowPid(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::APPEND_EXTRA_DATA);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubAppendExtraData(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::ENABLE_INPUT_DEVICE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubEnableInputDevice(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::ENABLE_COMBINE_KEY);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubEnableCombineKey(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_KEY_DOWN_DURATION);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetKeyDownDuration(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -417,52 +472,60 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_008, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_SCROLL_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubSetTouchpadScrollSwitch(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_SCROLL_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetTouchpadScrollSwitch(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_SCROLL_DIRECT_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetTouchpadScrollDirection(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_SCROLL_DIRECT_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetTouchpadScrollDirection(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_TAP_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetTouchpadTapSwitch(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_TAP_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetTouchpadTapSwitch(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_POINTER_SPEED);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetTouchpadPointerSpeed(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_POINTER_SPEED);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetTouchpadPointerSpeed(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_008, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_TP_SCROLL_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubSetTouchpadScrollSwitch(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_TP_SCROLL_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetTouchpadScrollSwitch(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_TP_SCROLL_DIRECT_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetTouchpadScrollDirection(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_TP_SCROLL_DIRECT_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetTouchpadScrollDirection(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_TP_TAP_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetTouchpadTapSwitch(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_TP_TAP_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetTouchpadTapSwitch(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_TP_POINTER_SPEED);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetTouchpadPointerSpeed(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_TP_POINTER_SPEED);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetTouchpadPointerSpeed(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -471,52 +534,60 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_009, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_KEYBOARD_REPEAT_DELAY);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubSetKeyboardRepeatDelay(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_KEYBOARD_REPEAT_RATE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetKeyboardRepeatRate(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_PINCH_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetTouchpadPinchSwitch(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_PINCH_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetTouchpadPinchSwitch(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_SWIPE_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetTouchpadSwipeSwitch(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_SWIPE_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetTouchpadSwipeSwitch(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_RIGHT_CLICK_TYPE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetTouchpadRightClickType(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_RIGHT_CLICK_TYPE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetTouchpadRightClickType(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_009, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_KEYBOARD_REPEAT_DELAY);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubSetKeyboardRepeatDelay(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_KEYBOARD_REPEAT_RATE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetKeyboardRepeatRate(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_TP_PINCH_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetTouchpadPinchSwitch(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_TP_PINCH_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetTouchpadPinchSwitch(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_TP_SWIPE_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetTouchpadSwipeSwitch(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_TP_SWIPE_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetTouchpadSwipeSwitch(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_TP_RIGHT_CLICK_TYPE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetTouchpadRightClickType(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_TP_RIGHT_CLICK_TYPE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetTouchpadRightClickType(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -525,52 +596,60 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_009, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_010, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_ROTATE_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubSetTouchpadRotateSwitch(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_ROTATE_SWITCH);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetTouchpadRotateSwitch(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEYBOARD_REPEAT_DELAY);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetKeyboardRepeatDelay(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEYBOARD_REPEAT_RATE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetKeyboardRepeatRate(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_HOT_SPOT);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetMouseHotSpot(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_SHIELD_STATUS);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetShieldStatus(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_SHIELD_STATUS);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetShieldStatus(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEY_STATE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetKeyState(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_010, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_TP_ROTATE_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubSetTouchpadRotateSwitch(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_TP_ROTATE_SWITCH);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetTouchpadRotateSwitch(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_KEYBOARD_REPEAT_DELAY);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetKeyboardRepeatDelay(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_KEYBOARD_REPEAT_RATE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetKeyboardRepeatRate(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_MOUSE_HOT_SPOT);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetMouseHotSpot(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_SHIELD_STATUS);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetShieldStatus(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::GET_SHIELD_STATUS);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetShieldStatus(data, reply);
+  EXPECT_EQ(ret, temp);
+  code =
+      static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEY_STATE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetKeyState(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -579,46 +658,53 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_010, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_011, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    uint32_t code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_AUTHORIZE);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
-    int32_t temp = stub->StubAuthorize(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_CANCEL_INJECTION);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubCancelInjection(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_INFRARED_OWN);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubHasIrEmitter(data, reply);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_INFRARED_FREQUENCY);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubGetInfraredFrequencies(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_CANCEL_TRANSMIT);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubTransmitInfrared(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_PIXEL_MAP_DATA);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetPixelMapData(data, reply);
-    EXPECT_EQ(ret, temp);
-    code = static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_CURRENT_USERID);
-    data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
-    ret = stub->OnRemoteRequest(code, data, reply, option);
-    temp = stub->StubSetCurrentUser(data, reply);
-    EXPECT_EQ(ret, temp);
+HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_011, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  uint32_t code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::NATIVE_AUTHORIZE);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  int32_t ret = stub->OnRemoteRequest(code, data, reply, option);
+  int32_t temp = stub->StubAuthorize(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::NATIVE_CANCEL_INJECTION);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubCancelInjection(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::NATIVE_INFRARED_OWN);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubHasIrEmitter(data, reply);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::NATIVE_INFRARED_FREQUENCY);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubGetInfraredFrequencies(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::NATIVE_CANCEL_TRANSMIT);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubTransmitInfrared(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_PIXEL_MAP_DATA);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetPixelMapData(data, reply);
+  EXPECT_EQ(ret, temp);
+  code = static_cast<uint32_t>(
+      MultimodalinputConnectInterfaceCode::SET_CURRENT_USERID);
+  data.WriteInterfaceToken(IMultimodalInputConnect::GetDescriptor());
+  ret = stub->OnRemoteRequest(code, data, reply, option);
+  temp = stub->StubSetCurrentUser(data, reply);
+  EXPECT_EQ(ret, temp);
 }
 
 /**
@@ -627,14 +713,15 @@ HWTEST_F(MultimodalInputConnectStubTest, OnRemoteRequest_011, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubHandleAllocSocketFd_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubHandleAllocSocketFd(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubHandleAllocSocketFd_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubHandleAllocSocketFd(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -643,14 +730,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubHandleAllocSocketFd_001, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubAddInputEventFilter_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 22;
-    int32_t ret = stub->StubAddInputEventFilter(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubAddInputEventFilter_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 22;
+  int32_t ret = stub->StubAddInputEventFilter(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -659,14 +747,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubAddInputEventFilter_001, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubRemoveInputEventFilter_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 201;
-    int32_t ret = stub->StubRemoveInputEventFilter(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubRemoveInputEventFilter_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 201;
+  int32_t ret = stub->StubRemoveInputEventFilter(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -675,14 +764,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubRemoveInputEventFilter_001, TestSiz
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseScrollRows_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSetMouseScrollRows(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseScrollRows_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSetMouseScrollRows(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -691,14 +781,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseScrollRows_001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetCustomCursor_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSetCustomCursor(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetCustomCursor_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSetCustomCursor(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -707,14 +798,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetCustomCursor_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseIcon_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSetMouseIcon(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseIcon_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSetMouseIcon(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -723,14 +815,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseIcon_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseHotSpot_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSetMouseHotSpot(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseHotSpot_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSetMouseHotSpot(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -739,14 +832,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseHotSpot_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetMouseScrollRows_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubGetMouseScrollRows(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetMouseScrollRows_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubGetMouseScrollRows(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -755,14 +849,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetMouseScrollRows_001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetPointerSize_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSetPointerSize(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetPointerSize_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSetPointerSize(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -771,14 +866,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetPointerSize_001, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetNapStatus_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSetNapStatus(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetNapStatus_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSetNapStatus(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -787,14 +883,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetNapStatus_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetPointerSize_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubGetPointerSize(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetPointerSize_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubGetPointerSize(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -803,17 +900,20 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetPointerSize_001, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetPointerSize_002, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state_ = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubGetPointerSize(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state_ = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubGetPointerSize(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetPointerSize_002,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state_ =
+      ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubGetPointerSize(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state_ = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubGetPointerSize(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -822,13 +922,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetP
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetMousePrimaryButton_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetMousePrimaryButton(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetMousePrimaryButton_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetMousePrimaryButton(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -837,13 +939,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetM
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetMousePrimaryButton_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetMousePrimaryButton(data, reply);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetMousePrimaryButton_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetMousePrimaryButton(data, reply);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -852,13 +956,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetM
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetHoverScrollState_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetHoverScrollState(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetHoverScrollState_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetHoverScrollState(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -867,13 +973,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetH
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetHoverScrollState_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetHoverScrollState(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetHoverScrollState_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetHoverScrollState(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -882,13 +990,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetH
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetPointerVisible_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetPointerVisible(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetPointerVisible_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetPointerVisible(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -897,13 +1007,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetP
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubIsPointerVisible_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubIsPointerVisible(data, reply);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubIsPointerVisible_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubIsPointerVisible(data, reply);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -912,13 +1024,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubIsPo
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubMarkProcessed_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubMarkProcessed(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubMarkProcessed_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubMarkProcessed(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -927,17 +1041,20 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubMark
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetPointerColor_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state_ = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubSetPointerColor(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state_ = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubSetPointerColor(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetPointerColor_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state_ =
+      ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubSetPointerColor(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state_ = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubSetPointerColor(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -946,17 +1063,20 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetP
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetPointerColor_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state_ = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubGetPointerColor(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state_ = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubGetPointerColor(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetPointerColor_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state_ =
+      ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubGetPointerColor(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state_ = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubGetPointerColor(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -965,13 +1085,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetP
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetPointerSpeed_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetPointerSpeed(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetPointerSpeed_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetPointerSpeed(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -980,13 +1102,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetP
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetPointerSpeed_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetPointerSpeed(data, reply);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetPointerSpeed_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetPointerSpeed(data, reply);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -995,13 +1119,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetP
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubNotifyNapOnline_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubNotifyNapOnline(data, reply);
-    EXPECT_EQ(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubNotifyNapOnline_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubNotifyNapOnline(data, reply);
+  EXPECT_EQ(ret, RET_OK);
 }
 
 /**
@@ -1010,13 +1136,14 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubNoti
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubRemoveInputEventObserver_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubRemoveInputEventObserver(data, reply);
-    EXPECT_EQ(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubRemoveInputEventObserver_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubRemoveInputEventObserver(data, reply);
+  EXPECT_EQ(ret, RET_OK);
 }
 
 /**
@@ -1025,13 +1152,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubRemoveInputEventObserver_001, TestS
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetPointerStyle_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetPointerStyle(data, reply);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetPointerStyle_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetPointerStyle(data, reply);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -1040,13 +1169,14 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetP
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubClearWindowPointerStyle_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubClearWindowPointerStyle(data, reply);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(MultimodalInputConnectStubTest, StubClearWindowPointerStyle_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubClearWindowPointerStyle(data, reply);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -1055,13 +1185,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubClearWindowPointerStyle_001, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetPointerStyle_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetPointerStyle(data, reply);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetPointerStyle_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetPointerStyle(data, reply);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -1070,13 +1202,14 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetP
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSupportKeys_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSupportKeys(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSupportKeys_001, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSupportKeys(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 /**
  * @tc.name: StubGetDevice_001
@@ -1084,14 +1217,14 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSupp
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetDevice_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 201;
-    int32_t ret = stub->StubGetDevice(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetDevice_001, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 201;
+  int32_t ret = stub->StubGetDevice(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1100,13 +1233,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetDevice_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubRegisterInputDeviceMonitor_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubRegisterInputDeviceMonitor(data, reply);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(MultimodalInputConnectStubTest, StubRegisterInputDeviceMonitor_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubRegisterInputDeviceMonitor(data, reply);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -1115,14 +1249,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubRegisterInputDeviceMonitor_001, Tes
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetKeyboardType_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 201;
-    int32_t ret = stub->StubGetKeyboardType(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetKeyboardType_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 201;
+  int32_t ret = stub->StubGetKeyboardType(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1131,14 +1266,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetKeyboardType_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubAddInputHandler_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubAddInputHandler(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubAddInputHandler_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubAddInputHandler(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1147,14 +1283,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubAddInputHandler_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubRemoveInputHandler_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubRemoveInputHandler(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubRemoveInputHandler_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubRemoveInputHandler(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1163,14 +1300,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubRemoveInputHandler_001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubMarkEventConsumed_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubMarkEventConsumed(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubMarkEventConsumed_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubMarkEventConsumed(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1179,14 +1317,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubMarkEventConsumed_001, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSubscribeKeyEvent_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSubscribeKeyEvent(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSubscribeKeyEvent_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSubscribeKeyEvent(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1195,14 +1334,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSubscribeKeyEvent_001, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubUnsubscribeKeyEvent_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubUnsubscribeKeyEvent(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubUnsubscribeKeyEvent_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubUnsubscribeKeyEvent(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1211,14 +1351,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubUnsubscribeKeyEvent_001, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSubscribeSwitchEvent_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSubscribeSwitchEvent(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSubscribeSwitchEvent_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSubscribeSwitchEvent(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1227,14 +1368,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSubscribeSwitchEvent_001, TestSize.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubUnsubscribeSwitchEvent_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubUnsubscribeSwitchEvent(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubUnsubscribeSwitchEvent_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubUnsubscribeSwitchEvent(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1243,14 +1385,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubUnsubscribeSwitchEvent_001, TestSiz
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubMoveMouseEvent_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubMoveMouseEvent(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubMoveMouseEvent_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubMoveMouseEvent(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1259,14 +1402,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubMoveMouseEvent_001, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubInjectKeyEvent_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubInjectKeyEvent(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubInjectKeyEvent_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubInjectKeyEvent(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1275,14 +1419,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubInjectKeyEvent_001, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetAnrListener_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSetAnrListener(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetAnrListener_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSetAnrListener(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1291,14 +1436,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetAnrListener_001, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetDisplayBindInfo_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubGetDisplayBindInfo(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetDisplayBindInfo_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubGetDisplayBindInfo(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1307,14 +1453,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetDisplayBindInfo_001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetAllMmiSubscribedEvents_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubGetAllMmiSubscribedEvents(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetAllMmiSubscribedEvents_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubGetAllMmiSubscribedEvents(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1323,14 +1470,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetAllMmiSubscribedEvents_001, Test
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetDisplayBind_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSetDisplayBind(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetDisplayBind_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSetDisplayBind(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1339,14 +1487,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetDisplayBind_001, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetFunctionKeyState_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubGetFunctionKeyState(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetFunctionKeyState_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubGetFunctionKeyState(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1355,14 +1504,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetFunctionKeyState_001, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetFunctionKeyState_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSetFunctionKeyState(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetFunctionKeyState_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSetFunctionKeyState(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1371,14 +1521,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetFunctionKeyState_001, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetPointerLocation_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 65142800;
-    int32_t ret = stub->StubSetPointerLocation(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetPointerLocation_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 65142800;
+  int32_t ret = stub->StubSetPointerLocation(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1387,14 +1538,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetPointerLocation_001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseCaptureMode_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub> stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t returnCode = 201;
-    int32_t ret = stub->StubSetMouseCaptureMode(data, reply);
-    EXPECT_EQ(ret, returnCode);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseCaptureMode_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t returnCode = 201;
+  int32_t ret = stub->StubSetMouseCaptureMode(data, reply);
+  EXPECT_EQ(ret, returnCode);
 }
 
 /**
@@ -1403,17 +1555,18 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetMouseCaptureMode_001, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetWindowPid_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubGetWindowPid(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubGetWindowPid(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetWindowPid_001, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubGetWindowPid(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubGetWindowPid(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1422,17 +1575,19 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetW
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubAppendExtraData_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubAppendExtraData(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubAppendExtraData(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubAppendExtraData_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubAppendExtraData(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubAppendExtraData(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1441,17 +1596,19 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubAppe
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubEnableCombineKey_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubEnableCombineKey(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubEnableCombineKey(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubEnableCombineKey_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubEnableCombineKey(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubEnableCombineKey(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1460,17 +1617,19 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubEnab
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubEnableInputDevice_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubEnableInputDevice(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubEnableInputDevice(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubEnableInputDevice_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubEnableInputDevice(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubEnableInputDevice(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1479,17 +1638,19 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubEnab
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetKeyDownDuration_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubSetKeyDownDuration(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubSetKeyDownDuration(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetKeyDownDuration_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubSetKeyDownDuration(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubSetKeyDownDuration(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1498,15 +1659,17 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetK
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_VerifyTouchPadSetting_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->VerifyTouchPadSetting();
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->VerifyTouchPadSetting();
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_VerifyTouchPadSetting_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->VerifyTouchPadSetting();
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->VerifyTouchPadSetting();
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1515,13 +1678,14 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_VerifyTo
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadScrollSwitch_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetTouchpadScrollSwitch(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadScrollSwitch_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetTouchpadScrollSwitch(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1530,13 +1694,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadScrollSwitch_001, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadScrollSwitch_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetTouchpadScrollSwitch(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadScrollSwitch_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetTouchpadScrollSwitch(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1545,13 +1710,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadScrollSwitch_001, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadScrollDirection_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetTouchpadScrollDirection(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadScrollDirection_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetTouchpadScrollDirection(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1560,13 +1726,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadScrollDirection_001, Tes
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadScrollDirection_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetTouchpadScrollDirection(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadScrollDirection_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetTouchpadScrollDirection(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1575,13 +1742,15 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadScrollDirection_001, Tes
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetTouchpadTapSwitch_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetTouchpadTapSwitch(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetTouchpadTapSwitch_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetTouchpadTapSwitch(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1590,13 +1759,15 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetT
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetTouchpadTapSwitch_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetTouchpadTapSwitch(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetTouchpadTapSwitch_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetTouchpadTapSwitch(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1605,13 +1776,14 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetT
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadPointerSpeed_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetTouchpadPointerSpeed(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadPointerSpeed_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetTouchpadPointerSpeed(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1620,13 +1792,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadPointerSpeed_001, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadPointerSpeed_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetTouchpadPointerSpeed(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadPointerSpeed_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetTouchpadPointerSpeed(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1635,17 +1808,19 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadPointerSpeed_001, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetKeyboardRepeatDelay_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubSetKeyboardRepeatDelay(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubSetKeyboardRepeatDelay(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetKeyboardRepeatDelay_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubSetKeyboardRepeatDelay(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubSetKeyboardRepeatDelay(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1654,17 +1829,19 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetK
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetKeyboardRepeatRate_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubSetKeyboardRepeatRate(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubSetKeyboardRepeatRate(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetKeyboardRepeatRate_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubSetKeyboardRepeatRate(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubSetKeyboardRepeatRate(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1673,17 +1850,19 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetK
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetKeyboardRepeatDelay_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubGetKeyboardRepeatDelay(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubGetKeyboardRepeatDelay(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetKeyboardRepeatDelay_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubGetKeyboardRepeatDelay(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubGetKeyboardRepeatDelay(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1692,17 +1871,19 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetK
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetKeyboardRepeatRate_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubGetKeyboardRepeatRate(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubGetKeyboardRepeatRate(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetKeyboardRepeatRate_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubGetKeyboardRepeatRate(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubGetKeyboardRepeatRate(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1711,13 +1892,14 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetK
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadPinchSwitch_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetTouchpadPinchSwitch(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadPinchSwitch_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetTouchpadPinchSwitch(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1726,13 +1908,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadPinchSwitch_001, TestSiz
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadPinchSwitch_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetTouchpadPinchSwitch(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadPinchSwitch_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetTouchpadPinchSwitch(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1741,13 +1924,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadPinchSwitch_001, TestSiz
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadSwipeSwitch_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetTouchpadSwipeSwitch(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadSwipeSwitch_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetTouchpadSwipeSwitch(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1756,13 +1940,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadSwipeSwitch_001, TestSiz
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadSwipeSwitch_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetTouchpadSwipeSwitch(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadSwipeSwitch_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetTouchpadSwipeSwitch(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1771,13 +1956,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadSwipeSwitch_001, TestSiz
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadRightClickType_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetTouchpadRightClickType(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadRightClickType_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetTouchpadRightClickType(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1786,13 +1972,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadRightClickType_001, Test
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadRightClickType_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetTouchpadRightClickType(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadRightClickType_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetTouchpadRightClickType(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1801,13 +1988,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadRightClickType_001, Test
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadRotateSwitch_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetTouchpadRotateSwitch(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadRotateSwitch_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetTouchpadRotateSwitch(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1816,13 +2004,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetTouchpadRotateSwitch_001, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadRotateSwitch_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetTouchpadRotateSwitch(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadRotateSwitch_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetTouchpadRotateSwitch(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1831,13 +2020,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetTouchpadRotateSwitch_001, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetShieldStatus_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetShieldStatus(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetShieldStatus_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetShieldStatus(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1846,17 +2036,19 @@ HWTEST_F(MultimodalInputConnectStubTest, StubSetShieldStatus_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetShieldStatus_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubSetShieldStatus(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubSetShieldStatus(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetShieldStatus_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubSetShieldStatus(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubSetShieldStatus(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1865,17 +2057,19 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetS
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetShieldStatus_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubGetShieldStatus(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubGetShieldStatus(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubGetShieldStatus_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubGetShieldStatus(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubGetShieldStatus(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1884,13 +2078,13 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubGetS
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetKeyState_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetKeyState(data, reply);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetKeyState_001, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetKeyState(data, reply);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -1899,13 +2093,13 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetKeyState_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubAuthorize_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubAuthorize(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubAuthorize_001, TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubAuthorize(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1914,13 +2108,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubAuthorize_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubCancelInjection_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubCancelInjection(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubCancelInjection_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubCancelInjection(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1929,13 +2124,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubCancelInjection_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubHasIrEmitter_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubHasIrEmitter(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubHasIrEmitter_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubHasIrEmitter(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1944,13 +2140,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubHasIrEmitter_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubGetInfraredFrequencies_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubGetInfraredFrequencies(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubGetInfraredFrequencies_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubGetInfraredFrequencies(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1959,13 +2156,14 @@ HWTEST_F(MultimodalInputConnectStubTest, StubGetInfraredFrequencies_001, TestSiz
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubTransmitInfrared_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubTransmitInfrared(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubTransmitInfrared_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubTransmitInfrared(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1974,17 +2172,19 @@ HWTEST_F(MultimodalInputConnectStubTest, StubTransmitInfrared_001, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetPixelMapData_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
-    int32_t ret = stub->StubSetPixelMapData(data, reply);
-    EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
-    state = ServiceRunningState::STATE_RUNNING;
-    ret = stub->StubSetPixelMapData(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest,
+         MultimodalInputConnectStubTest_StubSetPixelMapData_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  std::atomic<ServiceRunningState> state = ServiceRunningState::STATE_NOT_START;
+  int32_t ret = stub->StubSetPixelMapData(data, reply);
+  EXPECT_EQ(ret, MMISERVICE_NOT_RUNNING);
+  state = ServiceRunningState::STATE_RUNNING;
+  ret = stub->StubSetPixelMapData(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 
 /**
@@ -1993,13 +2193,14 @@ HWTEST_F(MultimodalInputConnectStubTest, MultimodalInputConnectStubTest_StubSetP
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MultimodalInputConnectStubTest, StubSetCurrentUser_001, TestSize.Level1)
-{
-    std::shared_ptr<MultimodalInputConnectStub>stub = std::make_shared<MMIService>();
-    MessageParcel data;
-    MessageParcel reply;
-    int32_t ret = stub->StubSetCurrentUser(data, reply);
-    EXPECT_NE(ret, RET_OK);
+HWTEST_F(MultimodalInputConnectStubTest, StubSetCurrentUser_001,
+         TestSize.Level1) {
+  std::shared_ptr<MultimodalInputConnectStub> stub =
+      std::make_shared<MMIService>();
+  MessageParcel data;
+  MessageParcel reply;
+  int32_t ret = stub->StubSetCurrentUser(data, reply);
+  EXPECT_NE(ret, RET_OK);
 }
 } // namespace MMI
 } // namespace OHOS

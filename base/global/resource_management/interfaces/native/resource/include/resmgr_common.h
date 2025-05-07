@@ -17,7 +17,8 @@
  * @addtogroup resourcemanager
  * @{
  *
- * @brief Provides the c interface to obtain resources, and relies on librawfile.z.so when used.
+ * @brief Provides the c interface to obtain resources, and relies on
+ * librawfile.z.so when used.
  *
  * @since 12
  */
@@ -45,32 +46,33 @@ extern "C" {
  * @since 12
  */
 typedef enum ResourceManager_ErrorCode {
-    /** @error Success */
-    SUCCESS = 0,
-    /** @error Invalid input parameter */
-    ERROR_CODE_INVALID_INPUT_PARAMETER = 401,
-    /** @error Invalid resource ID */
-    ERROR_CODE_RES_ID_NOT_FOUND = 9001001,
-    /** @error Invalid resource name */
-    ERROR_CODE_RES_NOT_FOUND_BY_ID = 9001002,
-    /** @error No matching resource is found based on the resource ID */
-    ERROR_CODE_RES_NAME_NOT_FOUND = 9001003,
-    /** @error No matching resource is found based on the resource name */
-    ERROR_CODE_RES_NOT_FOUND_BY_NAME = 9001004,
-    /** @error Invalid relative path */
-    ERROR_CODE_RES_PATH_INVALID = 9001005,
-    /** @error The resource is referenced cyclically */
-    ERROR_CODE_RES_REF_TOO_MUCH = 9001006,
-    /** @error Failed to format the resource obtained based on the resource ID */
-    ERROR_CODE_RES_ID_FORMAT_ERROR = 9001007,
-    /** @error Failed to format the resource obtained based on the resource Name */
-    ERROR_CODE_RES_NAME_FORMAT_ERROR = 9001008,
-    /** @error Failed to access the system resource */
-    ERROR_CODE_SYSTEM_RES_MANAGER_GET_FAILED = 9001009,
-    /** @error Invalid overlay path */
-    ERROR_CODE_OVERLAY_RES_PATH_INVALID = 9001010,
-    /** @error Out of memory */
-    ERROR_CODE_OUT_OF_MEMORY = 9001100,
+  /** @error Success */
+  SUCCESS = 0,
+  /** @error Invalid input parameter */
+  ERROR_CODE_INVALID_INPUT_PARAMETER = 401,
+  /** @error Invalid resource ID */
+  ERROR_CODE_RES_ID_NOT_FOUND = 9001001,
+  /** @error Invalid resource name */
+  ERROR_CODE_RES_NOT_FOUND_BY_ID = 9001002,
+  /** @error No matching resource is found based on the resource ID */
+  ERROR_CODE_RES_NAME_NOT_FOUND = 9001003,
+  /** @error No matching resource is found based on the resource name */
+  ERROR_CODE_RES_NOT_FOUND_BY_NAME = 9001004,
+  /** @error Invalid relative path */
+  ERROR_CODE_RES_PATH_INVALID = 9001005,
+  /** @error The resource is referenced cyclically */
+  ERROR_CODE_RES_REF_TOO_MUCH = 9001006,
+  /** @error Failed to format the resource obtained based on the resource ID */
+  ERROR_CODE_RES_ID_FORMAT_ERROR = 9001007,
+  /** @error Failed to format the resource obtained based on the resource Name
+   */
+  ERROR_CODE_RES_NAME_FORMAT_ERROR = 9001008,
+  /** @error Failed to access the system resource */
+  ERROR_CODE_SYSTEM_RES_MANAGER_GET_FAILED = 9001009,
+  /** @error Invalid overlay path */
+  ERROR_CODE_OVERLAY_RES_PATH_INVALID = 9001010,
+  /** @error Out of memory */
+  ERROR_CODE_OUT_OF_MEMORY = 9001100,
 } ResourceManager_ErrorCode;
 
 /**
@@ -79,18 +81,18 @@ typedef enum ResourceManager_ErrorCode {
  * @since 12
  */
 typedef enum ScreenDensity {
-    /** Indicates small screen density. */
-    SCREEN_SDPI = 120,
-    /** Indicates medium screen density. */
-    SCREEN_MDPI = 160,
-    /** Indicates large screen density. */
-    SCREEN_LDPI = 240,
-    /** Indicates extra-large screen density. */
-    SCREEN_XLDPI = 320,
-    /** Indicates extra-extra-large screen density. */
-    SCREEN_XXLDPI = 480,
-    /** Indicates extra-extra-extra-large screen density. */
-    SCREEN_XXXLDPI = 640,
+  /** Indicates small screen density. */
+  SCREEN_SDPI = 120,
+  /** Indicates medium screen density. */
+  SCREEN_MDPI = 160,
+  /** Indicates large screen density. */
+  SCREEN_LDPI = 240,
+  /** Indicates extra-large screen density. */
+  SCREEN_XLDPI = 320,
+  /** Indicates extra-extra-large screen density. */
+  SCREEN_XXLDPI = 480,
+  /** Indicates extra-extra-extra-large screen density. */
+  SCREEN_XXXLDPI = 640,
 } ScreenDensity;
 
 /**
@@ -99,10 +101,10 @@ typedef enum ScreenDensity {
  * @since 12
  */
 typedef enum ResourceManager_Direction {
-    /** Indicates the vertical direction. */
-    DIRECTION_VERTICAL = 0,
-    /** Indicates the horizontal direction. */
-    DIRECTION_HORIZONTAL = 1,
+  /** Indicates the vertical direction. */
+  DIRECTION_VERTICAL = 0,
+  /** Indicates the horizontal direction. */
+  DIRECTION_HORIZONTAL = 1,
 } ResourceManager_Direction;
 
 /**
@@ -111,10 +113,10 @@ typedef enum ResourceManager_Direction {
  * @since 12
  */
 typedef enum ResourceManager_ColorMode {
-    /** Indicates dark mode. */
-    DARK = 0,
-    /** Indicates light mode. */
-    LIGHT = 1,
+  /** Indicates dark mode. */
+  DARK = 0,
+  /** Indicates light mode. */
+  LIGHT = 1,
 } ResourceManager_ColorMode;
 
 /**
@@ -123,20 +125,20 @@ typedef enum ResourceManager_ColorMode {
  * @since 12
  */
 typedef enum ResourceManager_DeviceType {
-    /** Indicates a phone. */
-    DEVICE_TYPE_PHONE = 0X00,
-    /** Indicates a tablet. */
-    DEVICE_TYPE_TABLET = 0x01,
-    /** Indicates a car. */
-    DEVICE_TYPE_CAR = 0x02,
-    /** Indicates a PC. */
-    DEVICE_TYPE_PC = 0x03,
-    /** Indicates a smart TV. */
-    DEVICE_TYPE_TV = 0x04,
-    /** Indicates a wearable device. */
-    DEVICE_TYPE_WEARABLE = 0x06,
-    /** Indicates a 2in1 device. */
-    DEVICE_TYPE_2IN1 = 0x07,
+  /** Indicates a phone. */
+  DEVICE_TYPE_PHONE = 0X00,
+  /** Indicates a tablet. */
+  DEVICE_TYPE_TABLET = 0x01,
+  /** Indicates a car. */
+  DEVICE_TYPE_CAR = 0x02,
+  /** Indicates a PC. */
+  DEVICE_TYPE_PC = 0x03,
+  /** Indicates a smart TV. */
+  DEVICE_TYPE_TV = 0x04,
+  /** Indicates a wearable device. */
+  DEVICE_TYPE_WEARABLE = 0x06,
+  /** Indicates a 2in1 device. */
+  DEVICE_TYPE_2IN1 = 0x07,
 } ResourceManager_DeviceType;
 
 /**
@@ -145,22 +147,22 @@ typedef enum ResourceManager_DeviceType {
  * @since 12
  */
 typedef struct ResourceManager_Configuration {
-    /** Indicates the screen direction of the current device. */
-    ResourceManager_Direction direction;
-    /** Indicates the current system language, for example, zh-Hans-CN. */
-    char* locale;
-    /** Indicates the device type. */
-    ResourceManager_DeviceType deviceType;
-    /** Indicates the screen density. */
-    ScreenDensity screenDensity;
-    /** Indicates the color mode. */
-    ResourceManager_ColorMode colorMode;
-    /** Indicates the mcc. */
-    uint32_t mcc;
-    /** Indicates the mnc. */
-    uint32_t mnc;
-    /** Reserved attributes. */
-    uint32_t reserved[20];
+  /** Indicates the screen direction of the current device. */
+  ResourceManager_Direction direction;
+  /** Indicates the current system language, for example, zh-Hans-CN. */
+  char *locale;
+  /** Indicates the device type. */
+  ResourceManager_DeviceType deviceType;
+  /** Indicates the screen density. */
+  ScreenDensity screenDensity;
+  /** Indicates the color mode. */
+  ResourceManager_ColorMode colorMode;
+  /** Indicates the mcc. */
+  uint32_t mcc;
+  /** Indicates the mnc. */
+  uint32_t mnc;
+  /** Reserved attributes. */
+  uint32_t reserved[20];
 } ResourceManager_Configuration;
 #ifdef __cplusplus
 };

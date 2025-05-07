@@ -16,8 +16,8 @@
 #include <cstdio>
 #include <gtest/gtest.h>
 
-#include "libinput.h"
 #include "define_multimodal.h"
+#include "libinput.h"
 #include "tablet_tool_tranform_processor.h"
 
 namespace OHOS {
@@ -27,26 +27,18 @@ using namespace testing::ext;
 }
 class TabletToolTranformProcessorTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void TabletToolTranformProcessorTest::SetUpTestCase(void)
-{
-}
+void TabletToolTranformProcessorTest::SetUpTestCase(void) {}
 
-void TabletToolTranformProcessorTest::TearDownTestCase(void)
-{
-}
+void TabletToolTranformProcessorTest::TearDownTestCase(void) {}
 
-void TabletToolTranformProcessorTest::SetUp()
-{
-}
+void TabletToolTranformProcessorTest::SetUp() {}
 
-void TabletToolTranformProcessorTest::TearDown()
-{
-}
-}
-}
+void TabletToolTranformProcessorTest::TearDown() {}
+} // namespace MMI
+} // namespace OHOS

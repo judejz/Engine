@@ -17,40 +17,36 @@
 namespace OHOS {
 namespace Media {
 extern "C" {
-ImagePackerImpl::ImagePackerImpl()
-{
-    real_ = std::make_unique<ImagePacker>();
+ImagePackerImpl::ImagePackerImpl() { real_ = std::make_unique<ImagePacker>(); }
+
+std::shared_ptr<ImagePacker> ImagePackerImpl::GetImagePacker() {
+  if (real_ == nullptr) {
+    return nullptr;
+  }
+  std::shared_ptr<ImagePacker> res = real_;
+  return res;
 }
 
-std::shared_ptr<ImagePacker> ImagePackerImpl::GetImagePacker()
-{
-    if (real_ == nullptr) {
-        return nullptr;
-    }
-    std::shared_ptr<ImagePacker> res = real_;
-    return res;
+std::tuple<int32_t, uint8_t *, int64_t>
+ImagePackerImpl::Packing(PixelMap &source, const PackOption &option,
+                         uint64_t bufferSize) {
+  return CommonPacking<PixelMap>(source, option, bufferSize);
 }
 
-std::tuple<int32_t, uint8_t*, int64_t> ImagePackerImpl::Packing(PixelMap& source, const PackOption& option,
-    uint64_t bufferSize)
-{
-    return CommonPacking<PixelMap>(source, option, bufferSize);
+std::tuple<int32_t, uint8_t *, int64_t>
+ImagePackerImpl::Packing(ImageSource &source, const PackOption &option,
+                         uint64_t bufferSize) {
+  return CommonPacking<ImageSource>(source, option, bufferSize);
 }
 
-std::tuple<int32_t, uint8_t*, int64_t> ImagePackerImpl::Packing(ImageSource& source, const PackOption& option,
-    uint64_t bufferSize)
-{
-    return CommonPacking<ImageSource>(source, option, bufferSize);
+uint32_t ImagePackerImpl::PackToFile(PixelMap &source, int fd,
+                                     const PackOption &option) {
+  return CommonPackToFile<PixelMap>(source, fd, option);
 }
 
-uint32_t ImagePackerImpl::PackToFile(PixelMap& source, int fd, const PackOption& option)
-{
-    return CommonPackToFile<PixelMap>(source, fd, option);
-}
-
-uint32_t ImagePackerImpl::PackToFile(ImageSource& source, int fd, const PackOption& option)
-{
-    return CommonPackToFile<ImageSource>(source, fd, option);
+uint32_t ImagePackerImpl::PackToFile(ImageSource &source, int fd,
+                                     const PackOption &option) {
+  return CommonPackToFile<ImageSource>(source, fd, option);
 }
 }
 } // namespace Media

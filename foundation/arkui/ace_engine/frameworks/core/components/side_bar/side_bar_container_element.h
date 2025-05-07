@@ -25,6 +25,6 @@ class SideBarContainerElement : public StackElement {
 public:
     void PerformBuild() override;
 };
-}
+} // namespace OHOS::Ace
 
 #endif

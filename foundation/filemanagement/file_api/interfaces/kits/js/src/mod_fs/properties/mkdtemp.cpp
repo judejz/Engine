@@ -25,99 +25,103 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-napi_value Mkdtemp::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
+napi_value Mkdtemp::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
 
-    auto [resGetFirstArg, tmp, unused] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
-    if (!resGetFirstArg) {
-        HILOGE("Invalid path");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
+  auto [resGetFirstArg, tmp, unused] =
+      NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
+  if (!resGetFirstArg) {
+    HILOGE("Invalid path");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
 
-    string path = tmp.get();
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> mkdtemp_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
-    if (!mkdtemp_req) {
-        HILOGE("Failed to request heap memory.");
-        NError(ENOMEM).ThrowErr(env);
-        return nullptr;
-    }
-    int ret = uv_fs_mkdtemp(nullptr, mkdtemp_req.get(), const_cast<char *>(path.c_str()), nullptr);
-    if (ret < 0) {
-        HILOGE("Failed to create a temporary directory with path");
-        NError(ret).ThrowErr(env);
-        return nullptr;
-    }
+  string path = tmp.get();
+  std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup) *> mkdtemp_req =
+      {new uv_fs_t, CommonFunc::fs_req_cleanup};
+  if (!mkdtemp_req) {
+    HILOGE("Failed to request heap memory.");
+    NError(ENOMEM).ThrowErr(env);
+    return nullptr;
+  }
+  int ret = uv_fs_mkdtemp(nullptr, mkdtemp_req.get(),
+                          const_cast<char *>(path.c_str()), nullptr);
+  if (ret < 0) {
+    HILOGE("Failed to create a temporary directory with path");
+    NError(ret).ThrowErr(env);
+    return nullptr;
+  }
 
-    return NVal::CreateUTF8String(env, mkdtemp_req->path).val_;
+  return NVal::CreateUTF8String(env, mkdtemp_req->path).val_;
 }
 
-static NError MkdTempExec(shared_ptr<string> arg, const string &path)
-{
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> mkdtemp_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
-    if (!mkdtemp_req) {
-        HILOGE("Failed to request heap memory.");
-        return NError(ENOMEM);
-    }
-    int ret = uv_fs_mkdtemp(nullptr, mkdtemp_req.get(), path.c_str(), nullptr);
-    if (ret < 0) {
-        HILOGE("Failed to create a temporary directory with path");
-        return NError(ret);
-    } else {
-        *arg = mkdtemp_req->path;
-        return NError(ERRNO_NOERR);
-    }
+static NError MkdTempExec(shared_ptr<string> arg, const string &path) {
+  std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup) *> mkdtemp_req =
+      {new uv_fs_t, CommonFunc::fs_req_cleanup};
+  if (!mkdtemp_req) {
+    HILOGE("Failed to request heap memory.");
+    return NError(ENOMEM);
+  }
+  int ret = uv_fs_mkdtemp(nullptr, mkdtemp_req.get(), path.c_str(), nullptr);
+  if (ret < 0) {
+    HILOGE("Failed to create a temporary directory with path");
+    return NError(ret);
+  } else {
+    *arg = mkdtemp_req->path;
+    return NError(ERRNO_NOERR);
+  }
 }
 
-napi_value Mkdtemp::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
+napi_value Mkdtemp::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
 
-    auto [resGetFirstArg, tmp, unused] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
-    if (!resGetFirstArg) {
-        HILOGE("Invalid path");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
+  auto [resGetFirstArg, tmp, unused] =
+      NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
+  if (!resGetFirstArg) {
+    HILOGE("Invalid path");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
 
-    auto arg = CreateSharedPtr<string>();
-    if (arg == nullptr) {
-        HILOGE("Failed to request heap memory.");
-        NError(ENOMEM).ThrowErr(env);
-        return nullptr;
-    }
-    auto cbExec = [path = string(tmp.get()), arg]() -> NError {
-        return MkdTempExec(arg, path);
-    };
-    auto cbComplete = [arg](napi_env env, NError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        } else {
-            return NVal::CreateUTF8String(env, *arg);
-        }
-    };
-
-    size_t argc = funcArg.GetArgc();
-    NVal thisVar(env, funcArg.GetThisVar());
-    if (argc == NARG_CNT::ONE) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_MKDTEMP_NAME, cbExec, cbComplete).val_;
+  auto arg = CreateSharedPtr<string>();
+  if (arg == nullptr) {
+    HILOGE("Failed to request heap memory.");
+    NError(ENOMEM).ThrowErr(env);
+    return nullptr;
+  }
+  auto cbExec = [path = string(tmp.get()), arg]() -> NError {
+    return MkdTempExec(arg, path);
+  };
+  auto cbComplete = [arg](napi_env env, NError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
     } else {
-        NVal cb(env, funcArg[NARG_POS::SECOND]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(PROCEDURE_MKDTEMP_NAME, cbExec, cbComplete).val_;
+      return NVal::CreateUTF8String(env, *arg);
     }
+  };
+
+  size_t argc = funcArg.GetArgc();
+  NVal thisVar(env, funcArg.GetThisVar());
+  if (argc == NARG_CNT::ONE) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(PROCEDURE_MKDTEMP_NAME, cbExec, cbComplete)
+        .val_;
+  } else {
+    NVal cb(env, funcArg[NARG_POS::SECOND]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(PROCEDURE_MKDTEMP_NAME, cbExec, cbComplete)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace FileManagement

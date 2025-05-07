@@ -23,9 +23,9 @@
 #ifndef MAPLEBE_INCLUDE_CG_DATA_DEP_ANALYSIS_H
 #define MAPLEBE_INCLUDE_CG_DATA_DEP_ANALYSIS_H
 
+#include "cg_cdg.h"
 #include "data_dep_base.h"
 #include "mempool.h"
-#include "cg_cdg.h"
 
 namespace maplebe {
 constexpr uint32 kMaxDumpRegionNodeNum = 6;
@@ -35,30 +35,33 @@ constexpr uint32 kMaxDumpRegionNodeNum = 6;
 // intra-data-dependence-analysis (in-bb)
 class DataDepAnalysis {
 public:
-    DataDepAnalysis(CGFunc &f, MemPool &memPool, DataDepBase &dataDepBase)
-        : cgFunc(f), interMp(memPool), interAlloc(&memPool), ddb(dataDepBase)
-    {
-    }
-    virtual ~DataDepAnalysis() = default;
+  DataDepAnalysis(CGFunc &f, MemPool &memPool, DataDepBase &dataDepBase)
+      : cgFunc(f), interMp(memPool), interAlloc(&memPool), ddb(dataDepBase) {}
+  virtual ~DataDepAnalysis() = default;
 
-    void Run(CDGRegion &region);
-    void GenerateDataDepGraphDotOfRegion(CDGRegion &region);
+  void Run(CDGRegion &region);
+  void GenerateDataDepGraphDotOfRegion(CDGRegion &region);
 
 protected:
-    void InitInfoInRegion(MemPool &regionMp, MapleAllocator &regionAlloc, CDGRegion &region);
-    void InitInfoInCDGNode(MemPool &regionMp, MapleAllocator &regionAlloc, BB &bb, CDGNode &cdgNode);
-    void ClearInfoInRegion(MemPool *regionMp, MapleAllocator *regionAlloc, CDGRegion &region) const;
-    void BuildDepsForPrevSeparator(CDGNode &cdgNode, DepNode &depNode, CDGRegion &curRegion);
-    void BuildSpecialInsnDependency(Insn &insn, CDGNode &cdgNode, CDGRegion &region, MapleAllocator &alloc);
-    void UpdateRegUseAndDef(Insn &insn, const DepNode &depNode, CDGNode &cdgNode);
-    void UpdateReadyNodesInfo(CDGNode &cdgNode, const CDGNode &root) const;
+  void InitInfoInRegion(MemPool &regionMp, MapleAllocator &regionAlloc,
+                        CDGRegion &region);
+  void InitInfoInCDGNode(MemPool &regionMp, MapleAllocator &regionAlloc, BB &bb,
+                         CDGNode &cdgNode);
+  void ClearInfoInRegion(MemPool *regionMp, MapleAllocator *regionAlloc,
+                         CDGRegion &region) const;
+  void BuildDepsForPrevSeparator(CDGNode &cdgNode, DepNode &depNode,
+                                 CDGRegion &curRegion);
+  void BuildSpecialInsnDependency(Insn &insn, CDGNode &cdgNode,
+                                  CDGRegion &region, MapleAllocator &alloc);
+  void UpdateRegUseAndDef(Insn &insn, const DepNode &depNode, CDGNode &cdgNode);
+  void UpdateReadyNodesInfo(CDGNode &cdgNode, const CDGNode &root) const;
 
 private:
-    CGFunc &cgFunc;
-    MemPool &interMp;
-    MapleAllocator interAlloc;
-    DataDepBase &ddb;
+  CGFunc &cgFunc;
+  MemPool &interMp;
+  MapleAllocator interAlloc;
+  DataDepBase &ddb;
 };
-}  // namespace maplebe
+} // namespace maplebe
 
-#endif  // MAPLEBE_INCLUDE_CG_DATA_DEP_ANALYSIS_H
+#endif // MAPLEBE_INCLUDE_CG_DATA_DEP_ANALYSIS_H

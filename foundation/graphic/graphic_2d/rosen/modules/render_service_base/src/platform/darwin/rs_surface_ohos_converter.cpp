@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+#include "rs_surface_darwin.h"
+
 #include "platform/common/rs_log.h"
 #include "platform/drawing/rs_surface_converter.h"
-#include "rs_surface_darwin.h"
 
 namespace OHOS::Rosen {
 sptr<Surface> RSSurfaceConverter::ConvertToOhosSurface(std::shared_ptr<RSSurface> surface)

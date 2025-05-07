@@ -16,27 +16,28 @@
 #ifndef HCF_KEY_AGREEMENT_H
 #define HCF_KEY_AGREEMENT_H
 
-#include <stdint.h>
 #include "algorithm_parameter.h"
-#include "result.h"
 #include "key_pair.h"
+#include "result.h"
+#include <stdint.h>
 
 typedef struct HcfKeyAgreement HcfKeyAgreement;
 
 struct HcfKeyAgreement {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*generateSecret)(HcfKeyAgreement *self, HcfPriKey *priKey,
-        HcfPubKey *pubKey, HcfBlob *returnSecret);
+  HcfResult (*generateSecret)(HcfKeyAgreement *self, HcfPriKey *priKey,
+                              HcfPubKey *pubKey, HcfBlob *returnSecret);
 
-    const char *(*getAlgoName)(HcfKeyAgreement *self);
+  const char *(*getAlgoName)(HcfKeyAgreement *self);
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult HcfKeyAgreementCreate(const char *algoName, HcfKeyAgreement **returnObj);
+HcfResult HcfKeyAgreementCreate(const char *algoName,
+                                HcfKeyAgreement **returnObj);
 
 #ifdef __cplusplus
 }

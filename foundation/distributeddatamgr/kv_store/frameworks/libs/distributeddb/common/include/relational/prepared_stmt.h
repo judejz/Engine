@@ -16,39 +16,47 @@
 #ifndef PREPARED_STMT_H
 #define PREPARED_STMT_H
 
+#include "parcel.h"
 #include <string>
 #include <vector>
-#include "parcel.h"
 
 namespace DistributedDB {
 class PreparedStmt {
 public:
-    enum ExecutorOperation { MIN_LIMIT, QUERY, DELETE, UPDATE, INSERT, MAX_LIMIT };
+  enum ExecutorOperation {
+    MIN_LIMIT,
+    QUERY,
+    DELETE,
+    UPDATE,
+    INSERT,
+    MAX_LIMIT
+  };
 
-    PreparedStmt() = default;
-    PreparedStmt(ExecutorOperation opCode, const std::string &sql, const std::vector<std::string> &bindArgs);
+  PreparedStmt() = default;
+  PreparedStmt(ExecutorOperation opCode, const std::string &sql,
+               const std::vector<std::string> &bindArgs);
 
-    void SetOpCode(ExecutorOperation opCode);
-    void SetSql(std::string sql);
-    void SetBindArgs(std::vector<std::string> bindArgs);
+  void SetOpCode(ExecutorOperation opCode);
+  void SetSql(std::string sql);
+  void SetBindArgs(std::vector<std::string> bindArgs);
 
-    ExecutorOperation GetOpCode() const;
-    const std::string &GetSql() const;
-    const std::vector<std::string> &GetBindArgs() const;
+  ExecutorOperation GetOpCode() const;
+  const std::string &GetSql() const;
+  const std::vector<std::string> &GetBindArgs() const;
 
-    bool IsValid() const;
+  bool IsValid() const;
 
-    uint32_t CalcLength() const;
-    int Serialize(Parcel &parcel) const;
-    int DeSerialize(Parcel &parcel);
+  uint32_t CalcLength() const;
+  int Serialize(Parcel &parcel) const;
+  int DeSerialize(Parcel &parcel);
 
 private:
-    static const int VERSION_1 = 1;
-    static const int CURRENT_VERSION = VERSION_1;
+  static const int VERSION_1 = 1;
+  static const int CURRENT_VERSION = VERSION_1;
 
-    ExecutorOperation opCode_ = ExecutorOperation::MIN_LIMIT;
-    std::string sql_;
-    std::vector<std::string> bindArgs_;
+  ExecutorOperation opCode_ = ExecutorOperation::MIN_LIMIT;
+  std::string sql_;
+  std::vector<std::string> bindArgs_;
 };
 } // namespace DistributedDB
-#endif  // PREPARED_STMT_H
+#endif // PREPARED_STMT_H

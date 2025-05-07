@@ -16,42 +16,45 @@
 #ifndef INTERFACES_KITS_JS_COMMON_INCLUDE_IMAGE_SENDABLE_NAPI_H
 #define INTERFACES_KITS_JS_COMMON_INCLUDE_IMAGE_SENDABLE_NAPI_H
 
-#include "native_image.h"
-#include "napi/native_api.h"
 #include "image_holder_manager.h"
+#include "napi/native_api.h"
+#include "native_image.h"
 
 namespace OHOS {
 namespace Media {
 struct SendableImageAsyncContext;
 class SendableImageNapi {
 public:
-    SendableImageNapi();
-    ~SendableImageNapi();
-    static napi_value Init(napi_env env, napi_value exports);
-    static napi_value Create(napi_env env);
-    static napi_value Create(napi_env env, std::shared_ptr<NativeImage> nativeImage);
-    static std::shared_ptr<NativeImage> GetNativeImage(napi_env env, napi_value image);
+  SendableImageNapi();
+  ~SendableImageNapi();
+  static napi_value Init(napi_env env, napi_value exports);
+  static napi_value Create(napi_env env);
+  static napi_value Create(napi_env env,
+                           std::shared_ptr<NativeImage> nativeImage);
+  static std::shared_ptr<NativeImage> GetNativeImage(napi_env env,
+                                                     napi_value image);
 
-    NativeImage* GetNative();
-    void NativeRelease();
+  NativeImage *GetNative();
+  void NativeRelease();
+
 private:
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
 
-    static napi_value JSGetClipRect(napi_env env, napi_callback_info info);
-    static napi_value JsGetSize(napi_env env, napi_callback_info info);
-    static napi_value JsGetFormat(napi_env env, napi_callback_info info);
-    static napi_value JsGetComponent(napi_env env, napi_callback_info info);
-    static napi_value JsRelease(napi_env env, napi_callback_info info);
-    static napi_value JsGetTimestamp(napi_env env, napi_callback_info info);
+  static napi_value JSGetClipRect(napi_env env, napi_callback_info info);
+  static napi_value JsGetSize(napi_env env, napi_callback_info info);
+  static napi_value JsGetFormat(napi_env env, napi_callback_info info);
+  static napi_value JsGetComponent(napi_env env, napi_callback_info info);
+  static napi_value JsRelease(napi_env env, napi_callback_info info);
+  static napi_value JsGetTimestamp(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref sConstructor_;
-    static ImageHolderManager<NativeImage> sNativeImageHolder_;
-    std::shared_ptr<NativeImage> native_;
-    bool isTestImage_;
+  static thread_local napi_ref sConstructor_;
+  static ImageHolderManager<NativeImage> sNativeImageHolder_;
+  std::shared_ptr<NativeImage> native_;
+  bool isTestImage_;
 };
 
 } // namespace Media
 } // namespace OHOS
 
-#endif //INTERFACES_KITS_JS_COMMON_INCLUDE_IMAGE_SENDABLE_NAPI_H
+#endif // INTERFACES_KITS_JS_COMMON_INCLUDE_IMAGE_SENDABLE_NAPI_H

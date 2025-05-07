@@ -223,8 +223,8 @@ int32_t AudioSystemManager::SetDeviceChangeCallback(
     return Plugin::AudioManagerJni::AddDeviceChangeCallback(flag, callback);
 }
 
-int32_t AudioSystemManager::UnsetDeviceChangeCallback(DeviceFlag flag,
-    std::shared_ptr<AudioManagerDeviceChangeCallback> cb)
+int32_t AudioSystemManager::UnsetDeviceChangeCallback(
+    DeviceFlag flag, std::shared_ptr<AudioManagerDeviceChangeCallback> cb)
 {
     return Plugin::AudioManagerJni::RemoveDeviceChangeCallback();
 }
@@ -333,8 +333,8 @@ int32_t AudioSystemManager::RegisterVolumeKeyEventCallback(
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t AudioSystemManager::UnregisterVolumeKeyEventCallback(const int32_t clientPid,
-    const std::shared_ptr<VolumeKeyEventCallback> &callback)
+int32_t AudioSystemManager::UnregisterVolumeKeyEventCallback(
+    const int32_t clientPid, const std::shared_ptr<VolumeKeyEventCallback>& callback)
 {
     AUDIO_WARNING_LOG("%{public}s is not supported.", __func__);
     return ERR_NOT_SUPPORTED;

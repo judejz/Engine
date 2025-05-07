@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 #include "js_ability.h"
-#include "ability_delegator_registry.h"
 
+#include "ability_delegator_registry.h"
 #include "hilog.h"
 #include "js_ability_context.h"
 #include "js_data_struct_converter.h"
@@ -47,10 +47,11 @@ napi_value AttachJsAbilityContext(napi_env env, void* value, void*)
     auto contextObj = systemModule->GetNapiValue();
     napi_coerce_to_native_binding_object(env, contextObj, DetachCallbackFunc, AttachJsAbilityContext, value, nullptr);
     auto workContext = new (std::nothrow) std::weak_ptr<AbilityContext>(ptr);
-    napi_wrap(env, contextObj, workContext,
+    napi_wrap(
+        env, contextObj, workContext,
         [](napi_env, void* data, void*) {
             HILOG_DEBUG("Finalizer for weak_ptr ability context is called");
-            delete static_cast<std::weak_ptr<AbilityContext> *>(data);
+            delete static_cast<std::weak_ptr<AbilityContext>*>(data);
         },
         nullptr, nullptr);
     return contextObj;
@@ -79,8 +80,8 @@ void JsAbility::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo
     HILOG_INFO("moduleName: %{public}s abilityName: %{public}s", moduleName.c_str(), abilityInfo->name.c_str());
     std::string modulePath;
     bool esmodule = abilityInfo->compileMode == AppExecFwk::CompileMode::ES_MODULE;
-    auto abilityBuffer = StageAssetManager::GetInstance()->GetModuleAbilityBuffer(moduleName,
-        abilityInfo->name, modulePath, esmodule);
+    auto abilityBuffer =
+        StageAssetManager::GetInstance()->GetModuleAbilityBuffer(moduleName, abilityInfo->name, modulePath, esmodule);
     moduleName.append("::").append(abilityInfo->name);
     HILOG_INFO("modulePath: %{public}s ", modulePath.c_str());
     if (esmodule) {
@@ -94,8 +95,8 @@ void JsAbility::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo
         modulePath.erase(modulePath.rfind("."));
         modulePath.append(".abc");
     }
-    jsAbilityObj_ = jsRuntime_.LoadModule(moduleName, modulePath, abilityBuffer,
-        abilityInfo->srcEntrance, abilityInfo->compileMode == AppExecFwk::CompileMode::ES_MODULE);
+    jsAbilityObj_ = jsRuntime_.LoadModule(moduleName, modulePath, abilityBuffer, abilityInfo->srcEntrance,
+        abilityInfo->compileMode == AppExecFwk::CompileMode::ES_MODULE);
     if (jsAbilityObj_ == nullptr) {
         HILOG_ERROR("Failed to get Ability object");
         return;
@@ -137,9 +138,7 @@ void JsAbility::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo
     napi_set_named_property(env, obj, "context", contextObj);
 
     napi_wrap(
-        env,
-        contextObj,
-        workContext,
+        env, contextObj, workContext,
         [](napi_env, void* data, void*) {
             HILOG_INFO("Finalizer for weak_ptr ability context is called");
             delete static_cast<std::weak_ptr<AbilityContext>*>(data);
@@ -193,8 +192,7 @@ void JsAbility::OnCreate(const Want& want)
             return;
         }
 #ifdef IOS_PLATFORM
-        windowStage_->Init(
-            GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()));
+        windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()));
 #else
         windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()),
             WindowViewAdapter::GetInstance()->GetJniEnv().get());

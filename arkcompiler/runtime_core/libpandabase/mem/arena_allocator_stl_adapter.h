@@ -127,7 +127,7 @@ public:
     void deallocate([[maybe_unused]] pointer p, [[maybe_unused]] size_type n) {}
 
     template <typename U, typename... Args>
-    void construct(U *p, Args &&... args)  // NOLINT(readability-identifier-naming)
+    void construct(U *p, Args &&...args)  // NOLINT(readability-identifier-naming)
     {
         ::new (static_cast<void *>(p)) U(std::forward<Args>(args)...);
     }

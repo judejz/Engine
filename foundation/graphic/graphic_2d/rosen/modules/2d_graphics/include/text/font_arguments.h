@@ -23,81 +23,79 @@ namespace Rosen {
 namespace Drawing {
 // Represents a set of actual arguments for a font.
 struct FontArguments {
-struct VariationPosition {
-    struct Coordinate {
-        uint32_t axis;
-        float value;
+    struct VariationPosition {
+        struct Coordinate {
+            uint32_t axis;
+            float value;
+        };
+        const Coordinate* coordinates;
+        int coordinateCount;
     };
-    const Coordinate* coordinates;
-    int coordinateCount;
-};
 
-/*
- * Specify a palette to use and overrides for palette entries.
- *  `overrides` is a list of pairs of palette entry index and color.
- *  The overriden palette entries will use the associated color.
- *  Override pairs with palette entry indices out of range will not be applied.
- *  Later override entries override earlier ones.
- */
-struct Palette {
-    struct Override {
+    /*
+     * Specify a palette to use and overrides for palette entries.
+     *  `overrides` is a list of pairs of palette entry index and color.
+     *  The overriden palette entries will use the associated color.
+     *  Override pairs with palette entry indices out of range will not be applied.
+     *  Later override entries override earlier ones.
+     */
+    struct Palette {
+        struct Override {
+            int index;
+            uint32_t color;
+        };
         int index;
-        uint32_t color;
+        const Override* overrides;
+        int overrideCount;
     };
-    int index;
-    const Override* overrides;
-    int overrideCount;
-};
 
-FontArguments(): fontCollectionIndex_(0), variationDesignPosition_{nullptr, 0}, palette_{0, nullptr, 0}
-{
-}
+    FontArguments() : fontCollectionIndex_(0), variationDesignPosition_ { nullptr, 0 }, palette_ { 0, nullptr, 0 } {}
 
-/*
- * Specify the index of the desired font.
- *  Font formats like ttc, dfont, cff, cid, pfr, t42, t1, and fon may actually be indexed
- *  collections of fonts.
- */
-FontArguments& SetCollectionIndex(int fontCollectionIndex)
-{
-    fontCollectionIndex_ = fontCollectionIndex;
-    return *this;
-}
+    /*
+     * Specify the index of the desired font.
+     *  Font formats like ttc, dfont, cff, cid, pfr, t42, t1, and fon may actually be indexed
+     *  collections of fonts.
+     */
+    FontArguments& SetCollectionIndex(int fontCollectionIndex)
+    {
+        fontCollectionIndex_ = fontCollectionIndex;
+        return *this;
+    }
 
-/*
- * Specify a position in the variation design space.
- *  Any axis not specified will use the default value.
- *  Any specified axis not actually present in the font will be ignored.
- */
-FontArguments& SetVariationDesignPosition(VariationPosition position)
-{
-    variationDesignPosition_.coordinates = position.coordinates;
-    variationDesignPosition_.coordinateCount = position.coordinateCount;
-    return *this;
-}
+    /*
+     * Specify a position in the variation design space.
+     *  Any axis not specified will use the default value.
+     *  Any specified axis not actually present in the font will be ignored.
+     */
+    FontArguments& SetVariationDesignPosition(VariationPosition position)
+    {
+        variationDesignPosition_.coordinates = position.coordinates;
+        variationDesignPosition_.coordinateCount = position.coordinateCount;
+        return *this;
+    }
 
-int GetCollectionIndex() const
-{
-    return fontCollectionIndex_;
-}
+    int GetCollectionIndex() const
+    {
+        return fontCollectionIndex_;
+    }
 
-VariationPosition GetVariationDesignPosition() const
-{
-    return variationDesignPosition_;
-}
+    VariationPosition GetVariationDesignPosition() const
+    {
+        return variationDesignPosition_;
+    }
 
-FontArguments& SetPalette(Palette palette)
-{
-    palette_.index = palette.index;
-    palette_.overrides = palette.overrides;
-    palette_.overrideCount = palette.overrideCount;
-    return *this;
-}
+    FontArguments& SetPalette(Palette palette)
+    {
+        palette_.index = palette.index;
+        palette_.overrides = palette.overrides;
+        palette_.overrideCount = palette.overrideCount;
+        return *this;
+    }
 
-Palette GetPalette() const
-{
-    return palette_;
-}
+    Palette GetPalette() const
+    {
+        return palette_;
+    }
 
 private:
     int fontCollectionIndex_;

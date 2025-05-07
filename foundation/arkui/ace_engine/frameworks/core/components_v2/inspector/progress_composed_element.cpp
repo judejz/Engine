@@ -32,9 +32,8 @@ const std::unordered_map<std::string, std::function<std::string(const ProgressCo
 };
 
 using JsonFuncType = std::function<std::unique_ptr<JsonValue>(const ProgressComposedElement&)>;
-const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_JSON_VALUE_MAP {
-    { "style", [](const ProgressComposedElement& inspector) { return inspector.GetCircularStyle(); } }
-};
+const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_JSON_VALUE_MAP { { "style",
+    [](const ProgressComposedElement& inspector) { return inspector.GetCircularStyle(); } } };
 
 } // namespace
 

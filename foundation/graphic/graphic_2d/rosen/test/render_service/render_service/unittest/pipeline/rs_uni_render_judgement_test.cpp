@@ -14,9 +14,11 @@
  */
 
 #include <fstream>
+
 #include "gtest/gtest.h"
 #include "limit_number.h"
 #include "surface.h"
+
 #include "pipeline/rs_uni_render_judgement.h"
 
 using namespace testing;
@@ -46,7 +48,7 @@ HWTEST_F(RSUniRenderJudgementTest, TestUniRenderJudgement001, TestSize.Level1)
 {
     UniRenderEnabledType uniType = RSUniRenderJudgement::GetUniRenderEnabledType();
     ASSERT_TRUE(uniType == UniRenderEnabledType::UNI_RENDER_DISABLED ||
-        uniType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL);
+                uniType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL);
 }
 
 /**

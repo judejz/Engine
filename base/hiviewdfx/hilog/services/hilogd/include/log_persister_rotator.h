@@ -16,66 +16,68 @@
 #ifndef _HILOG_PERSISTER_ROTATOR_H
 #define _HILOG_PERSISTER_ROTATOR_H
 #include <fstream>
-#include <string>
-#include <zlib.h>
 #include <hilog_common.h>
 #include <log_utils.h>
+#include <string>
+#include <zlib.h>
 
 #include "log_filter.h"
 
 namespace OHOS {
 namespace HiviewDFX {
 #define FILE_PATH_MAX_LEN 100
-static constexpr const char* AUXILLARY_PERSISTER_PREFIX = "persisterInfo_";
+static constexpr const char *AUXILLARY_PERSISTER_PREFIX = "persisterInfo_";
 
 using LogPersistStartMsg = struct {
-    uint16_t compressAlg;
-    char filePath[FILE_PATH_MAX_LEN];
-    uint32_t fileSize;
-    uint32_t fileNum;
-    uint32_t jobId;
-    LogFilter filter;
+  uint16_t compressAlg;
+  char filePath[FILE_PATH_MAX_LEN];
+  uint32_t fileSize;
+  uint32_t fileNum;
+  uint32_t jobId;
+  LogFilter filter;
 } __attribute__((__packed__));
 
 using PersistRecoveryInfo = struct {
-    uint32_t index;
-    LogPersistStartMsg msg;
+  uint32_t index;
+  LogPersistStartMsg msg;
 } __attribute__((__packed__));
 
 class LogPersisterRotator {
 public:
-    LogPersisterRotator(const std::string& path, uint32_t id, uint32_t maxFiles, const std::string& suffix = "");
-    ~LogPersisterRotator();
-    int Init(const PersistRecoveryInfo& info, bool restore = false);
-    int Input(const char *buf, uint32_t length);
-    void FinishInput();
+  LogPersisterRotator(const std::string &path, uint32_t id, uint32_t maxFiles,
+                      const std::string &suffix = "");
+  ~LogPersisterRotator();
+  int Init(const PersistRecoveryInfo &info, bool restore = false);
+  int Input(const char *buf, uint32_t length);
+  void FinishInput();
 
-    void SetFileIndex(uint32_t index, bool forceRotate);
+  void SetFileIndex(uint32_t index, bool forceRotate);
 
 private:
-    void RemoveOldFile();
-    bool IsOldFile(const std::string& logName, const int index);
-    int OpenInfoFile();
-    void UpdateRotateNumber();
-    void WriteRecoveryInfo();
-    int SetInfo(const LogPersistStartMsg& pMsg, uint16_t logType, uint8_t logLevel);
+  void RemoveOldFile();
+  bool IsOldFile(const std::string &logName, const int index);
+  int OpenInfoFile();
+  void UpdateRotateNumber();
+  void WriteRecoveryInfo();
+  int SetInfo(const LogPersistStartMsg &pMsg, uint16_t logType,
+              uint8_t logLevel);
 
-    void CreateLogFile();
-    void Rotate();
+  void CreateLogFile();
+  void Rotate();
 
-    uint32_t m_maxLogFileNum = 0;
-    std::string m_logsPath;
-    std::string m_fileNameSuffix;
-    std::string m_currentLogFileName;
-    uint32_t m_currentLogFileIdx = 0;
-    std::fstream m_currentLogOutput;
+  uint32_t m_maxLogFileNum = 0;
+  std::string m_logsPath;
+  std::string m_fileNameSuffix;
+  std::string m_currentLogFileName;
+  uint32_t m_currentLogFileIdx = 0;
+  std::fstream m_currentLogOutput;
 
-    uint32_t m_id = 0;
-    std::fstream m_infoFile;
-    std::string m_infoFilePath;
-    PersistRecoveryInfo m_info = {0};
+  uint32_t m_id = 0;
+  std::fstream m_infoFile;
+  std::string m_infoFilePath;
+  PersistRecoveryInfo m_info = {0};
 
-    bool m_needRotate = false;
+  bool m_needRotate = false;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_checkbox_bridge.h"
+
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/checkbox/checkbox_model_ng.h"
@@ -304,7 +305,7 @@ ArkUINativeModuleValue CheckboxBridge::SetCheckboxSize(ArkUIRuntimeCallInfo* run
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
     Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    Local<JSValueRef> widthArg = runtimeCallInfo->GetCallArgRef(1); // 1: width value
+    Local<JSValueRef> widthArg = runtimeCallInfo->GetCallArgRef(1);  // 1: width value
     Local<JSValueRef> heightAry = runtimeCallInfo->GetCallArgRef(2); // 2: height value
     CalcDimension width;
     ArkTSUtils::ParseJsDimensionVp(vm, widthArg, width, false);
@@ -343,12 +344,12 @@ ArkUINativeModuleValue CheckboxBridge::SetContentModifierBuilder(ArkUIRuntimeCal
             ContainerScope scope(containerId);
             auto context = ArkTSUtils::GetContext(vm);
             CHECK_EQUAL_RETURN(context->IsUndefined(), true, nullptr);
-            const char* keysOfCheckbox[] = { "name", "selected", "enabled", "triggerChange"};
+            const char* keysOfCheckbox[] = { "name", "selected", "enabled", "triggerChange" };
             Local<JSValueRef> valuesOfCheckbox[] = { panda::StringRef::NewFromUtf8(vm, config.name_.c_str()),
                 panda::BooleanRef::New(vm, config.selected_), panda::BooleanRef::New(vm, config.enabled_),
-                panda::FunctionRef::New(vm, JsCheckboxChangeCallback)};
-            auto checkbox = panda::ObjectRef::NewWithNamedProperties(vm,
-                ArraySize(keysOfCheckbox), keysOfCheckbox, valuesOfCheckbox);
+                panda::FunctionRef::New(vm, JsCheckboxChangeCallback) };
+            auto checkbox = panda::ObjectRef::NewWithNamedProperties(
+                vm, ArraySize(keysOfCheckbox), keysOfCheckbox, valuesOfCheckbox);
             checkbox->SetNativePointerFieldCount(vm, 1);
             checkbox->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
             panda::Local<panda::JSValueRef> params[2] = { context, checkbox };

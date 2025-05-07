@@ -66,7 +66,7 @@ public:
             theme->disabledAlpha_ = togglePattern->GetAttr<double>("toggle_disable_alpha", 0.0);
             theme->backgroundColor_ = togglePattern->GetAttr<Color>(PATTERN_BG_COLOR, Color());
             theme->checkedColor_ = togglePattern->GetAttr<Color>("bg_color_checked", Color())
-                .BlendOpacity(togglePattern->GetAttr<double>("bg_color_checked_alpha", 0.0));
+                                       .BlendOpacity(togglePattern->GetAttr<double>("bg_color_checked_alpha", 0.0));
             theme->textStyle_.SetTextColor(togglePattern->GetAttr<Color>(PATTERN_TEXT_COLOR, Color()));
             theme->pressedBlendColor_ = togglePattern->GetAttr<Color>("bg_color_pressed_blend", Color());
             theme->textMargin_ = togglePattern->GetAttr<Dimension>("text_margin", Dimension());

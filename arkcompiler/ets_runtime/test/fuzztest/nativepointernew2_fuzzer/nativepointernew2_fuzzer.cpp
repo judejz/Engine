@@ -21,24 +21,22 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void NativePointerNew2FuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        NativePointerCallback callBack = nullptr;
-        NativePointerRef::New(vm, (void *)(data + size), callBack, (void*)data);
-        JSNApi::DestroyJSVM(vm);
-    }
+void NativePointerNew2FuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  NativePointerCallback callBack = nullptr;
+  NativePointerRef::New(vm, (void *)(data + size), callBack, (void *)data);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::NativePointerNew2FuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::NativePointerNew2FuzzTest(data, size);
+  return 0;
 }

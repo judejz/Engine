@@ -31,17 +31,13 @@ public:
     void TearDown();
 };
 
-void OhosInitWebAdapterTest::SetUpTestCase(void)
-{}
+void OhosInitWebAdapterTest::SetUpTestCase(void) {}
 
-void OhosInitWebAdapterTest::TearDownTestCase(void)
-{}
+void OhosInitWebAdapterTest::TearDownTestCase(void) {}
 
-void OhosInitWebAdapterTest::SetUp(void)
-{}
+void OhosInitWebAdapterTest::SetUp(void) {}
 
-void OhosInitWebAdapterTest::TearDown(void)
-{}
+void OhosInitWebAdapterTest::TearDown(void) {}
 
 /**
  * @tc.name: OhosInitWebAdapterTest_SetRunWebInitedCallback_001
@@ -56,4 +52,4 @@ HWTEST_F(OhosInitWebAdapterTest, OhosInitWebAdapterTest_SetRunWebInitedCallback_
     WebRunInitedCallback* callbackImpl = adapter.GetRunWebInitedCallback();
     EXPECT_EQ(callbackImpl, nullptr);
 }
-} // namespace OHOS
+} // namespace OHOS::NWeb

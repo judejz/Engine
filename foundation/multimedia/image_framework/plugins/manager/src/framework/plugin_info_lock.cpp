@@ -19,7 +19,8 @@ namespace OHOS {
 namespace MultimediaPlugin {
 using OHOS::Utils::RWLock;
 
-// ------------------------------- private method -------------------------------
+// ------------------------------- private method
+// -------------------------------
 PluginInfoLock::PluginInfoLock() {}
 
 PluginInfoLock::~PluginInfoLock() {}

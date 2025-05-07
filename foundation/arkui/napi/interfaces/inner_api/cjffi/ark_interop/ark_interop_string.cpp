@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
-#include "ark_interop_internal.h"
-#include "ark_interop_napi.h"
-#include "ark_interop_log.h"
-
-#include <cstdint>
 #include <cassert>
+#include <cstdint>
 #include <cstdlib>
 #include <vector>
+
+#include "ark_interop_internal.h"
+#include "ark_interop_log.h"
+#include "ark_interop_napi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
@@ -74,7 +74,7 @@ const char* ARKTS_GetValueCString(ARKTS_Env env, ARKTS_Value value)
     if (size <= 0) {
         return nullptr;
     }
-    auto result = (char*) malloc(sizeof(char) * size);
+    auto result = (char*)malloc(sizeof(char) * size);
     if (!result) {
         LOGE("ARKTS_GetValueCString fail, out of memory");
         return nullptr;

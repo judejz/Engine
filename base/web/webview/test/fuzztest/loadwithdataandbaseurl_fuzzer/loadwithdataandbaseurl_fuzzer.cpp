@@ -19,25 +19,25 @@
 #include "nweb_create_window.h"
 
 namespace OHOS {
-    std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
-    bool LoadWithDataAndBaseUrlFuzzTest(const uint8_t* data, size_t size)
-    {
-        if ((data == nullptr) || (size == 0)) {
-            return true;
-        }
-        g_nweb = NWeb::GetNwebForTest();
-        if (g_nweb == nullptr) {
-            return true;
-        }
-        std::string baseUrl((const char *)data, size);
-        const std::string datas;
-        const std::string mimeType;
-        const std::string encoding;
-        const std::string historyUrl;
-        g_nweb->LoadWithDataAndBaseUrl(baseUrl, datas, mimeType, encoding, historyUrl);
+std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
+bool LoadWithDataAndBaseUrlFuzzTest(const uint8_t* data, size_t size)
+{
+    if ((data == nullptr) || (size == 0)) {
         return true;
     }
+    g_nweb = NWeb::GetNwebForTest();
+    if (g_nweb == nullptr) {
+        return true;
+    }
+    std::string baseUrl((const char*)data, size);
+    const std::string datas;
+    const std::string mimeType;
+    const std::string encoding;
+    const std::string historyUrl;
+    g_nweb->LoadWithDataAndBaseUrl(baseUrl, datas, mimeType, encoding, historyUrl);
+    return true;
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

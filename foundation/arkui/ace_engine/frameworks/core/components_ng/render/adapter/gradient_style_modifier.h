@@ -20,8 +20,9 @@
 #include <optional>
 #include <vector>
 
-#include "base/geometry/dimension.h"
 #include "common/rs_vector4.h"
+
+#include "base/geometry/dimension.h"
 #include "core/components_ng/property/gradient_property.h"
 #include "core/components_ng/render/adapter/rosen_modifier_adapter.h"
 

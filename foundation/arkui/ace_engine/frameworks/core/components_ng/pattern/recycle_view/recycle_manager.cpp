@@ -29,7 +29,7 @@
 
 namespace OHOS::Ace::NG {
 
-void RecycleManager::Push(int32_t elmtId, WeakPtr<CustomNodeBase> &&node)
+void RecycleManager::Push(int32_t elmtId, WeakPtr<CustomNodeBase>&& node)
 {
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
@@ -50,7 +50,7 @@ void RecycleManager::Erase(int32_t elmtId)
     context->GetRecycleManager()->EraseNode(elmtId);
 }
 
-void RecycleManager::Notify(const ConfigurationChange &config)
+void RecycleManager::Notify(const ConfigurationChange& config)
 {
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);

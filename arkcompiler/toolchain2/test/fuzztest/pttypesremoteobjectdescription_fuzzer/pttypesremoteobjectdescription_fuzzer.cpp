@@ -22,26 +22,24 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::tooling;
 
 namespace OHOS {
-    void PtTypesRemoteObjectDescriptionFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0 || data == NULL) {
-            return;
-        }
-        RemoteObject obj;
-        obj.SetDescription(std::string((const char*)data, size));
-        std::string des = obj.GetDescription();
-        obj.HasDescription();
-        JSNApi::DestroyJSVM(vm);
-    }
+void PtTypesRemoteObjectDescriptionFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0 || data == NULL) {
+    return;
+  }
+  RemoteObject obj;
+  obj.SetDescription(std::string((const char *)data, size));
+  std::string des = obj.GetDescription();
+  obj.HasDescription();
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::PtTypesRemoteObjectDescriptionFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::PtTypesRemoteObjectDescriptionFuzzTest(data, size);
+  return 0;
 }

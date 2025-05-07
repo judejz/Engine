@@ -193,6 +193,7 @@ public:
     void HandleOnItemDragEnd(const GestureEvent& info);
     void HandleOnItemDragCancel();
     int32_t GetListItemIndexByPosition(float x, float y, bool strict = false);
+
 private:
     Axis GetDirection() const;
 

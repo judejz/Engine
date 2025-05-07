@@ -22,11 +22,11 @@
 typedef struct HcfHkdfParamsSpec HcfHkdfParamsSpec;
 
 struct HcfHkdfParamsSpec {
-    HcfKdfParamsSpec base;
-    HcfBlob key;
-    HcfBlob salt;
-    HcfBlob info;
-    HcfBlob output;
+  HcfKdfParamsSpec base;
+  HcfBlob key;
+  HcfBlob salt;
+  HcfBlob info;
+  HcfBlob output;
 };
 
 #endif // HCF_DETAILED_HKDF_PARAMS_H

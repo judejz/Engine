@@ -51,9 +51,9 @@
 #include "ohos_adapter/include/ark_power_mgr_client_adapter.h"
 #include "ohos_adapter/include/ark_print_manager_adapter.h"
 #include "ohos_adapter/include/ark_screen_capture_adapter.h"
+#include "ohos_adapter/include/ark_sensor_adapter.h"
 #include "ohos_adapter/include/ark_soc_perf_client_adapter.h"
 #include "ohos_adapter/include/ark_system_properties_adapter.h"
-#include "ohos_adapter/include/ark_sensor_adapter.h"
 
 namespace OHOS::ArkWeb {
 

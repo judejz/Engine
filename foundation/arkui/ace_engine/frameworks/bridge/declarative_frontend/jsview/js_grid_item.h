@@ -39,7 +39,7 @@ protected:
 #define ACE_DEFINE_SET_COMPONENT_SIZE(name)                                                                       \
     static void SetComponent##name(const JSCallbackInfo& info)                                                    \
     {                                                                                                             \
-        CalcDimension item##name;                                                                                     \
+        CalcDimension item##name;                                                                                 \
         if (!ParseJsDimensionVp(info[0], item##name)) {                                                           \
             return;                                                                                               \
         }                                                                                                         \
@@ -51,14 +51,14 @@ protected:
     }
 #endif
 
-#define ACE_DEFINE_SET_GRID_ITEM_SIZE(name)                                      \
-    static void SetGridItem##name(const JSCallbackInfo& info)                    \
-    {                                                                            \
-        CHECK_EQUAL_VOID(info.Length() < 1, true);                               \
-        if (!JSViewAbstract::Js##name(info[0])) {                                \
-            return;                                                              \
-        }                                                                        \
-        SetComponent##name(info);                                                \
+#define ACE_DEFINE_SET_GRID_ITEM_SIZE(name)                   \
+    static void SetGridItem##name(const JSCallbackInfo& info) \
+    {                                                         \
+        CHECK_EQUAL_VOID(info.Length() < 1, true);            \
+        if (!JSViewAbstract::Js##name(info[0])) {             \
+            return;                                           \
+        }                                                     \
+        SetComponent##name(info);                             \
     }
 
     ACE_DEFINE_SET_COMPONENT_SIZE(Width);

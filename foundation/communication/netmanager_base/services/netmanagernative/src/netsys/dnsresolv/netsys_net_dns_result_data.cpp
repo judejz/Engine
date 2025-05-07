@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "netnative_log_wrapper.h"
 #include "netsys_net_dns_result_data.h"
+#include "netnative_log_wrapper.h"
 
 namespace OHOS {
 namespace NetsysNative {
@@ -29,7 +29,6 @@ bool NetDnsResultAddrInfo::Marshalling(Parcel &parcel) const
     }
     return true;
 }
-
 
 bool NetDnsResultAddrInfo::Unmarshalling(Parcel &parcel, NetDnsResultAddrInfo &addrInfo)
 {
@@ -64,8 +63,8 @@ bool NetDnsResultReport::Marshalling(Parcel &parcel) const
     if (!parcel.WriteString(host_)) {
         return false;
     }
-    if (!parcel.WriteUint32(static_cast<uint32_t>(
-        std::min(DNS_RESULT_MAX_SIZE, static_cast<uint32_t>(addrlist_.size()))))) {
+    if (!parcel.WriteUint32(
+            static_cast<uint32_t>(std::min(DNS_RESULT_MAX_SIZE, static_cast<uint32_t>(addrlist_.size()))))) {
         return false;
     }
     uint32_t count = 0;
@@ -79,7 +78,6 @@ bool NetDnsResultReport::Marshalling(Parcel &parcel) const
     }
     return true;
 }
-
 
 bool NetDnsResultReport::Unmarshalling(Parcel &parcel, NetDnsResultReport &resultReport)
 {

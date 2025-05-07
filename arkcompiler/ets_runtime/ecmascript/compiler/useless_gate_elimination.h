@@ -23,24 +23,25 @@ namespace panda::ecmascript::kungfu {
 
 class UselessGateElimination {
 public:
-    UselessGateElimination(Circuit* circuit, bool enableLog, std::string name)
-        : enableLog_(enableLog), methodName_(name), circuit_(circuit),
-          acc_(circuit) {}
-    void Run();
+  UselessGateElimination(Circuit *circuit, bool enableLog, std::string name)
+      : enableLog_(enableLog), methodName_(name), circuit_(circuit),
+        acc_(circuit) {}
+  void Run();
+
 private:
-    void PushGate(GateRef gate);
-    void InitList();
-    void MarkGate();
-    void ReplaceDead(GateRef gate);
-    void EliminateUnmarkedGate();
-    std::string GetMethodName();
-    bool enableLog_;
-    std::string methodName_;
-    Circuit* circuit_;
-    GateAccessor acc_;
-    std::vector<GateRef> workList_;
-    std::vector<GateRef> gateList_;
+  void PushGate(GateRef gate);
+  void InitList();
+  void MarkGate();
+  void ReplaceDead(GateRef gate);
+  void EliminateUnmarkedGate();
+  std::string GetMethodName();
+  bool enableLog_;
+  std::string methodName_;
+  Circuit *circuit_;
+  GateAccessor acc_;
+  std::vector<GateRef> workList_;
+  std::vector<GateRef> gateList_;
 };
 
-}
+} // namespace panda::ecmascript::kungfu
 #endif

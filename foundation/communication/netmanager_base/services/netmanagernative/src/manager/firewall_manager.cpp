@@ -30,18 +30,14 @@ static constexpr const char *CONFIG_FILE_PATH = "/proc/self/uid_map";
 bool SetFireWallCommand(const std::string &chainName, std::string command)
 {
     bool ret = false;
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
 
     command = "-t filter -A " + chainName + " -i lo -j RETURN";
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     command = "-t filter -A " + chainName + " -o lo -j RETURN";
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     command = "-t filter -A " + chainName + " -p tcp --tcp-flags RST RST -j RETURN";
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     return ret;
 }
 } // namespace
@@ -100,8 +96,8 @@ std::string FirewallManager::ReadMaxUidConfig()
 
 int32_t FirewallManager::IsFirewallChian(ChainType chain)
 {
-    if (chain != ChainType::CHAIN_OHFW_DOZABLE && chain != ChainType::CHAIN_OHFW_POWERSAVING
-        && chain != ChainType::CHAIN_OHFW_UNDOZABLE && chain != ChainType::CHAIN_OHFW_ALLOWED_LIST_BOX) {
+    if (chain != ChainType::CHAIN_OHFW_DOZABLE && chain != ChainType::CHAIN_OHFW_POWERSAVING &&
+        chain != ChainType::CHAIN_OHFW_UNDOZABLE && chain != ChainType::CHAIN_OHFW_ALLOWED_LIST_BOX) {
         return NETMANAGER_ERROR;
     }
     return NETMANAGER_SUCCESS;
@@ -196,12 +192,10 @@ int32_t FirewallManager::InitDefaultRules()
     bool ret = false;
     std::string chainName = FetchChainName(ChainType::CHAIN_OHFW_INPUT);
     std::string command = "-t filter -A INPUT -j " + chainName;
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     chainName = FetchChainName(ChainType::CHAIN_OHFW_OUTPUT);
     command = "-t filter -A OUTPUT -j " + chainName;
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     return ret == false ? NETMANAGER_SUCCESS : NETMANAGER_ERROR;
 }
 
@@ -212,36 +206,29 @@ int32_t FirewallManager::ClearAllRules()
 
     std::string chainName = FetchChainName(ChainType::CHAIN_OHFW_DOZABLE);
     std::string command = "-t filter -F " + chainName;
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
 
     chainName = FetchChainName(ChainType::CHAIN_OHFW_POWERSAVING);
     command = "-t filter -F " + chainName;
-    ret =
-        ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
 
     chainName = FetchChainName(ChainType::CHAIN_OHFW_UNDOZABLE);
     command = "-t filter -F " + chainName;
-    ret =
-        ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
 
     chainName = FetchChainName(ChainType::CHAIN_OHFW_INPUT);
     command = "-t filter -F " + chainName;
-    ret =
-        ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
 
     chainName = FetchChainName(ChainType::CHAIN_OHFW_OUTPUT);
     command = "-t filter -F " + chainName;
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     chainName = FetchChainName(ChainType::CHAIN_OHFW_FORWARD);
     command = "-t filter -F " + chainName;
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     chainName = FetchChainName(ChainType::CHAIN_OHFW_ALLOWED_LIST_BOX);
     command = "-t filter -F " + chainName;
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     return ret == false ? NETMANAGER_SUCCESS : NETMANAGER_ERROR;
 }
 
@@ -257,11 +244,9 @@ int32_t FirewallManager::IptablesDeleteChain(ChainType chain)
     NETNATIVE_LOG_D("FirewallManager DeleteChain: chain=%{public}d", chain);
     bool ret = false;
     std::string command = "-t filter -F " + FetchChainName(chain);
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     command = "-t filter -X " + FetchChainName(chain);
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     return ret == false ? NETMANAGER_SUCCESS : NETMANAGER_ERROR;
 }
 
@@ -289,31 +274,26 @@ int32_t FirewallManager::SetUidsAllowedListChain(ChainType chain, const std::vec
     const auto &chainName = FetchChainName(chain);
 
     command = "-t filter -F " + chainName;
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
 
-    std::string  allowedListChainName = FetchChainName(ChainType::CHAIN_OHFW_ALLOWED_LIST_BOX);
+    std::string allowedListChainName = FetchChainName(ChainType::CHAIN_OHFW_ALLOWED_LIST_BOX);
     command = "-t filter -A " + chainName + " -j " + allowedListChainName;
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     std::for_each(uids.begin(), uids.end(), [&command, &chainName, &ret](uint32_t uid) {
         std::string strUid = std::to_string(uid);
         command = "-t filter -A " + chainName + " -m owner --uid-owner " + strUid + " -j RETURN";
-        ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) ==
-                      NETMANAGER_ERROR);
+        ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     });
 
     command =
         "-t filter -A " + chainName + " -m owner --uid-owner 0-" + std::to_string(SYSTEM_UID_RANGE) + " -j RETURN";
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     command = "-t filter -A " + chainName + " -m owner ! --uid-owner 0-" + strMaxUid_ + " -j RETURN";
 
     ret = SetFireWallCommand(chainName, command);
 
     command = "-t filter -A " + chainName + " -j DROP";
-    ret = ret ||
-          (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
+    ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     if (ret == false) {
         FirewallChainStatus status = firewallChainStatus_[chain];
         status.uids = uids;
@@ -344,8 +324,7 @@ int32_t FirewallManager::SetUidsDeniedListChain(ChainType chain, const std::vect
     std::for_each(uids.begin(), uids.end(), [&command, &chainName, &ret](uint32_t uid) {
         std::string strUid = std::to_string(uid);
         command = "-t filter -A " + chainName + " -m owner --uid-owner " + strUid + " -j DROP";
-        ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) ==
-                      NETMANAGER_ERROR);
+        ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     });
 
     if (ret == false) {
@@ -376,13 +355,11 @@ int32_t FirewallManager::EnableChain(ChainType chain, bool enable)
     if (enable == true && firewallChainStatus_[chain].enable == false) {
         fChainName = FetchChainName(ChainType::CHAIN_OHFW_OUTPUT);
         command = "-t filter -A " + fChainName + " -j " + chainName;
-        ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) ==
-                      NETMANAGER_ERROR);
+        ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     } else if (enable == false && firewallChainStatus_[chain].enable == true) {
         fChainName = FetchChainName(ChainType::CHAIN_OHFW_OUTPUT);
         command = "-t filter -D " + fChainName + " -j " + chainName;
-        ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) ==
-                      NETMANAGER_ERROR);
+        ret = ret || (IptablesWrapper::GetInstance()->RunCommand(IPTYPE_IPV4V6, command) == NETMANAGER_ERROR);
     } else {
         NETNATIVE_LOGI("FirewallManager::EnableChain chain was %{public}s, do not repeat",
                        enable == true ? "true" : "false");
@@ -399,8 +376,8 @@ int32_t FirewallManager::EnableChain(ChainType chain, bool enable)
 
 int32_t FirewallManager::SetUidRule(ChainType chain, uint32_t uid, FirewallRule firewallRule)
 {
-    NETNATIVE_LOGI("FirewallManager SetUidRule: chain=%{public}d, uid=%{public}d, firewallRule=%{public}d", chain,
-                   uid, firewallRule);
+    NETNATIVE_LOGI("FirewallManager SetUidRule: chain=%{public}d, uid=%{public}d, firewallRule=%{public}d", chain, uid,
+                   firewallRule);
     if (IsFirewallChian(chain) == NETMANAGER_ERROR) {
         return NETMANAGER_ERROR;
     }

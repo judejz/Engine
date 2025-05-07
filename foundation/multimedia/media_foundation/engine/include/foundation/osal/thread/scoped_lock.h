@@ -23,25 +23,25 @@ namespace Media {
 namespace OSAL {
 class ScopedLock {
 public:
-    ScopedLock();
+  ScopedLock();
 
-    explicit ScopedLock(Mutex& mutex);
+  explicit ScopedLock(Mutex &mutex);
 
-    ScopedLock(ScopedLock&& other) noexcept;
+  ScopedLock(ScopedLock &&other) noexcept;
 
-    ScopedLock& operator=(ScopedLock&& other) noexcept;
+  ScopedLock &operator=(ScopedLock &&other) noexcept;
 
-    virtual ~ScopedLock();
+  virtual ~ScopedLock();
 
-    void Lock();
+  void Lock();
 
-    bool TryLock();
+  bool TryLock();
 
-    void Unlock();
+  void Unlock();
 
 private:
-    Mutex* mutex_;
-    friend class ConditionVariable;
+  Mutex *mutex_;
+  friend class ConditionVariable;
 };
 } // namespace OSAL
 } // namespace Media

@@ -22,7 +22,7 @@ extern "C" {
 #endif
 #endif /* __cplusplus */
 
-int UtilsSetEnv(const char* path);
+int UtilsSetEnv(const char *path);
 
 #ifdef __cplusplus
 #if __cplusplus
@@ -30,4 +30,4 @@ int UtilsSetEnv(const char* path);
 #endif
 #endif /* __cplusplus */
 
-#endif  // KV_STORE_ENV_API_H
+#endif // KV_STORE_ENV_API_H

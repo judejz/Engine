@@ -17,9 +17,11 @@
  * @addtogroup rawfile
  * @{
  *
- * @brief Provides native functions for the resource manager to operate raw file directories and their raw files.
+ * @brief Provides native functions for the resource manager to operate raw file
+ * directories and their raw files.
  *
- * You can use the resource manager to traverse, open, seek, read, and close raw files.
+ * You can use the resource manager to traverse, open, seek, read, and close raw
+ * files.
  *
  * @since 8
  * @version 1.0
@@ -30,7 +32,8 @@
  *
  * @brief Declares native functions related to raw file directories.
  *
- * For example, you can use the functions to traverse and close a raw file directory, and reset its index.
+ * For example, you can use the functions to traverse and close a raw file
+ * directory, and reset its index.
  *
  * @since 8
  * @version 1.0
@@ -62,8 +65,8 @@ typedef struct RawDir RawDir;
  * @param rawDir Indicates the pointer to {@link RawDir}.
  * @param index Indicates the file index in {@link RawDir}.
  * @return Returns the name of the file according to the index,
- * which can be passed to {@link OH_ResourceManager_OpenRawFile} as an input parameter;
- * returns <b>NULL</b> if all files are returned.
+ * which can be passed to {@link OH_ResourceManager_OpenRawFile} as an input
+ * parameter; returns <b>NULL</b> if all files are returned.
  * @see OH_ResourceManager_OpenRawFile
  * @since 8
  * @version 1.0
@@ -73,7 +76,8 @@ const char *OH_ResourceManager_GetRawFileName(RawDir *rawDir, int index);
 /**
  * @brief get the count of the raw files in {@link RawDir}.
  *
- * You can use this method to get the valid index of {@link OH_ResourceManager_GetRawFileName}.
+ * You can use this method to get the valid index of {@link
+ * OH_ResourceManager_GetRawFileName}.
  *
  * @param rawDir Indicates the pointer to {@link RawDir}.
  * @see OH_ResourceManager_GetRawFileName

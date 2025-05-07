@@ -29,8 +29,7 @@ namespace OHOS::Ace {
 class GroupJsBridge : public virtual AceType {
     DECLARE_ACE_TYPE(GroupJsBridge, AceType)
 public:
-    virtual void TriggerModuleJsCallback(int32_t callbackId, int32_t code,
-        std::vector<uint8_t>&& messageData) = 0;
+    virtual void TriggerModuleJsCallback(int32_t callbackId, int32_t code, std::vector<uint8_t>&& messageData) = 0;
 #if defined(PREVIEW)
     virtual void TriggerModuleJsCallbackPreview(int32_t callbackId, int32_t code, ResponseData responseData) = 0;
 #endif

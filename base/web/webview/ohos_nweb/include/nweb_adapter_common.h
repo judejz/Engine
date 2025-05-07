@@ -18,6 +18,7 @@
 
 #include <memory>
 #include <surface.h>
+
 #include "nweb.h"
 
 namespace OHOS::NWeb {
@@ -30,6 +31,6 @@ struct NWebWindowInfo {
 struct VsyncCbInfo {
     std::weak_ptr<NWeb> nwebWeak;
 };
-} // namespace OHOS
+} // namespace OHOS::NWeb
 
 #endif // NWEB_ADAPTER_COMMON_H

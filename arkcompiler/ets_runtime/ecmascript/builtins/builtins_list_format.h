@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef ECMASCRIPT_BUILTINS_BUILTINS_LIST_FORMAT_H
 #define ECMASCRIPT_BUILTINS_BUILTINS_LIST_FORMAT_H
 
@@ -21,20 +21,20 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsListFormat : public base::BuiltinsBase {
 public:
-    // 13.2.1 Intl.ListFormat ( [ locales [ , options ] ] )
-    static JSTaggedValue ListFormatConstructor(EcmaRuntimeCallInfo *argv);
+  // 13.2.1 Intl.ListFormat ( [ locales [ , options ] ] )
+  static JSTaggedValue ListFormatConstructor(EcmaRuntimeCallInfo *argv);
 
-    // 13.3.2 Intl.ListFormat.supportedLocalesOf ( locales [ , options ] )
-    static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
+  // 13.3.2 Intl.ListFormat.supportedLocalesOf ( locales [ , options ] )
+  static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
 
-    // 13.4.3 Intl.ListFormat.prototype.format( list )
-    static JSTaggedValue Format(EcmaRuntimeCallInfo *argv);
+  // 13.4.3 Intl.ListFormat.prototype.format( list )
+  static JSTaggedValue Format(EcmaRuntimeCallInfo *argv);
 
-    // 13.4.4 Intl.ListFormat.prototype.formatToParts( list )
-    static JSTaggedValue FormatToParts(EcmaRuntimeCallInfo *argv);
+  // 13.4.4 Intl.ListFormat.prototype.formatToParts( list )
+  static JSTaggedValue FormatToParts(EcmaRuntimeCallInfo *argv);
 
-    // 13.4.5 Intl.ListFormat.prototype.resolvedOptions()
-    static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
+  // 13.4.5 Intl.ListFormat.prototype.resolvedOptions()
+  static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
 };
-}   // namespace panda::ecmascript::builtins
-#endif  // EECMASCRIPT_BUILTINS_BUILTINS_LIST_FORMAT_H
+} // namespace panda::ecmascript::builtins
+#endif // EECMASCRIPT_BUILTINS_BUILTINS_LIST_FORMAT_H

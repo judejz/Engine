@@ -410,7 +410,8 @@ typedef enum {
      */
     NODE_BORDER_WIDTH,
     /**
-     * @brief Defines the border corner radius attribute, which can be set, reset, and obtained as required through APIs.
+     * @brief Defines the border corner radius attribute, which can be set, reset, and obtained as required through
+     * APIs.
      *
      * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
      * 1: .value[0].f32: radius of the four corners. \n
@@ -895,16 +896,13 @@ typedef enum {
      * .value[0]?.i32: position of the overlay relative to the component. Optional.
      * The parameter type is {@link ArkUI_Alignment}.
      * The default value is <b>ARKUI_ALIGNMENT_TOP_START.</b> \n
-     * .value[1]?.f32: offset of the overlay relative to the upper left corner of itself on the x-axis, in vp. Optional. \n
-     * .value[2]?.f32: offset of the overlay relative to the upper left corner of itself on the y-axis, in vp. Optional.
-     * \n
-     * Format of the return value {@link ArkUI_AttributeItem}:\n
-     * .string: mask text.\n
-     * .value[0].i32: position of the overlay relative to the component.
-     * The parameter type is {@link ArkUI_Alignment}.
-     * The default value is <b>ARKUI_ALIGNMENT_TOP_START.</b> \n
-     * .value[1].f32: offset of the overlay relative to the upper left corner of itself on the x-axis, in vp. \n
-     * .value[2].f32: offset of the overlay relative to the upper left corner of itself on the y-axis, in vp.
+     * .value[1]?.f32: offset of the overlay relative to the upper left corner of itself on the x-axis, in vp. Optional.
+     * \n .value[2]?.f32: offset of the overlay relative to the upper left corner of itself on the y-axis, in vp.
+     * Optional. \n Format of the return value {@link ArkUI_AttributeItem}:\n .string: mask text.\n .value[0].i32:
+     * position of the overlay relative to the component. The parameter type is {@link ArkUI_Alignment}. The default
+     * value is <b>ARKUI_ALIGNMENT_TOP_START.</b> \n .value[1].f32: offset of the overlay relative to the upper left
+     * corner of itself on the x-axis, in vp. \n .value[2].f32: offset of the overlay relative to the upper left corner
+     * of itself on the y-axis, in vp.
      *
      *
      */
@@ -1599,7 +1597,7 @@ typedef enum {
      *
      */
     NODE_ACCESSIBILITY_VALUE = 91,
-    
+
     /**
      * @brief 定义控制组件扩展其安全区域，支持属性设置，属性重置和属性获取。
      *
@@ -2013,15 +2011,15 @@ typedef enum {
     NODE_TEXT_SELECTED_BACKGROUND_COLOR,
 
     /**
-    * @brief The text component uses a formatted string object to set text content properties,
-    * and supports property setting, property reset, and property acquisition interfaces.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .object indicates ArkUI_StyledString formatted string data. The parameter type is {@link ArkUI_StyledString}. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .object indicates ArkUI_StyledString formatted string data. The parameter type is {@link ArkUI_StyledString}. \n
-    */
+     * @brief The text component uses a formatted string object to set text content properties,
+     * and supports property setting, property reset, and property acquisition interfaces.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .object indicates ArkUI_StyledString formatted string data. The parameter type is {@link ArkUI_StyledString}. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .object indicates ArkUI_StyledString formatted string data. The parameter type is {@link ArkUI_StyledString}. \n
+     */
     NODE_TEXT_CONTENT_WITH_STYLED_STRING,
 
     /**
@@ -2448,8 +2446,8 @@ typedef enum {
      * The value <b>true</b> means to enable the input method, and <b>false</b> means the opposite.\n \n
      * \n
      * Format of the return value {@link ArkUI_AttributeItem}:\n
-      * .value[0].i32: The value <b>1</b> means to enable the input method when the component obtains focus,
-      * and <b>0</b> means the opposite. \n
+     * .value[0].i32: The value <b>1</b> means to enable the input method when the component obtains focus,
+     * and <b>0</b> means the opposite. \n
      *
      */
     NODE_TEXT_INPUT_ENABLE_KEYBOARD_ON_FOCUS,
@@ -2539,137 +2537,137 @@ typedef enum {
      */
     NODE_TEXT_INPUT_TEXT_SELECTION,
     /**
-    * @brief Sets the color of the text underline when it is enabled.
-    *
-    * The default underline color configured for the theme is <b>'0x33182431'</b>.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].u32: color of the underline applied to the text being typed in.
-    * The value is in 0xARGB format. \n
-    * .value[1].u32: color of the underline applied to the text in the normal state.
-    * The value is in 0xARGB format. \n
-    * .value[2].u32: color of the underline applied to the text when an error is detected.
-    * The value is in 0xARGB format. \n
-    * .value[3].u32: color of the underline applied to the text when it is disabled.
-    * The value is in 0xARGB format. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .value[0].u32: color of the underline applied to the text being typed in. The value is in 0xARGB format. \n
-    * .value[1].u32: color of the underline applied to the text in the normal state. The value is in 0xARGB format. \n
-    * .value[2].u32: color of the underline applied to the text when an error is detected.
-    * The value is in 0xARGB format. \n
-    * .value[3].u32: color of the underline applied to the text when it is disabled. The value is in 0xARGB format. \n
-    *
-    */
+     * @brief Sets the color of the text underline when it is enabled.
+     *
+     * The default underline color configured for the theme is <b>'0x33182431'</b>.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].u32: color of the underline applied to the text being typed in.
+     * The value is in 0xARGB format. \n
+     * .value[1].u32: color of the underline applied to the text in the normal state.
+     * The value is in 0xARGB format. \n
+     * .value[2].u32: color of the underline applied to the text when an error is detected.
+     * The value is in 0xARGB format. \n
+     * .value[3].u32: color of the underline applied to the text when it is disabled.
+     * The value is in 0xARGB format. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .value[0].u32: color of the underline applied to the text being typed in. The value is in 0xARGB format. \n
+     * .value[1].u32: color of the underline applied to the text in the normal state. The value is in 0xARGB format. \n
+     * .value[2].u32: color of the underline applied to the text when an error is detected.
+     * The value is in 0xARGB format. \n
+     * .value[3].u32: color of the underline applied to the text when it is disabled. The value is in 0xARGB format. \n
+     *
+     */
     NODE_TEXT_INPUT_UNDERLINE_COLOR,
     /**
-    * @brief Sets whether to enable autofill.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].i32: whether to enable autofill. The default value is <b>true</b>. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .value[0].i32: whether to enable autofill. \n
-    *
-    */
+     * @brief Sets whether to enable autofill.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].i32: whether to enable autofill. The default value is <b>true</b>. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .value[0].i32: whether to enable autofill. \n
+     *
+     */
     NODE_TEXT_INPUT_ENABLE_AUTO_FILL,
     /**
-    * @brief Sets the autofill type.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].i32: autofill type. The parameter type is {@link ArkUI_TextInputContentType}. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .value[0].i32: autofill type. The parameter type is {@link ArkUI_TextInputContentType}. \n
-    *
-    */
+     * @brief Sets the autofill type.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].i32: autofill type. The parameter type is {@link ArkUI_TextInputContentType}. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .value[0].i32: autofill type. The parameter type is {@link ArkUI_TextInputContentType}. \n
+     *
+     */
     NODE_TEXT_INPUT_CONTENT_TYPE,
     /**
-    * @brief Defines the rules for generating passwords. When autofill is used, these rules are transparently
-    * transmitted to Password Vault for generating a new password.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .string: rules for generating passwords. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .string: rules for generating passwords. \n
-    *
-    */
+     * @brief Defines the rules for generating passwords. When autofill is used, these rules are transparently
+     * transmitted to Password Vault for generating a new password.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .string: rules for generating passwords. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .string: rules for generating passwords. \n
+     *
+     */
     NODE_TEXT_INPUT_PASSWORD_RULES,
     /**
-    * @brief Sets whether to select all text in the initial state. The inline mode is not supported.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].i32: whether to select all text in the initial state. The default value is b>false</b>. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .value[0].i32: whether to select all text in the initial state. \n
-    *
-    */
+     * @brief Sets whether to select all text in the initial state. The inline mode is not supported.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].i32: whether to select all text in the initial state. The default value is b>false</b>. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .value[0].i32: whether to select all text in the initial state. \n
+     *
+     */
     NODE_TEXT_INPUT_SELECT_ALL,
     /**
-    * @brief Sets the regular expression for input filtering. Only inputs that comply with the regular expression can be
-    * displayed. Other inputs are filtered out. The specified regular expression can match single characters,
-    * but not strings.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .string: regular expression. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .string: regular expression. \n
-    *
-    */
+     * @brief Sets the regular expression for input filtering. Only inputs that comply with the regular expression can
+     * be displayed. Other inputs are filtered out. The specified regular expression can match single characters, but
+     * not strings.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .string: regular expression. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .string: regular expression. \n
+     *
+     */
     NODE_TEXT_INPUT_INPUT_FILTER,
     /**
-    * @brief Sets the text box to the default style or inline input style.
-    *
-    * For the inline input style, only <b>InputType.Normal</b> is supported.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].i32: text input style. The parameter type is {@link ArkUI_TextInputStyle}. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .value[0].i32: text input style. The parameter type is {@link ArkUI_TextInputStyle}. \n
-    *
-    */
+     * @brief Sets the text box to the default style or inline input style.
+     *
+     * For the inline input style, only <b>InputType.Normal</b> is supported.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].i32: text input style. The parameter type is {@link ArkUI_TextInputStyle}. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .value[0].i32: text input style. The parameter type is {@link ArkUI_TextInputStyle}. \n
+     *
+     */
     NODE_TEXT_INPUT_STYLE,
     /**
-    * @brief Sets or obtains the caret position.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * In the case of setting the caret position:
-    * .value[0].i32: character count from the beginning of a string to the caret position. \n
-    * 
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * In the case of obtaining the caret position: If this API is called when the caret position is updated in the
-    * current frame, it will not take effect.
-    * .value[0].i32: index of the caret position. \n
-    * .value[1].f32: X coordinate of the caret relative to the text box. \n
-    * .value[2].f32: Y coordinate of the caret relative to the text box. \n
-    */
+     * @brief Sets or obtains the caret position.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * In the case of setting the caret position:
+     * .value[0].i32: character count from the beginning of a string to the caret position. \n
+     *
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * In the case of obtaining the caret position: If this API is called when the caret position is updated in the
+     * current frame, it will not take effect.
+     * .value[0].i32: index of the caret position. \n
+     * .value[1].f32: X coordinate of the caret relative to the text box. \n
+     * .value[2].f32: Y coordinate of the caret relative to the text box. \n
+     */
     NODE_TEXT_INPUT_CARET_OFFSET,
     /**
-    * @brief Obtains the position of the edited text area relative to the component and its size.
-    * 
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .value[0].f32: horizontal coordinate. \n
-    * .value[1].f32: vertical coordinate. \n
-    * .value[2].f32: content width. \n
-    * .value[3].f32: content height. \n
-    *
-    */
+     * @brief Obtains the position of the edited text area relative to the component and its size.
+     *
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .value[0].f32: horizontal coordinate. \n
+     * .value[1].f32: vertical coordinate. \n
+     * .value[2].f32: content width. \n
+     * .value[3].f32: content height. \n
+     *
+     */
     NODE_TEXT_INPUT_CONTENT_RECT,
     /**
-    * @brief Obtains the number of lines of the edited text.
-    * 
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .value[0].i32: number of lines of the edited text. \n
-    *
-    */
+     * @brief Obtains the number of lines of the edited text.
+     *
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .value[0].i32: number of lines of the edited text. \n
+     *
+     */
     NODE_TEXT_INPUT_CONTENT_LINE_COUNT,
     /**
      * @brief 设置长按、双击输入框或者右键输入框时，是否不弹出文本选择菜单，支持属性设置，属性重置和属性获取接口。
-     * 
+     *
      * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
      * .value[0].i32： 长按、双击输入框或者右键输入框时，是否不弹出文本选择菜单。默认值false。\n
      * \n
@@ -2680,7 +2678,7 @@ typedef enum {
     NODE_TEXT_INPUT_SELECTION_MENU_HIDDEN,
     /**
      * @brief Sets whether the text box loses focus after the Enter key is pressed to submit information.
-     * 
+     *
      * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
      * .value[0].i32: whether the text box loses focus. \n
      * \n
@@ -2715,15 +2713,15 @@ typedef enum {
     NODE_TEXT_INPUT_WORD_BREAK,
 
     /**
-    * @brief 设置输入框获取焦点时是否弹出键盘，支持属性设置，属性重置和属性获取接口。
-    *
-    * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
-    * .value[0].i32： 是否弹出键盘。\n
-    * \n
-    * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
-    * .value[0].i32： 是否弹出键盘。\n
-    *
-    */
+     * @brief 设置输入框获取焦点时是否弹出键盘，支持属性设置，属性重置和属性获取接口。
+     *
+     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
+     * .value[0].i32： 是否弹出键盘。\n
+     * \n
+     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
+     * .value[0].i32： 是否弹出键盘。\n
+     *
+     */
     NODE_TEXT_INPUT_SHOW_KEYBOARD_ON_FOCUS,
 
     /**
@@ -2867,7 +2865,7 @@ typedef enum {
 
     /**
      * @brief 设置长按、双击输入框或者右键输入框时，是否不弹出文本选择菜单，支持属性设置，属性重置和属性获取接口。
-     * 
+     *
      * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
      * .value[0].i32： 长按、双击输入框或者右键输入框时，是否不弹出文本选择菜单。默认值false。\n
      * \n
@@ -2878,7 +2876,7 @@ typedef enum {
     NODE_TEXT_AREA_SELECTION_MENU_HIDDEN,
     /**
      * @brief Sets whether the multi-line text box loses focus after the Enter key is pressed to submit information.
-     * 
+     *
      * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
      * .value[0].i32: whether the text box loses focus. \n
      * \n
@@ -2888,15 +2886,16 @@ typedef enum {
      */
     NODE_TEXT_AREA_BLUR_ON_SUBMIT,
     /**
-    * @brief 通过正则表达式设置输入过滤器。匹配表达式的输入允许显示，不匹配的输入将被过滤。仅支持单个字符匹配，不支持字符串匹配。
-    *
-    * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
-    * .string： 正则表达式。\n
-    * \n
-    * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
-    * .string： 正则表达式。\n
-    *
-    */
+     * @brief
+     * 通过正则表达式设置输入过滤器。匹配表达式的输入允许显示，不匹配的输入将被过滤。仅支持单个字符匹配，不支持字符串匹配。
+     *
+     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
+     * .string： 正则表达式。\n
+     * \n
+     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
+     * .string： 正则表达式。\n
+     *
+     */
     NODE_TEXT_AREA_INPUT_FILTER,
     /**
      * @brief 设置文本选中底板颜色，支持属性设置，属性重置和属性获取接口。
@@ -2932,40 +2931,41 @@ typedef enum {
      */
     NODE_TEXT_AREA_ENABLE_KEYBOARD_ON_FOCUS,
     /**
-    * @brief 设置或获取光标所在位置信息。
-    *
-    * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
-    * 设置输入光标的位置。
-    * .value[0].i32： 从字符串开始到光标所在位置的字符长度。\n
-    * 
-    * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
-    * 返回当前光标所在位置信息。在当前帧更新光标位置同时调用该接口，该接口不生效
-    * value[0].i32：光标所在位置的索引值。\n
-    * value[1].f32：光标相对输入框的x坐标位值。\n
-    * value[2].f32：光标相对输入框的y坐标位值。\n
-    */
+     * @brief 设置或获取光标所在位置信息。
+     *
+     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
+     * 设置输入光标的位置。
+     * .value[0].i32： 从字符串开始到光标所在位置的字符长度。\n
+     *
+     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
+     * 返回当前光标所在位置信息。在当前帧更新光标位置同时调用该接口，该接口不生效
+     * value[0].i32：光标所在位置的索引值。\n
+     * value[1].f32：光标相对输入框的x坐标位值。\n
+     * value[2].f32：光标相对输入框的y坐标位值。\n
+     */
     NODE_TEXT_AREA_CARET_OFFSET,
     /**
-    * @brief 获取已编辑文本内容区域相对组件的位置和大小。
-    * 
-    * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
-    * value[0].f32：水平方向横坐标。\n
-    * value[1].f32：竖直方向纵坐标。\n
-    * value[2].f32：内容宽度大小。\n
-    * value[3].f32：内容高度大小。\n
-    *
-    */
+     * @brief 获取已编辑文本内容区域相对组件的位置和大小。
+     *
+     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
+     * value[0].f32：水平方向横坐标。\n
+     * value[1].f32：竖直方向纵坐标。\n
+     * value[2].f32：内容宽度大小。\n
+     * value[3].f32：内容高度大小。\n
+     *
+     */
     NODE_TEXT_AREA_CONTENT_RECT,
     /**
-    * @brief 获取已编辑文本内容的行数。
-    * 
-    * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
-    * value[0].i32：已编辑文本内容行数。\n
-    *
-    */
+     * @brief 获取已编辑文本内容的行数。
+     *
+     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
+     * value[0].i32：已编辑文本内容行数。\n
+     *
+     */
     NODE_TEXT_AREA_CONTENT_LINE_COUNT,
     /**
-     * @brief 组件在获焦状态下，调用该接口设置文本选择区域并高亮显示，且只有在selectionStart小于selectionEnd时，文字才会被选取、高亮显示。
+     * @brief
+     * 组件在获焦状态下，调用该接口设置文本选择区域并高亮显示，且只有在selectionStart小于selectionEnd时，文字才会被选取、高亮显示。
      *
      * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
      * .value[0].i32：选中文本的起始位置；\n
@@ -2978,38 +2978,38 @@ typedef enum {
      */
     NODE_TEXT_AREA_TEXT_SELECTION,
     /**
-    * @brief 设置是否启用自动填充。
-    *
-    * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
-    * .value[0].i32： 是否启用自动填充，默认值true。\n
-    * \n
-    * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
-    * .value[0].i32： 是否启用自动填充。\n
-    *
-    */
+     * @brief 设置是否启用自动填充。
+     *
+     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
+     * .value[0].i32： 是否启用自动填充，默认值true。\n
+     * \n
+     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
+     * .value[0].i32： 是否启用自动填充。\n
+     *
+     */
     NODE_TEXT_AREA_ENABLE_AUTO_FILL,
     /**
-    * @brief 自动填充类型。
-    *
-    * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
-    * .value[0].i32： 参数类型{@link ArkUI_TextInputContentType}。\n
-    * \n
-    * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
-    * .value[0].i32： 参数类型{@link ArkUI_TextInputContentType}。\n
-    *
-    */
+     * @brief 自动填充类型。
+     *
+     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
+     * .value[0].i32： 参数类型{@link ArkUI_TextInputContentType}。\n
+     * \n
+     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
+     * .value[0].i32： 参数类型{@link ArkUI_TextInputContentType}。\n
+     *
+     */
     NODE_TEXT_AREA_CONTENT_TYPE,
 
     /**
-    * @brief 设置输入框获取焦点时是否弹出键盘，支持属性设置，属性重置和属性获取接口。
-    *
-    * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
-    * .value[0].i32： 是否弹出键盘。\n
-    * \n
-    * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
-    * .value[0].i32： 是否弹出键盘。\n
-    *
-    */
+     * @brief 设置输入框获取焦点时是否弹出键盘，支持属性设置，属性重置和属性获取接口。
+     *
+     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：\n
+     * .value[0].i32： 是否弹出键盘。\n
+     * \n
+     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：\n
+     * .value[0].i32： 是否弹出键盘。\n
+     *
+     */
     NODE_TEXT_AREA_SHOW_KEYBOARD_ON_FOCUS,
 
     /**
@@ -3109,7 +3109,7 @@ typedef enum {
      * \n
      * Format of the return value {@link ArkUI_AttributeItem}:\n
      * .value[0].i32: The value <b>1</b> means that the check box is selected, and <b>0</b> means the opposite. \n
-     * 
+     *
      */
     NODE_CHECKBOX_SELECT = MAX_NODE_SCOPE_NUM * ARKUI_NODE_CHECKBOX,
 
@@ -3135,7 +3135,7 @@ typedef enum {
      * \n
      * Format of the return value {@link ArkUI_AttributeItem}:\n
      * .value[0].u32: border color, in 0xARGB format, for example, <b>0xFF1122FF</b>.
-     * 
+     *
      */
     NODE_CHECKBOX_UNSELECT_COLOR,
 
@@ -3684,10 +3684,9 @@ typedef enum {
      * as required through APIs.
      *
      * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].u32: color of the selected part of the slider track, in 0xARGB format, for example, <b>0xFF1122FF</b>. \n
-     * \n
-     * Format of the return value {@link ArkUI_AttributeItem}:\n
      * .value[0].u32: color of the selected part of the slider track, in 0xARGB format, for example, <b>0xFF1122FF</b>.
+     * \n \n Format of the return value {@link ArkUI_AttributeItem}:\n .value[0].u32: color of the selected part of the
+     * slider track, in 0xARGB format, for example, <b>0xFF1122FF</b>.
      *
      */
     NODE_SLIDER_SELECTED_COLOR,
@@ -3745,7 +3744,7 @@ typedef enum {
      * .string?: depending on the shape. Optional. \n
      * ARKUI_SLIDER_BLOCK_STYLE_IMAGE: image resource of the slider. Example: /pages/common/icon.png. \n
      * ARKUI_SLIDER_BLOCK_STYLE_SHAPE: custom shape of the slider. \n
-      * There are five types:\n
+     * There are five types:\n
      * 1. Rectangle:\n
      * .value[1].i32: type of shape. The parameter type is {@link ArkUI_ShapeType}.
      * The value is <b>ARKUI_SHAPE_TYPE_RECTANGLE</b> for the rectangle shape.\n
@@ -4062,15 +4061,14 @@ typedef enum {
      * edge to which the <b><Scroll></b> component can scroll.  \n
      * \n
      * Format of the return value {@link ArkUI_AttributeItem}:\n
-     * .value[0].i32: alignment mode for the scroll snap position. The parameter type is {@link ArkUI_ScrollSnapAlign}.\n
-     * .value[1].i32: whether to enable the snap to start feature. When scroll snapping is defined for the
-     * <b><Scroll></b> component, setting this attribute to <b>false</b> enables the component to scroll between the
-     * start edge and the first snap point.\n
-     * .value[2].i32: Whether to enable the snap to end feature. When scroll snapping is defined for the
-     * <b><Scroll></b> component, setting this attribute to <b>false</b> enables the component to scroll between the
-     * end edge and the last snap point.\n
-     * .value[3...].f32: snap points for the <b><Scroll></b> component. Each snap point defines the offset from an edge
-     * to which the <b><Scroll></b> component can scroll. \n
+     * .value[0].i32: alignment mode for the scroll snap position. The parameter type is {@link
+     * ArkUI_ScrollSnapAlign}.\n .value[1].i32: whether to enable the snap to start feature. When scroll snapping is
+     * defined for the <b><Scroll></b> component, setting this attribute to <b>false</b> enables the component to scroll
+     * between the start edge and the first snap point.\n .value[2].i32: Whether to enable the snap to end feature. When
+     * scroll snapping is defined for the <b><Scroll></b> component, setting this attribute to <b>false</b> enables the
+     * component to scroll between the end edge and the last snap point.\n .value[3...].f32: snap points for the
+     * <b><Scroll></b> component. Each snap point defines the offset from an edge to which the <b><Scroll></b> component
+     * can scroll. \n
      *
      */
     NODE_SCROLL_SNAP,
@@ -4144,7 +4142,7 @@ typedef enum {
 
     /**
      * @brief Scroll to the next or previous page.
-     * 
+     *
      * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
      * .value[0].i32 Indicates whether to scroll to next page. Value 1 indicates scroll to next page and value 0
      * indicates scroll to previous page. \n
@@ -4155,7 +4153,7 @@ typedef enum {
 
     /**
      * @brief Scroll a specified distance.
-     * 
+     *
      * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
      * .value[0].f32：Horizontal scrolling distance in vp; \n
      * .value[1].f32: Vertical scrolling distance in vp; \n
@@ -4206,31 +4204,31 @@ typedef enum {
     NODE_LIST_SPACE,
 
     /**
-    * @brief Defines the list adapter. The attribute can be set, reset, and obtained as required through APIs.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .object: {@link ArkUI_NodeAdapter} object as the adapter. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .object: {@link ArkUI_NodeAdapter} object. \n
-    */
+     * @brief Defines the list adapter. The attribute can be set, reset, and obtained as required through APIs.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .object: {@link ArkUI_NodeAdapter} object as the adapter. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .object: {@link ArkUI_NodeAdapter} object. \n
+     */
     NODE_LIST_NODE_ADAPTER,
 
     /**
-    * @brief Sets the number of cached items in the list adapter.
-    * This attribute can be set, reset, and obtained as required through APIs.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].i32: number of cached items in the list adapter. \n
+     * @brief Sets the number of cached items in the list adapter.
+     * This attribute can be set, reset, and obtained as required through APIs.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].i32: number of cached items in the list adapter. \n
      * \n
      * Format of the return value {@link ArkUI_AttributeItem}:\n
      * .value[0].f32: number of cached items in the list adapter. \n
-    */
+     */
     NODE_LIST_CACHED_COUNT,
 
     /**
      * @brief Scroll to the specified index.
-     * 
+     *
      * When activating the smooth animation, all items passed through will be loaded and layout calculated, which can
      * lead to performance issues when loading a large number of items.\n
      * \n
@@ -4482,26 +4480,26 @@ typedef enum {
     NODE_SWIPER_EDGE_EFFECT_MODE,
 
     /**
-    * @brief Defines the swiper adapter. The attribute can be set, reset, and obtained as required through APIs.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .object: {@link ArkUI_NodeAdapter} object as the adapter. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .object: {@link ArkUI_NodeAdapter} object. \n
-    */
+     * @brief Defines the swiper adapter. The attribute can be set, reset, and obtained as required through APIs.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .object: {@link ArkUI_NodeAdapter} object as the adapter. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .object: {@link ArkUI_NodeAdapter} object. \n
+     */
     NODE_SWIPER_NODE_ADAPTER,
 
     /**
-    * @brief Sets the number of cached items in the swiper adapter.
-    * This attribute can be set, reset, and obtained as required through APIs.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].i32: number of cached items in the swiper adapter. \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .value[0].f32: number of cached items in the swiper adapter. \n
-    */
+     * @brief Sets the number of cached items in the swiper adapter.
+     * This attribute can be set, reset, and obtained as required through APIs.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].i32: number of cached items in the swiper adapter. \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .value[0].f32: number of cached items in the swiper adapter. \n
+     */
     NODE_SWIPER_CACHED_COUNT,
 
     /**
@@ -4549,39 +4547,37 @@ typedef enum {
     NODE_SWIPER_INDICATOR,
 
     /**
-    * @brief Set the nested scrolling mode for the Swiper component and parent component.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].i32：Nested scrolling patterns for Swiper components and parent components. The parameter type is
-    * {@link ArkUI_SwiperNestedScrollMode} \n
-    * The default value is <b>ARKUI_SWIPER_NESTED_SRCOLL_SELF_ONLY<b> \n
-    * \n
-    * Format of the return value {@link ArkUI_AttributeItem}:\n
-    * .value[0].i32：Nested scrolling patterns for Swiper components and parent components. The parameter type is
-    * {@link ArkUI_SwiperNestedScrollMode} \n
-    */
+     * @brief Set the nested scrolling mode for the Swiper component and parent component.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].i32：Nested scrolling patterns for Swiper components and parent components. The parameter type is
+     * {@link ArkUI_SwiperNestedScrollMode} \n
+     * The default value is <b>ARKUI_SWIPER_NESTED_SRCOLL_SELF_ONLY<b> \n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .value[0].i32：Nested scrolling patterns for Swiper components and parent components. The parameter type is
+     * {@link ArkUI_SwiperNestedScrollMode} \n
+     */
     NODE_SWIPER_NESTED_SCROLL,
 
     /**
-    * @brief Set the switcher component to flip to the specified page.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].i32：Specify the index value of the page in Swiper.\n
-    * .value[1]?.i32：Set whether there is an animation effect when flipping to the specified page. 1 indicates active
-    * effect, 0 indicates no active effect, default value is 0。\n
-    */
+     * @brief Set the switcher component to flip to the specified page.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].i32：Specify the index value of the page in Swiper.\n
+     * .value[1]?.i32：Set whether there is an animation effect when flipping to the specified page. 1 indicates active
+     * effect, 0 indicates no active effect, default value is 0。\n
+     */
     NODE_SWIPER_SWIPE_TO_INDEX,
 
     /**
-    * @brief Set to disable component navigation point interactions.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].i32: Set to disable component navigation point interaction, set to true to indicate the navigation point
-    * is interactive, default value is true.\n
-    * \n
-    * The return value of the attribute acquisition method {@link ArkUI_AttributeItem} format: \n
-    * .value[0].i32: Set to disable component navigation point interactions. \n
-    */
+     * @brief Set to disable component navigation point interactions.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].i32: Set to disable component navigation point interaction, set to true to indicate the navigation
+     * point is interactive, default value is true.\n \n The return value of the attribute acquisition method {@link
+     * ArkUI_AttributeItem} format: \n .value[0].i32: Set to disable component navigation point interactions. \n
+     */
     NODE_SWIPER_INDICATOR_INTERACTIVE,
 
     /**
@@ -4773,10 +4769,10 @@ typedef enum {
      * This attribute can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-      *.value[0].f32: pull-down offset, in vp. The default value is <b>64vp</b>.
+     *.value[0].f32: pull-down offset, in vp. The default value is <b>64vp</b>.
      * \n
      * Format of the return value {@link ArkUI_AttributeItem}:\n
-      *.value[0].f32: pull-down offset, in vp. The default value is <b>64vp</b>.
+     *.value[0].f32: pull-down offset, in vp. The default value is <b>64vp</b>.
      *
      */
     NODE_REFRESH_OFFSET = 1009003,
@@ -4885,23 +4881,23 @@ typedef enum {
     NODE_WATER_FLOW_SECTION_OPTION,
 
     /**
-    * @brief Defines the water flow adapter. The attribute can be set, reset, and obtained as required through APIs.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .object: {@link ArkUI_NodeAdapter} object as the adapter. \n
+     * @brief Defines the water flow adapter. The attribute can be set, reset, and obtained as required through APIs.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .object: {@link ArkUI_NodeAdapter} object as the adapter. \n
      * \n
      * Format of the return value {@link ArkUI_AttributeItem}:\n
      * .object: {@link ArkUI_NodeAdapter} object. \n
-    */
+     */
     NODE_WATER_FLOW_NODE_ADAPTER,
 
     /**
-    * @brief Sets the number of cached items in the water flow adapter.
-    * This attribute can be set, reset, and obtained as required through APIs.
-    *
-    * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-    * .value[0].i32: number of cached items in the water flow adapter. \n
-    */
+     * @brief Sets the number of cached items in the water flow adapter.
+     * This attribute can be set, reset, and obtained as required through APIs.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .value[0].i32: number of cached items in the water flow adapter. \n
+     */
     NODE_WATER_FLOW_CACHED_COUNT,
     /**
      * @brief 设置瀑布流组件末尾的自定义显示组件。
@@ -4913,7 +4909,7 @@ typedef enum {
     NODE_WATER_FLOW_FOOTER,
     /**
      * @brief Scroll to the specified index.
-     * 
+     *
      * When activating the smooth animation, all items passed through will be loaded and layout calculated, which can
      * lead to performance issues when loading a large number of items.\n
      * \n
@@ -5063,7 +5059,7 @@ typedef enum {
      * .size：图片帧的数量； \n
      * .object：图片帧数组，参数类型为{@ArkUI_ImageFrameInfo}数组； \n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_IMAGES = ARKUI_NODE_IMAGE_ANIMATOR * MAX_NODE_SCOPE_NUM,
     /**
      * @brief 控制帧动画组件的播放状态。支持属性设置，属性重置和属性获取接口。
@@ -5074,7 +5070,7 @@ typedef enum {
      * 属性获取方法返回值{@link ArkUI_AttributeItem}格式： \n
      * .value[0].i32：控制动画的播放状态，参数类型为{@link ArkUI_AnimationStatus}。 \n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_STATE = 19001,
     /**
      * @brief 设置帧动画的播放时长，当数组中任意一帧图片单独设置了duration属性后，该属性设置无效。
@@ -5086,7 +5082,7 @@ typedef enum {
      * 属性获取方法返回值{@link ArkUI_AttributeItem}格式： \n
      * .value[0].i32：播放时长，单位为毫秒，默认值1000。 \n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_DURATION = 19002,
     /**
      * @brief 设置帧动画的播放方向。支持属性设置，属性重置和属性获取接口。
@@ -5097,7 +5093,7 @@ typedef enum {
      * 属性获取方法返回值{@link ArkUI_AttributeItem}格式： \n
      * .value[0].i32：播放方向，0表示从第一张图片播放到最后一张，1表示从最后一张图片播放到第一张。 \n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_REVERSE = 19003,
     /**
      * @brief 设置图片大小是否固定为组件大小。支持属性设置，属性重置和属性获取接口。
@@ -5106,20 +5102,22 @@ typedef enum {
      * .value[0].i32：设置图片大小是否固定为组件大小，1表示图片大小与组件大小一致。0表示每一张图片的width、height、top和left都要单独设置，默认值为1。\n
      *
      * 属性获取方法返回值{@link ArkUI_AttributeItem}格式： \n
-     * .value[0].i32：设置图片大小是否固定为组件大小，1表示图片大小与组件大小一致。0表示每一张图片的width、height、top和left都要单独设置。 \n
+     * .value[0].i32：设置图片大小是否固定为组件大小，1表示图片大小与组件大小一致。0表示每一张图片的width、height、top和left都要单独设置。
+     * \n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_FIXED_SIZE = 19004,
     /**
      * @brief 设置帧动画在当前播放方向下，动画开始前和结束后的状态。支持属性设置，属性重置和属性获取接口。
      *
      * 属性设置方法参数{@link ArkUI_AttributeItem}格式： \n
-     * .value[0].i32：当前播放方向下，动画开始前和结束后的状态，参数类型为{ArkUI_AnimationFillMode}，默认值为FORWARDS。 \n
+     * .value[0].i32：当前播放方向下，动画开始前和结束后的状态，参数类型为{ArkUI_AnimationFillMode}，默认值为FORWARDS。
+     * \n
      *
      * 属性获取方法返回值{@link ArkUI_AttributeItem}格式： \n
      * .value[0].i32：当前播放方向下，动画开始前和结束后的状态，参数类型为{ArkUI_AnimationFillMode}。 \n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_FILL_MODE = 19005,
     /**
      * @brief 设置帧动画的播放次数。支持属性设置，属性重置和属性获取接口。
@@ -5130,7 +5128,7 @@ typedef enum {
      * 属性获取方法返回值{@link ArkUI_AttributeItem}格式： \n
      * .value[0].i32：播放次数。 \n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_ITERATION = 19006,
 } ArkUI_NodeAttributeType;
 
@@ -5704,7 +5702,7 @@ typedef enum {
      *
      */
     NODE_TEXT_AREA_ON_CONTENT_SIZE_CHANGE,
-/**
+    /**
      * @brief 定义在将要输入时，触发回调的枚举值。
      *
      * 事件回调发生时，事件参数{@link ArkUI_NodeEvent}。\n
@@ -6011,7 +6009,7 @@ typedef enum {
      * when the scrolling container component reaches the start position.
      * Condition for triggering the event: \n
      * Triggered when the component reaches the start position. \n
-     * When the event callback occurs, the union type in the {@Link ArkUI_NodeEvent} object is 
+     * When the event callback occurs, the union type in the {@Link ArkUI_NodeEvent} object is
      * {@Link ArkUI_NodeComponentEvent}. \n
      * {@Link ArkUI_NodeComponentEvent} contains no parameters. \n
      */
@@ -6064,7 +6062,8 @@ typedef enum {
      * settings, such as keyboard and mouse operations. \n
      * 2. Scrolling can be initiated by calling the controller API. \n
      * 3. The out-of-bounds bounce effect is supported. \n
-     * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is {@link ArkUI_NodeComponentEvent}. \n
+     * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is {@link
+     * ArkUI_NodeComponentEvent}. \n
      * {@link ArkUI_NodeComponentEvent} contains two parameters: \n
      * <b>ArkUI_NodeComponentEvent.data[0].f32</b>: scroll offset of each frame. The offset is positive when the list
      * is scrolled up and negative when the list is scrolled down. \n
@@ -6154,7 +6153,7 @@ typedef enum {
      * 事件回调发生时，事件参数{@link ArkUI_NodeEvent}对象中的联合体类型为{@link ArkUI_NodeComponentEvent}。\n
      * {@link ArkUI_NodeComponentEvent}中不包含参数。\n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_EVENT_ON_START = MAX_NODE_SCOPE_NUM * ARKUI_NODE_IMAGE_ANIMATOR,
     /**
      * @brief 定义帧动画播放暂停时的状态回调。
@@ -6164,7 +6163,7 @@ typedef enum {
      * 事件回调发生时，事件参数{@link ArkUI_NodeEvent}对象中的联合体类型为{@link ArkUI_NodeComponentEvent}。\n
      * {@link ArkUI_NodeComponentEvent}中不包含参数。\n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_EVENT_ON_PAUSE = 19001,
     /**
      * @brief 定义帧动画c重复播放时的状态回调。
@@ -6174,7 +6173,7 @@ typedef enum {
      * 事件回调发生时，事件参数{@link ArkUI_NodeEvent}对象中的联合体类型为{@link ArkUI_NodeComponentEvent}。\n
      * {@link ArkUI_NodeComponentEvent}中不包含参数。\n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_EVENT_ON_REPEAT = 19002,
     /**
      * @brief 定义帧动画返回最初状态时的状态回调。
@@ -6184,7 +6183,7 @@ typedef enum {
      * 事件回调发生时，事件参数{@link ArkUI_NodeEvent}对象中的联合体类型为{@link ArkUI_NodeComponentEvent}。\n
      * {@link ArkUI_NodeComponentEvent}中不包含参数。\n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_EVENT_ON_CANCEL = 19003,
     /**
      * @brief 定义帧动画播放完成时或者停止播放时的状态回调。
@@ -6194,7 +6193,7 @@ typedef enum {
      * 事件回调发生时，事件参数{@link ArkUI_NodeEvent}对象中的联合体类型为{@link ArkUI_NodeComponentEvent}。\n
      * {@link ArkUI_NodeComponentEvent}中不包含参数。\n
      *
-    */
+     */
     NODE_IMAGE_ANIMATOR_EVENT_ON_FINISH = 19004,
 } ArkUI_NodeEventType;
 
@@ -6255,7 +6254,7 @@ ArkUI_NodeComponentEvent* OH_ArkUI_NodeEvent_GetNodeComponentEvent(ArkUI_NodeEve
 
 /**
  * @brief Obtains the string data in a component event.
- * 
+ *
  * @param event Indicates the pointer to the component event.
  * @return Returns the pointer to the string data.
  * @since 12
@@ -6288,7 +6287,7 @@ void* OH_ArkUI_NodeEvent_GetUserData(ArkUI_NodeEvent* event);
  */
 int32_t OH_ArkUI_NodeEvent_GetNumberValue(ArkUI_NodeEvent* event, int32_t index, ArkUI_NumberValue* value);
 
-    /**
+/**
  * @brief 获取组件回调事件的字符串类型参数，字符串数据仅在事件回调过程中有效，需要在事件回调外使用建议进行额外拷贝处理。
  *
  * @param event 组件事件指针。
@@ -6304,23 +6303,23 @@ int32_t OH_ArkUI_NodeEvent_GetNumberValue(ArkUI_NodeEvent* event, int32_t index,
 int32_t OH_ArkUI_NodeEvent_GetStringValue(ArkUI_NodeEvent* event, int32_t index, char** string, int32_t* stringSize);
 
 /**
-    * @brief 设置组件回调事件的返回值。
-    *
-    * @param event 组件事件指针。
-    * @param value 事件数字类型数组。
-    * @param size 数组长度。
-    * @return 错误码。
-    *         {@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
-    *         {@link ARKUI_ERROR_CODE_NODE_EVENT_NO_RETURN} 组件事件不支持返回值。
-    * @since 12
-    */
+ * @brief 设置组件回调事件的返回值。
+ *
+ * @param event 组件事件指针。
+ * @param value 事件数字类型数组。
+ * @param size 数组长度。
+ * @return 错误码。
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
+ *         {@link ARKUI_ERROR_CODE_NODE_EVENT_NO_RETURN} 组件事件不支持返回值。
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeEvent_SetReturnNumberValue(ArkUI_NodeEvent* event, ArkUI_NumberValue* value, int32_t size);
 
 /**
-    * @brief Defines the dirty area flag passed in the <b>::markDirty</b> API.
-    *
-    * @since 12
-    */
+ * @brief Defines the dirty area flag passed in the <b>::markDirty</b> API.
+ *
+ * @since 12
+ */
 typedef enum {
     /**
      * @brief Remeasure.
@@ -6393,210 +6392,210 @@ typedef enum {
 } ArkUI_NodeAdapterEventType;
 
 /**
-* @brief Creates a component adapter.
-*
-* @since 12
-*/
+ * @brief Creates a component adapter.
+ *
+ * @since 12
+ */
 ArkUI_NodeAdapterHandle OH_ArkUI_NodeAdapter_Create(void);
 
 /**
-* @brief Destroys a component adapter.
-*
-* @param handle Indicates the target component adapter.
-* @since 12
-*/
+ * @brief Destroys a component adapter.
+ *
+ * @param handle Indicates the target component adapter.
+ * @since 12
+ */
 void OH_ArkUI_NodeAdapter_Dispose(ArkUI_NodeAdapterHandle handle);
 
 /**
-* @brief Sets the total number of elements in the specified adapter.
-*
-* @param handle Indicates the target component adapter.
-* @param size Indicates the number of elements.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Sets the total number of elements in the specified adapter.
+ *
+ * @param handle Indicates the target component adapter.
+ * @param size Indicates the number of elements.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeAdapter_SetTotalNodeCount(ArkUI_NodeAdapterHandle handle, uint32_t size);
 
 /**
-* @brief Obtains the total number of elements in the specified adapter.
-*
-* @param handle Indicates the target component adapter.
-* @return Returns the total number of elements in the adapter.
-* @since 12
-*/
+ * @brief Obtains the total number of elements in the specified adapter.
+ *
+ * @param handle Indicates the target component adapter.
+ * @return Returns the total number of elements in the adapter.
+ * @since 12
+ */
 uint32_t OH_ArkUI_NodeAdapter_GetTotalNodeCount(ArkUI_NodeAdapterHandle handle);
 
 /**
-* @brief Registers an event callback for the adapter.
-*
-* @param handle Indicates the target component adapter.
-* @param userData Indicates custom data.
-* @param receiver Indicates the event receiver callback.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Registers an event callback for the adapter.
+ *
+ * @param handle Indicates the target component adapter.
+ * @param userData Indicates custom data.
+ * @param receiver Indicates the event receiver callback.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeAdapter_RegisterEventReceiver(
     ArkUI_NodeAdapterHandle handle, void* userData, void (*receiver)(ArkUI_NodeAdapterEvent* event));
 
 /**
-* @brief Deregisters an event callback for the adapter.
-*
-* @param handle Indicates the target component adapter.
-* @since 12
-*/
+ * @brief Deregisters an event callback for the adapter.
+ *
+ * @param handle Indicates the target component adapter.
+ * @since 12
+ */
 void OH_ArkUI_NodeAdapter_UnregisterEventReceiver(ArkUI_NodeAdapterHandle handle);
 
 /**
-* @brief Instructs the specified adapter to reload all elements.
-*
-* @param handle Indicates the target component adapter.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Instructs the specified adapter to reload all elements.
+ *
+ * @param handle Indicates the target component adapter.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeAdapter_ReloadAllItems(ArkUI_NodeAdapterHandle handle);
 
 /**
-* @brief Instructs the specified adapter to reload certain elements.
-*
-* @param handle Indicates the target component adapter.
-* @param startPosition Indicates the start position of the elements to reload.
-* @param itemCount Indicates the number of the elements to reload.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Instructs the specified adapter to reload certain elements.
+ *
+ * @param handle Indicates the target component adapter.
+ * @param startPosition Indicates the start position of the elements to reload.
+ * @param itemCount Indicates the number of the elements to reload.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeAdapter_ReloadItem(ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount);
 
 /**
-* @brief Instructs the specified adapter to remove certain elements.
-*
-* @param handle Indicates the target component adapter.
-* @param startPosition Indicates the start position of the elements to remove.
-* @param itemCount Indicates the number of the elements to remove.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Instructs the specified adapter to remove certain elements.
+ *
+ * @param handle Indicates the target component adapter.
+ * @param startPosition Indicates the start position of the elements to remove.
+ * @param itemCount Indicates the number of the elements to remove.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeAdapter_RemoveItem(ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount);
 
 /**
-* @brief Instructs the specified adapter to insert certain elements.
-*
-* @param handle Indicates the target component adapter.
-* @param startPosition Indicates the start position of the elements to insert.
-* @param itemCount Indicates the number of the elements to insert.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Instructs the specified adapter to insert certain elements.
+ *
+ * @param handle Indicates the target component adapter.
+ * @param startPosition Indicates the start position of the elements to insert.
+ * @param itemCount Indicates the number of the elements to insert.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeAdapter_InsertItem(ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount);
 
 /**
-* @brief Instructs the specified adapter to move certain elements.
-*
-* @param handle Indicates the target component adapter.
-* @param from Indicates the start position of the elements to move.
-* @param to Indicates the end position of the elements to move.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Instructs the specified adapter to move certain elements.
+ *
+ * @param handle Indicates the target component adapter.
+ * @param from Indicates the start position of the elements to move.
+ * @param to Indicates the end position of the elements to move.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeAdapter_MoveItem(ArkUI_NodeAdapterHandle handle, uint32_t from, uint32_t to);
 
 /**
-* @brief Obtains all elements stored in the specified adapter.
-*
-* This API returns the pointer to the array of the elements. You need to manually release the memory data
-* to which the pointer points.
-*
-* @param handle Indicates the target component adapter.
-* @param items Indicates the pointer to the array of the elements in the adapter.
-* @param size Indicates the number of elements.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Obtains all elements stored in the specified adapter.
+ *
+ * This API returns the pointer to the array of the elements. You need to manually release the memory data
+ * to which the pointer points.
+ *
+ * @param handle Indicates the target component adapter.
+ * @param items Indicates the pointer to the array of the elements in the adapter.
+ * @param size Indicates the number of elements.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeAdapter_GetAllItems(ArkUI_NodeAdapterHandle handle, ArkUI_NodeHandle** items, uint32_t* size);
 
 /**
-* @brief Obtains the custom data passed in during registration of the specified event.
-*
-* @param event Indicates the target adapter event.
-* @since 12
-*/
+ * @brief Obtains the custom data passed in during registration of the specified event.
+ *
+ * @param event Indicates the target adapter event.
+ * @since 12
+ */
 void* OH_ArkUI_NodeAdapterEvent_GetUserData(ArkUI_NodeAdapterEvent* event);
 
 /**
-* @brief Obtains the event type.
-*
-* @param event Indicates the target adapter event.
-* @return Returns the event type.
-* @since 12
-*/
+ * @brief Obtains the event type.
+ *
+ * @param event Indicates the target adapter event.
+ * @return Returns the event type.
+ * @since 12
+ */
 ArkUI_NodeAdapterEventType OH_ArkUI_NodeAdapterEvent_GetType(ArkUI_NodeAdapterEvent* event);
 
 /**
-* @brief Obtains the element to be removed for the event to be destroyed.
-*
-* @param event Indicates the target adapter event.
-* @return Returns the element to be removed.
-* @since 12
-*/
+ * @brief Obtains the element to be removed for the event to be destroyed.
+ *
+ * @param event Indicates the target adapter event.
+ * @return Returns the element to be removed.
+ * @since 12
+ */
 ArkUI_NodeHandle OH_ArkUI_NodeAdapterEvent_GetRemovedNode(ArkUI_NodeAdapterEvent* event);
 
 /**
-* @brief Obtains the index of the element to be operated for the specified adapter event.
-*
-* @param event Indicates the target adapter event.
-* @return Returns the index of the element.
-* @since 12
-*/
+ * @brief Obtains the index of the element to be operated for the specified adapter event.
+ *
+ * @param event Indicates the target adapter event.
+ * @return Returns the index of the element.
+ * @since 12
+ */
 uint32_t OH_ArkUI_NodeAdapterEvent_GetItemIndex(ArkUI_NodeAdapterEvent* event);
 
 /**
-* @brief Obtains the scrollable container node that uses the specified adapter.
-*
-* @param event Indicates the target adapter event.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Obtains the scrollable container node that uses the specified adapter.
+ *
+ * @param event Indicates the target adapter event.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 ArkUI_NodeHandle OH_ArkUI_NodeAdapterEvent_GetHostNode(ArkUI_NodeAdapterEvent* event);
 
 /**
-* @brief Sets the component to be added to the specified adapter.
-*
-* @param event Indicates the target adapter event.
-* @param node Indicates the component to be added.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Sets the component to be added to the specified adapter.
+ *
+ * @param event Indicates the target adapter event.
+ * @param node Indicates the component to be added.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeAdapterEvent_SetItem(ArkUI_NodeAdapterEvent* event, ArkUI_NodeHandle node);
 
 /**
-* @brief Sets the component ID to be generated.
-*
-* @param event Indicates the target adapter event.
-* @param id Indicates the component ID to set.
-* @return Returns the error code.
-*         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
-*         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-* @since 12
-*/
+ * @brief Sets the component ID to be generated.
+ *
+ * @param event Indicates the target adapter event.
+ * @param id Indicates the component ID to set.
+ * @return Returns the error code.
+ *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeAdapterEvent_SetNodeId(ArkUI_NodeAdapterEvent* event, int32_t id);
 
 /**
@@ -7081,107 +7080,105 @@ typedef struct {
 } ArkUI_NativeNodeAPI_1;
 
 /**
-* @brief Obtains the size constraint for measurement through a custom component event.
-*
-* @param event Indicates the pointer to the custom component event.
-* @return Returns the pointer to the size constraint.
-* @since 12
-*/
+ * @brief Obtains the size constraint for measurement through a custom component event.
+ *
+ * @param event Indicates the pointer to the custom component event.
+ * @return Returns the pointer to the size constraint.
+ * @since 12
+ */
 ArkUI_LayoutConstraint* OH_ArkUI_NodeCustomEvent_GetLayoutConstraintInMeasure(ArkUI_NodeCustomEvent* event);
 
 /**
-* @brief Obtains the expected position of a component relative to its parent component in the layout phase through a
-* custom component event.
-*
-* @param event Indicates the pointer to the custom component event.
-* @return Returns the expected position relative to the parent component.
-* @since 12
-*/
+ * @brief Obtains the expected position of a component relative to its parent component in the layout phase through a
+ * custom component event.
+ *
+ * @param event Indicates the pointer to the custom component event.
+ * @return Returns the expected position relative to the parent component.
+ * @since 12
+ */
 ArkUI_IntOffset OH_ArkUI_NodeCustomEvent_GetPositionInLayout(ArkUI_NodeCustomEvent* event);
 
 /**
-* @brief Obtains the drawing context through a custom component event.
-*
-* @param event Indicates the pointer to the custom component event.
-* @return Returns the drawing context.
-* @since 12
-*/
+ * @brief Obtains the drawing context through a custom component event.
+ *
+ * @param event Indicates the pointer to the custom component event.
+ * @return Returns the drawing context.
+ * @since 12
+ */
 ArkUI_DrawContext* OH_ArkUI_NodeCustomEvent_GetDrawContextInDraw(ArkUI_NodeCustomEvent* event);
 
 /**
-* @brief Obtains the ID of a custom component event.
-*
-* @param event Indicates the pointer to the custom component event.
-* @return Returns the ID of the custom component event.
-* @since 12
-*/
+ * @brief Obtains the ID of a custom component event.
+ *
+ * @param event Indicates the pointer to the custom component event.
+ * @return Returns the ID of the custom component event.
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeCustomEvent_GetEventTargetId(ArkUI_NodeCustomEvent* event);
 
 /**
-* @brief Obtains custom event parameters through a custom component event.
-*
-* @param event Indicates the pointer to the custom component event.
-* @return Returns the custom event parameters.
-* @since 12
-*/
+ * @brief Obtains custom event parameters through a custom component event.
+ *
+ * @param event Indicates the pointer to the custom component event.
+ * @return Returns the custom event parameters.
+ * @since 12
+ */
 void* OH_ArkUI_NodeCustomEvent_GetUserData(ArkUI_NodeCustomEvent* event);
 
 /**
-* @brief Obtains a component object through a custom component event.
-*
-* @param event Indicates the pointer to the custom component event.
-* @return Returns the component object.
-* @since 12
-*/
+ * @brief Obtains a component object through a custom component event.
+ *
+ * @param event Indicates the pointer to the custom component event.
+ * @return Returns the component object.
+ * @since 12
+ */
 ArkUI_NodeHandle OH_ArkUI_NodeCustomEvent_GetNodeHandle(ArkUI_NodeCustomEvent* event);
 
 /**
-* @brief Obtains the event type through a custom component event.
-*
-* @param event Indicates the pointer to the custom component event.
-* @return Returns the type of the custom component event.
-* @since 12
-*/
+ * @brief Obtains the event type through a custom component event.
+ *
+ * @param event Indicates the pointer to the custom component event.
+ * @return Returns the type of the custom component event.
+ * @since 12
+ */
 ArkUI_NodeCustomEventType OH_ArkUI_NodeCustomEvent_GetEventType(ArkUI_NodeCustomEvent* event);
 
 /**
-* @brief 通过自定义组件事件获取自定义段落组件的测量信息。
-*
-* @param event 自定义组件事件。
-* @param info 需要获取的测量信息。
-* @return 错误码。
-*         {@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
-*         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
-* @since 12
-*/
+ * @brief 通过自定义组件事件获取自定义段落组件的测量信息。
+ *
+ * @param event 自定义组件事件。
+ * @param info 需要获取的测量信息。
+ * @return 错误码。
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
+ * @since 12
+ */
 int32_t OH_ArkUI_NodeCustomEvent_GetCustomSpanMeasureInfo(
     ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanMeasureInfo* info);
 
 /**
-* @brief 通过自定义组件事件设置自定义段落的度量指标。
-*
-* @param event 自定义组件事件。
-* @param metrics 需要获取的度量指标信息。
-* @return 错误码。
-*         {@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
-*         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
-* @since 12
-*/
-int32_t OH_ArkUI_NodeCustomEvent_SetCustomSpanMetrics(
-    ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanMetrics* metrics);
+ * @brief 通过自定义组件事件设置自定义段落的度量指标。
+ *
+ * @param event 自定义组件事件。
+ * @param metrics 需要获取的度量指标信息。
+ * @return 错误码。
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
+ * @since 12
+ */
+int32_t OH_ArkUI_NodeCustomEvent_SetCustomSpanMetrics(ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanMetrics* metrics);
 
 /**
-* @brief 通过自定义组件事件获取自定义段落组件的绘制信息。
-*
-* @param event 自定义组件事件。
-* @param event 需要获取的绘制信息。
-* @return 错误码。
-*         {@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
-*         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
-* @since 12
-*/
-int32_t OH_ArkUI_NodeCustomEvent_GetCustomSpanDrawInfo(
-    ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanDrawInfo* info);
+ * @brief 通过自定义组件事件获取自定义段落组件的绘制信息。
+ *
+ * @param event 自定义组件事件。
+ * @param event 需要获取的绘制信息。
+ * @return 错误码。
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
+ * @since 12
+ */
+int32_t OH_ArkUI_NodeCustomEvent_GetCustomSpanDrawInfo(ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanDrawInfo* info);
 
 /**
  * @brief Adds a component to a node content.
@@ -7236,10 +7233,10 @@ typedef enum {
 typedef struct ArkUI_NodeContentEvent ArkUI_NodeContentEvent;
 
 /**
-  * @brief Defines the node content event callback function.
-  *
-  * @since 12
-  */
+ * @brief Defines the node content event callback function.
+ *
+ * @since 12
+ */
 typedef void (*ArkUI_NodeContentCallback)(ArkUI_NodeContentEvent* event);
 
 /**
@@ -7385,13 +7382,13 @@ int32_t OH_ArkUI_NodeUtils_GetPositionWithTranslateInScreen(ArkUI_NodeHandle nod
 int32_t OH_ArkUI_List_CloseAllSwipeActions(ArkUI_NodeHandle node, void* userData, void (*onFinish)(void* userData));
 
 /**
-* @brief Obtain the UIContext pointer to the page where the node is located.
-*
-* @param node The node.
-* @return The UIContext pointer.
-*         If a null pointer is returned, it may be because the node is empty.
-* @since 12
-*/
+ * @brief Obtain the UIContext pointer to the page where the node is located.
+ *
+ * @param node The node.
+ * @return The UIContext pointer.
+ *         If a null pointer is returned, it may be because the node is empty.
+ * @since 12
+ */
 ArkUI_ContextHandle OH_ArkUI_GetContextByNode(ArkUI_NodeHandle node);
 
 /**

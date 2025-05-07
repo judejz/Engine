@@ -21,18 +21,17 @@
 namespace maplebe {
 class AArch64GlobalSchedule : public GlobalSchedule {
 public:
-    AArch64GlobalSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cdAna, DataDepAnalysis &dda)
-        : GlobalSchedule(mp, f, cdAna, dda)
-    {
-    }
-    ~AArch64GlobalSchedule() override = default;
+  AArch64GlobalSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cdAna,
+                        DataDepAnalysis &dda)
+      : GlobalSchedule(mp, f, cdAna, dda) {}
+  ~AArch64GlobalSchedule() override = default;
 
-    /* Verify global scheduling */
-    void VerifyingSchedule(CDGRegion &region) override;
+  /* Verify global scheduling */
+  void VerifyingSchedule(CDGRegion &region) override;
 
 protected:
-    void FinishScheduling(CDGNode &cdgNode) override;
+  void FinishScheduling(CDGNode &cdgNode) override;
 };
 } /* namespace maplebe */
 
-#endif  // MAPLEBE_INCLUDE_CG_AARCH64_GLOBAL_SCHEDULE_H
+#endif // MAPLEBE_INCLUDE_CG_AARCH64_GLOBAL_SCHEDULE_H

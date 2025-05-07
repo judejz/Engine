@@ -16,34 +16,35 @@
 #ifndef HCF_NAPI_KEY_AGREEMENT_H
 #define HCF_NAPI_KEY_AGREEMENT_H
 
-#include <cstdint>
-#include "log.h"
 #include "key_agreement.h"
+#include "log.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiKeyAgreement {
 public:
-    explicit NapiKeyAgreement(HcfKeyAgreement *keyAgreement);
-    ~NapiKeyAgreement();
+  explicit NapiKeyAgreement(HcfKeyAgreement *keyAgreement);
+  ~NapiKeyAgreement();
 
-    HcfKeyAgreement *GetKeyAgreement();
+  HcfKeyAgreement *GetKeyAgreement();
 
-    static void DefineKeyAgreementJSClass(napi_env env, napi_value exports);
-    static napi_value KeyAgreementConstructor(napi_env env, napi_callback_info info);
-    static napi_value CreateJsKeyAgreement(napi_env env, napi_callback_info info);
+  static void DefineKeyAgreementJSClass(napi_env env, napi_value exports);
+  static napi_value KeyAgreementConstructor(napi_env env,
+                                            napi_callback_info info);
+  static napi_value CreateJsKeyAgreement(napi_env env, napi_callback_info info);
 
-    static napi_value JsGenerateSecret(napi_env env, napi_callback_info info);
-    static napi_value JsGenerateSecretSync(napi_env env, napi_callback_info info);
-    static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
+  static napi_value JsGenerateSecret(napi_env env, napi_callback_info info);
+  static napi_value JsGenerateSecretSync(napi_env env, napi_callback_info info);
+  static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfKeyAgreement *keyAgreement_ = nullptr;
+  HcfKeyAgreement *keyAgreement_ = nullptr;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

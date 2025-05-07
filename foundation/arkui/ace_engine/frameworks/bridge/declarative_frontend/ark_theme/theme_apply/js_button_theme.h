@@ -39,6 +39,7 @@ public:
         JSButtonTheme::buttonStyleMode = styleMode;
         return JSButtonTheme::ApplyTheme(isLabelButton);
     }
+
 private:
     // last button role value
     inline static ButtonRole buttonRole = ButtonRole::NORMAL;

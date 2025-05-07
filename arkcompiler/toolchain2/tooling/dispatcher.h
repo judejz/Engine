@@ -31,129 +31,103 @@ class PtBaseReturns;
 class PtBaseEvents;
 
 enum class RequestCode : uint8_t {
-    OK = 0,
-    NOK,
+  OK = 0,
+  NOK,
 
-    // Json parse errors
-    JSON_PARSE_ERROR,
-    PARSE_ID_ERROR,
-    ID_FORMAT_ERROR,
-    PARSE_METHOD_ERROR,
-    METHOD_FORMAT_ERROR,
-    PARSE_PARAMS_ERROR,
-    PARAMS_FORMAT_ERROR
+  // Json parse errors
+  JSON_PARSE_ERROR,
+  PARSE_ID_ERROR,
+  ID_FORMAT_ERROR,
+  PARSE_METHOD_ERROR,
+  METHOD_FORMAT_ERROR,
+  PARSE_PARAMS_ERROR,
+  PARAMS_FORMAT_ERROR
 };
 
 enum class ResponseCode : uint8_t { OK, NOK };
 
 class DispatchRequest {
 public:
-    explicit DispatchRequest(const std::string &message);
-    ~DispatchRequest();
+  explicit DispatchRequest(const std::string &message);
+  ~DispatchRequest();
 
-    bool IsValid() const
-    {
-        return code_ == RequestCode::OK;
-    }
-    int32_t GetCallId() const
-    {
-        return callId_;
-    }
-    const PtJson &GetParams() const
-    {
-        return *params_;
-    }
-    const std::string &GetDomain() const
-    {
-        return domain_;
-    }
-    const std::string &GetMethod() const
-    {
-        return method_;
-    }
+  bool IsValid() const { return code_ == RequestCode::OK; }
+  int32_t GetCallId() const { return callId_; }
+  const PtJson &GetParams() const { return *params_; }
+  const std::string &GetDomain() const { return domain_; }
+  const std::string &GetMethod() const { return method_; }
 
 private:
-    int32_t callId_ = -1;
-    std::string domain_ {};
-    std::string method_ {};
-    std::unique_ptr<PtJson> params_ = std::make_unique<PtJson>();
-    RequestCode code_ {RequestCode::OK};
-    std::string errorMsg_ {};
-    void JsonParseError()
-    {
-        code_ = RequestCode::JSON_PARSE_ERROR;
-        LOG_DEBUGGER(ERROR) << "json parse error";
-    }
-    void JsonFormatError(std::unique_ptr<PtJson>& json)
-    {
-        code_ = RequestCode::PARAMS_FORMAT_ERROR;
-        LOG_DEBUGGER(ERROR) << "json parse format error";
-        json->ReleaseRoot();
-    }
+  int32_t callId_ = -1;
+  std::string domain_{};
+  std::string method_{};
+  std::unique_ptr<PtJson> params_ = std::make_unique<PtJson>();
+  RequestCode code_{RequestCode::OK};
+  std::string errorMsg_{};
+  void JsonParseError() {
+    code_ = RequestCode::JSON_PARSE_ERROR;
+    LOG_DEBUGGER(ERROR) << "json parse error";
+  }
+  void JsonFormatError(std::unique_ptr<PtJson> &json) {
+    code_ = RequestCode::PARAMS_FORMAT_ERROR;
+    LOG_DEBUGGER(ERROR) << "json parse format error";
+    json->ReleaseRoot();
+  }
 };
 
 class DispatchResponse {
 public:
-    bool IsOk() const
-    {
-        return code_ == ResponseCode::OK;
-    }
+  bool IsOk() const { return code_ == ResponseCode::OK; }
 
-    ResponseCode GetError() const
-    {
-        return code_;
-    }
+  ResponseCode GetError() const { return code_; }
 
-    const std::string &GetMessage() const
-    {
-        return errorMsg_;
-    }
+  const std::string &GetMessage() const { return errorMsg_; }
 
-    static DispatchResponse Create(ResponseCode code, const std::string &msg = "");
-    static DispatchResponse Create(std::optional<std::string> error);
-    static DispatchResponse Ok();
-    static DispatchResponse Fail(const std::string &message);
+  static DispatchResponse Create(ResponseCode code,
+                                 const std::string &msg = "");
+  static DispatchResponse Create(std::optional<std::string> error);
+  static DispatchResponse Ok();
+  static DispatchResponse Fail(const std::string &message);
 
-    ~DispatchResponse() = default;
+  ~DispatchResponse() = default;
 
 private:
-    DispatchResponse() = default;
+  DispatchResponse() = default;
 
-    ResponseCode code_ {ResponseCode::OK};
-    std::string errorMsg_ {};
+  ResponseCode code_{ResponseCode::OK};
+  std::string errorMsg_{};
 };
 
 class DispatcherBase {
 public:
-    explicit DispatcherBase(ProtocolChannel *channel) : channel_(channel) {}
-    virtual ~DispatcherBase()
-    {
-        channel_ = nullptr;
-    };
-    virtual void Dispatch(const DispatchRequest &request) = 0;
+  explicit DispatcherBase(ProtocolChannel *channel) : channel_(channel) {}
+  virtual ~DispatcherBase() { channel_ = nullptr; };
+  virtual void Dispatch(const DispatchRequest &request) = 0;
 
 protected:
-    void SendResponse(const DispatchRequest &request, const DispatchResponse &response,
-                      const PtBaseReturns &result = PtBaseReturns());
+  void SendResponse(const DispatchRequest &request,
+                    const DispatchResponse &response,
+                    const PtBaseReturns &result = PtBaseReturns());
 
 private:
-    ProtocolChannel *channel_ {nullptr};
+  ProtocolChannel *channel_{nullptr};
 
-    NO_COPY_SEMANTIC(DispatcherBase);
-    NO_MOVE_SEMANTIC(DispatcherBase);
+  NO_COPY_SEMANTIC(DispatcherBase);
+  NO_MOVE_SEMANTIC(DispatcherBase);
 };
 
 class Dispatcher {
 public:
-    explicit Dispatcher(const EcmaVM *vm, ProtocolChannel *channel);
-    ~Dispatcher() = default;
-    void Dispatch(const DispatchRequest &request);
+  explicit Dispatcher(const EcmaVM *vm, ProtocolChannel *channel);
+  ~Dispatcher() = default;
+  void Dispatch(const DispatchRequest &request);
 
 private:
-    std::unordered_map<std::string, std::unique_ptr<DispatcherBase>> dispatchers_ {};
+  std::unordered_map<std::string, std::unique_ptr<DispatcherBase>>
+      dispatchers_{};
 
-    NO_COPY_SEMANTIC(Dispatcher);
-    NO_MOVE_SEMANTIC(Dispatcher);
+  NO_COPY_SEMANTIC(Dispatcher);
+  NO_MOVE_SEMANTIC(Dispatcher);
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 #endif

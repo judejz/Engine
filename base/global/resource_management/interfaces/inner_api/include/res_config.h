@@ -18,9 +18,9 @@
 #ifdef SUPPORT_GRAPHICS
 #include <unicode/locid.h>
 #endif
-#include <vector>
 #include "res_common.h"
 #include "rstate.h"
+#include <vector>
 #ifdef SUPPORT_GRAPHICS
 using icu::Locale;
 #endif
@@ -29,71 +29,72 @@ namespace Global {
 namespace Resource {
 class ResConfig {
 public:
-    virtual RState SetLocaleInfo(const char *language, const char *script, const char *region) = 0;
+  virtual RState SetLocaleInfo(const char *language, const char *script,
+                               const char *region) = 0;
 
 #ifdef SUPPORT_GRAPHICS
-    virtual RState SetLocaleInfo(Locale &localeInfo) = 0;
+  virtual RState SetLocaleInfo(Locale &localeInfo) = 0;
 #endif
 
-    virtual void SetDeviceType(DeviceType deviceType) = 0;
+  virtual void SetDeviceType(DeviceType deviceType) = 0;
 
-    virtual void SetDirection(Direction direction) = 0;
+  virtual void SetDirection(Direction direction) = 0;
 
-    virtual void SetScreenDensity(float screenDensity) = 0;
+  virtual void SetScreenDensity(float screenDensity) = 0;
 
-    virtual void SetColorMode(ColorMode colorMode) = 0;
+  virtual void SetColorMode(ColorMode colorMode) = 0;
 
-    virtual void SetMcc(uint32_t mcc) = 0;
+  virtual void SetMcc(uint32_t mcc) = 0;
 
-    virtual void SetMnc(uint32_t mnc) = 0;
+  virtual void SetMnc(uint32_t mnc) = 0;
 
-    virtual void SetThemeId(uint32_t themeId) = 0;
+  virtual void SetThemeId(uint32_t themeId) = 0;
 
 #ifdef SUPPORT_GRAPHICS
-    virtual const Locale *GetLocaleInfo() const = 0;
+  virtual const Locale *GetLocaleInfo() const = 0;
 #endif
 
-    virtual Direction GetDirection() const = 0;
+  virtual Direction GetDirection() const = 0;
 
-    virtual float GetScreenDensity() const = 0;
+  virtual float GetScreenDensity() const = 0;
 
-    virtual DeviceType GetDeviceType() const = 0;
+  virtual DeviceType GetDeviceType() const = 0;
 
-    virtual ColorMode GetColorMode() const = 0;
+  virtual ColorMode GetColorMode() const = 0;
 
-    virtual uint32_t GetMcc() const = 0;
+  virtual uint32_t GetMcc() const = 0;
 
-    virtual uint32_t GetMnc() const = 0;
+  virtual uint32_t GetMnc() const = 0;
 
-    virtual uint32_t GetThemeId() const = 0;
+  virtual uint32_t GetThemeId() const = 0;
 
-    virtual bool Copy(ResConfig &other, bool isRead = false) = 0;
-	
-    virtual void SetInputDevice(InputDevice inputDevice) = 0;
-	
-    virtual InputDevice GetInputDevice() const = 0;
+  virtual bool Copy(ResConfig &other, bool isRead = false) = 0;
 
-    virtual ScreenDensity ConvertDensity(float density) = 0;
+  virtual void SetInputDevice(InputDevice inputDevice) = 0;
 
-    virtual ~ResConfig() {}
-	
+  virtual InputDevice GetInputDevice() const = 0;
+
+  virtual ScreenDensity ConvertDensity(float density) = 0;
+
+  virtual ~ResConfig() {}
+
 #ifdef SUPPORT_GRAPHICS
-    virtual const Locale *GetPreferredLocaleInfo() const = 0;
+  virtual const Locale *GetPreferredLocaleInfo() const = 0;
 
-    virtual RState SetPreferredLocaleInfo(Locale &preferredLocaleInfo) = 0;
+  virtual RState SetPreferredLocaleInfo(Locale &preferredLocaleInfo) = 0;
 #endif
 
-    virtual void SetScreenDensityDpi(ScreenDensity screenDensityDpi) = 0;
+  virtual void SetScreenDensityDpi(ScreenDensity screenDensityDpi) = 0;
 
-    virtual RState SetLocaleInfo(const char *localeStr) = 0;
+  virtual RState SetLocaleInfo(const char *localeStr) = 0;
 
-    virtual ScreenDensity GetScreenDensityDpi() const = 0;
+  virtual ScreenDensity GetScreenDensityDpi() const = 0;
 
-    virtual void SetAppColorMode(bool isAppColorMode) = 0;
+  virtual void SetAppColorMode(bool isAppColorMode) = 0;
 
-    virtual bool GetAppColorMode() const = 0;
+  virtual bool GetAppColorMode() const = 0;
 
-    virtual bool GetAppDarkRes() const = 0;
+  virtual bool GetAppDarkRes() const = 0;
 };
 
 EXPORT_FUNC ResConfig *CreateResConfig();
@@ -107,11 +108,13 @@ EXPORT_FUNC void UpdateSysDefault(const Locale &localeInfo, bool needNotify);
 
 EXPORT_FUNC Locale *BuildFromString(const char *str, char sep, RState &rState);
 
-EXPORT_FUNC Locale *BuildFromParts(const char *language, const char *script, const char *region, RState &rState);
+EXPORT_FUNC Locale *BuildFromParts(const char *language, const char *script,
+                                   const char *region, RState &rState);
 #endif
 
-void FindAndSort(const std::string localeStr, std::vector<std::string> &candidateLocale,
-    std::vector<std::string> &outValue);
+void FindAndSort(const std::string localeStr,
+                 std::vector<std::string> &candidateLocale,
+                 std::vector<std::string> &outValue);
 } // namespace Resource
 } // namespace Global
 } // namespace OHOS

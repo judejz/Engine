@@ -21,12 +21,12 @@
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
+#include "core/components_ng/pattern/rich_editor/rich_editor_theme.h"
 #include "core/components_ng/pattern/rich_editor_drag/rich_editor_drag_pattern.h"
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/render/adapter/pixelmap_image.h"
 #include "core/components_ng/render/canvas_image.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
-#include "core/components_ng/pattern/rich_editor/rich_editor_theme.h"
 
 namespace OHOS::Ace::NG {
 constexpr int32_t HANDLE_RING_DEGREE = 360;
@@ -60,7 +60,7 @@ void RichEditorDragOverlayModifier::onDraw(DrawingContext& context)
     canvas.Save();
     canvas.ClipPath(*pattern->GetClipPath(), RSClipOp::INTERSECT, true);
     OffsetF offset = { pattern->GetTextRect().GetX(), pattern->GetTextRect().GetY() };
-    for (auto &&info : hostPattern->GetParagraphs()) {
+    for (auto&& info : hostPattern->GetParagraphs()) {
         info.paragraph->Paint(canvas, offset.GetX(), offset.GetY());
         offset.AddY(info.paragraph->GetHeight());
     }
@@ -117,8 +117,7 @@ void RichEditorDragOverlayModifier::PaintImageNode(DrawingContext& context, cons
     float marginLeft = 0.0f;
     const auto& marginProperty = layoutProperty->GetMarginProperty();
     if (marginProperty) {
-        marginLeft =
-            marginProperty->left.has_value() ? marginProperty->left->GetDimension().ConvertToPx() : 0.0f;
+        marginLeft = marginProperty->left.has_value() ? marginProperty->left->GetDimension().ConvertToPx() : 0.0f;
         marginTop = marginProperty->top.has_value() ? marginProperty->top->GetDimension().ConvertToPx() : 0.0f;
     }
     auto frameSize = geometryNode->GetFrameSize();
@@ -136,15 +135,15 @@ void RichEditorDragOverlayModifier::PaintImageNode(DrawingContext& context, cons
         posY = offset.GetY() + marginTop - (finalHeight - frameSize.Height()) / CONSTANT_DOUBLE;
     } else {
         finalWidth = NearZero(pixelMapHeight) ? finalWidth : frameSize.Height() / pixelMapHeight * pixelMapWidth;
-        posX = offset.GetX() + marginLeft -  (finalWidth - frameSize.Width()) / CONSTANT_DOUBLE;
+        posX = offset.GetX() + marginLeft - (finalWidth - frameSize.Width()) / CONSTANT_DOUBLE;
     }
     RectF imageRect(posX, posY, finalWidth, finalHeight);
     pixelMapImage->DrawRect(canvas, ToRSRect(imageRect));
     canvas.Restore();
 }
 
-void RichEditorDragOverlayModifier::PaintFrameNode(DrawingContext& context, const RefPtr<FrameNode>& frameNode,
-    const RefPtr<Pattern>& pattern, const OffsetF& offset)
+void RichEditorDragOverlayModifier::PaintFrameNode(
+    DrawingContext& context, const RefPtr<FrameNode>& frameNode, const RefPtr<Pattern>& pattern, const OffsetF& offset)
 {
     auto& canvas = context.canvas;
     auto pixelMap = frameNode->GetPixelMap();
@@ -158,19 +157,17 @@ void RichEditorDragOverlayModifier::PaintFrameNode(DrawingContext& context, cons
     float marginLeft = 0.0f;
     const auto& marginProperty = layoutProperty->GetMarginProperty();
     if (marginProperty) {
-        marginLeft =
-            marginProperty->left.has_value() ? marginProperty->left->GetDimension().ConvertToPx() : 0.0f;
+        marginLeft = marginProperty->left.has_value() ? marginProperty->left->GetDimension().ConvertToPx() : 0.0f;
         marginTop = marginProperty->top.has_value() ? marginProperty->top->GetDimension().ConvertToPx() : 0.0f;
     }
-    RectF imageRect(
-        offset.GetX() + marginLeft, offset.GetY() + marginTop, pixelMap->GetWidth(), pixelMap->GetHeight());
+    RectF imageRect(offset.GetX() + marginLeft, offset.GetY() + marginTop, pixelMap->GetWidth(), pixelMap->GetHeight());
     pixelMapImage->DrawRect(canvas, ToRSRect(imageRect));
 }
 
 void RichEditorDragOverlayModifier::PaintBackground(const RSPath& path, RSCanvas& canvas,
     RefPtr<TextDragPattern> textDragPattern, RefPtr<RichEditorPattern> richEditorPattern)
 {
-    auto shadow = Shadow(DEFAULT_ELEVATION, {0.0, 0.0}, Color(DEFAULT_SHADOW_COLOR), ShadowStyle::OuterFloatingSM);
+    auto shadow = Shadow(DEFAULT_ELEVATION, { 0.0, 0.0 }, Color(DEFAULT_SHADOW_COLOR), ShadowStyle::OuterFloatingSM);
     PaintShadow(path, shadow, canvas);
     Color color = GetDragBackgroundColor(Color::WHITE);
     RSBrush brush;
@@ -198,8 +195,8 @@ void RichEditorDragOverlayModifier::PaintBackground(const RSPath& path, RSCanvas
     canvas.Restore();
 }
 
-void RichEditorDragOverlayModifier::PaintSelBackground(RSCanvas& canvas, RefPtr<TextDragPattern> textDragPattern,
-    RefPtr<RichEditorPattern> richEditorPattern)
+void RichEditorDragOverlayModifier::PaintSelBackground(
+    RSCanvas& canvas, RefPtr<TextDragPattern> textDragPattern, RefPtr<RichEditorPattern> richEditorPattern)
 {
     if (type_ == DragAnimType::DEFAULT || NearZero(selectedBackgroundOpacity_->Get())) {
         return;
@@ -219,8 +216,8 @@ void RichEditorDragOverlayModifier::PaintSelBackground(RSCanvas& canvas, RefPtr<
     canvas.DetachBrush();
 }
 
-void RichEditorDragOverlayModifier::PaintHandle(RSCanvas& canvas, const RectF& handleRect, bool isFirstHandle,
-    float startX, float startY)
+void RichEditorDragOverlayModifier::PaintHandle(
+    RSCanvas& canvas, const RectF& handleRect, bool isFirstHandle, float startX, float startY)
 {
     if (!isAnimating_ || type_ == DragAnimType::DEFAULT) {
         return;
@@ -281,8 +278,8 @@ void RichEditorDragOverlayModifier::PaintHandleRing(RSCanvas& canvas)
     canvas.DetachBrush();
 }
 
-void RichEditorDragOverlayModifier::PaintHandleHold(RSCanvas& canvas, const RectF& handleRect,
-    const OffsetF& startPoint, const OffsetF& endPoint)
+void RichEditorDragOverlayModifier::PaintHandleHold(
+    RSCanvas& canvas, const RectF& handleRect, const OffsetF& startPoint, const OffsetF& endPoint)
 {
     Color handleColor = handleColor_->Get();
     auto handleOpacity = handleOpacity_->Get();

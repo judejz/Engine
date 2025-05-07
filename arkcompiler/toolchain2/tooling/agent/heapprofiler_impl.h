@@ -20,12 +20,12 @@
 #include <uv.h>
 #endif
 
-#include "tooling/base/pt_params.h"
-#include "tooling/base/pt_events.h"
-#include "tooling/base/pt_returns.h"
 #include "dispatcher.h"
-#include "protocol_handler.h"
 #include "protocol_channel.h"
+#include "protocol_handler.h"
+#include "tooling/base/pt_events.h"
+#include "tooling/base/pt_params.h"
+#include "tooling/base/pt_returns.h"
 
 #include "ecmascript/dfx/hprof/progress.h"
 #include "ecmascript/dfx/hprof/stream.h"
@@ -37,166 +37,166 @@
 namespace panda::ecmascript::tooling {
 class HeapProfilerImpl final {
 public:
-    explicit HeapProfilerImpl(const EcmaVM *vm, ProtocolChannel *channel)
-        : vm_(vm), frontend_(channel), stream_(&frontend_) {}
-    ~HeapProfilerImpl();
+  explicit HeapProfilerImpl(const EcmaVM *vm, ProtocolChannel *channel)
+      : vm_(vm), frontend_(channel), stream_(&frontend_) {}
+  ~HeapProfilerImpl();
 
-    DispatchResponse AddInspectedHeapObject(const AddInspectedHeapObjectParams &params);
-    DispatchResponse CollectGarbage();
-    DispatchResponse Enable();
-    DispatchResponse Disable();
-    DispatchResponse GetHeapObjectId(const GetHeapObjectIdParams &params, HeapSnapshotObjectId *objectId);
-    DispatchResponse GetObjectByHeapObjectId(const GetObjectByHeapObjectIdParams &params,
-                                             std::unique_ptr<RemoteObject> *remoteObjectResult);
-    DispatchResponse GetSamplingProfile(std::unique_ptr<SamplingHeapProfile> *profile);
-    DispatchResponse StartSampling(const StartSamplingParams &params);
-    DispatchResponse StartTrackingHeapObjects(const StartTrackingHeapObjectsParams &params);
+  DispatchResponse
+  AddInspectedHeapObject(const AddInspectedHeapObjectParams &params);
+  DispatchResponse CollectGarbage();
+  DispatchResponse Enable();
+  DispatchResponse Disable();
+  DispatchResponse GetHeapObjectId(const GetHeapObjectIdParams &params,
+                                   HeapSnapshotObjectId *objectId);
+  DispatchResponse
+  GetObjectByHeapObjectId(const GetObjectByHeapObjectIdParams &params,
+                          std::unique_ptr<RemoteObject> *remoteObjectResult);
+  DispatchResponse
+  GetSamplingProfile(std::unique_ptr<SamplingHeapProfile> *profile);
+  DispatchResponse StartSampling(const StartSamplingParams &params);
+  DispatchResponse
+  StartTrackingHeapObjects(const StartTrackingHeapObjectsParams &params);
 #if defined(ECMASCRIPT_SUPPORT_HEAPPROFILER)
-    static void HeapTrackingCallback(uv_timer_t* handle);
+  static void HeapTrackingCallback(uv_timer_t *handle);
 #endif
-    DispatchResponse StopSampling(std::unique_ptr<SamplingHeapProfile> *profile);
-    DispatchResponse StopTrackingHeapObjects(const StopTrackingHeapObjectsParams &params);
-    // The params type of TakeHeapSnapshot is the same as of StopTrackingHeapObjects.
-    DispatchResponse TakeHeapSnapshot(const StopTrackingHeapObjectsParams &params);
+  DispatchResponse StopSampling(std::unique_ptr<SamplingHeapProfile> *profile);
+  DispatchResponse
+  StopTrackingHeapObjects(const StopTrackingHeapObjectsParams &params);
+  // The params type of TakeHeapSnapshot is the same as of
+  // StopTrackingHeapObjects.
+  DispatchResponse
+  TakeHeapSnapshot(const StopTrackingHeapObjectsParams &params);
 
-    class DispatcherImpl final : public DispatcherBase {
-    public:
-        DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<HeapProfilerImpl> heapprofiler)
-            : DispatcherBase(channel), heapprofiler_(std::move(heapprofiler)) {}
-        ~DispatcherImpl() override = default;
+  class DispatcherImpl final : public DispatcherBase {
+  public:
+    DispatcherImpl(ProtocolChannel *channel,
+                   std::unique_ptr<HeapProfilerImpl> heapprofiler)
+        : DispatcherBase(channel), heapprofiler_(std::move(heapprofiler)) {}
+    ~DispatcherImpl() override = default;
 
-        void Dispatch(const DispatchRequest &request) override;
-        void AddInspectedHeapObject(const DispatchRequest &request);
-        void CollectGarbage(const DispatchRequest &request);
-        void Enable(const DispatchRequest &request);
-        void Disable(const DispatchRequest &request);
-        void GetHeapObjectId(const DispatchRequest &request);
-        void GetObjectByHeapObjectId(const DispatchRequest &request);
-        void GetSamplingProfile(const DispatchRequest &request);
-        void StartSampling(const DispatchRequest &request);
-        void StartTrackingHeapObjects(const DispatchRequest &request);
-        void StopSampling(const DispatchRequest &request);
-        void StopTrackingHeapObjects(const DispatchRequest &request);
-        void TakeHeapSnapshot(const DispatchRequest &request);
+    void Dispatch(const DispatchRequest &request) override;
+    void AddInspectedHeapObject(const DispatchRequest &request);
+    void CollectGarbage(const DispatchRequest &request);
+    void Enable(const DispatchRequest &request);
+    void Disable(const DispatchRequest &request);
+    void GetHeapObjectId(const DispatchRequest &request);
+    void GetObjectByHeapObjectId(const DispatchRequest &request);
+    void GetSamplingProfile(const DispatchRequest &request);
+    void StartSampling(const DispatchRequest &request);
+    void StartTrackingHeapObjects(const DispatchRequest &request);
+    void StopSampling(const DispatchRequest &request);
+    void StopTrackingHeapObjects(const DispatchRequest &request);
+    void TakeHeapSnapshot(const DispatchRequest &request);
 
-        enum class Method {
-            ADD_INSPECTED_HEAP_OBJECT,
-            COLLECT_GARBAGE,
-            ENABLE,
-            DISABLE,
-            GET_HEAP_OBJECT_ID,
-            GET_OBJECT_BY_HEAP_OBJECT_ID,
-            GET_SAMPLING_PROFILE,
-            START_SAMPLING,
-            START_TRACKING_HEAP_OBJECTS,
-            STOP_SAMPLING,
-            STOP_TRACKING_HEAP_OBJECTS,
-            TAKE_HEAP_SNAPSHOT,
-            UNKNOWN
-        };
-        Method GetMethodEnum(const std::string& method);
-
-    private:
-        NO_COPY_SEMANTIC(DispatcherImpl);
-        NO_MOVE_SEMANTIC(DispatcherImpl);
-
-        std::unique_ptr<HeapProfilerImpl> heapprofiler_ {};
+    enum class Method {
+      ADD_INSPECTED_HEAP_OBJECT,
+      COLLECT_GARBAGE,
+      ENABLE,
+      DISABLE,
+      GET_HEAP_OBJECT_ID,
+      GET_OBJECT_BY_HEAP_OBJECT_ID,
+      GET_SAMPLING_PROFILE,
+      START_SAMPLING,
+      START_TRACKING_HEAP_OBJECTS,
+      STOP_SAMPLING,
+      STOP_TRACKING_HEAP_OBJECTS,
+      TAKE_HEAP_SNAPSHOT,
+      UNKNOWN
     };
+    Method GetMethodEnum(const std::string &method);
+
+  private:
+    NO_COPY_SEMANTIC(DispatcherImpl);
+    NO_MOVE_SEMANTIC(DispatcherImpl);
+
+    std::unique_ptr<HeapProfilerImpl> heapprofiler_{};
+  };
 
 private:
-    NO_COPY_SEMANTIC(HeapProfilerImpl);
-    NO_MOVE_SEMANTIC(HeapProfilerImpl);
+  NO_COPY_SEMANTIC(HeapProfilerImpl);
+  NO_MOVE_SEMANTIC(HeapProfilerImpl);
 
-    class Frontend {
-    public:
-        explicit Frontend(ProtocolChannel *channel) : channel_(channel) {}
-        ~Frontend() = default;
+  class Frontend {
+  public:
+    explicit Frontend(ProtocolChannel *channel) : channel_(channel) {}
+    ~Frontend() = default;
 
-        void AddHeapSnapshotChunk(char *data, int32_t size);
-        void ReportHeapSnapshotProgress(int32_t done, int32_t total);
-        void HeapStatsUpdate(HeapStat* updateData, int32_t count);
-        void LastSeenObjectId(int32_t lastSeenObjectId, int64_t timeStampUs);
-        void ResetProfiles();
+    void AddHeapSnapshotChunk(char *data, int32_t size);
+    void ReportHeapSnapshotProgress(int32_t done, int32_t total);
+    void HeapStatsUpdate(HeapStat *updateData, int32_t count);
+    void LastSeenObjectId(int32_t lastSeenObjectId, int64_t timeStampUs);
+    void ResetProfiles();
 
-    private:
-        bool AllowNotify() const;
+  private:
+    bool AllowNotify() const;
 
-        ProtocolChannel *channel_ {nullptr};
-    };
+    ProtocolChannel *channel_{nullptr};
+  };
 
-    class HeapProfilerStream final : public Stream {
-    public:
-        explicit HeapProfilerStream(Frontend *frontend)
-            : frontend_(frontend) {}
-        
-        void EndOfStream() override {}
-        int GetSize() override
-        {
-            static const int heapProfilerChunkSise = static_cast<int>(100_KB);
-            return heapProfilerChunkSise;
-        }
-        bool WriteChunk(char *data, int32_t size) override
-        {
-            if (!Good()) {
-                return false;
-            }
-            frontend_->AddHeapSnapshotChunk(data, size);
-            return true;
-        }
-        bool Good() override
-        {
-            return frontend_ != nullptr;
-        }
+  class HeapProfilerStream final : public Stream {
+  public:
+    explicit HeapProfilerStream(Frontend *frontend) : frontend_(frontend) {}
 
-        void UpdateHeapStats(HeapStat* updateData, int32_t count) override
-        {
-            if (!Good()) {
-                return;
-            }
-            frontend_->HeapStatsUpdate(updateData, count);
-        }
+    void EndOfStream() override {}
+    int GetSize() override {
+      static const int heapProfilerChunkSise = static_cast<int>(100_KB);
+      return heapProfilerChunkSise;
+    }
+    bool WriteChunk(char *data, int32_t size) override {
+      if (!Good()) {
+        return false;
+      }
+      frontend_->AddHeapSnapshotChunk(data, size);
+      return true;
+    }
+    bool Good() override { return frontend_ != nullptr; }
 
-        void UpdateLastSeenObjectId(int32_t lastSeenObjectId, int64_t timeStampUs) override
-        {
-            if (!Good()) {
-                return;
-            }
-            frontend_->LastSeenObjectId(lastSeenObjectId, timeStampUs);
-        }
+    void UpdateHeapStats(HeapStat *updateData, int32_t count) override {
+      if (!Good()) {
+        return;
+      }
+      frontend_->HeapStatsUpdate(updateData, count);
+    }
 
-    private:
-        NO_COPY_SEMANTIC(HeapProfilerStream);
-        NO_MOVE_SEMANTIC(HeapProfilerStream);
+    void UpdateLastSeenObjectId(int32_t lastSeenObjectId,
+                                int64_t timeStampUs) override {
+      if (!Good()) {
+        return;
+      }
+      frontend_->LastSeenObjectId(lastSeenObjectId, timeStampUs);
+    }
 
-        Frontend *frontend_ {nullptr};
-    };
+  private:
+    NO_COPY_SEMANTIC(HeapProfilerStream);
+    NO_MOVE_SEMANTIC(HeapProfilerStream);
 
-    class HeapProfilerProgress final : public Progress {
-    public:
-        explicit HeapProfilerProgress(Frontend *frontend)
-            : frontend_(frontend) {}
+    Frontend *frontend_{nullptr};
+  };
 
-        void ReportProgress(int32_t done, int32_t total) override
-        {
-            frontend_->ReportHeapSnapshotProgress(done, total);
-        }
+  class HeapProfilerProgress final : public Progress {
+  public:
+    explicit HeapProfilerProgress(Frontend *frontend) : frontend_(frontend) {}
 
-    private:
-        NO_COPY_SEMANTIC(HeapProfilerProgress);
-        NO_MOVE_SEMANTIC(HeapProfilerProgress);
+    void ReportProgress(int32_t done, int32_t total) override {
+      frontend_->ReportHeapSnapshotProgress(done, total);
+    }
 
-        Frontend *frontend_ {nullptr};
-    };
+  private:
+    NO_COPY_SEMANTIC(HeapProfilerProgress);
+    NO_MOVE_SEMANTIC(HeapProfilerProgress);
 
-    void InitializeExtendedProtocolsList();
+    Frontend *frontend_{nullptr};
+  };
 
-    const EcmaVM *vm_ {nullptr};
-    Frontend frontend_;
-    HeapProfilerStream stream_;
-    std::vector<std::string> heapProfilerExtendedProtocols_ {};
+  void InitializeExtendedProtocolsList();
+
+  const EcmaVM *vm_{nullptr};
+  Frontend frontend_;
+  HeapProfilerStream stream_;
+  std::vector<std::string> heapProfilerExtendedProtocols_{};
 #if defined(ECMASCRIPT_SUPPORT_HEAPPROFILER)
-    uv_timer_t handle_ {};
+  uv_timer_t handle_{};
 #endif
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 #endif

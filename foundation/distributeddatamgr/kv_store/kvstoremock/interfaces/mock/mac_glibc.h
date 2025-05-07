@@ -16,6 +16,7 @@
 #define MAC_GLIBC_H
 #include <thread>
 namespace OHOS {
-__attribute__((visibility("default"))) int pthread_setname_np(std::thread::native_handle_type tid, const char *name);
+__attribute__((visibility("default"))) int
+pthread_setname_np(std::thread::native_handle_type tid, const char *name);
 }
 #endif // MAC_GLIBC_H

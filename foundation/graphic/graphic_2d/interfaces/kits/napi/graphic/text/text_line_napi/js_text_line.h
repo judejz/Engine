@@ -18,10 +18,11 @@
 
 #include <native_engine/native_engine.h>
 #include <native_engine/native_value.h>
+
 #include "napi_common.h"
 #include "text_line_base.h"
-#include "typography_style.h"
 #include "typography.h"
+#include "typography_style.h"
 
 namespace OHOS::Rosen {
 class JsTextLine final {
@@ -32,7 +33,7 @@ public:
     static napi_value CreateTextLine(napi_env env, napi_callback_info info);
     static napi_value Init(napi_env env, napi_value exportObj);
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     static napi_value GetGlyphCount(napi_env env, napi_callback_info info);
     static napi_value GetGlyphRuns(napi_env env, napi_callback_info info);
     static napi_value GetTextRange(napi_env env, napi_callback_info info);

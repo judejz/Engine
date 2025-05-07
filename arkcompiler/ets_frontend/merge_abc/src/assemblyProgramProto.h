@@ -17,18 +17,20 @@
 #define MERGE_ABC_ASSEMBLY_PROGRAM_H
 
 #include "arena_allocator.h"
+#include "assembly-program.h"
 #include "assemblyFunctionProto.h"
 #include "assemblyLiteralsProto.h"
 #include "assemblyProgram.pb.h"
 #include "assemblyRecordProto.h"
-#include "assembly-program.h"
 
 namespace panda::proto {
 class Program {
 public:
-    static void Serialize(const panda::pandasm::Program &program, protoPanda::Program &protoProgram);
-    static void Deserialize(const protoPanda::Program &protoProgram, panda::pandasm::Program &program,
-                            panda::ArenaAllocator *allocator);
+  static void Serialize(const panda::pandasm::Program &program,
+                        protoPanda::Program &protoProgram);
+  static void Deserialize(const protoPanda::Program &protoProgram,
+                          panda::pandasm::Program &program,
+                          panda::ArenaAllocator *allocator);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

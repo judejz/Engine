@@ -21,30 +21,25 @@
 
 namespace panda::es2panda::ir {
 
-void ThrowStatement::Iterate(const NodeTraverser &cb) const
-{
-    cb(argument_);
+void ThrowStatement::Iterate(const NodeTraverser &cb) const { cb(argument_); }
+
+void ThrowStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ThrowStatement"}, {"argument", argument_}});
 }
 
-void ThrowStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ThrowStatement"}, {"argument", argument_}});
+void ThrowStatement::Compile(compiler::PandaGen *pg) const {
+  argument_->Compile(pg);
+  pg->EmitThrow(this);
 }
 
-void ThrowStatement::Compile(compiler::PandaGen *pg) const
-{
-    argument_->Compile(pg);
-    pg->EmitThrow(this);
+checker::Type *
+ThrowStatement::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *ThrowStatement::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+void ThrowStatement::UpdateSelf(const NodeUpdater &cb,
+                                [[maybe_unused]] binder::Binder *binder) {
+  argument_ = std::get<ir::AstNode *>(cb(argument_))->AsExpression();
 }
 
-void ThrowStatement::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    argument_ = std::get<ir::AstNode *>(cb(argument_))->AsExpression();
-}
-
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

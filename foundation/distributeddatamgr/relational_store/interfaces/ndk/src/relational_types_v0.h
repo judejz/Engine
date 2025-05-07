@@ -22,22 +22,22 @@ extern "C" {
 #endif
 #define TABLE_DETAIL_V0 1
 typedef struct StatisticV0 {
-    int total;
-    int successful;
-    int failed;
-    int remained;
+  int total;
+  int successful;
+  int failed;
+  int remained;
 } StatisticV0;
 
 typedef struct TableDetailsV0 {
-    const char *table;
-    StatisticV0 upload;
-    StatisticV0 download;
+  const char *table;
+  StatisticV0 upload;
+  StatisticV0 download;
 } TableDetailsV0;
 
 #define DISTRIBUTED_CONFIG_V0 1
 typedef struct DistributedConfigV0 {
-    int version;
-    bool isAutoSync;
+  int version;
+  bool isAutoSync;
 } DistributedConfigV0;
 #ifndef __cplusplus
 #if __cplusplus

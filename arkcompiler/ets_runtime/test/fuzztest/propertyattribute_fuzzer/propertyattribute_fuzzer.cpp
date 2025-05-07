@@ -13,73 +13,70 @@
  * limitations under the License.
  */
 
+#include "propertyattribute_fuzzer.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/napi/include/jsnapi.h"
-#include "propertyattribute_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void PropertyAttributeFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    uint8_t *ptr = nullptr;
-    ptr = const_cast<uint8_t *>(data);
-    PropertyAttribute::Default();
-    JSNApi::DestroyJSVM(vm);
+void PropertyAttributeFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  uint8_t *ptr = nullptr;
+  ptr = const_cast<uint8_t *>(data);
+  PropertyAttribute::Default();
+  JSNApi::DestroyJSVM(vm);
 }
 
-void PropertyAttributeSetIsFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    uint8_t *ptr = nullptr;
-    ptr = const_cast<uint8_t *>(data);
-    bool w = false, e = true, c = true;
-    constexpr int num = 2; //判断奇偶性
-    if (size % num == 1) {
-        w = true;
-        e = false;
-        c = false;
-    }
-    Local<JSValueRef> jsvalueref;
-    PropertyAttribute propertyattribute(jsvalueref, w, e, c);
-    propertyattribute.SetWritable(e);
-    propertyattribute.IsWritable();
-    propertyattribute.SetEnumerable(e);
-    propertyattribute.IsEnumerable();
-    propertyattribute.SetConfigurable(e);
-    propertyattribute.IsConfigurable();
-    propertyattribute.HasWritable();
-    propertyattribute.HasEnumerable();
-    propertyattribute.HasConfigurable();
-    propertyattribute.SetValue(jsvalueref);
-    propertyattribute.GetValue(vm);
-    propertyattribute.HasValue();
-    propertyattribute.SetSetter(jsvalueref);
-    propertyattribute.GetSetter(vm);
-    propertyattribute.HasSetter();
-    JSNApi::DestroyJSVM(vm);
+void PropertyAttributeSetIsFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  uint8_t *ptr = nullptr;
+  ptr = const_cast<uint8_t *>(data);
+  bool w = false, e = true, c = true;
+  constexpr int num = 2; //判断奇偶性
+  if (size % num == 1) {
+    w = true;
+    e = false;
+    c = false;
+  }
+  Local<JSValueRef> jsvalueref;
+  PropertyAttribute propertyattribute(jsvalueref, w, e, c);
+  propertyattribute.SetWritable(e);
+  propertyattribute.IsWritable();
+  propertyattribute.SetEnumerable(e);
+  propertyattribute.IsEnumerable();
+  propertyattribute.SetConfigurable(e);
+  propertyattribute.IsConfigurable();
+  propertyattribute.HasWritable();
+  propertyattribute.HasEnumerable();
+  propertyattribute.HasConfigurable();
+  propertyattribute.SetValue(jsvalueref);
+  propertyattribute.GetValue(vm);
+  propertyattribute.HasValue();
+  propertyattribute.SetSetter(jsvalueref);
+  propertyattribute.GetSetter(vm);
+  propertyattribute.HasSetter();
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::PropertyAttributeFuzzTest(data, size);
-    OHOS::PropertyAttributeSetIsFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::PropertyAttributeFuzzTest(data, size);
+  OHOS::PropertyAttributeSetIsFuzzTest(data, size);
+  return 0;
 }

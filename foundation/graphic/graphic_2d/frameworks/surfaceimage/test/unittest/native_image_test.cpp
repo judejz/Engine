@@ -12,17 +12,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include <EGL/egl.h>
+#include <EGL/eglext.h>
 #include <gtest/gtest.h>
 #include <iservice_registry.h>
 #include <native_image.h>
-#include <EGL/egl.h>
-#include <EGL/eglext.h>
 #include <sys/time.h>
+
+#include "GLES/gl.h"
+#include "buffer_log.h"
 #include "graphic_common_c.h"
 #include "surface_type.h"
 #include "window.h"
-#include "GLES/gl.h"
-#include "buffer_log.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -72,9 +73,8 @@ static EGLDisplay GetPlatformEglDisplay(EGLenum platform, void* nativeDisplay, c
 
     if (!eglGetPlatformDisplayExt) {
         const char* extensions = eglQueryString(EGL_NO_DISPLAY, EGL_EXTENSIONS);
-        if (extensions &&
-            (CheckEglExtension(extensions, EGL_EXT_PLATFORM_WAYLAND) ||
-                CheckEglExtension(extensions, EGL_KHR_PLATFORM_WAYLAND))) {
+        if (extensions && (CheckEglExtension(extensions, EGL_EXT_PLATFORM_WAYLAND) ||
+                              CheckEglExtension(extensions, EGL_KHR_PLATFORM_WAYLAND))) {
             eglGetPlatformDisplayExt = (GetPlatformDisplayExt)eglGetProcAddress(EGL_GET_PLATFORM_DISPLAY_EXT);
         }
     }
@@ -101,12 +101,12 @@ public:
     static inline EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
     static inline EGLContext eglContext_ = EGL_NO_CONTEXT;
     static inline EGLConfig config_;
-    static void OnFrameAvailable(void *context);
+    static void OnFrameAvailable(void* context);
 };
 
-void NativeImageTest::OnFrameAvailable(void *context)
+void NativeImageTest::OnFrameAvailable(void* context)
 {
-    (void) context;
+    (void)context;
     cout << "OnFrameAvailable is called" << endl;
 }
 
@@ -189,14 +189,14 @@ void NativeImageTest::Deinit()
 }
 
 /*
-* Function: OH_NativeImage_Create
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_Create
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_Create
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_Create
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageCreate001, Function | MediumTest | Level1)
 {
     image = OH_NativeImage_Create(textureId, GL_TEXTURE_2D);
@@ -204,14 +204,14 @@ HWTEST_F(NativeImageTest, OHNativeImageCreate001, Function | MediumTest | Level1
 }
 
 /*
-* Function: OH_NativeImage_AcquireNativeWindow
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_AcquireNativeWindow by abnormal input
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_AcquireNativeWindow
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_AcquireNativeWindow by abnormal input
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindow001, Function | MediumTest | Level2)
 {
     nativeWindow = OH_NativeImage_AcquireNativeWindow(nullptr);
@@ -219,14 +219,14 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindow001, Function | Medium
 }
 
 /*
-* Function: OH_NativeImage_AcquireNativeWindow
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_AcquireNativeWindow
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_AcquireNativeWindow
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_AcquireNativeWindow
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindow002, Function | MediumTest | Level1)
 {
     nativeWindow = OH_NativeImage_AcquireNativeWindow(image);
@@ -234,14 +234,14 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindow002, Function | Medium
 }
 
 /*
-* Function: OH_NativeImage_AttachContext
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_AttachContext by abnormal input
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_AttachContext
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_AttachContext by abnormal input
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageAttachContext001, Function | MediumTest | Level2)
 {
     int32_t ret = OH_NativeImage_AttachContext(nullptr, textureId);
@@ -249,14 +249,14 @@ HWTEST_F(NativeImageTest, OHNativeImageAttachContext001, Function | MediumTest |
 }
 
 /*
-* Function: OH_NativeImage_DetachContext
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_DetachContext by abnormal input
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_DetachContext
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_DetachContext by abnormal input
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageDetachContext001, Function | MediumTest | Level2)
 {
     int32_t ret = OH_NativeImage_DetachContext(nullptr);
@@ -264,14 +264,14 @@ HWTEST_F(NativeImageTest, OHNativeImageDetachContext001, Function | MediumTest |
 }
 
 /*
-* Function: OH_NativeImage_DetachContext
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_DetachContext
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_DetachContext
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_DetachContext
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageDetachContext002, Function | MediumTest | Level1)
 {
     int32_t ret = OH_NativeImage_DetachContext(image);
@@ -279,14 +279,14 @@ HWTEST_F(NativeImageTest, OHNativeImageDetachContext002, Function | MediumTest |
 }
 
 /*
-* Function: OH_NativeImage_DetachContext
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_DetachContext
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_DetachContext
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_DetachContext
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageDetachContext003, Function | MediumTest | Level1)
 {
     InitEglContext();
@@ -295,14 +295,14 @@ HWTEST_F(NativeImageTest, OHNativeImageDetachContext003, Function | MediumTest |
 }
 
 /*
-* Function: OH_NativeImage_AttachContext
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_AttachContext
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_AttachContext
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_AttachContext
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageAttachContext002, Function | MediumTest | Level1)
 {
     int32_t ret = OH_NativeImage_AttachContext(image, textureId);
@@ -310,14 +310,14 @@ HWTEST_F(NativeImageTest, OHNativeImageAttachContext002, Function | MediumTest |
 }
 
 /*
-* Function: OH_NativeImage_UpdateSurfaceImage
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_UpdateSurfaceImage by abnormal input
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_UpdateSurfaceImage
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_UpdateSurfaceImage by abnormal input
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage001, Function | MediumTest | Level2)
 {
     int32_t ret = OH_NativeImage_UpdateSurfaceImage(nullptr);
@@ -325,14 +325,14 @@ HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage001, Function | MediumT
 }
 
 /*
-* Function: OH_NativeImage_UpdateSurfaceImage
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_UpdateSurfaceImage
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_UpdateSurfaceImage
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_UpdateSurfaceImage
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage002, Function | MediumTest | Level1)
 {
     int32_t ret = OH_NativeImage_UpdateSurfaceImage(image);
@@ -340,16 +340,16 @@ HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage002, Function | MediumT
 }
 
 /*
-* Function: OH_NativeImage_UpdateSurfaceImage
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeWindow_NativeWindowRequestBuffer
-*                  2. call OH_NativeWindow_NativeWindowFlushBuffer
-*                  3. OH_NativeImage_UpdateSurfaceImage
-*                  4. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_UpdateSurfaceImage
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeWindow_NativeWindowRequestBuffer
+ *                  2. call OH_NativeWindow_NativeWindowFlushBuffer
+ *                  3. OH_NativeImage_UpdateSurfaceImage
+ *                  4. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage003, Function | MediumTest | Level1)
 {
     int code = SET_USAGE;
@@ -380,8 +380,8 @@ HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage003, Function | MediumT
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
     rect->y = 0x100;
     rect->w = 0x100;
@@ -401,14 +401,14 @@ HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage003, Function | MediumT
 }
 
 /*
-* Function: OH_NativeImage_GetTimestamp
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_GetTimestamp by abnormal input
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_GetTimestamp
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_GetTimestamp by abnormal input
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageGetTimestamp001, Function | MediumTest | Level2)
 {
     int64_t timeStamp = OH_NativeImage_GetTimestamp(nullptr);
@@ -416,14 +416,14 @@ HWTEST_F(NativeImageTest, OHNativeImageGetTimestamp001, Function | MediumTest | 
 }
 
 /*
-* Function: OH_NativeImage_GetTimestamp
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_GetTimestamp
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_GetTimestamp
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_GetTimestamp
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageGetTimestamp002, Function | MediumTest | Level1)
 {
     int64_t timeStamp = OH_NativeImage_GetTimestamp(image);
@@ -431,14 +431,14 @@ HWTEST_F(NativeImageTest, OHNativeImageGetTimestamp002, Function | MediumTest | 
 }
 
 /*
-* Function: OH_NativeImage_GetTransformMatrix
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_GetTransformMatrix by abnormal input
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_GetTransformMatrix
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_GetTransformMatrix by abnormal input
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageGetTransformMatrix001, Function | MediumTest | Level2)
 {
     float matrix[MATRIX_SIZE];
@@ -447,14 +447,14 @@ HWTEST_F(NativeImageTest, OHNativeImageGetTransformMatrix001, Function | MediumT
 }
 
 /*
-* Function: OH_NativeImage_GetTransformMatrix
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_GetTransformMatrix
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_GetTransformMatrix
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_GetTransformMatrix
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageGetTransformMatrix002, Function | MediumTest | Level1)
 {
     float matrix[MATRIX_SIZE];
@@ -473,37 +473,43 @@ bool CheckMatricIsSame(float matrixOld[MATRIX_SIZE], float matrixNew[MATRIX_SIZE
 }
 
 int32_t testType[] = {
-    GraphicTransformType::GRAPHIC_ROTATE_NONE, GraphicTransformType::GRAPHIC_ROTATE_90,
-    GraphicTransformType::GRAPHIC_ROTATE_180, GraphicTransformType::GRAPHIC_ROTATE_270,
-    GraphicTransformType::GRAPHIC_FLIP_H, GraphicTransformType::GRAPHIC_FLIP_V,
-    GraphicTransformType::GRAPHIC_FLIP_H_ROT90, GraphicTransformType::GRAPHIC_FLIP_V_ROT90,
-    GraphicTransformType::GRAPHIC_FLIP_H_ROT180, GraphicTransformType::GRAPHIC_FLIP_V_ROT180,
-    GraphicTransformType::GRAPHIC_FLIP_H_ROT270, GraphicTransformType::GRAPHIC_FLIP_V_ROT270,
+    GraphicTransformType::GRAPHIC_ROTATE_NONE,
+    GraphicTransformType::GRAPHIC_ROTATE_90,
+    GraphicTransformType::GRAPHIC_ROTATE_180,
+    GraphicTransformType::GRAPHIC_ROTATE_270,
+    GraphicTransformType::GRAPHIC_FLIP_H,
+    GraphicTransformType::GRAPHIC_FLIP_V,
+    GraphicTransformType::GRAPHIC_FLIP_H_ROT90,
+    GraphicTransformType::GRAPHIC_FLIP_V_ROT90,
+    GraphicTransformType::GRAPHIC_FLIP_H_ROT180,
+    GraphicTransformType::GRAPHIC_FLIP_V_ROT180,
+    GraphicTransformType::GRAPHIC_FLIP_H_ROT270,
+    GraphicTransformType::GRAPHIC_FLIP_V_ROT270,
 };
 float matrixArr[][MATRIX_SIZE] = {
-    {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {-1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {0, -1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-    {0, -1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+    { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { 0, -1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+    { 0, -1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
 };
 
 /*
-* Function: OH_NativeImage_GetTransformMatrix
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_GetTransformMatrix
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_GetTransformMatrix
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_GetTransformMatrix
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageGetTransformMatrix003, Function | MediumTest | Level1)
 {
     if (image == nullptr) {
@@ -524,8 +530,8 @@ HWTEST_F(NativeImageTest, OHNativeImageGetTransformMatrix003, Function | MediumT
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
 
     for (int32_t i = 0; i < sizeof(testType) / sizeof(int32_t); i++) {
         int code = SET_TRANSFORM;
@@ -555,29 +561,29 @@ HWTEST_F(NativeImageTest, OHNativeImageGetTransformMatrix003, Function | MediumT
 }
 
 float matrixArrV2[][MATRIX_SIZE] = {
-    {1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1},   // 单位矩阵
-    {0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},    // 90度矩阵
-    {-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1},   // 180度矩阵
-    {0, -1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1},  // 270度矩阵
-    {-1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1},  // 水平翻转
-    {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},    // 垂直翻转
-    {0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1},   // 水平*90
-    {0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1},   // 垂直*90
-    {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1},    // 水平*180
-    {-1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1},  // 垂直*180
-    {0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1},   // 水平*270
-    {0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1},   // 垂直*270
+    { 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1 },  // 单位矩阵
+    { 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },   // 90度矩阵
+    { -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1 },  // 180度矩阵
+    { 0, -1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1 }, // 270度矩阵
+    { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1 }, // 水平翻转
+    { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },   // 垂直翻转
+    { 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1 },  // 水平*90
+    { 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1 },  // 垂直*90
+    { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },   // 水平*180
+    { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1 }, // 垂直*180
+    { 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1 },  // 水平*270
+    { 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1 },  // 垂直*270
 };
 
 /*
-* Function: OH_NativeImage_GetTransformMatrix
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_GetTransformMatrix
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_GetTransformMatrix
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_GetTransformMatrix
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageGetTransformMatrix004, Function | MediumTest | Level1)
 {
     if (image == nullptr) {
@@ -598,8 +604,8 @@ HWTEST_F(NativeImageTest, OHNativeImageGetTransformMatrix004, Function | MediumT
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
 
     for (int32_t i = 0; i < sizeof(testType) / sizeof(int32_t); i++) {
         int code = SET_TRANSFORM;
@@ -629,14 +635,14 @@ HWTEST_F(NativeImageTest, OHNativeImageGetTransformMatrix004, Function | MediumT
 }
 
 /*
-* Function: OH_NativeImage_AttachContext
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_AttachContext with another texture
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_AttachContext
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_AttachContext with another texture
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageAttachContext003, Function | MediumTest | Level1)
 {
     int32_t ret = OH_NativeImage_AttachContext(image, textureId2);
@@ -644,16 +650,16 @@ HWTEST_F(NativeImageTest, OHNativeImageAttachContext003, Function | MediumTest |
 }
 
 /*
-* Function: OH_NativeImage_UpdateSurfaceImage
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeWindow_NativeWindowRequestBuffer
-*                  2. call OH_NativeWindow_NativeWindowFlushBuffer
-*                  3. OH_NativeImage_UpdateSurfaceImage after the bound OPENGL ES texture changed
-*                  4. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_UpdateSurfaceImage
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeWindow_NativeWindowRequestBuffer
+ *                  2. call OH_NativeWindow_NativeWindowFlushBuffer
+ *                  3. OH_NativeImage_UpdateSurfaceImage after the bound OPENGL ES texture changed
+ *                  4. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage004, Function | MediumTest | Level1)
 {
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
@@ -661,8 +667,8 @@ HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage004, Function | MediumT
     int32_t ret = OH_NativeWindow_NativeWindowRequestBuffer(nativeWindow, &nativeWindowBuffer, &fenceFd);
     ASSERT_EQ(ret, GSERROR_OK);
 
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
     rect->y = 0x100;
     rect->w = 0x100;
@@ -677,14 +683,14 @@ HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage004, Function | MediumT
 }
 
 /*
-* Function: OH_NativeImage_DetachContext
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_DetachContext
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_DetachContext
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_DetachContext
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageDetachContext004, Function | MediumTest | Level1)
 {
     int32_t ret = OH_NativeImage_DetachContext(image);
@@ -692,14 +698,14 @@ HWTEST_F(NativeImageTest, OHNativeImageDetachContext004, Function | MediumTest |
 }
 
 /*
-* Function: OH_NativeImage_AttachContext
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_AttachContext after OH_NativeImage_DetachContext
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_AttachContext
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_AttachContext after OH_NativeImage_DetachContext
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageAttachContext004, Function | MediumTest | Level1)
 {
     int32_t ret = OH_NativeImage_AttachContext(image, textureId2);
@@ -707,16 +713,16 @@ HWTEST_F(NativeImageTest, OHNativeImageAttachContext004, Function | MediumTest |
 }
 
 /*
-* Function: OH_NativeImage_UpdateSurfaceImage
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeWindow_NativeWindowRequestBuffer
-*                  2. call OH_NativeWindow_NativeWindowFlushBuffer
-*                  3. OH_NativeImage_UpdateSurfaceImage again
-*                  4. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_UpdateSurfaceImage
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeWindow_NativeWindowRequestBuffer
+ *                  2. call OH_NativeWindow_NativeWindowFlushBuffer
+ *                  3. OH_NativeImage_UpdateSurfaceImage again
+ *                  4. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage005, Function | MediumTest | Level1)
 {
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
@@ -724,8 +730,8 @@ HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage005, Function | MediumT
     int32_t ret = OH_NativeWindow_NativeWindowRequestBuffer(nativeWindow, &nativeWindowBuffer, &fenceFd);
     ASSERT_EQ(ret, GSERROR_OK);
 
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
     rect->y = 0x100;
     rect->w = 0x100;
@@ -740,15 +746,15 @@ HWTEST_F(NativeImageTest, OHNativeImageUpdateSurfaceImage005, Function | MediumT
 }
 
 /*
-* Function: OH_NativeImage_GetSurfaceId
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. create image
-*                  2. GetSurfaceId
-*                  2. check ret
-* @tc.require: issueI86VH2
-*/
+ * Function: OH_NativeImage_GetSurfaceId
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. create image
+ *                  2. GetSurfaceId
+ *                  2. check ret
+ * @tc.require: issueI86VH2
+ */
 HWTEST_F(NativeImageTest, OHNativeImageGetSurfaceId001, Function | MediumTest | Level1)
 {
     if (image == nullptr) {
@@ -762,16 +768,16 @@ HWTEST_F(NativeImageTest, OHNativeImageGetSurfaceId001, Function | MediumTest | 
 }
 
 /*
-* Function: OH_NativeImage_SetOnFrameAvailableListener
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. check image and nativeWindow
-*                  2. call OH_NativeImage_SetOnFrameAvailableListener
-*                  3. call OH_NativeWindow_NativeWindowFlushBuffer
-*                  4. check OnFrameAvailable is called
-* @tc.require: issueI86VH2
-*/
+ * Function: OH_NativeImage_SetOnFrameAvailableListener
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. check image and nativeWindow
+ *                  2. call OH_NativeImage_SetOnFrameAvailableListener
+ *                  3. call OH_NativeWindow_NativeWindowFlushBuffer
+ *                  4. check OnFrameAvailable is called
+ * @tc.require: issueI86VH2
+ */
 HWTEST_F(NativeImageTest, OHNativeImageSetOnFrameAvailableListener001, Function | MediumTest | Level1)
 {
     if (image == nullptr) {
@@ -795,8 +801,8 @@ HWTEST_F(NativeImageTest, OHNativeImageSetOnFrameAvailableListener001, Function 
     ret = OH_NativeWindow_NativeWindowRequestBuffer(nativeWindow, &nativeWindowBuffer, &fenceFd);
     ASSERT_EQ(ret, GSERROR_OK);
 
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
     rect->y = 0x100;
     rect->w = 0x100;
@@ -811,14 +817,14 @@ HWTEST_F(NativeImageTest, OHNativeImageSetOnFrameAvailableListener001, Function 
 }
 
 /*
-* Function: OH_NativeImage_UnsetOnFrameAvailableListener
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_UnsetOnFrameAvailableListener
-*                  2. check ret
-* @tc.require: issueI86VH2
-*/
+ * Function: OH_NativeImage_UnsetOnFrameAvailableListener
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_UnsetOnFrameAvailableListener
+ *                  2. check ret
+ * @tc.require: issueI86VH2
+ */
 HWTEST_F(NativeImageTest, OHNativeImageUnsetOnFrameAvailableListener001, Function | MediumTest | Level1)
 {
     int32_t ret = OH_NativeImage_UnsetOnFrameAvailableListener(image);
@@ -826,14 +832,14 @@ HWTEST_F(NativeImageTest, OHNativeImageUnsetOnFrameAvailableListener001, Functio
 }
 
 /*
-* Function: OH_NativeImage_Destroy
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_Destroy by abnormal input
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_Destroy
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_Destroy by abnormal input
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageDestroy001, Function | MediumTest | Level2)
 {
     OH_NativeImage_Destroy(nullptr);
@@ -841,14 +847,14 @@ HWTEST_F(NativeImageTest, OHNativeImageDestroy001, Function | MediumTest | Level
 }
 
 /*
-* Function: OH_NativeImage_Destroy
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_Destroy
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_Destroy
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_Destroy
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageDestroy002, Function | MediumTest | Level1)
 {
     OH_NativeImage_Destroy(&image);
@@ -856,16 +862,16 @@ HWTEST_F(NativeImageTest, OHNativeImageDestroy002, Function | MediumTest | Level
 }
 
 /*
-* Function: OH_NativeImage_AcquireNativeWindowBuffer
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_AcquireNativeWindowBuffer
-*                  2. check ret
-*                  3. call OH_NativeImage_ReleaseNativeWindowBuffer
-*                  4. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_AcquireNativeWindowBuffer
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_AcquireNativeWindowBuffer
+ *                  2. check ret
+ *                  3. call OH_NativeImage_ReleaseNativeWindowBuffer
+ *                  4. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer001, Function | MediumTest | Level1)
 {
     int32_t ret = OH_NativeImage_AcquireNativeWindowBuffer(nullptr, nullptr, nullptr);
@@ -886,16 +892,16 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer001, Function | 
 }
 
 /*
-* Function: OH_NativeImage_AcquireNativeWindowBuffer
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_AcquireNativeWindowBuffer
-*                  2. check ret
-*                  3. call OH_NativeImage_ReleaseNativeWindowBuffer
-*                  4. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_AcquireNativeWindowBuffer
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_AcquireNativeWindowBuffer
+ *                  2. check ret
+ *                  3. call OH_NativeImage_ReleaseNativeWindowBuffer
+ *                  4. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer002, Function | MediumTest | Level1)
 {
     OH_NativeImage* newImage = OH_NativeImage_Create(0, 0);
@@ -911,8 +917,8 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer002, Function | 
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
     rect->y = 0x100;
     rect->w = 0x100;
@@ -940,16 +946,16 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer002, Function | 
 }
 
 /*
-* Function: OH_NativeImage_AcquireNativeWindowBuffer
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_AcquireNativeWindowBuffer
-*                  2. check ret
-*                  3. call OH_NativeImage_ReleaseNativeWindowBuffer
-*                  4. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_AcquireNativeWindowBuffer
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_AcquireNativeWindowBuffer
+ *                  2. check ret
+ *                  3. call OH_NativeImage_ReleaseNativeWindowBuffer
+ *                  4. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer003, Function | MediumTest | Level1)
 {
     OH_NativeImage* newImage = OH_NativeImage_Create(0, 0);
@@ -962,8 +968,8 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer003, Function | 
     int32_t height = 0x100;
     int32_t ret = NativeWindowHandleOpt(newNativeWindow, code, width, height);
     ASSERT_EQ(ret, GSERROR_OK);
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
     rect->y = 0x100;
     rect->w = 0x100;
@@ -1013,16 +1019,16 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer003, Function | 
 }
 
 /*
-* Function: OH_NativeImage_AcquireNativeWindowBuffer
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_NativeImage_AcquireNativeWindowBuffer
-*                  2. check ret
-*                  3. call OH_NativeImage_ReleaseNativeWindowBuffer
-*                  4. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_NativeImage_AcquireNativeWindowBuffer
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_NativeImage_AcquireNativeWindowBuffer
+ *                  2. check ret
+ *                  3. call OH_NativeImage_ReleaseNativeWindowBuffer
+ *                  4. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer004, Function | MediumTest | Level1)
 {
     OH_NativeImage* newImage = OH_NativeImage_Create(0, 0);
@@ -1038,8 +1044,8 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer004, Function | 
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
     rect->y = 0x100;
     rect->w = 0x100;
@@ -1063,7 +1069,7 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer004, Function | 
         ret = OH_NativeImage_AcquireNativeWindowBuffer(newImage, &nativeWindowBuffer, &fenceFd);
         gettimeofday(&acquireEndTime, nullptr);
         acquireTotalTime += (1000000 * (acquireEndTime.tv_sec - acquireStartTime.tv_sec) +
-            (acquireEndTime.tv_usec - acquireStartTime.tv_usec));
+                             (acquireEndTime.tv_usec - acquireStartTime.tv_usec));
         ASSERT_EQ(ret, GSERROR_OK);
         ASSERT_NE(nativeWindowBuffer, nullptr);
 
@@ -1071,11 +1077,11 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer004, Function | 
         ret = OH_NativeImage_ReleaseNativeWindowBuffer(newImage, nativeWindowBuffer, fenceFd);
         gettimeofday(&releaseEndTime, nullptr);
         releaseTotalTime += (1000000 * (releaseEndTime.tv_sec - releaseStartTime.tv_sec) +
-            (releaseEndTime.tv_usec - releaseStartTime.tv_usec));
+                             (releaseEndTime.tv_usec - releaseStartTime.tv_usec));
         ASSERT_EQ(ret, GSERROR_OK);
     }
-    std::cout << "10000 count total time, OH_NativeImage_AcquireNativeWindowBuffer: " << acquireTotalTime << " us" <<
-        " OH_NativeImage_ReleaseNativeWindowBuffer: " << releaseTotalTime << " us" << std::endl;
+    std::cout << "10000 count total time, OH_NativeImage_AcquireNativeWindowBuffer: " << acquireTotalTime << " us"
+              << " OH_NativeImage_ReleaseNativeWindowBuffer: " << releaseTotalTime << " us" << std::endl;
 
     delete rect;
     delete region;
@@ -1083,14 +1089,14 @@ HWTEST_F(NativeImageTest, OHNativeImageAcquireNativeWindowBuffer004, Function | 
 }
 
 /*
-* Function: OH_ConsumerSurface_Create
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_ConsumerSurface_Create
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_ConsumerSurface_Create
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_ConsumerSurface_Create
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OH_ConsumerSurface_Create001, Function | MediumTest | Level1)
 {
     OH_NativeImage* consumerSurface = OH_ConsumerSurface_Create();
@@ -1106,8 +1112,8 @@ HWTEST_F(NativeImageTest, OH_ConsumerSurface_Create001, Function | MediumTest | 
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
     rect->y = 0x100;
     rect->w = 0x100;
@@ -1135,14 +1141,14 @@ HWTEST_F(NativeImageTest, OH_ConsumerSurface_Create001, Function | MediumTest | 
 }
 
 /*
-* Function: OH_ConsumerSurface_Create
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_ConsumerSurface_Create
-*                  2. check ret
-* @tc.require: issueI5KG61
-*/
+ * Function: OH_ConsumerSurface_Create
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_ConsumerSurface_Create
+ *                  2. check ret
+ * @tc.require: issueI5KG61
+ */
 HWTEST_F(NativeImageTest, OH_ConsumerSurface_Create002, Function | MediumTest | Level1)
 {
     struct timeval startTime;
@@ -1159,4 +1165,4 @@ HWTEST_F(NativeImageTest, OH_ConsumerSurface_Create002, Function | MediumTest | 
     }
     std::cout << "10000 count total time, OH_ConsumerSurface_Create: " << totalTime << " us" << std::endl;
 }
-}
+} // namespace OHOS::Rosen

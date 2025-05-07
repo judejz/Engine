@@ -16,28 +16,22 @@
 #ifndef MAPLEBE_INCLUDE_CG_OFFSET_ADJUST_H
 #define MAPLEBE_INCLUDE_CG_OFFSET_ADJUST_H
 
-#include "cgfunc.h"
 #include "cg_phase.h"
+#include "cgfunc.h"
 
 namespace maplebe {
 class FrameFinalize {
 public:
-    explicit FrameFinalize(CGFunc &func) : cgFunc(&func) {}
+  explicit FrameFinalize(CGFunc &func) : cgFunc(&func) {}
 
-    virtual ~FrameFinalize()
-    {
-        cgFunc = nullptr;
-    }
+  virtual ~FrameFinalize() { cgFunc = nullptr; }
 
-    virtual void Run() {}
+  virtual void Run() {}
 
-    std::string PhaseName() const
-    {
-        return "framefinalize";
-    }
+  std::string PhaseName() const { return "framefinalize"; }
 
 protected:
-    CGFunc *cgFunc;
+  CGFunc *cgFunc;
 };
 
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(CgFrameFinalize, maplebe::CGFunc)

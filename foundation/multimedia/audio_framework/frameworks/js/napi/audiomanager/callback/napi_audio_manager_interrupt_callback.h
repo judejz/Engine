@@ -15,11 +15,11 @@
 #ifndef NAPI_AUDIO_MANAGER_INTERRUPT_CALLBACK_H
 #define NAPI_AUDIO_MANAGER_INTERRUPT_CALLBACK_H
 
-#include <uv.h>
+#include "audio_system_manager.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_async_work.h"
-#include "audio_system_manager.h"
+#include <uv.h>
 
 namespace OHOS {
 namespace AudioStandard {
@@ -27,27 +27,29 @@ const std::string INTERRUPT_CALLBACK_NAME = "interrupt";
 
 class NapiAudioManagerInterruptCallback : public AudioManagerCallback {
 public:
-    explicit NapiAudioManagerInterruptCallback(napi_env env);
-    virtual ~NapiAudioManagerInterruptCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    void RemoveCallbackReference(const std::string &callbackName, napi_value args);
-    void RemoveAllCallbackReferences(const std::string &callbackName);
-    int32_t GetInterruptCallbackListSize();
-    void OnInterrupt(const InterruptAction &interruptAction) override;
+  explicit NapiAudioManagerInterruptCallback(napi_env env);
+  virtual ~NapiAudioManagerInterruptCallback();
+  void SaveCallbackReference(const std::string &callbackName, napi_value args);
+  void RemoveCallbackReference(const std::string &callbackName,
+                               napi_value args);
+  void RemoveAllCallbackReferences(const std::string &callbackName);
+  int32_t GetInterruptCallbackListSize();
+  void OnInterrupt(const InterruptAction &interruptAction) override;
 
 private:
-    struct AudioManagerInterruptJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        InterruptAction interruptAction;
-    };
+  struct AudioManagerInterruptJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    InterruptAction interruptAction;
+  };
 
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
-    void OnJsCallbackAudioManagerInterrupt(std::unique_ptr<AudioManagerInterruptJsCallback> &jsCb);
+  static void WorkCallbackInterruptDone(uv_work_t *work, int status);
+  void OnJsCallbackAudioManagerInterrupt(
+      std::unique_ptr<AudioManagerInterruptJsCallback> &jsCb);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::list<std::shared_ptr<AutoRef>> audioManagerInterruptCallbackList_;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::list<std::shared_ptr<AutoRef>> audioManagerInterruptCallbackList_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

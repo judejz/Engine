@@ -98,9 +98,9 @@ void GetAttrOptionsSeriesPoint(
                                    PointInfo& pointInfo) { pointInfo.SetFillColor(Color::FromString(valStr)); } },
                 { "shape",
                     [](const std::string& valStr, PointInfo& pointInfo) {
-                        PointShape shape = (valStr == "circle")
-                                               ? PointShape::CIRCLE
-                                               : (valStr == "square") ? PointShape::SQUARE : PointShape::TRIANGLE;
+                        PointShape shape = (valStr == "circle")   ? PointShape::CIRCLE
+                                           : (valStr == "square") ? PointShape::SQUARE
+                                                                  : PointShape::TRIANGLE;
                         pointInfo.SetPointShape(shape);
                     } },
                 { "size", [](const std::string& valStr,
@@ -145,12 +145,16 @@ void GetChartAttrOptionsSeriesLineStyle(
         if (item->IsNumber(runtime) || item->IsBoolean(runtime) || item->IsString(runtime)) {
             std::string valStr = item->ToString(runtime);
             static const LinearMapNode<void (*)(const std::string&, ChartOptions&)> chartOptionsSeriesLineStyleMap[] = {
-                { "lineGradient", [](const std::string& valStr, ChartOptions& chartOptions) {
-                    chartOptions.SetWholeLineGradient(StringToBool(valStr)); } },
+                { "lineGradient",
+                    [](const std::string& valStr, ChartOptions& chartOptions) {
+                        chartOptions.SetWholeLineGradient(StringToBool(valStr));
+                    } },
                 { "smooth", [](const std::string& valStr,
                                 ChartOptions& chartOptions) { chartOptions.SetSmoothFlag(StringToBool(valStr)); } },
-                { "targetColor", [](const std::string& valStr, ChartOptions& chartOptions) {
-                    chartOptions.SetTargetColor(Color::FromString(valStr)); } },
+                { "targetColor",
+                    [](const std::string& valStr, ChartOptions& chartOptions) {
+                        chartOptions.SetTargetColor(Color::FromString(valStr));
+                    } },
                 { "width", [](const std::string& valStr,
                                ChartOptions& chartOptions) { chartOptions.SetLineWidth(StringToDouble(valStr)); } },
             };

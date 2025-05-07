@@ -16,10 +16,10 @@
 #ifndef NETMANAGER_BASE_GETTYPE_CONTEXT_H
 #define NETMANAGER_BASE_GETTYPE_CONTEXT_H
 
-#include "napi/native_api.h"
 #include "base_context.h"
-#include "nocopyable.h"
+#include "napi/native_api.h"
 #include "net_all_capabilities.h"
+#include "nocopyable.h"
 
 namespace OHOS::NetManagerStandard {
 class GetTypeContext final : public BaseContext {

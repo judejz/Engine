@@ -58,7 +58,7 @@ public:
     static napi_value SetMiterLimit(napi_env env, napi_callback_info info);
     static napi_value GetMiterLimit(napi_env env, napi_callback_info info);
     static napi_value Reset(napi_env env, napi_callback_info info);
-    
+
     Pen* GetPen();
 
 private:

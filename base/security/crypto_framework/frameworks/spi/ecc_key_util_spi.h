@@ -16,14 +16,14 @@
 #ifndef HCF_ECC_KEY_UTIL_SPI_H
 #define HCF_ECC_KEY_UTIL_SPI_H
 
-#include <stdint.h>
-#include "result.h"
 #include "detailed_ecc_key_params.h"
+#include "result.h"
+#include <stdint.h>
 
 typedef struct HcfEccCommParamsSpecSpi HcfEccCommParamsSpecSpi;
 
 struct HcfEccCommParamsSpecSpi {
-    HcfEccCommParamsSpec paramsSpec;
+  HcfEccCommParamsSpec paramsSpec;
 };
 
 #endif

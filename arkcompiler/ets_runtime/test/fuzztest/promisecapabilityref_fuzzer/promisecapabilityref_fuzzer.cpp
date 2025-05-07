@@ -22,56 +22,56 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void PromiseCapabilityRefNewFuzzTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        [[maybe_unused]]Local<PromiseCapabilityRef> capability = PromiseCapabilityRef::New(vm);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void PromiseCapabilityRefResolveFuzzTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<PromiseCapabilityRef> capability = PromiseCapabilityRef::New(vm);
-        Local<StringRef> value = NumberRef::New(vm, (double)size);
-        capability->Resolve(vm, value);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void PromiseCapabilityRefRejectFuzzTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<PromiseCapabilityRef> capability = PromiseCapabilityRef::New(vm);
-        Local<StringRef> value = NumberRef::New(vm, (double)size);
-        capability->Resolve(vm, value);
-        JSNApi::DestroyJSVM(vm);
-    }
+void PromiseCapabilityRefNewFuzzTest([[maybe_unused]] const uint8_t *data,
+                                     size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  [[maybe_unused]] Local<PromiseCapabilityRef> capability =
+      PromiseCapabilityRef::New(vm);
+  JSNApi::DestroyJSVM(vm);
 }
 
+void PromiseCapabilityRefResolveFuzzTest([[maybe_unused]] const uint8_t *data,
+                                         size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<PromiseCapabilityRef> capability = PromiseCapabilityRef::New(vm);
+  Local<StringRef> value = NumberRef::New(vm, (double)size);
+  capability->Resolve(vm, value);
+  JSNApi::DestroyJSVM(vm);
+}
+
+void PromiseCapabilityRefRejectFuzzTest([[maybe_unused]] const uint8_t *data,
+                                        size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<PromiseCapabilityRef> capability = PromiseCapabilityRef::New(vm);
+  Local<StringRef> value = NumberRef::New(vm, (double)size);
+  capability->Resolve(vm, value);
+  JSNApi::DestroyJSVM(vm);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::PromiseCapabilityRefNewFuzzTest(data, size);
-    OHOS::PromiseCapabilityRefResolveFuzzTest(data, size);
-    OHOS::PromiseCapabilityRefRejectFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::PromiseCapabilityRefNewFuzzTest(data, size);
+  OHOS::PromiseCapabilityRefResolveFuzzTest(data, size);
+  OHOS::PromiseCapabilityRefRejectFuzzTest(data, size);
+  return 0;
 }

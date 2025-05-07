@@ -32,21 +32,22 @@ constexpr int DISMATCH = 0;
 constexpr int MATCH = 1;
 
 enum ModeOfCopyDir {
-    DIRMODE_FILE_COPY_THROW_ERR = 0,
-    DIRMODE_FILE_COPY_REPLACE
+  DIRMODE_FILE_COPY_THROW_ERR = 0,
+  DIRMODE_FILE_COPY_REPLACE
 };
 
 class CopyDir final {
 public:
-    static napi_value Sync(napi_env env, napi_callback_info info);
-    static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
 };
 
 struct ConflictFiles {
-    std::string srcFiles;
-    std::string destFiles;
-    ConflictFiles(const std::string& src, const std::string& dest) : srcFiles(src), destFiles(dest) {}
-    ~ConflictFiles() = default;
+  std::string srcFiles;
+  std::string destFiles;
+  ConflictFiles(const std::string &src, const std::string &dest)
+      : srcFiles(src), destFiles(dest) {}
+  ~ConflictFiles() = default;
 };
 
 const std::string PROCEDURE_COPYDIR_NAME = "FileIOCopyDir";

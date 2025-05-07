@@ -23,11 +23,11 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsCjsRequire : public base::BuiltinsBase {
 public:
-    static JSTaggedValue CjsRequireConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue CjsRequireConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Main(EcmaRuntimeCallInfo *msg);
+  static JSTaggedValue Main(EcmaRuntimeCallInfo *msg);
 
-    static JSTaggedValue Resolve(EcmaRuntimeCallInfo *msg);
+  static JSTaggedValue Resolve(EcmaRuntimeCallInfo *msg);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_CJS_REQUIRE_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_CJS_REQUIRE_H

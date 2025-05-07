@@ -13,16 +13,14 @@
  * limitations under the License.
  */
 
-#include "image/bitmap.h"
-
 #include "impl_factory.h"
+
+#include "image/bitmap.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-Pixmap::Pixmap()
-    : pixmapImplPtr_(ImplFactory::CreatePixmapImpl())
-{}
+Pixmap::Pixmap() : pixmapImplPtr_(ImplFactory::CreatePixmapImpl()) {}
 
 Pixmap::Pixmap(const ImageInfo& imageInfo, const void* addr, size_t rowBytes)
     : pixmapImplPtr_(ImplFactory::CreatePixmapImpl(imageInfo, addr, rowBytes))

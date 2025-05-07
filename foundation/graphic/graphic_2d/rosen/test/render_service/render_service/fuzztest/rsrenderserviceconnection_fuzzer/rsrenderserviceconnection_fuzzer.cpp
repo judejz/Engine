@@ -45,7 +45,6 @@ constexpr size_t MAX_SIZE = 4;
 constexpr size_t SCREEN_WIDTH = 100;
 constexpr size_t SCREEN_HEIGHT = 100;
 
-
 namespace {
 const uint8_t* g_data = nullptr;
 size_t g_size = 0;
@@ -81,7 +80,7 @@ bool DoRegisterApplicationAgent(const uint8_t* data, size_t size)
     g_data = data;
     g_size = size;
     g_pos = 0;
-    
+
     auto rsConn = RSRenderServiceConnectHub::GetRenderService();
     if (rsConn == nullptr) {
         return false;
@@ -685,7 +684,7 @@ bool DoGetScreenHDRCapability(const uint8_t* data, size_t size)
     if (size < MAX_SIZE) {
         return false;
     }
-    
+
     g_data = data;
     g_size = size;
     g_pos = 0;
@@ -749,7 +748,7 @@ bool DoShowWatermark(const uint8_t* data, size_t size)
     g_data = data;
     g_size = size;
     g_pos = 0;
-    
+
     auto rsConn = RSRenderServiceConnectHub::GetRenderService();
     if (rsConn == nullptr) {
         return false;
@@ -773,7 +772,7 @@ bool DoTakeSurfaceCapture(const uint8_t* data, size_t size)
     g_data = data;
     g_size = size;
     g_pos = 0;
-    
+
     auto rsConn = RSRenderServiceConnectHub::GetRenderService();
     if (rsConn == nullptr) {
         return false;
@@ -801,7 +800,7 @@ bool DoSetScreenChangeCallback(const uint8_t* data, size_t size)
     if (size < MAX_SIZE) {
         return false;
     }
-    
+
     auto rsConn = RSRenderServiceConnectHub::GetRenderService();
     if (rsConn == nullptr) {
         return false;

@@ -28,58 +28,55 @@
 namespace OHOS {
 namespace MMI {
 class KeyEventInputSubscribeManager final {
-    DECLARE_SINGLETON(KeyEventInputSubscribeManager);
+  DECLARE_SINGLETON(KeyEventInputSubscribeManager);
 
 public:
-    class SubscribeKeyEventInfo {
-    public:
-        SubscribeKeyEventInfo(std::shared_ptr<KeyOption> keyOption,
-            std::function<void(std::shared_ptr<KeyEvent>)> callback);
-        ~SubscribeKeyEventInfo() = default;
-
-        int32_t GetSubscribeId() const
-        {
-            return subscribeId_;
-        }
-
-        std::shared_ptr<KeyOption> GetKeyOption() const
-        {
-            return keyOption_;
-        }
-
-        std::function<void(std::shared_ptr<KeyEvent>)> GetCallback() const
-        {
-            return callback_;
-        }
-
-        bool operator<(const SubscribeKeyEventInfo &other) const;
-
-    private:
-        std::shared_ptr<KeyOption> keyOption_ { nullptr };
-        std::function<void(std::shared_ptr<KeyEvent>)> callback_ { nullptr };
-        int32_t subscribeId_ { -1 };
-    };
-
-public:
-    DISALLOW_MOVE(KeyEventInputSubscribeManager);
-
-    int32_t SubscribeKeyEvent(std::shared_ptr<KeyOption> keyOption,
+  class SubscribeKeyEventInfo {
+  public:
+    SubscribeKeyEventInfo(
+        std::shared_ptr<KeyOption> keyOption,
         std::function<void(std::shared_ptr<KeyEvent>)> callback);
-    int32_t UnsubscribeKeyEvent(int32_t subscribeId);
+    ~SubscribeKeyEventInfo() = default;
 
-    int32_t OnSubscribeKeyEventCallback(std::shared_ptr<KeyEvent> event, int32_t subscribeId);
-    void OnConnected();
+    int32_t GetSubscribeId() const { return subscribeId_; }
+
+    std::shared_ptr<KeyOption> GetKeyOption() const { return keyOption_; }
+
+    std::function<void(std::shared_ptr<KeyEvent>)> GetCallback() const {
+      return callback_;
+    }
+
+    bool operator<(const SubscribeKeyEventInfo &other) const;
+
+  private:
+    std::shared_ptr<KeyOption> keyOption_{nullptr};
+    std::function<void(std::shared_ptr<KeyEvent>)> callback_{nullptr};
+    int32_t subscribeId_{-1};
+  };
+
+public:
+  DISALLOW_MOVE(KeyEventInputSubscribeManager);
+
+  int32_t
+  SubscribeKeyEvent(std::shared_ptr<KeyOption> keyOption,
+                    std::function<void(std::shared_ptr<KeyEvent>)> callback);
+  int32_t UnsubscribeKeyEvent(int32_t subscribeId);
+
+  int32_t OnSubscribeKeyEventCallback(std::shared_ptr<KeyEvent> event,
+                                      int32_t subscribeId);
+  void OnConnected();
 
 private:
-    const SubscribeKeyEventInfo* GetSubscribeKeyEvent(int32_t id);
+  const SubscribeKeyEventInfo *GetSubscribeKeyEvent(int32_t id);
 
 private:
-    std::set<SubscribeKeyEventInfo> subscribeInfos_;
-    static int32_t subscribeIdManager_;
-    std::mutex mtx_;
+  std::set<SubscribeKeyEventInfo> subscribeInfos_;
+  static int32_t subscribeIdManager_;
+  std::mutex mtx_;
 };
 
-#define KeyEventInputSubscribeMgr ::OHOS::Singleton<KeyEventInputSubscribeManager>::GetInstance()
+#define KeyEventInputSubscribeMgr                                              \
+  ::OHOS::Singleton<KeyEventInputSubscribeManager>::GetInstance()
 } // namespace MMI
 } // namespace OHOS
 #endif // KEY_EVENT_INPUT_SUBSCRIBE_MANAGER_H

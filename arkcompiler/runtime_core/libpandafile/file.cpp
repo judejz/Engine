@@ -195,8 +195,8 @@ std::unique_ptr<const panda_file::File> OpenPandaFileFromZip(FILE *fp, std::stri
     }
     bool try_default = archive_filename.empty();
     if (!try_default && LocateFile(zipfile, archive_filename.data()) != ZIPARCHIVE_OK) {
-        LOG(INFO, PANDAFILE) << "Can't find entry with name '" <<
-            archive_filename << "', will try " << ARCHIVE_FILENAME;
+        LOG(INFO, PANDAFILE) << "Can't find entry with name '" << archive_filename << "', will try "
+                             << ARCHIVE_FILENAME;
         try_default = true;
     }
     if (try_default && LocateFile(zipfile, ARCHIVE_FILENAME) != ZIPARCHIVE_OK) {
@@ -224,8 +224,8 @@ std::unique_ptr<const panda_file::File> OpenPandaFileFromZip(FILE *fp, std::stri
         return nullptr;
     }
     GetCurrentFileOffset(zipfile, &entry);
-    std::unique_ptr<const panda_file::File> file = HandleArchive(zipfile, fp, location, entry,
-                                                                 archive_filename, open_mode);
+    std::unique_ptr<const panda_file::File> file =
+        HandleArchive(zipfile, fp, location, entry, archive_filename, open_mode);
     CloseCurrentFile(zipfile);
     OpenPandaFileFromZipErrorHandler(zipfile);
     return file;
@@ -614,33 +614,33 @@ bool CheckHeader(const os::mem::ConstBytePtr &ptr, const std::string_view &filen
     }
 
     if (!CheckHeaderElementOffset<uint8_t>(header->foreign_off, header->foreign_size, header->file_size)) {
-        LOG(ERROR, PANDAFILE) << "Invalid panda file foreign_off " << header->foreign_off <<
-            " or foreign_size " << header->foreign_size;
+        LOG(ERROR, PANDAFILE) << "Invalid panda file foreign_off " << header->foreign_off << " or foreign_size "
+                              << header->foreign_size;
         return false;
     }
 
     if (!CheckHeaderElementOffset(header->class_idx_off, header->num_classes, header->file_size)) {
-        LOG(ERROR, PANDAFILE) << "Invalid panda file class_idx_off " << header->class_idx_off <<
-            " or num_classes " << header->num_classes;
+        LOG(ERROR, PANDAFILE) << "Invalid panda file class_idx_off " << header->class_idx_off << " or num_classes "
+                              << header->num_classes;
         return false;
     }
 
     if (!CheckHeaderElementOffset(header->lnp_idx_off, header->num_lnps, header->file_size)) {
-        LOG(ERROR, PANDAFILE) << "Invalid panda file lnp_idx_off " << header->lnp_idx_off <<
-            " or num_lnps " << header->num_lnps;
+        LOG(ERROR, PANDAFILE) << "Invalid panda file lnp_idx_off " << header->lnp_idx_off << " or num_lnps "
+                              << header->num_lnps;
         return false;
     }
 
     if (!CheckHeaderElementOffset(header->literalarray_idx_off, header->num_literalarrays, header->file_size)) {
-        LOG(ERROR, PANDAFILE) << "Invalid panda file literalarray_idx_off " << header->literalarray_idx_off <<
-            " or num_literalarrays " << header->num_literalarrays;
+        LOG(ERROR, PANDAFILE) << "Invalid panda file literalarray_idx_off " << header->literalarray_idx_off
+                              << " or num_literalarrays " << header->num_literalarrays;
         return false;
     }
 
     if (!CheckHeaderElementOffset<File::IndexHeader>(header->index_section_off, header->num_indexes,
-        header->file_size)) {
-        LOG(ERROR, PANDAFILE) << "Invalid panda file index_section_off " << header->index_section_off <<
-            " or num_indexes " << header->num_indexes;
+                                                     header->file_size)) {
+        LOG(ERROR, PANDAFILE) << "Invalid panda file index_section_off " << header->index_section_off
+                              << " or num_indexes " << header->num_indexes;
         return false;
     }
 
@@ -659,23 +659,24 @@ void CheckFileVersion(const std::array<uint8_t, File::VERSION_SIZE> &file_versio
     }
     if (file_version < minVersion) {
         LOG(LOG_LEVEL, PANDAFILE) << "Unable to open file '" << filename << "' with abc file version "
-            << VersionToString(file_version)
-            << ". Minimum supported abc file version on the current system image is " << VersionToString(minVersion)
-            << ". Please upgrade the sdk tools to generate supported version of abc files "
-            << "or execute the abc file on former version of system image";
+                                  << VersionToString(file_version)
+                                  << ". Minimum supported abc file version on the current system image is "
+                                  << VersionToString(minVersion)
+                                  << ". Please upgrade the sdk tools to generate supported version of abc files "
+                                  << "or execute the abc file on former version of system image";
     } else if (file_version > version) {
-        LOG(LOG_LEVEL, PANDAFILE) << "Unable to open file '" << filename << "' with abc file version "
-            << VersionToString(file_version)
+        LOG(LOG_LEVEL, PANDAFILE)
+            << "Unable to open file '" << filename << "' with abc file version " << VersionToString(file_version)
             << ". Maximum supported abc file version on the current system image is " << VersionToString(version)
             << ". Please upgrade the system image or use former version of SDK tools to generate abc files";
     } else if (incompatibleVersion.count(file_version) != 0) {
         LOG(LOG_LEVEL, PANDAFILE) << "Unable to open file '" << filename << "' with  abc file version "
-            << VersionToString(file_version) << ". Current system image version is "
-            << VersionToString(version) << ", while abc file version is " << VersionToString(file_version)
-            << ". The version "<< VersionToString(file_version)
-            << " is not a compatible version, can't run on system image of version " << VersionToString(version)
-            << ". Please use sdk tools and system image in pairs "
-            << "and make the version of sdk tools and system image consistent";
+                                  << VersionToString(file_version) << ". Current system image version is "
+                                  << VersionToString(version) << ", while abc file version is "
+                                  << VersionToString(file_version) << ". The version " << VersionToString(file_version)
+                                  << " is not a compatible version, can't run on system image of version "
+                                  << VersionToString(version) << ". Please use sdk tools and system image in pairs "
+                                  << "and make the version of sdk tools and system image consistent";
     }
 #undef LOG_LEVEL
 }

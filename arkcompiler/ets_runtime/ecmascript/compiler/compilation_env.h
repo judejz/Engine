@@ -16,8 +16,8 @@
 #ifndef ECMASCRIPT_COMPILER_COMPILATION_ENV_H
 #define ECMASCRIPT_COMPILER_COMPILATION_ENV_H
 
-#include "ecmascript/js_thread.h"
 #include "ecmascript/js_handle.h"
+#include "ecmascript/js_thread.h"
 #include "ecmascript/pgo_profiler/pgo_utils.h"
 
 namespace panda::ecmascript {
@@ -30,97 +30,91 @@ class PGOProfiler;
 };
 class CompilationEnv {
 public:
-    CompilationEnv(EcmaVM *vm);
-    virtual ~CompilationEnv() = default;
-    virtual bool IsJitCompiler() const
-    {
-        return false;
-    }
-    virtual bool IsAotCompiler() const
-    {
-        return false;
-    }
-    EcmaVM *GetEcmaVM() const
-    {
-        return vm_;
-    }
+  CompilationEnv(EcmaVM *vm);
+  virtual ~CompilationEnv() = default;
+  virtual bool IsJitCompiler() const { return false; }
+  virtual bool IsAotCompiler() const { return false; }
+  EcmaVM *GetEcmaVM() const { return vm_; }
 
-    JSThread *GetJSThread() const
-    {
-        return thread_;
-    }
+  JSThread *GetJSThread() const { return thread_; }
 
-    kungfu::PGOTypeManager *GetPTManager() const
-    {
-        return ptManager_;
-    }
+  kungfu::PGOTypeManager *GetPTManager() const { return ptManager_; }
 
-    NativeAreaAllocator *GetNativeAreaAllocator() const;
-    virtual JSRuntimeOptions &GetJSOptions() = 0;
-    virtual std::shared_ptr<pgo::PGOProfiler> GetPGOProfiler() const;
+  NativeAreaAllocator *GetNativeAreaAllocator() const;
+  virtual JSRuntimeOptions &GetJSOptions() = 0;
+  virtual std::shared_ptr<pgo::PGOProfiler> GetPGOProfiler() const;
 
-    // thread
-    virtual const CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>> &GetArrayHClassIndexMap() const = 0;
-    virtual const BuiltinHClassEntries &GetBuiltinHClassEntries() const = 0;
-    virtual JSHClass *GetBuiltinPrototypeHClass(BuiltinTypeId type) const = 0;
+  // thread
+  virtual const CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>> &
+  GetArrayHClassIndexMap() const = 0;
+  virtual const BuiltinHClassEntries &GetBuiltinHClassEntries() const = 0;
+  virtual JSHClass *GetBuiltinPrototypeHClass(BuiltinTypeId type) const = 0;
 
-    // context
-    virtual JSTaggedValue FindConstpool(const JSPandaFile *jsPandaFile, panda_file::File::EntityId id) const = 0;
-    virtual JSTaggedValue FindConstpool(const JSPandaFile *jsPandaFile, int32_t index) const = 0;
-    virtual JSTaggedValue FindOrCreateUnsharedConstpool(const uint32_t methodOffset) const = 0;
-    virtual JSTaggedValue FindOrCreateUnsharedConstpool(JSTaggedValue sharedConstpool) const = 0;
-    virtual JSHandle<ConstantPool> FindOrCreateConstPool(const JSPandaFile *jsPandaFile,
-        panda_file::File::EntityId id) = 0;
-    virtual JSTaggedValue GetConstantPoolByMethodOffset(const uint32_t methodOffset) const = 0;
+  // context
+  virtual JSTaggedValue FindConstpool(const JSPandaFile *jsPandaFile,
+                                      panda_file::File::EntityId id) const = 0;
+  virtual JSTaggedValue FindConstpool(const JSPandaFile *jsPandaFile,
+                                      int32_t index) const = 0;
+  virtual JSTaggedValue
+  FindOrCreateUnsharedConstpool(const uint32_t methodOffset) const = 0;
+  virtual JSTaggedValue
+  FindOrCreateUnsharedConstpool(JSTaggedValue sharedConstpool) const = 0;
+  virtual JSHandle<ConstantPool>
+  FindOrCreateConstPool(const JSPandaFile *jsPandaFile,
+                        panda_file::File::EntityId id) = 0;
+  virtual JSTaggedValue
+  GetConstantPoolByMethodOffset(const uint32_t methodOffset) const = 0;
 
-    // ConstantPool
-    virtual JSTaggedValue GetArrayLiteralFromCache(JSTaggedValue constpool, uint32_t index, CString entry) const = 0;
-    virtual JSTaggedValue GetObjectLiteralFromCache(JSTaggedValue constpool, uint32_t index, CString entry) const = 0;
-    virtual JSTaggedValue GetMethodFromCache(JSTaggedValue constpool, uint32_t index) const = 0;
-    virtual panda_file::File::EntityId GetIdFromCache(JSTaggedValue constpool, uint32_t index) const = 0;
-    virtual JSTaggedValue GetStringFromConstantPool(const uint32_t methodOffset, const uint16_t cpIdx,
-        bool allowAlloc = true) const = 0;
+  // ConstantPool
+  virtual JSTaggedValue GetArrayLiteralFromCache(JSTaggedValue constpool,
+                                                 uint32_t index,
+                                                 CString entry) const = 0;
+  virtual JSTaggedValue GetObjectLiteralFromCache(JSTaggedValue constpool,
+                                                  uint32_t index,
+                                                  CString entry) const = 0;
+  virtual JSTaggedValue GetMethodFromCache(JSTaggedValue constpool,
+                                           uint32_t index) const = 0;
+  virtual panda_file::File::EntityId GetIdFromCache(JSTaggedValue constpool,
+                                                    uint32_t index) const = 0;
+  virtual JSTaggedValue
+  GetStringFromConstantPool(const uint32_t methodOffset, const uint16_t cpIdx,
+                            bool allowAlloc = true) const = 0;
 
-    // GlobalEnv
-    virtual JSHandle<GlobalEnv> GetGlobalEnv() const = 0;
+  // GlobalEnv
+  virtual JSHandle<GlobalEnv> GetGlobalEnv() const = 0;
 
-    // GlobalConstants
-    virtual const GlobalEnvConstants *GlobalConstants() const = 0;
+  // GlobalConstants
+  virtual const GlobalEnvConstants *GlobalConstants() const = 0;
 
-    virtual JSThread *GetHostThread() const
-    {
-        ASSERT(0);
-        return nullptr;
-    }
+  virtual JSThread *GetHostThread() const {
+    ASSERT(0);
+    return nullptr;
+  }
 
-    virtual JSPandaFile *GetJSPandaFile() const
-    {
-        ASSERT(0);
-        return nullptr;
-    }
+  virtual JSPandaFile *GetJSPandaFile() const {
+    ASSERT(0);
+    return nullptr;
+  }
 
-    virtual MethodLiteral *GetMethodLiteral() const
-    {
-        ASSERT(0);
-        return nullptr;
-    }
-    
-    virtual const uint8_t *GetMethodPcStart() const
-    {
-        ASSERT(0);
-        return nullptr;
-    }
+  virtual MethodLiteral *GetMethodLiteral() const {
+    ASSERT(0);
+    return nullptr;
+  }
 
-    virtual pgo::ApEntityId GetMethodAbcId() const
-    {
-        ASSERT(0);
-        return 0;
-    }
+  virtual const uint8_t *GetMethodPcStart() const {
+    ASSERT(0);
+    return nullptr;
+  }
+
+  virtual pgo::ApEntityId GetMethodAbcId() const {
+    ASSERT(0);
+    return 0;
+  }
 
 protected:
-    EcmaVM *vm_ {nullptr};
-    JSThread *thread_ {nullptr};
-    kungfu::PGOTypeManager *ptManager_ {nullptr};
+  EcmaVM *vm_{nullptr};
+  JSThread *thread_{nullptr};
+  kungfu::PGOTypeManager *ptManager_{nullptr};
 };
 } // namespace panda::ecmascript
-#endif  // ECMASCRIPT_COMPILER_COMPILATION_ENV_H
+#endif // ECMASCRIPT_COMPILER_COMPILATION_ENV_H

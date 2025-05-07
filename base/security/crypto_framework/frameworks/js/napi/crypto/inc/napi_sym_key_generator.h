@@ -16,33 +16,36 @@
 #ifndef HCF_NAPI_SYM_KEY_GENERATOR_H
 #define HCF_NAPI_SYM_KEY_GENERATOR_H
 
-#include <cstdint>
 #include "log.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "sym_key_generator.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiSymKeyGenerator {
 public:
-    explicit NapiSymKeyGenerator(HcfSymKeyGenerator *generator);
-    ~NapiSymKeyGenerator();
-    HcfSymKeyGenerator *GetSymKeyGenerator() const;
+  explicit NapiSymKeyGenerator(HcfSymKeyGenerator *generator);
+  ~NapiSymKeyGenerator();
+  HcfSymKeyGenerator *GetSymKeyGenerator() const;
 
-    static void DefineSymKeyGeneratorJSClass(napi_env env, napi_value exports);
-    static napi_value CreateSymKeyGenerator(napi_env env, napi_callback_info info);
-    static napi_value SymKeyGeneratorConstructor(napi_env env, napi_callback_info info);
-    static napi_value JsGenerateSymKey(napi_env env, napi_callback_info info);
-    static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
-    static napi_value JsConvertKey(napi_env env, napi_callback_info info);
-    static napi_value JsGenerateSymKeySync(napi_env env, napi_callback_info info);
-    static napi_value JsConvertKeySync(napi_env env, napi_callback_info info);
+  static void DefineSymKeyGeneratorJSClass(napi_env env, napi_value exports);
+  static napi_value CreateSymKeyGenerator(napi_env env,
+                                          napi_callback_info info);
+  static napi_value SymKeyGeneratorConstructor(napi_env env,
+                                               napi_callback_info info);
+  static napi_value JsGenerateSymKey(napi_env env, napi_callback_info info);
+  static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
+  static napi_value JsConvertKey(napi_env env, napi_callback_info info);
+  static napi_value JsGenerateSymKeySync(napi_env env, napi_callback_info info);
+  static napi_value JsConvertKeySync(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
+
 private:
-    HcfSymKeyGenerator *generator_;
+  HcfSymKeyGenerator *generator_;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

@@ -14,20 +14,22 @@
  */
 
 #include "vsync_connection_stub.h"
+
 #include <unistd.h>
-#include "graphic_common.h"
+
 #include "accesstoken_kit.h"
+#include "graphic_common.h"
 #include "ipc_skeleton.h"
 #include "vsync_log.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace {
-    const std::string RSS_PROCESS_NAME = "resource_schedule_service";
+const std::string RSS_PROCESS_NAME = "resource_schedule_service";
 }
 
-int32_t VSyncConnectionStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+int32_t VSyncConnectionStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     auto remoteDescriptor = data.ReadInterfaceToken();
     if (GetDescriptor() != remoteDescriptor) {

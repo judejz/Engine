@@ -18,23 +18,23 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "get_object.h"
-#include "rosen_text/typography.h"
-#include "rosen_text/typography_create.h"
-
 #include "drawing_brush.h"
 #include "drawing_filter.h"
 #include "drawing_shader_effect.h"
 #include "drawing_shadow_layer.h"
 #include "drawing_types.h"
+#include "get_object.h"
+#include "rosen_text/typography.h"
+#include "rosen_text/typography_create.h"
+
 #include "draw/brush.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 namespace {
-    constexpr uint32_t PATH_TWO = 2;
-    constexpr uint32_t PATH_TWENTY_NINE = 29;
+constexpr uint32_t PATH_TWO = 2;
+constexpr uint32_t PATH_TWENTY_NINE = 29;
 } // namespace
 
 void BrushFuzzTest000(const uint8_t* data, size_t size)
@@ -93,7 +93,7 @@ void BrushFuzzTest001(const uint8_t* data, size_t size)
 
     OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
 
-    OH_Drawing_ShaderEffect*  ShaderEffect = OH_Drawing_ShaderEffectCreateColorShader(color);
+    OH_Drawing_ShaderEffect* ShaderEffect = OH_Drawing_ShaderEffectCreateColorShader(color);
     OH_Drawing_BrushSetShaderEffect(nullptr, ShaderEffect);
     OH_Drawing_BrushSetShaderEffect(brush, nullptr);
     OH_Drawing_BrushSetShaderEffect(brush, ShaderEffect);
@@ -105,7 +105,7 @@ void BrushFuzzTest001(const uint8_t* data, size_t size)
 
     OH_Drawing_BrushSetBlendMode(nullptr, static_cast<OH_Drawing_BlendMode>(enum_1 % PATH_TWENTY_NINE));
     OH_Drawing_BrushSetBlendMode(brush, static_cast<OH_Drawing_BlendMode>(enum_1 % PATH_TWENTY_NINE));
-     
+
     OH_Drawing_ShadowLayerDestroy(ShadowLayer);
     OH_Drawing_ShaderEffectDestroy(ShaderEffect);
     OH_Drawing_BrushDestroy(brush);

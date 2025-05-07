@@ -140,8 +140,7 @@ private:
 class TextLayoutElement : public SecurityComponentLayoutElement {
 public:
     TextLayoutElement() {};
-    void Init(RefPtr<SecurityComponentLayoutProperty>& property,
-        RefPtr<LayoutWrapper>& textWrap);
+    void Init(RefPtr<SecurityComponentLayoutProperty>& property, RefPtr<LayoutWrapper>& textWrap);
     ~TextLayoutElement() = default;
 
     double ShrinkWidth(double reduceSize) override;
@@ -152,8 +151,8 @@ public:
 
     void DoMeasure(bool isVertical, float minWidth, float leftSpace);
 
-    bool TryShrinkTextWidth(SizeF& point, SizeF& circlePoint, bool maxSpaceToShrink, float maxDistance,
-        float threshold);
+    bool TryShrinkTextWidth(
+        SizeF& point, SizeF& circlePoint, bool maxSpaceToShrink, float maxDistance, float threshold);
 
     float pow(float value)
     {
@@ -164,8 +163,8 @@ private:
     void UpdateSize(bool isWidth);
     void MeasureMinTextSize();
     void ChooseExactFontSize(RefPtr<TextLayoutProperty>& property, bool isWidth);
-    std::optional<SizeF> GetMeasureTextSize(const std::string& data,
-        const Dimension& fontSize, FontWeight fontWeight, float constraintWidth);
+    std::optional<SizeF> GetMeasureTextSize(
+        const std::string& data, const Dimension& fontSize, FontWeight fontWeight, float constraintWidth);
     void MeasureForWidth(float width);
 
     bool isExist_ = false;

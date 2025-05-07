@@ -26,45 +26,51 @@ using namespace OHOS::AppDataMgrJsKit;
 
 namespace OHOS {
 namespace DataAbilityJsKit {
-napi_value CreateRdbPredicates(napi_env env, napi_callback_info info)
-{
-    size_t argc = 2;
-    napi_value args[2] = { 0 };
-    napi_value thiz = nullptr;
-    NAPI_CALL(env, napi_get_cb_info(env, info, &argc, args, &thiz, nullptr));
-    // "2" argc is tablename and the object that contains the predicates
-    NAPI_ASSERT(env, argc == 2, "DataAbilityJsKit::CreateRdbPredicates Invalid argvs!");
+napi_value CreateRdbPredicates(napi_env env, napi_callback_info info) {
+  size_t argc = 2;
+  napi_value args[2] = {0};
+  napi_value thiz = nullptr;
+  NAPI_CALL(env, napi_get_cb_info(env, info, &argc, args, &thiz, nullptr));
+  // "2" argc is tablename and the object that contains the predicates
+  NAPI_ASSERT(env, argc == 2,
+              "DataAbilityJsKit::CreateRdbPredicates Invalid argvs!");
 
-    LOG_DEBUG("DataAbilityJsKit::CreateRdbPredicates argc is %{public}zu", argc);
-    napi_valuetype valueType = napi_undefined;
-    NAPI_CALL(env, napi_typeof(env, args[0], &valueType));
-    NAPI_ASSERT(env, valueType == napi_string, "Table name should be a string.");
-    std::string tableName = JSUtils::Convert2String(env, args[0]);
+  LOG_DEBUG("DataAbilityJsKit::CreateRdbPredicates argc is %{public}zu", argc);
+  napi_valuetype valueType = napi_undefined;
+  NAPI_CALL(env, napi_typeof(env, args[0], &valueType));
+  NAPI_ASSERT(env, valueType == napi_string, "Table name should be a string.");
+  std::string tableName = JSUtils::Convert2String(env, args[0]);
 
-    NAPI_CALL(env, napi_typeof(env, args[1], &valueType));
-    NAPI_ASSERT(env, valueType == napi_object, "Table name should be an object.");
-    DataAbilityPredicatesProxy *dataAbilityPredicatesProxy = nullptr;
-    NAPI_CALL(env, napi_unwrap(env, args[1], reinterpret_cast<void **>(&dataAbilityPredicatesProxy)));
+  NAPI_CALL(env, napi_typeof(env, args[1], &valueType));
+  NAPI_ASSERT(env, valueType == napi_object, "Table name should be an object.");
+  DataAbilityPredicatesProxy *dataAbilityPredicatesProxy = nullptr;
+  NAPI_CALL(
+      env, napi_unwrap(env, args[1],
+                       reinterpret_cast<void **>(&dataAbilityPredicatesProxy)));
 
-    auto absPredicates = dataAbilityPredicatesProxy->GetPredicates();
-    auto predicates = new NativeRdb::RdbPredicates(tableName);
-    NativeRdb::PredicatesUtils::SetWhereClauseAndArgs(
-        predicates, absPredicates->GetWhereClause(), absPredicates->GetBindArgs());
-    NativeRdb::PredicatesUtils::SetAttributes(predicates, absPredicates->IsDistinct(),
-        absPredicates->GetIndex(), absPredicates->GetGroup(), absPredicates->GetOrder(), absPredicates->GetLimit(),
-        absPredicates->GetOffset());
+  auto absPredicates = dataAbilityPredicatesProxy->GetPredicates();
+  auto predicates = new NativeRdb::RdbPredicates(tableName);
+  NativeRdb::PredicatesUtils::SetWhereClauseAndArgs(
+      predicates, absPredicates->GetWhereClause(),
+      absPredicates->GetBindArgs());
+  NativeRdb::PredicatesUtils::SetAttributes(
+      predicates, absPredicates->IsDistinct(), absPredicates->GetIndex(),
+      absPredicates->GetGroup(), absPredicates->GetOrder(),
+      absPredicates->GetLimit(), absPredicates->GetOffset());
 
-    return RdbJsKit::RdbPredicatesProxy::NewInstance(env, std::shared_ptr<NativeRdb::RdbPredicates>(predicates));
+  return RdbJsKit::RdbPredicatesProxy::NewInstance(
+      env, std::shared_ptr<NativeRdb::RdbPredicates>(predicates));
 }
 
-napi_value InitPredicatesUtils(napi_env env, napi_value exports)
-{
-    LOG_INFO("Init InitPredicatesUtils");
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("createRdbPredicates", CreateRdbPredicates),
-    };
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(properties) / sizeof(*properties), properties));
-    return exports;
+napi_value InitPredicatesUtils(napi_env env, napi_value exports) {
+  LOG_INFO("Init InitPredicatesUtils");
+  napi_property_descriptor properties[] = {
+      DECLARE_NAPI_FUNCTION("createRdbPredicates", CreateRdbPredicates),
+  };
+  NAPI_CALL(env, napi_define_properties(
+                     env, exports, sizeof(properties) / sizeof(*properties),
+                     properties));
+  return exports;
 }
 } // namespace DataAbilityJsKit
 } // namespace OHOS

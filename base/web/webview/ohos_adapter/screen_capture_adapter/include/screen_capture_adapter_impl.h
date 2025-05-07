@@ -64,6 +64,6 @@ private:
     std::shared_ptr<Media::ScreenCaptureCallBack> screenCaptureCallback_ = nullptr;
 };
 
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // SCREEN_CAPTURE_ADAPTER_IMPL_H
+#endif // SCREEN_CAPTURE_ADAPTER_IMPL_H

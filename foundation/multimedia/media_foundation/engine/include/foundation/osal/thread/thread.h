@@ -25,47 +25,47 @@ namespace OHOS {
 namespace Media {
 namespace OSAL {
 enum class ThreadPriority : int {
-    LOW = 9,
-    NORMAL = 16,
-    MIDDLE = 24,
-    HIGH = 32,
-    HIGHEST = 39,
+  LOW = 9,
+  NORMAL = 16,
+  MIDDLE = 24,
+  HIGH = 32,
+  HIGHEST = 39,
 };
 
 class Thread {
 public:
-    explicit Thread(ThreadPriority priority = ThreadPriority::HIGH) noexcept;
+  explicit Thread(ThreadPriority priority = ThreadPriority::HIGH) noexcept;
 
-    Thread(const Thread&) = delete;
+  Thread(const Thread &) = delete;
 
-    Thread& operator=(const Thread&) = delete;
+  Thread &operator=(const Thread &) = delete;
 
-    Thread(Thread&& other) noexcept;
+  Thread(Thread &&other) noexcept;
 
-    Thread& operator=(Thread&& other) noexcept;
+  Thread &operator=(Thread &&other) noexcept;
 
-    virtual ~Thread() noexcept;
+  virtual ~Thread() noexcept;
 
-    bool HasThread() const noexcept;
+  bool HasThread() const noexcept;
 
-    void SetName(const std::string& name);
+  void SetName(const std::string &name);
 
-    bool CreateThread(const std::function<void()>& func);
+  bool CreateThread(const std::function<void()> &func);
 
 private:
-    struct State {
-        virtual ~State() = default;
-        std::function<void()> func{};
-        std::string name;
-    };
+  struct State {
+    virtual ~State() = default;
+    std::function<void()> func{};
+    std::string name;
+  };
 
-    void SetNameInternal();
-    static void* Run(void* arg); // NOLINT: void*
+  void SetNameInternal();
+  static void *Run(void *arg); // NOLINT: void*
 
-    pthread_t id_{};
-    std::string name_;
-    ThreadPriority priority_;
-    std::unique_ptr<State> state_{};
+  pthread_t id_{};
+  std::string name_;
+  ThreadPriority priority_;
+  std::unique_ptr<State> state_{};
 };
 } // namespace OSAL
 } // namespace Media

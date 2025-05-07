@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "ecmascript/js_api/js_api_stack_iterator.h"
 #include "ecmascript/containers/containers_private.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/js_api/js_api_stack.h"
+#include "ecmascript/js_api/js_api_stack_iterator.h"
 #include "ecmascript/tests/ecma_test_common.h"
 
 using namespace panda::ecmascript;
@@ -25,165 +25,180 @@ using namespace panda::ecmascript::containers;
 namespace panda::test {
 class JSAPIStackIteratorTest : public BaseTestWithScope<false> {
 protected:
-    static JSHandle<JSAPIStack> CreateJSApiStack(JSThread *thread)
-    {
-        return EcmaContainerCommon::CreateJSApiStack(thread);
-    }
+  static JSHandle<JSAPIStack> CreateJSApiStack(JSThread *thread) {
+    return EcmaContainerCommon::CreateJSApiStack(thread);
+  }
 };
 
 /**
  * @tc.name: Next
- * @tc.desc: Create an iterator of JSAPIStack,and then loop through the elements of the iterator to check whether
- *           the elements are consistent through Next function.
+ * @tc.desc: Create an iterator of JSAPIStack,and then loop through the elements
+ * of the iterator to check whether the elements are consistent through Next
+ * function.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIStackIteratorTest, Next)
-{
-    constexpr uint32_t DEFAULT_LENGTH = 9;
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIStack> jsStack = CreateJSApiStack(thread);
-    EXPECT_TRUE(*jsStack != nullptr);
-    JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
-    JSHandle<JSTaggedValue> valueStr = thread->GlobalConstants()->GetHandledValueString();
-    // insert value
-    std::string stackValue("keyvalue");
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = stackValue + std::to_string(i);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        JSAPIStack::Push(thread, jsStack, value);
-    }
-    JSHandle<JSAPIStackIterator> stackIterator = factory->NewJSAPIStackIterator(jsStack);
-    for (uint32_t i = 0; i <= DEFAULT_LENGTH; i++) {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(stackIterator.GetTaggedValue());
+HWTEST_F_L0(JSAPIStackIteratorTest, Next) {
+  constexpr uint32_t DEFAULT_LENGTH = 9;
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIStack> jsStack = CreateJSApiStack(thread);
+  EXPECT_TRUE(*jsStack != nullptr);
+  JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
+  JSHandle<JSTaggedValue> valueStr =
+      thread->GlobalConstants()->GetHandledValueString();
+  // insert value
+  std::string stackValue("keyvalue");
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = stackValue + std::to_string(i);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    JSAPIStack::Push(thread, jsStack, value);
+  }
+  JSHandle<JSAPIStackIterator> stackIterator =
+      factory->NewJSAPIStackIterator(jsStack);
+  for (uint32_t i = 0; i <= DEFAULT_LENGTH; i++) {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(stackIterator.GetTaggedValue());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIStackIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIStackIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
 
-        JSHandle<JSObject> resultObj(thread, result);
-        if (i <= DEFAULT_LENGTH - 1U) {
-            EXPECT_EQ(stackIterator->GetNextIndex(), (i + 1U));
-            EXPECT_TRUE(JSObject::GetProperty(thread, resultObj, valueStr).GetValue()->IsString());
-        }
-        else {
-            EXPECT_TRUE(stackIterator->GetIteratedStack().IsUndefined());
-            EXPECT_TRUE(JSObject::GetProperty(thread, resultObj, valueStr).GetValue()->IsUndefined());
-        }
+    JSHandle<JSObject> resultObj(thread, result);
+    if (i <= DEFAULT_LENGTH - 1U) {
+      EXPECT_EQ(stackIterator->GetNextIndex(), (i + 1U));
+      EXPECT_TRUE(JSObject::GetProperty(thread, resultObj, valueStr)
+                      .GetValue()
+                      ->IsString());
+    } else {
+      EXPECT_TRUE(stackIterator->GetIteratedStack().IsUndefined());
+      EXPECT_TRUE(JSObject::GetProperty(thread, resultObj, valueStr)
+                      .GetValue()
+                      ->IsUndefined());
     }
+  }
 }
 
 /**
  * @tc.name: Next
- * @tc.desc: test special return of Next, including throw exception and return undefined
+ * @tc.desc: test special return of Next, including throw exception and return
+ * undefined
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIStackIteratorTest, SpecialReturnOfNext)
-{
-    JSHandle<JSAPIStack> jsStack = CreateJSApiStack(thread);
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIStackIterator> stackIterator = factory->NewJSAPIStackIterator(jsStack);
-    stackIterator->SetIteratedStack(thread, JSTaggedValue::Undefined());
+HWTEST_F_L0(JSAPIStackIteratorTest, SpecialReturnOfNext) {
+  JSHandle<JSAPIStack> jsStack = CreateJSApiStack(thread);
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIStackIterator> stackIterator =
+      factory->NewJSAPIStackIterator(jsStack);
+  stackIterator->SetIteratedStack(thread, JSTaggedValue::Undefined());
 
-    // test Next exception
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  // test Next exception
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIStackIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        EXPECT_EXCEPTION();
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIStackIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    EXPECT_EXCEPTION();
+  }
 
-    // test Next return undefined
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(stackIterator.GetTaggedValue());
+  // test Next return undefined
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(stackIterator.GetTaggedValue());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIStackIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIStackIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
+  }
 }
 
 /**
  * @tc.name: SetIteratedStack
- * @tc.desc: Call the "SetIteratedStack" function, check whether the result returned through "GetIteratedStack"
- *           function from the JSAPIStackIterator is within expectations.
+ * @tc.desc: Call the "SetIteratedStack" function, check whether the result
+ * returned through "GetIteratedStack" function from the JSAPIStackIterator is
+ * within expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIStackIteratorTest, SetIteratedStack)
-{
-    constexpr uint32_t DEFAULT_LENGTH = 9;
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIStack> jsStack1 = CreateJSApiStack(thread);
-    JSHandle<JSAPIStack> jsStack2 = CreateJSApiStack(thread);
-    EXPECT_TRUE(*jsStack1 != nullptr);
-    EXPECT_TRUE(*jsStack2 != nullptr);
-    JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
-    // insert value
-    std::string stackValue("keyvalue");
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = stackValue + std::to_string(i);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        JSAPIStack::Push(thread, jsStack1, value);
-    }
+HWTEST_F_L0(JSAPIStackIteratorTest, SetIteratedStack) {
+  constexpr uint32_t DEFAULT_LENGTH = 9;
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIStack> jsStack1 = CreateJSApiStack(thread);
+  JSHandle<JSAPIStack> jsStack2 = CreateJSApiStack(thread);
+  EXPECT_TRUE(*jsStack1 != nullptr);
+  EXPECT_TRUE(*jsStack2 != nullptr);
+  JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
+  // insert value
+  std::string stackValue("keyvalue");
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = stackValue + std::to_string(i);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    JSAPIStack::Push(thread, jsStack1, value);
+  }
 
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = stackValue + std::to_string(i + 2U);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        JSAPIStack::Push(thread, jsStack2, value);
-    }
-    JSHandle<JSAPIStackIterator> stackIterator = factory->NewJSAPIStackIterator(jsStack1);
-    EXPECT_EQ(stackIterator->GetIteratedStack(), jsStack1.GetTaggedValue());
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = stackValue + std::to_string(i + 2U);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    JSAPIStack::Push(thread, jsStack2, value);
+  }
+  JSHandle<JSAPIStackIterator> stackIterator =
+      factory->NewJSAPIStackIterator(jsStack1);
+  EXPECT_EQ(stackIterator->GetIteratedStack(), jsStack1.GetTaggedValue());
 
-    stackIterator->SetIteratedStack(thread, jsStack2.GetTaggedValue());
-    JSHandle<JSAPIStack> jsAPIStackTo(thread, JSAPIStack::Cast(stackIterator->GetIteratedStack().GetTaggedObject()));
-    EXPECT_EQ(jsAPIStackTo->GetSize(), static_cast<int>(DEFAULT_LENGTH - 1U));
+  stackIterator->SetIteratedStack(thread, jsStack2.GetTaggedValue());
+  JSHandle<JSAPIStack> jsAPIStackTo(
+      thread,
+      JSAPIStack::Cast(stackIterator->GetIteratedStack().GetTaggedObject()));
+  EXPECT_EQ(jsAPIStackTo->GetSize(), static_cast<int>(DEFAULT_LENGTH - 1U));
 
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = stackValue + std::to_string(i + 2U);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        EXPECT_EQ(jsAPIStackTo->Search(value), static_cast<int>(i));
-    }
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = stackValue + std::to_string(i + 2U);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    EXPECT_EQ(jsAPIStackTo->Search(value), static_cast<int>(i));
+  }
 }
 
 /**
  * @tc.name: SetNextIndex
- * @tc.desc: Call the "SetNextIndex" function, check whether the result returned through "GetNextIndex"
- *           function from the JSAPIStackIterator is within expectations.
+ * @tc.desc: Call the "SetNextIndex" function, check whether the result returned
+ * through "GetNextIndex" function from the JSAPIStackIterator is within
+ * expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIStackIteratorTest, SetNextIndex)
-{
-    constexpr uint32_t DEFAULT_LENGTH = 9;
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIStack> jsStack = CreateJSApiStack(thread);
-    EXPECT_TRUE(*jsStack != nullptr);
-    JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
-    // insert value
-    std::string stackValue("keyvalue");
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = stackValue + std::to_string(i);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        JSAPIStack::Push(thread, jsStack, value);
-    }
-    JSHandle<JSAPIStackIterator> stackIterator = factory->NewJSAPIStackIterator(jsStack);
-    EXPECT_EQ(stackIterator->GetNextIndex(), 0U);
+HWTEST_F_L0(JSAPIStackIteratorTest, SetNextIndex) {
+  constexpr uint32_t DEFAULT_LENGTH = 9;
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIStack> jsStack = CreateJSApiStack(thread);
+  EXPECT_TRUE(*jsStack != nullptr);
+  JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
+  // insert value
+  std::string stackValue("keyvalue");
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = stackValue + std::to_string(i);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    JSAPIStack::Push(thread, jsStack, value);
+  }
+  JSHandle<JSAPIStackIterator> stackIterator =
+      factory->NewJSAPIStackIterator(jsStack);
+  EXPECT_EQ(stackIterator->GetNextIndex(), 0U);
 
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        stackIterator->SetNextIndex(i);
-        EXPECT_EQ(stackIterator->GetNextIndex(), i);
-    }
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    stackIterator->SetNextIndex(i);
+    EXPECT_EQ(stackIterator->GetNextIndex(), i);
+  }
 }
-}  // namespace panda::ecmascript
+} // namespace panda::test

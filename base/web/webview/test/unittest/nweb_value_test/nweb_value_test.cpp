@@ -14,6 +14,7 @@
  */
 
 #include <gtest/gtest.h>
+
 #include "nweb_value.h"
 
 using namespace testing;
@@ -29,17 +30,13 @@ public:
     void TearDown();
 };
 
-void NWebValueTest::SetUpTestCase(void)
-{}
+void NWebValueTest::SetUpTestCase(void) {}
 
-void NWebValueTest::TearDownTestCase(void)
-{}
+void NWebValueTest::TearDownTestCase(void) {}
 
-void NWebValueTest::SetUp(void)
-{}
+void NWebValueTest::SetUp(void) {}
 
-void NWebValueTest::TearDown(void)
-{}
+void NWebValueTest::TearDown(void) {}
 
 /**
  * @tc.name: NWebValue_BOOLEAN_001

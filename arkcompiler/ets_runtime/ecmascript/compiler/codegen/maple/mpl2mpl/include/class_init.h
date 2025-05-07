@@ -15,28 +15,29 @@
 
 #ifndef MPL2MPL_INCLUDE_CLASS_INIT_H
 #define MPL2MPL_INCLUDE_CLASS_INIT_H
-#include "phase_impl.h"
 #include "class_hierarchy_phase.h"
 #include "maple_phase_manager.h"
+#include "phase_impl.h"
 
 namespace maple {
 class ClassInit : public FuncOptimizeImpl {
 public:
-    ClassInit(MIRModule &mod, KlassHierarchy *kh, bool dump) : FuncOptimizeImpl(mod, kh, dump) {}
-    ~ClassInit() = default;
+  ClassInit(MIRModule &mod, KlassHierarchy *kh, bool dump)
+      : FuncOptimizeImpl(mod, kh, dump) {}
+  ~ClassInit() = default;
 
-    FuncOptimizeImpl *Clone() override
-    {
-        return new ClassInit(*this);
-    }
+  FuncOptimizeImpl *Clone() override { return new ClassInit(*this); }
 
 private:
-    void GenClassInitCheckProfile(MIRFunction &func, const MIRSymbol &classInfo, StmtNode *clinit) const;
-    void GenPreClassInitCheck(MIRFunction &func, const MIRSymbol &classInfo, const StmtNode *clinit) const;
-    void GenPostClassInitCheck(MIRFunction &func, const MIRSymbol &classInfo, const StmtNode *clinit) const;
-    MIRSymbol *GetClassInfo(const std::string &classname);
-    bool CanRemoveClinitCheck(const std::string &clinitClassname) const;
+  void GenClassInitCheckProfile(MIRFunction &func, const MIRSymbol &classInfo,
+                                StmtNode *clinit) const;
+  void GenPreClassInitCheck(MIRFunction &func, const MIRSymbol &classInfo,
+                            const StmtNode *clinit) const;
+  void GenPostClassInitCheck(MIRFunction &func, const MIRSymbol &classInfo,
+                             const StmtNode *clinit) const;
+  MIRSymbol *GetClassInfo(const std::string &classname);
+  bool CanRemoveClinitCheck(const std::string &clinitClassname) const;
 };
 
-}  // namespace maple
-#endif  // MPL2MPL_INCLUDE_CLASS_INIT_H
+} // namespace maple
+#endif // MPL2MPL_INCLUDE_CLASS_INIT_H

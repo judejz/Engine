@@ -19,13 +19,14 @@
 // NOTE: Since we already committed to -std=c++0x, we should eventually use the
 // standard definitions in the <cstdint> and <limits> headers rather than
 // reinventing our own primitive types.
-#include <cstdint>
-#include <cstddef>
-#include <functional>
 #include "mpl_number.h"
+#include <cstddef>
+#include <cstdint>
+#include <functional>
 
 namespace maple {
-// Let's keep the following definitions so that existing code will continue to work.
+// Let's keep the following definitions so that existing code will continue to
+// work.
 using int8 = std::int8_t;
 using int16 = std::int16_t;
 using int32 = std::int32_t;
@@ -36,92 +37,52 @@ using uint32 = std::uint32_t;
 using uint64 = std::uint64_t;
 typedef unsigned int uint;
 
-class StIdx {  // scope nesting level + symbol table index
+class StIdx { // scope nesting level + symbol table index
 public:
-    union un {
-        struct {
-            uint32 idx : 24;
-            uint8 scope;  // scope level, with the global scope is at level 1
-        } scopeIdx;
+  union un {
+    struct {
+      uint32 idx : 24;
+      uint8 scope; // scope level, with the global scope is at level 1
+    } scopeIdx;
 
-        uint32 fullIdx;
-    };
+    uint32 fullIdx;
+  };
 
-    StIdx()
-    {
-        u.fullIdx = 0;
-    }
+  StIdx() { u.fullIdx = 0; }
 
-    StIdx(uint32 level, uint32 i)
-    {
-        u.scopeIdx.scope = level;
-        u.scopeIdx.idx = i;
-    }
+  StIdx(uint32 level, uint32 i) {
+    u.scopeIdx.scope = level;
+    u.scopeIdx.idx = i;
+  }
 
-    StIdx(uint32 fidx)
-    {
-        u.fullIdx = fidx;
-    }
+  StIdx(uint32 fidx) { u.fullIdx = fidx; }
 
-    ~StIdx() = default;
+  ~StIdx() = default;
 
-    uint32 Idx() const
-    {
-        return u.scopeIdx.idx;
-    }
+  uint32 Idx() const { return u.scopeIdx.idx; }
 
-    void SetIdx(uint32 idx)
-    {
-        u.scopeIdx.idx = idx;
-    }
+  void SetIdx(uint32 idx) { u.scopeIdx.idx = idx; }
 
-    uint32 Scope() const
-    {
-        return u.scopeIdx.scope;
-    }
+  uint32 Scope() const { return u.scopeIdx.scope; }
 
-    void SetScope(uint32 scpe)
-    {
-        u.scopeIdx.scope = static_cast<uint8>(scpe);
-    }
+  void SetScope(uint32 scpe) { u.scopeIdx.scope = static_cast<uint8>(scpe); }
 
-    uint32 FullIdx() const
-    {
-        return u.fullIdx;
-    }
+  uint32 FullIdx() const { return u.fullIdx; }
 
-    void SetFullIdx(uint32 idx)
-    {
-        u.fullIdx = idx;
-    }
+  void SetFullIdx(uint32 idx) { u.fullIdx = idx; }
 
-    bool Islocal() const
-    {
-        return u.scopeIdx.scope > 1;
-    }
+  bool Islocal() const { return u.scopeIdx.scope > 1; }
 
-    bool IsGlobal() const
-    {
-        return u.scopeIdx.scope == 1;
-    }
+  bool IsGlobal() const { return u.scopeIdx.scope == 1; }
 
-    bool operator==(const StIdx &x) const
-    {
-        return u.fullIdx == x.u.fullIdx;
-    }
+  bool operator==(const StIdx &x) const { return u.fullIdx == x.u.fullIdx; }
 
-    bool operator!=(const StIdx &x) const
-    {
-        return !(*this == x);
-    }
+  bool operator!=(const StIdx &x) const { return !(*this == x); }
 
-    bool operator<(const StIdx &x) const
-    {
-        return u.fullIdx < x.u.fullIdx;
-    }
+  bool operator<(const StIdx &x) const { return u.fullIdx < x.u.fullIdx; }
 
 private:
-    un u;
+  un u;
 };
 
 using LabelIdx = uint32;
@@ -134,43 +95,45 @@ using ExprIdx = int32;
 using FieldID = int32;
 
 class TypeTag;
-using TyIdx = utils::Index<TypeTag, uint32>;  // global type table index
+using TyIdx = utils::Index<TypeTag, uint32>; // global type table index
 
 class GStrTag;
-using GStrIdx = utils::Index<GStrTag, uint32>;  // global string table index
+using GStrIdx = utils::Index<GStrTag, uint32>; // global string table index
 
 class UStrTag;
-using UStrIdx = utils::Index<UStrTag, uint32>;  // user string table index (from the conststr opcode)
+using UStrIdx = utils::Index<UStrTag, uint32>; // user string table index (from
+                                               // the conststr opcode)
 
 class U16StrTag;
-using U16StrIdx = utils::Index<U16StrTag, uint32>;  // user string table index (from the conststr opcode)
+using U16StrIdx = utils::Index<U16StrTag, uint32>; // user string table index
+                                                   // (from the conststr opcode)
 
 const TyIdx kInitTyIdx = TyIdx(0);
 const TyIdx kNoneTyIdx = TyIdx(UINT32_MAX);
 
 enum SSALevel : uint8 {
-    kSSAInvalid = 0x00,
-    kSSATopLevel = 0x01,                        // ssa only for local top-level is valid
-    kSSAAddrTaken = 0x02,                       // ssa only for addr-taken is valid
-    kSSAMemory = kSSATopLevel | kSSAAddrTaken,  // ssa for both top-level and addr-taken is valid
-    kSSAHSSA = 0x04,                            // hssa is valid
+  kSSAInvalid = 0x00,
+  kSSATopLevel = 0x01,  // ssa only for local top-level is valid
+  kSSAAddrTaken = 0x02, // ssa only for addr-taken is valid
+  kSSAMemory = kSSATopLevel |
+               kSSAAddrTaken, // ssa for both top-level and addr-taken is valid
+  kSSAHSSA = 0x04,            // hssa is valid
 };
 
 constexpr uint8 kOperandNumUnary = 1;
 constexpr uint8 kOperandNumBinary = 2;
 constexpr uint8 kOperandNumTernary = 3;
-}  // namespace maple
+} // namespace maple
 namespace std {
-template <>  // function-template-specialization
+template <> // function-template-specialization
 class hash<maple::StIdx> {
 public:
-    size_t operator()(const maple::StIdx &x) const
-    {
-        std::size_t seed = 0;
-        hash_combine(seed, x.Scope());
-        hash_combine(seed, x.Idx());
-        return seed;
-    }
+  size_t operator()(const maple::StIdx &x) const {
+    std::size_t seed = 0;
+    hash_combine(seed, x.Scope());
+    hash_combine(seed, x.Idx());
+    return seed;
+  }
 };
-}  // namespace std
-#endif  // MAPLE_IR_INCLUDE_TYPES_DEF_H
+} // namespace std
+#endif // MAPLE_IR_INCLUDE_TYPES_DEF_H

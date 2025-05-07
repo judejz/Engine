@@ -48,14 +48,14 @@ private:
 };
 
 #ifndef SUPPORT_KNOWN_EXCEPTION
-#define THROW_IF(cond, msg)              \
-    if (UNLIKELY(cond)) {                \
-        LOG(FATAL, PANDAFILE) << (msg);  \
+#define THROW_IF(cond, msg)             \
+    if (UNLIKELY(cond)) {               \
+        LOG(FATAL, PANDAFILE) << (msg); \
     }
 #else
-#define THROW_IF(cond, msg)                       \
-    if (UNLIKELY(cond)) {                         \
-        throw helpers::FileAccessException(msg);  \
+#define THROW_IF(cond, msg)                      \
+    if (UNLIKELY(cond)) {                        \
+        throw helpers::FileAccessException(msg); \
     }
 #endif
 

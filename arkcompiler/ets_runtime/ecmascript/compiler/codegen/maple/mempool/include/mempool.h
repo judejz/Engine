@@ -15,37 +15,37 @@
 
 #ifndef MEMPOOL_INCLUDE_MEMPOOL_H
 #define MEMPOOL_INCLUDE_MEMPOOL_H
-#include <list>
-#include <set>
-#include <forward_list>
-#include <unordered_set>
-#include <stack>
-#include <map>
-#include <string>
-#include <mutex>
 #include "mir_config.h"
 #include "mpl_logging.h"
 #include "thread_env.h"
+#include <forward_list>
+#include <list>
+#include <map>
+#include <mutex>
+#include <set>
+#include <stack>
+#include <string>
+#include <unordered_set>
 
 namespace maple {
 #define BITS_ALIGN(size) (((size) + 7) & (0xFFFFFFF8))
 
 constexpr size_t kMemBlockSizeMin = 2 * 1024;
 constexpr size_t kMemBlockMalloc = 1024 * 1024;
-static_assert((kMemBlockMalloc > kMemBlockSizeMin) && ((kMemBlockMalloc % kMemBlockSizeMin) == 0), "mempool error");
+static_assert((kMemBlockMalloc > kMemBlockSizeMin) &&
+                  ((kMemBlockMalloc % kMemBlockSizeMin) == 0),
+              "mempool error");
 
 struct MemBlock {
-    MemBlock(uint8_t *startPtr, size_t size) : startPtr(startPtr), memSize(size) {}
-    ~MemBlock() = default;
+  MemBlock(uint8_t *startPtr, size_t size)
+      : startPtr(startPtr), memSize(size) {}
+  ~MemBlock() = default;
 
-    uint8_t *EndPtr() const
-    {
-        return startPtr + memSize;
-    }
+  uint8_t *EndPtr() const { return startPtr + memSize; }
 
-    uint8_t *startPtr = nullptr;
-    size_t memSize = 0;
-    MemBlock *nextMemBlock = nullptr;
+  uint8_t *startPtr = nullptr;
+  size_t memSize = 0;
+  MemBlock *nextMemBlock = nullptr;
 };
 
 // Class declaration
@@ -57,249 +57,215 @@ extern MemPoolCtrler memPoolCtrler;
 // memory backend
 class SysMemoryManager {
 public:
-    virtual ~SysMemoryManager() = default;
-    virtual uint8_t *RealAllocMemory(size_t size) = 0;
-    virtual void ReleaseMemory() = 0;
+  virtual ~SysMemoryManager() = default;
+  virtual uint8_t *RealAllocMemory(size_t size) = 0;
+  virtual void ReleaseMemory() = 0;
 };
 
 class MallocSysMemoryManager : public SysMemoryManager {
 public:
-    uint8_t *RealAllocMemory(size_t size) override
-    {
-        if (size == 0) {
-            return nullptr;
-        }
-        void *block = malloc(size);
-        CHECK_FATAL(block != nullptr, "malloc failed");
-        mallocMemories.push_front(block);
-        return reinterpret_cast<uint8_t *>(block);
+  uint8_t *RealAllocMemory(size_t size) override {
+    if (size == 0) {
+      return nullptr;
     }
-    ~MallocSysMemoryManager() override
-    {
-        for (void *ptr : mallocMemories) {
-            free(ptr);
-        }
-        mallocMemories.clear();
+    void *block = malloc(size);
+    CHECK_FATAL(block != nullptr, "malloc failed");
+    mallocMemories.push_front(block);
+    return reinterpret_cast<uint8_t *>(block);
+  }
+  ~MallocSysMemoryManager() override {
+    for (void *ptr : mallocMemories) {
+      free(ptr);
     }
-    void ReleaseMemory() override
-    {
-        for (void *ptr : mallocMemories) {
-            free(ptr);
-        }
-        mallocMemories.clear();
+    mallocMemories.clear();
+  }
+  void ReleaseMemory() override {
+    for (void *ptr : mallocMemories) {
+      free(ptr);
     }
-    std::forward_list<void *> mallocMemories;
+    mallocMemories.clear();
+  }
+  std::forward_list<void *> mallocMemories;
 };
 
 // memory middle end
 class MemPoolCtrler {
-    friend MemPool;
+  friend MemPool;
 
 public:
-    static bool freeMemInTime;
-    MemPoolCtrler() : sysMemoryMgr(new MallocSysMemoryManager()) {}
+  static bool freeMemInTime;
+  MemPoolCtrler() : sysMemoryMgr(new MallocSysMemoryManager()) {}
 
-    ~MemPoolCtrler();
+  ~MemPoolCtrler();
 
-    MemPool *NewMemPool(const std::string &, bool isLocalPool);
-    void DeleteMemPool(MemPool *memPool) const;
-    bool HaveRace() const
-    {
-        return ThreadEnv::IsMeParallel() && (this == &maple::memPoolCtrler);
-    }
+  MemPool *NewMemPool(const std::string &, bool isLocalPool);
+  void DeleteMemPool(MemPool *memPool) const;
+  bool HaveRace() const {
+    return ThreadEnv::IsMeParallel() && (this == &maple::memPoolCtrler);
+  }
 
-    MemBlock *AllocMemBlock(const MemPool &pool, size_t size);
-    MemBlock *AllocFixMemBlock(const MemPool &pool);
-    MemBlock *AllocBigMemBlock(const MemPool &pool, size_t size) const;
-    void FreeFixedSizeMemBlockMemory();
+  MemBlock *AllocMemBlock(const MemPool &pool, size_t size);
+  MemBlock *AllocFixMemBlock(const MemPool &pool);
+  MemBlock *AllocBigMemBlock(const MemPool &pool, size_t size) const;
+  void FreeFixedSizeMemBlockMemory();
 
 private:
-    struct MemBlockCmp {
-        bool operator()(const MemBlock *l, const MemBlock *r) const
-        {
-            return l->memSize > r->memSize;
-        }
-    };
+  struct MemBlockCmp {
+    bool operator()(const MemBlock *l, const MemBlock *r) const {
+      return l->memSize > r->memSize;
+    }
+  };
 
-    void FreeMem();
-    void FreeMemBlocks(const MemPool &pool, MemBlock *fixedMemHead, MemBlock *bigMemHead);
+  void FreeMem();
+  void FreeMemBlocks(const MemPool &pool, MemBlock *fixedMemHead,
+                     MemBlock *bigMemHead);
 
-    std::mutex ctrlerMutex;  // this mutex is used to protect memPools
-    MemBlock *fixedFreeMemBlocks = nullptr;
-    std::unique_ptr<SysMemoryManager> sysMemoryMgr;
+  std::mutex ctrlerMutex; // this mutex is used to protect memPools
+  MemBlock *fixedFreeMemBlocks = nullptr;
+  std::unique_ptr<SysMemoryManager> sysMemoryMgr;
 };
 
 #ifdef MP_DEUG
 class MemPoolStat {
 public:
-    ~MemPoolStat() = default;
+  ~MemPoolStat() = default;
 
 protected:
-    void SetName(const std::string &name)
-    {
-        this->name = name;
-    }
-    void SetName(const char *name)
-    {
-        this->name = name;
-    }
-    std::string name;
+  void SetName(const std::string &name) { this->name = name; }
+  void SetName(const char *name) { this->name = name; }
+  std::string name;
 };
 #else
 class MemPoolStat {
 public:
-    virtual ~MemPoolStat() = default;
+  virtual ~MemPoolStat() = default;
 
 protected:
-    void SetName(const std::string & /* name */) const {}
-    void SetName(const char /* name */) const {}
+  void SetName(const std::string & /* name */) const {}
+  void SetName(const char /* name */) const {}
 };
 #endif
 
 // memory front end
 class MemPool : private MemPoolStat {
-    friend MemPoolCtrler;
+  friend MemPoolCtrler;
 
 public:
-    MemPool(MemPoolCtrler &ctl, const std::string &name) : ctrler(ctl)
-    {
-        SetName(name);
-    }
-    MemPool(MemPoolCtrler &ctl, const char *name) : ctrler(ctl)
-    {
-        SetName(name);
-    }
+  MemPool(MemPoolCtrler &ctl, const std::string &name) : ctrler(ctl) {
+    SetName(name);
+  }
+  MemPool(MemPoolCtrler &ctl, const char *name) : ctrler(ctl) { SetName(name); }
 
-    ~MemPool();
+  ~MemPool();
 
-    virtual void *Malloc(size_t size);
-    void *Calloc(size_t size);
-    void *Realloc(const void *ptr, size_t oldSize, size_t newSize);
-    virtual void ReleaseContainingMem();
+  virtual void *Malloc(size_t size);
+  void *Calloc(size_t size);
+  void *Realloc(const void *ptr, size_t oldSize, size_t newSize);
+  virtual void ReleaseContainingMem();
 
-    MemPoolCtrler &GetCtrler()
-    {
-        return ctrler;
-    }
+  MemPoolCtrler &GetCtrler() { return ctrler; }
 
-    const MemPoolCtrler &GetCtrler() const
-    {
-        return ctrler;
-    }
+  const MemPoolCtrler &GetCtrler() const { return ctrler; }
 
-    template <class T>
-    T *Clone(const T &t)
-    {
-        void *p = Malloc(sizeof(T));
-        DEBUG_ASSERT(p != nullptr, "ERROR: New error");
-        p = new (p) T(t);
-        return static_cast<T *>(p);
-    }
+  template <class T> T *Clone(const T &t) {
+    void *p = Malloc(sizeof(T));
+    DEBUG_ASSERT(p != nullptr, "ERROR: New error");
+    p = new (p) T(t);
+    return static_cast<T *>(p);
+  }
 
-    template <class T, typename... Arguments>
-    T *New(Arguments &&... args)
-    {
-        void *p = Malloc(sizeof(T));
-        DEBUG_ASSERT(p != nullptr, "ERROR: New error");
-        p = new (p) T(std::forward<Arguments>(args)...);
-        return static_cast<T *>(p);
-    }
+  template <class T, typename... Arguments> T *New(Arguments &&...args) {
+    void *p = Malloc(sizeof(T));
+    DEBUG_ASSERT(p != nullptr, "ERROR: New error");
+    p = new (p) T(std::forward<Arguments>(args)...);
+    return static_cast<T *>(p);
+  }
 
-    template <class T>
-    T *NewArray(size_t num)
-    {
-        void *p = Malloc(sizeof(T) * num);
-        DEBUG_ASSERT(p != nullptr, "ERROR: NewArray error");
-        p = new (p) T[num];
-        return static_cast<T *>(p);
-    }
+  template <class T> T *NewArray(size_t num) {
+    void *p = Malloc(sizeof(T) * num);
+    DEBUG_ASSERT(p != nullptr, "ERROR: NewArray error");
+    p = new (p) T[num];
+    return static_cast<T *>(p);
+  }
 
 protected:
-    MemPoolCtrler &ctrler;  // Hookup controller object
-    uint8_t *endPtr = nullptr;
-    uint8_t *curPtr = nullptr;
-    MemBlock *fixedMemHead = nullptr;
-    MemBlock *bigMemHead = nullptr;
+  MemPoolCtrler &ctrler; // Hookup controller object
+  uint8_t *endPtr = nullptr;
+  uint8_t *curPtr = nullptr;
+  MemBlock *fixedMemHead = nullptr;
+  MemBlock *bigMemHead = nullptr;
 
-    uint8_t *AllocNewMemBlock(size_t bytes);
+  uint8_t *AllocNewMemBlock(size_t bytes);
 };
 
 using ThreadLocalMemPool = MemPool;
 
 class ThreadShareMemPool : public MemPool {
 public:
-    using MemPool::MemPool;
-    virtual ~ThreadShareMemPool() = default;
-    void *Malloc(size_t size) override
-    {
-        ParallelGuard guard(poolMutex, ctrler.HaveRace());
-        return MemPool::Malloc(size);
-    }
-    void ReleaseContainingMem() override
-    {
-        ParallelGuard guard(poolMutex, ctrler.HaveRace());
-        MemPool::ReleaseContainingMem();
-    }
+  using MemPool::MemPool;
+  virtual ~ThreadShareMemPool() = default;
+  void *Malloc(size_t size) override {
+    ParallelGuard guard(poolMutex, ctrler.HaveRace());
+    return MemPool::Malloc(size);
+  }
+  void ReleaseContainingMem() override {
+    ParallelGuard guard(poolMutex, ctrler.HaveRace());
+    MemPool::ReleaseContainingMem();
+  }
 
 private:
-    std::mutex poolMutex;  // this mutex is used to protect memPools
+  std::mutex poolMutex; // this mutex is used to protect memPools
 };
 
 class LocalMapleAllocator;
 #ifdef MP_DEBUG
 class StackMemPoolDebug {
 protected:
-    void PushAllocator(const LocalMapleAllocator *alloc)
-    {
-        allocators.push(alloc);
-    }
-    void CheckTopAllocator(const LocalMapleAllocator *alloc) const
-    {
-        CHECK_FATAL(alloc == allocators.top(), "only top allocator allowed");
-    }
-    void PopAllocator()
-    {
-        allocators.pop();
-    }
-    std::stack<const LocalMapleAllocator *> allocators;
+  void PushAllocator(const LocalMapleAllocator *alloc) {
+    allocators.push(alloc);
+  }
+  void CheckTopAllocator(const LocalMapleAllocator *alloc) const {
+    CHECK_FATAL(alloc == allocators.top(), "only top allocator allowed");
+  }
+  void PopAllocator() { allocators.pop(); }
+  std::stack<const LocalMapleAllocator *> allocators;
 };
 #else
 class StackMemPoolDebug {
 protected:
-    void PushAllocator(const LocalMapleAllocator * /* alloc */) const {}
-    void PopAllocator() const {}
-    void CheckTopAllocator(const LocalMapleAllocator * /* alloc */) const {}
+  void PushAllocator(const LocalMapleAllocator * /* alloc */) const {}
+  void PopAllocator() const {}
+  void CheckTopAllocator(const LocalMapleAllocator * /* alloc */) const {}
 };
 #endif
 
 class StackMemPool : public MemPool, private StackMemPoolDebug {
 public:
-    using MemPool::MemPool;
-    friend LocalMapleAllocator;
+  using MemPool::MemPool;
+  friend LocalMapleAllocator;
 
 private:
-    // all malloc requested from LocalMapleAllocator
-    void *Malloc(size_t size) override;
-    uint8_t *AllocTailMemBlock(size_t size);
+  // all malloc requested from LocalMapleAllocator
+  void *Malloc(size_t size) override;
+  uint8_t *AllocTailMemBlock(size_t size);
 
-    // these methods should be called from LocalMapleAllocator
-    template <class T>
-    T *Clone(const T &t) = delete;
+  // these methods should be called from LocalMapleAllocator
+  template <class T> T *Clone(const T &t) = delete;
 
-    template <class T, typename... Arguments>
-    T *New(Arguments &&... args) = delete;
+  template <class T, typename... Arguments>
+  T *New(Arguments &&...args) = delete;
 
-    template <class T>
-    T *NewArray(size_t num) = delete;
+  template <class T> T *NewArray(size_t num) = delete;
 
-    // reuse mempool fixedMemHead, bigMemHead, (curPtr, endPtr for fixed memory)
-    MemBlock *fixedMemStackTop = nullptr;
-    MemBlock *bigMemStackTop = nullptr;
-    uint8_t *bigCurPtr = nullptr;
-    uint8_t *bigEndPtr = nullptr;
-    MemBlock *AllocMemBlockBySize(size_t size);
-    void ResetStackTop(const LocalMapleAllocator *alloc, uint8_t *fixedCurPtrMark, MemBlock *fixedStackTopMark,
-                       uint8_t *bigCurPtrMark, MemBlock *bigStackTopMark) noexcept;
+  // reuse mempool fixedMemHead, bigMemHead, (curPtr, endPtr for fixed memory)
+  MemBlock *fixedMemStackTop = nullptr;
+  MemBlock *bigMemStackTop = nullptr;
+  uint8_t *bigCurPtr = nullptr;
+  uint8_t *bigEndPtr = nullptr;
+  MemBlock *AllocMemBlockBySize(size_t size);
+  void ResetStackTop(const LocalMapleAllocator *alloc, uint8_t *fixedCurPtrMark,
+                     MemBlock *fixedStackTopMark, uint8_t *bigCurPtrMark,
+                     MemBlock *bigStackTopMark) noexcept;
 };
-}  // namespace maple
-#endif  // MEMPOOL_INCLUDE_MEMPOOL_H
+} // namespace maple
+#endif // MEMPOOL_INCLUDE_MEMPOOL_H

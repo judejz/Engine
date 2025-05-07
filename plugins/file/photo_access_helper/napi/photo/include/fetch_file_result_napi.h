@@ -30,7 +30,7 @@ using namespace std;
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 static const std::string FETCH_FILE_RESULT_CLASS_NAME = "FetchFileResult";
 static const std::string UFM_FETCH_FILE_RESULT_CLASS_NAME = "UserFileMgrFetchFileResult";
 static const std::string PAH_FETCH_FILE_RESULT_CLASS_NAME = "PhotoAccessHelperFetchFileResult";
@@ -58,12 +58,12 @@ public:
     std::shared_ptr<FetchResult<FileAsset>> GetFetchFileResult() const;
     FetchResType GetFetchResType();
     bool CheckIfPropertyPtrNull();
-    static void SolveConstructorRef(unique_ptr<FetchResult<FileAsset>> &fileResult, napi_ref &constructorRef);
-    static void SolveConstructorRef(unique_ptr<FetchResult<PhotoAlbum>> &fileResult, napi_ref &constructorRef);
+    static void SolveConstructorRef(unique_ptr<FetchResult<FileAsset>>& fileResult, napi_ref& constructorRef);
+    static void SolveConstructorRef(unique_ptr<FetchResult<PhotoAlbum>>& fileResult, napi_ref& constructorRef);
 
 private:
-    EXPORT static void FetchFileResultNapiDestructor(napi_env env, void *nativeObject, void *finalize_hint);
-    EXPORT static void GetFetchResult(unique_ptr<FetchFileResultNapi> &obj);
+    EXPORT static void FetchFileResultNapiDestructor(napi_env env, void* nativeObject, void* finalize_hint);
+    EXPORT static void GetFetchResult(unique_ptr<FetchFileResultNapi>& obj);
     EXPORT static napi_value FetchFileResultNapiConstructor(napi_env env, napi_callback_info info);
 
     EXPORT static napi_value JSGetCount(napi_env env, napi_callback_info info);
@@ -107,4 +107,4 @@ public:
 } // namespace Media
 } // namespace OHOS
 
-#endif  // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_FETCH_FILE_RESULT_NAPI_H_
+#endif // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_FETCH_FILE_RESULT_NAPI_H_

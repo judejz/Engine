@@ -27,8 +27,8 @@ ArkUINativeModuleValue FolderStackBridge::SetEnableAnimation(ArkUIRuntimeCallInf
     if (secondArg->IsBoolean()) {
         isEnableAnimation = secondArg->ToBoolean(vm)->Value();
     }
-    GetArkUINodeModifiers()->getFolderStackModifier()->setEnableAnimation(nativeNode,
-        static_cast<int32_t>(isEnableAnimation));
+    GetArkUINodeModifiers()->getFolderStackModifier()->setEnableAnimation(
+        nativeNode, static_cast<int32_t>(isEnableAnimation));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -53,8 +53,8 @@ ArkUINativeModuleValue FolderStackBridge::SetAutoHalfFold(ArkUIRuntimeCallInfo* 
     if (secondArg->IsBoolean()) {
         isAutoHalfFold = secondArg->ToBoolean(vm)->Value();
     }
-    GetArkUINodeModifiers()->getFolderStackModifier()->setAutoHalfFold(nativeNode,
-        static_cast<int32_t>(isAutoHalfFold));
+    GetArkUINodeModifiers()->getFolderStackModifier()->setAutoHalfFold(
+        nativeNode, static_cast<int32_t>(isAutoHalfFold));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -67,4 +67,4 @@ ArkUINativeModuleValue FolderStackBridge::ResetAutoHalfFold(ArkUIRuntimeCallInfo
     GetArkUINodeModifiers()->getFolderStackModifier()->resetAutoHalfFold(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

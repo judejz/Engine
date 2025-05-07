@@ -30,6 +30,6 @@ bool AccessTokenAdapterImpl::VerifyAccessToken(const std::string& permissionName
 {
     uint32_t tokenID = IPCSkeleton::GetCallingTokenID();
     return Security::AccessToken::AccessTokenKit::VerifyAccessToken(tokenID, permissionName) ==
-        Security::AccessToken::PERMISSION_GRANTED;
+           Security::AccessToken::PERMISSION_GRANTED;
 }
 } // namespace OHOS::NWeb

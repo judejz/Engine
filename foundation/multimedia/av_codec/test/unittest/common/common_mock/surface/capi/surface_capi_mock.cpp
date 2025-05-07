@@ -18,28 +18,23 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface()
-{
-    return std::make_shared<SurfaceCapiMock>();
+std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface() {
+  return std::make_shared<SurfaceCapiMock>();
 }
 
-std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface(sptr<Surface> &surface)
-{
-    OHNativeWindow *window = CreateNativeWindowFromSurface(&surface);
-    return std::make_shared<SurfaceCapiMock>(window);
+std::shared_ptr<SurfaceMock>
+SurfaceMockFactory::CreateSurface(sptr<Surface> &surface) {
+  OHNativeWindow *window = CreateNativeWindowFromSurface(&surface);
+  return std::make_shared<SurfaceCapiMock>(window);
 }
 
-SurfaceCapiMock::~SurfaceCapiMock()
-{
-    if ((nativeWindow_ != nullptr) && (nativeWindow_->GetSptrRefCount() >= 1)) {
-        DestoryNativeWindow(nativeWindow_);
-        nativeWindow_ = nullptr;
-    }
+SurfaceCapiMock::~SurfaceCapiMock() {
+  if ((nativeWindow_ != nullptr) && (nativeWindow_->GetSptrRefCount() >= 1)) {
+    DestoryNativeWindow(nativeWindow_);
+    nativeWindow_ = nullptr;
+  }
 }
 
-OHNativeWindow *SurfaceCapiMock::GetSurface()
-{
-    return nativeWindow_;
-}
+OHNativeWindow *SurfaceCapiMock::GetSurface() { return nativeWindow_; }
 } // namespace MediaAVCodec
 } // namespace OHOS

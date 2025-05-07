@@ -39,5 +39,5 @@ napi_value JsHdrCapabilityInit(napi_env env, napi_value exportObj)
     napi_set_named_property(env, exportObj, "HDRFormat", valueHDRFormat);
     return exportObj;
 }
-}  // namespace HdrCapability
-}  // namespace OHOS
+} // namespace HdrCapability
+} // namespace OHOS

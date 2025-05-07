@@ -16,9 +16,8 @@
 #include "ui_service_proxy.h"
 
 #include "message_parcel.h"
-#include "want.h"
-
 #include "ui_service_hilog.h"
+#include "want.h"
 
 namespace OHOS {
 namespace Ace {
@@ -38,8 +37,7 @@ void UIServiceProxy::OnPushCallBack(const AAFwk::Want& want, const std::string& 
     OHOS::MessageOption option(MessageOption::TF_ASYNC);
 
     if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
-        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false",
-            __func__);
+        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false", __func__);
         return;
     }
     if (!dataParcel.WriteParcelable(&want)) {
@@ -79,8 +77,7 @@ void UIServiceProxy::OnRequestCallBack(const AAFwk::Want& want, const std::strin
     OHOS::MessageOption option(MessageOption::TF_ASYNC);
 
     if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
-        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false",
-            __func__);
+        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false", __func__);
         return;
     }
     if (!dataParcel.WriteParcelable(&want)) {
@@ -115,8 +112,7 @@ void UIServiceProxy::OnReturnRequest(
     OHOS::MessageOption option(MessageOption::TF_ASYNC);
 
     if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
-        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false",
-            __func__);
+        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false", __func__);
         return;
     }
     if (!dataParcel.WriteParcelable(&want)) {

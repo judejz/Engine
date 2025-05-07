@@ -39,10 +39,9 @@ const std::unordered_map<std::string, std::function<std::string(const IndexerCom
     { "font", [](const IndexerComposedElement& inspector) { return inspector.GetFont(); } },
 };
 
-const std::unordered_map<std::string,
-    std::function<std::unique_ptr<JsonValue>(const IndexerComposedElement&)>> CREATE_JSON_VALUE_MAP {
-    { "constructor", [](const IndexerComposedElement& inspector) { return inspector.GetConstructor(); } }
-};
+const std::unordered_map<std::string, std::function<std::unique_ptr<JsonValue>(const IndexerComposedElement&)>>
+    CREATE_JSON_VALUE_MAP { { "constructor",
+        [](const IndexerComposedElement& inspector) { return inspector.GetConstructor(); } } };
 
 const std::unordered_map<std::string, std::function<bool(const IndexerComposedElement&)>> CREATE_JSON_BOOL_MAP {
     { "usingPopup", [](const IndexerComposedElement& inspector) { return inspector.GetUsingPopup(); } },

@@ -19,10 +19,10 @@
 #include "iremote_broker.h"
 
 #include "i_net_policy_callback.h"
+#include "net_access_policy.h"
 #include "net_policy_constants.h"
 #include "net_quota_policy.h"
 #include "policy_ipc_interface_code.h"
-#include "net_access_policy.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -241,7 +241,7 @@ public:
      * @param policy The network access policy of application, {@link AccessPolicySave}.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave& policy) = 0;
+    virtual int32_t GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave &policy) = 0;
 
     virtual int32_t NotifyNetAccessPolicyDiag(uint32_t uid) = 0;
 

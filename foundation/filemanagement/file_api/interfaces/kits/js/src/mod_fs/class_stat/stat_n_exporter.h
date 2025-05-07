@@ -28,40 +28,40 @@ const std::string CLOUD_LOCATION_ATTR = "user.cloud.location";
 #endif
 class StatNExporter final : public NExporter {
 public:
-    inline static const std::string className_ = "Stat";
+  inline static const std::string className_ = "Stat";
 
-    bool Export() override;
+  bool Export() override;
 #ifdef WIN_PLATFORM
-    inline static const int S_IFSOCK = 0140000;
-    std::string GetNExporterName() override;
+  inline static const int S_IFSOCK = 0140000;
+  std::string GetNExporterName() override;
 #else
-    std::string GetClassName() override;
+  std::string GetClassName() override;
 #endif
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
 
-    static napi_value IsBlockDevice(napi_env env, napi_callback_info info);
-    static napi_value IsCharacterDevice(napi_env env, napi_callback_info info);
-    static napi_value IsDirectory(napi_env env, napi_callback_info info);
-    static napi_value IsFIFO(napi_env env, napi_callback_info info);
-    static napi_value IsFile(napi_env env, napi_callback_info info);
-    static napi_value IsSocket(napi_env env, napi_callback_info info);
-    static napi_value IsSymbolicLink(napi_env env, napi_callback_info info);
+  static napi_value IsBlockDevice(napi_env env, napi_callback_info info);
+  static napi_value IsCharacterDevice(napi_env env, napi_callback_info info);
+  static napi_value IsDirectory(napi_env env, napi_callback_info info);
+  static napi_value IsFIFO(napi_env env, napi_callback_info info);
+  static napi_value IsFile(napi_env env, napi_callback_info info);
+  static napi_value IsSocket(napi_env env, napi_callback_info info);
+  static napi_value IsSymbolicLink(napi_env env, napi_callback_info info);
 
-    static napi_value GetIno(napi_env env, napi_callback_info info);
-    static napi_value GetMode(napi_env env, napi_callback_info info);
-    static napi_value GetUid(napi_env env, napi_callback_info info);
-    static napi_value GetGid(napi_env env, napi_callback_info info);
-    static napi_value GetSize(napi_env env, napi_callback_info info);
-    static napi_value GetAtime(napi_env env, napi_callback_info info);
-    static napi_value GetMtime(napi_env env, napi_callback_info info);
-    static napi_value GetCtime(napi_env env, napi_callback_info info);
+  static napi_value GetIno(napi_env env, napi_callback_info info);
+  static napi_value GetMode(napi_env env, napi_callback_info info);
+  static napi_value GetUid(napi_env env, napi_callback_info info);
+  static napi_value GetGid(napi_env env, napi_callback_info info);
+  static napi_value GetSize(napi_env env, napi_callback_info info);
+  static napi_value GetAtime(napi_env env, napi_callback_info info);
+  static napi_value GetMtime(napi_env env, napi_callback_info info);
+  static napi_value GetCtime(napi_env env, napi_callback_info info);
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-    static napi_value GetLocation(napi_env env, napi_callback_info info);
+  static napi_value GetLocation(napi_env env, napi_callback_info info);
 #endif
 
-    StatNExporter(napi_env env, napi_value exports);
-    ~StatNExporter() override;
+  StatNExporter(napi_env env, napi_value exports);
+  ~StatNExporter() override;
 };
 } // namespace OHOS::FileManagement::ModuleFileIO
 #endif // INTERFACES_KITS_JS_SRC_MOD_FS_CLASS_STAT_N_EXPORTER_H

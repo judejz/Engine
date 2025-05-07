@@ -32,14 +32,14 @@ ModelPattern::ModelPattern(uint32_t key, const ModelViewContext& context) : key_
 {
     modelAdapter_ = MakeRefPtr<ModelAdapterWrapper>(key_, context);
     modelAdapter_->SetPaintFinishCallback([weak = WeakClaim(this)]() {
-            auto model = weak.Upgrade();
-            if (model) {
-                if (model->NeedsRepaint()) {
-                    model->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
-                }
-                model->GetPaintProperty<ModelPaintProperty>()->ResetFlagProperties();
+        auto model = weak.Upgrade();
+        if (model) {
+            if (model->NeedsRepaint()) {
+                model->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
             }
-        });
+            model->GetPaintProperty<ModelPaintProperty>()->ResetFlagProperties();
+        }
+    });
 }
 
 void ModelPattern::OnModifyDone()
@@ -93,10 +93,16 @@ bool ModelPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, 
     float height = contentSize.Height();
     float scale = PipelineContext::GetCurrentContext()->GetViewScale();
     Render3D::WindowChangeInfo windowChangeInfo {
-        contentOffset.GetX(), contentOffset.GetY(),
-        width, height,
-        scale, widthScale, heightScale,
-        config.contentSizeChange, modelAdapter_->GetSurfaceType(), rotation_,
+        contentOffset.GetX(),
+        contentOffset.GetY(),
+        width,
+        height,
+        scale,
+        widthScale,
+        heightScale,
+        config.contentSizeChange,
+        modelAdapter_->GetSurfaceType(),
+        rotation_,
     };
     modelAdapter_->OnDirtyLayoutWrapperSwap(windowChangeInfo);
     host->MarkNeedSyncRenderTree();

@@ -18,17 +18,16 @@
 
 #include "cloud_store_types.h"
 
-
 namespace DistributedDB {
 class CloudDBDataUtils {
 public:
-    static std::vector<VBucket> GenerateRecords(int recordCounts, const TableSchema &schema);
+  static std::vector<VBucket> GenerateRecords(int recordCounts,
+                                              const TableSchema &schema);
 
-    static VBucket GenerateRecord(const TableSchema &schema, int32_t start = 0);
+  static VBucket GenerateRecord(const TableSchema &schema, int32_t start = 0);
 
-    static std::vector<VBucket> GenerateExtends(int extendCounts);
+  static std::vector<VBucket> GenerateExtends(int extendCounts);
 };
-}
-
+} // namespace DistributedDB
 
 #endif // CLOUD_DB_DATA_UTILS_H

@@ -14,40 +14,41 @@
  */
 #include "egl_core.h"
 #include "egl_defs.h"
-#include "wrapper_log.h"
 #include "thread_private_data_ctl.h"
+#include "wrapper_log.h"
 
 #undef CALL_HOOK_API
-#define CALL_HOOK_API(api, ...)                                         \
-    do {                                                                \
-        if (OHOS::EglCoreInit() && OHOS::CheckEglWrapperApi(#api)) {    \
-            OHOS::gWrapperHook.wrapper.api(__VA_ARGS__);                \
-        } else {                                                        \
-            WLOGE("%{public}s is invalid.", #api);                      \
-        }                                                               \
-    } while (0);                                                        \
-}
+#define CALL_HOOK_API(api, ...)                                      \
+    do {                                                             \
+        if (OHOS::EglCoreInit() && OHOS::CheckEglWrapperApi(#api)) { \
+            OHOS::gWrapperHook.wrapper.api(__VA_ARGS__);             \
+        } else {                                                     \
+            WLOGE("%{public}s is invalid.", #api);                   \
+        }                                                            \
+    } while (0);                                                     \
+    }
 
 #undef CALL_HOOK_API_RET
-#define CALL_HOOK_API_RET(api, ...)                                     \
-    do {                                                                \
-        if (OHOS::EglCoreInit() && OHOS::CheckEglWrapperApi(#api)) {    \
-            return OHOS::gWrapperHook.wrapper.api(__VA_ARGS__);         \
-        } else {                                                        \
-            WLOGE("%{public}s is invalid.", #api);                      \
-            return 0;                                                   \
-        }                                                               \
-    } while (0);                                                        \
-}
+#define CALL_HOOK_API_RET(api, ...)                                  \
+    do {                                                             \
+        if (OHOS::EglCoreInit() && OHOS::CheckEglWrapperApi(#api)) { \
+            return OHOS::gWrapperHook.wrapper.api(__VA_ARGS__);      \
+        } else {                                                     \
+            WLOGE("%{public}s is invalid.", #api);                   \
+            return 0;                                                \
+        }                                                            \
+    } while (0);                                                     \
+    }
 
 #undef HOOK_API_ENTRY
-#define HOOK_API_ENTRY(r, api, ...) r api(__VA_ARGS__) {                \
-
+#define HOOK_API_ENTRY(r, api, ...) \
+    r api(__VA_ARGS__)              \
+    {
 extern "C" {
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #include "egl_hook_entries.in"
 
-OHOS::GlHookTable *GetHookTable()
+OHOS::GlHookTable* GetHookTable()
 {
     auto hookTable = OHOS::ThreadPrivateDataCtl::GetGlHookTable();
     if (hookTable == nullptr) {

@@ -31,6 +31,7 @@
 #include <render_context/render_context.h>
 #include <ui/rs_display_node.h>
 #include <ui/rs_surface_extractor.h>
+
 #include "util.h"
 
 namespace OHOS {

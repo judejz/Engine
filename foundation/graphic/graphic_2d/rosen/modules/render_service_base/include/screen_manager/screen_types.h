@@ -70,9 +70,9 @@ enum class ScreenRotation : uint32_t {
  * @brief Enumerates screen constraint types, the frame to be displayed on screen at a given time.
  */
 enum class ScreenConstraintType : uint32_t {
-    CONSTRAINT_NONE = 0,      /**< No constraint */
-    CONSTRAINT_ABSOLUTE,      /**< Absolute timestamp */
-    CONSTRAINT_RELATIVE,      /**< Relative timestamp */
+    CONSTRAINT_NONE = 0, /**< No constraint */
+    CONSTRAINT_ABSOLUTE, /**< Absolute timestamp */
+    CONSTRAINT_RELATIVE, /**< Relative timestamp */
 };
 
 enum class ScreenScaleMode : uint32_t {
@@ -190,20 +190,20 @@ typedef enum : uint32_t {
  * @brief Enumerates screen color key types supported by hardware acceleration.
  */
 typedef enum {
-    SCREEN_CKEY_NONE = 0,      /**< No color key */
-    SCREEN_CKEY_SRC,           /**< Source color key */
-    SCREEN_CKEY_DST,           /**< Destination color key */
-    SCREEN_CKEY_BUTT           /**< Null operation */
+    SCREEN_CKEY_NONE = 0, /**< No color key */
+    SCREEN_CKEY_SRC,      /**< Source color key */
+    SCREEN_CKEY_DST,      /**< Destination color key */
+    SCREEN_CKEY_BUTT      /**< Null operation */
 } ScreenColorKey;
 
 /*
  * @brief Enumerates screen mirror types supported by hardware acceleration.
  */
 typedef enum {
-    SCREEN_MIRROR_NONE = 0,      /**< No mirror */
-    SCREEN_MIRROR_LR,            /**< Left and right mirrors */
-    SCREEN_MIRROR_TB,            /**< Top and bottom mirrors */
-    SCREEN_MIRROR_BUTT           /**< Null operation */
+    SCREEN_MIRROR_NONE = 0, /**< No mirror */
+    SCREEN_MIRROR_LR,       /**< Left and right mirrors */
+    SCREEN_MIRROR_TB,       /**< Top and bottom mirrors */
+    SCREEN_MIRROR_BUTT      /**< Null operation */
 } ScreenMirrorType;
 
 /*
@@ -263,8 +263,9 @@ inline constexpr typename std::underlying_type<EnumType>::type ECast(EnumType t)
 
 inline int32_t ScreenRotationMapping(ScreenRotation screenCorrection)
 {
-    return screenCorrection == ScreenRotation::INVALID_SCREEN_ROTATION ?
-        RS_ROTATION_0 : static_cast<int32_t>(screenCorrection) * RS_ROTATION_90;
+    return screenCorrection == ScreenRotation::INVALID_SCREEN_ROTATION
+               ? RS_ROTATION_0
+               : static_cast<int32_t>(screenCorrection) * RS_ROTATION_90;
 }
 } // namespace Rosen
 } // namespace OHOS

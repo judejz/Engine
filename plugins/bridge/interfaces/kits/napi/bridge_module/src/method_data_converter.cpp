@@ -18,6 +18,7 @@
 #include <array>
 
 #include "log.h"
+
 #include "plugins/interfaces/native/inner_api/plugin_utils_napi.h"
 
 namespace OHOS::Plugin::Bridge {

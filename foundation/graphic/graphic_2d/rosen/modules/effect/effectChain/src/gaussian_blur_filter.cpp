@@ -58,5 +58,5 @@ std::string GaussianBlurFilter::GetFragmentShader()
 {
     return std::string();
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

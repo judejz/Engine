@@ -22,34 +22,33 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void SetNativePointerFieldFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        int32_t index = 0;
-        size_t maxByteLen = 4;
-        if (size > maxByteLen) {
-            size = maxByteLen;
-        }
-        if (memcpy_s(&index, maxByteLen, data, size) != EOK) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        Local<ObjectRef> object = ObjectRef::New(vm);
-        NativePointerCallback callBack = nullptr;
-        object->SetNativePointerField(vm, index, (void *)data, callBack, (void *)data);
-        JSNApi::DestroyJSVM(vm);
-    }
+void SetNativePointerFieldFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  int32_t index = 0;
+  size_t maxByteLen = 4;
+  if (size > maxByteLen) {
+    size = maxByteLen;
+  }
+  if (memcpy_s(&index, maxByteLen, data, size) != EOK) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  Local<ObjectRef> object = ObjectRef::New(vm);
+  NativePointerCallback callBack = nullptr;
+  object->SetNativePointerField(vm, index, (void *)data, callBack,
+                                (void *)data);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::SetNativePointerFieldFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::SetNativePointerFieldFuzzTest(data, size);
+  return 0;
 }

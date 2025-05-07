@@ -16,33 +16,30 @@
 #include "cg_dce.h"
 #include "cg.h"
 namespace maplebe {
-void CGDce::DoDce()
-{
-    bool tryDceAgain = false;
-    do {
-        tryDceAgain = false;
-        for (auto &ssaIt : GetSSAInfo()->GetAllSSAOperands()) {
-            if (ssaIt.second != nullptr && !ssaIt.second->IsDeleted()) {
-                if (RemoveUnuseDef(*ssaIt.second)) {
-                    tryDceAgain = true;
-                }
-            }
+void CGDce::DoDce() {
+  bool tryDceAgain = false;
+  do {
+    tryDceAgain = false;
+    for (auto &ssaIt : GetSSAInfo()->GetAllSSAOperands()) {
+      if (ssaIt.second != nullptr && !ssaIt.second->IsDeleted()) {
+        if (RemoveUnuseDef(*ssaIt.second)) {
+          tryDceAgain = true;
         }
-    } while (tryDceAgain);
+      }
+    }
+  } while (tryDceAgain);
 }
 
-bool CgDce::PhaseRun(maplebe::CGFunc &f)
-{
-    CGSSAInfo *ssaInfo = GET_ANALYSIS(CgSSAConstruct, f);
-    CGDce *cgDce = f.GetCG()->CreateCGDce(*GetPhaseMemPool(), f, *ssaInfo);
-    cgDce->DoDce();
-    return false;
+bool CgDce::PhaseRun(maplebe::CGFunc &f) {
+  CGSSAInfo *ssaInfo = GET_ANALYSIS(CgSSAConstruct, f);
+  CGDce *cgDce = f.GetCG()->CreateCGDce(*GetPhaseMemPool(), f, *ssaInfo);
+  cgDce->DoDce();
+  return false;
 }
 
-void CgDce::GetAnalysisDependence(maple::AnalysisDep &aDep) const
-{
-    aDep.AddRequired<CgSSAConstruct>();
-    aDep.AddPreserved<CgSSAConstruct>();
+void CgDce::GetAnalysisDependence(maple::AnalysisDep &aDep) const {
+  aDep.AddRequired<CgSSAConstruct>();
+  aDep.AddPreserved<CgSSAConstruct>();
 }
 MAPLE_TRANSFORM_PHASE_REGISTER_CANSKIP(CgDce, cgdeadcodeelimination)
-}  // namespace maplebe
+} // namespace maplebe

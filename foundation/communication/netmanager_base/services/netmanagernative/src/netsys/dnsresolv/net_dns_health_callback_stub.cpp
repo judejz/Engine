@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 #include "net_dns_health_callback_stub.h"
+#include "net_conn_constants.h"
 #include "netnative_log_wrapper.h"
 #include "netsys_ipc_interface_code.h"
-#include "net_conn_constants.h"
 
 namespace OHOS {
 namespace NetsysNative {
@@ -25,8 +25,8 @@ NetDnsHealthCallbackStub::NetDnsHealthCallbackStub()
         &NetDnsHealthCallbackStub::CmdDnsHealthReport;
 }
 
-int32_t NetDnsHealthCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int32_t NetDnsHealthCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                                                  MessageOption &option)
 {
     NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = NetDnsHealthCallbackStub::GetDescriptor();

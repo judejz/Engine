@@ -66,8 +66,7 @@ int32_t SetContentAlignment(ArkUI_NativeDialogHandle handle, int32_t alignment, 
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    return impl->getDialogAPI()->setContentAlignment(handle->controller,
-        alignment, offsetX, offsetY);
+    return impl->getDialogAPI()->setContentAlignment(handle->controller, alignment, offsetX, offsetY);
 }
 
 int32_t ResetContentAlignment(ArkUI_NativeDialogHandle handle)
@@ -120,15 +119,14 @@ int32_t SetBackgroundColor(ArkUI_NativeDialogHandle handle, uint32_t backgroundC
     return impl->getDialogAPI()->setBackgroundColor(handle->controller, backgroundColor);
 }
 
-int32_t SetCornerRadius(ArkUI_NativeDialogHandle handle, float topLeft, float topRight,
-    float bottomLeft, float bottomRight)
+int32_t SetCornerRadius(
+    ArkUI_NativeDialogHandle handle, float topLeft, float topRight, float bottomLeft, float bottomRight)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    return impl->getDialogAPI()->setCornerRadius(handle->controller,
-        topLeft, topRight, bottomLeft, bottomRight);
+    return impl->getDialogAPI()->setCornerRadius(handle->controller, topLeft, topRight, bottomLeft, bottomRight);
 }
 
 int32_t SetGridColumnCount(ArkUI_NativeDialogHandle handle, int32_t gridCount)
@@ -196,7 +194,7 @@ int32_t RegisterOnWillDismissWithUserData(
     return result;
 }
 
-} // namespace OHOS::Ace::NG::DialogModel
+} // namespace OHOS::Ace::DialogModel
 
 #ifdef __cplusplus
 extern "C" {

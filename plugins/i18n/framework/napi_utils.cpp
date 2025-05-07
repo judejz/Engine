@@ -23,7 +23,7 @@ namespace Global {
 namespace I18n {
 static const std::string EMPTY_STRING = "";
 
-std::string NAPIUtils::GetString(napi_env &env, napi_value &value, int32_t &code)
+std::string NAPIUtils::GetString(napi_env& env, napi_value& value, int32_t& code)
 {
     size_t len = 0;
     napi_status status = napi_get_value_string_utf8(env, value, nullptr, 0, &len);
@@ -42,8 +42,8 @@ std::string NAPIUtils::GetString(napi_env &env, napi_value &value, int32_t &code
     return buf.data();
 }
 
-bool NAPIUtils::GetStringArrayFromJsParam(napi_env env, napi_value &jsArray, const std::string& valueName,
-    std::vector<std::string> &strArray)
+bool NAPIUtils::GetStringArrayFromJsParam(
+    napi_env env, napi_value& jsArray, const std::string& valueName, std::vector<std::string>& strArray)
 {
     if (jsArray == nullptr) {
         ErrorUtil::NapiThrow(env, I18N_NOT_FOUND, valueName, "", true);
@@ -73,7 +73,7 @@ bool NAPIUtils::GetStringArrayFromJsParam(napi_env env, napi_value &jsArray, con
     return true;
 }
 
-napi_value NAPIUtils::CreateString(napi_env env, const std::string &str)
+napi_value NAPIUtils::CreateString(napi_env env, const std::string& str)
 {
     napi_value result;
     napi_status status = napi_create_string_utf8(env, str.c_str(), NAPI_AUTO_LENGTH, &result);
@@ -84,8 +84,7 @@ napi_value NAPIUtils::CreateString(napi_env env, const std::string &str)
     return result;
 }
 
-void NAPIUtils::VerifyType(napi_env env, const std::string& valueName, const std::string& type,
-    napi_value argv)
+void NAPIUtils::VerifyType(napi_env env, const std::string& valueName, const std::string& type, napi_value argv)
 {
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv, &valueType);

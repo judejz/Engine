@@ -16,73 +16,65 @@
 #ifndef ECMASCRIPT_DFX_VMSTAT_RUNTIME_STAT_H
 #define ECMASCRIPT_DFX_VMSTAT_RUNTIME_STAT_H
 
+#include "ecmascript/dfx/vmstat/caller_stat.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/js_thread.h"
 #include "ecmascript/mem/c_containers.h"
-#include "ecmascript/dfx/vmstat/caller_stat.h"
 
 namespace panda::ecmascript {
 class EcmaRuntimeStat {
 public:
-    // NOLINTNEXTLINE(modernize-avoid-c-arrays)
-    EcmaRuntimeStat(const char * const runtimeCallerNames[], int count);
-    EcmaRuntimeStat() = default;
-    virtual ~EcmaRuntimeStat() = default;
+  // NOLINTNEXTLINE(modernize-avoid-c-arrays)
+  EcmaRuntimeStat(const char *const runtimeCallerNames[], int count);
+  EcmaRuntimeStat() = default;
+  virtual ~EcmaRuntimeStat() = default;
 
-    DEFAULT_NOEXCEPT_MOVE_SEMANTIC(EcmaRuntimeStat);
-    DEFAULT_COPY_SEMANTIC(EcmaRuntimeStat);
+  DEFAULT_NOEXCEPT_MOVE_SEMANTIC(EcmaRuntimeStat);
+  DEFAULT_COPY_SEMANTIC(EcmaRuntimeStat);
 
-    void SetRuntimeStatEnabled(bool enable)
-    {
-        runtimeStatEnabled_ = enable;
-    }
-    bool IsRuntimeStatEnabled()
-    {
-        return runtimeStatEnabled_;
-    }
-    void PUBLIC_API StartCount(PandaRuntimeTimer *timer, int callerId);
-    void PUBLIC_API StopCount(const PandaRuntimeTimer *timer);
-    void PrintAllStats() const;
-    void ResetAllCount();
-    void Print() const;
+  void SetRuntimeStatEnabled(bool enable) { runtimeStatEnabled_ = enable; }
+  bool IsRuntimeStatEnabled() { return runtimeStatEnabled_; }
+  void PUBLIC_API StartCount(PandaRuntimeTimer *timer, int callerId);
+  void PUBLIC_API StopCount(const PandaRuntimeTimer *timer);
+  void PrintAllStats() const;
+  void ResetAllCount();
+  void Print() const;
 
 private:
-    bool runtimeStatEnabled_ {false};
-    PandaRuntimeTimer *currentTimer_ = nullptr;
-    CVector<PandaRuntimeCallerStat> callerStat_ {};
+  bool runtimeStatEnabled_{false};
+  PandaRuntimeTimer *currentTimer_ = nullptr;
+  CVector<PandaRuntimeCallerStat> callerStat_{};
 };
 
 class EcmaRuntimeStatScope {
 public:
-    explicit EcmaRuntimeStatScope(EcmaVM *vm);
-    virtual ~EcmaRuntimeStatScope();
+  explicit EcmaRuntimeStatScope(EcmaVM *vm);
+  virtual ~EcmaRuntimeStatScope();
 
 private:
-    EcmaVM *vm_ = nullptr;
+  EcmaVM *vm_ = nullptr;
 };
 
 class RuntimeTimerScope {
 public:
-    RuntimeTimerScope(int callerId, EcmaRuntimeStat *stat)
-    {
-        if (stat == nullptr || !stat->IsRuntimeStatEnabled()) {
-            return;
-        }
-        stats_ = stat;
-        stats_->StartCount(&timer_, callerId);
+  RuntimeTimerScope(int callerId, EcmaRuntimeStat *stat) {
+    if (stat == nullptr || !stat->IsRuntimeStatEnabled()) {
+      return;
     }
-    ~RuntimeTimerScope()
-    {
-        if (stats_ != nullptr) {
-            stats_->StopCount(&timer_);
-        }
+    stats_ = stat;
+    stats_->StartCount(&timer_, callerId);
+  }
+  ~RuntimeTimerScope() {
+    if (stats_ != nullptr) {
+      stats_->StopCount(&timer_);
     }
-    NO_COPY_SEMANTIC(RuntimeTimerScope);
-    NO_MOVE_SEMANTIC(RuntimeTimerScope);
+  }
+  NO_COPY_SEMANTIC(RuntimeTimerScope);
+  NO_MOVE_SEMANTIC(RuntimeTimerScope);
 
 private:
-    PandaRuntimeTimer timer_ {};
-    EcmaRuntimeStat *stats_ {nullptr};
+  PandaRuntimeTimer timer_{};
+  EcmaRuntimeStat *stats_{nullptr};
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 #endif // ECMASCRIPT_DFX_VMSTAT_RUNTIME_STAT_H

@@ -28,30 +28,32 @@ class UnifiedRecord;
 class SystemDefinedForm;
 class SystemDefinedFormNapi {
 public:
-    static napi_value Constructor(napi_env env);
-    static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out);
-    std::shared_ptr<SystemDefinedForm> value_;
+  static napi_value Constructor(napi_env env);
+  static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in,
+                          napi_value &out);
+  std::shared_ptr<SystemDefinedForm> value_;
 
 private:
-    static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static SystemDefinedFormNapi *GetSystemDefinedForm(
-        napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
+  static napi_value New(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *data, void *hint);
+  static SystemDefinedFormNapi *
+  GetSystemDefinedForm(napi_env env, napi_callback_info info,
+                       std::shared_ptr<ContextBase> ctxt);
 
-    static napi_value GetFormId(napi_env env, napi_callback_info info);
-    static napi_value SetFormId(napi_env env, napi_callback_info info);
+  static napi_value GetFormId(napi_env env, napi_callback_info info);
+  static napi_value SetFormId(napi_env env, napi_callback_info info);
 
-    static napi_value GetFormName(napi_env env, napi_callback_info info);
-    static napi_value SetFormName(napi_env env, napi_callback_info info);
+  static napi_value GetFormName(napi_env env, napi_callback_info info);
+  static napi_value SetFormName(napi_env env, napi_callback_info info);
 
-    static napi_value GetBundleName(napi_env env, napi_callback_info info);
-    static napi_value SetBundleName(napi_env env, napi_callback_info info);
+  static napi_value GetBundleName(napi_env env, napi_callback_info info);
+  static napi_value SetBundleName(napi_env env, napi_callback_info info);
 
-    static napi_value GetAbilityName(napi_env env, napi_callback_info info);
-    static napi_value SetAbilityName(napi_env env, napi_callback_info info);
+  static napi_value GetAbilityName(napi_env env, napi_callback_info info);
+  static napi_value SetAbilityName(napi_env env, napi_callback_info info);
 
-    static napi_value GetModule(napi_env env, napi_callback_info info);
-    static napi_value SetModule(napi_env env, napi_callback_info info);
+  static napi_value GetModule(napi_env env, napi_callback_info info);
+  static napi_value SetModule(napi_env env, napi_callback_info info);
 };
 } // namespace UDMF
 } // namespace OHOS

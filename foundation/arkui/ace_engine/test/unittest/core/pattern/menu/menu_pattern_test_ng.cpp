@@ -14,6 +14,7 @@
  */
 
 #include <type_traits>
+
 #include "gtest/gtest.h"
 
 #define private public
@@ -84,7 +85,7 @@ constexpr float MENU_ITEM_SIZE_WIDTH = 100.0f;
 constexpr float MENU_ITEM_SIZE_HEIGHT = 50.0f;
 const SizeF FULL_SCREEN_SIZE(FULL_SCREEN_WIDTH, FULL_SCREEN_HEIGHT);
 constexpr double DIP_SCALE = 1.5;
-const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
+const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
 
 } // namespace
 class MenuPatternTestNg : public testing::Test {
@@ -1234,19 +1235,17 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg076, TestSize.Level1)
     auto parent = FrameNode::CreateFrameNode(
         V2::JS_FOR_EACH_ETS_TAG, 2, AceType::MakeRefPtr<MenuPattern>(1, TEXT_TAG, MenuType::MENU));
     ASSERT_NE(parent, nullptr);
-    auto firstNode = FrameNode::CreateFrameNode(
-        V2::JS_FOR_EACH_ETS_TAG, 1, AceType::MakeRefPtr<MenuWrapperPattern>(1));
+    auto firstNode = FrameNode::CreateFrameNode(V2::JS_FOR_EACH_ETS_TAG, 1, AceType::MakeRefPtr<MenuWrapperPattern>(1));
     ASSERT_NE(firstNode, nullptr);
     auto nextNode = FrameNode::CreateFrameNode(V2::JS_FOR_EACH_ETS_TAG, 1, AceType::MakeRefPtr<MenuWrapperPattern>(1));
     ASSERT_NE(nextNode, nullptr);
-    auto menuItemGroup1 = FrameNode::CreateFrameNode(
-        V2::MENU_ITEM_GROUP_ETS_TAG, -1, AceType::MakeRefPtr<MenuItemGroupPattern>());
+    auto menuItemGroup1 =
+        FrameNode::CreateFrameNode(V2::MENU_ITEM_GROUP_ETS_TAG, -1, AceType::MakeRefPtr<MenuItemGroupPattern>());
     ASSERT_NE(menuItemGroup1, nullptr);
-    auto menuItemGroup2 = FrameNode::CreateFrameNode(
-        V2::MENU_ITEM_ETS_TAG, -1, AceType::MakeRefPtr<MenuItemPattern>());
+    auto menuItemGroup2 = FrameNode::CreateFrameNode(V2::MENU_ITEM_ETS_TAG, -1, AceType::MakeRefPtr<MenuItemPattern>());
     ASSERT_NE(menuItemGroup2, nullptr);
-    auto menuItemGroup3 = FrameNode::CreateFrameNode(
-        V2::MENU_ITEM_GROUP_ETS_TAG, -1, AceType::MakeRefPtr<MenuItemGroupPattern>());
+    auto menuItemGroup3 =
+        FrameNode::CreateFrameNode(V2::MENU_ITEM_GROUP_ETS_TAG, -1, AceType::MakeRefPtr<MenuItemGroupPattern>());
     ASSERT_NE(menuItemGroup3, nullptr);
     firstNode->MountToParent(parent);
     nextNode->MountToParent(parent);
@@ -1299,8 +1298,7 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg077, TestSize.Level1)
 HWTEST_F(MenuPatternTestNg, MenuPatternTestNg078, TestSize.Level1)
 {
     MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    std::vector<SelectParam> selectParam = { { "content1", "icon1" }, { "content2", "" },
-    { "", "icon3" }, { "", "" } };
+    std::vector<SelectParam> selectParam = { { "content1", "icon1" }, { "content2", "" }, { "", "icon3" }, { "", "" } };
     auto wrapperNode = MenuView::Create(selectParam, TARGET_ID, EMPTY_TEXT);
     ASSERT_NE(wrapperNode, nullptr);
     auto menuNode = AceType::DynamicCast<FrameNode>(wrapperNode->GetChildAtIndex(0));

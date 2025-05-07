@@ -29,8 +29,8 @@ using namespace testing::ext;
 
 class KeyEventTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 /**
@@ -39,21 +39,20 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_001, TestSize.Level1)
-{
-    auto KeyEvent = KeyEvent::Create();
-    ASSERT_NE(KeyEvent, nullptr);
-    KeyEvent->SetKeyCode(KeyEvent::KEYCODE_UNKNOWN);
-    ASSERT_TRUE(!KeyEvent->IsValid());
+HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_001, TestSize.Level1) {
+  auto KeyEvent = KeyEvent::Create();
+  ASSERT_NE(KeyEvent, nullptr);
+  KeyEvent->SetKeyCode(KeyEvent::KEYCODE_UNKNOWN);
+  ASSERT_TRUE(!KeyEvent->IsValid());
 
-    KeyEvent->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    KeyEvent->SetActionTime(0);
-    ASSERT_TRUE(!KeyEvent->IsValid());
+  KeyEvent->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  KeyEvent->SetActionTime(0);
+  ASSERT_TRUE(!KeyEvent->IsValid());
 
-    KeyEvent->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    KeyEvent->SetActionTime(100);
-    KeyEvent->SetKeyAction(KeyEvent::KEY_ACTION_UNKNOWN);
-    ASSERT_TRUE(!KeyEvent->IsValid());
+  KeyEvent->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  KeyEvent->SetActionTime(100);
+  KeyEvent->SetKeyAction(KeyEvent::KEY_ACTION_UNKNOWN);
+  ASSERT_TRUE(!KeyEvent->IsValid());
 }
 
 /**
@@ -62,27 +61,26 @@ HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_002, TestSize.Level1)
-{
-    auto KeyEvent1 = KeyEvent::Create();
-    ASSERT_NE(KeyEvent1, nullptr);
-    KeyEvent1->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    KeyEvent1->SetActionTime(100);
-    KeyEvent1->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_UNKNOWN);
-    KeyEvent1->AddKeyItem(item);
-    ASSERT_TRUE(!KeyEvent1->IsValid());
+HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_002, TestSize.Level1) {
+  auto KeyEvent1 = KeyEvent::Create();
+  ASSERT_NE(KeyEvent1, nullptr);
+  KeyEvent1->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  KeyEvent1->SetActionTime(100);
+  KeyEvent1->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_UNKNOWN);
+  KeyEvent1->AddKeyItem(item);
+  ASSERT_TRUE(!KeyEvent1->IsValid());
 
-    auto KeyEvent2 = KeyEvent::Create();
-    ASSERT_NE(KeyEvent2, nullptr);
-    KeyEvent2->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    KeyEvent2->SetActionTime(100);
-    KeyEvent2->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
-    item.SetKeyCode(KeyEvent::KEYCODE_HOME);
-    item.SetDownTime(0);
-    KeyEvent2->AddKeyItem(item);
-    ASSERT_TRUE(!KeyEvent2->IsValid());
+  auto KeyEvent2 = KeyEvent::Create();
+  ASSERT_NE(KeyEvent2, nullptr);
+  KeyEvent2->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  KeyEvent2->SetActionTime(100);
+  KeyEvent2->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
+  item.SetKeyCode(KeyEvent::KEYCODE_HOME);
+  item.SetDownTime(0);
+  KeyEvent2->AddKeyItem(item);
+  ASSERT_TRUE(!KeyEvent2->IsValid());
 }
 
 /**
@@ -91,30 +89,29 @@ HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_003, TestSize.Level1)
-{
-    auto KeyEvent1 = KeyEvent::Create();
-    ASSERT_NE(KeyEvent1, nullptr);
-    KeyEvent1->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    KeyEvent1->SetActionTime(100);
-    KeyEvent1->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_HOME);
-    item.SetDownTime(100);
-    item.SetPressed(false);
-    KeyEvent1->AddKeyItem(item);
-    ASSERT_TRUE(!KeyEvent1->IsValid());
+HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_003, TestSize.Level1) {
+  auto KeyEvent1 = KeyEvent::Create();
+  ASSERT_NE(KeyEvent1, nullptr);
+  KeyEvent1->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  KeyEvent1->SetActionTime(100);
+  KeyEvent1->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_HOME);
+  item.SetDownTime(100);
+  item.SetPressed(false);
+  KeyEvent1->AddKeyItem(item);
+  ASSERT_TRUE(!KeyEvent1->IsValid());
 
-    auto KeyEvent2 = KeyEvent::Create();
-    ASSERT_NE(KeyEvent2, nullptr);
-    KeyEvent2->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    KeyEvent2->SetActionTime(100);
-    KeyEvent2->SetKeyAction(KeyEvent::KEY_ACTION_UP);
-    item.SetKeyCode(KeyEvent::KEYCODE_BACK);
-    item.SetDownTime(100);
-    item.SetPressed(false);
-    KeyEvent2->AddKeyItem(item);
-    ASSERT_TRUE(!KeyEvent2->IsValid());
+  auto KeyEvent2 = KeyEvent::Create();
+  ASSERT_NE(KeyEvent2, nullptr);
+  KeyEvent2->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  KeyEvent2->SetActionTime(100);
+  KeyEvent2->SetKeyAction(KeyEvent::KEY_ACTION_UP);
+  item.SetKeyCode(KeyEvent::KEYCODE_BACK);
+  item.SetDownTime(100);
+  item.SetPressed(false);
+  KeyEvent2->AddKeyItem(item);
+  ASSERT_TRUE(!KeyEvent2->IsValid());
 }
 
 /**
@@ -123,31 +120,30 @@ HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_004, TestSize.Level1)
-{
-    auto KeyEvent1 = KeyEvent::Create();
-    ASSERT_NE(KeyEvent1, nullptr);
-    KeyEvent1->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    KeyEvent1->SetActionTime(100);
-    KeyEvent1->SetKeyAction(KeyEvent::KEY_ACTION_UP);
-    KeyEvent::KeyItem item1;
-    item1.SetKeyCode(KeyEvent::KEYCODE_HOME);
-    item1.SetDownTime(100);
-    item1.SetPressed(false);
-    KeyEvent1->AddKeyItem(item1);
-    KeyEvent::KeyItem item2;
-    item2.SetKeyCode(KeyEvent::KEYCODE_HOME);
-    item2.SetDownTime(100);
-    item2.SetPressed(false);
-    KeyEvent1->AddKeyItem(item2);
-    ASSERT_TRUE(!KeyEvent1->IsValid());
+HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_004, TestSize.Level1) {
+  auto KeyEvent1 = KeyEvent::Create();
+  ASSERT_NE(KeyEvent1, nullptr);
+  KeyEvent1->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  KeyEvent1->SetActionTime(100);
+  KeyEvent1->SetKeyAction(KeyEvent::KEY_ACTION_UP);
+  KeyEvent::KeyItem item1;
+  item1.SetKeyCode(KeyEvent::KEYCODE_HOME);
+  item1.SetDownTime(100);
+  item1.SetPressed(false);
+  KeyEvent1->AddKeyItem(item1);
+  KeyEvent::KeyItem item2;
+  item2.SetKeyCode(KeyEvent::KEYCODE_HOME);
+  item2.SetDownTime(100);
+  item2.SetPressed(false);
+  KeyEvent1->AddKeyItem(item2);
+  ASSERT_TRUE(!KeyEvent1->IsValid());
 
-    auto KeyEvent2 = KeyEvent::Create();
-    ASSERT_NE(KeyEvent2, nullptr);
-    KeyEvent2->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    KeyEvent2->SetActionTime(100);
-    KeyEvent2->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
-    ASSERT_TRUE(!KeyEvent2->IsValid());
+  auto KeyEvent2 = KeyEvent::Create();
+  ASSERT_NE(KeyEvent2, nullptr);
+  KeyEvent2->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  KeyEvent2->SetActionTime(100);
+  KeyEvent2->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
+  ASSERT_TRUE(!KeyEvent2->IsValid());
 }
 
 /**
@@ -156,35 +152,34 @@ HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_005, TestSize.Level1)
-{
-    auto KeyEvent1 = KeyEvent::Create();
-    ASSERT_NE(KeyEvent1, nullptr);
-    KeyEvent1->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    KeyEvent1->SetActionTime(100);
-    KeyEvent1->SetKeyAction(KeyEvent::KEY_ACTION_UP);
-    KeyEvent::KeyItem item1;
-    item1.SetKeyCode(KeyEvent::KEYCODE_HOME);
-    item1.SetDownTime(100);
-    item1.SetPressed(false);
-    KeyEvent1->AddKeyItem(item1);
-    KeyEvent::KeyItem item2;
-    item2.SetKeyCode(KeyEvent::KEYCODE_BACK);
-    item2.SetDownTime(100);
-    item2.SetPressed(true);
-    KeyEvent1->AddKeyItem(item2);
-    ASSERT_TRUE(KeyEvent1->IsValid());
+HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_005, TestSize.Level1) {
+  auto KeyEvent1 = KeyEvent::Create();
+  ASSERT_NE(KeyEvent1, nullptr);
+  KeyEvent1->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  KeyEvent1->SetActionTime(100);
+  KeyEvent1->SetKeyAction(KeyEvent::KEY_ACTION_UP);
+  KeyEvent::KeyItem item1;
+  item1.SetKeyCode(KeyEvent::KEYCODE_HOME);
+  item1.SetDownTime(100);
+  item1.SetPressed(false);
+  KeyEvent1->AddKeyItem(item1);
+  KeyEvent::KeyItem item2;
+  item2.SetKeyCode(KeyEvent::KEYCODE_BACK);
+  item2.SetDownTime(100);
+  item2.SetPressed(true);
+  KeyEvent1->AddKeyItem(item2);
+  ASSERT_TRUE(KeyEvent1->IsValid());
 
-    auto KeyEvent2 = KeyEvent::Create();
-    ASSERT_NE(KeyEvent2, nullptr);
-    KeyEvent2->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    KeyEvent2->SetActionTime(100);
-    KeyEvent2->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
-    item1.SetKeyCode(KeyEvent::KEYCODE_HOME);
-    item1.SetDownTime(100);
-    item1.SetPressed(true);
-    KeyEvent2->AddKeyItem(item1);
-    ASSERT_TRUE(KeyEvent2->IsValid());
+  auto KeyEvent2 = KeyEvent::Create();
+  ASSERT_NE(KeyEvent2, nullptr);
+  KeyEvent2->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  KeyEvent2->SetActionTime(100);
+  KeyEvent2->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
+  item1.SetKeyCode(KeyEvent::KEYCODE_HOME);
+  item1.SetDownTime(100);
+  item1.SetPressed(true);
+  KeyEvent2->AddKeyItem(item1);
+  ASSERT_TRUE(KeyEvent2->IsValid());
 }
 
 /**
@@ -193,32 +188,31 @@ HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5QSN3
  */
-HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_006, TestSize.Level1)
-{
-    auto inputEvent = InputEvent::Create();
-    ASSERT_NE(inputEvent, nullptr);
-    auto event1 = KeyEvent::from(inputEvent);
-    ASSERT_EQ(event1, nullptr);
-    auto keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    auto event2 = KeyEvent::Clone(keyEvent);
-    ASSERT_NE(event2, nullptr);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_BACK);
-    keyEvent->SetActionTime(100);
-    keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
+HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_006, TestSize.Level1) {
+  auto inputEvent = InputEvent::Create();
+  ASSERT_NE(inputEvent, nullptr);
+  auto event1 = KeyEvent::from(inputEvent);
+  ASSERT_EQ(event1, nullptr);
+  auto keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  auto event2 = KeyEvent::Clone(keyEvent);
+  ASSERT_NE(event2, nullptr);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_BACK);
+  keyEvent->SetActionTime(100);
+  keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
 
-    InputManager::GetInstance()->SimulateInputEvent(keyEvent);
-    keyEvent->ActionToString(KeyEvent::KEY_ACTION_DOWN);
-    keyEvent->KeyCodeToString(KeyEvent::KEYCODE_BACK);
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_BACK);
-    item.SetDownTime(100);
-    item.SetPressed(true);
-    item.SetUnicode(0);
-    keyEvent->AddKeyItem(item);
-    ASSERT_TRUE(keyEvent->IsValid());
-    std::vector<KeyEvent::KeyItem> items = keyEvent->GetKeyItems();
-    TestUtil->DumpInputEvent(keyEvent);
+  InputManager::GetInstance()->SimulateInputEvent(keyEvent);
+  keyEvent->ActionToString(KeyEvent::KEY_ACTION_DOWN);
+  keyEvent->KeyCodeToString(KeyEvent::KEYCODE_BACK);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_BACK);
+  item.SetDownTime(100);
+  item.SetPressed(true);
+  item.SetUnicode(0);
+  keyEvent->AddKeyItem(item);
+  ASSERT_TRUE(keyEvent->IsValid());
+  std::vector<KeyEvent::KeyItem> items = keyEvent->GetKeyItems();
+  TestUtil->DumpInputEvent(keyEvent);
 }
 
 /**
@@ -227,13 +221,12 @@ HWTEST_F(KeyEventTest, KeyEventTest_OnCheckKeyEvent_006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_001, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetFunctionKey(KeyEvent::NUM_LOCK_FUNCTION_KEY, false);
-    bool result = keyEvent->GetFunctionKey(KeyEvent::NUM_LOCK_FUNCTION_KEY);
-    ASSERT_FALSE(result);
+HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_001, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetFunctionKey(KeyEvent::NUM_LOCK_FUNCTION_KEY, false);
+  bool result = keyEvent->GetFunctionKey(KeyEvent::NUM_LOCK_FUNCTION_KEY);
+  ASSERT_FALSE(result);
 }
 
 /**
@@ -242,13 +235,12 @@ HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_002, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetFunctionKey(KeyEvent::NUM_LOCK_FUNCTION_KEY, true);
-    bool result = keyEvent->GetFunctionKey(KeyEvent::NUM_LOCK_FUNCTION_KEY);
-    ASSERT_TRUE(result);
+HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_002, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetFunctionKey(KeyEvent::NUM_LOCK_FUNCTION_KEY, true);
+  bool result = keyEvent->GetFunctionKey(KeyEvent::NUM_LOCK_FUNCTION_KEY);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -257,13 +249,12 @@ HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_003, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY, false);
-    bool result = keyEvent->GetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY);
-    ASSERT_FALSE(result);
+HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_003, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY, false);
+  bool result = keyEvent->GetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY);
+  ASSERT_FALSE(result);
 }
 
 /**
@@ -272,13 +263,12 @@ HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_004, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY, true);
-    bool result = keyEvent->GetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY);
-    ASSERT_TRUE(result);
+HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_004, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY, true);
+  bool result = keyEvent->GetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -287,12 +277,11 @@ HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_GetKeyIntention_001, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    int32_t result = keyEvent->GetKeyIntention();
-    ASSERT_EQ(result, -1);
+HWTEST_F(KeyEventTest, KeyEventTest_GetKeyIntention_001, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  int32_t result = keyEvent->GetKeyIntention();
+  ASSERT_EQ(result, -1);
 }
 
 /**
@@ -301,13 +290,12 @@ HWTEST_F(KeyEventTest, KeyEventTest_GetKeyIntention_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_005, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetFunctionKey(KeyEvent::SCROLL_LOCK_FUNCTION_KEY, false);
-    bool result = keyEvent->GetFunctionKey(KeyEvent::SCROLL_LOCK_FUNCTION_KEY);
-    ASSERT_FALSE(result);
+HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_005, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetFunctionKey(KeyEvent::SCROLL_LOCK_FUNCTION_KEY, false);
+  bool result = keyEvent->GetFunctionKey(KeyEvent::SCROLL_LOCK_FUNCTION_KEY);
+  ASSERT_FALSE(result);
 }
 
 /**
@@ -316,13 +304,12 @@ HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_006, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetFunctionKey(KeyEvent::SCROLL_LOCK_FUNCTION_KEY, true);
-    bool result = keyEvent->GetFunctionKey(KeyEvent::SCROLL_LOCK_FUNCTION_KEY);
-    ASSERT_TRUE(result);
+HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_006, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetFunctionKey(KeyEvent::SCROLL_LOCK_FUNCTION_KEY, true);
+  bool result = keyEvent->GetFunctionKey(KeyEvent::SCROLL_LOCK_FUNCTION_KEY);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -331,12 +318,13 @@ HWTEST_F(KeyEventTest, KeyEventTest_GetFunctionKey_006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_001, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    int32_t lockCode = keyEvent->TransitionFunctionKey(KeyEvent::KEYCODE_NUM_LOCK);
-    ASSERT_EQ(lockCode, KeyEvent::NUM_LOCK_FUNCTION_KEY);
+HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_001,
+         TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  int32_t lockCode =
+      keyEvent->TransitionFunctionKey(KeyEvent::KEYCODE_NUM_LOCK);
+  ASSERT_EQ(lockCode, KeyEvent::NUM_LOCK_FUNCTION_KEY);
 }
 
 /**
@@ -345,12 +333,13 @@ HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_002, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    int32_t lockCode = keyEvent->TransitionFunctionKey(KeyEvent::KEYCODE_SCROLL_LOCK);
-    ASSERT_EQ(lockCode, KeyEvent::SCROLL_LOCK_FUNCTION_KEY);
+HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_002,
+         TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  int32_t lockCode =
+      keyEvent->TransitionFunctionKey(KeyEvent::KEYCODE_SCROLL_LOCK);
+  ASSERT_EQ(lockCode, KeyEvent::SCROLL_LOCK_FUNCTION_KEY);
 }
 
 /**
@@ -359,12 +348,13 @@ HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_003, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    int32_t lockCode = keyEvent->TransitionFunctionKey(KeyEvent::KEYCODE_CAPS_LOCK);
-    ASSERT_EQ(lockCode, KeyEvent::CAPS_LOCK_FUNCTION_KEY);
+HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_003,
+         TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  int32_t lockCode =
+      keyEvent->TransitionFunctionKey(KeyEvent::KEYCODE_CAPS_LOCK);
+  ASSERT_EQ(lockCode, KeyEvent::CAPS_LOCK_FUNCTION_KEY);
 }
 
 /**
@@ -373,12 +363,12 @@ HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_004, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    int32_t lockCode = keyEvent->TransitionFunctionKey(KeyEvent::KEYCODE_A);
-    ASSERT_EQ(lockCode, KeyEvent::UNKNOWN_FUNCTION_KEY);
+HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_004,
+         TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  int32_t lockCode = keyEvent->TransitionFunctionKey(KeyEvent::KEYCODE_A);
+  ASSERT_EQ(lockCode, KeyEvent::UNKNOWN_FUNCTION_KEY);
 }
 
 /**
@@ -387,25 +377,24 @@ HWTEST_F(KeyEventTest, KeyEventTest_TransitionFunctionKey_004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeyEventTest, KeyEventTest_ReadFromParcel_001, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    keyEvent->SetActionTime(100);
-    keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
-    keyEvent->ActionToString(KeyEvent::KEY_ACTION_DOWN);
-    keyEvent->KeyCodeToString(KeyEvent::KEYCODE_HOME);
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_HOME);
-    item.SetDownTime(100);
-    item.SetPressed(true);
-    keyEvent->AddKeyItem(item);
-    MessageParcel data;
-    bool ret = keyEvent->WriteToParcel(data);
-    ASSERT_TRUE(ret);
-    ret = keyEvent->ReadFromParcel(data);
-    ASSERT_TRUE(ret);
+HWTEST_F(KeyEventTest, KeyEventTest_ReadFromParcel_001, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  keyEvent->SetActionTime(100);
+  keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
+  keyEvent->ActionToString(KeyEvent::KEY_ACTION_DOWN);
+  keyEvent->KeyCodeToString(KeyEvent::KEYCODE_HOME);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_HOME);
+  item.SetDownTime(100);
+  item.SetPressed(true);
+  keyEvent->AddKeyItem(item);
+  MessageParcel data;
+  bool ret = keyEvent->WriteToParcel(data);
+  ASSERT_TRUE(ret);
+  ret = keyEvent->ReadFromParcel(data);
+  ASSERT_TRUE(ret);
 }
 
 /**
@@ -414,36 +403,35 @@ HWTEST_F(KeyEventTest, KeyEventTest_ReadFromParcel_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeyEventTest, KeyEventTest_ReadFromParcel_002, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_HOME);
-    keyEvent->SetActionTime(100);
-    keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
-    keyEvent->ActionToString(KeyEvent::KEY_ACTION_DOWN);
-    keyEvent->KeyCodeToString(KeyEvent::KEYCODE_HOME);
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_HOME);
-    item.SetDownTime(100);
-    item.SetPressed(true);
-    keyEvent->AddKeyItem(item);
-    MessageParcel data;
-    bool ret = keyEvent->WriteToParcel(data);
+HWTEST_F(KeyEventTest, KeyEventTest_ReadFromParcel_002, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_HOME);
+  keyEvent->SetActionTime(100);
+  keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
+  keyEvent->ActionToString(KeyEvent::KEY_ACTION_DOWN);
+  keyEvent->KeyCodeToString(KeyEvent::KEYCODE_HOME);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_HOME);
+  item.SetDownTime(100);
+  item.SetPressed(true);
+  keyEvent->AddKeyItem(item);
+  MessageParcel data;
+  bool ret = keyEvent->WriteToParcel(data);
+  ASSERT_TRUE(ret);
+  std::shared_ptr<InputEvent> inputEvent = InputEvent::Create();
+  ret = inputEvent->ReadFromParcel(data);
+  ASSERT_TRUE(ret);
+  int32_t keyCode;
+  ret = data.ReadInt32(keyCode);
+  ASSERT_TRUE(ret);
+  const int32_t keysSize = data.ReadInt32();
+  ASSERT_FALSE(keysSize < 0);
+  for (int32_t i = 0; i < keysSize; ++i) {
+    KeyEvent::KeyItem keyItem = {};
+    ret = keyItem.ReadFromParcel(data);
     ASSERT_TRUE(ret);
-    std::shared_ptr<InputEvent> inputEvent = InputEvent::Create();
-    ret = inputEvent->ReadFromParcel(data);
-    ASSERT_TRUE(ret);
-    int32_t keyCode;
-    ret = data.ReadInt32(keyCode);
-    ASSERT_TRUE(ret);
-    const int32_t keysSize = data.ReadInt32();
-    ASSERT_FALSE(keysSize < 0);
-    for (int32_t i = 0; i < keysSize; ++i) {
-        KeyEvent::KeyItem keyItem = {};
-        ret = keyItem.ReadFromParcel(data);
-        ASSERT_TRUE(ret);
-    }
+  }
 }
 
 /**
@@ -452,24 +440,23 @@ HWTEST_F(KeyEventTest, KeyEventTest_ReadFromParcel_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeyEventTest, KeyEventTest_ReadFromParcel_003, TestSize.Level1)
-{
-    std::set<int32_t> preKeys;
-    std::shared_ptr<KeyOption> keyOption = std::make_shared<KeyOption>();
-    keyOption->SetPreKeys(preKeys);
-    MessageParcel data;
-    bool ret = keyOption->ReadFromParcel(data);
-    ASSERT_FALSE(ret);
-    preKeys.insert(0);
-    preKeys.insert(1);
-    keyOption->SetPreKeys(preKeys);
-    keyOption->SetFinalKey(0);
-    keyOption->SetFinalKeyDown(0);
-    keyOption->SetFinalKeyDownDuration(0);
-    keyOption->SetFinalKeyUpDelay(0);
-    keyOption->WriteToParcel(data);
-    ret = keyOption->ReadFromParcel(data);
-    ASSERT_TRUE(ret);
+HWTEST_F(KeyEventTest, KeyEventTest_ReadFromParcel_003, TestSize.Level1) {
+  std::set<int32_t> preKeys;
+  std::shared_ptr<KeyOption> keyOption = std::make_shared<KeyOption>();
+  keyOption->SetPreKeys(preKeys);
+  MessageParcel data;
+  bool ret = keyOption->ReadFromParcel(data);
+  ASSERT_FALSE(ret);
+  preKeys.insert(0);
+  preKeys.insert(1);
+  keyOption->SetPreKeys(preKeys);
+  keyOption->SetFinalKey(0);
+  keyOption->SetFinalKeyDown(0);
+  keyOption->SetFinalKeyDownDuration(0);
+  keyOption->SetFinalKeyUpDelay(0);
+  keyOption->WriteToParcel(data);
+  ret = keyOption->ReadFromParcel(data);
+  ASSERT_TRUE(ret);
 }
 
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
@@ -479,19 +466,18 @@ HWTEST_F(KeyEventTest, KeyEventTest_ReadFromParcel_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeyEventTest, KeyEventTest_SetEnhanceData_001, TestSize.Level1)
-{
-    auto KeyEvent = KeyEvent::Create();
-    ASSERT_NE(KeyEvent, nullptr);
-    uint32_t enHanceDataLen = 3;
-    uint8_t enhanceDataBuf[enHanceDataLen];
-    std::vector<uint8_t> enhanceData;
-    for (uint32_t i = 0; i < enHanceDataLen; i++) {
-        enhanceData.push_back(enhanceDataBuf[i]);
-    }
+HWTEST_F(KeyEventTest, KeyEventTest_SetEnhanceData_001, TestSize.Level1) {
+  auto KeyEvent = KeyEvent::Create();
+  ASSERT_NE(KeyEvent, nullptr);
+  uint32_t enHanceDataLen = 3;
+  uint8_t enhanceDataBuf[enHanceDataLen];
+  std::vector<uint8_t> enhanceData;
+  for (uint32_t i = 0; i < enHanceDataLen; i++) {
+    enhanceData.push_back(enhanceDataBuf[i]);
+  }
 
-    ASSERT_NO_FATAL_FAILURE(KeyEvent->SetEnhanceData(enhanceData));
-    ASSERT_EQ(KeyEvent->GetEnhanceData(), enhanceData);
+  ASSERT_NO_FATAL_FAILURE(KeyEvent->SetEnhanceData(enhanceData));
+  ASSERT_EQ(KeyEvent->GetEnhanceData(), enhanceData);
 }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 
@@ -501,13 +487,12 @@ HWTEST_F(KeyEventTest, KeyEventTest_SetEnhanceData_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_IsRepeat_001, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetRepeat(false);
-    bool result = keyEvent->IsRepeat();
-    ASSERT_FALSE(result);
+HWTEST_F(KeyEventTest, KeyEventTest_IsRepeat_001, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetRepeat(false);
+  bool result = keyEvent->IsRepeat();
+  ASSERT_FALSE(result);
 }
 
 /**
@@ -516,13 +501,12 @@ HWTEST_F(KeyEventTest, KeyEventTest_IsRepeat_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I5HMCX
  */
-HWTEST_F(KeyEventTest, KeyEventTest_IsRepeat_002, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetRepeat(true);
-    bool result = keyEvent->IsRepeat();
-    ASSERT_TRUE(result);
+HWTEST_F(KeyEventTest, KeyEventTest_IsRepeat_002, TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetRepeat(true);
+  bool result = keyEvent->IsRepeat();
+  ASSERT_TRUE(result);
 }
 } // namespace MMI
 } // namespace OHOS

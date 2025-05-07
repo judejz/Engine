@@ -17,10 +17,10 @@
 
 #include <uv.h>
 
+#include "audio_renderer.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_async_work.h"
-#include "audio_renderer.h"
 
 namespace OHOS {
 namespace AudioStandard {
@@ -36,32 +36,33 @@ const std::string WRITE_DATA_CALLBACK_NAME = "writeData";
 
 class NapiAudioRendererCallback : public AudioRendererCallback {
 public:
-    explicit NapiAudioRendererCallback(napi_env env);
-    virtual ~NapiAudioRendererCallback();
-    void OnInterrupt(const InterruptEvent &interruptEvent) override;
-    void OnStateChange(const RendererState state, const StateChangeCmdType __attribute__((unused)) cmdType) override;
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    void RemoveCallbackReference(const std::string &callbackName);
+  explicit NapiAudioRendererCallback(napi_env env);
+  virtual ~NapiAudioRendererCallback();
+  void OnInterrupt(const InterruptEvent &interruptEvent) override;
+  void OnStateChange(const RendererState state, const StateChangeCmdType
+                     __attribute__((unused)) cmdType) override;
+  void SaveCallbackReference(const std::string &callbackName, napi_value args);
+  void RemoveCallbackReference(const std::string &callbackName);
 
 private:
-    struct AudioRendererJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        InterruptEvent interruptEvent;
-        RendererState state;
-    };
+  struct AudioRendererJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    InterruptEvent interruptEvent;
+    RendererState state;
+  };
 
-    static void WorkCallbackStateChangeDone(uv_work_t *work, int status);
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
+  static void WorkCallbackStateChangeDone(uv_work_t *work, int status);
+  static void WorkCallbackInterruptDone(uv_work_t *work, int status);
 
-    void OnJsCallbackInterrupt(std::unique_ptr<AudioRendererJsCallback> &jsCb);
-    void OnJsCallbackStateChange(std::unique_ptr<AudioRendererJsCallback> &jsCb);
+  void OnJsCallbackInterrupt(std::unique_ptr<AudioRendererJsCallback> &jsCb);
+  void OnJsCallbackStateChange(std::unique_ptr<AudioRendererJsCallback> &jsCb);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> interruptCallback_ = nullptr;
-    std::shared_ptr<AutoRef> stateChangeCallback_ = nullptr;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> interruptCallback_ = nullptr;
+  std::shared_ptr<AutoRef> stateChangeCallback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_RENDERER_CALLBACK_H */

@@ -22,38 +22,38 @@
 namespace panda::ecmascript::containers {
 class ContainersVector : public base::BuiltinsBase {
 public:
-    static JSTaggedValue VectorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue VectorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Insert(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue SetLength(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetCapacity(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue IncreaseCapacityTo(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Get(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetIndexOf(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetIndexFrom(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue IsEmpty(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetLastElement(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetLastIndexOf(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetLastIndexFrom(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Remove(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue RemoveByIndex(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue RemoveByRange(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Set(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue SubVector(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetSize(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ReplaceAllElements(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue TrimToCurrentLength(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Clear(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Clone(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetFirstElement(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue CopyToArray(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ConvertToArray(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Sort(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Insert(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue SetLength(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetCapacity(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue IncreaseCapacityTo(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Get(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIndexOf(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIndexFrom(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue IsEmpty(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLastElement(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLastIndexOf(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLastIndexFrom(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Remove(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue RemoveByIndex(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue RemoveByRange(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Set(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue SubVector(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetSize(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ReplaceAllElements(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue TrimToCurrentLength(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Clear(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Clone(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetFirstElement(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue CopyToArray(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ConvertToArray(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Sort(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::containers
-#endif  // ECMASCRIPT_CONTAINERS_CONTAINERS_VECTOR_H
+} // namespace panda::ecmascript::containers
+#endif // ECMASCRIPT_CONTAINERS_CONTAINERS_VECTOR_H

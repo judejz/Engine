@@ -24,14 +24,13 @@ namespace OHOS::ArkWeb {
 
 class ArkNetConnCallbackWrapper : public OHOS::NWeb::NetConnCallback {
 public:
-  explicit  ArkNetConnCallbackWrapper(ArkWebRefPtr<ArkNetConnCallback>);
+    explicit ArkNetConnCallbackWrapper(ArkWebRefPtr<ArkNetConnCallback>);
     int32_t NetAvailable() override;
     int32_t NetCapabilitiesChange(const OHOS::NWeb::NetConnectType& netConnectType,
         const OHOS::NWeb::NetConnectSubtype& netConnectSubtype) override;
     int32_t NetConnectionPropertiesChange() override;
     int32_t NetUnavailable() override;
-    int32_t OnNetCapabilitiesChanged(
-        const std::shared_ptr<NWeb::NetCapabilitiesAdapter> capabilities) override;
+    int32_t OnNetCapabilitiesChanged(const std::shared_ptr<NWeb::NetCapabilitiesAdapter> capabilities) override;
     int32_t OnNetConnectionPropertiesChanged(
         const std::shared_ptr<NWeb::NetConnectionPropertiesAdapter> properties) override;
 

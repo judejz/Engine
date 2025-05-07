@@ -18,67 +18,63 @@
 #include "ecmascript/mem/heap-inl.h"
 
 namespace panda::ecmascript::builtins {
-JSTaggedValue BuiltinsGc::GetFreeHeapSize(EcmaRuntimeCallInfo *info)
-{
-    auto *heap = info->GetThread()->GetEcmaVM()->GetHeap();
-    auto size = heap->GetHeapLimitSize() - heap->GetHeapObjectSize();
-    return JSTaggedValue(static_cast<int64_t>(size));
+JSTaggedValue BuiltinsGc::GetFreeHeapSize(EcmaRuntimeCallInfo *info) {
+  auto *heap = info->GetThread()->GetEcmaVM()->GetHeap();
+  auto size = heap->GetHeapLimitSize() - heap->GetHeapObjectSize();
+  return JSTaggedValue(static_cast<int64_t>(size));
 }
 
-JSTaggedValue BuiltinsGc::GetReservedHeapSize(EcmaRuntimeCallInfo *info)
-{
-    auto *heap = info->GetThread()->GetEcmaVM()->GetHeap();
-    return JSTaggedValue(static_cast<int64_t>(heap->GetHeapLimitSize()));
+JSTaggedValue BuiltinsGc::GetReservedHeapSize(EcmaRuntimeCallInfo *info) {
+  auto *heap = info->GetThread()->GetEcmaVM()->GetHeap();
+  return JSTaggedValue(static_cast<int64_t>(heap->GetHeapLimitSize()));
 }
 
-JSTaggedValue BuiltinsGc::GetUsedHeapSize(EcmaRuntimeCallInfo *info)
-{
-    auto *heap = info->GetThread()->GetEcmaVM()->GetHeap();
-    return JSTaggedValue(static_cast<int64_t>(heap->GetHeapObjectSize()));
+JSTaggedValue BuiltinsGc::GetUsedHeapSize(EcmaRuntimeCallInfo *info) {
+  auto *heap = info->GetThread()->GetEcmaVM()->GetHeap();
+  return JSTaggedValue(static_cast<int64_t>(heap->GetHeapObjectSize()));
 }
 
-JSTaggedValue BuiltinsGc::GetObjectAddress(EcmaRuntimeCallInfo *info)
-{
-    JSHandle<JSTaggedValue> h = GetCallArg(info, 0);
-    return JSTaggedValue(reinterpret_cast<int64_t>(h->GetHeapObject()));
+JSTaggedValue BuiltinsGc::GetObjectAddress(EcmaRuntimeCallInfo *info) {
+  JSHandle<JSTaggedValue> h = GetCallArg(info, 0);
+  return JSTaggedValue(reinterpret_cast<int64_t>(h->GetHeapObject()));
 }
 
-JSTaggedValue BuiltinsGc::GetObjectSpaceType(EcmaRuntimeCallInfo *info)
-{
-    JSHandle<JSTaggedValue> h = GetCallArg(info, 0);
-    auto *region = Region::ObjectAddressToRange(h->GetHeapObject());
-    return JSTaggedValue(region->GetSpaceType());
+JSTaggedValue BuiltinsGc::GetObjectSpaceType(EcmaRuntimeCallInfo *info) {
+  JSHandle<JSTaggedValue> h = GetCallArg(info, 0);
+  auto *region = Region::ObjectAddressToRange(h->GetHeapObject());
+  return JSTaggedValue(region->GetSpaceType());
 }
 
-JSTaggedValue BuiltinsGc::RegisterNativeAllocation(EcmaRuntimeCallInfo *info)
-{
-    JSHandle<JSTaggedValue> h = GetCallArg(info, 0);
-    auto *heap = const_cast<Heap *>(info->GetThread()->GetEcmaVM()->GetHeap());
-    auto size = h->GetInt();
-    if (size < 0) {
-        auto *thread = info->GetThread();
-        THROW_RANGE_ERROR_AND_RETURN(thread, "The value must be non negative", JSTaggedValue::Exception());
-    }
-    heap->IncreaseNativeBindingSize(size);
-    heap->TryTriggerFullMarkOrGCByNativeSize();
-    if (heap->GetConcurrentMarker()->IsTriggeredConcurrentMark()) {
-        heap->WaitConcurrentMarkingFinished();
-        heap->GetConcurrentMarker()->HandleMarkingFinished();
-    }
-    return JSTaggedValue::Undefined();
+JSTaggedValue BuiltinsGc::RegisterNativeAllocation(EcmaRuntimeCallInfo *info) {
+  JSHandle<JSTaggedValue> h = GetCallArg(info, 0);
+  auto *heap = const_cast<Heap *>(info->GetThread()->GetEcmaVM()->GetHeap());
+  auto size = h->GetInt();
+  if (size < 0) {
+    auto *thread = info->GetThread();
+    THROW_RANGE_ERROR_AND_RETURN(thread, "The value must be non negative",
+                                 JSTaggedValue::Exception());
+  }
+  heap->IncreaseNativeBindingSize(size);
+  heap->TryTriggerFullMarkOrGCByNativeSize();
+  if (heap->GetConcurrentMarker()->IsTriggeredConcurrentMark()) {
+    heap->WaitConcurrentMarkingFinished();
+    heap->GetConcurrentMarker()->HandleMarkingFinished();
+  }
+  return JSTaggedValue::Undefined();
 }
 
-JSTaggedValue BuiltinsGc::RegisterNativeFree(EcmaRuntimeCallInfo *info)
-{
-    JSHandle<JSTaggedValue> h = GetCallArg(info, 0);
-    auto *heap = const_cast<Heap *>(info->GetThread()->GetEcmaVM()->GetHeap());
-    auto size = h->GetInt();
-    if (size < 0) {
-        auto *thread = info->GetThread();
-        THROW_RANGE_ERROR_AND_RETURN(thread, "The value must be non negative", JSTaggedValue::Exception());
-    }
-    auto allocated = heap->GetNativeBindingSize();
-    heap->DecreaseNativeBindingSize(std::min(allocated, static_cast<size_t>(size)));
-    return JSTaggedValue::Undefined();
+JSTaggedValue BuiltinsGc::RegisterNativeFree(EcmaRuntimeCallInfo *info) {
+  JSHandle<JSTaggedValue> h = GetCallArg(info, 0);
+  auto *heap = const_cast<Heap *>(info->GetThread()->GetEcmaVM()->GetHeap());
+  auto size = h->GetInt();
+  if (size < 0) {
+    auto *thread = info->GetThread();
+    THROW_RANGE_ERROR_AND_RETURN(thread, "The value must be non negative",
+                                 JSTaggedValue::Exception());
+  }
+  auto allocated = heap->GetNativeBindingSize();
+  heap->DecreaseNativeBindingSize(
+      std::min(allocated, static_cast<size_t>(size)));
+  return JSTaggedValue::Undefined();
 }
-}  // namespace panda::ecmascript::builtins
+} // namespace panda::ecmascript::builtins

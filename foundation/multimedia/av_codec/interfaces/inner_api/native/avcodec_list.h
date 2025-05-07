@@ -16,61 +16,64 @@
 #ifndef MEDIA_AVCODEC_LIST_H
 #define MEDIA_AVCODEC_LIST_H
 
+#include "avcodec_info.h"
 #include <cstdint>
 #include <memory>
-#include "avcodec_info.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVCodecList {
 public:
-    virtual ~AVCodecList() = default;
+  virtual ~AVCodecList() = default;
 
-    /**
-     * @brief Find the supported decoder name by format(must contains video or audio MIME).
-     * @param format Indicates a media description which contains required decoder capability.
-     * @return Returns decoder name, if not find, return empty string.
-     * @since 10
-     * @version 1.0
-     */
-    virtual std::string FindDecoder(const Format &format) = 0;
+  /**
+   * @brief Find the supported decoder name by format(must contains video or
+   * audio MIME).
+   * @param format Indicates a media description which contains required decoder
+   * capability.
+   * @return Returns decoder name, if not find, return empty string.
+   * @since 10
+   * @version 1.0
+   */
+  virtual std::string FindDecoder(const Format &format) = 0;
 
-    /**
-     * @brief Find the supported encoder name by format(must contains video or audio MIME).
-     * @param format Indicates a media description which contains required encoder capability.
-     * @return Returns encoder name, if not find, return empty string.
-     * @since 10
-     * @version 1.0
-     */
-    virtual std::string FindEncoder(const Format &format) = 0;
+  /**
+   * @brief Find the supported encoder name by format(must contains video or
+   * audio MIME).
+   * @param format Indicates a media description which contains required encoder
+   * capability.
+   * @return Returns encoder name, if not find, return empty string.
+   * @since 10
+   * @version 1.0
+   */
+  virtual std::string FindEncoder(const Format &format) = 0;
 
-    /**
-     * @brief Create a capability by codec name
-     * @param codeName Codec name
-     * @return Returns an array of supported video decoder capability, if not find, return invalid CapabilityData.
-     * @since 10
-     * @version 1.0
-     */
-    virtual CapabilityData *GetCapability(const std::string &mime, const bool isEncoder,
-                                         const AVCodecCategory &category) = 0;
-    virtual void *GetBuffer(const std::string &name, uint32_t sizeOfCap) = 0;
-    virtual void *NewBuffer(size_t bufSize) = 0;
-    virtual void DeleteBuffer(void *bufAddr) = 0;
+  /**
+   * @brief Create a capability by codec name
+   * @param codeName Codec name
+   * @return Returns an array of supported video decoder capability, if not
+   * find, return invalid CapabilityData.
+   * @since 10
+   * @version 1.0
+   */
+  virtual CapabilityData *GetCapability(const std::string &mime,
+                                        const bool isEncoder,
+                                        const AVCodecCategory &category) = 0;
+  virtual void *GetBuffer(const std::string &name, uint32_t sizeOfCap) = 0;
+  virtual void *NewBuffer(size_t bufSize) = 0;
+  virtual void DeleteBuffer(void *bufAddr) = 0;
 };
 
 class __attribute__((visibility("default"))) AVCodecListFactory {
 public:
 #ifdef UNSUPPORT_CODECLIST
-    static std::shared_ptr<AVCodecList> CreateAVCodecList()
-    {
-        return nullptr;
-    }
+  static std::shared_ptr<AVCodecList> CreateAVCodecList() { return nullptr; }
 #else
-    static std::shared_ptr<AVCodecList> CreateAVCodecList();
+  static std::shared_ptr<AVCodecList> CreateAVCodecList();
 #endif
 private:
-    AVCodecListFactory() = default;
-    ~AVCodecListFactory() = default;
+  AVCodecListFactory() = default;
+  ~AVCodecListFactory() = default;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

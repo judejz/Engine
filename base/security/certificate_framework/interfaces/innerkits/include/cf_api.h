@@ -20,16 +20,19 @@
 
 typedef struct CfObjectInner CfObject;
 struct CfObjectInner {
-    int32_t (*get)(const CfObject *object, const CfParamSet *paramSetIn, CfParamSet **paramSetOut);
-    int32_t (*check)(const CfObject *object, const CfParamSet *paramSetIn, CfParamSet **paramSetOut);
-    void (*destroy)(CfObject **object);
+  int32_t (*get)(const CfObject *object, const CfParamSet *paramSetIn,
+                 CfParamSet **paramSetOut);
+  int32_t (*check)(const CfObject *object, const CfParamSet *paramSetIn,
+                   CfParamSet **paramSetOut);
+  void (*destroy)(CfObject **object);
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-CF_API_EXPORT int32_t CfCreate(CfObjectType objType, const CfEncodingBlob *in, CfObject **object);
+CF_API_EXPORT int32_t CfCreate(CfObjectType objType, const CfEncodingBlob *in,
+                               CfObject **object);
 
 #ifdef __cplusplus
 }

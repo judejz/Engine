@@ -21,17 +21,17 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsSegmenter : public base::BuiltinsBase {
 public:
-    // 18.1.1 Intl.Segmenter ( [ locales [ , options ] ] )
-    static JSTaggedValue SegmenterConstructor(EcmaRuntimeCallInfo *argv);
+  // 18.1.1 Intl.Segmenter ( [ locales [ , options ] ] )
+  static JSTaggedValue SegmenterConstructor(EcmaRuntimeCallInfo *argv);
 
-    // 18.2.2 Intl.Segmenter.supportedLocalesOf ( locales [ , options ] )
-    static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
+  // 18.2.2 Intl.Segmenter.supportedLocalesOf ( locales [ , options ] )
+  static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
 
-    // 18.3.3 Intl.Segmenter.prototype.segment ( string )
-    static JSTaggedValue Segment(EcmaRuntimeCallInfo *argv);
+  // 18.3.3 Intl.Segmenter.prototype.segment ( string )
+  static JSTaggedValue Segment(EcmaRuntimeCallInfo *argv);
 
-    // 18.3.4 Intl.Segmenter.prototype.resolvedOptions ( )
-    static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
+  // 18.3.4 Intl.Segmenter.prototype.resolvedOptions ( )
+  static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_SEGMENTER_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_SEGMENTER_H

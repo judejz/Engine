@@ -14,6 +14,7 @@
  */
 
 #include "adapter/preview/entrance/ace_ability.h"
+
 #include "adapter/preview/entrance/ace_view_preview.h"
 
 #ifdef INIT_ICU_DATA_PATH
@@ -127,7 +128,7 @@ NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type, sptr<O
     return {};
 }
 
-class IIgnoreViewSafeAreaListenerPreview  : public OHOS::Rosen::IIgnoreViewSafeAreaListener {
+class IIgnoreViewSafeAreaListenerPreview : public OHOS::Rosen::IIgnoreViewSafeAreaListener {
 public:
     explicit IIgnoreViewSafeAreaListenerPreview(int32_t instanceId) : instanceId_(instanceId) {}
     ~IIgnoreViewSafeAreaListenerPreview() = default;
@@ -205,9 +206,7 @@ private:
 AceAbility::AceAbility(const AceRunArgs& runArgs) : runArgs_(runArgs)
 {
     static std::once_flag onceFlag;
-    std::call_once(onceFlag, []() {
-        Container::UpdateCurrent(ACE_INSTANCE_ID);
-    });
+    std::call_once(onceFlag, []() { Container::UpdateCurrent(ACE_INSTANCE_ID); });
     SystemProperties::SetExtSurfaceEnabled(!runArgs.containerSdkPath.empty());
     SystemProperties::InitDeviceInfo(runArgs.deviceWidth, runArgs.deviceHeight,
         runArgs.deviceConfig.orientation == DeviceOrientation::PORTRAIT ? 0 : 1, runArgs.deviceConfig.density,
@@ -337,7 +336,7 @@ void AceAbility::InitEnv()
         auto container = AceContainer::GetContainerInstance(id);
         CHECK_NULL_VOID(container);
         auto func = [taskExecutor = container->GetTaskExecutor(), id](
-            const std::function<void()>& task, uint32_t delay) {
+                        const std::function<void()>& task, uint32_t delay) {
             CHECK_NULL_VOID(taskExecutor);
             ContainerScope scope(id);
             taskExecutor->PostDelayedTask(
@@ -501,9 +500,8 @@ void AceAbility::OnConfigurationChanged(const DeviceConfig& newConfig)
     }
 }
 
-void AceAbility::SurfaceChanged(
-    const DeviceOrientation& orientation, const double& resolution, int32_t& width, int32_t& height,
-    WindowSizeChangeReason type)
+void AceAbility::SurfaceChanged(const DeviceOrientation& orientation, const double& resolution, int32_t& width,
+    int32_t& height, WindowSizeChangeReason type)
 {
     auto container = AceContainer::GetContainerInstance(ACE_INSTANCE_ID);
     CHECK_NULL_VOID(container);

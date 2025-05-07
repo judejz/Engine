@@ -15,6 +15,4 @@
 
 #include "expression.h"
 
-namespace panda::es2panda::ir {
-
-}  // namespace panda::es2panda::ir
+namespace panda::es2panda::ir {} // namespace panda::es2panda::ir

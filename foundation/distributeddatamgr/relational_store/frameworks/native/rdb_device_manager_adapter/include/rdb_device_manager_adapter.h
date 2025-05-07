@@ -23,25 +23,27 @@ namespace OHOS {
 namespace DeviceManagerAdaptor {
 class RdbDeviceManagerAdaptor {
 public:
-    static RdbDeviceManagerAdaptor &GetInstance(const std::string &packageName);
-    int GetEncryptedUuidByNetworkId(const std::string &networkId, std::string &uuid);
+  static RdbDeviceManagerAdaptor &GetInstance(const std::string &packageName);
+  int GetEncryptedUuidByNetworkId(const std::string &networkId,
+                                  std::string &uuid);
 
 private:
-    RdbDeviceManagerAdaptor(const std::string &packageName);
-    ~RdbDeviceManagerAdaptor();
+  RdbDeviceManagerAdaptor(const std::string &packageName);
+  ~RdbDeviceManagerAdaptor();
 
-    void Init();
-    void UnInit();
+  void Init();
+  void UnInit();
 
-    std::string packageName_;
+  std::string packageName_;
 };
 
-class InitDeviceManagerCallback final : public DistributedHardware::DmInitCallback {
+class InitDeviceManagerCallback final
+    : public DistributedHardware::DmInitCallback {
 public:
-    InitDeviceManagerCallback() {};
-    ~InitDeviceManagerCallback() {};
-    void OnRemoteDied() override {};
+  InitDeviceManagerCallback(){};
+  ~InitDeviceManagerCallback(){};
+  void OnRemoteDied() override{};
 };
-}  // namespace DeviceManagerAdaptor
-}  // namespace OHOS
+} // namespace DeviceManagerAdaptor
+} // namespace OHOS
 #endif // RDB_DEVICE_MANAGER_ADAPTER_H

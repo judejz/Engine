@@ -15,8 +15,8 @@
 
 #include "effect_chain_unittest.h"
 
-#include <iostream>
 #include <fstream>
+#include <iostream>
 
 #include "builder.h"
 #include "image_chain.h"

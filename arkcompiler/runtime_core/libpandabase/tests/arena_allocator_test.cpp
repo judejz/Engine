@@ -191,8 +191,8 @@ HWTEST_F(ArenaAllocatorTest, AllocateTest, testing::ext::TestSize.Level0)
     }
     ASSERT_NE(tmp = aa.Alloc(DEFAULT_ARENA_SIZE - AlignUp(sizeof(Arena), GetAlignmentInBytes(DEFAULT_ARENA_ALIGNMENT))),
               nullptr);
-    size_t maxAlignDrift = (DEFAULT_ALIGNMENT_IN_BYTES > alignof(Arena)) ?
-                           (DEFAULT_ALIGNMENT_IN_BYTES - alignof(Arena)) : 0;
+    size_t maxAlignDrift =
+        (DEFAULT_ALIGNMENT_IN_BYTES > alignof(Arena)) ? (DEFAULT_ALIGNMENT_IN_BYTES - alignof(Arena)) : 0;
     ASSERT_EQ(tmp = aa.Alloc(DEFAULT_ARENA_SIZE + maxAlignDrift + 1), nullptr);
 }
 

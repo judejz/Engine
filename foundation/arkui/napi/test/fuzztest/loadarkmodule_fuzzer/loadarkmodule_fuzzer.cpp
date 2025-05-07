@@ -14,13 +14,13 @@
  */
 
 #include "loadarkmodule_fuzzer.h"
+
 #include "native_engine/impl/ark/ark_native_engine.h"
 #include "securec.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 using panda::RuntimeOption;
-
 
 #define MAXBYTELEN sizeof(uint32_t)
 
@@ -50,33 +50,34 @@ public:
             vm_ = nullptr;
         }
     }
+
 private:
-    EcmaVM* vm_ {nullptr};
-    ArkNativeEngine* arkNativeEngine_ {nullptr};
+    EcmaVM* vm_ { nullptr };
+    ArkNativeEngine* arkNativeEngine_ { nullptr };
 };
 
 static Engine g_nativeEngine;
 
 namespace OHOS {
-    void LoadArkModuleFuzzTest(const uint8_t* data, size_t size)
-    {
-        if (size <= 0) {
-            return;
-        }
-        double input = 0;
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed!" << std::endl;
-            UNREACHABLE();
-        }
-
-        const void* buffer = reinterpret_cast<const void*>(data);
-        const std::string path = "test.abc";
-        g_nativeEngine.LoadArkModule(buffer, size, path);
+void LoadArkModuleFuzzTest(const uint8_t* data, size_t size)
+{
+    if (size <= 0) {
+        return;
     }
+    double input = 0;
+    if (size > MAXBYTELEN) {
+        size = MAXBYTELEN;
+    }
+    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+        std::cout << "memcpy_s failed!" << std::endl;
+        UNREACHABLE();
+    }
+
+    const void* buffer = reinterpret_cast<const void*>(data);
+    const std::string path = "test.abc";
+    g_nativeEngine.LoadArkModule(buffer, size, path);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

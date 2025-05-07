@@ -17,8 +17,9 @@
 #define FILTER_FACTORY_H
 
 #include <memory>
-#include <unordered_set>
 #include <string>
+#include <unordered_set>
+
 #include "filter.h"
 
 namespace OHOS {
@@ -28,18 +29,9 @@ public:
     std::shared_ptr<Filter> GetFilter(std::string filterType);
 
 private:
-    std::unordered_set<std::string> filterSet_ {
-        "Input",
-        "Output",
-        "GaussianBlur",
-        "HorizontalBlur",
-        "VerticalBlur",
-        "Scale",
-        "Saturation",
-        "Contrast",
-        "Brightness"
-    };
+    std::unordered_set<std::string> filterSet_ { "Input", "Output", "GaussianBlur", "HorizontalBlur", "VerticalBlur",
+        "Scale", "Saturation", "Contrast", "Brightness" };
 };
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS
 #endif // FILTER_FACTORY_H

@@ -26,68 +26,68 @@ extern "C" {
  * @version 1.0
  */
 typedef enum OH_AVErrCode {
-    /**
-     * the operation completed successfully.
-     */
-    AV_ERR_OK = 0,
-    /**
-     * no memory.
-     */
-    AV_ERR_NO_MEMORY = 1,
-    /**
-     * opertation not be permitted.
-     */
-    AV_ERR_OPERATE_NOT_PERMIT = 2,
-    /**
-     * invalid argument.
-     */
-    AV_ERR_INVALID_VAL = 3,
-    /**
-     * IO error.
-     */
-    AV_ERR_IO = 4,
-    /**
-     * network timeout.
-     */
-    AV_ERR_TIMEOUT = 5,
-    /**
-     * unknown error.
-     */
-    AV_ERR_UNKNOWN = 6,
-    /**
-     * media service died.
-     */
-    AV_ERR_SERVICE_DIED = 7,
-    /**
-     * the state is not support this operation.
-     */
-    AV_ERR_INVALID_STATE = 8,
-    /**
-     * unsupport interface.
-     */
-    AV_ERR_UNSUPPORT = 9,
-    /**
-     * extend err start.
-     */
-    AV_ERR_EXTEND_START = 100,
-    /**drm error base.
-     * @since 12
-     */
-    AV_ERR_DRM_BASE = 200,
-    /** drm decypt failed.
-     * @since 12
-     */
-    AV_ERR_DRM_DECRYPT_FAILED = 201,
-    /**
-     * @error video error base.
-     * @since 12
-     */
-    AV_ERR_VIDEO_BASE = 300,
-    /**
-     * @error video unsupported color space conversion.
-     * @since 12
-     */
-    AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION = 301,
+  /**
+   * the operation completed successfully.
+   */
+  AV_ERR_OK = 0,
+  /**
+   * no memory.
+   */
+  AV_ERR_NO_MEMORY = 1,
+  /**
+   * opertation not be permitted.
+   */
+  AV_ERR_OPERATE_NOT_PERMIT = 2,
+  /**
+   * invalid argument.
+   */
+  AV_ERR_INVALID_VAL = 3,
+  /**
+   * IO error.
+   */
+  AV_ERR_IO = 4,
+  /**
+   * network timeout.
+   */
+  AV_ERR_TIMEOUT = 5,
+  /**
+   * unknown error.
+   */
+  AV_ERR_UNKNOWN = 6,
+  /**
+   * media service died.
+   */
+  AV_ERR_SERVICE_DIED = 7,
+  /**
+   * the state is not support this operation.
+   */
+  AV_ERR_INVALID_STATE = 8,
+  /**
+   * unsupport interface.
+   */
+  AV_ERR_UNSUPPORT = 9,
+  /**
+   * extend err start.
+   */
+  AV_ERR_EXTEND_START = 100,
+  /**drm error base.
+   * @since 12
+   */
+  AV_ERR_DRM_BASE = 200,
+  /** drm decypt failed.
+   * @since 12
+   */
+  AV_ERR_DRM_DECRYPT_FAILED = 201,
+  /**
+   * @error video error base.
+   * @since 12
+   */
+  AV_ERR_VIDEO_BASE = 300,
+  /**
+   * @error video unsupported color space conversion.
+   * @since 12
+   */
+  AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION = 301,
 } OH_AVErrCode;
 
 #ifdef __cplusplus

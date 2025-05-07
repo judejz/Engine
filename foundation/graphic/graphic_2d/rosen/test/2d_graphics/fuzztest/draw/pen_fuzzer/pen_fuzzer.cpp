@@ -14,9 +14,12 @@
  */
 
 #include "pen_fuzzer.h"
+
 #include <cstddef>
 #include <cstdint>
+
 #include "get_object.h"
+
 #include "draw/pen.h"
 
 namespace OHOS {
@@ -127,8 +130,10 @@ void PenFuzzTestInner04(Pen& pen)
     Matrix matrix;
     PenTwo.GetFillPath(src, dst, &rect, matrix);
 
-    if (PenOne == PenTwo) {}
-    if (PenOne != PenTwo) {}
+    if (PenOne == PenTwo) {
+    }
+    if (PenOne != PenTwo) {
+    }
 }
 
 bool PenFuzzTest(const uint8_t* data, size_t size)

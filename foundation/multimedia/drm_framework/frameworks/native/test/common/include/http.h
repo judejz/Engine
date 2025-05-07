@@ -16,7 +16,7 @@
 #ifndef WISEPLAY_HTTP_POST_FUNC_H
 #define WISEPLAY_HTTP_POST_FUNC_H
 
-int HttpPost(std::string url, unsigned char *request, uint32_t requestLen, unsigned char *response,
-    int32_t *ResponseLen, uint32_t timeout);
+int HttpPost(std::string url, unsigned char *request, uint32_t requestLen,
+             unsigned char *response, int32_t *ResponseLen, uint32_t timeout);
 
 #endif

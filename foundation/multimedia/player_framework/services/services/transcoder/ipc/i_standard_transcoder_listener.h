@@ -26,18 +26,18 @@ namespace OHOS {
 namespace Media {
 class IStandardTransCoderListener : public IRemoteBroker {
 public:
-    virtual ~IStandardTransCoderListener() = default;
-    virtual void OnError(int32_t errorCode, const std::string &errorMsg) = 0;
-    virtual void OnInfo(int32_t type, int32_t extra) = 0;
-    /**
-     * IPC code ID
-     */
-    enum TransCoderListenerMsg {
-        ON_ERROR = 0,
-        ON_INFO = 1,
-    };
+  virtual ~IStandardTransCoderListener() = default;
+  virtual void OnError(int32_t errorCode, const std::string &errorMsg) = 0;
+  virtual void OnInfo(int32_t type, int32_t extra) = 0;
+  /**
+   * IPC code ID
+   */
+  enum TransCoderListenerMsg {
+    ON_ERROR = 0,
+    ON_INFO = 1,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardTransCoderListener");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardTransCoderListener");
 };
 } // namespace Media
 } // namespace OHOS

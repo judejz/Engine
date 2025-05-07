@@ -27,69 +27,77 @@
 #include "ecmascript/tagged_queue.h"
 
 namespace panda::ecmascript::job {
-uint32_t MicroJobQueue::GetPromiseQueueSize(JSThread *thread, JSHandle<MicroJobQueue> jobQueue)
-{
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
+uint32_t MicroJobQueue::GetPromiseQueueSize(JSThread *thread,
+                                            JSHandle<MicroJobQueue> jobQueue) {
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  JSHandle<TaggedQueue> promiseQueue(thread, jobQueue->GetPromiseJobQueue());
+  return promiseQueue->Size();
+}
+
+void MicroJobQueue::EnqueueJob(JSThread *thread,
+                               JSHandle<MicroJobQueue> jobQueue,
+                               QueueType queueType,
+                               const JSHandle<JSFunction> &job,
+                               const JSHandle<TaggedArray> &argv) {
+  // 1. Assert: Type(queueName) is String and its value is the name of a Job
+  // Queue recognized by this implementation.
+  // 2. Assert: job is the name of a Job.
+  // 3. Assert: arguments is a List that has the same number of elements as the
+  // number of parameters required by job.
+  // 4. Let callerContext be the running execution context.
+  // 5. Let callerRealm be callerContext’s Realm.
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  JSHandle<PendingJob> pendingJob(factory->NewPendingJob(job, argv));
+  ENQUEUE_JOB_HITRACE(pendingJob, queueType);
+  ENQUEUE_JOB_TRACE(thread, pendingJob);
+
+  if (queueType == QueueType::QUEUE_PROMISE) {
     JSHandle<TaggedQueue> promiseQueue(thread, jobQueue->GetPromiseJobQueue());
-    return promiseQueue->Size();
-}
-
-void MicroJobQueue::EnqueueJob(JSThread *thread, JSHandle<MicroJobQueue> jobQueue, QueueType queueType,
-    const JSHandle<JSFunction> &job, const JSHandle<TaggedArray> &argv)
-{
-    // 1. Assert: Type(queueName) is String and its value is the name of a Job Queue recognized by this implementation.
-    // 2. Assert: job is the name of a Job.
-    // 3. Assert: arguments is a List that has the same number of elements as the number of parameters required by job.
-    // 4. Let callerContext be the running execution context.
-    // 5. Let callerRealm be callerContext’s Realm.
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    JSHandle<PendingJob> pendingJob(factory->NewPendingJob(job, argv));
-    ENQUEUE_JOB_HITRACE(pendingJob, queueType);
-    ENQUEUE_JOB_TRACE(thread, pendingJob);
-
-    if (queueType == QueueType::QUEUE_PROMISE) {
-        JSHandle<TaggedQueue> promiseQueue(thread, jobQueue->GetPromiseJobQueue());
-        TaggedQueue *newPromiseQueue = TaggedQueue::Push(thread, promiseQueue, JSHandle<JSTaggedValue>(pendingJob));
-        jobQueue->SetPromiseJobQueue(thread, JSTaggedValue(newPromiseQueue));
-        LOG_ECMA(VERBOSE) << "EnqueueJob length: " << newPromiseQueue->Size();
-    } else if (queueType == QueueType::QUEUE_SCRIPT) {
-        JSHandle<TaggedQueue> scriptQueue(thread, jobQueue->GetScriptJobQueue());
-        TaggedQueue *newScriptQueue = TaggedQueue::Push(thread, scriptQueue, JSHandle<JSTaggedValue>(pendingJob));
-        jobQueue->SetScriptJobQueue(thread, JSTaggedValue(newScriptQueue));
-    }
-}
-
-void MicroJobQueue::ExecutePendingJob(JSThread *thread, JSHandle<MicroJobQueue> jobQueue)
-{
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    JSMutableHandle<TaggedQueue> promiseQueue(thread, jobQueue->GetPromiseJobQueue());
-    JSMutableHandle<PendingJob> pendingJob(thread, JSTaggedValue::Undefined());
-    while (!promiseQueue->Empty()) {
-        LOG_ECMA(VERBOSE) << "ExecutePendingJob length: " << promiseQueue->Size();
-        pendingJob.Update(promiseQueue->Pop(thread));
-        PendingJob::ExecutePendingJob(pendingJob, thread);
-        if (!thread->IsInConcurrentScope()) {
-            thread->SetTaskInfo(reinterpret_cast<uintptr_t>(nullptr));
-        }
-        if (thread->HasPendingException()) {
-            return;
-        }
-        if (thread->HasTerminated()) {
-            JSHandle<TaggedQueue> emptyQueue(thread->GlobalConstants()->GetHandledEmptyTaggedQueue());
-            jobQueue->SetPromiseJobQueue(thread, emptyQueue);
-            return;
-        }
-        promiseQueue.Update(jobQueue->GetPromiseJobQueue());
-    }
-
+    TaggedQueue *newPromiseQueue = TaggedQueue::Push(
+        thread, promiseQueue, JSHandle<JSTaggedValue>(pendingJob));
+    jobQueue->SetPromiseJobQueue(thread, JSTaggedValue(newPromiseQueue));
+    LOG_ECMA(VERBOSE) << "EnqueueJob length: " << newPromiseQueue->Size();
+  } else if (queueType == QueueType::QUEUE_SCRIPT) {
     JSHandle<TaggedQueue> scriptQueue(thread, jobQueue->GetScriptJobQueue());
-    while (!scriptQueue->Empty()) {
-        pendingJob.Update(scriptQueue->Pop(thread));
-        PendingJob::ExecutePendingJob(pendingJob, thread);
-        if (thread->HasPendingException()) {
-            return;
-        }
-    }
+    TaggedQueue *newScriptQueue = TaggedQueue::Push(
+        thread, scriptQueue, JSHandle<JSTaggedValue>(pendingJob));
+    jobQueue->SetScriptJobQueue(thread, JSTaggedValue(newScriptQueue));
+  }
 }
-}  // namespace panda::ecmascript::job
+
+void MicroJobQueue::ExecutePendingJob(JSThread *thread,
+                                      JSHandle<MicroJobQueue> jobQueue) {
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  JSMutableHandle<TaggedQueue> promiseQueue(thread,
+                                            jobQueue->GetPromiseJobQueue());
+  JSMutableHandle<PendingJob> pendingJob(thread, JSTaggedValue::Undefined());
+  while (!promiseQueue->Empty()) {
+    LOG_ECMA(VERBOSE) << "ExecutePendingJob length: " << promiseQueue->Size();
+    pendingJob.Update(promiseQueue->Pop(thread));
+    PendingJob::ExecutePendingJob(pendingJob, thread);
+    if (!thread->IsInConcurrentScope()) {
+      thread->SetTaskInfo(reinterpret_cast<uintptr_t>(nullptr));
+    }
+    if (thread->HasPendingException()) {
+      return;
+    }
+    if (thread->HasTerminated()) {
+      JSHandle<TaggedQueue> emptyQueue(
+          thread->GlobalConstants()->GetHandledEmptyTaggedQueue());
+      jobQueue->SetPromiseJobQueue(thread, emptyQueue);
+      return;
+    }
+    promiseQueue.Update(jobQueue->GetPromiseJobQueue());
+  }
+
+  JSHandle<TaggedQueue> scriptQueue(thread, jobQueue->GetScriptJobQueue());
+  while (!scriptQueue->Empty()) {
+    pendingJob.Update(scriptQueue->Pop(thread));
+    PendingJob::ExecutePendingJob(pendingJob, thread);
+    if (thread->HasPendingException()) {
+      return;
+    }
+  }
+}
+} // namespace panda::ecmascript::job

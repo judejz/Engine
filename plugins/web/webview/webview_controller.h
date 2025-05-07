@@ -16,9 +16,10 @@
 #ifndef PLUGINS_WEB_WEBVIEW_WEBVIEW_CONTROLLER_H
 #define PLUGINS_WEB_WEBVIEW_WEBVIEW_CONTROLLER_H
 
-#include <memory>
 #include <map>
+#include <memory>
 #include <vector>
+
 #include "napi_parse_utils.h"
 #include "web_errors.h"
 #include "webview_async_work_callback.h"
@@ -65,6 +66,7 @@ public:
 
     bool InsertHistoryItem(const std::shared_ptr<WebHistoryItem>& value);
     std::shared_ptr<WebHistoryItem> GetItemAtIndex(int32_t index);
+
 private:
     int32_t currentIndex_;
     int32_t size_;
@@ -77,8 +79,7 @@ public:
     virtual ~WebviewController() = default;
     virtual bool IsInit() = 0;
     virtual ErrCode LoadUrl(const std::string& url) = 0;
-    virtual ErrCode LoadUrl(const std::string& url,
-        const std::map<std::string, std::string>& httpHeaders) = 0;
+    virtual ErrCode LoadUrl(const std::string& url, const std::map<std::string, std::string>& httpHeaders) = 0;
     virtual ErrCode LoadData(const std::string& data, const std::string& mimeType, const std::string& encoding,
         const std::string& baseUrl, const std::string& historyUrl) = 0;
     virtual std::string GetUrl() = 0;
@@ -108,7 +109,7 @@ public:
     }
     void SetWebId(int32_t webId)
     {
-        webId_= webId;
+        webId_ = webId;
     }
 
     int32_t GetWebId() const
@@ -119,8 +120,10 @@ public:
     static void OnReceiveValue(const std::string& result, int32_t asyncCallbackInfoId);
     static void InsertAsyncCallbackInfo(const std::shared_ptr<AsyncEvaluteJSResultCallbackInfo>& asyncCallbackInfo);
     static bool EraseAsyncCallbackInfo(const AsyncEvaluteJSResultCallbackInfo* asyncCallbackInfo);
+
 protected:
     int32_t webId_ = -1;
+
 private:
     static bool ExcuteAsyncCallbackInfo(const std::string& result, int32_t asyncCallbackInfoId);
     static thread_local std::vector<std::shared_ptr<AsyncEvaluteJSResultCallbackInfo>> asyncCallbackInfoContainer_;

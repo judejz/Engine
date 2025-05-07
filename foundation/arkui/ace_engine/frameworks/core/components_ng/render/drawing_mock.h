@@ -16,7 +16,6 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_DRAWING_MOCK_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_DRAWING_MOCK_H
 
-#include "test/mock/core/rosen/testing_image_blur_type.h"
 #include "test/mock/core/rosen/testing_bitmap.h"
 #include "test/mock/core/rosen/testing_brush.h"
 #include "test/mock/core/rosen/testing_camera.h"
@@ -31,6 +30,7 @@
 #include "test/mock/core/rosen/testing_font.h"
 #include "test/mock/core/rosen/testing_font_collection.h"
 #include "test/mock/core/rosen/testing_image.h"
+#include "test/mock/core/rosen/testing_image_blur_type.h"
 #include "test/mock/core/rosen/testing_image_filter.h"
 #include "test/mock/core/rosen/testing_image_info.h"
 #include "test/mock/core/rosen/testing_mask_filter.h"

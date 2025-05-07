@@ -30,122 +30,128 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::containers;
 
 namespace OHOS {
-    JSFunction *JSObjectCreate(JSThread *thread)
-    {
-        EcmaVM *ecmaVM = thread->GetEcmaVM();
-        JSHandle<GlobalEnv> globalEnv = ecmaVM->GetGlobalEnv();
-        return globalEnv->GetObjectFunction().GetObject<JSFunction>();
-    }
-
-    EcmaRuntimeCallInfo *CreateEcmaRuntimeCallInfo(JSThread *thread, uint32_t numArgs)
-    {
-        auto factory = thread->GetEcmaVM()->GetFactory();
-        JSHandle<JSTaggedValue> hclass(thread, JSObjectCreate(thread));
-        JSHandle<JSTaggedValue> callee(factory->NewJSObjectByConstructor(JSHandle<JSFunction>::Cast(hclass), hclass));
-        JSHandle<JSTaggedValue> undefined = thread->GlobalConstants()->GetHandledUndefined();
-        EcmaRuntimeCallInfo *objCallInfo =
-            EcmaInterpreter::NewRuntimeCallInfo(thread, undefined, callee, undefined, numArgs);
-        return objCallInfo;
-    }
-
-    EcmaRuntimeCallInfo* CreateEcmaRuntimeCallInfo(JSThread *thread, JSTaggedValue newTgt, uint32_t argvLength)
-    {
-        const uint8_t testDecodedSize = 2;
-        int32_t numActualArgs = argvLength / testDecodedSize + 1;
-        JSTaggedType *sp = const_cast<JSTaggedType *>(thread->GetCurrentSPFrame());
-        
-        size_t frameSize = 0;
-        if (thread->IsAsmInterpreter()) {
-            frameSize = InterpretedEntryFrame::NumOfMembers() + numActualArgs;
-        } else {
-            frameSize = InterpretedFrame::NumOfMembers() + numActualArgs;
-        }
-        JSTaggedType *newSp = sp - frameSize;  // NOLINT(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-        for (int i = numActualArgs; i > 0; i--) {
-            newSp[i - 1] = JSTaggedValue::Undefined().GetRawData();
-        }
-        EcmaRuntimeCallInfo *ecmaRuntimeCallInfo = reinterpret_cast<EcmaRuntimeCallInfo *>(newSp - 2);
-        *(--newSp) = numActualArgs;
-        *(--newSp) = panda::ecmascript::ToUintPtr(thread);
-        ecmaRuntimeCallInfo->SetNewTarget(newTgt);
-        return ecmaRuntimeCallInfo;
-    }
-
-    JSTaggedValue InitializeContainersList(JSThread *thread)
-    {
-        auto factory = thread->GetEcmaVM()->GetFactory();
-        JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-        JSHandle<JSTaggedValue> globalObject = env->GetJSGlobalObject();
-        JSHandle<JSTaggedValue> key(factory->NewFromASCII("ArkPrivate"));
-        JSHandle<JSTaggedValue> value =
-            JSObject::GetProperty(thread, JSHandle<JSTaggedValue>(globalObject), key).GetValue();
-
-        auto objCallInfo = CreateEcmaRuntimeCallInfo(thread, 6); // 6 : means the argv length
-        objCallInfo->SetFunction(JSTaggedValue::Undefined());
-        objCallInfo->SetThis(value.GetTaggedValue());
-        objCallInfo->SetCallArg(0, JSTaggedValue(static_cast<int>(ContainerTag::List))); // 0 means the argument
-        JSTaggedValue result = ContainersPrivate::Load(objCallInfo);
-
-        return result;
-    }
-    
-    JSHandle<JSAPIList> CreateJSAPIList(JSThread *thread)
-    {
-        JSHandle<JSFunction> newTarget(thread, InitializeContainersList(thread));
-        auto objCallInfo = CreateEcmaRuntimeCallInfo(thread, 4); // 4 : means the argv length
-        objCallInfo->SetFunction(newTarget.GetTaggedValue());
-        objCallInfo->SetNewTarget(newTarget.GetTaggedValue());
-        objCallInfo->SetThis(JSTaggedValue::Undefined());
-        JSTaggedValue result = ContainersList::Add(objCallInfo);
-        JSHandle<JSAPIList> map(thread, result);
-        return map;
-    }
-
-    void ContainerslistGetSubListFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        {
-            JsiFastNativeScope scope(vm);
-            auto thread = vm->GetAssociatedJSThread();
-
-            if (size <= 0) {
-                return;
-            }
-            double input = 0;
-            const double MAXBYTELEN = 8;
-            if (size > MAXBYTELEN) {
-                size = MAXBYTELEN;
-            }
-            if (JSTaggedValue::IsImpureNaN(input)) {
-                return;
-            }
-            if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-                std::cout << "memcpy_s failed!";
-                UNREACHABLE();
-            }
-            JSHandle<JSAPIList> list = CreateJSAPIList(thread);
-            auto *callInfo = CreateEcmaRuntimeCallInfo(thread, 6); // 6 : means the argv length
-            callInfo->SetFunction(JSTaggedValue::Undefined());
-            callInfo->SetThis(list.GetTaggedValue());
-            callInfo->SetCallArg(0, JSTaggedValue(input));
-
-            ContainersList::Insert(callInfo);
-            auto callInfo1 = CreateEcmaRuntimeCallInfo(thread, 6); // 6 : means the argv length
-            callInfo1->SetFunction(JSTaggedValue::Undefined());
-            callInfo1->SetThis(list.GetTaggedValue());
-            callInfo1->SetCallArg(0, JSTaggedValue(input));
-            ContainersList::GetSubList(callInfo1);
-        }
-        JSNApi::DestroyJSVM(vm);
-    }
+JSFunction *JSObjectCreate(JSThread *thread) {
+  EcmaVM *ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> globalEnv = ecmaVM->GetGlobalEnv();
+  return globalEnv->GetObjectFunction().GetObject<JSFunction>();
 }
 
+EcmaRuntimeCallInfo *CreateEcmaRuntimeCallInfo(JSThread *thread,
+                                               uint32_t numArgs) {
+  auto factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSTaggedValue> hclass(thread, JSObjectCreate(thread));
+  JSHandle<JSTaggedValue> callee(factory->NewJSObjectByConstructor(
+      JSHandle<JSFunction>::Cast(hclass), hclass));
+  JSHandle<JSTaggedValue> undefined =
+      thread->GlobalConstants()->GetHandledUndefined();
+  EcmaRuntimeCallInfo *objCallInfo = EcmaInterpreter::NewRuntimeCallInfo(
+      thread, undefined, callee, undefined, numArgs);
+  return objCallInfo;
+}
+
+EcmaRuntimeCallInfo *CreateEcmaRuntimeCallInfo(JSThread *thread,
+                                               JSTaggedValue newTgt,
+                                               uint32_t argvLength) {
+  const uint8_t testDecodedSize = 2;
+  int32_t numActualArgs = argvLength / testDecodedSize + 1;
+  JSTaggedType *sp = const_cast<JSTaggedType *>(thread->GetCurrentSPFrame());
+
+  size_t frameSize = 0;
+  if (thread->IsAsmInterpreter()) {
+    frameSize = InterpretedEntryFrame::NumOfMembers() + numActualArgs;
+  } else {
+    frameSize = InterpretedFrame::NumOfMembers() + numActualArgs;
+  }
+  JSTaggedType *newSp =
+      sp - frameSize; // NOLINT(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+  for (int i = numActualArgs; i > 0; i--) {
+    newSp[i - 1] = JSTaggedValue::Undefined().GetRawData();
+  }
+  EcmaRuntimeCallInfo *ecmaRuntimeCallInfo =
+      reinterpret_cast<EcmaRuntimeCallInfo *>(newSp - 2);
+  *(--newSp) = numActualArgs;
+  *(--newSp) = panda::ecmascript::ToUintPtr(thread);
+  ecmaRuntimeCallInfo->SetNewTarget(newTgt);
+  return ecmaRuntimeCallInfo;
+}
+
+JSTaggedValue InitializeContainersList(JSThread *thread) {
+  auto factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+  JSHandle<JSTaggedValue> globalObject = env->GetJSGlobalObject();
+  JSHandle<JSTaggedValue> key(factory->NewFromASCII("ArkPrivate"));
+  JSHandle<JSTaggedValue> value =
+      JSObject::GetProperty(thread, JSHandle<JSTaggedValue>(globalObject), key)
+          .GetValue();
+
+  auto objCallInfo =
+      CreateEcmaRuntimeCallInfo(thread, 6); // 6 : means the argv length
+  objCallInfo->SetFunction(JSTaggedValue::Undefined());
+  objCallInfo->SetThis(value.GetTaggedValue());
+  objCallInfo->SetCallArg(0, JSTaggedValue(static_cast<int>(
+                                 ContainerTag::List))); // 0 means the argument
+  JSTaggedValue result = ContainersPrivate::Load(objCallInfo);
+
+  return result;
+}
+
+JSHandle<JSAPIList> CreateJSAPIList(JSThread *thread) {
+  JSHandle<JSFunction> newTarget(thread, InitializeContainersList(thread));
+  auto objCallInfo =
+      CreateEcmaRuntimeCallInfo(thread, 4); // 4 : means the argv length
+  objCallInfo->SetFunction(newTarget.GetTaggedValue());
+  objCallInfo->SetNewTarget(newTarget.GetTaggedValue());
+  objCallInfo->SetThis(JSTaggedValue::Undefined());
+  JSTaggedValue result = ContainersList::Add(objCallInfo);
+  JSHandle<JSAPIList> map(thread, result);
+  return map;
+}
+
+void ContainerslistGetSubListFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    auto thread = vm->GetAssociatedJSThread();
+
+    if (size <= 0) {
+      return;
+    }
+    double input = 0;
+    const double MAXBYTELEN = 8;
+    if (size > MAXBYTELEN) {
+      size = MAXBYTELEN;
+    }
+    if (JSTaggedValue::IsImpureNaN(input)) {
+      return;
+    }
+    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+      std::cout << "memcpy_s failed!";
+      UNREACHABLE();
+    }
+    JSHandle<JSAPIList> list = CreateJSAPIList(thread);
+    auto *callInfo =
+        CreateEcmaRuntimeCallInfo(thread, 6); // 6 : means the argv length
+    callInfo->SetFunction(JSTaggedValue::Undefined());
+    callInfo->SetThis(list.GetTaggedValue());
+    callInfo->SetCallArg(0, JSTaggedValue(input));
+
+    ContainersList::Insert(callInfo);
+    auto callInfo1 =
+        CreateEcmaRuntimeCallInfo(thread, 6); // 6 : means the argv length
+    callInfo1->SetFunction(JSTaggedValue::Undefined());
+    callInfo1->SetThis(list.GetTaggedValue());
+    callInfo1->SetCallArg(0, JSTaggedValue(input));
+    ContainersList::GetSubList(callInfo1);
+  }
+  JSNApi::DestroyJSVM(vm);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ContainerslistGetSubListFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ContainerslistGetSubListFuzzTest(data, size);
+  return 0;
 }

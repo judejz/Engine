@@ -22,37 +22,37 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT SystemDefinedForm : public SystemDefinedRecord {
 public:
-    SystemDefinedForm();
-    SystemDefinedForm(UDType type, ValueType value);
+  SystemDefinedForm();
+  SystemDefinedForm(UDType type, ValueType value);
 
-    int64_t GetSize() override;
+  int64_t GetSize() override;
 
-    int32_t GetFormId() const;
-    void SetFormId(const int32_t &formId);
-    std::string GetFormName() const;
-    void SetFormName(const std::string &formName);
-    std::string GetBundleName() const;
-    void SetBundleName(const std::string &bundleName);
-    std::string GetAbilityName() const;
-    void SetAbilityName(const std::string &abilityName);
-    std::string GetModule() const;
-    void SetModule(const std::string &module);
+  int32_t GetFormId() const;
+  void SetFormId(const int32_t &formId);
+  std::string GetFormName() const;
+  void SetFormName(const std::string &formName);
+  std::string GetBundleName() const;
+  void SetBundleName(const std::string &bundleName);
+  std::string GetAbilityName() const;
+  void SetAbilityName(const std::string &abilityName);
+  std::string GetModule() const;
+  void SetModule(const std::string &module);
 
-    void SetItems(UDDetails &details);
-    UDDetails GetItems();
+  void SetItems(UDDetails &details);
+  UDDetails GetItems();
 
 private:
-    int32_t formId_{-1};
-    std::string formName_;
-    std::string bundleName_;
-    std::string abilityName_;
-    std::string module_;
+  int32_t formId_{-1};
+  std::string formName_;
+  std::string bundleName_;
+  std::string abilityName_;
+  std::string module_;
 
-    constexpr static const char *FORMID = "formId";
-    constexpr static const char *FORMNAME = "formName";
-    constexpr static const char *MODULE = "module";
-    constexpr static const char *BUNDLENAME = "bundleName";
-    constexpr static const char *ABILITYNAME = "abilityName";
+  constexpr static const char *FORMID = "formId";
+  constexpr static const char *FORMNAME = "formName";
+  constexpr static const char *MODULE = "module";
+  constexpr static const char *BUNDLENAME = "bundleName";
+  constexpr static const char *ABILITYNAME = "abilityName";
 };
 } // namespace UDMF
 } // namespace OHOS

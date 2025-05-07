@@ -14,11 +14,13 @@
  */
 
 #include <gtest/gtest.h>
-#include "vsync_receiver.h"
-#include "vsync_distributor.h"
-#include "vsync_controller.h"
-#include "event_runner.h"
+
 #include "event_handler.h"
+#include "event_runner.h"
+#include "vsync_controller.h"
+#include "vsync_distributor.h"
+#include "vsync_receiver.h"
+
 #include "transaction/rs_interfaces.h"
 
 using namespace testing;
@@ -42,7 +44,7 @@ public:
 
 void VsyncReceiverTest::OnVSync(int64_t now, void* data)
 {
-    onVsyncCount ++;
+    onVsyncCount++;
 }
 
 void VsyncReceiverTest::SetUpTestCase()
@@ -79,7 +81,7 @@ namespace {
                    7. call the four-parameter method of CreateVSyncReceiver
                    8. call GetVSyncPeriodAndLastTimeStamp Before Init of vSync receiver in 7.
  */
-HWTEST_F(VsyncReceiverTest, BeforeInit001, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, BeforeInit001, Function | MediumTest | Level3)
 {
     VSyncReceiver::FrameCallback fcb = {
         .userData_ = this,
@@ -100,13 +102,13 @@ HWTEST_F(VsyncReceiverTest, BeforeInit001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: RequestNextVSyncWithMultiCallback
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestNextVSyncWithMultiCallback before Init.
+ * Function: RequestNextVSyncWithMultiCallback
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestNextVSyncWithMultiCallback before Init.
  */
-HWTEST_F(VsyncReceiverTest, RequestNextVSyncWithMultiCallback001, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, RequestNextVSyncWithMultiCallback001, Function | MediumTest | Level3)
 {
     VSyncReceiver::FrameCallback fcb = {
         .userData_ = this,
@@ -118,51 +120,51 @@ HWTEST_F(VsyncReceiverTest, RequestNextVSyncWithMultiCallback001, Function | Med
 }
 
 /*
-* Function: Init001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Init
+ * Function: Init001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Init
  */
-HWTEST_F(VsyncReceiverTest, Init001, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, Init001, Function | MediumTest | Level3)
 {
     ASSERT_EQ(VsyncReceiverTest::vsyncReceiver->Init(), VSYNC_ERROR_OK);
     ASSERT_EQ(VsyncReceiverTest::vsyncReceiver->Init(), VSYNC_ERROR_OK);
 }
 
 /*
-* Function: Init002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Init
+ * Function: Init002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Init
  */
-HWTEST_F(VsyncReceiverTest, Init002, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, Init002, Function | MediumTest | Level3)
 {
     sptr<IVSyncConnection> connection_ = nullptr;
     ASSERT_NE(VsyncReceiverTest::vsyncReceiver->Init(), VSYNC_ERROR_NULLPTR);
 }
 
 /*
-* Function: IsRequestedNextVSync001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call IsRequestedNextVSync
+ * Function: IsRequestedNextVSync001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call IsRequestedNextVSync
  */
-HWTEST_F(VsyncReceiverTest, IsRequestedNextVSync001, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, IsRequestedNextVSync001, Function | MediumTest | Level3)
 {
     ASSERT_EQ(VsyncReceiverTest::vsyncReceiver->IsRequestedNextVSync(), false);
 }
 
 /*
-* Function: RequestNextVSync001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestNextVSync
+ * Function: RequestNextVSync001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestNextVSync
  */
-HWTEST_F(VsyncReceiverTest, RequestNextVSync001, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, RequestNextVSync001, Function | MediumTest | Level3)
 {
     VSyncReceiver::FrameCallback fcb = {
         .userData_ = this,
@@ -174,13 +176,13 @@ HWTEST_F(VsyncReceiverTest, RequestNextVSync001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: RequestNextVSync002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestNextVSync
+ * Function: RequestNextVSync002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestNextVSync
  */
-HWTEST_F(VsyncReceiverTest, RequestNextVSync002, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, RequestNextVSync002, Function | MediumTest | Level3)
 {
     VSyncReceiver::FrameCallback fcb = {
         .userData_ = this,
@@ -192,13 +194,13 @@ HWTEST_F(VsyncReceiverTest, RequestNextVSync002, Function | MediumTest| Level3)
 }
 
 /*
-* Function: RequestNextVSyncWithMultiCallback
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestNextVSyncWithMultiCallback after Init.
+ * Function: RequestNextVSyncWithMultiCallback
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestNextVSyncWithMultiCallback after Init.
  */
-HWTEST_F(VsyncReceiverTest, RequestNextVSyncWithMultiCallback002, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, RequestNextVSyncWithMultiCallback002, Function | MediumTest | Level3)
 {
     VSyncReceiver::FrameCallback fcb = {
         .userData_ = this,
@@ -210,26 +212,26 @@ HWTEST_F(VsyncReceiverTest, RequestNextVSyncWithMultiCallback002, Function | Med
 }
 
 /*
-* Function: IsRequestedNextVSync002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call IsRequestedNextVSync
+ * Function: IsRequestedNextVSync002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call IsRequestedNextVSync
  */
-HWTEST_F(VsyncReceiverTest, IsRequestedNextVSync002, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, IsRequestedNextVSync002, Function | MediumTest | Level3)
 {
     ASSERT_EQ(VsyncReceiverTest::vsyncReceiver->IsRequestedNextVSync(), true);
 }
 
 /*
-* Function: GetVSyncPeriodAndLastTimeStamp001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call CreateVSyncReceiver
-*                  2. call GetVSyncPeriodAndLastTimeStamp and check result
+ * Function: GetVSyncPeriodAndLastTimeStamp001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CreateVSyncReceiver
+ *                  2. call GetVSyncPeriodAndLastTimeStamp and check result
  */
-HWTEST_F(VsyncReceiverTest, GetVSyncPeriodAndLastTimeStamp001, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, GetVSyncPeriodAndLastTimeStamp001, Function | MediumTest | Level3)
 {
     onVsyncCount = 0;
     auto& rsClient = RSInterfaces::GetInstance();
@@ -244,7 +246,7 @@ HWTEST_F(VsyncReceiverTest, GetVSyncPeriodAndLastTimeStamp001, Function | Medium
     ASSERT_EQ(rsReceiver->RequestNextVSync(fcb), VSYNC_ERROR_OK);
     while (onVsyncCount == 0) {
         sleep(1);
-        std::cout<< "OnVsync called count: " << onVsyncCount << std::endl;
+        std::cout << "OnVsync called count: " << onVsyncCount << std::endl;
     }
 
     int64_t period;
@@ -256,13 +258,13 @@ HWTEST_F(VsyncReceiverTest, GetVSyncPeriodAndLastTimeStamp001, Function | Medium
 }
 
 /*
-* Function: SetVsyncCallBackForEveryFrame001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetVsyncCallBackForEveryFrame
+ * Function: SetVsyncCallBackForEveryFrame001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetVsyncCallBackForEveryFrame
  */
-HWTEST_F(VsyncReceiverTest, SetVsyncCallBackForEveryFrame001, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, SetVsyncCallBackForEveryFrame001, Function | MediumTest | Level3)
 {
     onVsyncCount = 0;
     auto& rsClient = RSInterfaces::GetInstance();
@@ -277,7 +279,7 @@ HWTEST_F(VsyncReceiverTest, SetVsyncCallBackForEveryFrame001, Function | MediumT
     ASSERT_EQ(rsReceiver->RequestNextVSync(fcb), VSYNC_ERROR_OK);
     while (onVsyncCount == 0) {
         sleep(1);
-        std::cout<< "OnVsync called count: " << onVsyncCount << std::endl;
+        std::cout << "OnVsync called count: " << onVsyncCount << std::endl;
     }
 
     onVsyncCount = 0;
@@ -287,18 +289,18 @@ HWTEST_F(VsyncReceiverTest, SetVsyncCallBackForEveryFrame001, Function | MediumT
     usleep(period / 10);
     ASSERT_EQ(rsReceiver->SetVsyncCallBackForEveryFrame(fcb, false), VSYNC_ERROR_OK);
     sleep(1);
-    std::cout<< "OnVsync called count: " << onVsyncCount << " period: " << period << std::endl;
+    std::cout << "OnVsync called count: " << onVsyncCount << " period: " << period << std::endl;
     ASSERT_EQ(abs(onVsyncCount - 100) <= 5, true);
 }
 
 /*
-* Function: SetVSyncRate001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetVSyncRate
+ * Function: SetVSyncRate001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetVSyncRate
  */
-HWTEST_F(VsyncReceiverTest, SetVSyncRate001, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, SetVSyncRate001, Function | MediumTest | Level3)
 {
     VSyncReceiver::FrameCallback fcb = {
         .userData_ = this,
@@ -310,13 +312,13 @@ HWTEST_F(VsyncReceiverTest, SetVSyncRate001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: SetVSyncRate002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetVSyncRate
+ * Function: SetVSyncRate002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetVSyncRate
  */
-HWTEST_F(VsyncReceiverTest, SetVSyncRate002, Function | MediumTest| Level3)
+HWTEST_F(VsyncReceiverTest, SetVSyncRate002, Function | MediumTest | Level3)
 {
     VSyncReceiver::FrameCallback fcb = {
         .userData_ = this,

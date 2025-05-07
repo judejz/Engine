@@ -21,10 +21,10 @@
 
 namespace OHOS::Ace::V2 {
 namespace {
-const std::unordered_map<std::string,
-    std::function<std::string(const PickerTextDialogComposedElement&)>> CREATE_JSON_MAP {
-    { "show", [](const PickerTextDialogComposedElement& inspector) { return inspector.GetShow(); } },
-};
+const std::unordered_map<std::string, std::function<std::string(const PickerTextDialogComposedElement&)>>
+    CREATE_JSON_MAP {
+        { "show", [](const PickerTextDialogComposedElement& inspector) { return inspector.GetShow(); } },
+    };
 }
 
 void PickerTextDialogComposedElement::Dump()

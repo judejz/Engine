@@ -18,8 +18,8 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectImageAnimator::InspectImageAnimator(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectImageAnimator::InspectImageAnimator(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName)
+{}
 
 void InspectImageAnimator::PackAttrAndStyle()
 {

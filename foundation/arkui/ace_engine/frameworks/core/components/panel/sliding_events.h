@@ -17,7 +17,6 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PANEL_SLIDING_EVENTS_H
 
 #include "core/components/common/layout/constants.h"
-
 #include "core/event/ace_events.h"
 
 namespace OHOS::Ace {

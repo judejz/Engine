@@ -96,23 +96,23 @@ bool DOMMenu::SetSpecializedStyle(const std::pair<std::string, std::string>& sty
 {
     static const LinearMapNode<void (*)(TextStyle&, const std::string&, const DOMMenu&)> menuStyleOperators[] = {
         { DOM_TEXT_ALLOW_SCALE, [](TextStyle& textStyle, const std::string& val,
-                                const DOMMenu&) { textStyle.SetAllowScale(StringToBool(val)); } },
+                                    const DOMMenu&) { textStyle.SetAllowScale(StringToBool(val)); } },
         { DOM_TEXT_FONT_FAMILY, [](TextStyle& textStyle, const std::string& val,
-                                const DOMMenu& node) { textStyle.SetFontFamilies(node.ParseFontFamilies(val)); } },
+                                    const DOMMenu& node) { textStyle.SetFontFamilies(node.ParseFontFamilies(val)); } },
         { DOM_TEXT_FONT_SIZE, [](TextStyle& textStyle, const std::string& val,
-                              const DOMMenu& node) { textStyle.SetFontSize(node.ParseDimension(val)); } },
+                                  const DOMMenu& node) { textStyle.SetFontSize(node.ParseDimension(val)); } },
         { DOM_TEXT_FONT_STYLE, [](TextStyle& textStyle, const std::string& val,
-                               const DOMMenu&) { textStyle.SetFontStyle(ConvertStrToFontStyle(val)); } },
+                                   const DOMMenu&) { textStyle.SetFontStyle(ConvertStrToFontStyle(val)); } },
         { DOM_TEXT_FONT_WEIGHT, [](TextStyle& textStyle, const std::string& val,
-                                const DOMMenu&) { textStyle.SetFontWeight(ConvertStrToFontWeight(val)); } },
+                                    const DOMMenu&) { textStyle.SetFontWeight(ConvertStrToFontWeight(val)); } },
         { DOM_TEXT_LETTER_SPACING, [](TextStyle& textStyle, const std::string& val,
-                                   const DOMMenu& node) { textStyle.SetLetterSpacing(node.ParseDimension(val)); } },
+                                       const DOMMenu& node) { textStyle.SetLetterSpacing(node.ParseDimension(val)); } },
         { DOM_PICKER_TEXT_COLOR, // use define of picker which is the same "text-color"
             [](TextStyle& textStyle, const std::string& val, const DOMMenu& node) {
                 textStyle.SetTextColor(node.ParseColor(val));
             } },
         { DOM_TEXT_DECORATION, [](TextStyle& textStyle, const std::string& val,
-                               const DOMMenu&) { textStyle.SetTextDecoration(ConvertStrToTextDecoration(val)); } },
+                                   const DOMMenu&) { textStyle.SetTextDecoration(ConvertStrToTextDecoration(val)); } },
     };
     auto operatorIter = BinarySearchFindIndex(menuStyleOperators, ArraySize(menuStyleOperators), style.first.c_str());
     if (operatorIter != -1) {
@@ -175,8 +175,7 @@ void DOMMenu::BindIdNode(const RefPtr<DOMNode>& idNode)
             });
         idNode->SetOnClick(clickMarkerId_);
     } else {
-        longPressMarkerId_ =
-            BackEndEventManager<void(const LongPressInfo&)>::GetInstance().GetAvailableMarker();
+        longPressMarkerId_ = BackEndEventManager<void(const LongPressInfo&)>::GetInstance().GetAvailableMarker();
         BackEndEventManager<void(const LongPressInfo&)>::GetInstance().BindBackendEvent(
             longPressMarkerId_, [weak = WeakClaim(this), idNode](const LongPressInfo& longPressInfo) {
                 auto domMenu = weak.Upgrade();

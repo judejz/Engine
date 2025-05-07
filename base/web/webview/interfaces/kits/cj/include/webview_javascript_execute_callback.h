@@ -18,15 +18,14 @@
 
 #include <string>
 
-#include "webview_ffi.h"
-#include "webview_controller_impl.h"
 #include "nweb_value_callback.h"
 #include "nweb_web_message.h"
+#include "webview_controller_impl.h"
+#include "webview_ffi.h"
 
 namespace OHOS::Webview {
 
-class WebviewJavaScriptExecuteCallback :
-    public OHOS::NWeb::NWebMessageValueCallback {
+class WebviewJavaScriptExecuteCallback : public OHOS::NWeb::NWebMessageValueCallback {
 public:
     explicit WebviewJavaScriptExecuteCallback(std::function<void(RetDataCString)> callbackRef)
         : callbackRef_(callbackRef)

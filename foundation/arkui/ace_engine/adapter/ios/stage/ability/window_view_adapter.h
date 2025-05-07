@@ -19,9 +19,8 @@
 #include <map>
 #include <memory>
 #include <mutex>
-#include <vector>
 #include <unordered_map>
-
+#include <vector>
 
 namespace OHOS {
 namespace AbilityRuntime {

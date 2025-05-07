@@ -24,76 +24,84 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void IsJSPrimitiveSymbolFuzztest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        ObjectFactory *factory = vm->GetFactory();
-        JSHandle<JSTaggedValue> jsTagValue;
-        JSHandle<JSPrimitiveRef> jsPrimitive = factory->NewJSPrimitiveRef(PrimitiveType::PRIMITIVE_SYMBOL, jsTagValue);
-        JSHandle<JSTaggedValue> jsTagPrimitive = JSHandle<JSTaggedValue>::Cast(jsPrimitive);
-        Local<JSValueRef> object = JSNApiHelper::ToLocal<JSValueRef>(jsTagPrimitive);
-        object->IsJSPrimitiveSymbol(vm);
+void IsJSPrimitiveSymbolFuzztest([[maybe_unused]] const uint8_t *data,
+                                 size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      LOG_ECMA(ERROR) << "illegal input!";
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
+    ObjectFactory *factory = vm->GetFactory();
+    JSHandle<JSTaggedValue> jsTagValue;
+    JSHandle<JSPrimitiveRef> jsPrimitive =
+        factory->NewJSPrimitiveRef(PrimitiveType::PRIMITIVE_SYMBOL, jsTagValue);
+    JSHandle<JSTaggedValue> jsTagPrimitive =
+        JSHandle<JSTaggedValue>::Cast(jsPrimitive);
+    Local<JSValueRef> object =
+        JSNApiHelper::ToLocal<JSValueRef>(jsTagPrimitive);
+    object->IsJSPrimitiveSymbol(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
 
-void IsJSPrimitiveStringFuzztest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        ObjectFactory *factory = vm->GetFactory();
-        JSHandle<JSTaggedValue> jsTagValue;
-        JSHandle<JSPrimitiveRef> jsPrimitive = factory->NewJSPrimitiveRef(PrimitiveType::PRIMITIVE_SYMBOL, jsTagValue);
-        JSHandle<JSTaggedValue> jsTagPrimitive = JSHandle<JSTaggedValue>::Cast(jsPrimitive);
-        Local<JSValueRef> object = JSNApiHelper::ToLocal<JSValueRef>(jsTagPrimitive);
-        object->IsJSPrimitiveString(vm);
+void IsJSPrimitiveStringFuzztest([[maybe_unused]] const uint8_t *data,
+                                 size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      LOG_ECMA(ERROR) << "illegal input!";
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
+    ObjectFactory *factory = vm->GetFactory();
+    JSHandle<JSTaggedValue> jsTagValue;
+    JSHandle<JSPrimitiveRef> jsPrimitive =
+        factory->NewJSPrimitiveRef(PrimitiveType::PRIMITIVE_SYMBOL, jsTagValue);
+    JSHandle<JSTaggedValue> jsTagPrimitive =
+        JSHandle<JSTaggedValue>::Cast(jsPrimitive);
+    Local<JSValueRef> object =
+        JSNApiHelper::ToLocal<JSValueRef>(jsTagPrimitive);
+    object->IsJSPrimitiveString(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
 
-void IsJSPrimitiveIntFuzztest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        ObjectFactory *factory = vm->GetFactory();
-        JSHandle<JSTaggedValue> jsTagValue;
-        JSHandle<JSPrimitiveRef> jsPrimitive = factory->NewJSPrimitiveRef(PrimitiveType::PRIMITIVE_BIGINT, jsTagValue);
-        JSHandle<JSTaggedValue> jsTagPrimitive = JSHandle<JSTaggedValue>::Cast(jsPrimitive);
-        Local<JSValueRef> object = JSNApiHelper::ToLocal<JSValueRef>(jsTagPrimitive);
-        object->IsJSPrimitiveInt(vm);
+void IsJSPrimitiveIntFuzztest([[maybe_unused]] const uint8_t *data,
+                              size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      LOG_ECMA(ERROR) << "illegal input!";
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
+    ObjectFactory *factory = vm->GetFactory();
+    JSHandle<JSTaggedValue> jsTagValue;
+    JSHandle<JSPrimitiveRef> jsPrimitive =
+        factory->NewJSPrimitiveRef(PrimitiveType::PRIMITIVE_BIGINT, jsTagValue);
+    JSHandle<JSTaggedValue> jsTagPrimitive =
+        JSHandle<JSTaggedValue>::Cast(jsPrimitive);
+    Local<JSValueRef> object =
+        JSNApiHelper::ToLocal<JSValueRef>(jsTagPrimitive);
+    object->IsJSPrimitiveInt(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::IsJSPrimitiveSymbolFuzztest(data, size);
-    OHOS::IsJSPrimitiveStringFuzztest(data, size);
-    OHOS::IsJSPrimitiveIntFuzztest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::IsJSPrimitiveSymbolFuzztest(data, size);
+  OHOS::IsJSPrimitiveStringFuzztest(data, size);
+  OHOS::IsJSPrimitiveIntFuzztest(data, size);
+  return 0;
 }

@@ -20,21 +20,30 @@
 namespace panda::ecmascript::kungfu {
 class BuiltinsDataViewStubBuilder : public BuiltinsStubBuilder {
 public:
-    enum OffsetIndex : uint8_t { ZERO = 0, ONE, TWO, THREE, FOUR, FIVE, SIX, SEVEN};
-    explicit BuiltinsDataViewStubBuilder(StubBuilder *parent)
-        : BuiltinsStubBuilder(parent) {}
-    ~BuiltinsDataViewStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(BuiltinsDataViewStubBuilder);
-    NO_COPY_SEMANTIC(BuiltinsDataViewStubBuilder);
-    void GenerateCircuit() override {}
-    template <DataViewType type>
-    void SetTypedValue(GateRef glue, GateRef thisValue, GateRef numArgs,
-        Variable* res, Label *exit, Label *slowPath);
-    void SetValueInBufferForInt32(GateRef glue, GateRef pointer, GateRef offset,
-        GateRef value, GateRef littleEndianHandle);
-    void SetValueInBufferForInt64(GateRef glue, GateRef pointer, GateRef offset,
-        GateRef value, GateRef littleEndianHandle);
-    GateRef GetElementSize(DataViewType type);
+  enum OffsetIndex : uint8_t {
+    ZERO = 0,
+    ONE,
+    TWO,
+    THREE,
+    FOUR,
+    FIVE,
+    SIX,
+    SEVEN
+  };
+  explicit BuiltinsDataViewStubBuilder(StubBuilder *parent)
+      : BuiltinsStubBuilder(parent) {}
+  ~BuiltinsDataViewStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(BuiltinsDataViewStubBuilder);
+  NO_COPY_SEMANTIC(BuiltinsDataViewStubBuilder);
+  void GenerateCircuit() override {}
+  template <DataViewType type>
+  void SetTypedValue(GateRef glue, GateRef thisValue, GateRef numArgs,
+                     Variable *res, Label *exit, Label *slowPath);
+  void SetValueInBufferForInt32(GateRef glue, GateRef pointer, GateRef offset,
+                                GateRef value, GateRef littleEndianHandle);
+  void SetValueInBufferForInt64(GateRef glue, GateRef pointer, GateRef offset,
+                                GateRef value, GateRef littleEndianHandle);
+  GateRef GetElementSize(DataViewType type);
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_DATAVIEW_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_DATAVIEW_STUB_BUILDER_H

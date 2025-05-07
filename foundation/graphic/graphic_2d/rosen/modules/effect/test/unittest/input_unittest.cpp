@@ -14,6 +14,7 @@
  */
 
 #include "input_unittest.h"
+
 #include "input.h"
 
 using namespace testing;
@@ -102,7 +103,7 @@ HWTEST_F(InputUnittest, SetValue003, TestSize.Level1)
     opts.size.height = 512;
     opts.editable = true;
     auto pixelMap = Media::PixelMap::Create(opts);
-    auto shpPixelMap =  std::shared_ptr<Media::PixelMap>(pixelMap.release());
+    auto shpPixelMap = std::shared_ptr<Media::PixelMap>(pixelMap.release());
     std::weak_ptr<void> vPixelMap = shpPixelMap;
     input->SetValue("src", vPixelMap.lock(), 1);
 }

@@ -23,9 +23,9 @@
 typedef struct HcfKdfSpi HcfKdfSpi;
 
 struct HcfKdfSpi {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*generateSecret)(HcfKdfSpi *self, HcfKdfParamsSpec* paramsSpec);
+  HcfResult (*generateSecret)(HcfKdfSpi *self, HcfKdfParamsSpec *paramsSpec);
 };
 
 #endif

@@ -20,37 +20,37 @@
 
 namespace panda::ecmascript {
 enum class FunctionKind : uint8_t {
-    NORMAL_FUNCTION = 0,
-    // BEGIN accessors
-    GETTER_FUNCTION,
-    SETTER_FUNCTION,
-    // END accessors
-    // BEGIN arrow functions
-    ARROW_FUNCTION,
-    // BEGIN async functions
-    ASYNC_ARROW_FUNCTION,
-    // END arrow functions
-    // Concurrent function is async function with concurrent property
-    CONCURRENT_FUNCTION,
-    ASYNC_FUNCTION,
-    // END async functions
-    // BEGIN base constructors
-    BASE_CONSTRUCTOR,
-    // BEGIN class constructors
-    CLASS_CONSTRUCTOR,
-    // END base constructors
-    // BEGIN constructable functions
-    BUILTIN_PROXY_CONSTRUCTOR,
-    BUILTIN_CONSTRUCTOR,
-    DERIVED_CONSTRUCTOR,
-    // END class constructors
-    GENERATOR_FUNCTION,
-    // END generators
-    // END constructable functions.
-    NONE_FUNCTION,
-    ASYNC_GENERATOR_FUNCTION,
-    LAST_FUNCTION_KIND,
+  NORMAL_FUNCTION = 0,
+  // BEGIN accessors
+  GETTER_FUNCTION,
+  SETTER_FUNCTION,
+  // END accessors
+  // BEGIN arrow functions
+  ARROW_FUNCTION,
+  // BEGIN async functions
+  ASYNC_ARROW_FUNCTION,
+  // END arrow functions
+  // Concurrent function is async function with concurrent property
+  CONCURRENT_FUNCTION,
+  ASYNC_FUNCTION,
+  // END async functions
+  // BEGIN base constructors
+  BASE_CONSTRUCTOR,
+  // BEGIN class constructors
+  CLASS_CONSTRUCTOR,
+  // END base constructors
+  // BEGIN constructable functions
+  BUILTIN_PROXY_CONSTRUCTOR,
+  BUILTIN_CONSTRUCTOR,
+  DERIVED_CONSTRUCTOR,
+  // END class constructors
+  GENERATOR_FUNCTION,
+  // END generators
+  // END constructable functions.
+  NONE_FUNCTION,
+  ASYNC_GENERATOR_FUNCTION,
+  LAST_FUNCTION_KIND,
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_FUNCTION_KIND_H
+#endif // ECMASCRIPT_JS_FUNCTION_KIND_H

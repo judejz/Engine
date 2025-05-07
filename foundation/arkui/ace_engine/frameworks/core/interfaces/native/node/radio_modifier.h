@@ -23,6 +23,6 @@ const ArkUIRadioModifier* GetRadioModifier();
 const CJUIRadioModifier* GetCJUIRadioModifier();
 
 void SetOnRadioChange(ArkUINodeHandle node, void* extraParam);
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_RADIO_MODIFIER_H

@@ -18,15 +18,16 @@
 #include "animation/rs_animation_common.h"
 #include "animation/rs_render_curve_animation.h"
 #include "command/rs_animation_command.h"
+#include "modifier/rs_property.h"
 #include "platform/common/rs_log.h"
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_node.h"
-#include "modifier/rs_property.h"
 
 namespace OHOS {
 namespace Rosen {
-RSCurveAnimation::RSCurveAnimation(std::shared_ptr<RSPropertyBase> property,
-    const std::shared_ptr<RSPropertyBase>& byValue) : RSPropertyAnimation(property)
+RSCurveAnimation::RSCurveAnimation(
+    std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue)
+    : RSPropertyAnimation(property)
 {
     isDelta_ = true;
     byValue_ = byValue;

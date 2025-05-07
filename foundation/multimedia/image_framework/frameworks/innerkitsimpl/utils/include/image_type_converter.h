@@ -23,15 +23,15 @@ namespace OHOS {
 namespace Media {
 class ImageTypeConverter {
 public:
-    static SkColorType ToSkColorType(const PixelFormat pixelFormat);
-    static SkAlphaType ToSkAlphaType(const AlphaType alphaType);
-    static PixelFormat ToPixelFormat(const SkColorType type);
-    static AlphaType ToAlphaType(const SkAlphaType type);
+  static SkColorType ToSkColorType(const PixelFormat pixelFormat);
+  static SkAlphaType ToSkAlphaType(const AlphaType alphaType);
+  static PixelFormat ToPixelFormat(const SkColorType type);
+  static AlphaType ToAlphaType(const SkAlphaType type);
 
-    static const std::string ToName(const PixelFormat pixelFormat);
-    static const std::string ToName(const AlphaType alphaType);
-    static const std::string ToName(const SkColorType type);
-    static const std::string ToName(const SkAlphaType type);
+  static const std::string ToName(const PixelFormat pixelFormat);
+  static const std::string ToName(const AlphaType alphaType);
+  static const std::string ToName(const SkColorType type);
+  static const std::string ToName(const SkAlphaType type);
 };
 } // namespace Media
 } // namespace OHOS

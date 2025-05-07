@@ -15,9 +15,9 @@
 
 #include <gtest/gtest.h>
 
+#include "get_device_node.h"
 #include "msg_head.h"
 #include "proto.h"
-#include "get_device_node.h"
 
 namespace OHOS {
 namespace MMI {
@@ -27,8 +27,8 @@ using namespace testing::ext;
 
 class GetDeviceNodeTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 /**
@@ -37,15 +37,14 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(GetDeviceNodeTest, Test_GetDeviceNodeTestCmdError, TestSize.Level1)
-{
-    GetDeviceNode getDeviceNode;
-    int32_t ret = 0;
-    if (getDeviceNode.ReadDeviceFile().empty()) {
-        ret = -1;
-        EXPECT_EQ(ret, RET_ERR);
-    }
-    EXPECT_GT(ret, 0);
+HWTEST_F(GetDeviceNodeTest, Test_GetDeviceNodeTestCmdError, TestSize.Level1) {
+  GetDeviceNode getDeviceNode;
+  int32_t ret = 0;
+  if (getDeviceNode.ReadDeviceFile().empty()) {
+    ret = -1;
+    EXPECT_EQ(ret, RET_ERR);
+  }
+  EXPECT_GT(ret, 0);
 }
 } // namespace MMI
 } // namespace OHOS

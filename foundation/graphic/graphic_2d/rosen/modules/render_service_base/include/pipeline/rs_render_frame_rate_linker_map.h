@@ -35,6 +35,7 @@ public:
     {
         return frameRateLinkerMap_;
     }
+
 private:
     explicit RSRenderFrameRateLinkerMap();
     ~RSRenderFrameRateLinkerMap() = default;

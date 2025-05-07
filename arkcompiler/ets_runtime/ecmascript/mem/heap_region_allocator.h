@@ -27,43 +27,41 @@ class Space;
 
 class HeapRegionAllocator {
 public:
-    HeapRegionAllocator() = default;
-    virtual ~HeapRegionAllocator() = default;
+  HeapRegionAllocator() = default;
+  virtual ~HeapRegionAllocator() = default;
 
-    Region *AllocateAlignedRegion(Space *space, size_t capacity, JSThread* thread, BaseHeap *heap,
-                                  bool isFresh = false);
-    void FreeRegion(Region *region, size_t cachedSize);
+  Region *AllocateAlignedRegion(Space *space, size_t capacity, JSThread *thread,
+                                BaseHeap *heap, bool isFresh = false);
+  void FreeRegion(Region *region, size_t cachedSize);
 
-    void IncreaseAnnoMemoryUsage(size_t bytes)
-    {
-        size_t current = annoMemoryUsage_.fetch_add(bytes, std::memory_order_relaxed) + bytes;
-        size_t max = maxAnnoMemoryUsage_.load(std::memory_order_relaxed);
-        while (current > max && !maxAnnoMemoryUsage_.compare_exchange_weak(max, current, std::memory_order_relaxed)) {
-        }
+  void IncreaseAnnoMemoryUsage(size_t bytes) {
+    size_t current =
+        annoMemoryUsage_.fetch_add(bytes, std::memory_order_relaxed) + bytes;
+    size_t max = maxAnnoMemoryUsage_.load(std::memory_order_relaxed);
+    while (current > max && !maxAnnoMemoryUsage_.compare_exchange_weak(
+                                max, current, std::memory_order_relaxed)) {
     }
+  }
 
-    void DecreaseAnnoMemoryUsage(size_t bytes)
-    {
-        annoMemoryUsage_.fetch_sub(bytes, std::memory_order_relaxed);
-    }
+  void DecreaseAnnoMemoryUsage(size_t bytes) {
+    annoMemoryUsage_.fetch_sub(bytes, std::memory_order_relaxed);
+  }
 
-    size_t GetAnnoMemoryUsage() const
-    {
-        return annoMemoryUsage_.load(std::memory_order_relaxed);
-    }
+  size_t GetAnnoMemoryUsage() const {
+    return annoMemoryUsage_.load(std::memory_order_relaxed);
+  }
 
-    size_t GetMaxAnnoMemoryUsage() const
-    {
-        return maxAnnoMemoryUsage_.load(std::memory_order_relaxed);
-    }
+  size_t GetMaxAnnoMemoryUsage() const {
+    return maxAnnoMemoryUsage_.load(std::memory_order_relaxed);
+  }
 
 private:
-    NO_COPY_SEMANTIC(HeapRegionAllocator);
-    NO_MOVE_SEMANTIC(HeapRegionAllocator);
+  NO_COPY_SEMANTIC(HeapRegionAllocator);
+  NO_MOVE_SEMANTIC(HeapRegionAllocator);
 
-    std::atomic<size_t> annoMemoryUsage_ {0};
-    std::atomic<size_t> maxAnnoMemoryUsage_ {0};
+  std::atomic<size_t> annoMemoryUsage_{0};
+  std::atomic<size_t> maxAnnoMemoryUsage_{0};
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_HEAP_REGION_ALLOCATOR_H
+#endif // ECMASCRIPT_MEM_HEAP_REGION_ALLOCATOR_H

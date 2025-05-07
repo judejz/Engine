@@ -50,15 +50,14 @@ public:
 class IStylusDetectorCallback {
 public:
     virtual ~IStylusDetectorCallback() = default;
-    virtual void OnDetector(
-        const CommandType& command, std::string args, std::shared_ptr<IAceStylusCallback> callback);
+    virtual void OnDetector(const CommandType& command, std::string args, std::shared_ptr<IAceStylusCallback> callback);
 };
 
 class StylusDetectorInterface {
 public:
     virtual bool IsEnable() = 0;
-    virtual bool RegisterStylusInteractionListener(const std::string& bundleName,
-        const std::shared_ptr<IStylusDetectorCallback>& callback) = 0;
+    virtual bool RegisterStylusInteractionListener(
+        const std::string& bundleName, const std::shared_ptr<IStylusDetectorCallback>& callback) = 0;
     virtual void UnRegisterStylusInteractionListener(const std::string& bundleName) = 0;
     virtual bool Notify(const NotifyInfo& notifyInfo) = 0;
 

@@ -22,33 +22,33 @@
 extern "C" {
 #endif
 
-#define PROPERTY_NAME_LEN  50
+#define PROPERTY_NAME_LEN 50
 #define INVALID_BUFFER_CACHE_INDEX 0xFFFFFFFF
 
 /*
  * @brief Defines property object which contains name, property id and value.
  */
 typedef struct {
-    std::string name;             /**< Name of the property */
-    uint32_t propId;              /**< Property id which was decided in the DRM internal */
-    uint64_t value;               /**< the value of property  */
+    std::string name; /**< Name of the property */
+    uint32_t propId;  /**< Property id which was decided in the DRM internal */
+    uint64_t value;   /**< the value of property  */
 } GraphicPropertyObject;
 
 /*
  * @brief Enumerates interface types.
  */
 typedef enum {
-    GRAPHIC_DISP_INTF_HDMI = 0,       /**< HDMI interface */
-    GRAPHIC_DISP_INTF_LCD,            /**< LCD interface */
-    GRAPHIC_DISP_INTF_BT1120,         /**< BT1120 interface */
-    GRAPHIC_DISP_INTF_BT656,          /**< BT656 interface */
-    GRAPHIC_DISP_INTF_YPBPR,          /**< YPBPR interface */
-    GRAPHIC_DISP_INTF_RGB,            /**< RGB interface */
-    GRAPHIC_DISP_INTF_CVBS,           /**< CVBS interface */
-    GRAPHIC_DISP_INTF_SVIDEO,         /**< SVIDEO interface */
-    GRAPHIC_DISP_INTF_VGA,            /**< VGA interface */
-    GRAPHIC_DISP_INTF_MIPI,           /**< MIPI interface */
-    GRAPHIC_DISP_INTF_PANEL,          /**< PANEL interface */
+    GRAPHIC_DISP_INTF_HDMI = 0, /**< HDMI interface */
+    GRAPHIC_DISP_INTF_LCD,      /**< LCD interface */
+    GRAPHIC_DISP_INTF_BT1120,   /**< BT1120 interface */
+    GRAPHIC_DISP_INTF_BT656,    /**< BT656 interface */
+    GRAPHIC_DISP_INTF_YPBPR,    /**< YPBPR interface */
+    GRAPHIC_DISP_INTF_RGB,      /**< RGB interface */
+    GRAPHIC_DISP_INTF_CVBS,     /**< CVBS interface */
+    GRAPHIC_DISP_INTF_SVIDEO,   /**< SVIDEO interface */
+    GRAPHIC_DISP_INTF_VGA,      /**< VGA interface */
+    GRAPHIC_DISP_INTF_MIPI,     /**< MIPI interface */
+    GRAPHIC_DISP_INTF_PANEL,    /**< PANEL interface */
     GRAPHIC_DISP_INTF_BUTT,
 } GraphicInterfaceType;
 
@@ -56,35 +56,35 @@ typedef enum {
  * @brief Defines the capability of the output.
  */
 typedef struct {
-    std::string name;                          /**< Name of the display device */
-    GraphicInterfaceType type;                 /**< Interface type of panel */
-    uint32_t phyWidth;                         /**< Physical width */
-    uint32_t phyHeight;                        /**< Physical height */
-    uint32_t supportLayers;                    /**< Number of supported layers */
-    uint32_t virtualDispCount;                 /**< Count of virtual displays supported */
-    bool supportWriteBack;                     /**< Whether writeback is supported */
-    uint32_t propertyCount;                    /**< Count of properties */
-    std::vector<GraphicPropertyObject> props;  /**< Vector of property objects */
+    std::string name;                         /**< Name of the display device */
+    GraphicInterfaceType type;                /**< Interface type of panel */
+    uint32_t phyWidth;                        /**< Physical width */
+    uint32_t phyHeight;                       /**< Physical height */
+    uint32_t supportLayers;                   /**< Number of supported layers */
+    uint32_t virtualDispCount;                /**< Count of virtual displays supported */
+    bool supportWriteBack;                    /**< Whether writeback is supported */
+    uint32_t propertyCount;                   /**< Count of properties */
+    std::vector<GraphicPropertyObject> props; /**< Vector of property objects */
 } GraphicDisplayCapability;
 
 /*
  * @brief Defines output mode info.
  */
 typedef struct {
-    uint32_t width;      /**< Width in pixel */
-    uint32_t height;     /**< Height in pixel */
+    uint32_t width;     /**< Width in pixel */
+    uint32_t height;    /**< Height in pixel */
     uint32_t freshRate; /**< Fresh rate per second */
     int32_t id;         /**< ID of the mode */
 } GraphicDisplayModeInfo;
 
 typedef enum {
-    GRAPHIC_POWER_STATUS_ON,              /**< The power status is on. */
-    GRAPHIC_POWER_STATUS_STANDBY,         /**< The power status is standby. */
-    GRAPHIC_POWER_STATUS_SUSPEND,         /**< The power status is suspended. */
-    GRAPHIC_POWER_STATUS_OFF,             /**< The power status is off. */
-    GRAPHIC_POWER_STATUS_OFF_FAKE,        /**< Dss is off but screen is still on. */
-    GRAPHIC_POWER_STATUS_ON_ADVANCED,     /**< Power-on the screen in advance. */
-    GRAPHIC_POWER_STATUS_OFF_ADVANCED,    /**< Power-off the screen in advance. */
+    GRAPHIC_POWER_STATUS_ON,           /**< The power status is on. */
+    GRAPHIC_POWER_STATUS_STANDBY,      /**< The power status is standby. */
+    GRAPHIC_POWER_STATUS_SUSPEND,      /**< The power status is suspended. */
+    GRAPHIC_POWER_STATUS_OFF,          /**< The power status is off. */
+    GRAPHIC_POWER_STATUS_OFF_FAKE,     /**< Dss is off but screen is still on. */
+    GRAPHIC_POWER_STATUS_ON_ADVANCED,  /**< Power-on the screen in advance. */
+    GRAPHIC_POWER_STATUS_OFF_ADVANCED, /**< Power-off the screen in advance. */
     GRAPHIC_POWER_STATUS_BUTT
 } GraphicDispPowerStatus;
 
@@ -149,7 +149,7 @@ typedef struct {
  *  the display device is connected, and <b>false</b> means the opposite.
  * @param data Indicates the private data carried by the graphics service.
  */
-typedef void (*HotPlugCallback)(uint32_t devId, bool connected, void *data);
+typedef void (*HotPlugCallback)(uint32_t devId, bool connected, void* data);
 
 /*
  * @brief Called when a refresh event occurs.
@@ -159,7 +159,7 @@ typedef void (*HotPlugCallback)(uint32_t devId, bool connected, void *data);
  * @param devId Indicates the ID of the display device.
  * @param data Indicates the private data carried by the graphics service.
  */
-typedef void (*RefreshCallback)(uint32_t devId, void *data);
+typedef void (*RefreshCallback)(uint32_t devId, void* data);
 
 /*
  * @brief Called when a VBLANK event occurs.
@@ -170,8 +170,7 @@ typedef void (*RefreshCallback)(uint32_t devId, void *data);
  * @param ns Indicates the timestamp (in ns) of the VBLANK event.
  * @param data Indicates the pointer to the private data carried by the graphics service.
  */
-typedef void (*VBlankCallback)(unsigned int sequence, uint64_t ns, void *data);
-
+typedef void (*VBlankCallback)(unsigned int sequence, uint64_t ns, void* data);
 
 /*
  * @brief Called when composer host process died.
@@ -180,7 +179,7 @@ typedef void (*VBlankCallback)(unsigned int sequence, uint64_t ns, void *data);
  *
  * @param data Indicates the pointer to the private data carried by the graphics service.
  */
-typedef void (*OnHwcDeadCallback)(void *data);
+typedef void (*OnHwcDeadCallback)(void* data);
 
 /*
  * @brief Called when a VBlank idle event occurs.
@@ -191,7 +190,7 @@ typedef void (*OnHwcDeadCallback)(void *data);
  * @param ns Indicates the timestamp when a VBlank idle event occurs.
  * @param data Indicates the pointer to the private data carried by the graphics service.
  */
-typedef void (*OnVBlankIdleCallback)(uint32_t devId, uint64_t ns, void *data);
+typedef void (*OnVBlankIdleCallback)(uint32_t devId, uint64_t ns, void* data);
 
 #ifdef __cplusplus
 }

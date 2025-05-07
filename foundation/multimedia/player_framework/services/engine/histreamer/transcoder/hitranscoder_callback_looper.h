@@ -16,69 +16,71 @@
 #ifndef HITRANSCODER_CALLBACKER_LOOPER_H
 #define HITRANSCODER_CALLBACKER_LOOPER_H
 
-#include <list>
-#include <utility>
-#include "osal/task/task.h"
 #include "i_transcoder_engine.h"
 #include "meta/any.h"
-#include "osal/utils/steady_clock.h"
 #include "osal/task/condition_variable.h"
 #include "osal/task/mutex.h"
+#include "osal/task/task.h"
+#include "osal/utils/steady_clock.h"
+#include <list>
+#include <utility>
 
 namespace OHOS {
 namespace Media {
 class HiTransCoderCallbackLooper : public ITransCoderEngineObs {
 public:
-    explicit HiTransCoderCallbackLooper();
-    ~HiTransCoderCallbackLooper() override;
-    bool IsStarted();
-    void Stop();
-    void StartWithTransCoderEngineObs(const std::weak_ptr<ITransCoderEngineObs>& obs);
-    void SetTransCoderEngine(ITransCoderEngine* engine, std::string transCoderId);
-    void StartReportMediaProgress(int64_t updateIntervalMs = 1000);
-    void StopReportMediaProgress();
-    void ManualReportMediaProgressOnce();
-    void OnError(TransCoderErrorType errorType, int32_t errorCode) override;
-    void OnInfo(TransCoderOnInfoType type, int32_t extra) override;
-    void DoReportCompletedTime();
+  explicit HiTransCoderCallbackLooper();
+  ~HiTransCoderCallbackLooper() override;
+  bool IsStarted();
+  void Stop();
+  void
+  StartWithTransCoderEngineObs(const std::weak_ptr<ITransCoderEngineObs> &obs);
+  void SetTransCoderEngine(ITransCoderEngine *engine, std::string transCoderId);
+  void StartReportMediaProgress(int64_t updateIntervalMs = 1000);
+  void StopReportMediaProgress();
+  void ManualReportMediaProgressOnce();
+  void OnError(TransCoderErrorType errorType, int32_t errorCode) override;
+  void OnInfo(TransCoderOnInfoType type, int32_t extra) override;
+  void DoReportCompletedTime();
 
 private:
-    void DoReportMediaProgress();
-    void DoReportInfo(const Any& info);
-    void DoReportError(const Any& error);
+  void DoReportMediaProgress();
+  void DoReportInfo(const Any &info);
+  void DoReportError(const Any &error);
 
-    struct Event {
-        Event(int32_t inWhat, int64_t inWhenMs, Any inAny): what(inWhat), whenMs(inWhenMs),
-            detail(std::move(inAny)) {}
-        int32_t what {0};
-        int64_t whenMs {INT64_MAX};
-        Any detail;
-    };
-    class EventQueue {
-    public:
-        void Enqueue(const std::shared_ptr<Event>& event);
-        std::shared_ptr<Event> Next();
-        void RemoveMediaProgressEvent();
-        void Quit();
-    private:
-        OHOS::Media::Mutex queueMutex_ {};
-        OHOS::Media::ConditionVariable queueHeadUpdatedCond_ {};
-        std::list<std::shared_ptr<Event>> queue_ {};
-        bool quit_ {false};
-    };
+  struct Event {
+    Event(int32_t inWhat, int64_t inWhenMs, Any inAny)
+        : what(inWhat), whenMs(inWhenMs), detail(std::move(inAny)) {}
+    int32_t what{0};
+    int64_t whenMs{INT64_MAX};
+    Any detail;
+  };
+  class EventQueue {
+  public:
+    void Enqueue(const std::shared_ptr<Event> &event);
+    std::shared_ptr<Event> Next();
+    void RemoveMediaProgressEvent();
+    void Quit();
 
-    void LoopOnce(const std::shared_ptr<HiTransCoderCallbackLooper::Event>& item);
-    void Enqueue(const std::shared_ptr<Event>& event);
+  private:
+    OHOS::Media::Mutex queueMutex_{};
+    OHOS::Media::ConditionVariable queueHeadUpdatedCond_{};
+    std::list<std::shared_ptr<Event>> queue_{};
+    bool quit_{false};
+  };
 
-    std::unique_ptr<OHOS::Media::Task> task_;
-    OHOS::Media::Mutex loopMutex_ {};
-    bool taskStarted_ {false};
-    ITransCoderEngine* transCoderEngine_ {};
-    std::weak_ptr<ITransCoderEngineObs> obs_ {};
-    bool reportMediaProgress_ {false};
-    bool isDropMediaProgress_ {false};
-    int64_t reportProgressIntervalMs_ {100}; // default interval is 100 ms
+  void LoopOnce(const std::shared_ptr<HiTransCoderCallbackLooper::Event> &item);
+  void Enqueue(const std::shared_ptr<Event> &event);
+
+  std::unique_ptr<OHOS::Media::Task> task_;
+  OHOS::Media::Mutex loopMutex_{};
+  bool taskStarted_{false};
+  ITransCoderEngine *transCoderEngine_{};
+  std::weak_ptr<ITransCoderEngineObs> obs_{};
+  bool reportMediaProgress_{false};
+  bool isDropMediaProgress_{false};
+  int64_t reportProgressIntervalMs_{100}; // default interval is 100 ms
 };
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // HITRANSCODER_CALLBACKER_LOOPER_H

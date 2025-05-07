@@ -23,9 +23,9 @@ namespace Ace {
 namespace {
 constexpr int32_t INVALID_HANDLE = 0;
 }
-InnerNavigationController::InnerNavigationController(
-    const WeakPtr<NG::NavigationPattern>& pattern, int32_t containerId)
-    : weakNavigationPattern_(pattern), containerId_(containerId) {}
+InnerNavigationController::InnerNavigationController(const WeakPtr<NG::NavigationPattern>& pattern, int32_t containerId)
+    : weakNavigationPattern_(pattern), containerId_(containerId)
+{}
 
 bool InnerNavigationController::IsNavDestinationInTopStack()
 {
@@ -71,7 +71,7 @@ void InnerNavigationController::SetInPIPMode(int32_t handle)
         const auto& uiNode = childNode.second;
         if (uiNode && uiNode->GetId() == handle) {
             auto navDestination = AceType::DynamicCast<NG::NavDestinationGroupNode>(
-            NG::NavigationGroupNode::GetNavDestinationNode(uiNode));
+                NG::NavigationGroupNode::GetNavDestinationNode(uiNode));
             if (navDestination == nullptr) {
                 TAG_LOGI(AceLogTag::ACE_NAVIGATION, "The node is not navDestination node");
                 return;

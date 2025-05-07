@@ -87,7 +87,7 @@ public:
     void OverlayRender();
 
     void ForegroundRender();
-    
+
     void SetInvalidateRenderImpl(std::function<void()>&& impl)
     {
         invalidateRender_ = std::move(impl);
@@ -120,12 +120,12 @@ public:
 
     virtual bool NeedRender() const
     {
-        return drawModifier_ || needRender_ ;
+        return drawModifier_ || needRender_;
     }
 
     void ResetNeedRender()
     {
-        needRender_  = false;
+        needRender_ = false;
     }
 
     bool HasDrawModifier()
@@ -144,7 +144,7 @@ protected:
     virtual void OnForegroundDraw(DrawingContext& context);
     virtual void OnDraw(DrawingContext& context);
     virtual void OnOverlayDraw(DrawingContext& context);
-    
+
 private:
     std::function<void(const ExtensionLayoutConstraint&)> innerMeasureImpl_;
     std::function<void(int32_t, int32_t, int32_t, int32_t)> innerLayoutImpl_;
@@ -154,7 +154,7 @@ private:
     std::function<void()> invalidateRender_;
     std::function<void()> overlayRender_;
     std::function<void()> foreGroundRender_;
-    bool needRender_  = true;
+    bool needRender_ = true;
 
     RefPtr<NG::DrawModifier> drawModifier_;
     FrameNode* node_;

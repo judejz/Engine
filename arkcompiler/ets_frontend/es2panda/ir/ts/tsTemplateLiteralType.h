@@ -26,23 +26,25 @@ namespace panda::es2panda::ir {
 
 class TSTemplateLiteralType : public TypeNode {
 public:
-    explicit TSTemplateLiteralType(ArenaVector<TemplateElement *> &&quasis, ArenaVector<Expression *> &&references)
-        : TypeNode(AstNodeType::TS_TEMPLATE_LITERAL_TYPE),
-          quasis_(std::move(quasis)),
-          references_(std::move(references)) {}
+  explicit TSTemplateLiteralType(ArenaVector<TemplateElement *> &&quasis,
+                                 ArenaVector<Expression *> &&references)
+      : TypeNode(AstNodeType::TS_TEMPLATE_LITERAL_TYPE),
+        quasis_(std::move(quasis)), references_(std::move(references)) {}
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    checker::Type *GetType(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  checker::Type *GetType(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    ArenaVector<TemplateElement *> quasis_;
-    ArenaVector<Expression *> references_;
+  ArenaVector<TemplateElement *> quasis_;
+  ArenaVector<Expression *> references_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
-#endif  // ES2PANDA_IR_TS_TSTEMPLATELITERALTYPE_H
+#endif // ES2PANDA_IR_TS_TSTEMPLATELITERALTYPE_H

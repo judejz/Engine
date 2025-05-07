@@ -28,10 +28,10 @@
 
 #ifdef ENABLE_ROSEN_BACKEND
 #include "render_service_base/include/platform/common/rs_system_properties.h"
+#include "render_service_client/core/transaction/rs_transaction.h"
 #include "render_service_client/core/ui/rs_node.h"
 #include "render_service_client/core/ui/rs_surface_node.h"
 #include "render_service_client/core/ui/rs_ui_director.h"
-#include "render_service_client/core/transaction/rs_transaction.h"
 
 #include "core/animation/native_curve_helper.h"
 #endif
@@ -41,8 +41,8 @@
 #include "base/log/dump_log.h"
 #include "base/log/event_report.h"
 #include "base/log/frame_report.h"
-#include "base/perfmonitor/perf_monitor.h"
 #include "base/log/log.h"
+#include "base/perfmonitor/perf_monitor.h"
 #include "base/ressched/ressched_report.h"
 #include "base/thread/task_executor.h"
 #include "base/utils/macros.h"
@@ -3093,8 +3093,8 @@ void PipelineContext::ProcessDragEventEnd(
     SetInitRenderNode(nullptr);
 }
 
-void PipelineContext::OnDragEvent(const PointerEvent& pointerEvent, DragEventAction action,
-    const RefPtr<NG::FrameNode>& node)
+void PipelineContext::OnDragEvent(
+    const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNode>& node)
 {
     if (!clipboard_) {
         clipboard_ = ClipboardProxy::GetInstance()->GetClipboard(GetTaskExecutor());
@@ -3352,8 +3352,7 @@ bool PipelineContext::GetIsDeclarative() const
 {
     RefPtr<Frontend> front = GetFrontend();
     if (front) {
-        return (front->GetType() == FrontendType::DECLARATIVE_JS ||
-                front->GetType() == FrontendType::JS_PLUGIN ||
+        return (front->GetType() == FrontendType::DECLARATIVE_JS || front->GetType() == FrontendType::JS_PLUGIN ||
                 front->GetType() == FrontendType::DECLARATIVE_CJ);
     }
     return false;

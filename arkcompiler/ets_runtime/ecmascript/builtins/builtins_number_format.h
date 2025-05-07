@@ -21,25 +21,26 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsNumberFormat : public base::BuiltinsBase {
 public:
-    // 13.2.1 Intl.DateTimeFormat ( [ locales [ , options ] ] )
-    static JSTaggedValue NumberFormatConstructor(EcmaRuntimeCallInfo *argv);
+  // 13.2.1 Intl.DateTimeFormat ( [ locales [ , options ] ] )
+  static JSTaggedValue NumberFormatConstructor(EcmaRuntimeCallInfo *argv);
 
-    // 13.3.2 Intl.DateTimeFormat.supportedLocalesOf ( locales [ , options ] )
-    static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
+  // 13.3.2 Intl.DateTimeFormat.supportedLocalesOf ( locales [ , options ] )
+  static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
 
-    // 13.4.3 get Intl.DateTimeFormat.prototype.format
-    static JSTaggedValue Format(EcmaRuntimeCallInfo *argv);
+  // 13.4.3 get Intl.DateTimeFormat.prototype.format
+  static JSTaggedValue Format(EcmaRuntimeCallInfo *argv);
 
-    // 13.4.4 Intl.DateTimeFormat.prototype.formatToParts ( date )
-    static JSTaggedValue FormatToParts(EcmaRuntimeCallInfo *argv);
+  // 13.4.4 Intl.DateTimeFormat.prototype.formatToParts ( date )
+  static JSTaggedValue FormatToParts(EcmaRuntimeCallInfo *argv);
 
-    // 13.4.5 Intl.DateTimeFormat.prototype.resolvedOptions ()
-    static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
+  // 13.4.5 Intl.DateTimeFormat.prototype.resolvedOptions ()
+  static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
 
 private:
-    friend class panda::ecmascript::EcmaVM;
-    // Number Format Functions
-    static JSTaggedValue NumberFormatInternalFormatNumber(EcmaRuntimeCallInfo *argv);
+  friend class panda::ecmascript::EcmaVM;
+  // Number Format Functions
+  static JSTaggedValue
+  NumberFormatInternalFormatNumber(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_NUMBER_FORMAT_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_NUMBER_FORMAT_H

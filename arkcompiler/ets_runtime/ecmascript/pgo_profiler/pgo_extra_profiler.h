@@ -25,72 +25,58 @@ namespace panda::ecmascript {
 namespace pgo {
 class ExtraProfileTypeInfo : public TaggedObject {
 public:
-    CAST_CHECK(ExtraProfileTypeInfo, IsExtraProfileTypeInfo);
+  CAST_CHECK(ExtraProfileTypeInfo, IsExtraProfileTypeInfo);
 
-    static constexpr size_t RECEIVER_OBJECT_OFFSET = TaggedObjectSize();
-    ACCESSORS(ReceiverObject, RECEIVER_OBJECT_OFFSET, HOLDER_OBJECT_OFFSET);
-    ACCESSORS(HolderObject, HOLDER_OBJECT_OFFSET, LAST_OFFSET);
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t RECEIVER_OBJECT_OFFSET = TaggedObjectSize();
+  ACCESSORS(ReceiverObject, RECEIVER_OBJECT_OFFSET, HOLDER_OBJECT_OFFSET);
+  ACCESSORS(HolderObject, HOLDER_OBJECT_OFFSET, LAST_OFFSET);
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    DECL_VISIT_OBJECT(RECEIVER_OBJECT_OFFSET, LAST_OFFSET);
+  DECL_VISIT_OBJECT(RECEIVER_OBJECT_OFFSET, LAST_OFFSET);
 
-    JSHClass* GetReceiverHClass() const
-    {
-        return GetReceiverObject().GetHeapObject()->GetClass();
-    }
+  JSHClass *GetReceiverHClass() const {
+    return GetReceiverObject().GetHeapObject()->GetClass();
+  }
 
-    JSHClass* GetHolderHClass() const
-    {
-        return GetHolderObject().GetTaggedObject()->GetClass();
-    }
+  JSHClass *GetHolderHClass() const {
+    return GetHolderObject().GetTaggedObject()->GetClass();
+  }
 
-    void SetReceiver(const JSThread *thread, JSTaggedValue value)
-    {
-        SetReceiverObject(thread, value);
-    }
+  void SetReceiver(const JSThread *thread, JSTaggedValue value) {
+    SetReceiverObject(thread, value);
+  }
 
-    void SetHolder(const JSThread *thread, JSTaggedValue value)
-    {
-        SetHolderObject(thread, value);
-    }
+  void SetHolder(const JSThread *thread, JSTaggedValue value) {
+    SetHolderObject(thread, value);
+  }
 
-    JSTaggedValue GetReceiver() const
-    {
-        return GetReceiverObject();
-    }
+  JSTaggedValue GetReceiver() const { return GetReceiverObject(); }
 
-    JSTaggedValue GetHolder() const
-    {
-        return GetHolderObject();
-    }
+  JSTaggedValue GetHolder() const { return GetHolderObject(); }
 
-    void Clear(const JSThread *thread)
-    {
-        SetReceiverObject(thread, JSTaggedValue::Hole());
-        SetHolderObject(thread, JSTaggedValue::Hole());
-    }
+  void Clear(const JSThread *thread) {
+    SetReceiverObject(thread, JSTaggedValue::Hole());
+    SetHolderObject(thread, JSTaggedValue::Hole());
+  }
 
-    void ClearReceiver(const JSThread *thread)
-    {
-        SetReceiverObject(thread, JSTaggedValue::Hole());
-    }
+  void ClearReceiver(const JSThread *thread) {
+    SetReceiverObject(thread, JSTaggedValue::Hole());
+  }
 
-    void ClearHolder(const JSThread *thread)
-    {
-        SetHolderObject(thread, JSTaggedValue::Hole());
-    }
+  void ClearHolder(const JSThread *thread) {
+    SetHolderObject(thread, JSTaggedValue::Hole());
+  }
 
-    bool operator==(const ExtraProfileTypeInfo& other) const
-    {
-        return GetReceiverObject() == other.GetReceiverObject() && GetHolderObject() == other.GetHolderObject();
-    }
+  bool operator==(const ExtraProfileTypeInfo &other) const {
+    return GetReceiverObject() == other.GetReceiverObject() &&
+           GetHolderObject() == other.GetHolderObject();
+  }
 
-    bool IsValid() const
-    {
-        return !GetReceiverObject().IsHole() && !GetReceiverObject().IsUndefined();
-    }
+  bool IsValid() const {
+    return !GetReceiverObject().IsHole() && !GetReceiverObject().IsUndefined();
+  }
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
 
 } // namespace pgo

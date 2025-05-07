@@ -22,16 +22,14 @@ namespace panda::es2panda::ir {
 
 class Statement : public AstNode {
 public:
-    bool IsStatement() const override
-    {
-        return true;
-    }
+  bool IsStatement() const override { return true; }
 
 protected:
-    explicit Statement(AstNodeType type) : AstNode(type) {}
-    void UpdateForMultipleTransformedStatements(const NodeUpdater &cb, ArenaVector<Statement *> &originStatements);
+  explicit Statement(AstNodeType type) : AstNode(type) {}
+  void UpdateForMultipleTransformedStatements(
+      const NodeUpdater &cb, ArenaVector<Statement *> &originStatements);
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

@@ -19,8 +19,8 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-    const ArkUIGestureModifier* GetGestureModifier();
-    const CJUIGestureModifier* GetCJUIGestureModifier();
-    ArkUIGestureRecognizer* CreateGestureRecognizer(const RefPtr<NG::NGGestureRecognizer>& recognizer);
+const ArkUIGestureModifier* GetGestureModifier();
+const CJUIGestureModifier* GetCJUIGestureModifier();
+ArkUIGestureRecognizer* CreateGestureRecognizer(const RefPtr<NG::NGGestureRecognizer>& recognizer);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif

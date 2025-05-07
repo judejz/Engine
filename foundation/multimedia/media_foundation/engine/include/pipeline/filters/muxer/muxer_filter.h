@@ -26,69 +26,77 @@ namespace Pipeline {
 class DataSpliter;
 class MuxerFilter : public FilterBase {
 public:
-    explicit MuxerFilter(std::string name);
-    ~MuxerFilter() override;
+  explicit MuxerFilter(std::string name);
+  ~MuxerFilter() override;
 
-    void Init(EventReceiver* receiver, FilterCallback* callback) override;
+  void Init(EventReceiver *receiver, FilterCallback *callback) override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+  bool Negotiate(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Capability> &upstreamCap,
+                 Plugin::Capability &negotiatedCap,
+                 const Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+  bool Configure(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Meta> &upstreamMeta,
+                 Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    ErrorCode SetOutputFormat(std::string containerMime);
-    ErrorCode AddTrack(std::shared_ptr<InPort>& trackPort);
-    ErrorCode SetMaxDuration(uint64_t maxDuration);
-    ErrorCode SetMaxSize(uint64_t maxSize);
-    ErrorCode StartNextSegment();
-    ErrorCode SendEos();
-    ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) override;
-    ErrorCode Start() override;
+  ErrorCode SetOutputFormat(std::string containerMime);
+  ErrorCode AddTrack(std::shared_ptr<InPort> &trackPort);
+  ErrorCode SetMaxDuration(uint64_t maxDuration);
+  ErrorCode SetMaxSize(uint64_t maxSize);
+  ErrorCode StartNextSegment();
+  ErrorCode SendEos();
+  ErrorCode PushData(const std::string &inPort, const AVBufferPtr &buffer,
+                     int64_t offset) override;
+  ErrorCode Start() override;
+
 private:
-    class MuxerDataSink : public Plugin::DataSinkHelper {
-    public:
-        Plugin::Status WriteAt(int64_t offset, const std::shared_ptr<Plugin::Buffer>& buffer) override;
-        MuxerFilter* muxerFilter_;
-    };
+  class MuxerDataSink : public Plugin::DataSinkHelper {
+  public:
+    Plugin::Status
+    WriteAt(int64_t offset,
+            const std::shared_ptr<Plugin::Buffer> &buffer) override;
+    MuxerFilter *muxerFilter_;
+  };
 
-    struct TrackInfo {
-        int32_t trackId;
-        std::string inPort;
-        bool eos;
-    };
+  struct TrackInfo {
+    int32_t trackId;
+    std::string inPort;
+    bool eos;
+  };
 
-    int32_t GetTrackIdByInPort(const std::shared_ptr<InPort>& inPort);
-    int32_t UpdateTrackIdOfInPort(const std::shared_ptr<InPort>& inPort, int32_t trackId);
+  int32_t GetTrackIdByInPort(const std::shared_ptr<InPort> &inPort);
+  int32_t UpdateTrackIdOfInPort(const std::shared_ptr<InPort> &inPort,
+                                int32_t trackId);
 
-    bool UpdateAndInitPluginByInfo(const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo);
+  bool UpdateAndInitPluginByInfo(
+      const std::shared_ptr<Plugin::PluginInfo> &selectedPluginInfo);
 
-    ErrorCode ConfigureToStart();
-    ErrorCode AddTrackThenConfigure(const std::pair<std::string, Plugin::Meta>& metaPair);
+  ErrorCode ConfigureToStart();
+  ErrorCode
+  AddTrackThenConfigure(const std::pair<std::string, Plugin::Meta> &metaPair);
 
-    bool AllTracksEos();
-    void UpdateEosState(const std::string& inPort);
+  bool AllTracksEos();
+  void UpdateEosState(const std::string &inPort);
 
-    std::string containerMime_ {};
-    std::vector<TrackInfo> trackInfos_ {};
-    std::shared_ptr<Plugin::Muxer> plugin_ {};
-    std::shared_ptr<Plugin::PluginInfo> targetPluginInfo_ {nullptr};
-    std::shared_ptr<DataSpliter> dataSpliter_{};
-    std::vector<std::pair<std::string, Capability>> capabilityCache_ {};
-    std::vector<std::pair<std::string, Plugin::Meta>> metaCache_ {};
-    bool hasWriteHeader_ {false};
-    std::shared_ptr<MuxerDataSink> muxerDataSink_;
+  std::string containerMime_{};
+  std::vector<TrackInfo> trackInfos_{};
+  std::shared_ptr<Plugin::Muxer> plugin_{};
+  std::shared_ptr<Plugin::PluginInfo> targetPluginInfo_{nullptr};
+  std::shared_ptr<DataSpliter> dataSpliter_{};
+  std::vector<std::pair<std::string, Capability>> capabilityCache_{};
+  std::vector<std::pair<std::string, Plugin::Meta>> metaCache_{};
+  bool hasWriteHeader_{false};
+  std::shared_ptr<MuxerDataSink> muxerDataSink_;
 
-    OSAL::Mutex pushDataMutex_;
-    bool eos_ {false};
-    std::atomic<int> eosTrackCnt {0};
+  OSAL::Mutex pushDataMutex_;
+  bool eos_{false};
+  std::atomic<int> eosTrackCnt{0};
 };
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // HISTREAMER_PIPELINE_MUXER_FILTER_H
-

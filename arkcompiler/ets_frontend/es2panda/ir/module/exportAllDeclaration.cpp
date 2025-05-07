@@ -21,45 +21,45 @@
 
 namespace panda::es2panda::ir {
 
-void ExportAllDeclaration::Iterate(const NodeTraverser &cb) const
-{
-    cb(source_);
+void ExportAllDeclaration::Iterate(const NodeTraverser &cb) const {
+  cb(source_);
 
-    if (exported_) {
-        cb(exported_);
-    }
+  if (exported_) {
+    cb(exported_);
+  }
 
-    if (assertClause_) {
-        cb(assertClause_);
-    }
+  if (assertClause_) {
+    cb(assertClause_);
+  }
 }
 
-void ExportAllDeclaration::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ExportAllDeclaration"},
-                 {"source", source_},
-                 {"exported", AstDumper::Nullable(exported_)},
-                 {"assertClause", AstDumper::Optional(assertClause_)}});
+void ExportAllDeclaration::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ExportAllDeclaration"},
+               {"source", source_},
+               {"exported", AstDumper::Nullable(exported_)},
+               {"assertClause", AstDumper::Optional(assertClause_)}});
 }
 
-void ExportAllDeclaration::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void ExportAllDeclaration::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *ExportAllDeclaration::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+ExportAllDeclaration::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void ExportAllDeclaration::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    source_ = std::get<ir::AstNode *>(cb(source_))->AsStringLiteral();
+void ExportAllDeclaration::UpdateSelf(const NodeUpdater &cb,
+                                      [[maybe_unused]] binder::Binder *binder) {
+  source_ = std::get<ir::AstNode *>(cb(source_))->AsStringLiteral();
 
-    if (exported_) {
-        exported_ = std::get<ir::AstNode *>(cb(exported_))->AsIdentifier();
-    }
+  if (exported_) {
+    exported_ = std::get<ir::AstNode *>(cb(exported_))->AsIdentifier();
+  }
 
-    if (assertClause_) {
-        assertClause_ = std::get<ir::AstNode *>(cb(assertClause_))->AsAssertClause();
-    }
+  if (assertClause_) {
+    assertClause_ =
+        std::get<ir::AstNode *>(cb(assertClause_))->AsAssertClause();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

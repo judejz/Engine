@@ -25,19 +25,19 @@ namespace Media {
  */
 class AVSharedAllocator : public AVAllocator {
 public:
-    friend class AVAllocatorFactory;
-    ~AVSharedAllocator() override = default;
+  friend class AVAllocatorFactory;
+  ~AVSharedAllocator() override = default;
 
-    void *Alloc(int32_t capacity) override;
-    bool Free(void *ptr) override;
-    MemoryType GetMemoryType() override;
+  void *Alloc(int32_t capacity) override;
+  bool Free(void *ptr) override;
+  MemoryType GetMemoryType() override;
 
-    MemoryFlag GetMemFlag();
+  MemoryFlag GetMemFlag();
 
 private:
-    AVSharedAllocator();
+  AVSharedAllocator();
 
-    MemoryFlag memFlag_;
+  MemoryFlag memFlag_;
 };
 } // namespace Media
 } // namespace OHOS

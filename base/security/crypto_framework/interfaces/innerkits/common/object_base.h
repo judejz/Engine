@@ -19,8 +19,8 @@
 typedef struct HcfObjectBase HcfObjectBase;
 
 struct HcfObjectBase {
-    const char *(*getClass)(void);
-    void (*destroy)(HcfObjectBase *self);
+  const char *(*getClass)(void);
+  void (*destroy)(HcfObjectBase *self);
 };
 
 #ifdef __cplusplus

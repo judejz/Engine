@@ -28,7 +28,7 @@ HWTEST(NativeStackTest, ReadAndWriteFileTest, testing::ext::TestSize.Level0)
 {
     remove("./test_native_stack.txt");
 
-    int fd = open("./test_native_stack.txt", O_WRONLY|O_APPEND|O_CREAT, 0777);
+    int fd = open("./test_native_stack.txt", O_WRONLY | O_APPEND | O_CREAT, 0777);
     ASSERT_NE(fd, -1);
 
     char buff[1024] = "abcdefg";

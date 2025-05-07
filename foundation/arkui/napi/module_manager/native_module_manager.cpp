@@ -39,7 +39,7 @@ constexpr static int32_t IS_APP_MODULE_FLAGS = 100;
 thread_local bool g_isLoadingModule = false;
 enum ModuleLoadFailedReason : uint32_t {
     MODULE_LOAD_SUCCESS = 0,
-    MODULE_NOT_EXIST    = 1,
+    MODULE_NOT_EXIST = 1,
 };
 } // namespace
 
@@ -197,7 +197,7 @@ bool NativeModuleManager::RemoveNativeModule(const std::string& moduleKey)
     bool moduleRemoved = RemoveNativeModuleByCache(moduleKey);
 
     HILOG_DEBUG("handleAbcRemoved is %{public}d, handleRemoved is %{public}d, moduleRemoved is %{public}d",
-        handleAbcRemoved, handleRemoved, moduleRemoved);
+                handleAbcRemoved, handleRemoved, moduleRemoved);
     return ((handleRemoved || handleAbcRemoved) && moduleRemoved);
 }
 
@@ -259,14 +259,14 @@ void NativeModuleManager::Register(NativeModule* nativeModule)
 
     HILOG_DEBUG("native module name is '%{public}s'", nativeModule->name);
     std::lock_guard<std::mutex> lock(nativeModuleListMutex_);
-    const char *nativeModuleName = nativeModule->name == nullptr ? "" : nativeModule->name;
+    const char* nativeModuleName = nativeModule->name == nullptr ? "" : nativeModule->name;
     std::string appName = prefix_ + "/" + nativeModuleName;
     std::string tmpName = isAppModule_ ? appName : nativeModuleName;
     if (nativeModule->flags == IS_APP_MODULE_FLAGS) {
         std::string prefix = "default/";
         tmpName = prefix + nativeModuleName;
     }
-    char *moduleName = strdup(tmpName.c_str());
+    char* moduleName = strdup(tmpName.c_str());
     if (moduleName == nullptr) {
         HILOG_ERROR("strdup failed. tmpName is %{public}s", tmpName.c_str());
         return;
@@ -282,7 +282,7 @@ void NativeModuleManager::Register(NativeModule* nativeModule)
         tailNativeModule_->fileName = nativeModule->fileName;
         tailNativeModule_->isAppModule = isAppModule_;
         tailNativeModule_->name = moduleName;
-        tailNativeModule_->moduleName = nullptr;  /* we update moduleName latter */
+        tailNativeModule_->moduleName = nullptr; /* we update moduleName latter */
         tailNativeModule_->refCount = nativeModule->refCount;
         tailNativeModule_->registerCallback = nativeModule->registerCallback;
         tailNativeModule_->getJSCode = nativeModule->getJSCode;
@@ -290,8 +290,8 @@ void NativeModuleManager::Register(NativeModule* nativeModule)
         tailNativeModule_->next = nullptr;
         tailNativeModule_->moduleLoaded = true;
         tailNativeModule_->systemFilePath = "";
-        HILOG_DEBUG("At tail register module name is '%{public}s', isAppModule is %{public}d",
-            tailNativeModule_->name, isAppModule_);
+        HILOG_DEBUG("At tail register module name is '%{public}s', isAppModule is %{public}d", tailNativeModule_->name,
+                    isAppModule_);
     } else {
         if (!CreateHeadNativeModule()) {
             HILOG_ERROR("create head nativeModule failed");
@@ -307,8 +307,8 @@ void NativeModuleManager::Register(NativeModule* nativeModule)
         headNativeModule_->getABCCode = nativeModule->getABCCode;
         headNativeModule_->moduleLoaded = true;
         headNativeModule_->systemFilePath = "";
-        HILOG_DEBUG("At head register module name is '%{public}s', isAppModule is %{public}d",
-            headNativeModule_->name, isAppModule_);
+        HILOG_DEBUG("At head register module name is '%{public}s', isAppModule is %{public}d", headNativeModule_->name,
+                    isAppModule_);
     }
 }
 
@@ -431,7 +431,8 @@ void NativeModuleManager::CreateSharedLibsSonames()
 }
 #endif
 
-void NativeModuleManager::CreateLdNamespace(const std::string moduleName, const char* lib_ld_path,
+void NativeModuleManager::CreateLdNamespace(const std::string moduleName,
+                                            const char* lib_ld_path,
                                             [[maybe_unused]] const bool& isSystemApp)
 {
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(__BIONIC__) && !defined(IOS_PLATFORM) && \
@@ -488,7 +489,8 @@ void NativeModuleManager::CreateLdNamespace(const std::string moduleName, const 
 #endif
 }
 
-void NativeModuleManager::SetAppLibPath(const std::string& moduleName, const std::vector<std::string>& appLibPath,
+void NativeModuleManager::SetAppLibPath(const std::string& moduleName,
+                                        const std::vector<std::string>& appLibPath,
                                         const bool& isSystemApp)
 {
     HILOG_DEBUG("moduleName is %{public}s, isisSystemApp is %{public}d", moduleName.c_str(), isSystemApp);
@@ -505,7 +507,7 @@ void NativeModuleManager::SetAppLibPath(const std::string& moduleName, const std
         tmpPath.pop_back();
     }
 
-    char *tmp = strdup(tmpPath.c_str());
+    char* tmp = strdup(tmpPath.c_str());
     if (tmp == nullptr) {
         HILOG_ERROR("strdup failed. tmpPath is %{public}s", tmpPath.c_str());
         return;
@@ -519,16 +521,20 @@ void NativeModuleManager::SetAppLibPath(const std::string& moduleName, const std
     HILOG_DEBUG("path: %{public}s", appLibPathMap_[moduleName]);
 }
 
-void NativeModuleManager::MoveApiAllowListCheckerPtr(
-    std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker, NativeModule* nativeModule)
+void NativeModuleManager::MoveApiAllowListCheckerPtr(std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker,
+                                                     NativeModule* nativeModule)
 {
     if (apiAllowListChecker != nullptr) {
         nativeModule->apiAllowListChecker.reset(apiAllowListChecker.release());
     }
 }
 
-NativeModule* NativeModuleManager::LoadNativeModule(const char* moduleName, const char* path, bool isAppModule,
-    std::string& errInfo, bool internal, const char* relativePath)
+NativeModule* NativeModuleManager::LoadNativeModule(const char* moduleName,
+                                                    const char* path,
+                                                    bool isAppModule,
+                                                    std::string& errInfo,
+                                                    bool internal,
+                                                    const char* relativePath)
 {
     if (moduleName == nullptr) {
         errInfo = "load native module failed. moduleName is nullptr";
@@ -542,8 +548,8 @@ NativeModule* NativeModuleManager::LoadNativeModule(const char* moduleName, cons
         return nullptr;
     }
 
-    HILOG_DEBUG("moduleName is %{public}s, path is %{public}s, relativePath is %{public}s",
-        moduleName, path, relativePath);
+    HILOG_DEBUG("moduleName is %{public}s, path is %{public}s, relativePath is %{public}s", moduleName, path,
+                relativePath);
 
     std::unique_ptr<ApiAllowListChecker> apiAllowListChecker = nullptr;
     if (moduleLoadChecker_ && !moduleLoadChecker_->DiskCheckOnly() &&
@@ -652,8 +658,8 @@ NativeModule* NativeModuleManager::LoadNativeModule(const char* moduleName, cons
     return nativeModule;
 }
 
-bool NativeModuleManager::CheckNativeListChanged(
-    const NativeModule* cacheHeadNativeModule, const NativeModule* cacheTailNativeModule)
+bool NativeModuleManager::CheckNativeListChanged(const NativeModule* cacheHeadNativeModule,
+                                                 const NativeModule* cacheTailNativeModule)
 {
     std::lock_guard<std::mutex> lock(nativeModuleListMutex_);
     if (!cacheHeadNativeModule || !cacheTailNativeModule || !headNativeModule_ || !tailNativeModule_) {
@@ -666,8 +672,12 @@ bool NativeModuleManager::CheckNativeListChanged(
 
     return false;
 }
-bool NativeModuleManager::GetNativeModulePath(const char* moduleName, const char* path,
-    const char* relativePath, bool isAppModule, char nativeModulePath[][NAPI_PATH_MAX], int32_t pathLength)
+bool NativeModuleManager::GetNativeModulePath(const char* moduleName,
+                                              const char* path,
+                                              const char* relativePath,
+                                              bool isAppModule,
+                                              char nativeModulePath[][NAPI_PATH_MAX],
+                                              int32_t pathLength)
 {
 #ifdef WINDOWS_PLATFORM
     const char* soPostfix = ".dll";
@@ -750,18 +760,18 @@ bool NativeModuleManager::GetNativeModulePath(const char* moduleName, const char
                 return false;
             }
 #else
-            if (sprintf_s(nativeModulePath[0], pathLength, "%s/lib%s%s%s",
-                prefix, dupModuleName, zfix, soPostfix) == -1) {
+            if (sprintf_s(nativeModulePath[0], pathLength, "%s/lib%s%s%s", prefix, dupModuleName, zfix, soPostfix) ==
+                -1) {
                 return false;
             }
 #endif
-            if (sprintf_s(nativeModulePath[1], pathLength, "%s/lib%s_napi%s%s",
-                prefix, dupModuleName, zfix, soPostfix) == -1) {
+            if (sprintf_s(nativeModulePath[1], pathLength, "%s/lib%s_napi%s%s", prefix, dupModuleName, zfix,
+                          soPostfix) == -1) {
                 return false;
             }
 
             if (sprintf_s(nativeModulePath[2], pathLength, "%s/%s%s", // 2 : Element index value
-                sysAbcPrefix.c_str(), dupModuleName, abcfix) == -1) {
+                          sysAbcPrefix.c_str(), dupModuleName, abcfix) == -1) {
                 return false;
             }
         } else {
@@ -777,7 +787,7 @@ bool NativeModuleManager::GetNativeModulePath(const char* moduleName, const char
             std::size_t pos = prefixStr.find(':');
             if (pos != std::string::npos) {
                 sprintfResult = sprintf_s(nativeModulePath[1], pathLength, "%s/lib%s%s",
-                    prefixStr.substr(0, pos).c_str(), dupModuleName, soPostfix);
+                                          prefixStr.substr(0, pos).c_str(), dupModuleName, soPostfix);
                 libPath = prefixStr.substr(pos + 1);
             } else {
                 sprintfResult = sprintf_s(nativeModulePath[1], pathLength, "lib%s%s", dupModuleName, soPostfix);
@@ -792,8 +802,8 @@ bool NativeModuleManager::GetNativeModulePath(const char* moduleName, const char
             }
 #endif
 #ifdef ANDROID_PLATFORM
-            if (sprintf_s(nativeModulePath[0], pathLength, "%s/lib%s%s", libPath.c_str(),
-                dupModuleName, soPostfix) == -1) {
+            if (sprintf_s(nativeModulePath[0], pathLength, "%s/lib%s%s", libPath.c_str(), dupModuleName, soPostfix) ==
+                -1) {
                 return false;
             }
 #endif
@@ -811,16 +821,16 @@ bool NativeModuleManager::GetNativeModulePath(const char* moduleName, const char
             }
         }
         if (!isAppModule || !IsExistedPath(path)) {
-            if (sprintf_s(nativeModulePath[0], pathLength, "%s/%s/lib%s%s%s",
-                prefix, dupModuleName, afterDot, zfix, soPostfix) == -1) {
+            if (sprintf_s(nativeModulePath[0], pathLength, "%s/%s/lib%s%s%s", prefix, dupModuleName, afterDot, zfix,
+                          soPostfix) == -1) {
                 return false;
             }
-            if (sprintf_s(nativeModulePath[1], pathLength, "%s/%s/lib%s_napi%s%s",
-                prefix, dupModuleName, afterDot, zfix, soPostfix) == -1) {
+            if (sprintf_s(nativeModulePath[1], pathLength, "%s/%s/lib%s_napi%s%s", prefix, dupModuleName, afterDot,
+                          zfix, soPostfix) == -1) {
                 return false;
             }
             if (sprintf_s(nativeModulePath[2], pathLength, "%s/%s/%s%s", // 2 : Element index value
-                sysAbcPrefix.c_str(), dupModuleName, afterDot, abcfix) == -1) {
+                          sysAbcPrefix.c_str(), dupModuleName, afterDot, abcfix) == -1) {
                 return false;
             }
         } else {
@@ -830,14 +840,14 @@ bool NativeModuleManager::GetNativeModulePath(const char* moduleName, const char
                 return false;
             }
 #else
-            if (sprintf_s(nativeModulePath[0], pathLength, "%s/%s/lib%s%s",
-                prefix, dupModuleName, afterDot, soPostfix) == -1) {
+            if (sprintf_s(nativeModulePath[0], pathLength, "%s/%s/lib%s%s", prefix, dupModuleName, afterDot,
+                          soPostfix) == -1) {
                 return false;
             }
 #endif
 #ifdef ANDROID_PLATFORM
-            if (sprintf_s(nativeModulePath[1], pathLength, "%s/%s/lib%s%s",
-                prefix, moduleName, afterDot, soPostfix) == -1) {
+            if (sprintf_s(nativeModulePath[1], pathLength, "%s/%s/lib%s%s", prefix, moduleName, afterDot, soPostfix) ==
+                -1) {
                 return false;
             }
 #endif
@@ -846,11 +856,15 @@ bool NativeModuleManager::GetNativeModulePath(const char* moduleName, const char
     return true;
 }
 
-LIBHANDLE NativeModuleManager::LoadModuleLibrary(std::string& moduleKey, const char* path,
-    const char* pathKey, const bool isAppModule, std::string& errInfo, uint32_t& errReason)
+LIBHANDLE NativeModuleManager::LoadModuleLibrary(std::string& moduleKey,
+                                                 const char* path,
+                                                 const char* pathKey,
+                                                 const bool isAppModule,
+                                                 std::string& errInfo,
+                                                 uint32_t& errReason)
 {
     if (strlen(path) == 0) {
-        errInfo += "load module " + moduleKey  + " failed. module path is empty";
+        errInfo += "load module " + moduleKey + " failed. module path is empty";
         HILOG_ERROR("%{public}s", errInfo.c_str());
         return nullptr;
     }
@@ -882,7 +896,7 @@ LIBHANDLE NativeModuleManager::LoadModuleLibrary(std::string& moduleKey, const c
     if (lib == nullptr) {
         char* dlerr = dlerror();
         auto dlerrMsg = dlerr != nullptr ? dlerr : "dlerror msg is empty";
-        errInfo += "load module failed. " +  std::string(dlerrMsg);
+        errInfo += "load module failed. " + std::string(dlerrMsg);
     }
 
 #elif defined(IOS_PLATFORM)
@@ -897,7 +911,7 @@ LIBHANDLE NativeModuleManager::LoadModuleLibrary(std::string& moduleKey, const c
     if (lib == nullptr) {
         char* dlerr = dlerror();
         auto dlerrMsg = dlerr != nullptr ? dlerr : "dlerror msg is empty";
-        errInfo += "load app module failed. " +  std::string(dlerrMsg);
+        errInfo += "load app module failed. " + std::string(dlerrMsg);
     }
 #endif
 #ifdef ENABLE_HITRACE
@@ -909,7 +923,8 @@ LIBHANDLE NativeModuleManager::LoadModuleLibrary(std::string& moduleKey, const c
 }
 
 const uint8_t* NativeModuleManager::GetFileBuffer(const std::string& filePath,
-    const std::string& moduleKey, size_t &len)
+                                                  const std::string& moduleKey,
+                                                  size_t& len)
 {
     const uint8_t* lib = nullptr;
     std::ifstream inFile(filePath, std::ios::ate | std::ios::binary);
@@ -964,9 +979,14 @@ bool NativeModuleManager::CheckModuleExist(const char* modulePath)
     return false;
 }
 
-NativeModule* NativeModuleManager::FindNativeModuleByDisk(const char* moduleName, const char* path,
-    const char* relativePath, bool internal, const bool isAppModule, std::string& errInfo,
-    char nativeModulePath[][NAPI_PATH_MAX], NativeModule* cacheNativeModule)
+NativeModule* NativeModuleManager::FindNativeModuleByDisk(const char* moduleName,
+                                                          const char* path,
+                                                          const char* relativePath,
+                                                          bool internal,
+                                                          const bool isAppModule,
+                                                          std::string& errInfo,
+                                                          char nativeModulePath[][NAPI_PATH_MAX],
+                                                          NativeModule* cacheNativeModule)
 {
     std::unique_ptr<ApiAllowListChecker> apiAllowListChecker = nullptr;
     if (moduleLoadChecker_ && !moduleLoadChecker_->CheckModuleLoadable(moduleName, apiAllowListChecker)) {
@@ -999,7 +1019,7 @@ NativeModule* NativeModuleManager::FindNativeModuleByDisk(const char* moduleName
         }
     }
 
-    //Maintain compatibility
+    // Maintain compatibility
     if (lib == nullptr && cacheNativeModule != nullptr) {
         HILOG_DEBUG("Maintain compatibility.");
         return cacheNativeModule;
@@ -1029,8 +1049,8 @@ NativeModule* NativeModuleManager::FindNativeModuleByDisk(const char* moduleName
         tailNativeModule_->moduleName = moduleName;
         tailNativeModule_->systemFilePath = strdup(loadPath);
         if (strcmp(tailNativeModule_->moduleName, tailNativeModule_->name)) {
-            HILOG_WARN("mismatch: moduleName is %{public}s, name is %{public}s",
-                tailNativeModule_->moduleName, tailNativeModule_->name);
+            HILOG_WARN("mismatch: moduleName is %{public}s, name is %{public}s", tailNativeModule_->moduleName,
+                       tailNativeModule_->name);
             HILOG_WARN("suggestion: keep .nm_modname the same as moduleName imported or required");
         }
     }
@@ -1076,8 +1096,8 @@ NativeModule* NativeModuleManager::FindNativeModuleByDisk(const char* moduleName
     }
     if (tailNativeModule_) {
         tailNativeModule_->moduleLoaded = true;
-        HILOG_DEBUG("last native info: name is %{public}s, moduleName is %{public}s",
-            tailNativeModule_->name, tailNativeModule_->moduleName);
+        HILOG_DEBUG("last native info: name is %{public}s, moduleName is %{public}s", tailNativeModule_->name,
+                    tailNativeModule_->moduleName);
         MoveApiAllowListCheckerPtr(apiAllowListChecker, tailNativeModule_);
     }
     return tailNativeModule_;
@@ -1091,7 +1111,7 @@ void NativeModuleManager::RegisterByBuffer(const std::string& moduleKey, const u
         return;
     }
 
-    char *moduleName = strdup(moduleKey.c_str());
+    char* moduleName = strdup(moduleKey.c_str());
     if (moduleName == nullptr) {
         HILOG_ERROR("strdup failed. tmpName is %{public}s", moduleKey.c_str());
         return;
@@ -1175,11 +1195,10 @@ NativeModule* NativeModuleManager::FindNativeModuleByCache(const char* moduleNam
     std::lock_guard<std::mutex> lock(nativeModuleListMutex_);
     cacheNativeModule = nullptr;
     for (NativeModule* temp = headNativeModule_; temp != nullptr; temp = temp->next) {
-        if ((temp->moduleName && !strcmp(temp->moduleName, moduleName))
-            || !strcasecmp(temp->name, moduleName)) {
+        if ((temp->moduleName && !strcmp(temp->moduleName, moduleName)) || !strcasecmp(temp->name, moduleName)) {
             if (strcmp(temp->name, moduleName)) {
-                HILOG_WARN("moduleName '%{public}s' seems not match plugin's name '%{public}s'",
-                           moduleName, temp->name);
+                HILOG_WARN("moduleName '%{public}s' seems not match plugin's name '%{public}s'", moduleName,
+                           temp->name);
             }
             int label = 0;
 #if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)

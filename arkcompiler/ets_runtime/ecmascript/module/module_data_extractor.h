@@ -17,8 +17,8 @@
 #define ECMASCRIPT_MODULE_MODULE_DATA_EXTRACTOR_H
 
 #include "ecmascript/js_tagged_value-inl.h"
-#include "ecmascript/module/js_module_source_text.h"
 #include "ecmascript/jspandafile/js_pandafile.h"
+#include "ecmascript/module/js_module_source_text.h"
 
 namespace panda::ecmascript {
 using EntityId = panda_file::File::EntityId;
@@ -26,27 +26,37 @@ using EntityId = panda_file::File::EntityId;
 class ModuleDataExtractor {
 private:
 public:
-    ModuleDataExtractor() = default;
-    virtual ~ModuleDataExtractor() = default;
+  ModuleDataExtractor() = default;
+  virtual ~ModuleDataExtractor() = default;
 
-    DEFAULT_NOEXCEPT_MOVE_SEMANTIC(ModuleDataExtractor);
-    DEFAULT_COPY_SEMANTIC(ModuleDataExtractor);
+  DEFAULT_NOEXCEPT_MOVE_SEMANTIC(ModuleDataExtractor);
+  DEFAULT_COPY_SEMANTIC(ModuleDataExtractor);
 
-    static void ExtractModuleDatas(JSThread *thread, const JSPandaFile *jsPandaFile,
-                                   panda_file::File::EntityId moduleId,
-                                   JSHandle<SourceTextModule> &moduleRecord,
-                                   [[maybe_unused]]JSRecordInfo *recordInfo);
-    static JSHandle<JSTaggedValue> ParseModule(JSThread *thread, const JSPandaFile *jsPandaFile,
-                                               const CString &descriptor, const CString &moduleFilename,
-                                               JSRecordInfo *recordInfo);
-    static JSHandle<JSTaggedValue> ParseCjsModule(JSThread *thread, const JSPandaFile *jsPandaFile);
-    static JSHandle<JSTaggedValue> ParseJsonModule(JSThread *thread, const JSPandaFile *jsPandaFile,
-                                                   const CString &moduleFilename, const CString &recordName);
-    static JSHandle<JSTaggedValue> ParseNativeModule(JSThread *thread, const CString &moduleRequestName,
-                                                     const CString &baseFileName, ModuleTypes moduleType);
-    static JSTaggedValue JsonParse(JSThread *thread, const JSPandaFile *jsPandaFile, CString entryPoint);
-    static bool *ModuleLazyImportFlagAccessor(const JSPandaFile *pandaFile,
-        panda_file::File::EntityId module_lazy_import_flag_id);
+  static void ExtractModuleDatas(JSThread *thread,
+                                 const JSPandaFile *jsPandaFile,
+                                 panda_file::File::EntityId moduleId,
+                                 JSHandle<SourceTextModule> &moduleRecord,
+                                 [[maybe_unused]] JSRecordInfo *recordInfo);
+  static JSHandle<JSTaggedValue> ParseModule(JSThread *thread,
+                                             const JSPandaFile *jsPandaFile,
+                                             const CString &descriptor,
+                                             const CString &moduleFilename,
+                                             JSRecordInfo *recordInfo);
+  static JSHandle<JSTaggedValue> ParseCjsModule(JSThread *thread,
+                                                const JSPandaFile *jsPandaFile);
+  static JSHandle<JSTaggedValue> ParseJsonModule(JSThread *thread,
+                                                 const JSPandaFile *jsPandaFile,
+                                                 const CString &moduleFilename,
+                                                 const CString &recordName);
+  static JSHandle<JSTaggedValue>
+  ParseNativeModule(JSThread *thread, const CString &moduleRequestName,
+                    const CString &baseFileName, ModuleTypes moduleType);
+  static JSTaggedValue JsonParse(JSThread *thread,
+                                 const JSPandaFile *jsPandaFile,
+                                 CString entryPoint);
+  static bool *ModuleLazyImportFlagAccessor(
+      const JSPandaFile *pandaFile,
+      panda_file::File::EntityId module_lazy_import_flag_id);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_MODULE_MODULE_DATA_EXTRACTOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_MODULE_MODULE_DATA_EXTRACTOR_H

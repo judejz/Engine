@@ -16,9 +16,9 @@
 #ifndef AUDIO_POLICY_TEST_H
 #define AUDIO_POLICY_TEST_H
 
+#include <audio_policy_log.h>
 #include <audio_system_manager.h>
 #include <gtest/gtest.h>
-#include <audio_policy_log.h>
 
 namespace OHOS {
 namespace AudioStandard {
@@ -27,42 +27,42 @@ using namespace std;
 using namespace testing;
 
 struct PolicyParam {
-    float volume;
-    AudioStreamType streamType;
-    AudioRingerMode ringerMode;
-    ActiveDeviceType actDeviceType;
-    DeviceType deviceType;
-    DeviceFlag deviceFlag;
-    DeviceRole deviceRole;
-    AudioScene audioScene;
-    bool active;
-    bool mute;
-    string key;
-    string value;
+  float volume;
+  AudioStreamType streamType;
+  AudioRingerMode ringerMode;
+  ActiveDeviceType actDeviceType;
+  DeviceType deviceType;
+  DeviceFlag deviceFlag;
+  DeviceRole deviceRole;
+  AudioScene audioScene;
+  bool active;
+  bool mute;
+  string key;
+  string value;
 };
 
 class AudioRingerModeCallbackTest : public AudioRingerModeCallback {
 public:
-    AudioRingerMode ringerMode_;
-    void OnRingerModeUpdated(const AudioRingerMode &ringerMode) override;
+  AudioRingerMode ringerMode_;
+  void OnRingerModeUpdated(const AudioRingerMode &ringerMode) override;
 };
 
 class AudioPolicyTest : public TestWithParam<PolicyParam> {
 public:
-    AudioPolicyTest() {}
+  AudioPolicyTest() {}
 
-    virtual ~AudioPolicyTest() {}
+  virtual ~AudioPolicyTest() {}
 
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void) override;
-    // TearDown: Called after each test cases
-    void TearDown(void) override;
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void) override;
+  // TearDown: Called after each test cases
+  void TearDown(void) override;
 };
 } // namespace V1_0
 } // namespace AudioStandard
 } // namespace OHOS
-#endif  // AUDIO_POLICY_TEST_H
+#endif // AUDIO_POLICY_TEST_H

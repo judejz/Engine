@@ -110,15 +110,13 @@ enum class HandleType { FIRST = 0, SECOND };
 enum class SelectType { SELECT_FORWARD = 0, SELECT_BACKWARD, SELECT_NOTHING };
 enum class CaretAffinityPolicy { DEFAULT = 0, UPSTREAM_FIRST, DOWNSTREAM_FIRST };
 const std::map<std::pair<HandleType, SelectorAdjustPolicy>, MoveDirection> SELECTOR_ADJUST_DIR_MAP = {
-    {{ HandleType::FIRST, SelectorAdjustPolicy::INCLUDE }, MoveDirection::BACKWARD },
-    {{ HandleType::FIRST, SelectorAdjustPolicy::EXCLUDE }, MoveDirection::FORWARD },
-    {{ HandleType::SECOND, SelectorAdjustPolicy::INCLUDE }, MoveDirection::FORWARD },
-    {{ HandleType::SECOND, SelectorAdjustPolicy::EXCLUDE }, MoveDirection::BACKWARD }
+    { { HandleType::FIRST, SelectorAdjustPolicy::INCLUDE }, MoveDirection::BACKWARD },
+    { { HandleType::FIRST, SelectorAdjustPolicy::EXCLUDE }, MoveDirection::FORWARD },
+    { { HandleType::SECOND, SelectorAdjustPolicy::INCLUDE }, MoveDirection::FORWARD },
+    { { HandleType::SECOND, SelectorAdjustPolicy::EXCLUDE }, MoveDirection::BACKWARD }
 };
 
-
-class RichEditorPattern
-    : public TextPattern, public ScrollablePattern, public TextInputClient, public SpanWatcher {
+class RichEditorPattern : public TextPattern, public ScrollablePattern, public TextInputClient, public SpanWatcher {
     DECLARE_ACE_TYPE(RichEditorPattern, TextPattern, ScrollablePattern, TextInputClient, SpanWatcher);
 
 public:
@@ -206,6 +204,7 @@ public:
             CHECK_NULL_VOID(host);
             host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
         }
+
     private:
         WeakPtr<RichEditorPattern> pattern_;
     };
@@ -400,7 +399,7 @@ public:
         CHECK_NULL_VOID(pipelineContext);
         auto windowManager = pipelineContext->GetWindowManager();
         CHECK_NULL_VOID(windowManager);
- 
+
         // lost focus in floating window mode
         if (windowManager->GetWindowMode() == WindowMode::WINDOW_MODE_FLOATING) {
             FocusHub::LostFocusToViewRoot();
@@ -465,8 +464,8 @@ public:
     std::vector<ParagraphInfo> GetParagraphInfo(int32_t start, int32_t end);
     void SetTypingStyle(std::optional<struct UpdateSpanStyle> typingStyle, std::optional<TextStyle> textStyle);
     std::optional<struct UpdateSpanStyle> GetTypingStyle();
-    int32_t AddImageSpan(const ImageSpanOptions& options, bool isPaste = false, int32_t index = -1,
-        bool updateCaret = true);
+    int32_t AddImageSpan(
+        const ImageSpanOptions& options, bool isPaste = false, int32_t index = -1, bool updateCaret = true);
     void DisableDrag(RefPtr<ImageSpanNode> imageNode);
     void SetGestureOptions(UserGestureOptions userGestureOptions, RefPtr<SpanItem> spanItem);
     int32_t AddTextSpan(TextSpanOptions options, bool isPaste = false, int32_t index = -1);
@@ -795,8 +794,8 @@ public:
         return MakeRefPtr<RichEditorAccessibilityProperty>();
     }
 
-    void AdjustSelector(int32_t& index, HandleType handleType,
-        SelectorAdjustPolicy policy = SelectorAdjustPolicy::INCLUDE);
+    void AdjustSelector(
+        int32_t& index, HandleType handleType, SelectorAdjustPolicy policy = SelectorAdjustPolicy::INCLUDE);
     void AdjustSelector(int32_t& start, int32_t& end, SelectorAdjustPolicy policy = SelectorAdjustPolicy::INCLUDE);
     bool AdjustSelectorForSymbol(int32_t& index, HandleType handleType, SelectorAdjustPolicy policy);
     bool AdjustSelectorForEmoji(int32_t& index, HandleType handleType, SelectorAdjustPolicy policy);
@@ -831,7 +830,7 @@ public:
     {
         return presetParagraph_;
     }
-    
+
     bool IsMoveCaretAnywhere() const
     {
         return isMoveCaretAnywhere_;
@@ -1233,7 +1232,7 @@ private:
     bool isOnlyImageDrag_ = false;
     bool isShowPlaceholder_ = false;
     TouchAndMoveCaretState moveCaretState_;
-    SelectionRangeInfo lastSelectionRange_{-1, -1};
+    SelectionRangeInfo lastSelectionRange_ { -1, -1 };
     bool isDragSponsor_ = false;
     std::pair<int32_t, int32_t> dragRange_ { 0, 0 };
     bool isEditing_ = false;

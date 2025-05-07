@@ -32,8 +32,8 @@ UIServiceMgrXCollie::UIServiceMgrXCollie(const std::string& tag, uint32_t timeou
     id_ = -1;
 #endif
     isCanceled_ = false;
-    LOGI("start UIServiceMgrXCollie, tag:%{public}s, timeout: %{public}u, id: %{public}d", tag_.c_str(),
-        timeoutSeconds, id_);
+    LOGI("start UIServiceMgrXCollie, tag:%{public}s, timeout: %{public}u, id: %{public}d", tag_.c_str(), timeoutSeconds,
+        id_);
 }
 
 UIServiceMgrXCollie::~UIServiceMgrXCollie()
@@ -51,4 +51,4 @@ void UIServiceMgrXCollie::CancelUIServiceMgrXCollie()
         LOGI("cancel UIServiceMgrXCollie, tag: %{public}s, id: %{public}d", tag_.c_str(), id_);
     }
 }
-}  // namespace OHOS::Ace
+} // namespace OHOS::Ace

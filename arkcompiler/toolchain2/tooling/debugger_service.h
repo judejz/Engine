@@ -23,7 +23,7 @@
 
 namespace panda::ecmascript {
 class EcmaVM;
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
 namespace panda::ecmascript::tooling {
 #ifdef __cplusplus
@@ -32,24 +32,27 @@ extern "C" {
 #endif
 #endif /* End of #ifdef __cplusplus */
 
-TOOLCHAIN_EXPORT void InitializeDebugger(::panda::ecmascript::EcmaVM *vm,
+TOOLCHAIN_EXPORT void InitializeDebugger(
+    ::panda::ecmascript::EcmaVM *vm,
     const std::function<void(const void *, const std::string &)> &onResponse);
 
 TOOLCHAIN_EXPORT void UninitializeDebugger(::panda::ecmascript::EcmaVM *vm);
 
-TOOLCHAIN_EXPORT void OnMessage(const ::panda::ecmascript::EcmaVM *vm, std::string &&message);
+TOOLCHAIN_EXPORT void OnMessage(const ::panda::ecmascript::EcmaVM *vm,
+                                std::string &&message);
 
 TOOLCHAIN_EXPORT void WaitForDebugger(const ::panda::ecmascript::EcmaVM *vm);
 
 TOOLCHAIN_EXPORT void ProcessMessage(const ::panda::ecmascript::EcmaVM *vm);
 
-TOOLCHAIN_EXPORT int32_t GetDispatchStatus(const ::panda::ecmascript::EcmaVM *vm);
+TOOLCHAIN_EXPORT int32_t
+GetDispatchStatus(const ::panda::ecmascript::EcmaVM *vm);
 
 #ifdef __cplusplus
 #if __cplusplus
 }
 #endif
 #endif /* End of #ifdef __cplusplus */
-}  // panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 
 #endif

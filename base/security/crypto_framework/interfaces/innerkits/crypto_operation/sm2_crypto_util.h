@@ -24,7 +24,8 @@ extern "C" {
 #endif
 
 /**
- * @brief Generate the SM2 ciphertext in ASN.1 format according to the specific data.
+ * @brief Generate the SM2 ciphertext in ASN.1 format according to the specific
+ * data.
  *
  * @param spec - indicates the specific data of SM2 ciphertext.
  * @param mode - indicates the arrangement mode of the SM2 ciphertext.
@@ -33,7 +34,8 @@ extern "C" {
  * @since 12
  * @version 1.0
  */
-HcfResult HcfGenCipherTextBySpec(Sm2CipherTextSpec *spec, const char *mode, HcfBlob *output);
+HcfResult HcfGenCipherTextBySpec(Sm2CipherTextSpec *spec, const char *mode,
+                                 HcfBlob *output);
 /**
  * @brief Get the specific data from the SM2 ciphertext in ASN.1 format.
  *
@@ -44,7 +46,8 @@ HcfResult HcfGenCipherTextBySpec(Sm2CipherTextSpec *spec, const char *mode, HcfB
  * @since 12
  * @version 1.0
  */
-HcfResult HcfGetCipherTextSpec(HcfBlob *input, const char *mode, Sm2CipherTextSpec **returnSpc);
+HcfResult HcfGetCipherTextSpec(HcfBlob *input, const char *mode,
+                               Sm2CipherTextSpec **returnSpc);
 
 #ifdef __cplusplus
 }

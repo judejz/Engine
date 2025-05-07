@@ -16,15 +16,15 @@
 #include <cstdlib>
 #include <cstring>
 #include <memory>
-#include <string.h>
 #include <securec.h>
+#include <string.h>
+
 #include "gtest/gtest.h"
 #include "gtest/hwext/gtest-tag.h"
+#include "message_parcel.h"
 
 #include "modifier/rs_render_modifier.h"
 #include "pipeline/rs_recording_canvas.h"
-
-#include "message_parcel.h"
 #include "property/rs_properties.h"
 
 using namespace testing;
@@ -34,9 +34,12 @@ namespace OHOS::Rosen {
 class RSRenderModifierTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
-        0.0f, 485.44f, 2.0f,
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::min(),
-        };
+        0.0f,
+        485.44f,
+        2.0f,
+        std::numeric_limits<float>::max(),
+        std::numeric_limits<float>::min(),
+    };
     PropertyId id = 100;
     static void SetUpTestCase();
     static void TearDownTestCase();
@@ -111,8 +114,8 @@ HWTEST_F(RSRenderModifierTest, Modifier001, TestSize.Level1)
 
     auto prop2 = std::make_shared<RSRenderProperty<float>>(floatData[2], id);
     modifier->Update(prop2, true);
-    ASSERT_EQ(std::static_pointer_cast<RSRenderProperty<float>>(modifier->GetProperty())->Get(),
-        floatData[1] + floatData[2]);
+    ASSERT_EQ(
+        std::static_pointer_cast<RSRenderProperty<float>>(modifier->GetProperty())->Get(), floatData[1] + floatData[2]);
 }
 
 /**
@@ -141,7 +144,7 @@ HWTEST_F(RSRenderModifierTest, DrawCmdListModifier001, TestSize.Level1)
     ASSERT_TRUE(RSDrawCmdListRenderModifier::Unmarshalling(parcel) != nullptr);
 
     MessageParcel parcel1;
-    char* buffer = static_cast<char *>(malloc(parcel1.GetMaxCapacity()));
+    char* buffer = static_cast<char*>(malloc(parcel1.GetMaxCapacity()));
     memset_s(buffer, parcel1.GetMaxCapacity(), 0, parcel1.GetMaxCapacity());
     ASSERT_TRUE(parcel1.WriteUnpadBuffer(buffer, parcel1.GetMaxCapacity()));
     bool ret = false;
@@ -479,4 +482,4 @@ HWTEST_F(RSRenderModifierTest, CalculateInvertColor, TestSize.Level1)
     bool ret = true;
     ASSERT_TRUE(ret == true);
 }
-}
+} // namespace OHOS::Rosen

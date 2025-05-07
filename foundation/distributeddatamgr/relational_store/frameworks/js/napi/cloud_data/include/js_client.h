@@ -28,4 +28,4 @@ namespace OHOS::CloudData {
 napi_value InitClient(napi_env env, napi_value info);
 }
 
-#endif //CLOUD_DATA_JS_CLIENT_H
+#endif // CLOUD_DATA_JS_CLIENT_H

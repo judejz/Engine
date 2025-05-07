@@ -151,8 +151,8 @@ void SideBarContainerModelNG::SetControlButtonTop(const Dimension& top)
     ACE_UPDATE_LAYOUT_PROPERTY(SideBarContainerLayoutProperty, ControlButtonTop, top);
 }
 
-void SideBarContainerModelNG::SetControlButtonShowIconInfo(const std::string& showIconStr,
-    bool isPixelMap, RefPtr<PixelMap> pixMap)
+void SideBarContainerModelNG::SetControlButtonShowIconInfo(
+    const std::string& showIconStr, bool isPixelMap, RefPtr<PixelMap> pixMap)
 {
     auto controlButtonShowIconInfo = CreateSourceInfo(showIconStr, isPixelMap, pixMap);
     if (controlButtonShowIconInfo.IsValid()) {
@@ -161,8 +161,8 @@ void SideBarContainerModelNG::SetControlButtonShowIconInfo(const std::string& sh
     }
 }
 
-void SideBarContainerModelNG::SetControlButtonHiddenIconInfo(const std::string& hiddenIconStr,
-    bool isPixelMap, RefPtr<PixelMap> pixMap)
+void SideBarContainerModelNG::SetControlButtonHiddenIconInfo(
+    const std::string& hiddenIconStr, bool isPixelMap, RefPtr<PixelMap> pixMap)
 {
     auto controlButtonHiddenIconInfo = CreateSourceInfo(hiddenIconStr, isPixelMap, pixMap);
     if (controlButtonHiddenIconInfo.IsValid()) {
@@ -171,8 +171,8 @@ void SideBarContainerModelNG::SetControlButtonHiddenIconInfo(const std::string& 
     }
 }
 
-void SideBarContainerModelNG::SetControlButtonSwitchingIconInfo(const std::string& switchingIconStr,
-    bool isPixelMap, RefPtr<PixelMap> pixMap)
+void SideBarContainerModelNG::SetControlButtonSwitchingIconInfo(
+    const std::string& switchingIconStr, bool isPixelMap, RefPtr<PixelMap> pixMap)
 {
     auto controlButtonSwitchingIconInfo = CreateSourceInfo(switchingIconStr, isPixelMap, pixMap);
     if (controlButtonSwitchingIconInfo.IsValid()) {
@@ -375,8 +375,8 @@ void SideBarContainerModelNG::SetDividerEndMargin(FrameNode* frameNode, const Di
 
 void SideBarContainerModelNG::ResetControlButtonLeft(FrameNode* frameNode)
 {
-    ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(SideBarContainerLayoutProperty, ControlButtonLeft,
-        PROPERTY_UPDATE_LAYOUT, frameNode);
+    ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(
+        SideBarContainerLayoutProperty, ControlButtonLeft, PROPERTY_UPDATE_LAYOUT, frameNode);
 }
 
 void SideBarContainerModelNG::ResetControlButtonIconInfo(FrameNode* frameNode)

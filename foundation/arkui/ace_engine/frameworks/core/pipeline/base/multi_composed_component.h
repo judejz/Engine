@@ -30,7 +30,8 @@ class ACE_EXPORT MultiComposedComponent : public BaseComposedComponent, public M
 public:
     MultiComposedComponent(const ComposeId& id, const std::string& name) : BaseComposedComponent(id, name) {}
     MultiComposedComponent(const ComposeId& id, const std::string& name, const std::list<RefPtr<Component>>& components)
-        : BaseComposedComponent(id, name), MultiChild(components) {}
+        : BaseComposedComponent(id, name), MultiChild(components)
+    {}
     ~MultiComposedComponent() override = default;
 
     RefPtr<Element> CreateElement() override;

@@ -26,10 +26,10 @@ namespace OHOS {
 namespace NWeb {
 namespace {
 static std::unique_ptr<OHOS::NWeb::WebDownloadDelegate> g_default_delegate;
-static std::unordered_map<int32_t, WebDownloadDelegate *> g_web_download_delegate_map;
-static WebDownloadDelegateCallback *g_download_callback;
+static std::unordered_map<int32_t, WebDownloadDelegate*> g_web_download_delegate_map;
+static WebDownloadDelegateCallback* g_download_callback;
 
-WebDownloadDelegate *GetWebDownloadDelegate(int32_t nwebId)
+WebDownloadDelegate* GetWebDownloadDelegate(int32_t nwebId)
 {
     auto it = g_web_download_delegate_map.find(nwebId);
     if (it != g_web_download_delegate_map.end()) {
@@ -38,7 +38,7 @@ WebDownloadDelegate *GetWebDownloadDelegate(int32_t nwebId)
     return nullptr;
 }
 
-void DownloadBeforeStart(NWebDownloadItem *downloadItem, WebBeforeDownloadCallbackWrapper *wrapper)
+void DownloadBeforeStart(NWebDownloadItem* downloadItem, WebBeforeDownloadCallbackWrapper* wrapper)
 {
     WVLOG_D("[DOWNLOAD] DownloadBeforeStart.");
     if (wrapper == nullptr) {
@@ -46,7 +46,7 @@ void DownloadBeforeStart(NWebDownloadItem *downloadItem, WebBeforeDownloadCallba
         return;
     }
     int32_t nwebId = WebDownloadItem_NWebId(downloadItem);
-    WebDownloadDelegate *webDownloadDelegate = GetWebDownloadDelegate(nwebId);
+    WebDownloadDelegate* webDownloadDelegate = GetWebDownloadDelegate(nwebId);
     if (!webDownloadDelegate) {
         WVLOG_D("[DOWNLOAD] donn't found delegate for nweb.");
         webDownloadDelegate = g_default_delegate.get();
@@ -57,14 +57,14 @@ void DownloadBeforeStart(NWebDownloadItem *downloadItem, WebBeforeDownloadCallba
         return;
     }
 
-    WebDownloadItem *webDownloadItem = new WebDownloadItem(webDownloadDelegate->GetEnv(), downloadItem);
+    WebDownloadItem* webDownloadItem = new WebDownloadItem(webDownloadDelegate->GetEnv(), downloadItem);
     // destroy download_item since copied content from download_item.
     WebDownloadItem_Destroy(downloadItem);
     webDownloadItem->before_download_callback = wrapper;
     webDownloadDelegate->DownloadBeforeStart(webDownloadItem);
 }
 
-void DownloadDidUpdate(NWebDownloadItem *downloadItem, WebDownloadItemCallbackWrapper *wrapper)
+void DownloadDidUpdate(NWebDownloadItem* downloadItem, WebDownloadItemCallbackWrapper* wrapper)
 {
     WVLOG_D("DownloadDidUpdate.");
     if (wrapper == nullptr) {
@@ -74,7 +74,7 @@ void DownloadDidUpdate(NWebDownloadItem *downloadItem, WebDownloadItemCallbackWr
 
     int32_t nwebId = WebDownloadItem_NWebId(downloadItem);
 
-    WebDownloadDelegate *webDownloadDelegate = GetWebDownloadDelegate(nwebId);
+    WebDownloadDelegate* webDownloadDelegate = GetWebDownloadDelegate(nwebId);
     if (!webDownloadDelegate) {
         WVLOG_D("[DOWNLOAD] donn't found delegate for nweb.");
         webDownloadDelegate = g_default_delegate.get();
@@ -84,7 +84,7 @@ void DownloadDidUpdate(NWebDownloadItem *downloadItem, WebDownloadItemCallbackWr
         WVLOG_E("[DOWNLOAD] webDownloadDelegate is null");
         return;
     }
-    WebDownloadItem *webDownloadItem = new WebDownloadItem(webDownloadDelegate->GetEnv(), downloadItem);
+    WebDownloadItem* webDownloadItem = new WebDownloadItem(webDownloadDelegate->GetEnv(), downloadItem);
     // destroy download_item since copied content from download_item.
     WebDownloadItem_Destroy(downloadItem);
     webDownloadItem->download_item_callback = wrapper;
@@ -131,7 +131,7 @@ void WebDownloadManager::RegisterDownloadCallback()
 }
 
 // static
-void WebDownloadManager::RemoveDownloadDelegate(WebDownloadDelegate *delegate)
+void WebDownloadManager::RemoveDownloadDelegate(WebDownloadDelegate* delegate)
 {
     auto iterator = g_web_download_delegate_map.begin();
     while (iterator != g_web_download_delegate_map.end()) {
@@ -144,7 +144,7 @@ void WebDownloadManager::RemoveDownloadDelegate(WebDownloadDelegate *delegate)
 }
 
 // static
-void WebDownloadManager::AddDownloadDelegateForWeb(int32_t nwebId, WebDownloadDelegate *delegate)
+void WebDownloadManager::AddDownloadDelegateForWeb(int32_t nwebId, WebDownloadDelegate* delegate)
 {
     NWebHelper::Instance().LoadNWebSDK();
     g_web_download_delegate_map.insert_or_assign(nwebId, delegate);
@@ -161,7 +161,7 @@ void WebDownloadManager::RemoveDownloadDelegateRef(int32_t nwebId)
 }
 
 // static
-void WebDownloadManager::SetDownloadDelegate(WebDownloadDelegate *delegate)
+void WebDownloadManager::SetDownloadDelegate(WebDownloadDelegate* delegate)
 {
     NWebHelper::Instance().LoadNWebSDK();
     if (!g_default_delegate) {
@@ -181,7 +181,7 @@ bool WebDownloadManager::HasValidDelegate()
 }
 
 // static
-void WebDownloadManager::ResumeDownload(const WebDownloadItem *webDownload)
+void WebDownloadManager::ResumeDownload(const WebDownloadItem* webDownload)
 {
     WVLOG_D("[DOWNLOAD] WebDownloadManager::ResumeDownload");
     if (!webDownload) {
@@ -189,7 +189,7 @@ void WebDownloadManager::ResumeDownload(const WebDownloadItem *webDownload)
         return;
     }
     NWebHelper::Instance().LoadNWebSDK();
-    NWebDownloadItem *downloadItem = nullptr;
+    NWebDownloadItem* downloadItem = nullptr;
     WebDownloadItem_CreateWebDownloadItem(&downloadItem);
     WebDownloadItem_SetGuid(downloadItem, webDownload->guid.c_str());
     WebDownloadItem_SetUrl(downloadItem, webDownload->url.c_str());

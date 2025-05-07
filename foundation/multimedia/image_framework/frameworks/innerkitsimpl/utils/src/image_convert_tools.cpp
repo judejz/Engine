@@ -31,53 +31,50 @@ const std::string YUV_LIB_PATH = "libyuv.z.so";
 const std::string YUV_LIB_PATH = "libyuv.z.so";
 #endif
 const std::string GET_IMAGE_CONVERTER_FUNC = "GetImageYuvConverter";
-}
+} // namespace
 
 #ifdef EXT_PIXEL
 using GetImageConverterFunc = OHOS::OpenSourceLibyuv::ImageYuvConverter (*)();
 #endif
 
 #ifdef EXT_PIXEL
-ConverterHandle& ConverterHandle::GetInstance()
-{
-    static ConverterHandle instance;
-    return instance;
+ConverterHandle &ConverterHandle::GetInstance() {
+  static ConverterHandle instance;
+  return instance;
 }
 
-void ConverterHandle::InitConverter()
-{
-    dlHandler_ = dlopen(YUV_LIB_PATH.c_str(), RTLD_LAZY | RTLD_NODELETE);
-    if (dlHandler_ == nullptr) {
-        IMAGE_LOGD("Dlopen failed.");
-        return;
-    }
-    GetImageConverterFunc getConverter = (GetImageConverterFunc)dlsym(dlHandler_, GET_IMAGE_CONVERTER_FUNC.c_str());
-    if (getConverter == nullptr) {
-        IMAGE_LOGD("Function of converter is null.");
-        dlclose(dlHandler_);
-        dlHandler_ = nullptr;
-        return;
-    }
-    converter_ = getConverter();
-    isInited_.store(true);
-    IMAGE_LOGD("Initialize image converter success.");
+void ConverterHandle::InitConverter() {
+  dlHandler_ = dlopen(YUV_LIB_PATH.c_str(), RTLD_LAZY | RTLD_NODELETE);
+  if (dlHandler_ == nullptr) {
+    IMAGE_LOGD("Dlopen failed.");
+    return;
+  }
+  GetImageConverterFunc getConverter = (GetImageConverterFunc)dlsym(
+      dlHandler_, GET_IMAGE_CONVERTER_FUNC.c_str());
+  if (getConverter == nullptr) {
+    IMAGE_LOGD("Function of converter is null.");
+    dlclose(dlHandler_);
+    dlHandler_ = nullptr;
+    return;
+  }
+  converter_ = getConverter();
+  isInited_.store(true);
+  IMAGE_LOGD("Initialize image converter success.");
 }
 
-void ConverterHandle::DeInitConverter()
-{
-    if (dlHandler_) {
-        dlclose(dlHandler_);
-        dlHandler_ = nullptr;
-    }
-    isInited_.store(false);
+void ConverterHandle::DeInitConverter() {
+  if (dlHandler_) {
+    dlclose(dlHandler_);
+    dlHandler_ = nullptr;
+  }
+  isInited_.store(false);
 }
 
-const OHOS::OpenSourceLibyuv::ImageYuvConverter &ConverterHandle::GetHandle()
-{
-    if (!isInited_.load()) {
-        InitConverter();
-    }
-    return converter_;
+const OHOS::OpenSourceLibyuv::ImageYuvConverter &ConverterHandle::GetHandle() {
+  if (!isInited_.load()) {
+    InitConverter();
+  }
+  return converter_;
 }
 #endif
 } // namespace Media

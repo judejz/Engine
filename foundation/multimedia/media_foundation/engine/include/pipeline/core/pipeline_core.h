@@ -16,65 +16,67 @@
 #ifndef HISTREAMER_PIPELINE_CORE_PIPELINE_CORE_H
 #define HISTREAMER_PIPELINE_CORE_PIPELINE_CORE_H
 
+#include "foundation/osal/thread/mutex.h"
+#include "pipeline/core/error_code.h"
+#include "pipeline/core/pipeline.h"
+#include "plugin/common/plugin_types.h"
 #include <algorithm>
 #include <atomic>
 #include <functional>
 #include <initializer_list>
 #include <memory>
+#include <stack>
 #include <string>
 #include <vector>
-#include <stack>
-#include "foundation/osal/thread/mutex.h"
-#include "pipeline/core/error_code.h"
-#include "pipeline/core/pipeline.h"
-#include "plugin/common/plugin_types.h"
 
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
 class PipelineCore : public Pipeline {
 public:
-    ~PipelineCore() override = default;
+  ~PipelineCore() override = default;
 
-    void Init(EventReceiver* receiver, FilterCallback* callback) override;
+  void Init(EventReceiver *receiver, FilterCallback *callback) override;
 
-    ErrorCode Prepare() override;
+  ErrorCode Prepare() override;
 
-    ErrorCode Start() override;
+  ErrorCode Start() override;
 
-    ErrorCode Pause() override;
+  ErrorCode Pause() override;
 
-    ErrorCode Resume() override;
+  ErrorCode Resume() override;
 
-    ErrorCode Stop() override;
+  ErrorCode Stop() override;
 
-    void FlushStart() override;
+  void FlushStart() override;
 
-    void FlushEnd() override;
+  void FlushEnd() override;
 
-    void OnEvent(const Event& event) override;
+  void OnEvent(const Event &event) override;
 
-    FilterState GetState();
+  FilterState GetState();
 
-    ErrorCode AddFilters(std::initializer_list<Filter*> filtersIn) override;
-    ErrorCode RemoveFilter(Filter* filter) override;
-    ErrorCode RemoveFilterChain(Filter* firstFilter) override;
-    ErrorCode LinkFilters(std::initializer_list<Filter*> filters) override;
-    ErrorCode LinkPorts(std::shared_ptr<OutPort> port1, std::shared_ptr<InPort> port2) override;
+  ErrorCode AddFilters(std::initializer_list<Filter *> filtersIn) override;
+  ErrorCode RemoveFilter(Filter *filter) override;
+  ErrorCode RemoveFilterChain(Filter *firstFilter) override;
+  ErrorCode LinkFilters(std::initializer_list<Filter *> filters) override;
+  ErrorCode LinkPorts(std::shared_ptr<OutPort> port1,
+                      std::shared_ptr<InPort> port2) override;
 
-    void InitFilters(const std::vector<Filter*>& filters);
+  void InitFilters(const std::vector<Filter *> &filters);
+
 private:
-    void ReorderFilters();
+  void ReorderFilters();
 
-    void NotifyEvent(const Event& event);
+  void NotifyEvent(const Event &event);
 
-    size_t readyEventCnt_ {0};
-    FilterState state_ {FilterState::CREATED};
-    OSAL::Mutex mutex_ {};
-    std::vector<Filter*> filters_ {};
-    EventReceiver* eventReceiver_ {nullptr};
-    FilterCallback* filterCallback_ {nullptr};
-    std::vector<Filter*> filtersToRemove_ {};
+  size_t readyEventCnt_{0};
+  FilterState state_{FilterState::CREATED};
+  OSAL::Mutex mutex_{};
+  std::vector<Filter *> filters_{};
+  EventReceiver *eventReceiver_{nullptr};
+  FilterCallback *filterCallback_{nullptr};
+  std::vector<Filter *> filtersToRemove_{};
 };
 } // namespace Pipeline
 } // namespace Media

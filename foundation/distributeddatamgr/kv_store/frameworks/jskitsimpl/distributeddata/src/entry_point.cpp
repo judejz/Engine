@@ -23,37 +23,38 @@
 
 using namespace OHOS::DistributedData;
 
-static napi_value Init(napi_env env, napi_value exports)
-{
-    const napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("createKVManager", JsKVManager::CreateKVManager)
-    };
-    napi_status status = napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
-    ZLOGI("init createKVManager %{public}d", status);
+static napi_value Init(napi_env env, napi_value exports) {
+  const napi_property_descriptor desc[] = {
+      DECLARE_NAPI_FUNCTION("createKVManager", JsKVManager::CreateKVManager)};
+  napi_status status = napi_define_properties(
+      env, exports, sizeof(desc) / sizeof(desc[0]), desc);
+  ZLOGI("init createKVManager %{public}d", status);
 
-    status = napi_set_named_property(env, exports, "FieldNode", JsFieldNode::Constructor(env));
-    ZLOGI("init FieldNode %{public}d", status);
+  status = napi_set_named_property(env, exports, "FieldNode",
+                                   JsFieldNode::Constructor(env));
+  ZLOGI("init FieldNode %{public}d", status);
 
-    status = napi_set_named_property(env, exports, "Schema", JsSchema::Constructor(env));
-    ZLOGI("init Schema %{public}d", status);
+  status = napi_set_named_property(env, exports, "Schema",
+                                   JsSchema::Constructor(env));
+  ZLOGI("init Schema %{public}d", status);
 
-    status = napi_set_named_property(env, exports, "Query", JsQuery::Constructor(env));
-    ZLOGI("init Query %{public}d", status);
+  status =
+      napi_set_named_property(env, exports, "Query", JsQuery::Constructor(env));
+  ZLOGI("init Query %{public}d", status);
 
-    status = InitConstProperties(env, exports);
-    ZLOGI("init Enumerate Constants %{public}d", status);
-    return exports;
+  status = InitConstProperties(env, exports);
+  ZLOGI("init Enumerate Constants %{public}d", status);
+  return exports;
 }
 
-static __attribute__((constructor)) void RegisterModule()
-{
-    static napi_module module = { .nm_version = 1,
-        .nm_flags = 0,
-        .nm_filename = nullptr,
-        .nm_register_func = Init,
-        .nm_modname = "data.distributedData",
-        .nm_priv = ((void*)0),
-        .reserved = { 0 } };
-    napi_module_register(&module);
-    ZLOGI("module register data.distributedData");
+static __attribute__((constructor)) void RegisterModule() {
+  static napi_module module = {.nm_version = 1,
+                               .nm_flags = 0,
+                               .nm_filename = nullptr,
+                               .nm_register_func = Init,
+                               .nm_modname = "data.distributedData",
+                               .nm_priv = ((void *)0),
+                               .reserved = {0}};
+  napi_module_register(&module);
+  ZLOGI("module register data.distributedData");
 }

@@ -15,11 +15,11 @@
 
 #include "net_bundle_impl.h"
 
-#include "iservice_registry.h"
-#include "system_ability_definition.h"
 #include "bundle_mgr_proxy.h"
+#include "iservice_registry.h"
 #include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
+#include "system_ability_definition.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -52,8 +52,8 @@ int32_t NetBundleImpl::GetJsonFromBundle(std::string &jsonProfile)
         NETMGR_LOG_E("GetSelfBundleName: bundleName get fail.");
         return NETMANAGER_ERR_INTERNAL;
     }
-    ret = bundleMgrProxy->GetJsonProfile(AppExecFwk::ProfileType::NETWORK_PROFILE,
-        bundleInfo.name, bundleInfo.entryModuleName, jsonProfile);
+    ret = bundleMgrProxy->GetJsonProfile(AppExecFwk::ProfileType::NETWORK_PROFILE, bundleInfo.name,
+                                         bundleInfo.entryModuleName, jsonProfile);
     if (ret != ERR_OK) {
         NETMGR_LOG_D("No network_config profile configured in bundle manager.[%{public}d]", ret);
         return NETMANAGER_SUCCESS;

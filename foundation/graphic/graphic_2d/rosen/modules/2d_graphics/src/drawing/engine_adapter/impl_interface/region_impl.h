@@ -17,8 +17,9 @@
 #define REGION_IMPL_H
 
 #include "base_impl.h"
-#include "utils/rect.h"
+
 #include "draw/path.h"
+#include "utils/rect.h"
 
 namespace OHOS {
 namespace Rosen {

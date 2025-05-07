@@ -18,9 +18,9 @@
 
 #include "platform_view_interface.h"
 #include "resource/platform_view_delegate.h"
+
 #include "base/memory/referenced.h"
 #include "base/utils/noncopyable.h"
-
 #include "core/components_ng/render/ext_surface_callback_interface.h"
 
 namespace OHOS::Ace::NG {
@@ -28,9 +28,7 @@ class PlatformViewImpl : public PlatformViewInterface, public ExtSurfaceCallback
     DECLARE_ACE_TYPE(PlatformViewImpl, NG::PlatformViewInterface)
 public:
     PlatformViewImpl() = default;
-    explicit PlatformViewImpl(const std::string& id)
-        : id_(id)
-    {}
+    explicit PlatformViewImpl(const std::string& id) : id_(id) {}
     ~PlatformViewImpl() override;
 
     void InitPlatformView() override;

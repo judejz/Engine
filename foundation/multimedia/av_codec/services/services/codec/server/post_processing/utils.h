@@ -16,13 +16,13 @@
 #ifndef POST_PROCESSING_UTILS_H
 #define POST_PROCESSING_UTILS_H
 
-#include <type_traits>
 #include "avcodec_log.h"
+#include <type_traits>
 
-constexpr OHOS::HiviewDFX::HiLogLabel LogLabel(const char* tag = "PostProcessing")
-{
-    auto label = OHOS::HiviewDFX::HiLogLabel{LOG_CORE, LOG_DOMAIN_FRAMEWORK, tag};
-    return label;
+constexpr OHOS::HiviewDFX::HiLogLabel
+LogLabel(const char *tag = "PostProcessing") {
+  auto label = OHOS::HiviewDFX::HiLogLabel{LOG_CORE, LOG_DOMAIN_FRAMEWORK, tag};
+  return label;
 }
 
 namespace OHOS {
@@ -30,25 +30,23 @@ namespace MediaAVCodec {
 namespace PostProcessing {
 
 struct CapabilityInfo {
-    int32_t colorSpaceType;
-    int32_t metadataType;
-    int32_t pixelFormat;
+  int32_t colorSpaceType;
+  int32_t metadataType;
+  int32_t pixelFormat;
 };
 
-template<typename... Types>
-struct TypeArray {
-    using Array = std::tuple<Types...>;
+template <typename... Types> struct TypeArray {
+  using Array = std::tuple<Types...>;
 
-    template<size_t I>
-    using Get = std::tuple_element_t<I, Array>;
+  template <size_t I> using Get = std::tuple_element_t<I, Array>;
 
-    static constexpr size_t size = sizeof...(Types);
+  static constexpr size_t size = sizeof...(Types);
 };
 
-template<typename T, T V, typename = std::enable_if_t<std::is_enum_v<T>>>
+template <typename T, T V, typename = std::enable_if_t<std::is_enum_v<T>>>
 struct EnumerationValue {
-    using UnderlyingType = std::underlying_type_t<T>;
-    static constexpr UnderlyingType value = static_cast<UnderlyingType>(V);
+  using UnderlyingType = std::underlying_type_t<T>;
+  static constexpr UnderlyingType value = static_cast<UnderlyingType>(V);
 };
 
 } // namespace PostProcessing

@@ -37,13 +37,13 @@ public:
 
 private:
     bool IsVersionLessEqual(const std::array<uint8_t, panda_file::File::VERSION_SIZE> &version_1,
-        const std::array<uint8_t, panda_file::File::VERSION_SIZE> &version_2) const;
+                            const std::array<uint8_t, panda_file::File::VERSION_SIZE> &version_2) const;
     std::unique_ptr<const panda_file::File> file_;
     std::unique_ptr<panda_file::DebugInfoExtractor> debug_info_extractor_;
     // the single whole program compiled from the abc file, only used in non-parallel mode
     pandasm::Program *prog_ = nullptr;
-}; // class Abc2ProgramCompiler
+};  // class Abc2ProgramCompiler
 
-} // namespace panda::abc2program
+}  // namespace panda::abc2program
 
-#endif // ABC2PROGRAM_ABC2PROGRAM_COMPILER_H
+#endif  // ABC2PROGRAM_ABC2PROGRAM_COMPILER_H

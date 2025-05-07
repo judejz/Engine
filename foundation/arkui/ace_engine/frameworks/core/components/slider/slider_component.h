@@ -25,10 +25,10 @@
 #include "core/components/slider/block_component.h"
 #include "core/components/slider/slider_theme.h"
 #include "core/components/track/track_component.h"
+#include "core/components_v2/common/common_def.h"
 #include "core/pipeline/base/component_group.h"
 #include "core/pipeline/base/element.h"
 #include "core/pipeline/base/render_component.h"
-#include "core/components_v2/common/common_def.h"
 
 namespace OHOS::Ace {
 

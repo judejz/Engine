@@ -21,28 +21,26 @@
 using namespace panda;
 using namespace panda::ecmascript;
 namespace OHOS {
-void ExceptionAggregateErrorFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm_ = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    char *value = new char[size]();
-    if (memcpy_s(value, size, data, size) != EOK) {
-        LOG_ECMA(ERROR) << "memcpy_s failed!";
-    }
-    Exception::AggregateError(vm_, StringRef::NewFromUtf8(vm_, value, (int)size));
-    JSNApi::DestroyJSVM(vm_);
+void ExceptionAggregateErrorFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm_ = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  char *value = new char[size]();
+  if (memcpy_s(value, size, data, size) != EOK) {
+    LOG_ECMA(ERROR) << "memcpy_s failed!";
+  }
+  Exception::AggregateError(vm_, StringRef::NewFromUtf8(vm_, value, (int)size));
+  JSNApi::DestroyJSVM(vm_);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ExceptionAggregateErrorFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ExceptionAggregateErrorFuzzTest(data, size);
+  return 0;
 }

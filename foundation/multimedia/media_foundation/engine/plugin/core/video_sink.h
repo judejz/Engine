@@ -16,12 +16,12 @@
 #ifndef HISTREAMER_PLUGIN_CORE_VIDEO_SINK_H
 #define HISTREAMER_PLUGIN_CORE_VIDEO_SINK_H
 
-#include <cstddef>
-#include <memory>
 #include "plugin/common/plugin_buffer.h"
 #include "plugin/common/plugin_tags.h"
 #include "plugin/common/plugin_types.h"
 #include "plugin/core/base.h"
+#include <cstddef>
+#include <memory>
 
 namespace OHOS {
 namespace Media {
@@ -30,26 +30,28 @@ struct VideoSinkPlugin;
 
 class VideoSink : public Base {
 public:
-    VideoSink(const VideoSink&) = delete;
-    VideoSink operator=(const VideoSink&) = delete;
-    ~VideoSink() override = default;
+  VideoSink(const VideoSink &) = delete;
+  VideoSink operator=(const VideoSink &) = delete;
+  ~VideoSink() override = default;
 
-    Status Pause();
+  Status Pause();
 
-    Status Resume();
+  Status Resume();
 
-    Status Flush();
+  Status Flush();
 
-    Status Write(const std::shared_ptr<Buffer>& input);
+  Status Write(const std::shared_ptr<Buffer> &input);
 
-    Status GetLatency(uint64_t& hstTime);
-private:
-    friend class PluginManager;
-
-    VideoSink(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<VideoSinkPlugin> plugin);
+  Status GetLatency(uint64_t &hstTime);
 
 private:
-    std::shared_ptr<VideoSinkPlugin> videoSink;
+  friend class PluginManager;
+
+  VideoSink(uint32_t pkgVer, uint32_t apiVer,
+            std::shared_ptr<VideoSinkPlugin> plugin);
+
+private:
+  std::shared_ptr<VideoSinkPlugin> videoSink;
 };
 } // namespace Plugin
 } // namespace Media

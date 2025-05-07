@@ -14,9 +14,10 @@
  */
 
 #include "plugins/i18n/android/java/jni/i18n_plugin_impl.h"
-#include "plugins/i18n/android/java/jni/i18n_plugin_jni.h"
 
 #include <string>
+
+#include "plugins/i18n/android/java/jni/i18n_plugin_jni.h"
 
 namespace OHOS::Plugin {
 std::unique_ptr<I18N> I18N::Create()

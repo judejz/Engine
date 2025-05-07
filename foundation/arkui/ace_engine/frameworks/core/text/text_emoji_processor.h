@@ -51,18 +51,18 @@ public:
     static bool IsTagSpec(uint32_t codePoint);
     static bool IsKeycapBase(uint32_t codePoint);
     static bool IsIndexInEmoji(int32_t index, const std::string& content, int32_t& startIndex, int32_t& endIndex);
-    static EmojiRelation GetIndexRelationToEmoji(int32_t index,
-        const std::string& content, int32_t& startIndex, int32_t& endIndex);
+    static EmojiRelation GetIndexRelationToEmoji(
+        int32_t index, const std::string& content, int32_t& startIndex, int32_t& endIndex);
     static bool IsIndexBeforeOrInEmoji(int32_t index, const std::string& content);
     static bool IsIndexAfterOrInEmoji(int32_t index, const std::string& content);
-    static bool IsIndexBeforeOrInEmoji(int32_t index, const std::string& content,
-        int32_t& startIndex, int32_t& endIndex);
-    static bool IsIndexAfterOrInEmoji(int32_t index, const std::string& content,
-        int32_t& startIndex, int32_t& endIndex);
-    static std::wstring SubWstring(int32_t index, int32_t length,
-        const std::wstring& content, bool includeHalf = false);
-    static TextEmojiSubStringRange CalSubWstringRange(int32_t index, int32_t length,
-        const std::wstring& content, bool includeHalf);
+    static bool IsIndexBeforeOrInEmoji(
+        int32_t index, const std::string& content, int32_t& startIndex, int32_t& endIndex);
+    static bool IsIndexAfterOrInEmoji(
+        int32_t index, const std::string& content, int32_t& startIndex, int32_t& endIndex);
+    static std::wstring SubWstring(
+        int32_t index, int32_t length, const std::wstring& content, bool includeHalf = false);
+    static TextEmojiSubStringRange CalSubWstringRange(
+        int32_t index, int32_t length, const std::wstring& content, bool includeHalf);
     static int32_t GetCharacterNum(const std::string& content);
     static std::string ConvertU8stringUnpairedSurrogates(const std::string& value);
 
@@ -80,12 +80,12 @@ private:
     static bool BackwardDelete(std::u32string& u32Content);
     static bool ForwardDelete(std::u32string& u32Content);
     static bool HandleDeleteAction(std::u32string& u32Content, int32_t deleteCount, bool isBackward);
-    static int32_t GetEmojiLengthBackward(std::u32string& u32Content,
-        int32_t& startIndex, const std::u16string& u16Content);
-    static int32_t GetEmojiLengthForward(std::u32string& u32Content,
-        int32_t& startIndex, const std::u16string& u16Content);
-    static int32_t GetEmojiLengthU16Forward(std::u32string& u32Content,
-        int32_t& startIndex, const std::u16string& u16Content);
+    static int32_t GetEmojiLengthBackward(
+        std::u32string& u32Content, int32_t& startIndex, const std::u16string& u16Content);
+    static int32_t GetEmojiLengthForward(
+        std::u32string& u32Content, int32_t& startIndex, const std::u16string& u16Content);
+    static int32_t GetEmojiLengthU16Forward(
+        std::u32string& u32Content, int32_t& startIndex, const std::u16string& u16Content);
     static int32_t GetEmojiLengthAtEnd(const std::u32string& u32Content, bool isCountNonEmoji);
     static int32_t GetEmojiLengthAtFront(const std::u32string& u32Content, bool isCountNonEmoji);
     static std::u16string U32ToU16string(const std::u32string& u32str);

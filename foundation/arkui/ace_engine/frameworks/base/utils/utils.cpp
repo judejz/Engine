@@ -18,12 +18,12 @@
 #include <shlwapi.h>
 #endif
 namespace OHOS::Ace {
-    bool RealPath(const std::string& fileName, char* realPath)
+bool RealPath(const std::string& fileName, char* realPath)
 {
 #if defined(WINDOWS_PLATFORM)
-        return PathCanonicalize(realPath, fileName.c_str()) != 0;
+    return PathCanonicalize(realPath, fileName.c_str()) != 0;
 #else
-        return realpath(fileName.c_str(), realPath) != nullptr;
+    return realpath(fileName.c_str(), realPath) != nullptr;
 #endif
 }
-}
+} // namespace OHOS::Ace

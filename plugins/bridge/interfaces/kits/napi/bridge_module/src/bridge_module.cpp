@@ -22,6 +22,7 @@
 #include "napi/native_node_api.h"
 #include "napi_async_event.h"
 #include "napi_utils.h"
+
 #include "plugins/interfaces/native/inner_api/plugin_utils_inner.h"
 #include "plugins/interfaces/native/inner_api/plugin_utils_napi.h"
 #include "plugins/interfaces/native/plugin_utils.h"
@@ -47,8 +48,8 @@ napi_value BridgeModule::CreateBridge(napi_env env, napi_callback_info info)
     napi_value argv[PluginUtilsNApi::MAX_ARG_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
 
-    if ((argc != PluginUtilsNApi::ARG_NUM_1 && argc != PluginUtilsNApi::ARG_NUM_2)
-        || PluginUtilsNApi::GetValueType(env, argv[PluginUtilsNApi::ARG_NUM_0]) != napi_string) {
+    if ((argc != PluginUtilsNApi::ARG_NUM_1 && argc != PluginUtilsNApi::ARG_NUM_2) ||
+        PluginUtilsNApi::GetValueType(env, argv[PluginUtilsNApi::ARG_NUM_0]) != napi_string) {
         return PluginUtilsNApi::CreateUndefined(env);
     }
 
@@ -59,9 +60,8 @@ napi_value BridgeModule::CreateBridge(napi_env env, napi_callback_info info)
     napi_ref bridgeNameRef = PluginUtilsNApi::CreateReference(env, argv[PluginUtilsNApi::ARG_NUM_0]);
     napi_value bridgeNameValue = PluginUtilsNApi::GetReference(env, bridgeNameRef);
 
-    napi_value thisVar =
-        PluginUtilsNApi::NewInstance(env, info, INTERFACE_PLUGIN_BRIDGE_OBJECT, 1, &bridgeNameValue);
-        PluginUtilsNApi::DeleteReference(env, bridgeNameRef);
+    napi_value thisVar = PluginUtilsNApi::NewInstance(env, info, INTERFACE_PLUGIN_BRIDGE_OBJECT, 1, &bridgeNameValue);
+    PluginUtilsNApi::DeleteReference(env, bridgeNameRef);
     if (thisVar == nullptr) {
         return PluginUtilsNApi::CreateUndefined(env);
     }
@@ -306,15 +306,13 @@ napi_value BridgeModule::BridgeObject::RegisterMethod(napi_env env, napi_callbac
     }
 
     auto methodData = MethodData::CreateMethodData(env, bridge->GetCodecType());
-    if (argc > PluginUtilsNApi::ARG_NUM_0 &&
-        !methodData->GetJSRegisterMethodObject(argv[PluginUtilsNApi::ARG_NUM_0])) {
+    if (argc > PluginUtilsNApi::ARG_NUM_0 && !methodData->GetJSRegisterMethodObject(argv[PluginUtilsNApi::ARG_NUM_0])) {
         LOGE("BridgeObject::RegisterMethod: Failed to create the callback event.");
         return PluginUtilsNApi::CreateUndefined(env);
     }
 
     auto callback = MethodData::CreateMethodData(env, bridge->GetCodecType());
-    if (argc > PluginUtilsNApi::ARG_NUM_1 &&
-        !callback->GetCallback(argv[PluginUtilsNApi::ARG_NUM_1], false)) {
+    if (argc > PluginUtilsNApi::ARG_NUM_1 && !callback->GetCallback(argv[PluginUtilsNApi::ARG_NUM_1], false)) {
         methodData->ReleaseEvent();
         LOGE("BridgeObject::RegisterMethod: Failed to create the callback event.");
         return PluginUtilsNApi::CreateUndefined(env);
@@ -348,14 +346,12 @@ napi_value BridgeModule::BridgeObject::UnRegisterMethod(napi_env env, napi_callb
     }
 
     auto callback = MethodData::CreateMethodData(env, bridge->GetCodecType());
-    if (argc > PluginUtilsNApi::ARG_NUM_0 &&
-        !callback->GetName(argv[PluginUtilsNApi::ARG_NUM_0])) {
+    if (argc > PluginUtilsNApi::ARG_NUM_0 && !callback->GetName(argv[PluginUtilsNApi::ARG_NUM_0])) {
         LOGE("BridgeObject::UnRegisterMethod: Method name error.");
         return PluginUtilsNApi::CreateUndefined(env);
     }
 
-    if (argc > PluginUtilsNApi::ARG_NUM_1 &&
-        !callback->GetCallback(argv[PluginUtilsNApi::ARG_NUM_1], false)) {
+    if (argc > PluginUtilsNApi::ARG_NUM_1 && !callback->GetCallback(argv[PluginUtilsNApi::ARG_NUM_1], false)) {
         LOGE("BridgeObject::UnRegisterMethod: Failed to create the callback event.");
         return PluginUtilsNApi::CreateUndefined(env);
     }
@@ -388,14 +384,12 @@ napi_value BridgeModule::BridgeObject::SendMessage(napi_env env, napi_callback_i
     }
 
     auto callback = MethodData::CreateMethodData(env, bridge->GetCodecType());
-    if (argc > PluginUtilsNApi::ARG_NUM_0 &&
-        !callback->GetMessageData(argv[PluginUtilsNApi::ARG_NUM_0])) {
+    if (argc > PluginUtilsNApi::ARG_NUM_0 && !callback->GetMessageData(argv[PluginUtilsNApi::ARG_NUM_0])) {
         LOGE("BridgeObject::SendMessage: Failed to create the callback event.");
         return PluginUtilsNApi::CreateUndefined(env);
     }
 
-    if (argc == PluginUtilsNApi::ARG_NUM_2 &&
-        !callback->GetCallback(argv[PluginUtilsNApi::ARG_NUM_1], false)) {
+    if (argc == PluginUtilsNApi::ARG_NUM_2 && !callback->GetCallback(argv[PluginUtilsNApi::ARG_NUM_1], false)) {
         LOGE("BridgeObject::SendMessage: Failed to create the callback event.");
         return PluginUtilsNApi::CreateUndefined(env);
     }

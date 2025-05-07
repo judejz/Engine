@@ -20,11 +20,7 @@
 
 namespace OHOS::Ace {
 
-enum class ColorInterpolationType {
-    LINEAR_RGB,
-    SRGB,
-    AUTO
-};
+enum class ColorInterpolationType { LINEAR_RGB, SRGB, AUTO };
 
 enum class FeInType {
     SOURCE_GRAPHIC,

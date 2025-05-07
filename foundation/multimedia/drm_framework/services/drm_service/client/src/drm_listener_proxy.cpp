@@ -13,18 +13,14 @@
  * limitations under the License.
  */
 
-#include <cinttypes>
-#include "drm_log.h"
 #include "drm_listener_proxy.h"
+#include "drm_log.h"
+#include <cinttypes>
 
 namespace OHOS {
 namespace DrmStandard {
 DrmListenerProxy::DrmListenerProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IDrmListener>(impl)
-{
-}
-DrmListenerProxy::~DrmListenerProxy()
-{
-}
+    : IRemoteProxy<IDrmListener>(impl) {}
+DrmListenerProxy::~DrmListenerProxy() {}
 } // namespace DrmStandard
 } // namespace OHOS

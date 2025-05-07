@@ -15,11 +15,12 @@
 
 #include "animation/rs_animation_trace_utils.h"
 
+#include "rs_trace.h"
+
 #include "common/rs_obj_abs_geometry.h"
 #include "pipeline/rs_render_node.h"
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
-#include "rs_trace.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -58,9 +59,8 @@ std::string RSAnimationTraceUtils::ParseRenderPropertyVauleInner(
             auto property = std::static_pointer_cast<RSRenderAnimatableProperty<Quaternion>>(value);
             if (property) {
                 str = "Quaternion:x:" + std::to_string(property->Get().x_) + "," +
-                      "y:" + std::to_string(property->Get().y_) + "," +
-                      "z:" + std::to_string(property->Get().z_) + "," +
-                      "w:" + std::to_string(property->Get().w_);
+                      "y:" + std::to_string(property->Get().y_) + "," + "z:" + std::to_string(property->Get().z_) +
+                      "," + "w:" + std::to_string(property->Get().w_);
             }
             break;
         }
@@ -85,9 +85,8 @@ std::string RSAnimationTraceUtils::ParseRenderPropertyVauleInner(
             auto property = std::static_pointer_cast<RSRenderAnimatableProperty<Vector4f>>(value);
             if (property) {
                 str = "Vector4f:x:" + std::to_string(property->Get().x_) + "," +
-                      "y:" + std::to_string(property->Get().y_) + "," +
-                      "z:" + std::to_string(property->Get().z_) + "," +
-                      "w:" + std::to_string(property->Get().w_);
+                      "y:" + std::to_string(property->Get().y_) + "," + "z:" + std::to_string(property->Get().z_) +
+                      "," + "w:" + std::to_string(property->Get().w_);
             }
             break;
         }
@@ -132,8 +131,8 @@ void RSAnimationTraceUtils::addAnimationFinishTrace(
     if (isDebugOpen_) {
         RS_TRACE_NAME_FMT("%s node[%llu] animate[%llu]", info.c_str(), nodeId, animationId);
         if (isAddLogInfo) {
-            ROSEN_LOGI("%{public}s node[%{public}" PRIu64 "] animate[%{public}" PRIu64 "]",
-                info.c_str(), nodeId, animationId);
+            ROSEN_LOGI(
+                "%{public}s node[%{public}" PRIu64 "] animate[%{public}" PRIu64 "]", info.c_str(), nodeId, animationId);
         }
     }
 }
@@ -172,8 +171,8 @@ void RSAnimationTraceUtils::addSpringInitialVelocityTrace(const uint64_t propert
 {
     if (isDebugOpen_) {
         auto propertyValue = ParseRenderPropertyVaule(initialVelocity, value->GetPropertyType());
-        RS_TRACE_NAME_FMT("spring pro[%llu] animate[%llu], initialVelocity[%s]",
-            propertyId, animationId, propertyValue.c_str());
+        RS_TRACE_NAME_FMT(
+            "spring pro[%llu] animate[%llu], initialVelocity[%s]", propertyId, animationId, propertyValue.c_str());
     }
 }
 
@@ -188,7 +187,8 @@ void RSAnimationTraceUtils::addRenderNodeTrace(const RSRenderNode& node, const s
     [[maybe_unused]] auto translateX = node.GetRenderProperties().GetTranslateX();
     [[maybe_unused]] auto translateY = node.GetRenderProperties().GetTranslateY();
     [[maybe_unused]] auto absRect =
-        std::static_pointer_cast<RSObjAbsGeometry>(node.GetRenderProperties().GetBoundsGeometry())->GetAbsRect()
+        std::static_pointer_cast<RSObjAbsGeometry>(node.GetRenderProperties().GetBoundsGeometry())
+            ->GetAbsRect()
             .ToString();
     [[maybe_unused]] auto scaleX = node.GetRenderProperties().GetScaleX();
     [[maybe_unused]] auto scaleY = node.GetRenderProperties().GetScaleY();
@@ -199,10 +199,10 @@ void RSAnimationTraceUtils::addRenderNodeTrace(const RSRenderNode& node, const s
     } else {
         nameStr = "ProcessSurfaceRenderNode:name " + name;
     }
-    RS_TRACE_NAME_FMT("%s node[%llu] alpha %f rotation %f bounds %s, translateX %f translateY %f absRect %s, " \
+    RS_TRACE_NAME_FMT("%s node[%llu] alpha %f rotation %f bounds %s, translateX %f translateY %f absRect %s, "
                       "scaleX %f scaleY %f cornerRadius %f",
-        nameStr.c_str(), node.GetId(), alpha, rotation, bounds.c_str(), translateX, translateY, absRect.c_str(),
-        scaleX, scaleY, cornerRadius);
+        nameStr.c_str(), node.GetId(), alpha, rotation, bounds.c_str(), translateX, translateY, absRect.c_str(), scaleX,
+        scaleY, cornerRadius);
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PROGRESS_RENDER_BUBBLE_PROGRESS_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PROGRESS_RENDER_BUBBLE_PROGRESS_H
 
-#include <vector>
-#include <unordered_map>
 #include <array>
+#include <unordered_map>
+#include <vector>
 
 #include "core/animation/animator.h"
 #include "core/animation/flush_event.h"

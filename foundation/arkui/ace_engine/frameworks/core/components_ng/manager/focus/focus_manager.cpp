@@ -168,7 +168,6 @@ void FocusManager::PaintFocusState()
     rootFocusHub->PaintAllFocusState();
 }
 
-
 void FocusManager::DumpFocusManager()
 {
     if (!DumpLog::GetInstance().GetDumpFile()) {
@@ -234,8 +233,8 @@ void FocusManager::RemoveFocusScope(const std::string& focusScopeId)
     }
 }
 
-void FocusManager::AddScopePriorityNode(const std::string& focusScopeId, const RefPtr<FocusHub>& priorFocusHub,
-    bool pushFront)
+void FocusManager::AddScopePriorityNode(
+    const std::string& focusScopeId, const RefPtr<FocusHub>& priorFocusHub, bool pushFront)
 {
     auto iter = focusHubScopeMap_.find(focusScopeId);
     if (iter != focusHubScopeMap_.end()) {
@@ -316,8 +315,7 @@ RefPtr<FocusManager> FocusManager::GetFocusManager(RefPtr<FrameNode>& node)
     return focusManager;
 }
 
-void FocusManager::FocusSwitchingStart(const RefPtr<FocusHub>& focusHub,
-    SwitchingStartReason reason)
+void FocusManager::FocusSwitchingStart(const RefPtr<FocusHub>& focusHub, SwitchingStartReason reason)
 {
     isSwitchingFocus_ = true;
     switchingFocus_ = focusHub;
@@ -332,10 +330,11 @@ void FocusManager::FocusSwitchingEnd(SwitchingEndReason reason)
         return;
     }
     if (!isSwitchingWindow_) {
-        TAG_LOGI(AceLogTag::ACE_FOCUS, "FocusSwitching end, startReason: %{public}d, endReason: %{public}d, "
+        TAG_LOGI(AceLogTag::ACE_FOCUS,
+            "FocusSwitching end, startReason: %{public}d, endReason: %{public}d, "
             "updateReason: %{public}d",
-            startReason.value_or(SwitchingStartReason::DEFAULT),
-            reason, updateReason.value_or(SwitchingUpdateReason::DEFAULT));
+            startReason.value_or(SwitchingStartReason::DEFAULT), reason,
+            updateReason.value_or(SwitchingUpdateReason::DEFAULT));
         for (auto& [_, cb] : listeners_) {
             cb(currentFocus_, switchingFocus_);
         }
@@ -358,10 +357,10 @@ void FocusManager::WindowFocusMoveEnd()
 {
     isSwitchingWindow_ = false;
     if (!isSwitchingFocus_.value_or(true)) {
-        TAG_LOGI(AceLogTag::ACE_FOCUS, "WindowFocusMove end, startReason: %{public}d, endReason: %{public}d, "
+        TAG_LOGI(AceLogTag::ACE_FOCUS,
+            "WindowFocusMove end, startReason: %{public}d, endReason: %{public}d, "
             "updateReason: %{public}d",
-            startReason.value_or(SwitchingStartReason::DEFAULT),
-            endReason.value_or(SwitchingEndReason::DEFAULT),
+            startReason.value_or(SwitchingStartReason::DEFAULT), endReason.value_or(SwitchingEndReason::DEFAULT),
             updateReason.value_or(SwitchingUpdateReason::DEFAULT));
         for (auto& [_, cb] : listeners_) {
             cb(currentFocus_, switchingFocus_);
@@ -374,8 +373,8 @@ void FocusManager::WindowFocusMoveEnd()
     }
 }
 
-void FocusManager::FocusGuard::CreateFocusGuard(const RefPtr<FocusHub>& focusHub,
-    const RefPtr<FocusManager>& focusManager, SwitchingStartReason reason)
+void FocusManager::FocusGuard::CreateFocusGuard(
+    const RefPtr<FocusHub>& focusHub, const RefPtr<FocusManager>& focusManager, SwitchingStartReason reason)
 {
     CHECK_NULL_VOID(focusHub);
     CHECK_NULL_VOID(focusManager);
@@ -386,11 +385,10 @@ void FocusManager::FocusGuard::CreateFocusGuard(const RefPtr<FocusHub>& focusHub
     focusMng_ = focusManager;
 }
 
-FocusManager::FocusGuard::FocusGuard(const RefPtr<FocusHub>& focusHub,
-    SwitchingStartReason reason)
+FocusManager::FocusGuard::FocusGuard(const RefPtr<FocusHub>& focusHub, SwitchingStartReason reason)
 {
     RefPtr<FocusHub> hub = focusHub;
-    if (!focusHub ||!focusHub->GetFocusManager()) {
+    if (!focusHub || !focusHub->GetFocusManager()) {
         auto curFocusView = FocusView::GetCurrentFocusView();
         CHECK_NULL_VOID(curFocusView);
         auto curFocusViewHub = curFocusView->GetFocusHub();

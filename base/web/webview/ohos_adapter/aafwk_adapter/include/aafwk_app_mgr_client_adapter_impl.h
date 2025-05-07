@@ -19,6 +19,7 @@
 #include <memory>
 #include <string>
 #include <sys/types.h>
+
 #include "aafwk_app_mgr_client_adapter.h"
 #include "aafwk_render_scheduler_host_adapter.h"
 #include "app_mgr_client.h"
@@ -35,17 +36,16 @@ public:
 
     void AttachRenderProcess(std::shared_ptr<AafwkRenderSchedulerHostAdapter> adapter) override;
 
-    int GetRenderProcessTerminationStatus(pid_t renderPid, int &status) override;
+    int GetRenderProcessTerminationStatus(pid_t renderPid, int& status) override;
 
-    int StartChildProcess(
-        const std::string& renderParam, int32_t ipcFd, int32_t sharedFd, 
-        int32_t crashFd, pid_t& renderPid, const std::string& processType) override;
+    int StartChildProcess(const std::string& renderParam, int32_t ipcFd, int32_t sharedFd, int32_t crashFd,
+        pid_t& renderPid, const std::string& processType) override;
 
     void SaveBrowserConnect(std::shared_ptr<AafwkBrowserHostAdapter> adapter) override;
 
 private:
     std::unique_ptr<AppExecFwk::AppMgrClient> appMgrClient_;
 };
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // AAFWK_APP_MGR_CLIENT_ADAPTER_IMPL_H
+#endif // AAFWK_APP_MGR_CLIENT_ADAPTER_IMPL_H

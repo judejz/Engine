@@ -28,50 +28,56 @@
 typedef struct HcfX509CrlSpi HcfX509CrlSpi;
 
 struct HcfX509CrlSpi {
-    CfObjectBase base;
+  CfObjectBase base;
 
-    const char *(*engineGetType)(HcfX509CrlSpi *self);
+  const char *(*engineGetType)(HcfX509CrlSpi *self);
 
-    bool (*engineIsRevoked)(HcfX509CrlSpi *self, const HcfCertificate *cert);
+  bool (*engineIsRevoked)(HcfX509CrlSpi *self, const HcfCertificate *cert);
 
-    CfResult (*engineGetEncoded)(HcfX509CrlSpi *self, CfEncodingBlob *encodedByte);
+  CfResult (*engineGetEncoded)(HcfX509CrlSpi *self,
+                               CfEncodingBlob *encodedByte);
 
-    CfResult (*engineVerify)(HcfX509CrlSpi *self, HcfPubKey *key);
+  CfResult (*engineVerify)(HcfX509CrlSpi *self, HcfPubKey *key);
 
-    long (*engineGetVersion)(HcfX509CrlSpi *self);
+  long (*engineGetVersion)(HcfX509CrlSpi *self);
 
-    CfResult (*engineGetIssuerName)(HcfX509CrlSpi *self, CfBlob *out);
+  CfResult (*engineGetIssuerName)(HcfX509CrlSpi *self, CfBlob *out);
 
-    CfResult (*engineGetLastUpdate)(HcfX509CrlSpi *self, CfBlob *out);
+  CfResult (*engineGetLastUpdate)(HcfX509CrlSpi *self, CfBlob *out);
 
-    CfResult (*engineGetNextUpdate)(HcfX509CrlSpi *self, CfBlob *out);
+  CfResult (*engineGetNextUpdate)(HcfX509CrlSpi *self, CfBlob *out);
 
-    CfResult (*engineGetRevokedCert)(HcfX509CrlSpi *self, const CfBlob *serialNumber, HcfX509CrlEntry **entryOut);
+  CfResult (*engineGetRevokedCert)(HcfX509CrlSpi *self,
+                                   const CfBlob *serialNumber,
+                                   HcfX509CrlEntry **entryOut);
 
-    CfResult (*engineGetRevokedCertWithCert)(HcfX509CrlSpi *self, HcfX509Certificate *cert,
-        HcfX509CrlEntry **entryOut);
+  CfResult (*engineGetRevokedCertWithCert)(HcfX509CrlSpi *self,
+                                           HcfX509Certificate *cert,
+                                           HcfX509CrlEntry **entryOut);
 
-    CfResult (*engineGetRevokedCerts)(HcfX509CrlSpi *self, CfArray *entrysOut);
+  CfResult (*engineGetRevokedCerts)(HcfX509CrlSpi *self, CfArray *entrysOut);
 
-    CfResult (*engineGetTbsInfo)(HcfX509CrlSpi *self, CfBlob *tbsCertListOut);
+  CfResult (*engineGetTbsInfo)(HcfX509CrlSpi *self, CfBlob *tbsCertListOut);
 
-    CfResult (*engineGetSignature)(HcfX509CrlSpi *self, CfBlob *signature);
+  CfResult (*engineGetSignature)(HcfX509CrlSpi *self, CfBlob *signature);
 
-    CfResult (*engineGetSignatureAlgName)(HcfX509CrlSpi *self, CfBlob *out);
+  CfResult (*engineGetSignatureAlgName)(HcfX509CrlSpi *self, CfBlob *out);
 
-    CfResult (*engineGetSignatureAlgOid)(HcfX509CrlSpi *self, CfBlob *out);
+  CfResult (*engineGetSignatureAlgOid)(HcfX509CrlSpi *self, CfBlob *out);
 
-    CfResult (*engineGetSignatureAlgParams)(HcfX509CrlSpi *self, CfBlob *sigAlgParamOut);
+  CfResult (*engineGetSignatureAlgParams)(HcfX509CrlSpi *self,
+                                          CfBlob *sigAlgParamOut);
 
-    CfResult (*engineGetExtensions)(HcfX509CrlSpi *self, CfBlob *out);
+  CfResult (*engineGetExtensions)(HcfX509CrlSpi *self, CfBlob *out);
 
-    CfResult (*engineMatch)(HcfX509CrlSpi *self, const HcfX509CrlMatchParams *matchParams, bool *out);
+  CfResult (*engineMatch)(HcfX509CrlSpi *self,
+                          const HcfX509CrlMatchParams *matchParams, bool *out);
 
-    CfResult (*engineToString)(HcfX509CrlSpi *self, CfBlob *out);
+  CfResult (*engineToString)(HcfX509CrlSpi *self, CfBlob *out);
 
-    CfResult (*engineHashCode)(HcfX509CrlSpi *self, CfBlob *out);
+  CfResult (*engineHashCode)(HcfX509CrlSpi *self, CfBlob *out);
 
-    CfResult (*engineGetExtensionsObject)(HcfX509CrlSpi *self, CfBlob *out);
+  CfResult (*engineGetExtensionsObject)(HcfX509CrlSpi *self, CfBlob *out);
 };
 
 #endif // CF_X509_CRL_SPI_H

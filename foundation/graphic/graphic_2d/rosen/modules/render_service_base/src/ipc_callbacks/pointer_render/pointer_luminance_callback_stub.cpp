@@ -12,9 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "pointer_luminance_callback_stub.h"
- 
+
 namespace OHOS {
 namespace Rosen {
 int RSPointerLuminanceChangeCallbackStub::OnRemoteRequest(
@@ -23,16 +23,16 @@ int RSPointerLuminanceChangeCallbackStub::OnRemoteRequest(
     RSInterfaceCodeSecurityManager securityManager =
         RSInterfaceCodeSecurityManager::CreateInstance<RSIPointerLuminanceChangeCallbackInterfaceCodeAccessVerifier>();
     if (!securityManager.IsInterfaceCodeAccessible(code)) {
-        RS_LOGE("RSPointerLuminanceChangeCallbackStub::OnRemoteRequest no permission to access codeID=%{public}u",
-            code);
+        RS_LOGE(
+            "RSPointerLuminanceChangeCallbackStub::OnRemoteRequest no permission to access codeID=%{public}u", code);
         return ERR_INVALID_STATE;
     }
- 
+
     auto token = data.ReadInterfaceToken();
     if (token != RSIPointerLuminanceChangeCallback::GetDescriptor()) {
         return ERR_INVALID_STATE;
     }
- 
+
     int ret = ERR_NONE;
     switch (code) {
         case static_cast<uint32_t>(RSIPointerLuminanceChangeCallbackInterfaceCode::ON_POINTER_LUMINANCE_CHANGED): {
@@ -45,7 +45,7 @@ int RSPointerLuminanceChangeCallbackStub::OnRemoteRequest(
             break;
         }
     }
- 
+
     return ret;
 }
 } // namespace Rosen

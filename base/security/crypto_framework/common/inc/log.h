@@ -22,17 +22,18 @@
 #ifdef HILOG_ENABLE
 
 enum HcfLogLevel {
-    HCF_LOG_LEVEL_I,
-    HCF_LOG_LEVEL_E,
-    HCF_LOG_LEVEL_W,
-    HCF_LOG_LEVEL_D,
+  HCF_LOG_LEVEL_I,
+  HCF_LOG_LEVEL_E,
+  HCF_LOG_LEVEL_W,
+  HCF_LOG_LEVEL_D,
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void HcfLogPrint(uint32_t hcfLogLevel, const char *funcName, uint32_t lineNo, const char *format, ...);
+void HcfLogPrint(uint32_t hcfLogLevel, const char *funcName, uint32_t lineNo,
+                 const char *format, ...);
 
 #ifdef __cplusplus
 }
@@ -52,10 +53,14 @@ void HcfLogPrint(uint32_t hcfLogLevel, const char *funcName, uint32_t lineNo, co
 
 #include <stdio.h>
 
-#define LOGD(fmt, ...) printf("[HCF][D][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
-#define LOGI(fmt, ...) printf("[HCF][I][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
-#define LOGW(fmt, ...) printf("[HCF][W][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
-#define LOGE(fmt, ...) printf("[HCF][E][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
+#define LOGD(fmt, ...)                                                         \
+  printf("[HCF][D][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
+#define LOGI(fmt, ...)                                                         \
+  printf("[HCF][I][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
+#define LOGW(fmt, ...)                                                         \
+  printf("[HCF][W][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
+#define LOGE(fmt, ...)                                                         \
+  printf("[HCF][E][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
 
 #endif
 #endif

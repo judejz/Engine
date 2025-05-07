@@ -15,11 +15,10 @@
 
 #include "net_handle.h"
 
+#include "connection/net_conn_client.h"
 #include "net_conn_constants.h"
 #include "net_manager_constants.h"
-
 #include "net_mgr_log_wrapper.h"
-#include "connection/net_conn_client.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -32,7 +31,7 @@ int32_t NetHandle::GetAddressesByName(const std::string& host, std::vector<INetA
     return DelayedSingleton<NetConnClient>::GetInstance()->GetAddressesByName(host, netId_, addrList);
 }
 
-int32_t NetHandle::GetAddressByName(const std::string &host, INetAddr &addr)
+int32_t NetHandle::GetAddressByName(const std::string& host, INetAddr& addr)
 {
     if (host.empty()) {
         NETMGR_LOG_E("host is empty");
@@ -49,5 +48,5 @@ int32_t NetHandle::BindSocket(int32_t socket_fd)
     }
     return DelayedSingleton<NetConnClient>::GetInstance()->BindSocket(socket_fd, netId_);
 }
-} // namespace OHOS
 } // namespace NetManagerStandard
+} // namespace OHOS

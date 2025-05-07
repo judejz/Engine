@@ -18,8 +18,7 @@
 
 namespace panda::compiler {
 
-class MoveConstantsTest : public GraphTest {
-};
+class MoveConstantsTest : public GraphTest {};
 
 TEST_F(MoveConstantsTest, MoveNullPtrToCommonImmediateDominator)
 {

@@ -12,9 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "core/components_ng/manager/shared_overlay/shared_overlay_manager.h"
-
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/manager/shared_overlay/shared_overlay_manager.h"
 
 namespace OHOS::Ace::NG {
 bool SharedOverlayManager::OnBackPressed()

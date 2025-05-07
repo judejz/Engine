@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_DOWNLOAD_BRIDGE_H
 #define FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_DOWNLOAD_BRIDGE_H
 
-#include <memory>
 #include <map>
+#include <memory>
 
 namespace OHOS::Ace::Platform {
 class AceDownloadBridge {

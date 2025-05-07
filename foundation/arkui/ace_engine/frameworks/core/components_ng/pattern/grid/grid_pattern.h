@@ -185,8 +185,7 @@ public:
 
     void OnAnimateStop() override;
 
-    void AnimateTo(
-        float position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll = false,
+    void AnimateTo(float position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll = false,
         bool useTotalOffset = true) override;
     void ScrollTo(float position) override;
 

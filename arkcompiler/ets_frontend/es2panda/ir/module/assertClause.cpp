@@ -19,31 +19,28 @@
 
 namespace panda::es2panda::ir {
 
-void AssertClause::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : elements_) {
-        cb(it);
-    }
+void AssertClause::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : elements_) {
+    cb(it);
+  }
 }
 
-void AssertClause::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "AssertClause"},
-                 {"elements", elements_}});
+void AssertClause::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "AssertClause"}, {"elements", elements_}});
 }
 
 void AssertClause::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *AssertClause::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+AssertClause::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void AssertClause::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    for (auto iter = elements_.begin(); iter != elements_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsAssertEntry();
-    }
+void AssertClause::UpdateSelf(const NodeUpdater &cb,
+                              [[maybe_unused]] binder::Binder *binder) {
+  for (auto iter = elements_.begin(); iter != elements_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsAssertEntry();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

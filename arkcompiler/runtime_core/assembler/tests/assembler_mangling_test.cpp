@@ -23,8 +23,7 @@ using namespace panda::pandasm;
 using namespace testing::ext;
 
 namespace panda::pandasm {
-class ManglingTest : public testing::Test {
-};
+class ManglingTest : public testing::Test {};
 
 /**
  * @tc.name: mangling_test_001
@@ -92,4 +91,4 @@ HWTEST_F(ManglingTest, mangling_test_004, TestSize.Level1)
     IsSignatureOrMangled(ret);
     EXPECT_EQ(ret, "Asm.main");
 }
-}
+}  // namespace panda::pandasm

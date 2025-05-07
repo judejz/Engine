@@ -19,28 +19,28 @@
 namespace OHOS::NetStack::Socket {
 class SocketStateBase final {
 public:
-    SocketStateBase();
+  SocketStateBase();
 
-    ~SocketStateBase() = default;
+  ~SocketStateBase() = default;
 
-    void SetIsBound(bool isBound);
+  void SetIsBound(bool isBound);
 
-    void SetIsClose(bool isClose);
+  void SetIsClose(bool isClose);
 
-    void SetIsConnected(bool isConnected);
+  void SetIsConnected(bool isConnected);
 
-    [[nodiscard]] bool IsBound() const;
+  [[nodiscard]] bool IsBound() const;
 
-    [[nodiscard]] bool IsClose() const;
+  [[nodiscard]] bool IsClose() const;
 
-    [[nodiscard]] bool IsConnected() const;
+  [[nodiscard]] bool IsConnected() const;
 
 private:
-    bool isBound_;
+  bool isBound_;
 
-    bool isClose_;
+  bool isClose_;
 
-    bool isConnected_;
+  bool isConnected_;
 };
 } // namespace OHOS::NetStack::Socket
 

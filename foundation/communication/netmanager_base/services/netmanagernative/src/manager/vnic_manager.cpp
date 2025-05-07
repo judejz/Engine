@@ -47,8 +47,7 @@ constexpr int32_t NET_MASK_MAX_LENGTH = 32;
 constexpr uint32_t MAX_VNIC_UID_ARRAY_SIZE = 20;
 } // namespace
 
-
-std::atomic_int& VnicManager::GetNetSock(bool ipv4)
+std::atomic_int &VnicManager::GetNetSock(bool ipv4)
 {
     if (ipv4) {
         if (net4Sock_ < 0) {
@@ -169,7 +168,7 @@ int32_t VnicManager::SetVnicAddress(const std::string &ifName, const std::string
     bool isIpv6 = CommonUtils::IsValidIPV6(tunAddr);
     if (isIpv6) {
         struct in6_ifreq ifr6 = {};
-        if (ioctl(GetNetSock(false), SIOCGIFINDEX, &ifr) <0) {
+        if (ioctl(GetNetSock(false), SIOCGIFINDEX, &ifr) < 0) {
             NETNATIVE_LOGE(" get network interface ipv6 failed: %{public}d", errno);
             return NETMANAGER_ERROR;
         }
@@ -282,11 +281,10 @@ int32_t VnicManager::InitIfreq(ifreq &ifr, const std::string &cardName)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t VnicManager::CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_t prefix,
-                                const std::set<int32_t> &uids)
+int32_t VnicManager::CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_t prefix, const std::set<int32_t> &uids)
 {
     uidRanges.clear();
-    for (const auto &uid: uids) {
+    for (const auto &uid : uids) {
         uidRanges.push_back({uid, uid});
     }
 
@@ -306,8 +304,7 @@ int32_t VnicManager::CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_
         return NETMANAGER_ERROR;
     }
 
-    if (!uidRanges.empty() &&
-        nmd::RouteManager::UpdateVnicUidRangesRule(uidRanges, true) != NETMANAGER_SUCCESS) {
+    if (!uidRanges.empty() && nmd::RouteManager::UpdateVnicUidRangesRule(uidRanges, true) != NETMANAGER_SUCCESS) {
         uidRanges.clear();
         DelDefaultRoute();
         DestroyVnicInterface();

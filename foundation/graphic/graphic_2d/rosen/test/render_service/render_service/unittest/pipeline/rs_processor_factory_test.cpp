@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "pipeline/rs_processor_factory.h"
 #include "screen_manager/rs_screen_manager.h"
 

@@ -16,8 +16,8 @@
 #ifndef AVCODEC_TRACE_H
 #define AVCODEC_TRACE_H
 
-#include <string>
 #include "nocopyable.h"
+#include <string>
 
 namespace OHOS {
 namespace MediaAVCodec {
@@ -25,11 +25,11 @@ namespace MediaAVCodec {
 
 class __attribute__((visibility("default"))) AVCodecTrace : public NoCopyable {
 public:
-    explicit AVCodecTrace(const std::string& funcName);
-    static void TraceBegin(const std::string& funcName, int32_t taskId);
-    static void TraceEnd(const std::string& funcName, int32_t taskId);
-    static void CounterTrace(const std::string& varName, int32_t val);
-    ~AVCodecTrace();
+  explicit AVCodecTrace(const std::string &funcName);
+  static void TraceBegin(const std::string &funcName, int32_t taskId);
+  static void TraceEnd(const std::string &funcName, int32_t taskId);
+  static void CounterTrace(const std::string &varName, int32_t val);
+  ~AVCodecTrace();
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

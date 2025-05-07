@@ -18,13 +18,12 @@
 #include "base/bridge/ark_web_bridge_macros.h"
 
 namespace OHOS::ArkWeb {
-ArkSensorCallbackAdapterWrapper::ArkSensorCallbackAdapterWrapper(
-    ArkWebRefPtr<ArkSensorCallbackAdapter> ref)
+ArkSensorCallbackAdapterWrapper::ArkSensorCallbackAdapterWrapper(ArkWebRefPtr<ArkSensorCallbackAdapter> ref)
     : ctocpp_(ref)
 {}
 
-void ArkSensorCallbackAdapterWrapper::UpdateOhosSensorData(double timestamp,
-    double value1, double value2, double value3, double value4)
+void ArkSensorCallbackAdapterWrapper::UpdateOhosSensorData(
+    double timestamp, double value1, double value2, double value3, double value4)
 {
     ctocpp_->UpdateOhosSensorData(timestamp, value1, value2, value3, value4);
 }

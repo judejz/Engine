@@ -32,11 +32,11 @@ public:
     {
         return e_;
     }
-    E &Value() & noexcept
+    E &Value() &noexcept
     {
         return e_;
     }
-    E &&Value() && noexcept
+    E &&Value() &&noexcept
     {
         return std::move(e_);
     }
@@ -89,12 +89,12 @@ public:
         ASSERT(!HasValue());
         return std::get<E>(v_);
     }
-    E &Error() & noexcept(ExpectedConfig::RELEASE)
+    E &Error() &noexcept(ExpectedConfig::RELEASE)
     {
         ASSERT(!HasValue());
         return std::get<E>(v_);
     }
-    E &&Error() && noexcept(ExpectedConfig::RELEASE)
+    E &&Error() &&noexcept(ExpectedConfig::RELEASE)
     {
         ASSERT(!HasValue());
         return std::move(std::get<E>(v_));
@@ -107,12 +107,12 @@ public:
     }
     // TODO(aemelenko): Delete next line when the issue 388 is resolved
     // NOLINTNEXTLINE(bugprone-exception-escape)
-    T &Value() & noexcept(ExpectedConfig::RELEASE)
+    T &Value() &noexcept(ExpectedConfig::RELEASE)
     {
         ASSERT(HasValue());
         return std::get<T>(v_);
     }
-    T &&Value() && noexcept(ExpectedConfig::RELEASE)
+    T &&Value() &&noexcept(ExpectedConfig::RELEASE)
     {
         ASSERT(HasValue());
         return std::move(std::get<T>(v_));
@@ -121,11 +121,11 @@ public:
     {
         return Value();
     }
-    T &operator*() & noexcept(ExpectedConfig::RELEASE)
+    T &operator*() &noexcept(ExpectedConfig::RELEASE)
     {
         return Value();
     }
-    T &&operator*() && noexcept(ExpectedConfig::RELEASE)
+    T &&operator*() &&noexcept(ExpectedConfig::RELEASE)
     {
         return std::move(*this).Value();
     }

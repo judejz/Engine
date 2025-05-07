@@ -16,27 +16,25 @@
 #ifndef MAPLEBE_INCLUDE_CG_YIELDPOINT_H
 #define MAPLEBE_INCLUDE_CG_YIELDPOINT_H
 
-#include "cgfunc.h"
 #include "cg_phase.h"
+#include "cgfunc.h"
 #include "loop.h"
 
 namespace maplebe {
 class YieldPointInsertion {
 public:
-    explicit YieldPointInsertion(CGFunc &func, LoopAnalysis &loop) : cgFunc(&func), loopInfo(loop) {}
+  explicit YieldPointInsertion(CGFunc &func, LoopAnalysis &loop)
+      : cgFunc(&func), loopInfo(loop) {}
 
-    virtual ~YieldPointInsertion() = default;
+  virtual ~YieldPointInsertion() = default;
 
-    virtual void Run() {}
+  virtual void Run() {}
 
-    std::string PhaseName() const
-    {
-        return "yieldpoint";
-    }
+  std::string PhaseName() const { return "yieldpoint"; }
 
 protected:
-    CGFunc *cgFunc;
-    LoopAnalysis &loopInfo;
+  CGFunc *cgFunc;
+  LoopAnalysis &loopInfo;
 };
 
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(CgYieldPointInsertion, maplebe::CGFunc)

@@ -1265,7 +1265,6 @@ ACE_EXPORT extern const char DOM_SVG_FE_K3[];
 ACE_EXPORT extern const char DOM_SVG_FE_K4[];
 ACE_EXPORT extern const char DOM_SVG_FE_OPERATOR_TYPE[];
 
-
 // web
 ACE_EXPORT extern const char DOM_PAGESTART[];
 ACE_EXPORT extern const char DOM_PAGEFINISH[];

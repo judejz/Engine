@@ -24,10 +24,10 @@
 typedef struct HcfKeyAgreementSpi HcfKeyAgreementSpi;
 
 struct HcfKeyAgreementSpi {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*engineGenerateSecret)(HcfKeyAgreementSpi *self, HcfPriKey *priKey,
-        HcfPubKey *pubKey, HcfBlob *returnSecret);
+  HcfResult (*engineGenerateSecret)(HcfKeyAgreementSpi *self, HcfPriKey *priKey,
+                                    HcfPubKey *pubKey, HcfBlob *returnSecret);
 };
 
 #endif

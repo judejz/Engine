@@ -15,20 +15,20 @@
 
 #include "mock_netsys_native_client.h"
 
+#include <arpa/inet.h>
+#include <cstring>
 #include <ctime>
 #include <dirent.h>
-#include <sys/ioctl.h>
-#include <sys/types.h>
-#include <sys/stat.h>
 #include <fcntl.h>
-#include <unistd.h>
-#include <cstring>
-#include <sys/socket.h>
-#include <sys/un.h>
-#include <netinet/in.h>
-#include <arpa/inet.h>
 #include <net/route.h>
 #include <netdb.h>
+#include <netinet/in.h>
+#include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <sys/un.h>
+#include <unistd.h>
 
 #include "securec.h"
 
@@ -137,19 +137,19 @@ int32_t MockNetsysNativeClient::NetworkRemoveInterface(int32_t netId, const std:
 }
 
 int32_t MockNetsysNativeClient::NetworkAddRoute(int32_t netId, const std::string &ifName,
-    const std::string &destination, const std::string &nextHop)
+                                                const std::string &destination, const std::string &nextHop)
 {
     NETMGR_LOG_I("Add Route: netId[%{public}d], ifName[%{public}s], destination[%{public}s], nextHop[%{public}s]",
-        netId, ifName.c_str(), ToAnonymousIp(destination).c_str(), ToAnonymousIp(nextHop).c_str());
+                 netId, ifName.c_str(), ToAnonymousIp(destination).c_str(), ToAnonymousIp(nextHop).c_str());
     std::string mask = "0.0.0.0";
     return AddRoute(destination, mask, nextHop, ifName);
 }
 
 int32_t MockNetsysNativeClient::NetworkRemoveRoute(int32_t netId, const std::string &ifName,
-    const std::string &destination, const std::string &nextHop)
+                                                   const std::string &destination, const std::string &nextHop)
 {
     NETMGR_LOG_I("Remove Route: netId[%{public}d], ifName[%{public}s], destination[%{public}s], nextHop[%{public}s]",
-        netId, ifName.c_str(), ToAnonymousIp(destination).c_str(), ToAnonymousIp(nextHop).c_str());
+                 netId, ifName.c_str(), ToAnonymousIp(destination).c_str(), ToAnonymousIp(nextHop).c_str());
     return 0;
 }
 
@@ -184,30 +184,32 @@ int32_t MockNetsysNativeClient::SetInterfaceMtu(const std::string &ifName, int32
 }
 
 int32_t MockNetsysNativeClient::AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-    int32_t prefixLength)
+                                                    int32_t prefixLength)
 {
-    NETMGR_LOG_I("Add address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]",
-        ifName.c_str(), ToAnonymousIp(ipAddr).c_str(), prefixLength);
+    NETMGR_LOG_I("Add address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]", ifName.c_str(),
+                 ToAnonymousIp(ipAddr).c_str(), prefixLength);
     return 0;
 }
 
 int32_t MockNetsysNativeClient::DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-    int32_t prefixLength)
+                                                    int32_t prefixLength)
 {
-    NETMGR_LOG_I("Delete address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]",
-        ifName.c_str(), ToAnonymousIp(ipAddr).c_str(), prefixLength);
+    NETMGR_LOG_I("Delete address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]", ifName.c_str(),
+                 ToAnonymousIp(ipAddr).c_str(), prefixLength);
     return 0;
 }
 
 int32_t MockNetsysNativeClient::SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMsec, uint8_t retryCount,
-    const std::vector<std::string> &servers, const std::vector<std::string> &domains)
+                                                  const std::vector<std::string> &servers,
+                                                  const std::vector<std::string> &domains)
 {
     NETMGR_LOG_I("Set resolver config: netId[%{public}d]", netId);
     return 0;
 }
 
 int32_t MockNetsysNativeClient::GetResolverConfig(uint16_t netId, std::vector<std::string> &servers,
-    std::vector<std::string> &domains, uint16_t &baseTimeoutMsec, uint8_t &retryCount)
+                                                  std::vector<std::string> &domains, uint16_t &baseTimeoutMsec,
+                                                  uint8_t &retryCount)
 {
     NETMGR_LOG_I("Get resolver config: netId[%{public}d]", netId);
     return 0;
@@ -366,15 +368,19 @@ static int64_t GetUidOnIfaceBytes(uint32_t uid, const std::string &interfaceName
 
 int64_t MockNetsysNativeClient::GetUidOnIfaceRxBytes(uint32_t uid, const std::string &interfaceName)
 {
-    NETMGR_LOG_D("GetUidOnIfaceRxBytes uid is [%{public}u] "
-        "iface name is [%{public}s]", uid, interfaceName.c_str());
+    NETMGR_LOG_D(
+        "GetUidOnIfaceRxBytes uid is [%{public}u] "
+        "iface name is [%{public}s]",
+        uid, interfaceName.c_str());
     return GetUidOnIfaceBytes(uid, interfaceName);
 }
 
 int64_t MockNetsysNativeClient::GetUidOnIfaceTxBytes(uint32_t uid, const std::string &interfaceName)
 {
-    NETMGR_LOG_D("GetUidOnIfaceRxBytes uid is [%{public}u] "
-        "iface name is [%{public}s]", uid, interfaceName.c_str());
+    NETMGR_LOG_D(
+        "GetUidOnIfaceRxBytes uid is [%{public}u] "
+        "iface name is [%{public}s]",
+        uid, interfaceName.c_str());
     return GetUidOnIfaceBytes(uid, interfaceName);
 }
 
@@ -469,11 +475,11 @@ std::vector<std::string> MockNetsysNativeClient::UidGetList()
     return uidList;
 }
 
-int32_t MockNetsysNativeClient::AddRoute(const std::string &ip, const std::string &mask,
-    const std::string &gateWay, const std::string &devName)
+int32_t MockNetsysNativeClient::AddRoute(const std::string &ip, const std::string &mask, const std::string &gateWay,
+                                         const std::string &devName)
 {
     struct sockaddr_in _sin;
-    struct rtentry  rt;
+    struct rtentry rt;
     bzero(&rt, sizeof(struct rtentry));
     bzero(&_sin, sizeof(struct sockaddr_in));
     _sin.sin_family = AF_INET;
@@ -563,7 +569,7 @@ int32_t MockNetsysNativeClient::EnableVirtualNetIfaceCard(int32_t socketFd, stru
 }
 
 int32_t MockNetsysNativeClient::SetIpAddress(int32_t socketFd, const std::string &ipAddress, int32_t prefixLen,
-    struct ifreq &ifRequest)
+                                             struct ifreq &ifRequest)
 {
     return 0;
 }
@@ -576,15 +582,13 @@ int32_t MockNetsysNativeClient::SetBlocking(int32_t ifaceFd, bool isBlock)
 
 int32_t MockNetsysNativeClient::StartDhcpClient(const std::string &iface, bool bIpv6)
 {
-    NETMGR_LOG_D("StartDhcpClient: iface[%{public}s], bIpv6[%{public}d]", iface.c_str(),
-        bIpv6);
+    NETMGR_LOG_D("StartDhcpClient: iface[%{public}s], bIpv6[%{public}d]", iface.c_str(), bIpv6);
     return 0;
 }
 
 int32_t MockNetsysNativeClient::StopDhcpClient(const std::string &iface, bool bIpv6)
 {
-    NETMGR_LOG_D("StopDhcpClient: iface[%{public}s], bIpv6[%{public}d]", iface.c_str(),
-        bIpv6);
+    NETMGR_LOG_D("StopDhcpClient: iface[%{public}s], bIpv6[%{public}d]", iface.c_str(), bIpv6);
     return 0;
 }
 

@@ -91,17 +91,16 @@ private:
     bool CheckImageQuality(std::string key, uint32_t sumErr, uint32_t maxErr, int32_t width, int32_t height);
     bool IsFailedImage(std::string key);
 #endif
-    int32_t partitions_[73] = {
-        2, 5, 9, 14, 16, 17, 20, 24, 25, 28, 36, 39, 43, 48, 49, 50, 51, 53, 55, 61, 72, 78, 107, 113, 116, 149, 156,
-        198, 204, 210, 216, 226, 232, 239, 269, 273, 293, 324, 344, 348, 359, 389, 394, 441, 443, 475, 476, 479, 496,
-        511, 567, 593, 594, 600, 601, 666, 684, 703, 726, 730, 732, 756, 796, 799, 828, 958, 959, 988, 993
-    };
+    int32_t partitions_[73] = { 2, 5, 9, 14, 16, 17, 20, 24, 25, 28, 36, 39, 43, 48, 49, 50, 51, 53, 55, 61, 72, 78,
+        107, 113, 116, 149, 156, 198, 204, 210, 216, 226, 232, 239, 269, 273, 293, 324, 344, 348, 359, 389, 394, 441,
+        443, 475, 476, 479, 496, 511, 567, 593, 594, 600, 601, 666, 684, 703, 726, 730, 732, 756, 796, 799, 828, 958,
+        959, 988, 993 };
     struct PartInfo {
         int32_t partid;
         uint32_t bitmaps[2];
     };
     void InitPartition();
-    bool InitPartitionInfo(PartInfo *partInfo, int32_t partIndex, int32_t partCount);
+    bool InitPartitionInfo(PartInfo* partInfo, int32_t partIndex, int32_t partCount);
     std::vector<PartInfo> parts_;
     std::string compileOption_;
 

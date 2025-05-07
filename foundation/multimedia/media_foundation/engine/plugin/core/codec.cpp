@@ -14,60 +14,52 @@
  */
 
 #include "plugin/core/codec.h"
-#include <memory>
 #include "foundation/pre_defines.h"
 #include "plugin/interface/codec_plugin.h"
+#include <memory>
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
-Codec::Codec(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<CodecPlugin> plugin)
-    : Base(pkgVer, apiVer, plugin), codec_(std::move(plugin))
-{
+Codec::Codec(uint32_t pkgVer, uint32_t apiVer,
+             std::shared_ptr<CodecPlugin> plugin)
+    : Base(pkgVer, apiVer, plugin), codec_(std::move(plugin)) {}
+
+Status Codec::QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer,
+                               int32_t timeoutMs) {
+  return codec_->QueueInputBuffer(inputBuffer, timeoutMs);
 }
 
-Status Codec::QueueInputBuffer(const std::shared_ptr<Buffer>& inputBuffer, int32_t timeoutMs)
-{
-    return codec_->QueueInputBuffer(inputBuffer, timeoutMs);
+Status Codec::QueueOutputBuffer(const std::shared_ptr<Buffer> &outputBuffers,
+                                int32_t timeoutMs) {
+  return codec_->QueueOutputBuffer(outputBuffers, timeoutMs);
 }
 
-Status Codec::QueueOutputBuffer(const std::shared_ptr<Buffer>& outputBuffers, int32_t timeoutMs)
-{
-    return codec_->QueueOutputBuffer(outputBuffers, timeoutMs);
-}
-
-Status Codec::Flush()
-{
-    return codec_->Flush();
-}
+Status Codec::Flush() { return codec_->Flush(); }
 
 struct DataCallbackWrapper : DataCallback {
-DataCallbackWrapper(uint32_t pkgVersion, DataCallbackHelper* dataCallback)
-    : version(pkgVersion), dataCallbackHelper(dataCallback)
-{
-}
+  DataCallbackWrapper(uint32_t pkgVersion, DataCallbackHelper *dataCallback)
+      : version(pkgVersion), dataCallbackHelper(dataCallback) {}
 
-~DataCallbackWrapper() override = default;
+  ~DataCallbackWrapper() override = default;
 
-void OnInputBufferDone(const std::shared_ptr<Buffer>& input) override
-{
+  void OnInputBufferDone(const std::shared_ptr<Buffer> &input) override {
     dataCallbackHelper->OnInputBufferDone(input);
-}
+  }
 
-void OnOutputBufferDone(const std::shared_ptr<Buffer>& output) override
-{
+  void OnOutputBufferDone(const std::shared_ptr<Buffer> &output) override {
     dataCallbackHelper->OnOutputBufferDone(output);
-}
+  }
 
 private:
-    MEDIA_UNUSED uint32_t version;
-    DataCallbackHelper* dataCallbackHelper;
+  MEDIA_UNUSED uint32_t version;
+  DataCallbackHelper *dataCallbackHelper;
 };
 
-Status Codec::SetDataCallback(DataCallbackHelper* dataCallback)
-{
-    dataCallback_ = std::make_shared<DataCallbackWrapper>(pkgVersion_, dataCallback);
-    return codec_->SetDataCallback(dataCallback_.get());
+Status Codec::SetDataCallback(DataCallbackHelper *dataCallback) {
+  dataCallback_ =
+      std::make_shared<DataCallbackWrapper>(pkgVersion_, dataCallback);
+  return codec_->SetDataCallback(dataCallback_.get());
 }
 } // namespace Plugin
 } // namespace Media

@@ -19,7 +19,6 @@
 #include <memory>
 
 #include "drawing.h"
-
 #include "texgine_font.h"
 #include "texgine_text_blob.h"
 
@@ -35,7 +34,7 @@ public:
      * @param The count The number of glyphs
      * @return Writable glyph buffer and SkPoint buffer
      */
-    const RSTextBlobBuilder::RunBuffer& AllocRunPos(const TexgineFont &font, int count);
+    const RSTextBlobBuilder::RunBuffer& AllocRunPos(const TexgineFont& font, int count);
 
     /*
      * @brief Create TexgineTextBlob

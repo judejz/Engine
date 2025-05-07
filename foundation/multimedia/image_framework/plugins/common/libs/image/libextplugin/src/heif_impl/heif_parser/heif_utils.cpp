@@ -17,14 +17,15 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-std::string code_to_fourcc(uint32_t code)
-{
-    std::string fourcc = "    ";
-    fourcc[BUFFER_INDEX_ZERO] = static_cast<char>((code >> THREE_BYTES_SHIFT) & 0xFF);
-    fourcc[BUFFER_INDEX_ONE] = static_cast<char>((code >> TWO_BYTES_SHIFT) & 0xFF);
-    fourcc[BUFFER_INDEX_TWO] = static_cast<char>((code >> ONE_BYTE_SHIFT) & 0xFF);
-    fourcc[BUFFER_INDEX_THREE] = static_cast<char>(code & 0xFF);
-    return fourcc;
+std::string code_to_fourcc(uint32_t code) {
+  std::string fourcc = "    ";
+  fourcc[BUFFER_INDEX_ZERO] =
+      static_cast<char>((code >> THREE_BYTES_SHIFT) & 0xFF);
+  fourcc[BUFFER_INDEX_ONE] =
+      static_cast<char>((code >> TWO_BYTES_SHIFT) & 0xFF);
+  fourcc[BUFFER_INDEX_TWO] = static_cast<char>((code >> ONE_BYTE_SHIFT) & 0xFF);
+  fourcc[BUFFER_INDEX_THREE] = static_cast<char>(code & 0xFF);
+  return fourcc;
 }
 } // namespace ImagePlugin
 } // namespace OHOS

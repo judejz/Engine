@@ -16,8 +16,8 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SIDE_BAR_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SIDE_BAR_H
 
-#include "frameworks/bridge/declarative_frontend/jsview/js_stack.h"
 #include "core/components/side_bar/side_bar_container_component.h"
+#include "frameworks/bridge/declarative_frontend/jsview/js_stack.h"
 
 namespace OHOS::Ace::Framework {
 
@@ -44,6 +44,7 @@ public:
     static void JsSideBarPosition(const JSCallbackInfo& info);
     static void CreateForNG(const JSCallbackInfo& info);
     static void JsControlButtonForNG(const JSCallbackInfo& info);
+
 private:
     static void SetControlButtonIcon(SideBarControlButtonType iconType, JSRef<JSVal> icon);
     static void ParseControlButtonOG(JSRef<JSObject> value);

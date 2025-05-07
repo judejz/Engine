@@ -19,9 +19,9 @@
 #include <gtest/gtest.h>
 
 #include "net_manager_constants.h"
-#include "net_stats_database_helper.h"
 #include "net_stats_data_handler.h"
 #include "net_stats_database_defines.h"
+#include "net_stats_database_helper.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

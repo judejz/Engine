@@ -21,16 +21,21 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class AudioSpatializationStateChangeListenerStub : public IRemoteStub<IStandardSpatializationStateChangeListener> {
+class AudioSpatializationStateChangeListenerStub
+    : public IRemoteStub<IStandardSpatializationStateChangeListener> {
 public:
-    AudioSpatializationStateChangeListenerStub();
-    virtual ~AudioSpatializationStateChangeListenerStub();
+  AudioSpatializationStateChangeListenerStub();
+  virtual ~AudioSpatializationStateChangeListenerStub();
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    void OnSpatializationStateChange(const AudioSpatializationState &spatializationState) override;
-    void SetCallback(const std::weak_ptr<AudioSpatializationStateChangeCallback> &callback);
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
+  void OnSpatializationStateChange(
+      const AudioSpatializationState &spatializationState) override;
+  void SetCallback(
+      const std::weak_ptr<AudioSpatializationStateChangeCallback> &callback);
+
 private:
-    std::weak_ptr<AudioSpatializationStateChangeCallback> callback_;
+  std::weak_ptr<AudioSpatializationStateChangeCallback> callback_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

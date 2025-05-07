@@ -16,13 +16,12 @@
 #ifndef WEBGL_LOG_H
 #define WEBGL_LOG_H
 
+#include <cstdarg>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
-#include <cstdint>
 #include <inttypes.h>
 #include <string>
-#include <cstdarg>
-#include <cstdio>
 
 #include "hilog/log.h"
 #undef LOG_DOMAIN
@@ -31,15 +30,10 @@
 #undef LOG_TAG
 #define LOG_TAG "WebGL"
 
-#define LOGI(format, ...) \
-    HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
-#define LOGD(format, ...) \
-    HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
-#define LOGE(format, ...) \
-    HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
-#define LOGW(format, ...) \
-    HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
-#define LOGF(format, ...) \
-    HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
+#define LOGI(format, ...) HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
+#define LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
+#define LOGE(format, ...) HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
+#define LOGW(format, ...) HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
+#define LOGF(format, ...) HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
 
 #endif // WEBGL_LOG_H

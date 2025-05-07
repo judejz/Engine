@@ -24,97 +24,136 @@ namespace panda::ecmascript {
 enum class ContentType : uint8_t { None = 1, Number, BigInt };
 class JSTypedArray : public JSObject {
 public:
-    static constexpr size_t MAX_ONHEAP_LENGTH = 512 * 8;
-    static JSTypedArray *Cast(TaggedObject *object)
-    {
-    #if ECMASCRIPT_ENABLE_CAST_CHECK
-        if (!(JSTaggedValue(object).IsTypedArray() || JSTaggedValue(object).IsJSTypedArray() ||
-              JSTaggedValue(object).IsSharedTypedArray() || JSTaggedValue(object).IsJSSharedTypedArray())) {
-            LOG_ECMA(FATAL) << "this branch is unreachable";
-            UNREACHABLE();
-        }
-    #else
-        ASSERT(JSTaggedValue(object).IsTypedArray() || JSTaggedValue(object).IsJSTypedArray() ||
-               JSTaggedValue(object).IsSharedTypedArray() || JSTaggedValue(object).IsJSSharedTypedArray());
-    #endif
-        return static_cast<JSTypedArray *>(object);
+  static constexpr size_t MAX_ONHEAP_LENGTH = 512 * 8;
+  static JSTypedArray *Cast(TaggedObject *object) {
+#if ECMASCRIPT_ENABLE_CAST_CHECK
+    if (!(JSTaggedValue(object).IsTypedArray() ||
+          JSTaggedValue(object).IsJSTypedArray() ||
+          JSTaggedValue(object).IsSharedTypedArray() ||
+          JSTaggedValue(object).IsJSSharedTypedArray())) {
+      LOG_ECMA(FATAL) << "this branch is unreachable";
+      UNREACHABLE();
     }
+#else
+    ASSERT(JSTaggedValue(object).IsTypedArray() ||
+           JSTaggedValue(object).IsJSTypedArray() ||
+           JSTaggedValue(object).IsSharedTypedArray() ||
+           JSTaggedValue(object).IsJSSharedTypedArray());
+#endif
+    return static_cast<JSTypedArray *>(object);
+  }
 
-    static JSHandle<JSTaggedValue> ToPropKey(JSThread *thread, const JSHandle<JSTaggedValue> &key);
+  static JSHandle<JSTaggedValue> ToPropKey(JSThread *thread,
+                                           const JSHandle<JSTaggedValue> &key);
 
-    // 9.4.5 Integer-Indexed Exotic Objects
-    // 9.4.5.1 [[GetOwnProperty]] ( P )
-    static bool GetOwnProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                               const JSHandle<JSTaggedValue> &key, PropertyDescriptor &desc);
-    // 9.4.5.2 [[HasProperty]] ( P )
-    static bool HasProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                            const JSHandle<JSTaggedValue> &key);
-    // 9.4.5.3 [[DefineOwnProperty]] ( P, Desc )
-    static bool DefineOwnProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                                  const JSHandle<JSTaggedValue> &key, const PropertyDescriptor &desc);
-    // 9.4.5.4 [[Get]] ( P, Receiver )
-    static inline OperationResult GetProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                                              const JSHandle<JSTaggedValue> &key)
-    {
-        return GetProperty(thread, typedarray, key, typedarray);
-    }
-    static inline OperationResult GetProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                                              uint32_t index)
-    {
-        return FastElementGet(thread, typedarray, index);
-    }
-    static OperationResult GetProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                                       const JSHandle<JSTaggedValue> &key, const JSHandle<JSTaggedValue> &receiver);
-    // 9.4.5.5 [[Set]] ( P, V, Receiver )
-    static inline bool SetProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                                   const JSHandle<JSTaggedValue> &key, const JSHandle<JSTaggedValue> &value,
-                                   bool mayThrow = false)
-    {
-        return SetProperty(thread, typedarray, key, value, typedarray, mayThrow);
-    }
-    static bool SetProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                            const JSHandle<JSTaggedValue> &key, const JSHandle<JSTaggedValue> &value,
-                            const JSHandle<JSTaggedValue> &receiver, bool mayThrow = false);
-    // s12 10.4.5.6 [[Delete]] ( P )
-    static bool DeleteProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                               const JSHandle<JSTaggedValue> &key);
-    // 9.4.5.6 [[OwnPropertyKeys]] ( )
-    static JSHandle<TaggedArray> OwnPropertyKeys(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray);
-    static JSHandle<TaggedArray> OwnEnumPropertyKeys(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray);
-    // 9.4.5.7 IntegerIndexedObjectCreate (prototype, internalSlotsList)
-    // 9.4.5.8 IntegerIndexedElementGet ( O, index )
-    static OperationResult IntegerIndexedElementGet(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                                                    JSTaggedValue index);
-    static OperationResult FastElementGet(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray, uint32_t index);
-    static bool FastCopyElementToArray(JSThread *thread, const JSHandle<JSTaggedValue> &typedArray,
-                                       JSHandle<TaggedArray> &array);
-    // 9.4.5.9 IntegerIndexedElementSet ( O, index, value )
-    static bool IntegerIndexedElementSet(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
-                                         JSTaggedValue index, const JSHandle<JSTaggedValue> &value);
-    // s12 10.4.5.9 IsValidIntegerIndex ( O, index )
-    static bool IsValidIntegerIndex(const JSHandle<JSTaggedValue> &typedArray, JSTaggedValue index);
-    static JSTaggedValue FastGetPropertyByIndex(JSThread *thread, const JSTaggedValue typedarray, uint32_t index,
-                                                JSType jsType);
-    static JSTaggedValue PUBLIC_API FastSetPropertyByIndex(JSThread *thread, const JSTaggedValue typedarray,
-                                                           uint32_t index, JSTaggedValue value, JSType jsType);
-    // only use in TypeArray fast set property
-    static JSTaggedNumber NonEcmaObjectToNumber(JSThread *thread, const JSTaggedValue tagged);
-    static JSTaggedValue GetOffHeapBuffer(JSThread *thread, JSHandle<JSTypedArray> &typedArray);
-    static bool FastTypedArrayFill(JSThread *thread, const JSHandle<JSTaggedValue> &typedArray,
-                                   const JSHandle<JSTaggedValue> &value, uint32_t start, uint32_t end);
-    static constexpr size_t VIEWED_ARRAY_BUFFER_OFFSET = JSObject::SIZE;
-    static DataViewType GetTypeFromName(JSThread *thread, const JSHandle<JSTaggedValue> &typeName);
-    ACCESSORS(ViewedArrayBufferOrByteArray, VIEWED_ARRAY_BUFFER_OFFSET, TYPED_ARRAY_NAME_OFFSET)
-    ACCESSORS(TypedArrayName, TYPED_ARRAY_NAME_OFFSET, BYTE_LENGTH_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(ByteLength, uint32_t, BYTE_LENGTH_OFFSET, BYTE_OFFSET_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(ByteOffset, uint32_t, BYTE_OFFSET_OFFSET, ARRAY_LENGTH_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(ArrayLength, uint32_t, ARRAY_LENGTH_OFFSET, CONTENT_TYPE_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(ContentType, ContentType, CONTENT_TYPE_OFFSET, LAST_OFFSET)
+  // 9.4.5 Integer-Indexed Exotic Objects
+  // 9.4.5.1 [[GetOwnProperty]] ( P )
+  static bool GetOwnProperty(JSThread *thread,
+                             const JSHandle<JSTaggedValue> &typedarray,
+                             const JSHandle<JSTaggedValue> &key,
+                             PropertyDescriptor &desc);
+  // 9.4.5.2 [[HasProperty]] ( P )
+  static bool HasProperty(JSThread *thread,
+                          const JSHandle<JSTaggedValue> &typedarray,
+                          const JSHandle<JSTaggedValue> &key);
+  // 9.4.5.3 [[DefineOwnProperty]] ( P, Desc )
+  static bool DefineOwnProperty(JSThread *thread,
+                                const JSHandle<JSTaggedValue> &typedarray,
+                                const JSHandle<JSTaggedValue> &key,
+                                const PropertyDescriptor &desc);
+  // 9.4.5.4 [[Get]] ( P, Receiver )
+  static inline OperationResult
+  GetProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
+              const JSHandle<JSTaggedValue> &key) {
+    return GetProperty(thread, typedarray, key, typedarray);
+  }
+  static inline OperationResult
+  GetProperty(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
+              uint32_t index) {
+    return FastElementGet(thread, typedarray, index);
+  }
+  static OperationResult GetProperty(JSThread *thread,
+                                     const JSHandle<JSTaggedValue> &typedarray,
+                                     const JSHandle<JSTaggedValue> &key,
+                                     const JSHandle<JSTaggedValue> &receiver);
+  // 9.4.5.5 [[Set]] ( P, V, Receiver )
+  static inline bool SetProperty(JSThread *thread,
+                                 const JSHandle<JSTaggedValue> &typedarray,
+                                 const JSHandle<JSTaggedValue> &key,
+                                 const JSHandle<JSTaggedValue> &value,
+                                 bool mayThrow = false) {
+    return SetProperty(thread, typedarray, key, value, typedarray, mayThrow);
+  }
+  static bool SetProperty(JSThread *thread,
+                          const JSHandle<JSTaggedValue> &typedarray,
+                          const JSHandle<JSTaggedValue> &key,
+                          const JSHandle<JSTaggedValue> &value,
+                          const JSHandle<JSTaggedValue> &receiver,
+                          bool mayThrow = false);
+  // s12 10.4.5.6 [[Delete]] ( P )
+  static bool DeleteProperty(JSThread *thread,
+                             const JSHandle<JSTaggedValue> &typedarray,
+                             const JSHandle<JSTaggedValue> &key);
+  // 9.4.5.6 [[OwnPropertyKeys]] ( )
+  static JSHandle<TaggedArray>
+  OwnPropertyKeys(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray);
+  static JSHandle<TaggedArray>
+  OwnEnumPropertyKeys(JSThread *thread,
+                      const JSHandle<JSTaggedValue> &typedarray);
+  // 9.4.5.7 IntegerIndexedObjectCreate (prototype, internalSlotsList)
+  // 9.4.5.8 IntegerIndexedElementGet ( O, index )
+  static OperationResult
+  IntegerIndexedElementGet(JSThread *thread,
+                           const JSHandle<JSTaggedValue> &typedarray,
+                           JSTaggedValue index);
+  static OperationResult
+  FastElementGet(JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
+                 uint32_t index);
+  static bool FastCopyElementToArray(JSThread *thread,
+                                     const JSHandle<JSTaggedValue> &typedArray,
+                                     JSHandle<TaggedArray> &array);
+  // 9.4.5.9 IntegerIndexedElementSet ( O, index, value )
+  static bool IntegerIndexedElementSet(
+      JSThread *thread, const JSHandle<JSTaggedValue> &typedarray,
+      JSTaggedValue index, const JSHandle<JSTaggedValue> &value);
+  // s12 10.4.5.9 IsValidIntegerIndex ( O, index )
+  static bool IsValidIntegerIndex(const JSHandle<JSTaggedValue> &typedArray,
+                                  JSTaggedValue index);
+  static JSTaggedValue FastGetPropertyByIndex(JSThread *thread,
+                                              const JSTaggedValue typedarray,
+                                              uint32_t index, JSType jsType);
+  static JSTaggedValue PUBLIC_API
+  FastSetPropertyByIndex(JSThread *thread, const JSTaggedValue typedarray,
+                         uint32_t index, JSTaggedValue value, JSType jsType);
+  // only use in TypeArray fast set property
+  static JSTaggedNumber NonEcmaObjectToNumber(JSThread *thread,
+                                              const JSTaggedValue tagged);
+  static JSTaggedValue GetOffHeapBuffer(JSThread *thread,
+                                        JSHandle<JSTypedArray> &typedArray);
+  static bool FastTypedArrayFill(JSThread *thread,
+                                 const JSHandle<JSTaggedValue> &typedArray,
+                                 const JSHandle<JSTaggedValue> &value,
+                                 uint32_t start, uint32_t end);
+  static constexpr size_t VIEWED_ARRAY_BUFFER_OFFSET = JSObject::SIZE;
+  static DataViewType GetTypeFromName(JSThread *thread,
+                                      const JSHandle<JSTaggedValue> &typeName);
+  ACCESSORS(ViewedArrayBufferOrByteArray, VIEWED_ARRAY_BUFFER_OFFSET,
+            TYPED_ARRAY_NAME_OFFSET)
+  ACCESSORS(TypedArrayName, TYPED_ARRAY_NAME_OFFSET, BYTE_LENGTH_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(ByteLength, uint32_t, BYTE_LENGTH_OFFSET,
+                            BYTE_OFFSET_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(ByteOffset, uint32_t, BYTE_OFFSET_OFFSET,
+                            ARRAY_LENGTH_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(ArrayLength, uint32_t, ARRAY_LENGTH_OFFSET,
+                            CONTENT_TYPE_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(ContentType, ContentType, CONTENT_TYPE_OFFSET,
+                            LAST_OFFSET)
 
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
-    static const uint32_t MAX_TYPED_ARRAY_INDEX = MAX_ELEMENT_INDEX;
-    DECL_DUMP()
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, VIEWED_ARRAY_BUFFER_OFFSET, BYTE_LENGTH_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static const uint32_t MAX_TYPED_ARRAY_INDEX = MAX_ELEMENT_INDEX;
+  DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, VIEWED_ARRAY_BUFFER_OFFSET,
+                                  BYTE_LENGTH_OFFSET)
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JS_TYPED_ARRAY_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JS_TYPED_ARRAY_H

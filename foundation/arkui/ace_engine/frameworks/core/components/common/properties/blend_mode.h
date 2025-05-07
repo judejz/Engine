@@ -63,10 +63,10 @@ enum class BlendMode : int16_t {
 };
 
 enum class BlendApplyType : int16_t {
-    FAST = 0,    // Apply blending by drawing the content with the blend mode, without using an offscreen buffer
+    FAST = 0, // Apply blending by drawing the content with the blend mode, without using an offscreen buffer
 
-    OFFSCREEN,   // Apply blending by drawing the content onto an offscreen buffer and blend it when drawing it
-                 // back to the screen
+    OFFSCREEN, // Apply blending by drawing the content onto an offscreen buffer and blend it when drawing it
+               // back to the screen
     MAX
 };
 } // namespace OHOS::Ace

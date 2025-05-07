@@ -17,16 +17,16 @@
 #include "libpandabase/os/mem.h"
 
 namespace OHOS {
-    void MapPtrMoveConstructorFuzzTest(const uint8_t* data, size_t size)
-    {
-        uint8_t* ptr = const_cast<uint8_t*>(data);
-        panda::os::mem::MapPtr<uint8_t, panda::os::mem::MapPtrType::CONST> byte_ptr1(ptr, size, nullptr);
-        panda::os::mem::MapPtr<uint8_t, panda::os::mem::MapPtrType::CONST> byte_ptr2(std::move(byte_ptr1));
-    }
+void MapPtrMoveConstructorFuzzTest(const uint8_t *data, size_t size)
+{
+    uint8_t *ptr = const_cast<uint8_t *>(data);
+    panda::os::mem::MapPtr<uint8_t, panda::os::mem::MapPtrType::CONST> byte_ptr1(ptr, size, nullptr);
+    panda::os::mem::MapPtr<uint8_t, panda::os::mem::MapPtrType::CONST> byte_ptr2(std::move(byte_ptr1));
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::MapPtrMoveConstructorFuzzTest(data, size);

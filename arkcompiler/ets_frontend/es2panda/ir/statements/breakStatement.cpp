@@ -21,34 +21,32 @@
 
 namespace panda::es2panda::ir {
 
-void BreakStatement::Iterate(const NodeTraverser &cb) const
-{
-    if (ident_) {
-        cb(ident_);
-    }
+void BreakStatement::Iterate(const NodeTraverser &cb) const {
+  if (ident_) {
+    cb(ident_);
+  }
 }
 
-void BreakStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "BreakStatement"}, {"label", AstDumper::Nullable(ident_)}});
+void BreakStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add(
+      {{"type", "BreakStatement"}, {"label", AstDumper::Nullable(ident_)}});
 }
 
-void BreakStatement::Compile(compiler::PandaGen *pg) const
-{
-    compiler::Label *target = pg->ControlFlowChangeBreak(ident_);
-    pg->Branch(this, target);
+void BreakStatement::Compile(compiler::PandaGen *pg) const {
+  compiler::Label *target = pg->ControlFlowChangeBreak(ident_);
+  pg->Branch(this, target);
 }
 
-checker::Type *BreakStatement::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+BreakStatement::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void BreakStatement::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    if (ident_) {
-        ident_ = std::get<ir::AstNode *>(cb(ident_))->AsIdentifier();
-    }
+void BreakStatement::UpdateSelf(const NodeUpdater &cb,
+                                [[maybe_unused]] binder::Binder *binder) {
+  if (ident_) {
+    ident_ = std::get<ir::AstNode *>(cb(ident_))->AsIdentifier();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

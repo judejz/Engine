@@ -24,145 +24,136 @@
 
 namespace OHOS {
 namespace NativePreferences {
-template<typename _Tsk, typename _Tme, typename _Tid>
-class PriorityQueue {
+template <typename _Tsk, typename _Tme, typename _Tid> class PriorityQueue {
 public:
-    struct PQMatrix {
-        _Tsk task_;
-        _Tid id_;
-        PQMatrix(_Tsk task, _Tid id) : task_(task), id_(id) {}
-    };
-    using TskIndex = typename std::map<_Tme, PQMatrix>::iterator;
-    using TskUpdater = typename std::function<std::pair<bool, _Tme>(_Tsk &element)>;
+  struct PQMatrix {
+    _Tsk task_;
+    _Tid id_;
+    PQMatrix(_Tsk task, _Tid id) : task_(task), id_(id) {}
+  };
+  using TskIndex = typename std::map<_Tme, PQMatrix>::iterator;
+  using TskUpdater =
+      typename std::function<std::pair<bool, _Tme>(_Tsk &element)>;
 
-    PriorityQueue(const _Tsk &task, TskUpdater updater = nullptr)
-        : INVALID_TSK(std::move(task)), updater_(std::move(updater))
-    {
-        if (!updater_) {
-            updater_ = [](_Tsk &) { return std::pair{false, _Tme()};};
-        }
+  PriorityQueue(const _Tsk &task, TskUpdater updater = nullptr)
+      : INVALID_TSK(std::move(task)), updater_(std::move(updater)) {
+    if (!updater_) {
+      updater_ = [](_Tsk &) { return std::pair{false, _Tme()}; };
     }
-    _Tsk Pop()
-    {
-        std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
-        while (!tasks_.empty()) {
-            auto waitTme = tasks_.begin()->first;
-            if (waitTme > std::chrono::steady_clock::now()) {
-                popCv_.wait_until(lock, waitTme);
-                continue;
-            }
-            auto temp = tasks_.begin();
-            auto id = temp->second.id_;
-            running_.emplace(id, temp->second);
-            auto res = std::move(temp->second.task_);
-            tasks_.erase(temp);
-            indexes_.erase(id);
-            return res;
-        }
-        return INVALID_TSK;
+  }
+  _Tsk Pop() {
+    std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
+    while (!tasks_.empty()) {
+      auto waitTme = tasks_.begin()->first;
+      if (waitTme > std::chrono::steady_clock::now()) {
+        popCv_.wait_until(lock, waitTme);
+        continue;
+      }
+      auto temp = tasks_.begin();
+      auto id = temp->second.id_;
+      running_.emplace(id, temp->second);
+      auto res = std::move(temp->second.task_);
+      tasks_.erase(temp);
+      indexes_.erase(id);
+      return res;
     }
+    return INVALID_TSK;
+  }
 
-    bool Push(_Tsk tsk, _Tid id, _Tme tme)
-    {
-        std::unique_lock<std::mutex> lock(pqMtx_);
-        if (!tsk.Valid()) {
-            return false;
-        }
-        auto temp = tasks_.emplace(tme, PQMatrix(std::move(tsk), id));
-        indexes_.emplace(id, temp);
-        popCv_.notify_all();
-        return true;
+  bool Push(_Tsk tsk, _Tid id, _Tme tme) {
+    std::unique_lock<std::mutex> lock(pqMtx_);
+    if (!tsk.Valid()) {
+      return false;
     }
+    auto temp = tasks_.emplace(tme, PQMatrix(std::move(tsk), id));
+    indexes_.emplace(id, temp);
+    popCv_.notify_all();
+    return true;
+  }
 
-    size_t Size()
-    {
-        std::lock_guard<std::mutex> lock(pqMtx_);
-        return tasks_.size();
+  size_t Size() {
+    std::lock_guard<std::mutex> lock(pqMtx_);
+    return tasks_.size();
+  }
+
+  _Tsk Find(_Tid id) {
+    std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
+    if (indexes_.find(id) != indexes_.end()) {
+      return indexes_[id]->second.task_;
     }
+    return INVALID_TSK;
+  }
 
-    _Tsk Find(_Tid id)
-    {
-        std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
-        if (indexes_.find(id) != indexes_.end()) {
-            return indexes_[id]->second.task_;
-        }
-        return INVALID_TSK;
-    }
-
-    bool Update(_Tid id, TskUpdater updater)
-    {
-        std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
-        auto index = indexes_.find(id);
-        if (index != indexes_.end()) {
-            auto [updated, time] = updater(index->second->second.task_);
-            if (!updated) {
-                return false;
-            }
-            auto matrix = std::move(index->second->second);
-            tasks_.erase(index->second);
-            index->second = tasks_.emplace(time, std::move(matrix));
-            popCv_.notify_all();
-            return true;
-        }
-
-        auto running = running_.find(id);
-        if (running != running_.end()) {
-            auto [updated, time] = updater((*running).second.task_);
-            return updated;
-        }
-
+  bool Update(_Tid id, TskUpdater updater) {
+    std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
+    auto index = indexes_.find(id);
+    if (index != indexes_.end()) {
+      auto [updated, time] = updater(index->second->second.task_);
+      if (!updated) {
         return false;
+      }
+      auto matrix = std::move(index->second->second);
+      tasks_.erase(index->second);
+      index->second = tasks_.emplace(time, std::move(matrix));
+      popCv_.notify_all();
+      return true;
     }
 
-    bool Remove(_Tid id, bool wait)
-    {
-        std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
-        removeCv_.wait(lock, [this, id, wait] {
-            return !wait || running_.find(id) == running_.end();
-        });
-        auto index = indexes_.find(id);
-        if (index == indexes_.end()) {
-            return false;
-        }
-        tasks_.erase(index->second);
-        indexes_.erase(index);
-        popCv_.notify_all();
-        return true;
+    auto running = running_.find(id);
+    if (running != running_.end()) {
+      auto [updated, time] = updater((*running).second.task_);
+      return updated;
     }
 
-    void Clean()
-    {
-        std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
-        indexes_.clear();
-        tasks_.clear();
-        popCv_.notify_all();
-    }
+    return false;
+  }
 
-    void Finish(_Tid id)
-    {
-        std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
-        auto it = running_.find(id);
-        if (it == running_.end()) {
-            return;
-        }
-        auto [repeat, time] = updater_(it->second.task_);
-        if (repeat) {
-            indexes_.emplace(id, tasks_.emplace(time, std::move(it->second)));
-        }
-        running_.erase(it);
-        removeCv_.notify_all();
+  bool Remove(_Tid id, bool wait) {
+    std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
+    removeCv_.wait(lock, [this, id, wait] {
+      return !wait || running_.find(id) == running_.end();
+    });
+    auto index = indexes_.find(id);
+    if (index == indexes_.end()) {
+      return false;
     }
+    tasks_.erase(index->second);
+    indexes_.erase(index);
+    popCv_.notify_all();
+    return true;
+  }
+
+  void Clean() {
+    std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
+    indexes_.clear();
+    tasks_.clear();
+    popCv_.notify_all();
+  }
+
+  void Finish(_Tid id) {
+    std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
+    auto it = running_.find(id);
+    if (it == running_.end()) {
+      return;
+    }
+    auto [repeat, time] = updater_(it->second.task_);
+    if (repeat) {
+      indexes_.emplace(id, tasks_.emplace(time, std::move(it->second)));
+    }
+    running_.erase(it);
+    removeCv_.notify_all();
+  }
 
 private:
-    const _Tsk INVALID_TSK;
-    std::mutex pqMtx_;
-    std::condition_variable popCv_;
-    std::condition_variable removeCv_;
-    std::multimap<_Tme, PQMatrix> tasks_;
-    std::map<_Tid, PQMatrix> running_;
-    std::map<_Tid, TskIndex> indexes_;
-    TskUpdater updater_;
+  const _Tsk INVALID_TSK;
+  std::mutex pqMtx_;
+  std::condition_variable popCv_;
+  std::condition_variable removeCv_;
+  std::multimap<_Tme, PQMatrix> tasks_;
+  std::map<_Tid, PQMatrix> running_;
+  std::map<_Tid, TskIndex> indexes_;
+  TskUpdater updater_;
 };
-} //namespace NativePreferences
+} // namespace NativePreferences
 } // namespace OHOS
-#endif //PREFERENCES_PRIORITY_QUEUE_H
+#endif // PREFERENCES_PRIORITY_QUEUE_H

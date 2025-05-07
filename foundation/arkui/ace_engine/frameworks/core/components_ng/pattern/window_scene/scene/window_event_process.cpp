@@ -14,17 +14,18 @@
  */
 #include "window_event_process.h"
 
+#include "pointer_event.h"
+
 #include "core/components_ng/pattern/window_scene/scene/window_pattern.h"
 #include "frameworks/core/event/ace_events.h"
-#include "pointer_event.h"
 
 namespace OHOS::Ace::NG {
 WindowEventProcess::WindowEventProcess() {}
 
 WindowEventProcess::~WindowEventProcess() {}
 
-void WindowEventProcess::ProcessEnterLeaveEvent(int32_t nodeId,
-    sptr<Rosen::Session> session, const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
+void WindowEventProcess::ProcessEnterLeaveEvent(
+    int32_t nodeId, sptr<Rosen::Session> session, const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
 {
     CHECK_NULL_VOID(session);
     CHECK_NULL_VOID(pointerEvent);
@@ -62,8 +63,8 @@ void WindowEventProcess::ProcessEnterLeaveEvent(int32_t nodeId,
     lastPointEvent_ = enterEvent;
 }
 
-void WindowEventProcess::ProcessWindowMouseEvent(int32_t nodeId,
-    sptr<Rosen::Session> session, const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
+void WindowEventProcess::ProcessWindowMouseEvent(
+    int32_t nodeId, sptr<Rosen::Session> session, const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
 {
     CHECK_NULL_VOID(session);
     CHECK_NULL_VOID(pointerEvent);
@@ -72,7 +73,7 @@ void WindowEventProcess::ProcessWindowMouseEvent(int32_t nodeId,
     }
     int32_t action = pointerEvent->GetPointerAction();
     if ((action == MMI::PointerEvent::POINTER_ACTION_MOVE &&
-        pointerEvent->GetButtonId() == MMI::PointerEvent::BUTTON_NONE) ||
+            pointerEvent->GetButtonId() == MMI::PointerEvent::BUTTON_NONE) ||
         (action == MMI::PointerEvent::POINTER_ACTION_ENTER_WINDOW)) {
         ProcessEnterLeaveEvent(nodeId, session, pointerEvent);
     }
@@ -81,8 +82,8 @@ void WindowEventProcess::ProcessWindowMouseEvent(int32_t nodeId,
     }
 }
 
-void WindowEventProcess::ProcessWindowDragEvent(int32_t nodeId,
-    sptr<Rosen::Session> session, const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
+void WindowEventProcess::ProcessWindowDragEvent(
+    int32_t nodeId, sptr<Rosen::Session> session, const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
 {
     CHECK_NULL_VOID(session);
     CHECK_NULL_VOID(pointerEvent);
@@ -129,8 +130,8 @@ void WindowEventProcess::CleanWindowDragEvent()
     lastDragPointEvent_ = nullptr;
 }
 
-void WindowEventProcess::UpdateWindowMouseRecord(int32_t nodeId,
-    sptr<Rosen::Session> session, const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
+void WindowEventProcess::UpdateWindowMouseRecord(
+    int32_t nodeId, sptr<Rosen::Session> session, const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
 {
     CHECK_NULL_VOID(session);
     lastWindowNodeId_ = nodeId;
@@ -138,8 +139,8 @@ void WindowEventProcess::UpdateWindowMouseRecord(int32_t nodeId,
     lastPointEvent_ = pointerEvent;
 }
 
-void WindowEventProcess::DispatchPointerEvent(sptr<Rosen::Session> session,
-    const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
+void WindowEventProcess::DispatchPointerEvent(
+    sptr<Rosen::Session> session, const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
 {
     CHECK_NULL_VOID(session);
     CHECK_NULL_VOID(pointerEvent);

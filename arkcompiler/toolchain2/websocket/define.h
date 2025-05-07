@@ -16,12 +16,12 @@
 #ifndef ARKCOMPILER_TOOLCHAIN_WEBSOCKET_DEFINE_H
 #define ARKCOMPILER_TOOLCHAIN_WEBSOCKET_DEFINE_H
 
-#include <openssl/sha.h>
 #include <openssl/evp.h>
+#include <openssl/sha.h>
 #include <securec.h>
 #if defined(WINDOWS_PLATFORM)
-#include <winsock2.h>
 #include <windows.h>
+#include <winsock2.h>
 #ifdef ERROR
 #undef ERROR
 #endif

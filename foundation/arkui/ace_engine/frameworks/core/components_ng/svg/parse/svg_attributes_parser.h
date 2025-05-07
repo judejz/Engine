@@ -40,11 +40,7 @@ enum class SvgFeColorMatrixType {
     LUMINACE_TO_ALPHA,
 };
 
-enum class SvgColorInterpolationType {
-    LINEAR_RGB,
-    SRGB,
-    AUTO
-};
+enum class SvgColorInterpolationType { LINEAR_RGB, SRGB, AUTO };
 
 enum class SvgFeInType {
     SOURCE_GRAPHIC,
@@ -56,29 +52,11 @@ enum class SvgFeInType {
     PRIMITIVE
 };
 
-enum class SvgFeEdgeMode {
-    EDGE_DUPLICATE,
-    EDGE_WRAP,
-    EDGE_NONE
-};
+enum class SvgFeEdgeMode { EDGE_DUPLICATE, EDGE_WRAP, EDGE_NONE };
 
-enum class SvgFeOperatorType {
-    FE_ARITHMETIC,
-    FE_ATOP,
-    FE_IN,
-    FE_LIGHTER,
-    FE_OUT,
-    FE_OVER,
-    FE_XOR
-};
+enum class SvgFeOperatorType { FE_ARITHMETIC, FE_ATOP, FE_IN, FE_LIGHTER, FE_OUT, FE_OVER, FE_XOR };
 
-enum class SvgFeBlendMode {
-    NORMAL,
-    MULTIPLY,
-    SCREEN,
-    DARKEN,
-    LIGHTEN
-};
+enum class SvgFeBlendMode { NORMAL, MULTIPLY, SCREEN, DARKEN, LIGHTEN };
 
 struct SvgFeIn {
     SvgFeInType in = SvgFeInType::PRIMITIVE;
@@ -127,9 +105,9 @@ struct SvgRectAttribute {
 };
 
 struct SvgMaskAttribute {
-    Dimension x = Dimension(-0.1, DimensionUnit::PERCENT); // x-axis default value
-    Dimension y = Dimension(-0.1, DimensionUnit::PERCENT); // y-axis default value
-    Dimension width = Dimension(1.2, DimensionUnit::PERCENT); // masking area width default value
+    Dimension x = Dimension(-0.1, DimensionUnit::PERCENT);     // x-axis default value
+    Dimension y = Dimension(-0.1, DimensionUnit::PERCENT);     // y-axis default value
+    Dimension width = Dimension(1.2, DimensionUnit::PERCENT);  // masking area width default value
     Dimension height = Dimension(1.2, DimensionUnit::PERCENT); // masking area height default value
     std::string maskContentUnits = "userSpaceOnUse";
     std::string maskUnits = "objectBoundingBox";
@@ -160,9 +138,9 @@ struct SvgLineAttribute {
 };
 
 struct SvgPatternAttribute {
-    Dimension x; // x-axis default value
-    Dimension y; // y-axis default value
-    Dimension width; // pattern area width default value
+    Dimension x;      // x-axis default value
+    Dimension y;      // y-axis default value
+    Dimension width;  // pattern area width default value
     Dimension height; // pattern area height default value
     std::string patternUnits = "objectBoundingBox";
     std::string patternContentUnits = "userSpaceOnUse";
@@ -171,17 +149,17 @@ struct SvgPatternAttribute {
 };
 
 struct SvgImageAttribute {
-    Dimension x = Dimension(0, DimensionUnit::PX); // x-axis default value
-    Dimension y = Dimension(0, DimensionUnit::PX); // y-axis default value
-    Dimension width = Dimension(0.0, DimensionUnit::PX); // image width default value
+    Dimension x = Dimension(0, DimensionUnit::PX);        // x-axis default value
+    Dimension y = Dimension(0, DimensionUnit::PX);        // y-axis default value
+    Dimension width = Dimension(0.0, DimensionUnit::PX);  // image width default value
     Dimension height = Dimension(0.0, DimensionUnit::PX); // image height default value
     std::string href = "";
 };
 
 struct SvgFilterAttribute {
-    Dimension x = Dimension(-0.1, DimensionUnit::PERCENT); // x-axis default value
-    Dimension y = Dimension(-0.1, DimensionUnit::PERCENT); // y-axis default value
-    Dimension width = Dimension(1.2, DimensionUnit::PERCENT); // masking area width default value
+    Dimension x = Dimension(-0.1, DimensionUnit::PERCENT);     // x-axis default value
+    Dimension y = Dimension(-0.1, DimensionUnit::PERCENT);     // y-axis default value
+    Dimension width = Dimension(1.2, DimensionUnit::PERCENT);  // masking area width default value
     Dimension height = Dimension(1.2, DimensionUnit::PERCENT); // masking area height default value
 };
 

@@ -16,24 +16,25 @@
 #ifndef TASK_QUEUE_H
 #define TASK_QUEUE_H
 
-#include <thread>
-#include <queue>
 #include "task_pool.h"
+#include <queue>
+#include <thread>
 
 namespace DistributedDB {
 class TaskQueue {
 public:
-    explicit TaskQueue(bool lockable = true);
-    ~TaskQueue();
-    void PutTask(const Task &task);
-    Task GetTaskAutoLock();
-    void ReleaseLock();
-    bool IsEmptyAndUnlocked() const;
-    bool CanGetTask() const;
+  explicit TaskQueue(bool lockable = true);
+  ~TaskQueue();
+  void PutTask(const Task &task);
+  Task GetTaskAutoLock();
+  void ReleaseLock();
+  bool IsEmptyAndUnlocked() const;
+  bool CanGetTask() const;
+
 private:
-    bool lockable_;
-    std::thread::id lockThread_;
-    std::queue<Task> tasks_;
+  bool lockable_;
+  std::thread::id lockThread_;
+  std::queue<Task> tasks_;
 };
 } // namespace DistributedDB
 

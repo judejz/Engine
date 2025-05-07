@@ -289,8 +289,8 @@ void ViewAbstractModelNG::BindContextMenu(ResponseType type, std::function<void(
             CHECK_NULL_VOID(gestureHub);
             gestureHub->SetPreviewMode(menuParam.previewMode);
             // create or show menu on long press
-            auto event =
-                [builderF = buildFunc, weakTarget, menuParam, previewBuildFunc](const GestureEvent& info) mutable {
+            auto event = [builderF = buildFunc, weakTarget, menuParam, previewBuildFunc](
+                             const GestureEvent& info) mutable {
                 TAG_LOGI(AceLogTag::ACE_MENU, "Trigger longPress event for menu");
                 auto taskExecutor = Container::CurrentTaskExecutor();
                 CHECK_NULL_VOID(taskExecutor);

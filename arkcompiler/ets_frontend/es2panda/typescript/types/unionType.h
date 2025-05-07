@@ -24,115 +24,101 @@ class GlobalTypesHolder;
 
 class UnionType : public Type {
 public:
-    UnionType(ArenaAllocator *allocator, std::initializer_list<Type *> types)
-        : Type(TypeFlag::UNION), constituentTypes_(allocator->Adapter())
-    {
-        for (auto *it : types) {
-            constituentTypes_.push_back(it);
-        }
-
-        for (auto *it : constituentTypes_) {
-            AddConstituentFlag(it->TypeFlags());
-        }
+  UnionType(ArenaAllocator *allocator, std::initializer_list<Type *> types)
+      : Type(TypeFlag::UNION), constituentTypes_(allocator->Adapter()) {
+    for (auto *it : types) {
+      constituentTypes_.push_back(it);
     }
 
-    explicit UnionType(ArenaVector<Type *> &&constituentTypes)
-        : Type(TypeFlag::UNION), constituentTypes_(std::move(constituentTypes))
-    {
-        for (auto *it : constituentTypes_) {
-            AddConstituentFlag(it->TypeFlags());
-        }
+    for (auto *it : constituentTypes_) {
+      AddConstituentFlag(it->TypeFlags());
+    }
+  }
+
+  explicit UnionType(ArenaVector<Type *> &&constituentTypes)
+      : Type(TypeFlag::UNION), constituentTypes_(std::move(constituentTypes)) {
+    for (auto *it : constituentTypes_) {
+      AddConstituentFlag(it->TypeFlags());
+    }
+  }
+
+  explicit UnionType(ArenaVector<Type *> &constituentTypes)
+      : Type(TypeFlag::UNION), constituentTypes_(constituentTypes) {
+    for (auto *it : constituentTypes_) {
+      AddConstituentFlag(it->TypeFlags());
+    }
+  }
+
+  const ArenaVector<Type *> &ConstituentTypes() const {
+    return constituentTypes_;
+  }
+
+  ArenaVector<Type *> &ConstituentTypes() { return constituentTypes_; }
+
+  void AddConstituentType(Type *type, TypeRelation *relation) {
+    CHECK_NOT_NULL(type);
+    if ((HasConstituentFlag(TypeFlag::NUMBER) && type->IsNumberLiteralType()) ||
+        (HasConstituentFlag(TypeFlag::STRING) && type->IsStringLiteralType()) ||
+        (HasConstituentFlag(TypeFlag::BIGINT) && type->IsBigintLiteralType()) ||
+        (HasConstituentFlag(TypeFlag::BOOLEAN) &&
+         type->IsBooleanLiteralType())) {
+      return;
     }
 
-    explicit UnionType(ArenaVector<Type *> &constituentTypes)
-        : Type(TypeFlag::UNION), constituentTypes_(constituentTypes)
-    {
-        for (auto *it : constituentTypes_) {
-            AddConstituentFlag(it->TypeFlags());
-        }
+    for (auto *it : constituentTypes_) {
+      if (relation->IsIdenticalTo(it, type)) {
+        return;
+      }
     }
 
-    const ArenaVector<Type *> &ConstituentTypes() const
-    {
-        return constituentTypes_;
-    }
+    AddConstituentFlag(type->TypeFlags());
+    constituentTypes_.push_back(type);
+  }
 
-    ArenaVector<Type *> &ConstituentTypes()
-    {
-        return constituentTypes_;
-    }
+  void AddConstituentFlag(TypeFlag flag) { constituentFlags_ |= flag; }
 
-    void AddConstituentType(Type *type, TypeRelation *relation)
-    {
-        CHECK_NOT_NULL(type);
-        if ((HasConstituentFlag(TypeFlag::NUMBER) && type->IsNumberLiteralType()) ||
-            (HasConstituentFlag(TypeFlag::STRING) && type->IsStringLiteralType()) ||
-            (HasConstituentFlag(TypeFlag::BIGINT) && type->IsBigintLiteralType()) ||
-            (HasConstituentFlag(TypeFlag::BOOLEAN) && type->IsBooleanLiteralType())) {
-            return;
-        }
+  void RemoveConstituentFlag(TypeFlag flag) { constituentFlags_ &= ~flag; }
 
-        for (auto *it : constituentTypes_) {
-            if (relation->IsIdenticalTo(it, type)) {
-                return;
-            }
-        }
+  bool HasConstituentFlag(TypeFlag flag) const {
+    return (constituentFlags_ & flag) != 0;
+  }
 
-        AddConstituentFlag(type->TypeFlags());
-        constituentTypes_.push_back(type);
-    }
+  std::unordered_map<util::StringView, binder::Variable *> &
+  CachedSyntheticPropertis() {
+    return cachedSynthecticProperties_;
+  }
 
-    void AddConstituentFlag(TypeFlag flag)
-    {
-        constituentFlags_ |= flag;
-    }
+  ObjectType *MergedObjectType() { return mergedObjectType_; }
 
-    void RemoveConstituentFlag(TypeFlag flag)
-    {
-        constituentFlags_ &= ~flag;
-    }
+  void SetMergedObjectType(ObjectType *type) { mergedObjectType_ = type; }
 
-    bool HasConstituentFlag(TypeFlag flag) const
-    {
-        return (constituentFlags_ & flag) != 0;
-    }
+  void ToString(std::stringstream &ss) const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  bool AssignmentSource(TypeRelation *relation, Type *target) override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 
-    std::unordered_map<util::StringView, binder::Variable *> &CachedSyntheticPropertis()
-    {
-        return cachedSynthecticProperties_;
-    }
-
-    ObjectType *MergedObjectType()
-    {
-        return mergedObjectType_;
-    }
-
-    void SetMergedObjectType(ObjectType *type)
-    {
-        mergedObjectType_ = type;
-    }
-
-    void ToString(std::stringstream &ss) const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    bool AssignmentSource(TypeRelation *relation, Type *target) override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
-
-    static void RemoveDuplicatedTypes(TypeRelation *relation, ArenaVector<Type *> &constituentTypes);
-    static Type *HandleUnionType(UnionType *unionType, GlobalTypesHolder *globalTypesHolder);
-    static void RemoveRedundantLiteralTypesFromUnion(UnionType *type);
+  static void RemoveDuplicatedTypes(TypeRelation *relation,
+                                    ArenaVector<Type *> &constituentTypes);
+  static Type *HandleUnionType(UnionType *unionType,
+                               GlobalTypesHolder *globalTypesHolder);
+  static void RemoveRedundantLiteralTypesFromUnion(UnionType *type);
 
 private:
-    static bool EachTypeRelatedToSomeType(TypeRelation *relation, UnionType *source, UnionType *target);
-    static bool TypeRelatedToSomeType(TypeRelation *relation, Type *source, UnionType *target);
+  static bool EachTypeRelatedToSomeType(TypeRelation *relation,
+                                        UnionType *source, UnionType *target);
+  static bool TypeRelatedToSomeType(TypeRelation *relation, Type *source,
+                                    UnionType *target);
 
-    ArenaVector<Type *> constituentTypes_;
-    TypeFlag constituentFlags_ {TypeFlag::NONE};
-    std::unordered_map<util::StringView, binder::Variable *> cachedSynthecticProperties_ {};
-    ObjectType *mergedObjectType_ {nullptr};
+  ArenaVector<Type *> constituentTypes_;
+  TypeFlag constituentFlags_{TypeFlag::NONE};
+  std::unordered_map<util::StringView, binder::Variable *>
+      cachedSynthecticProperties_{};
+  ObjectType *mergedObjectType_{nullptr};
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_UNION_TYPE_H */

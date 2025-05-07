@@ -18,6 +18,8 @@
 #include <ostream>
 #include <vector>
 
+#include "html_to_span.h"
+#include "span_to_html.h"
 #include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/mock/core/render/mock_paragraph.h"
@@ -29,8 +31,6 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/text_style.h"
 #include "core/components/text/text_theme.h"
-#include "html_to_span.h"
-#include "span_to_html.h"
 #include "core/components_ng/pattern/text/span/mutable_span_string.h"
 #include "core/components_ng/pattern/text/span/span_object.h"
 #include "core/components_ng/pattern/text/span/span_string.h"
@@ -399,16 +399,15 @@ HWTEST_F(HtmlConvertTestNg, HtmlConvert010, TestSize.Level1)
 
 HWTEST_F(HtmlConvertTestNg, HtmlConvert011, TestSize.Level1)
 {
-    const std::string multiHtml =
-        "<html>"
-        "<head>"
-        "</head>"
-        "<body>"
-        "<p style=\"font-size:50px;text-shadow: 0 0 3px red, green 0 0;\">"
-        "<span style=\"font-size:100px\">100fontsize</span>dddd当地经的123456<span "
-        "style=\"font-size:30px\">30fontsize</span>1232132</p>"
-        "</body>"
-        "</html>";
+    const std::string multiHtml = "<html>"
+                                  "<head>"
+                                  "</head>"
+                                  "<body>"
+                                  "<p style=\"font-size:50px;text-shadow: 0 0 3px red, green 0 0;\">"
+                                  "<span style=\"font-size:100px\">100fontsize</span>dddd当地经的123456<span "
+                                  "style=\"font-size:30px\">30fontsize</span>1232132</p>"
+                                  "</body>"
+                                  "</html>";
     HtmlToSpan toSpan;
     auto dstSpan = toSpan.ToSpanString(multiHtml);
     std::list<RefPtr<NG::SpanItem>> spans = dstSpan->GetSpanItems();

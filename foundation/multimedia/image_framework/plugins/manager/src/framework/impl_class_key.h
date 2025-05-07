@@ -24,13 +24,14 @@ class ImplClass;
 
 class ImplClassKey final : public AbsImplClassKey {
 public:
-    // must guarantee that the key object continue to be valid until all corresponding instances are destroyed.
-    explicit ImplClassKey(ImplClass &key) : implClass_(key) {};
-    ~ImplClassKey() = default;
-    void OnObjectDestroy() override;
+  // must guarantee that the key object continue to be valid until all
+  // corresponding instances are destroyed.
+  explicit ImplClassKey(ImplClass &key) : implClass_(key){};
+  ~ImplClassKey() = default;
+  void OnObjectDestroy() override;
 
 private:
-    ImplClass &implClass_;
+  ImplClass &implClass_;
 };
 } // namespace MultimediaPlugin
 } // namespace OHOS

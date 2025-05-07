@@ -20,8 +20,8 @@
 
 #include "adapter/preview/external/ability/context.h"
 #include "adapter/preview/external/ability/stage/stage_app_info.h"
-#include "adapter/preview/external/ability/stage/stage_pkg_context_info.h"
 #include "adapter/preview/external/ability/stage/stage_hap_module_info.h"
+#include "adapter/preview/external/ability/stage/stage_pkg_context_info.h"
 #include "base/json/json_util.h"
 #include "base/log/log.h"
 #include "base/memory/ace_type.h"
@@ -38,7 +38,7 @@ public:
     const RefPtr<StageAppInfo>& GetAppInfo() const;
     const RefPtr<StageHapModuleInfo>& GetHapModuleInfo() const;
     const RefPtr<StagePkgContextInfo>& GetPkgContextInfo() const;
-    
+
 private:
     RefPtr<StageAppInfo> appInfo_;
     RefPtr<StageHapModuleInfo> hapModuleInfo_;

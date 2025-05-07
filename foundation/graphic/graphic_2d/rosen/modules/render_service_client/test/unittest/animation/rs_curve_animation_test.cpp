@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSCurveAnimationTest : public RSAnimationBaseTest {
-};
+class RSCurveAnimationTest : public RSAnimationBaseTest {};
 
 /**
  * @tc.name: GetTimingCurveTest001
@@ -57,7 +56,7 @@ HWTEST_F(RSCurveAnimationTest, GetTimingCurveTest001, TestSize.Level1)
     EXPECT_TRUE(curveAnimation->IsRunning());
     EXPECT_TRUE(timingCurve.type_ == RSAnimationTimingCurve::CurveType::INTERPOLATING);
     NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSCurveAnimationTest GetTimingCurveTest001 end" ;
+    GTEST_LOG_(INFO) << "RSCurveAnimationTest GetTimingCurveTest001 end";
 }
 
 /**
@@ -123,7 +122,7 @@ HWTEST_F(RSCurveAnimationTest, GetTimingCurveTest003, TestSize.Level1)
     EXPECT_TRUE(curveAnimation->IsRunning());
     EXPECT_TRUE(timingCurve.type_ == RSAnimationTimingCurve::CurveType::INTERPOLATING);
     NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSCurveAnimationTest GetTimingCurveTest003 end" ;
+    GTEST_LOG_(INFO) << "RSCurveAnimationTest GetTimingCurveTest003 end";
 }
 
 /**
@@ -225,7 +224,7 @@ HWTEST_F(RSCurveAnimationTest, SetTimingCurveTest003, TestSize.Level1)
     EXPECT_TRUE(curveAnimation->IsRunning());
     EXPECT_TRUE(spring.type_ == RSAnimationTimingCurve::CurveType::SPRING);
     NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSCurveAnimationTest SetTimingCurveTest003 end" ;
+    GTEST_LOG_(INFO) << "RSCurveAnimationTest SetTimingCurveTest003 end";
 }
 
 /**
@@ -259,7 +258,7 @@ HWTEST_F(RSCurveAnimationTest, SetTimingCurveTest004, TestSize.Level1)
     EXPECT_TRUE(curveAnimation->IsRunning());
     EXPECT_TRUE(timingCurve.type_ == RSAnimationTimingCurve::CurveType::INTERPOLATING);
     NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSCurveAnimationTest SetTimingCurveTest004 end" ;
+    GTEST_LOG_(INFO) << "RSCurveAnimationTest SetTimingCurveTest004 end";
 }
 
 /**
@@ -281,9 +280,7 @@ HWTEST_F(RSCurveAnimationTest, RSNodeAnimateTest001, TestSize.Level1)
 
     RSAnimationTimingProtocol protocol;
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::LINEAR;
-    auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        property->Set(ANIMATION_END_BOUNDS);
-    });
+    auto animations = RSNode::Animate(protocol, curve, [&property]() { property->Set(ANIMATION_END_BOUNDS); });
     /**
      * @tc.steps: step2. start GetTimingCurve test
      */
@@ -334,7 +331,7 @@ HWTEST_F(RSCurveAnimationTest, SetIsCustomTest001, TestSize.Level1)
     EXPECT_TRUE(curveAnimation->IsRunning());
     EXPECT_TRUE(timingCurve.type_ == RSAnimationTimingCurve::CurveType::INTERPOLATING);
     NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSCurveAnimationTest SetTimingCurveTest004 end" ;
+    GTEST_LOG_(INFO) << "RSCurveAnimationTest SetTimingCurveTest004 end";
 }
 
 /**
@@ -369,7 +366,7 @@ HWTEST_F(RSCurveAnimationTest, SetIsCustomTest002, TestSize.Level1)
     EXPECT_TRUE(curveAnimation->IsRunning());
     EXPECT_TRUE(timingCurve.type_ == RSAnimationTimingCurve::CurveType::INTERPOLATING);
     NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSCurveAnimationTest SetIsCustomTest002 end" ;
+    GTEST_LOG_(INFO) << "RSCurveAnimationTest SetIsCustomTest002 end";
 }
 } // namespace Rosen
 } // namespace OHOS

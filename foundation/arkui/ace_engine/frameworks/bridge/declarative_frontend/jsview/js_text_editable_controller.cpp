@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_text_editable_controller.h"
+
+#include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 #include "frameworks/core/components_ng/pattern/text_field/text_field_model.h"
 
 namespace OHOS::Ace::Framework {

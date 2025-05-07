@@ -21,20 +21,19 @@
 namespace maplebe {
 class StoreLoadOpt {
 public:
-    StoreLoadOpt(CGFunc &func, MemPool &memPool) : cgFunc(func), memPool(memPool) {}
-    virtual ~StoreLoadOpt() = default;
-    virtual void Run() = 0;
-    std::string PhaseName() const
-    {
-        return "storeloadopt";
-    }
+  StoreLoadOpt(CGFunc &func, MemPool &memPool)
+      : cgFunc(func), memPool(memPool) {}
+  virtual ~StoreLoadOpt() = default;
+  virtual void Run() = 0;
+  std::string PhaseName() const { return "storeloadopt"; }
 
 protected:
-    CGFunc &cgFunc;
-    MemPool &memPool;
-    /* if the number of bbs is more than 500 or the number of insns is more than 9000, don't optimize. */
-    static constexpr uint32 kMaxBBNum = 500;
-    static constexpr uint32 kMaxInsnNum = 9000;
+  CGFunc &cgFunc;
+  MemPool &memPool;
+  /* if the number of bbs is more than 500 or the number of insns is more than
+   * 9000, don't optimize. */
+  static constexpr uint32 kMaxBBNum = 500;
+  static constexpr uint32 kMaxInsnNum = 9000;
 };
 
 MAPLE_FUNC_PHASE_DECLARE(CgStoreLoadOpt, maplebe::CGFunc)

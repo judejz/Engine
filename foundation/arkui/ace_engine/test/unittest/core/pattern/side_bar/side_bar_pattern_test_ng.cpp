@@ -16,6 +16,9 @@
 #include "gtest/gtest.h"
 #define private public
 #define protected public
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "base/memory/ref_counter.h"
 #include "base/memory/referenced.h"
 #include "core/animation/animator.h"
@@ -28,15 +31,13 @@
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/progress/progress_paint_property.h"
-#include "core/components_ng/pattern/side_bar/side_bar_container_paint_method.h"
 #include "core/components_ng/pattern/side_bar/side_bar_container_layout_property.h"
 #include "core/components_ng/pattern/side_bar/side_bar_container_model_ng.h"
+#include "core/components_ng/pattern/side_bar/side_bar_container_paint_method.h"
 #include "core/components_ng/pattern/side_bar/side_bar_container_pattern.h"
 #include "core/components_ng/pattern/side_bar/side_bar_theme.h"
 #include "core/components_v2/extensions/extension.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -648,8 +649,8 @@ HWTEST_F(SideBarPatternTestNg, SideBarPatternTestNg022, TestSize.Level1)
     ASSERT_NE(layoutProperty, nullptr);
     auto layoutWrapper = AceType::MakeRefPtr<LayoutWrapperNode>(hostNode, geometryNode, layoutProperty);
     ASSERT_NE(layoutWrapper, nullptr);
-    auto layoutAlgorithmWrapper = AceType::MakeRefPtr<LayoutAlgorithmWrapper>(
-        AceType::MakeRefPtr<SideBarContainerLayoutAlgorithm>());
+    auto layoutAlgorithmWrapper =
+        AceType::MakeRefPtr<LayoutAlgorithmWrapper>(AceType::MakeRefPtr<SideBarContainerLayoutAlgorithm>());
     ASSERT_NE(layoutAlgorithmWrapper, nullptr);
     layoutWrapper->SetLayoutAlgorithm(layoutAlgorithmWrapper);
 
@@ -1836,10 +1837,10 @@ HWTEST_F(SideBarPatternTestNg, SideBarPatternTestNg061, TestSize.Level1)
     auto nodeId = stack->ClaimNodeId();
     auto frameNode = FrameNode::CreateFrameNode("Test", nodeId, pattern);
     EXPECT_FALSE(frameNode == nullptr);
-    auto backButton = FrameNode::CreateFrameNode(
-        V2::BUTTON_ETS_TAG, 33, AceType::MakeRefPtr<SideBarContainerPattern>());
-    auto backButton1 = FrameNode::CreateFrameNode(
-        V2::BUTTON_ETS_TAG, 34, AceType::MakeRefPtr<SideBarContainerPattern>());
+    auto backButton =
+        FrameNode::CreateFrameNode(V2::BUTTON_ETS_TAG, 33, AceType::MakeRefPtr<SideBarContainerPattern>());
+    auto backButton1 =
+        FrameNode::CreateFrameNode(V2::BUTTON_ETS_TAG, 34, AceType::MakeRefPtr<SideBarContainerPattern>());
     frameNode->children_.push_back(backButton);
     frameNode->children_.push_back(backButton1);
     auto sideBarNode = pattern->GetControlButtonNode();

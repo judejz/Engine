@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_INDEXER_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_INDEXER_COMPOSED_ELEMENT_H
 
+#include "core/components_v2/indexer/indexer_element.h"
 #include "core/components_v2/indexer/render_indexer.h"
 #include "core/components_v2/indexer/render_indexer_item.h"
-#include "core/components_v2/indexer/indexer_element.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
 

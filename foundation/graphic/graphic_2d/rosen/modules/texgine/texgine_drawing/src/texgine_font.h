@@ -19,7 +19,6 @@
 #include <memory>
 
 #include "drawing.h"
-
 #include "texgine_font_metrics.h"
 #include "texgine_typeface.h"
 
@@ -79,6 +78,7 @@ public:
     void SetSkewX();
 
     void SetBold();
+
 private:
     std::shared_ptr<RSFont> font_ = std::make_shared<RSFont>();
 };

@@ -16,8 +16,8 @@
 #ifndef X509_CERT_CHAIN_VALIDATOR_OEPNSSL_H
 #define X509_CERT_CHAIN_VALIDATOR_OEPNSSL_H
 
-#include "cf_result.h"
 #include "cert_chain_validator_spi.h"
+#include "cf_result.h"
 
 #ifdef __cplusplus
 extern "C" {

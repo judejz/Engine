@@ -33,7 +33,7 @@ namespace OHOS::Ace {
 namespace {
 constexpr int32_t GRID_COUNT = 2;
 constexpr int32_t MAX_LINES = 6;
-}
+} // namespace
 
 class AgingAdapationDialogTheme : public virtual Theme {
     DECLARE_ACE_TYPE(AgingAdapationDialogTheme, Theme);
@@ -141,7 +141,7 @@ public:
     {
         return dialogFontSize_;
     }
-    
+
     const Color& GetDialogIconColor() const
     {
         return dialogIconColor_;

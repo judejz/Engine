@@ -29,44 +29,46 @@ namespace Media {
 namespace OSAL {
 class Task {
 public:
-    explicit Task(std::string name, ThreadPriority priority = ThreadPriority::HIGH);
+  explicit Task(std::string name,
+                ThreadPriority priority = ThreadPriority::HIGH);
 
-    explicit Task(std::string name, std::function<void()> handler, ThreadPriority priority = ThreadPriority::HIGH);
+  explicit Task(std::string name, std::function<void()> handler,
+                ThreadPriority priority = ThreadPriority::HIGH);
 
-    virtual ~Task();
+  virtual ~Task();
 
-    virtual void Start();
+  virtual void Start();
 
-    virtual void Stop();
+  virtual void Stop();
 
-    virtual void StopAsync();
+  virtual void StopAsync();
 
-    virtual void Pause();
+  virtual void Pause();
 
-    virtual void PauseAsync();
+  virtual void PauseAsync();
 
-    virtual void DoTask();
+  virtual void DoTask();
 
-    void RegisterHandler(std::function<void()> handler);
+  void RegisterHandler(std::function<void()> handler);
 
 private:
-    enum class RunningState {
-        STARTED,
-        PAUSING,
-        PAUSED,
-        STOPPING,
-        STOPPED,
-    };
+  enum class RunningState {
+    STARTED,
+    PAUSING,
+    PAUSED,
+    STOPPING,
+    STOPPED,
+  };
 
-    void Run();
+  void Run();
 
-    const std::string name_;
-    const ThreadPriority priority_;
-    std::atomic<RunningState> runningState_{RunningState::PAUSED};
-    std::function<void()> handler_ = [this] { DoTask(); };
-    std::unique_ptr<OSAL::Thread> loop_;
-    OSAL::Mutex stateMutex_{};
-    OSAL::ConditionVariable syncCond_{};
+  const std::string name_;
+  const ThreadPriority priority_;
+  std::atomic<RunningState> runningState_{RunningState::PAUSED};
+  std::function<void()> handler_ = [this] { DoTask(); };
+  std::unique_ptr<OSAL::Thread> loop_;
+  OSAL::Mutex stateMutex_{};
+  OSAL::ConditionVariable syncCond_{};
 };
 } // namespace OSAL
 } // namespace Media

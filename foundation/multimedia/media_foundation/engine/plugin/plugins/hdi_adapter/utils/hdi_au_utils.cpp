@@ -17,8 +17,8 @@
 
 #include "hdi_au_utils.h"
 
-#include <utility>
 #include <map>
+#include <utility>
 
 namespace OHOS {
 namespace Media {
@@ -26,26 +26,38 @@ namespace Plugin {
 namespace HosLite {
 namespace {
 struct PluginHdiAudioFormatTable {
-    AudioFormat hFormat;
-    bool isSigned;
-    bool isInterleaved;
-    bool isBigEndian;
-    OHOS::Media::Plugin::AudioSampleFormat pFormat;
+  AudioFormat hFormat;
+  bool isSigned;
+  bool isInterleaved;
+  bool isBigEndian;
+  OHOS::Media::Plugin::AudioSampleFormat pFormat;
 };
 
 PluginHdiAudioFormatTable g_phft[] = {
-    {AUDIO_FORMAT_TYPE_PCM_8_BIT, false, true, false, OHOS::Media::Plugin::AudioSampleFormat::U8},
-    {AUDIO_FORMAT_TYPE_PCM_8_BIT, false, false, false, OHOS::Media::Plugin::AudioSampleFormat::U8P},
-    {AUDIO_FORMAT_TYPE_PCM_8_BIT, true, true, false, OHOS::Media::Plugin::AudioSampleFormat::S8},
-    {AUDIO_FORMAT_TYPE_PCM_8_BIT, true, false, false, OHOS::Media::Plugin::AudioSampleFormat::S8P},
-    {AUDIO_FORMAT_TYPE_PCM_16_BIT, false, true, false, OHOS::Media::Plugin::AudioSampleFormat::U16},
-    {AUDIO_FORMAT_TYPE_PCM_16_BIT, false, false, false, OHOS::Media::Plugin::AudioSampleFormat::U16P},
-    {AUDIO_FORMAT_TYPE_PCM_16_BIT, true, true, false, OHOS::Media::Plugin::AudioSampleFormat::S16},
-    {AUDIO_FORMAT_TYPE_PCM_16_BIT, true, false, false, OHOS::Media::Plugin::AudioSampleFormat::S16P},
-    {AUDIO_FORMAT_TYPE_PCM_32_BIT, false, true, false, OHOS::Media::Plugin::AudioSampleFormat::U32},
-    {AUDIO_FORMAT_TYPE_PCM_32_BIT, false, false, false, OHOS::Media::Plugin::AudioSampleFormat::U32P},
-    {AUDIO_FORMAT_TYPE_PCM_32_BIT, true, true, false, OHOS::Media::Plugin::AudioSampleFormat::S32},
-    {AUDIO_FORMAT_TYPE_PCM_32_BIT, true, false, false, OHOS::Media::Plugin::AudioSampleFormat::S32P},
+    {AUDIO_FORMAT_TYPE_PCM_8_BIT, false, true, false,
+     OHOS::Media::Plugin::AudioSampleFormat::U8},
+    {AUDIO_FORMAT_TYPE_PCM_8_BIT, false, false, false,
+     OHOS::Media::Plugin::AudioSampleFormat::U8P},
+    {AUDIO_FORMAT_TYPE_PCM_8_BIT, true, true, false,
+     OHOS::Media::Plugin::AudioSampleFormat::S8},
+    {AUDIO_FORMAT_TYPE_PCM_8_BIT, true, false, false,
+     OHOS::Media::Plugin::AudioSampleFormat::S8P},
+    {AUDIO_FORMAT_TYPE_PCM_16_BIT, false, true, false,
+     OHOS::Media::Plugin::AudioSampleFormat::U16},
+    {AUDIO_FORMAT_TYPE_PCM_16_BIT, false, false, false,
+     OHOS::Media::Plugin::AudioSampleFormat::U16P},
+    {AUDIO_FORMAT_TYPE_PCM_16_BIT, true, true, false,
+     OHOS::Media::Plugin::AudioSampleFormat::S16},
+    {AUDIO_FORMAT_TYPE_PCM_16_BIT, true, false, false,
+     OHOS::Media::Plugin::AudioSampleFormat::S16P},
+    {AUDIO_FORMAT_TYPE_PCM_32_BIT, false, true, false,
+     OHOS::Media::Plugin::AudioSampleFormat::U32},
+    {AUDIO_FORMAT_TYPE_PCM_32_BIT, false, false, false,
+     OHOS::Media::Plugin::AudioSampleFormat::U32P},
+    {AUDIO_FORMAT_TYPE_PCM_32_BIT, true, true, false,
+     OHOS::Media::Plugin::AudioSampleFormat::S32},
+    {AUDIO_FORMAT_TYPE_PCM_32_BIT, true, false, false,
+     OHOS::Media::Plugin::AudioSampleFormat::S32P},
 };
 
 std::pair<uint32_t, AudioSampleRatesMask> g_phst[] = {
@@ -63,142 +75,164 @@ std::pair<uint32_t, AudioSampleRatesMask> g_phst[] = {
     {96000, AUDIO_SAMPLE_RATE_MASK_96000},
 };
 
-std::pair<OHOS::Media::Plugin::AudioChannelLayout, AudioChannelMask> g_phcmt[] = {
-    {OHOS::Media::Plugin::AudioChannelLayout::MONO, AUDIO_CHANNEL_MONO},
-    {OHOS::Media::Plugin::AudioChannelLayout::STEREO, AUDIO_CHANNEL_STEREO}
-};
+std::pair<OHOS::Media::Plugin::AudioChannelLayout, AudioChannelMask> g_phcmt[] =
+    {{OHOS::Media::Plugin::AudioChannelLayout::MONO, AUDIO_CHANNEL_MONO},
+     {OHOS::Media::Plugin::AudioChannelLayout::STEREO, AUDIO_CHANNEL_STEREO}};
 } // namespace
 
-bool PluginAuFormat2HdiAttrs(OHOS::Media::Plugin::AudioSampleFormat pFormat, AudioSampleAttributes& attrs)
-{
-    for (const auto& item : g_phft) {
-        if (item.pFormat == pFormat) {
-            attrs.format = item.hFormat;
-            attrs.isSignedData = item.isSigned;
-            attrs.isBigEndian = item.isBigEndian;
-            attrs.interleaved = item.isInterleaved;
-            return true;
-        }
+bool PluginAuFormat2HdiAttrs(OHOS::Media::Plugin::AudioSampleFormat pFormat,
+                             AudioSampleAttributes &attrs) {
+  for (const auto &item : g_phft) {
+    if (item.pFormat == pFormat) {
+      attrs.format = item.hFormat;
+      attrs.isSignedData = item.isSigned;
+      attrs.isBigEndian = item.isBigEndian;
+      attrs.interleaved = item.isInterleaved;
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
-bool HdiAuFormat2PluginFormat(::AudioSampleFormat hdiAudioFormat, OHOS::Media::Plugin::AudioSampleFormat& pluginFormat)
-{
-    using PluginAudioSampleFormat = OHOS::Media::Plugin::AudioSampleFormat;
-    static const std::map<::AudioSampleFormat, PluginAudioSampleFormat> formatMap = {
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U8, PluginAudioSampleFormat::U8},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U8P, PluginAudioSampleFormat::U8P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S8, PluginAudioSampleFormat::S8},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S8P, PluginAudioSampleFormat::S8P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U16, PluginAudioSampleFormat::U16},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U16P, PluginAudioSampleFormat::U16P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S16, PluginAudioSampleFormat::S16},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S16P, PluginAudioSampleFormat::S16P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U24, PluginAudioSampleFormat::U24},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U24, PluginAudioSampleFormat::U24P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S24, PluginAudioSampleFormat::S24},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S24P, PluginAudioSampleFormat::S24P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U32, PluginAudioSampleFormat::U32},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U32P, PluginAudioSampleFormat::U32P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S32, PluginAudioSampleFormat::S32},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S32P, PluginAudioSampleFormat::S32P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U64, PluginAudioSampleFormat::U64},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U64P, PluginAudioSampleFormat::U64P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S64, PluginAudioSampleFormat::S64},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S64, PluginAudioSampleFormat::S64P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_F32, PluginAudioSampleFormat::F32},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_F32P, PluginAudioSampleFormat::F32P},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_F64, PluginAudioSampleFormat::F64},
-        {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_F64P, PluginAudioSampleFormat::F64P},
-    };
-    if (formatMap.count(hdiAudioFormat) == 0) {
-        return false;
-    }
-    pluginFormat = formatMap.find(hdiAudioFormat)->second;
-    return true;
+bool HdiAuFormat2PluginFormat(
+    ::AudioSampleFormat hdiAudioFormat,
+    OHOS::Media::Plugin::AudioSampleFormat &pluginFormat) {
+  using PluginAudioSampleFormat = OHOS::Media::Plugin::AudioSampleFormat;
+  static const std::map<::AudioSampleFormat, PluginAudioSampleFormat>
+      formatMap = {
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U8,
+           PluginAudioSampleFormat::U8},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U8P,
+           PluginAudioSampleFormat::U8P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S8,
+           PluginAudioSampleFormat::S8},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S8P,
+           PluginAudioSampleFormat::S8P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U16,
+           PluginAudioSampleFormat::U16},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U16P,
+           PluginAudioSampleFormat::U16P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S16,
+           PluginAudioSampleFormat::S16},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S16P,
+           PluginAudioSampleFormat::S16P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U24,
+           PluginAudioSampleFormat::U24},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U24,
+           PluginAudioSampleFormat::U24P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S24,
+           PluginAudioSampleFormat::S24},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S24P,
+           PluginAudioSampleFormat::S24P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U32,
+           PluginAudioSampleFormat::U32},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U32P,
+           PluginAudioSampleFormat::U32P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S32,
+           PluginAudioSampleFormat::S32},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S32P,
+           PluginAudioSampleFormat::S32P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U64,
+           PluginAudioSampleFormat::U64},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_U64P,
+           PluginAudioSampleFormat::U64P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S64,
+           PluginAudioSampleFormat::S64},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_S64,
+           PluginAudioSampleFormat::S64P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_F32,
+           PluginAudioSampleFormat::F32},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_F32P,
+           PluginAudioSampleFormat::F32P},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_F64,
+           PluginAudioSampleFormat::F64},
+          {::AudioSampleFormat::AUDIO_SAMPLE_FORMAT_F64P,
+           PluginAudioSampleFormat::F64P},
+      };
+  if (formatMap.count(hdiAudioFormat) == 0) {
+    return false;
+  }
+  pluginFormat = formatMap.find(hdiAudioFormat)->second;
+  return true;
 }
 
-bool HdiAttrs2PluginAuFormat(AudioSampleAttributes attrs, OHOS::Media::Plugin::AudioSampleFormat& pFormat)
-{
-    for (const auto& item : g_phft) {
-        if (attrs.format == item.hFormat && attrs.isSignedData == item.isSigned &&
-            attrs.interleaved == item.isInterleaved && attrs.isBigEndian == item.isBigEndian) {
-            pFormat = item.pFormat;
-            return true;
-        }
+bool HdiAttrs2PluginAuFormat(AudioSampleAttributes attrs,
+                             OHOS::Media::Plugin::AudioSampleFormat &pFormat) {
+  for (const auto &item : g_phft) {
+    if (attrs.format == item.hFormat && attrs.isSignedData == item.isSigned &&
+        attrs.interleaved == item.isInterleaved &&
+        attrs.isBigEndian == item.isBigEndian) {
+      pFormat = item.pFormat;
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
-bool PluginSampleRate2HdiRate(uint32_t pRate, AudioSampleRatesMask& mask)
-{
-    for (const auto& item : g_phst) {
-        if (item.first == pRate) {
-            mask = item.second;
-            return true;
-        }
+bool PluginSampleRate2HdiRate(uint32_t pRate, AudioSampleRatesMask &mask) {
+  for (const auto &item : g_phst) {
+    if (item.first == pRate) {
+      mask = item.second;
+      return true;
     }
-    mask = AUDIO_SAMPLE_RATE_MASK_INVALID;
-    return false;
+  }
+  mask = AUDIO_SAMPLE_RATE_MASK_INVALID;
+  return false;
 }
 
-std::vector<uint32_t> HdiSampleRatesMask2PluginRates(uint32_t mask)
-{
-    std::vector<uint32_t> ret;
-    for (const auto& pairKey : g_phst) {
-        if ((static_cast<uint32_t>(pairKey.second) & mask) != 0) {
-            ret.emplace_back(pairKey.first);
-        }
+std::vector<uint32_t> HdiSampleRatesMask2PluginRates(uint32_t mask) {
+  std::vector<uint32_t> ret;
+  for (const auto &pairKey : g_phst) {
+    if ((static_cast<uint32_t>(pairKey.second) & mask) != 0) {
+      ret.emplace_back(pairKey.first);
     }
-    return ret;
+  }
+  return ret;
 }
 
-bool HdiRate2PluginSampleRate(AudioSampleRatesMask mask, uint32_t& pRate)
-{
-    for (const auto& item : g_phst) {
-        if (item.second == mask) {
-            pRate = item.first;
-            return true;
-        }
+bool HdiRate2PluginSampleRate(AudioSampleRatesMask mask, uint32_t &pRate) {
+  for (const auto &item : g_phst) {
+    if (item.second == mask) {
+      pRate = item.first;
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
-bool PluginChannelLayout2HdiMask(OHOS::Media::Plugin::AudioChannelLayout layout, AudioChannelMask& mask)
-{
-    for (const auto& item : g_phcmt) {
-        if (item.first == layout) {
-            mask = item.second;
-            return true;
-        }
+bool PluginChannelLayout2HdiMask(OHOS::Media::Plugin::AudioChannelLayout layout,
+                                 AudioChannelMask &mask) {
+  for (const auto &item : g_phcmt) {
+    if (item.first == layout) {
+      mask = item.second;
+      return true;
     }
-    return false;
+  }
+  return false;
 }
-bool HdiMask2PluginChannelLayout(AudioChannelMask mask, OHOS::Media::Plugin::AudioChannelLayout& layout)
-{
-    for (const auto& item : g_phcmt) {
-        if (item.second == mask) {
-            layout = item.first;
-            return true;
-        }
+bool HdiMask2PluginChannelLayout(
+    AudioChannelMask mask, OHOS::Media::Plugin::AudioChannelLayout &layout) {
+  for (const auto &item : g_phcmt) {
+    if (item.second == mask) {
+      layout = item.first;
+      return true;
     }
-    return false;
+  }
+  return false;
 }
-int32_t GetPcmBytes(AudioFormat format)
-{
-    switch (format) {
-        case AUDIO_FORMAT_TYPE_PCM_8_BIT:
-            return 1;
-        case AUDIO_FORMAT_TYPE_PCM_16_BIT:
-            return 2; // 2
-        case AUDIO_FORMAT_TYPE_PCM_24_BIT:
-            return 3; // 3
-        case AUDIO_FORMAT_TYPE_PCM_32_BIT:
-            return 4; // 4
-        default:
-            return 0;
-    }
+int32_t GetPcmBytes(AudioFormat format) {
+  switch (format) {
+  case AUDIO_FORMAT_TYPE_PCM_8_BIT:
+    return 1;
+  case AUDIO_FORMAT_TYPE_PCM_16_BIT:
+    return 2; // 2
+  case AUDIO_FORMAT_TYPE_PCM_24_BIT:
+    return 3; // 3
+  case AUDIO_FORMAT_TYPE_PCM_32_BIT:
+    return 4; // 4
+  default:
+    return 0;
+  }
 }
 } // namespace HosLite
 } // namespace Plugin

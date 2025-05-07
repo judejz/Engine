@@ -50,7 +50,7 @@ public:
 
     void CallResRegisterMethod(
         const Method& method, const std::string& param, const std::function<void(std::string&)>& callback = nullptr);
-    
+
     void CallSyncResRegisterMethod(
         const Method& method, const std::string& param, const std::function<void(std::string&)>& callback = nullptr);
 

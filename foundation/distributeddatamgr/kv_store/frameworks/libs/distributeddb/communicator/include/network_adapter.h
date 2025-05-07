@@ -16,81 +16,89 @@
 #ifndef NETWORK_ADAPTER_H
 #define NETWORK_ADAPTER_H
 
-#include <set>
-#include <map>
-#include <mutex>
-#include <atomic>
-#include <memory>
-#include <condition_variable>
 #include "iadapter.h"
 #include "iprocess_communicator.h"
+#include <atomic>
+#include <condition_variable>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <set>
 
 namespace DistributedDB {
 class NetworkAdapter : public IAdapter {
 public:
-    NetworkAdapter();
-    explicit NetworkAdapter(const std::string &inProcessLabel);
-    NetworkAdapter(const std::string &inProcessLabel, const std::shared_ptr<IProcessCommunicator> &inCommunicator);
+  NetworkAdapter();
+  explicit NetworkAdapter(const std::string &inProcessLabel);
+  NetworkAdapter(const std::string &inProcessLabel,
+                 const std::shared_ptr<IProcessCommunicator> &inCommunicator);
 
-    ~NetworkAdapter() override;
+  ~NetworkAdapter() override;
 
-    int StartAdapter() override;
-    void StopAdapter() override;
+  int StartAdapter() override;
+  void StopAdapter() override;
 
-    uint32_t GetMtuSize() override;
-    uint32_t GetMtuSize(const std::string &target) override;
+  uint32_t GetMtuSize() override;
+  uint32_t GetMtuSize(const std::string &target) override;
 
-    uint32_t GetTimeout() override;
-    uint32_t GetTimeout(const std::string &target) override;
-    int GetLocalIdentity(std::string &outTarget) override;
+  uint32_t GetTimeout() override;
+  uint32_t GetTimeout(const std::string &target) override;
+  int GetLocalIdentity(std::string &outTarget) override;
 
-    int SendBytes(const std::string &dstTarget, const uint8_t *bytes, uint32_t length,
-        uint32_t totalLength) override;
+  int SendBytes(const std::string &dstTarget, const uint8_t *bytes,
+                uint32_t length, uint32_t totalLength) override;
 
-    int RegBytesReceiveCallback(const BytesReceiveCallback &onReceive, const Finalizer &inOper) override;
-    int RegTargetChangeCallback(const TargetChangeCallback &onChange, const Finalizer &inOper) override;
-    int RegSendableCallback(const SendableCallback &onSendable, const Finalizer &inOper) override;
+  int RegBytesReceiveCallback(const BytesReceiveCallback &onReceive,
+                              const Finalizer &inOper) override;
+  int RegTargetChangeCallback(const TargetChangeCallback &onChange,
+                              const Finalizer &inOper) override;
+  int RegSendableCallback(const SendableCallback &onSendable,
+                          const Finalizer &inOper) override;
 
-    bool IsDeviceOnline(const std::string &device) override;
-    std::shared_ptr<ExtendHeaderHandle> GetExtendHeaderHandle(const ExtendInfo &paramInfo) override;
+  bool IsDeviceOnline(const std::string &device) override;
+  std::shared_ptr<ExtendHeaderHandle>
+  GetExtendHeaderHandle(const ExtendInfo &paramInfo) override;
 
 private:
-    void OnDataReceiveHandler(const DeviceInfos &srcDevInfo, const uint8_t *data, uint32_t length);
-    void OnDeviceChangeHandler(const DeviceInfos &devInfo, bool isOnline);
-    void OnSendAbleHandler(const DeviceInfos &devInfo);
+  void OnDataReceiveHandler(const DeviceInfos &srcDevInfo, const uint8_t *data,
+                            uint32_t length);
+  void OnDeviceChangeHandler(const DeviceInfos &devInfo, bool isOnline);
+  void OnSendAbleHandler(const DeviceInfos &devInfo);
 
-    void SearchOnlineRemoteDeviceAtStartup();
-    void CheckDeviceOnlineAfterReception(const DeviceInfos &devInfo);
-    void CheckDeviceOfflineAfterSendFail(const DeviceInfos &devInfo);
+  void SearchOnlineRemoteDeviceAtStartup();
+  void CheckDeviceOnlineAfterReception(const DeviceInfos &devInfo);
+  void CheckDeviceOfflineAfterSendFail(const DeviceInfos &devInfo);
 
-    std::string processLabel_;
-    std::shared_ptr<IProcessCommunicator> processCommunicator_;
+  std::string processLabel_;
+  std::shared_ptr<IProcessCommunicator> processCommunicator_;
 
-    // For protecting "LocalIdentity" and "MtuSize", these info only need to get from peripheral interface once
-    mutable std::mutex identityMutex_;
+  // For protecting "LocalIdentity" and "MtuSize", these info only need to get
+  // from peripheral interface once
+  mutable std::mutex identityMutex_;
 
-    std::string localIdentity_;
-    mutable std::mutex mtuSizeMutex_;
-    bool isMtuSizeValid_ = false;
-    uint32_t mtuSize_ = 0;
-    std::map<std::string, uint32_t> devMapMtuSize_;
+  std::string localIdentity_;
+  mutable std::mutex mtuSizeMutex_;
+  bool isMtuSizeValid_ = false;
+  uint32_t mtuSize_ = 0;
+  std::map<std::string, uint32_t> devMapMtuSize_;
 
-    mutable std::mutex onlineRemoteDevMutex_;
-    std::set<std::string> onlineRemoteDev_; // Refer to devices that has peer process
+  mutable std::mutex onlineRemoteDevMutex_;
+  std::set<std::string>
+      onlineRemoteDev_; // Refer to devices that has peer process
 
-    std::atomic<int> pendingAsyncTaskCount_{0};
-    mutable std::mutex asyncTaskDoneMutex_;
-    std::condition_variable asyncTaskDoneCv_;
+  std::atomic<int> pendingAsyncTaskCount_{0};
+  mutable std::mutex asyncTaskDoneMutex_;
+  std::condition_variable asyncTaskDoneCv_;
 
-    BytesReceiveCallback onReceiveHandle_;
-    TargetChangeCallback onChangeHandle_;
-    SendableCallback onSendableHandle_;
-    Finalizer onReceiveFinalizer_;
-    Finalizer onChangeFinalizer_;
-    Finalizer onSendableFinalizer_;
-    mutable std::mutex onReceiveMutex_;
-    mutable std::mutex onChangeMutex_;
-    mutable std::mutex onSendableMutex_;
+  BytesReceiveCallback onReceiveHandle_;
+  TargetChangeCallback onChangeHandle_;
+  SendableCallback onSendableHandle_;
+  Finalizer onReceiveFinalizer_;
+  Finalizer onChangeFinalizer_;
+  Finalizer onSendableFinalizer_;
+  mutable std::mutex onReceiveMutex_;
+  mutable std::mutex onChangeMutex_;
+  mutable std::mutex onSendableMutex_;
 };
 } // namespace DistributedDB
 

@@ -17,11 +17,12 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_LIST_RENDER_LIST_ITEM_GROUP_H
 
 #include <stdint.h>
-#include "core/components_v2/list/list_item_group_component.h"
+
 #include "base/geometry/dimension.h"
 #include "core/components_v2/list/list_component.h"
 #include "core/components_v2/list/list_item_component.h"
 #include "core/components_v2/list/list_item_generator.h"
+#include "core/components_v2/list/list_item_group_component.h"
 #include "core/components_v2/list/render_list_item.h"
 #include "core/gestures/long_press_recognizer.h"
 
@@ -136,7 +137,7 @@ public:
     void RecycleListItem(size_t index);
     size_t TotalCount();
     RefPtr<RenderNode> GetRenderNode();
-    void SetItemGroupLayoutParam(const ListItemLayoutParam &param);
+    void SetItemGroupLayoutParam(const ListItemLayoutParam& param);
     void SetChainOffset(double offset);
     void SetRenderNode(const WeakPtr<RenderNode>& renderNode)
     {

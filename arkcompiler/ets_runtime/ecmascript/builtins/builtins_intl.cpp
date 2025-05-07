@@ -22,19 +22,19 @@
 
 namespace panda::ecmascript::builtins {
 // 8.2.1 Intl.getCanonicalLocales ( locales )
-JSTaggedValue BuiltinsIntl::GetCanonicalLocales(EcmaRuntimeCallInfo *argv)
-{
-    JSThread *thread = argv->GetThread();
-    BUILTINS_API_TRACE(thread, Intl, GetCanonicalLocales);
-    [[maybe_unused]] EcmaHandleScope scope(thread);
+JSTaggedValue BuiltinsIntl::GetCanonicalLocales(EcmaRuntimeCallInfo *argv) {
+  JSThread *thread = argv->GetThread();
+  BUILTINS_API_TRACE(thread, Intl, GetCanonicalLocales);
+  [[maybe_unused]] EcmaHandleScope scope(thread);
 
-    // 1.Let ll be ? CanonicalizeLocaleList(locales).
-    JSHandle<JSTaggedValue> locales = GetCallArg(argv, 0);
-    JSHandle<TaggedArray> elements = intl::LocaleHelper::CanonicalizeLocaleList(thread, locales);
-    RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
+  // 1.Let ll be ? CanonicalizeLocaleList(locales).
+  JSHandle<JSTaggedValue> locales = GetCallArg(argv, 0);
+  JSHandle<TaggedArray> elements =
+      intl::LocaleHelper::CanonicalizeLocaleList(thread, locales);
+  RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
 
-    // 2.Return CreateArrayFromList(ll).
-    JSHandle<JSArray> result = JSArray::CreateArrayFromList(thread, elements);
-    return result.GetTaggedValue();
+  // 2.Return CreateArrayFromList(ll).
+  JSHandle<JSArray> result = JSArray::CreateArrayFromList(thread, elements);
+  return result.GetTaggedValue();
 }
-}  // namespace panda::ecmascript::builtins
+} // namespace panda::ecmascript::builtins

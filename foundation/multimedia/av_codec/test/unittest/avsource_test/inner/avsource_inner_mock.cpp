@@ -17,48 +17,42 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-int32_t AVSourceInnerMock::Destroy()
-{
-    if (source_ != nullptr) {
-        source_ = nullptr;
-        return AV_ERR_OK;
-    }
-    return AV_ERR_UNKNOWN;
+int32_t AVSourceInnerMock::Destroy() {
+  if (source_ != nullptr) {
+    source_ = nullptr;
+    return AV_ERR_OK;
+  }
+  return AV_ERR_UNKNOWN;
 }
 
-std::shared_ptr<FormatMock> AVSourceInnerMock::GetSourceFormat()
-{
-    if (source_ != nullptr) {
-        Format format;
-        source_->GetSourceFormat(format);
-        return std::make_shared<AVFormatInnerMock>(format);
-    }
-    return nullptr;
+std::shared_ptr<FormatMock> AVSourceInnerMock::GetSourceFormat() {
+  if (source_ != nullptr) {
+    Format format;
+    source_->GetSourceFormat(format);
+    return std::make_shared<AVFormatInnerMock>(format);
+  }
+  return nullptr;
 }
 
-std::shared_ptr<FormatMock> AVSourceInnerMock::GetTrackFormat(uint32_t trackIndex)
-{
-    if (source_ != nullptr) {
-        Format format;
-        source_->GetTrackFormat(format, trackIndex);
-        return std::make_shared<AVFormatInnerMock>(format);
-    }
-    return nullptr;
+std::shared_ptr<FormatMock>
+AVSourceInnerMock::GetTrackFormat(uint32_t trackIndex) {
+  if (source_ != nullptr) {
+    Format format;
+    source_->GetTrackFormat(format, trackIndex);
+    return std::make_shared<AVFormatInnerMock>(format);
+  }
+  return nullptr;
 }
 
-std::shared_ptr<FormatMock> AVSourceInnerMock::GetUserData()
-{
-    if (source_ != nullptr) {
-        Format format;
-        source_->GetUserMeta(format);
-        return std::make_shared<AVFormatInnerMock>(format);
-    }
-    return nullptr;
+std::shared_ptr<FormatMock> AVSourceInnerMock::GetUserData() {
+  if (source_ != nullptr) {
+    Format format;
+    source_->GetUserMeta(format);
+    return std::make_shared<AVFormatInnerMock>(format);
+  }
+  return nullptr;
 }
 
-std::shared_ptr<AVSource> AVSourceInnerMock::GetAVSource()
-{
-    return source_;
-}
+std::shared_ptr<AVSource> AVSourceInnerMock::GetAVSource() { return source_; }
 } // namespace MediaAVCodec
 } // namespace OHOS

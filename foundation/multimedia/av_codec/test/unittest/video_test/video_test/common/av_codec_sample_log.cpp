@@ -19,7 +19,8 @@
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
-const bool VERBOSE_LOG = OHOS::system::GetBoolParameter("OHOS.Media.AVCodecSample.VerboseLog", false);
-} // Sample
-} // MediaAVCodec
-} // OHOS
+const bool VERBOSE_LOG = OHOS::system::GetBoolParameter(
+    "OHOS.Media.AVCodecSample.VerboseLog", false);
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

@@ -22,101 +22,109 @@
 
 namespace panda::ecmascript {
 
-#define ELEMENTS_KIND_INIT_HCLASS_LIST(V)           \
-    V(NONE)                                         \
-    V(HOLE)                                         \
-    V(INT)                                          \
-    V(NUMBER)                                       \
-    V(STRING)                                       \
-    V(OBJECT)                                       \
-    V(TAGGED)                                       \
-    V(HOLE_INT)                                     \
-    V(HOLE_NUMBER)                                  \
-    V(HOLE_STRING)                                  \
-    V(HOLE_OBJECT)                                  \
-    V(HOLE_TAGGED)
+#define ELEMENTS_KIND_INIT_HCLASS_LIST(V)                                      \
+  V(NONE)                                                                      \
+  V(HOLE)                                                                      \
+  V(INT)                                                                       \
+  V(NUMBER)                                                                    \
+  V(STRING)                                                                    \
+  V(OBJECT)                                                                    \
+  V(TAGGED)                                                                    \
+  V(HOLE_INT)                                                                  \
+  V(HOLE_NUMBER)                                                               \
+  V(HOLE_STRING)                                                               \
+  V(HOLE_OBJECT)                                                               \
+  V(HOLE_TAGGED)
 
 enum class ElementsKind : uint8_t {
-    NONE = 0x00UL,
-    HOLE = 0x01UL,
-    INT = 0x1UL << 1,      // 2
-    NUMBER = (0x1UL << 2) | INT, // 6
-    STRING = 0x1UL << 3,   // 8
-    OBJECT = 0x1UL << 4,   // 16
-    TAGGED = 0x1EUL,       // 30
-    HOLE_INT = HOLE | INT,
-    HOLE_NUMBER = HOLE | NUMBER,
-    HOLE_STRING = HOLE | STRING,
-    HOLE_OBJECT = HOLE | OBJECT,
-    HOLE_TAGGED = HOLE | TAGGED,
-    GENERIC = HOLE_TAGGED,
-    DICTIONARY = HOLE_TAGGED,
+  NONE = 0x00UL,
+  HOLE = 0x01UL,
+  INT = 0x1UL << 1,            // 2
+  NUMBER = (0x1UL << 2) | INT, // 6
+  STRING = 0x1UL << 3,         // 8
+  OBJECT = 0x1UL << 4,         // 16
+  TAGGED = 0x1EUL,             // 30
+  HOLE_INT = HOLE | INT,
+  HOLE_NUMBER = HOLE | NUMBER,
+  HOLE_STRING = HOLE | STRING,
+  HOLE_OBJECT = HOLE | OBJECT,
+  HOLE_TAGGED = HOLE | TAGGED,
+  GENERIC = HOLE_TAGGED,
+  DICTIONARY = HOLE_TAGGED,
 };
 
 class PUBLIC_API Elements {
 public:
-    static CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>> InitializeHClassMap();
+  static CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>>
+  InitializeHClassMap();
 
-    static std::string GetString(ElementsKind kind);
-    static bool IsInt(ElementsKind kind);
-    static bool IsNumber(ElementsKind kind);
-    static bool IsTagged(ElementsKind kind);
-    static bool IsObject(ElementsKind kind);
-    static bool IsHole(ElementsKind kind);
-    static bool IsGeneric(ElementsKind kind)
-    {
-        return kind == ElementsKind::GENERIC;
-    }
+  static std::string GetString(ElementsKind kind);
+  static bool IsInt(ElementsKind kind);
+  static bool IsNumber(ElementsKind kind);
+  static bool IsTagged(ElementsKind kind);
+  static bool IsObject(ElementsKind kind);
+  static bool IsHole(ElementsKind kind);
+  static bool IsGeneric(ElementsKind kind) {
+    return kind == ElementsKind::GENERIC;
+  }
 
-    static bool IsNone(ElementsKind kind)
-    {
-        return kind == ElementsKind::NONE;
-    }
+  static bool IsNone(ElementsKind kind) { return kind == ElementsKind::NONE; }
 
-    static bool IsComplex(ElementsKind kind)
-    {
-        return IsNumber(kind) || IsTagged(kind);
-    }
+  static bool IsComplex(ElementsKind kind) {
+    return IsNumber(kind) || IsTagged(kind);
+  }
 
-    static bool IsInNumbers(ElementsKind kind)
-    {
-        return (static_cast<uint32_t>(kind) > static_cast<uint32_t>(ElementsKind::HOLE) &&
-                static_cast<uint32_t>(kind) < static_cast<uint32_t>(ElementsKind::STRING));
-    }
+  static bool IsInNumbers(ElementsKind kind) {
+    return (static_cast<uint32_t>(kind) >
+                static_cast<uint32_t>(ElementsKind::HOLE) &&
+            static_cast<uint32_t>(kind) <
+                static_cast<uint32_t>(ElementsKind::STRING));
+  }
 
-    static bool IsHoleInt(ElementsKind kind)
-    {
-        return kind == ElementsKind::HOLE_INT;
-    }
+  static bool IsHoleInt(ElementsKind kind) {
+    return kind == ElementsKind::HOLE_INT;
+  }
 
-    static bool IsHoleNumber(ElementsKind kind)
-    {
-        return kind == ElementsKind::HOLE_NUMBER;
-    }
+  static bool IsHoleNumber(ElementsKind kind) {
+    return kind == ElementsKind::HOLE_NUMBER;
+  }
 
-    static ConstantIndex GetGlobalContantIndexByKind(ElementsKind kind);
-    static ElementsKind MergeElementsKind(ElementsKind curKind, ElementsKind newKind);
-    static ElementsKind FixElementsKind(ElementsKind oldKind);
-    static ElementsKind ToElementsKind(JSTaggedValue value, ElementsKind kind);
-    static void MigrateArrayWithKind(const JSThread *thread, const JSHandle<JSObject> &object,
-                                     const ElementsKind oldKind, const ElementsKind newKind);
+  static ConstantIndex GetGlobalContantIndexByKind(ElementsKind kind);
+  static ElementsKind MergeElementsKind(ElementsKind curKind,
+                                        ElementsKind newKind);
+  static ElementsKind FixElementsKind(ElementsKind oldKind);
+  static ElementsKind ToElementsKind(JSTaggedValue value, ElementsKind kind);
+  static void MigrateArrayWithKind(const JSThread *thread,
+                                   const JSHandle<JSObject> &object,
+                                   const ElementsKind oldKind,
+                                   const ElementsKind newKind);
+
 private:
-    static JSTaggedValue MigrateFromRawValueToHeapValue(const JSThread *thread, const JSHandle<JSObject> object,
-                                                         bool needCOW, bool isIntKind);
-    static void HandleIntKindMigration(const JSThread *thread, const JSHandle<JSObject> &object,
-                                       const ElementsKind newKind, bool needCOW);
-    static bool IsNumberKind(const ElementsKind kind);
-    static bool IsStringOrNoneOrHole(const ElementsKind kind);
-    static void HandleNumberKindMigration(const JSThread *thread,
-                                          const JSHandle<JSObject> &object,
-                                          const ElementsKind newKind, bool needCOW);
-    static void HandleOtherKindMigration(const JSThread *thread, const JSHandle<JSObject> &object,
-                                         const ElementsKind newKind, bool needCOW);
-    static JSTaggedValue MigrateFromHeapValueToRawValue(const JSThread *thread, const JSHandle<JSObject> object,
-                                                        bool needCOW, bool isIntKind);
-    static void MigrateFromHoleIntToHoleNumber(const JSThread *thread, const JSHandle<JSObject> object);
-    static void MigrateFromHoleNumberToHoleInt(const JSThread *thread, const JSHandle<JSObject> object);
-
+  static JSTaggedValue
+  MigrateFromRawValueToHeapValue(const JSThread *thread,
+                                 const JSHandle<JSObject> object, bool needCOW,
+                                 bool isIntKind);
+  static void HandleIntKindMigration(const JSThread *thread,
+                                     const JSHandle<JSObject> &object,
+                                     const ElementsKind newKind, bool needCOW);
+  static bool IsNumberKind(const ElementsKind kind);
+  static bool IsStringOrNoneOrHole(const ElementsKind kind);
+  static void HandleNumberKindMigration(const JSThread *thread,
+                                        const JSHandle<JSObject> &object,
+                                        const ElementsKind newKind,
+                                        bool needCOW);
+  static void HandleOtherKindMigration(const JSThread *thread,
+                                       const JSHandle<JSObject> &object,
+                                       const ElementsKind newKind,
+                                       bool needCOW);
+  static JSTaggedValue
+  MigrateFromHeapValueToRawValue(const JSThread *thread,
+                                 const JSHandle<JSObject> object, bool needCOW,
+                                 bool isIntKind);
+  static void MigrateFromHoleIntToHoleNumber(const JSThread *thread,
+                                             const JSHandle<JSObject> object);
+  static void MigrateFromHoleNumberToHoleInt(const JSThread *thread,
+                                             const JSHandle<JSObject> object);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 #endif // ECMASCRIPT_ELEMENTS_H

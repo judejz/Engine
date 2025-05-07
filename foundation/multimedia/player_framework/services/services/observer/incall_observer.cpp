@@ -14,17 +14,18 @@
  */
 
 #include "incall_observer.h"
-#include <unistd.h>
-#include <functional>
-#include "media_log.h"
-#include "media_errors.h"
 #include "hisysevent.h"
+#include "media_errors.h"
+#include "media_log.h"
+#include "telephony_errors.h"
 #include "telephony_observer_client.h"
 #include "telephony_types.h"
-#include "telephony_errors.h"
+#include <functional>
+#include <unistd.h>
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "InCallObserver"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER,
+                                               "InCallObserver"};
 }
 
 using namespace OHOS;
@@ -32,112 +33,113 @@ using namespace OHOS::Telephony;
 namespace OHOS {
 namespace Media {
 
-InCallObserver& InCallObserver::GetInstance()
-{
-    static InCallObserver instance;
-    instance.Init();
-    return instance;
+InCallObserver &InCallObserver::GetInstance() {
+  static InCallObserver instance;
+  instance.Init();
+  return instance;
 }
 
-InCallObserver::InCallObserver()
-{
-    MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
+InCallObserver::InCallObserver() {
+  MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
 
-InCallObserver::~InCallObserver()
-{
-    UnRegisterObserver();
-    MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
+InCallObserver::~InCallObserver() {
+  UnRegisterObserver();
+  MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-bool InCallObserver::IsInCall()
-{
+bool InCallObserver::IsInCall() {
+  UnRegisterObserver();
+  RegisterObserver();
+  return inCall_;
+}
+
+bool InCallObserver::RegisterInCallObserverCallBack(
+    std::weak_ptr<InCallObserverCallBack> callback) {
+  std::unique_lock<std::mutex> lock(mutex_);
+  auto callbackPtr = callback.lock();
+  if (callbackPtr) {
+    inCallObserverCallBack_ = callback;
+    return true;
+  } else {
+    MEDIA_LOGI("0x%{public}06" PRIXPTR "InCallObserver CallBack is null",
+               FAKE_POINTER(this));
+  }
+  return false;
+}
+
+void InCallObserver::UnRegisterInCallObserverCallBack() {
+  if (!inCallObserverCallBack_.expired()) {
+    inCallObserverCallBack_.reset();
+  }
+}
+
+bool InCallObserver::OnCallStateUpdated(bool inCall) {
+  std::unique_lock<std::mutex> lock(mutex_);
+  if (inCall_.load() != inCall) {
+    MEDIA_LOGI("Update InCall Status %{public}d", static_cast<int32_t>(inCall));
+    inCall_.store(inCall);
+  }
+  if (inCall) {
+    auto callbackPtr = inCallObserverCallBack_.lock();
+    if (callbackPtr) {
+      MEDIA_LOGI("0x%{public}06" PRIXPTR " Stop and Release CallBack",
+                 FAKE_POINTER(this));
+      return callbackPtr->StopAndRelease(
+          AVScreenCaptureStateCode::SCREEN_CAPTURE_STATE_STOPPED_BY_CALL);
+    } else {
+      MEDIA_LOGI("0x%{public}06" PRIXPTR "InCallObserver CallBack is null",
+                 FAKE_POINTER(this));
+    }
+  }
+  return true;
+}
+
+bool InCallObserver::Init() {
+  if (isTelephonyStateListenerDied_) {
+    MEDIA_LOGI("0x%{public}06" PRIXPTR
+               " InCallObserver Init, Register Observer",
+               FAKE_POINTER(this));
     UnRegisterObserver();
     RegisterObserver();
-    return inCall_;
+    isTelephonyStateListenerDied_ = false;
+  } else {
+    MEDIA_LOGI("InCallObserver exist : %{public}d",
+               isTelephonyStateListenerDied_);
+  }
+  return true;
 }
 
-bool InCallObserver::RegisterInCallObserverCallBack(std::weak_ptr<InCallObserverCallBack> callback)
-{
-    std::unique_lock<std::mutex> lock(mutex_);
-    auto callbackPtr = callback.lock();
-    if (callbackPtr) {
-        inCallObserverCallBack_ = callback;
-        return true;
-    } else {
-        MEDIA_LOGI("0x%{public}06" PRIXPTR "InCallObserver CallBack is null", FAKE_POINTER(this));
+bool InCallObserver::RegisterObserver() {
+  MEDIA_LOGI("InCallObserver Register InCall Listener");
+  std::unique_lock<std::mutex> lock(mutex_);
+  bool ret = false;
+  for (int slotId = 0; slotId < SIM_SLOT_COUNT; slotId++) {
+    MEDIA_LOGI("InCallObserver Register Listener slotId:%{public}d", slotId);
+    auto telephonyObserver_ =
+        std::make_unique<MediaTelephonyListener>().release();
+    auto res = TelephonyObserverClient::GetInstance().AddStateObserver(
+        telephonyObserver_, slotId,
+        TelephonyObserverBroker::OBSERVER_MASK_CALL_STATE, true);
+    MEDIA_LOGI("InCallObserver Register  Listener observer ret:%{public}d",
+               res);
+    if (res == OHOS::Telephony::TELEPHONY_SUCCESS) {
+      ret = true;
+      mediaTelephonyListeners_.push_back(telephonyObserver_);
     }
-    return false;
+  }
+  return ret;
 }
 
-void InCallObserver::UnRegisterInCallObserverCallBack()
-{
-    if (!inCallObserverCallBack_.expired()) {
-        inCallObserverCallBack_.reset();
-    }
+void InCallObserver::UnRegisterObserver() {
+  MEDIA_LOGI("UnRegister InCall Listener");
+  std::unique_lock<std::mutex> lock(mutex_);
+  for (int slotId = 0; slotId < SIM_SLOT_COUNT; slotId++) {
+    MEDIA_LOGI("UnRegister Listener slotId:%{public}d", slotId);
+    TelephonyObserverClient::GetInstance().RemoveStateObserver(
+        slotId, TelephonyObserverBroker::OBSERVER_MASK_CALL_STATE);
+  }
+  mediaTelephonyListeners_.clear();
 }
-
-bool InCallObserver::OnCallStateUpdated(bool inCall)
-{
-    std::unique_lock<std::mutex> lock(mutex_);
-    if (inCall_.load() != inCall) {
-        MEDIA_LOGI("Update InCall Status %{public}d", static_cast<int32_t>(inCall));
-        inCall_.store(inCall);
-    }
-    if (inCall) {
-        auto callbackPtr = inCallObserverCallBack_.lock();
-        if (callbackPtr) {
-            MEDIA_LOGI("0x%{public}06" PRIXPTR " Stop and Release CallBack", FAKE_POINTER(this));
-            return callbackPtr->StopAndRelease(AVScreenCaptureStateCode::SCREEN_CAPTURE_STATE_STOPPED_BY_CALL);
-        } else {
-            MEDIA_LOGI("0x%{public}06" PRIXPTR "InCallObserver CallBack is null", FAKE_POINTER(this));
-        }
-    }
-    return true;
-}
-
-bool InCallObserver::Init()
-{
-    if (isTelephonyStateListenerDied_) {
-        MEDIA_LOGI("0x%{public}06" PRIXPTR " InCallObserver Init, Register Observer", FAKE_POINTER(this));
-        UnRegisterObserver();
-        RegisterObserver();
-        isTelephonyStateListenerDied_ = false;
-    } else {
-        MEDIA_LOGI("InCallObserver exist : %{public}d", isTelephonyStateListenerDied_);
-    }
-    return true;
-}
-
-bool InCallObserver::RegisterObserver()
-{
-    MEDIA_LOGI("InCallObserver Register InCall Listener");
-    std::unique_lock<std::mutex> lock(mutex_);
-    bool ret = false;
-    for (int slotId = 0; slotId < SIM_SLOT_COUNT; slotId++) {
-        MEDIA_LOGI("InCallObserver Register Listener slotId:%{public}d", slotId);
-        auto telephonyObserver_ = std::make_unique<MediaTelephonyListener>().release();
-        auto res = TelephonyObserverClient::GetInstance().AddStateObserver(telephonyObserver_, slotId,
-            TelephonyObserverBroker::OBSERVER_MASK_CALL_STATE, true);
-        MEDIA_LOGI("InCallObserver Register  Listener observer ret:%{public}d", res);
-        if (res == OHOS::Telephony::TELEPHONY_SUCCESS) {
-            ret = true;
-            mediaTelephonyListeners_.push_back(telephonyObserver_);
-        }
-    }
-    return ret;
-}
-
-void InCallObserver::UnRegisterObserver()
-{
-    MEDIA_LOGI("UnRegister InCall Listener");
-    std::unique_lock<std::mutex> lock(mutex_);
-    for (int slotId = 0; slotId < SIM_SLOT_COUNT; slotId++) {
-        MEDIA_LOGI("UnRegister Listener slotId:%{public}d", slotId);
-        TelephonyObserverClient::GetInstance().RemoveStateObserver(slotId,
-            TelephonyObserverBroker::OBSERVER_MASK_CALL_STATE);
-    }
-    mediaTelephonyListeners_.clear();
-}
-}
-}
+} // namespace Media
+} // namespace OHOS

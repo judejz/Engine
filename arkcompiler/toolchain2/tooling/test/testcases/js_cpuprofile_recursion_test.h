@@ -21,99 +21,112 @@
 namespace panda::ecmascript::tooling::test {
 class JsCpuprofileRecursionTest : public TestActions {
 public:
-    JsCpuprofileRecursionTest()
-    {
-        testAction = {
-            {SocketAction::SEND, "enable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "runtime-enable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "run"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            // load common_func.js
-            {SocketAction::RECV, "Debugger.scriptParsed", ActionRule::STRING_CONTAIN},
-            // break on start
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
-            {SocketAction::SEND, "cpuprofile-enable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
+  JsCpuprofileRecursionTest() {
+    testAction = {
+        {SocketAction::SEND, "enable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "runtime-enable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "run"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        // load common_func.js
+        {SocketAction::RECV, "Debugger.scriptParsed",
+         ActionRule::STRING_CONTAIN},
+        // break on start
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "cpuprofile-enable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
 
-            {SocketAction::SEND, "cpuprofile"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "b " DEBUGGER_JS_DIR "common_func.js 67"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
-            {SocketAction::SEND, "cpuprofile-stop"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
-                [this](auto recv, auto, auto) -> bool { return RecvCpuprofileInfo(recv); }},
+        {SocketAction::SEND, "cpuprofile"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "b " DEBUGGER_JS_DIR "common_func.js 67"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "cpuprofile-stop"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         [this](auto recv, auto, auto) -> bool {
+           return RecvCpuprofileInfo(recv);
+         }},
 
-            {SocketAction::SEND, "cpuprofile"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
-            {SocketAction::SEND, "cpuprofile-stop"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
-                [this](auto recv, auto, auto) -> bool { return RecvCpuprofileInfo(recv); }},
+        {SocketAction::SEND, "cpuprofile"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "cpuprofile-stop"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         [this](auto recv, auto, auto) -> bool {
+           return RecvCpuprofileInfo(recv);
+         }},
 
-            {SocketAction::SEND, "cpuprofile-disable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
+        {SocketAction::SEND, "cpuprofile-disable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
 
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
 
-            // reply success and run
-            {SocketAction::SEND, "success"},
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-        };
+        // reply success and run
+        {SocketAction::SEND, "success"},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+    };
+  }
+
+  bool RecvCpuprofileInfo(std::string recv) {
+    std::unique_ptr<PtJson> json = PtJson::Parse(recv);
+    Result ret;
+    int id = 0;
+    ret = json->GetInt("id", &id);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
 
-    bool RecvCpuprofileInfo(std::string recv)
-    {
-        std::unique_ptr<PtJson> json = PtJson::Parse(recv);
-        Result ret;
-        int id = 0;
-        ret = json->GetInt("id", &id);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-
-        std::unique_ptr<PtJson> result = nullptr;
-        ret = json->GetObject("result", &result);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-
-        std::unique_ptr<PtJson> profile = nullptr;
-        ret = result->GetObject("profile", &profile);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-        return true;
+    std::unique_ptr<PtJson> result = nullptr;
+    ret = json->GetObject("result", &result);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
 
-    std::pair<std::string, std::string> GetEntryPoint() override
-    {
-        return {pandaFile_, entryPoint_};
+    std::unique_ptr<PtJson> profile = nullptr;
+    ret = result->GetObject("profile", &profile);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
-    ~JsCpuprofileRecursionTest() = default;
+    return true;
+  }
+
+  std::pair<std::string, std::string> GetEntryPoint() override {
+    return {pandaFile_, entryPoint_};
+  }
+  ~JsCpuprofileRecursionTest() = default;
 
 private:
-    std::string pandaFile_ = DEBUGGER_ABC_DIR "common_func.abc";
-    std::string sourceFile_ = DEBUGGER_JS_DIR "common_func.js";
-    std::string entryPoint_ = "_GLOBAL::func_main_0";
+  std::string pandaFile_ = DEBUGGER_ABC_DIR "common_func.abc";
+  std::string sourceFile_ = DEBUGGER_JS_DIR "common_func.js";
+  std::string entryPoint_ = "_GLOBAL::func_main_0";
 };
 
-std::unique_ptr<TestActions> GetJsCpuprofileRecursionTest()
-{
-    return std::make_unique<JsCpuprofileRecursionTest>();
+std::unique_ptr<TestActions> GetJsCpuprofileRecursionTest() {
+  return std::make_unique<JsCpuprofileRecursionTest>();
 }
 } // namespace panda::ecmascript::tooling::test
 

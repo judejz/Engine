@@ -25,9 +25,9 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsAsyncFromSyncIterator : public base::BuiltinsBase {
 public:
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Throw(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Return(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Throw(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Return(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_ASYNC_FROM_SYNC_ITERATOR_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_ASYNC_FROM_SYNC_ITERATOR_H

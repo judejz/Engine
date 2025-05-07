@@ -49,7 +49,7 @@ public:
         return aceAnimatorIdleState_;
     }
 
-    void UpdateSurfaceTime(const std::string& surfaceName, uint64_t timestamp,  pid_t pid);
+    void UpdateSurfaceTime(const std::string& surfaceName, uint64_t timestamp, pid_t pid);
     bool GetSurfaceIdleState(uint64_t timestamp);
     int32_t GetTouchUpExpectedFPS();
     bool ThirdFrameNeedHighRefresh();
@@ -63,20 +63,21 @@ public:
         std::lock_guard<std::mutex> lock(appBufferBlackListMutex_);
         appBufferBlackList_.clear();
     }
-    void UpdateAppBufferList(std::vector<std::pair<std::string, int32_t>> &appBufferList)
+    void UpdateAppBufferList(std::vector<std::pair<std::string, int32_t>>& appBufferList)
     {
         std::lock_guard<std::mutex> lock(appBufferListMutex_);
         appBufferList_ = appBufferList;
     }
-    void UpdateAppBufferBlackList(std::vector<std::string> &appBufferBlackList)
+    void UpdateAppBufferBlackList(std::vector<std::string>& appBufferBlackList)
     {
         std::lock_guard<std::mutex> lock(appBufferBlackListMutex_);
         appBufferBlackList_ = appBufferBlackList;
     }
-    void UpdateSupportAppBufferList(std::vector<std::string> &supportAppBufferList)
+    void UpdateSupportAppBufferList(std::vector<std::string>& supportAppBufferList)
     {
         supportAppBufferList_ = supportAppBufferList;
     }
+
 private:
     bool appSupported_ = false;
     bool aceAnimatorIdleState_ = true;

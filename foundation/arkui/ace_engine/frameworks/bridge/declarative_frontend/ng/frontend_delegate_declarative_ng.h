@@ -48,10 +48,10 @@ public:
     }
     std::string GetContentInfo() override;
     // JSFrontend delegate NG functions.
-    void RunPage(const std::string& url, const std::string& params,
-        const std::string& profile, bool isNamedRouter = false);
-    void RunPage(const std::shared_ptr<std::vector<uint8_t>>& content,
-        const std::string& params, const std::string& profile);
+    void RunPage(
+        const std::string& url, const std::string& params, const std::string& profile, bool isNamedRouter = false);
+    void RunPage(
+        const std::shared_ptr<std::vector<uint8_t>>& content, const std::string& params, const std::string& profile);
     void OnConfigurationUpdated(const std::string& data);
     bool OnStartContinuation();
     void OnCompleteContinuation(int32_t code);
@@ -77,8 +77,7 @@ public:
     void SetOnRestoreDataCallBack(OnRestoreDataCallBack&& onRestoreDataCallBack);
     void SetDestroyApplicationCallback(DestroyApplicationCallback&& destroyApplicationCallback);
     void SetUpdateApplicationStateCallback(UpdateApplicationStateCallback&& updateApplicationStateCallback);
-    void SetOnWindowDisplayModeChangedCallback(
-        OnWindowDisplayModeChangedCallBack&& onWindowDisplayModeChangedCallBack);
+    void SetOnWindowDisplayModeChangedCallback(OnWindowDisplayModeChangedCallBack&& onWindowDisplayModeChangedCallBack);
     void SetExternalEventCallback(ExternalEventCallback&& externalEventCallback);
     void SetTimerCallback(TimerCallback&& timerCallback);
 
@@ -142,16 +141,16 @@ public:
     void ShowDialog(const std::string& title, const std::string& message, const std::vector<ButtonInfo>& buttons,
         bool autoCancel, std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks,
         std::function<void(bool)>&& onStatusChanged) override;
-    void ShowDialog(const PromptDialogAttr &dialogAttr, const std::vector<ButtonInfo> &buttons,
-        std::function<void(int32_t, int32_t)> &&callback, const std::set<std::string> &callbacks) override;
-    void ShowDialog(const PromptDialogAttr &dialogAttr, const std::vector<ButtonInfo> &buttons,
-        std::function<void(int32_t, int32_t)> &&callback, const std::set<std::string> &callbacks,
+    void ShowDialog(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
+        std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks) override;
+    void ShowDialog(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
+        std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks,
         std::function<void(bool)>&& onStatusChanged) override;
-    void OpenCustomDialog(const PromptDialogAttr &dialogAttr, std::function<void(int32_t)> &&callback) override;
+    void OpenCustomDialog(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback) override;
     void CloseCustomDialog(const int32_t dialogId) override;
-    void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)> &&callback) override;
-    void UpdateCustomDialog(const WeakPtr<NG::UINode>& node, const PromptDialogAttr &dialogAttr,
-        std::function<void(int32_t)> &&callback) override;
+    void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback) override;
+    void UpdateCustomDialog(const WeakPtr<NG::UINode>& node, const PromptDialogAttr& dialogAttr,
+        std::function<void(int32_t)>&& callback) override;
 
     void EnableAlertBeforeBackPage(const std::string& message, std::function<void(int32_t)>&& callback) override;
 
@@ -221,11 +220,10 @@ public:
         std::function<void(std::shared_ptr<Media::PixelMap>, int32_t, std::function<void()>)>&& callback,
         bool enableInspector, const NG::SnapshotParam& param) override;
 
-    std::pair<int32_t, std::shared_ptr<Media::PixelMap>> GetSyncSnapshot(const std::string& componentId,
-        const NG::SnapshotOptions& options) override;
+    std::pair<int32_t, std::shared_ptr<Media::PixelMap>> GetSyncSnapshot(
+        const std::string& componentId, const NG::SnapshotOptions& options) override;
 
-    void AddFrameNodeToOverlay(
-        const RefPtr<NG::FrameNode>& node, std::optional<int32_t> index = std::nullopt) override;
+    void AddFrameNodeToOverlay(const RefPtr<NG::FrameNode>& node, std::optional<int32_t> index = std::nullopt) override;
     void RemoveFrameNodeOnOverlay(const RefPtr<NG::FrameNode>& node) override;
     void ShowNodeOnOverlay(const RefPtr<NG::FrameNode>& node) override;
     void HideNodeOnOverlay(const RefPtr<NG::FrameNode>& node) override;
@@ -301,7 +299,7 @@ public:
     void RebuildAllPages();
 
 private:
-    DialogProperties ParsePropertiesFromAttr(const PromptDialogAttr &dialogAttr);
+    DialogProperties ParsePropertiesFromAttr(const PromptDialogAttr& dialogAttr);
 
     PipelineContextHolder pipelineContextHolder_;
     RefPtr<TaskExecutor> taskExecutor_;

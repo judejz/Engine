@@ -14,24 +14,25 @@
  */
 
 #include "gtest/gtest.h"
+#include "recording/recording_canvas.h"
+#include "rs_test_util.h"
+
 #include "pipeline/rs_divided_render_util.h"
 #include "pipeline/rs_render_engine.h"
-#include "rs_test_util.h"
 #include "pipeline/rs_surface_capture_task.h"
-#include "pipeline/rs_uni_render_judgement.h"
-#include "recording/recording_canvas.h"
 #include "pipeline/rs_uni_render_engine.h"
+#include "pipeline/rs_uni_render_judgement.h"
 
 using namespace testing;
 using namespace testing::ext;
 
 namespace {
-    constexpr float DEFAULT_BOUNDS_WIDTH = 100.f;
-    constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
-    constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
-    constexpr uint32_t DEFAULT_DRAWING_CANVAS_WIDTH = 10;
-    constexpr uint32_t DEFAULT_DRAWING_CANVAS_HEIGHT = 10;
-}
+constexpr float DEFAULT_BOUNDS_WIDTH = 100.f;
+constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
+constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
+constexpr uint32_t DEFAULT_DRAWING_CANVAS_WIDTH = 10;
+constexpr uint32_t DEFAULT_DRAWING_CANVAS_HEIGHT = 10;
+} // namespace
 
 namespace OHOS::Rosen {
 class RSRenderEngineTest : public testing::Test {
@@ -208,7 +209,7 @@ HWTEST_F(RSRenderEngineTest, DrawWithParams001, TestSize.Level1)
  * @tc.name: DrawWithParams002
  * @tc.desc: test DrawWithParams when param.setColorDilter are false
  * @tc.type: FUNC
- * @tc.require: 
+ * @tc.require:
  */
 HWTEST_F(RSRenderEngineTest, DrawWithParams002, TestSize.Level1)
 {
@@ -225,7 +226,7 @@ HWTEST_F(RSRenderEngineTest, DrawWithParams002, TestSize.Level1)
  * @tc.name: DrawWithParams003
  * @tc.desc: test DrawWithParams when param.setColorDilter are true
  * @tc.type: FUNC
- * @tc.require: 
+ * @tc.require:
  */
 HWTEST_F(RSRenderEngineTest, DrawWithParams003, TestSize.Level1)
 {
@@ -242,7 +243,7 @@ HWTEST_F(RSRenderEngineTest, DrawWithParams003, TestSize.Level1)
  * @tc.name: DrawWithParams004
  * @tc.desc: test DrawWithParams when param.useCPU are true
  * @tc.type: FUNC
- * @tc.require: 
+ * @tc.require:
  */
 HWTEST_F(RSRenderEngineTest, DrawWithParams004, TestSize.Level1)
 {
@@ -259,7 +260,7 @@ HWTEST_F(RSRenderEngineTest, DrawWithParams004, TestSize.Level1)
  * @tc.name: DrawWithParams005
  * @tc.desc: test DrawWithParams when param.useCPU are true
  * @tc.type: FUNC
- * @tc.require: 
+ * @tc.require:
  */
 HWTEST_F(RSRenderEngineTest, DrawWithParams005, TestSize.Level1)
 {
@@ -348,7 +349,7 @@ HWTEST_F(RSRenderEngineTest, SetColorFilterModeToPaint, TestSize.Level1)
  * @tc.desc: Test RSRenderEngineTest.CaptureSurfaceInDisplayWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni006, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -366,7 +367,7 @@ HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni006, Function | Small
  * @tc.desc: Test RSRenderEngineTest.CaptureSurfaceInDisplayWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni004, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -384,7 +385,7 @@ HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni004, Function | Small
  * @tc.desc: Test RSRenderEngineTest.CaptureSurfaceInDisplayWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni001, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -402,7 +403,7 @@ HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni001, Function | Small
  * @tc.desc: Test RSRenderEngineTest.CaptureSurfaceInDisplayWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni002, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -423,7 +424,7 @@ HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni002, Function | Small
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNodeWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni001, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -443,7 +444,7 @@ HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni001, Function | Smal
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNodeWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni002, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -463,7 +464,7 @@ HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni002, Function | Smal
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNodeWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni003, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -483,7 +484,7 @@ HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni003, Function | Smal
  * @tc.desc: Test RSRenderEngineTest.CaptureSingleSurfaceNodeWithoutUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithoutUni001, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -503,7 +504,7 @@ HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithoutUni001, Function | S
  * @tc.desc: Test RSRenderEngineTest.CaptureSingleSurfaceNodeWithoutUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithoutUni002, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -523,7 +524,7 @@ HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithoutUni002, Function | S
  * @tc.desc: Test RSRenderEngineTest.CaptureSurfaceInDisplayWithoutUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithoutUni001, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -540,7 +541,7 @@ HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithoutUni001, Function | Sm
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode006, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -558,7 +559,7 @@ HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode006, Function | SmallTest |
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode007, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -579,7 +580,7 @@ HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode007, Function | SmallTest |
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode008, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -639,4 +640,4 @@ HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithUni002, Function | Smal
         visitor_->CaptureSingleSurfaceNodeWithUni(*surfaceNode);
     }
 }
-}
+} // namespace OHOS::Rosen

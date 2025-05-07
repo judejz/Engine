@@ -51,8 +51,8 @@ RefPtr<FrameNode> DialogView::CreateDialogNode(
     }
     auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
     ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", tag.c_str(), nodeId);
-    RefPtr<FrameNode> dialog = FrameNode::CreateFrameNode(tag, nodeId,
-        AceType::MakeRefPtr<DialogPattern>(dialogTheme, customNode));
+    RefPtr<FrameNode> dialog =
+        FrameNode::CreateFrameNode(tag, nodeId, AceType::MakeRefPtr<DialogPattern>(dialogTheme, customNode));
     if (customNode) {
         customNode->Build(nullptr);
     }

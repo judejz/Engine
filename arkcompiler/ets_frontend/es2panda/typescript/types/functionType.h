@@ -16,20 +16,22 @@
 #ifndef ES2PANDA_COMPILER_TYPESCRIPT_TYPES_FUNCTION_TYPE_H
 #define ES2PANDA_COMPILER_TYPESCRIPT_TYPES_FUNCTION_TYPE_H
 
-#include <unordered_set>
 #include "objectType.h"
+#include <unordered_set>
 
 namespace panda::es2panda::checker {
 
 class FunctionType : public ObjectType {
 public:
-    explicit FunctionType(ObjectDescriptor *desc) : ObjectType(ObjectType::ObjectTypeKind::FUNCTION, desc) {}
+  explicit FunctionType(ObjectDescriptor *desc)
+      : ObjectType(ObjectType::ObjectTypeKind::FUNCTION, desc) {}
 
-    void ToString(std::stringstream &ss) const override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_FUNCTION_TYPE_H */

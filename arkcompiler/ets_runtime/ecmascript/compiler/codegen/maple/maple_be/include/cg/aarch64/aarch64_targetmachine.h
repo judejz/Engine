@@ -15,13 +15,13 @@
 #ifndef MAPLEBE_INCLUDE_AARCH64_TARGET_MACHINE_H
 #define MAPLEBE_INCLUDE_AARCH64_TARGET_MACHINE_H
 #include "aarch64_targetinfo.h"
-#include "target_registry.h"
 #include "target_machine.h"
+#include "target_registry.h"
 #include <iostream>
 namespace maplebe {
 class AArch64TargetMachine : public TargetMachine {
 public:
-    AArch64TargetMachine() : TargetMachine(kAArch64) {}
+  AArch64TargetMachine() : TargetMachine(kAArch64) {}
 };
-}
-#endif  /* MAPLEBE_INCLUDE_AARCH64_TARGET_MACHINE_H */
+} // namespace maplebe
+#endif /* MAPLEBE_INCLUDE_AARCH64_TARGET_MACHINE_H */

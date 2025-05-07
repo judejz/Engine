@@ -15,21 +15,22 @@
 #ifndef OHOS_GLOBAL_I18N_DATE_TIME_FORMAT_H
 #define OHOS_GLOBAL_I18N_DATE_TIME_FORMAT_H
 
-#include <map>
-#include <vector>
 #include <climits>
+#include <map>
 #include <set>
 #include <unordered_map>
+#include <vector>
+
 #include "locale_info.h"
+#include "unicode/calendar.h"
 #include "unicode/datefmt.h"
+#include "unicode/dtitvfmt.h"
 #include "unicode/dtptngen.h"
 #include "unicode/localebuilder.h"
 #include "unicode/locid.h"
+#include "unicode/numsys.h"
 #include "unicode/smpdtfmt.h"
 #include "unicode/timezone.h"
-#include "unicode/calendar.h"
-#include "unicode/numsys.h"
-#include "unicode/dtitvfmt.h"
 
 namespace OHOS {
 namespace Global {
@@ -41,11 +42,11 @@ enum class DefaultStyle {
 };
 class DateTimeFormat {
 public:
-    DateTimeFormat(const std::vector<std::string> &localeTags, std::map<std::string, std::string> &configs);
+    DateTimeFormat(const std::vector<std::string>& localeTags, std::map<std::string, std::string>& configs);
     virtual ~DateTimeFormat();
     std::string Format(int64_t milliseconds);
     std::string FormatRange(int64_t fromMilliseconds, int64_t toMilliseconds);
-    void GetResolvedOptions(std::map<std::string, std::string> &map);
+    void GetResolvedOptions(std::map<std::string, std::string>& map);
     std::string GetDateStyle() const;
     std::string GetTimeStyle() const;
     std::string GetHourCycle() const;
@@ -61,8 +62,8 @@ public:
     std::string GetHour() const;
     std::string GetMinute() const;
     std::string GetSecond() const;
-    static std::unique_ptr<DateTimeFormat> CreateInstance(const std::vector<std::string> &localeTags,
-                                                          std::map<std::string, std::string> &configs);
+    static std::unique_ptr<DateTimeFormat> CreateInstance(
+        const std::vector<std::string>& localeTags, std::map<std::string, std::string>& configs);
 
 private:
     std::string localeTag;
@@ -84,10 +85,10 @@ private:
     std::string dayPeriod;
     std::string localeMatcher;
     std::string formatMatcher;
-    icu::DateFormat *dateFormat = nullptr;
-    icu::DateIntervalFormat *dateIntvFormat = nullptr;
-    icu::Calendar *calendar = nullptr;
-    LocaleInfo *localeInfo = nullptr;
+    icu::DateFormat* dateFormat = nullptr;
+    icu::DateIntervalFormat* dateIntvFormat = nullptr;
+    icu::Calendar* calendar = nullptr;
+    LocaleInfo* localeInfo = nullptr;
     icu::Locale locale;
     icu::UnicodeString pattern;
     char16_t yearChar = 'Y';
@@ -120,36 +121,35 @@ private:
     static const int HALF_HOUR = 30;
     static const int HOURS_OF_A_DAY = 24;
     static bool icuInitialized;
-    static const char *TIMEZONE_KEY;
-    static const char *DEFAULT_TIMEZONE;
+    static const char* TIMEZONE_KEY;
+    static const char* DEFAULT_TIMEZONE;
     static constexpr int SYS_PARAM_LEN = 128;
     static bool Init();
     static std::map<std::string, icu::DateFormat::EStyle> dateTimeStyle;
     static std::unordered_map<std::string, DefaultStyle> DeviceToStyle;
     static std::unordered_map<DefaultStyle, icu::DateFormat::EStyle> DefaultDTStyle;
-    bool InitWithLocale(const std::string &curLocale, std::map<std::string, std::string> &configs);
-    bool InitWithDefaultLocale(std::map<std::string, std::string> &configs);
-    void ParseConfigsPartOne(std::map<std::string, std::string> &configs);
-    void ParseConfigsPartTwo(std::map<std::string, std::string> &configs);
+    bool InitWithLocale(const std::string& curLocale, std::map<std::string, std::string>& configs);
+    bool InitWithDefaultLocale(std::map<std::string, std::string>& configs);
+    void ParseConfigsPartOne(std::map<std::string, std::string>& configs);
+    void ParseConfigsPartTwo(std::map<std::string, std::string>& configs);
     void AddOptions(std::string option, char16_t optionChar);
     void ComputeSkeleton();
     void ComputePattern();
-    void ComputePartOfPattern(std::string option, char16_t character, std::string twoDigitChar,
-        std::string numericChar);
+    void ComputePartOfPattern(
+        std::string option, char16_t character, std::string twoDigitChar, std::string numericChar);
     void ComputeHourCycleChars();
-    void ComputeTimeZoneOfPattern(
-        std::string option, char16_t character, std::string longChar, std::string shortChar);
+    void ComputeTimeZoneOfPattern(std::string option, char16_t character, std::string longChar, std::string shortChar);
     void ComputeWeekdayOfPattern(
         std::string option, char16_t character, std::string longChar, std::string shortChar, std::string narrowChar);
     void ComputeEraOfPattern(
         std::string option, char16_t character, std::string longChar, std::string shortChar, std::string narrowChar);
-    void InitDateFormatWithoutConfigs(UErrorCode &status);
-    void InitDateFormat(UErrorCode &status);
-    void GetAdditionalResolvedOptions(std::map<std::string, std::string> &map);
+    void InitDateFormatWithoutConfigs(UErrorCode& status);
+    void InitDateFormat(UErrorCode& status);
+    void GetAdditionalResolvedOptions(std::map<std::string, std::string>& map);
     void FixPatternPartOne();
     void FixPatternPartTwo();
     void RemoveAmPmChar();
-    int64_t GetArrayValue(int64_t *dateArray, size_t index, size_t size);
+    int64_t GetArrayValue(int64_t* dateArray, size_t index, size_t size);
     bool CheckInitSuccess();
     void FreeDateTimeFormat();
     void SetDayPeriod();

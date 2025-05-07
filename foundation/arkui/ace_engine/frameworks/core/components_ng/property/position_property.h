@@ -30,8 +30,8 @@ struct PositionProperty {
         if (filter.IsFastFilter()) {
             return;
         }
-        json->PutExtAttr("align",
-            propAlignment.value_or(Alignment::CENTER).GetAlignmentStr(TextDirection::LTR).c_str(), filter);
+        json->PutExtAttr(
+            "align", propAlignment.value_or(Alignment::CENTER).GetAlignmentStr(TextDirection::LTR).c_str(), filter);
     }
 };
 } // namespace OHOS::Ace::NG

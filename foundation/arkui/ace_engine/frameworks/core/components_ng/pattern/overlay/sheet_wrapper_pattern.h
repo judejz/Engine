@@ -56,6 +56,7 @@ public:
         // set the sheet to float on the NavDestination's titlebar when the sheet shows in NavDestination
         wrapperRenderContext->UpdateZIndex(zIndex + 1);
     }
+
 protected:
     bool AvoidKeyboard() const override
     {
@@ -68,7 +69,6 @@ protected:
     }
 
 private:
-
     ACE_DISALLOW_COPY_AND_MOVE(SheetWrapperPattern);
 };
 } // namespace OHOS::Ace::NG

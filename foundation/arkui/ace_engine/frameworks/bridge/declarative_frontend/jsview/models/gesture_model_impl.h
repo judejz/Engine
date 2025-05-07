@@ -16,8 +16,8 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_GESTURE_MODEL_IMPL_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_GESTURE_MODEL_IMPL_H
 
-#include "core/components_ng/pattern/gesture/gesture_model.h"
 #include "core/components_ng/gestures/gesture_info.h"
+#include "core/components_ng/pattern/gesture/gesture_model.h"
 
 namespace OHOS::Ace::Framework {
 class GestureModelImpl : public OHOS::Ace::GestureModel {

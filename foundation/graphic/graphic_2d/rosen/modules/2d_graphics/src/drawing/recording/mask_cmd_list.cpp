@@ -16,6 +16,7 @@
 #include "recording/mask_cmd_list.h"
 
 #include "recording/cmd_list_helper.h"
+
 #include "utils/log.h"
 
 namespace OHOS {
@@ -36,7 +37,7 @@ std::shared_ptr<MaskCmdList> MaskCmdList::CreateFromData(const CmdListData& data
     return cmdList;
 }
 
-bool MaskCmdList::Playback(MaskPlayer &player) const
+bool MaskCmdList::Playback(MaskPlayer& player) const
 {
     uint32_t offset = 0;
     size_t totalSize = opAllocator_.GetSize();
@@ -77,16 +78,18 @@ bool MaskCmdList::Playback(std::shared_ptr<Path>& path, Pen& pen, Brush& brush) 
 
 /* OpItem */
 std::unordered_map<uint32_t, MaskPlayer::MaskPlaybackFunc> MaskPlayer::opPlaybackFuncLUT_ = {
-    { MaskOpItem::MASK_BRUSH_OPITEM,          MaskBrushOpItem::Playback },
-    { MaskOpItem::MASK_PATH_OPITEM,           MaskPathOpItem::Playback },
-    { MaskOpItem::MASK_PEN_OPITEM,           MaskPenOpItem::Playback },
+    { MaskOpItem::MASK_BRUSH_OPITEM, MaskBrushOpItem::Playback },
+    { MaskOpItem::MASK_PATH_OPITEM, MaskPathOpItem::Playback },
+    { MaskOpItem::MASK_PEN_OPITEM, MaskPenOpItem::Playback },
 };
 
 MaskPlayer::MaskPlayer(std::shared_ptr<Path>& path, Brush& brush, const CmdList& cmdList)
-    : path_(path), brush_(brush), pen_(defaultPen), cmdList_(cmdList) {}
+    : path_(path), brush_(brush), pen_(defaultPen), cmdList_(cmdList)
+{}
 
 MaskPlayer::MaskPlayer(std::shared_ptr<Path>& path, Brush& brush, Pen& pen, const CmdList& cmdList)
-    : path_(path), brush_(brush), pen_(pen), cmdList_(cmdList) {}
+    : path_(path), brush_(brush), pen_(pen), cmdList_(cmdList)
+{}
 
 bool MaskPlayer::Playback(uint32_t type, const void* opItem, size_t leftOpAllocatorSize)
 {
@@ -106,7 +109,8 @@ bool MaskPlayer::Playback(uint32_t type, const void* opItem, size_t leftOpAlloca
 }
 
 MaskBrushOpItem::MaskBrushOpItem(const BrushHandle& brushHandle)
-    : MaskOpItem(MASK_BRUSH_OPITEM), brushHandle_(brushHandle) {}
+    : MaskOpItem(MASK_BRUSH_OPITEM), brushHandle_(brushHandle)
+{}
 
 void MaskBrushOpItem::Playback(MaskPlayer& player, const void* opItem, size_t leftOpAllocatorSize)
 {
@@ -118,16 +122,11 @@ void MaskBrushOpItem::Playback(MaskPlayer& player, const void* opItem, size_t le
 
 void MaskBrushOpItem::Playback(Brush& brush, const CmdList& cmdList) const
 {
-    auto colorSpace = CmdListHelper::GetColorSpaceFromCmdList(
-        cmdList, brushHandle_.colorSpaceHandle);
-    auto shaderEffect = CmdListHelper::GetShaderEffectFromCmdList(
-        cmdList, brushHandle_.shaderEffectHandle);
-    auto colorFilter = CmdListHelper::GetColorFilterFromCmdList(
-        cmdList, brushHandle_.colorFilterHandle);
-    auto imageFilter = CmdListHelper::GetImageFilterFromCmdList(
-        cmdList, brushHandle_.imageFilterHandle);
-    auto maskFilter = CmdListHelper::GetMaskFilterFromCmdList(
-        cmdList, brushHandle_.maskFilterHandle);
+    auto colorSpace = CmdListHelper::GetColorSpaceFromCmdList(cmdList, brushHandle_.colorSpaceHandle);
+    auto shaderEffect = CmdListHelper::GetShaderEffectFromCmdList(cmdList, brushHandle_.shaderEffectHandle);
+    auto colorFilter = CmdListHelper::GetColorFilterFromCmdList(cmdList, brushHandle_.colorFilterHandle);
+    auto imageFilter = CmdListHelper::GetImageFilterFromCmdList(cmdList, brushHandle_.imageFilterHandle);
+    auto maskFilter = CmdListHelper::GetMaskFilterFromCmdList(cmdList, brushHandle_.maskFilterHandle);
 
     Filter filter;
     filter.SetColorFilter(colorFilter);
@@ -145,8 +144,8 @@ void MaskBrushOpItem::Playback(Brush& brush, const CmdList& cmdList) const
     brush.SetFilter(filter);
 }
 
-MaskPathOpItem::MaskPathOpItem(const OpDataHandle& pathHandle)
-    : MaskOpItem(MASK_PATH_OPITEM), pathHandle_(pathHandle) {}
+MaskPathOpItem::MaskPathOpItem(const OpDataHandle& pathHandle) : MaskOpItem(MASK_PATH_OPITEM), pathHandle_(pathHandle)
+{}
 
 void MaskPathOpItem::Playback(MaskPlayer& player, const void* opItem, size_t leftOpAllocatorSize)
 {
@@ -162,10 +161,9 @@ void MaskPathOpItem::Playback(std::shared_ptr<Path>& path, const CmdList& cmdLis
     path = readPath;
 }
 
-MaskPenOpItem::MaskPenOpItem(const PenHandle& penHandle)
-    : MaskOpItem(MASK_PEN_OPITEM), penHandle_(penHandle) {}
+MaskPenOpItem::MaskPenOpItem(const PenHandle& penHandle) : MaskOpItem(MASK_PEN_OPITEM), penHandle_(penHandle) {}
 
-void MaskPenOpItem::Playback(MaskPlayer &player, const void *opItem, size_t leftOpAllocatorSize)
+void MaskPenOpItem::Playback(MaskPlayer& player, const void* opItem, size_t leftOpAllocatorSize)
 {
     if (opItem != nullptr && leftOpAllocatorSize >= sizeof(MaskPenOpItem)) {
         const auto* op = static_cast<const MaskPenOpItem*>(opItem);

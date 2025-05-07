@@ -109,7 +109,7 @@ UIContentErrorCode CardFrontend::RunPage(const std::string& url, const std::stri
             }
         },
         TaskExecutor::TaskType::JS, "ArkUICardFrontendRunPage");
-    
+
     return UIContentErrorCode::NO_ERRORS;
 }
 

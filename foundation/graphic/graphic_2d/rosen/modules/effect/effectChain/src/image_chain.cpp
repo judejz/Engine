@@ -30,7 +30,7 @@ ImageChain::ImageChain(std::vector<std::shared_ptr<Input>> inputs) : inputs_(inp
 
 bool ImageChain::Render()
 {
-    ProcessData data {srcTextureID_, dstTextureID_, frameBufferID_, 0, 0};
+    ProcessData data { srcTextureID_, dstTextureID_, frameBufferID_, 0, 0 };
     if (flagSeries_) {
         return SeriesRendering(data);
     }
@@ -61,5 +61,5 @@ void ImageChain::CreatTexture(unsigned int& textureID)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glBindTexture(GL_TEXTURE_2D, 0);
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

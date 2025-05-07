@@ -25,151 +25,133 @@
 #include "signature.h"
 
 namespace OHOS {
-    static void TestSign(const uint8_t* data, size_t size)
-    {
-        HcfAsyKeyGenerator *generator = nullptr;
-        HcfResult res = HcfAsyKeyGeneratorCreate("ECC384", &generator);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
+static void TestSign(const uint8_t *data, size_t size) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("ECC384", &generator);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
 
-        HcfKeyPair *ecc384KeyPair = nullptr;
-        res = generator->generateKeyPair(generator, nullptr, &ecc384KeyPair);
-        HcfObjDestroy(generator);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
+  HcfKeyPair *ecc384KeyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &ecc384KeyPair);
+  HcfObjDestroy(generator);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
 
-        HcfSign *sign = nullptr;
-        res = HcfSignCreate("ECC384|SHA384", &sign);
-        if (res != HCF_SUCCESS) {
-            HcfObjDestroy(ecc384KeyPair);
-            return;
-        }
-        static HcfBlob mockInput = {
-            .data = const_cast<uint8_t *>(data),
-            .len = size
-        };
-        (void)sign->init(sign, nullptr, ecc384KeyPair->priKey);
-        (void)sign->update(sign, &mockInput);
-        HcfObjDestroy(ecc384KeyPair);
-        HcfObjDestroy(sign);
-    }
-
-    static void TestSignSm2(const uint8_t* data, size_t size)
-    {
-        HcfAsyKeyGenerator *generator = nullptr;
-        HcfResult res = HcfAsyKeyGeneratorCreate("SM2_256", &generator);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
-
-        HcfKeyPair *sm2256KeyPair = nullptr;
-        res = generator->generateKeyPair(generator, nullptr, &sm2256KeyPair);
-        HcfObjDestroy(generator);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
-
-        HcfSign *sign = nullptr;
-        res = HcfSignCreate("SM2_256|SM3", &sign);
-        if (res != HCF_SUCCESS) {
-            HcfObjDestroy(sm2256KeyPair);
-            return;
-        }
-        static HcfBlob mockInput = {
-            .data = const_cast<uint8_t *>(data),
-            .len = size
-        };
-        (void)sign->init(sign, nullptr, sm2256KeyPair->priKey);
-        (void)sign->update(sign, &mockInput);
-        HcfObjDestroy(sm2256KeyPair);
-        HcfObjDestroy(sign);
-    }
-
-    static void TestSignBrainpool(const uint8_t* data, size_t size)
-    {
-        HcfAsyKeyGenerator *generator = nullptr;
-        HcfResult res = HcfAsyKeyGeneratorCreate("ECC_BrainPoolP160r1", &generator);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
-
-        HcfKeyPair *brainPoolP160r1KeyPair = nullptr;
-        res = generator->generateKeyPair(generator, nullptr, &brainPoolP160r1KeyPair);
-        HcfObjDestroy(generator);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
-
-        HcfSign *sign = nullptr;
-        res = HcfSignCreate("ECC_BrainPoolP160r1|SHA1", &sign);
-        if (res != HCF_SUCCESS) {
-            HcfObjDestroy(brainPoolP160r1KeyPair);
-            return;
-        }
-        static HcfBlob mockInput = {
-            .data = const_cast<uint8_t *>(data),
-            .len = size
-        };
-        (void)sign->init(sign, nullptr, brainPoolP160r1KeyPair->priKey);
-        (void)sign->update(sign, &mockInput);
-        HcfObjDestroy(brainPoolP160r1KeyPair);
-        HcfObjDestroy(sign);
-    }
-
-        static void TestSignEd25519(const uint8_t* data, size_t size)
-    {
-        HcfAsyKeyGenerator *generator = nullptr;
-        HcfResult res = HcfAsyKeyGeneratorCreate("Ed25519", &generator);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
-
-        HcfKeyPair *ed25519KeyPair = nullptr;
-        res = generator->generateKeyPair(generator, nullptr, &ed25519KeyPair);
-        HcfObjDestroy(generator);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
-
-        HcfSign *sign = nullptr;
-        res = HcfSignCreate("Ed25519", &sign);
-        if (res != HCF_SUCCESS) {
-            HcfObjDestroy(ed25519KeyPair);
-            return;
-        }
-        static HcfBlob mockInput = {
-            .data = const_cast<uint8_t *>(data),
-            .len = size
-        };
-        (void)sign->init(sign, nullptr, ed25519KeyPair->priKey);
-        (void)sign->update(sign, &mockInput);
-        HcfObjDestroy(ed25519KeyPair);
-        HcfObjDestroy(sign);
-    }
-
-    bool HcfSignCreateFuzzTest(const uint8_t* data, size_t size)
-    {
-        TestSign(data, size);
-        TestSignSm2(data, size);
-        TestSignBrainpool(data, size);
-        TestSignEd25519(data, size);
-        HcfSign *sign = nullptr;
-        std::string algoName(reinterpret_cast<const char *>(data), size);
-        HcfResult res = HcfSignCreate(algoName.c_str(), &sign);
-        if (res != HCF_SUCCESS) {
-            return false;
-        }
-        HcfObjDestroy(sign);
-        return true;
-    }
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("ECC384|SHA384", &sign);
+  if (res != HCF_SUCCESS) {
+    HcfObjDestroy(ecc384KeyPair);
+    return;
+  }
+  static HcfBlob mockInput = {.data = const_cast<uint8_t *>(data), .len = size};
+  (void)sign->init(sign, nullptr, ecc384KeyPair->priKey);
+  (void)sign->update(sign, &mockInput);
+  HcfObjDestroy(ecc384KeyPair);
+  HcfObjDestroy(sign);
 }
 
+static void TestSignSm2(const uint8_t *data, size_t size) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("SM2_256", &generator);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
+
+  HcfKeyPair *sm2256KeyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &sm2256KeyPair);
+  HcfObjDestroy(generator);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
+
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("SM2_256|SM3", &sign);
+  if (res != HCF_SUCCESS) {
+    HcfObjDestroy(sm2256KeyPair);
+    return;
+  }
+  static HcfBlob mockInput = {.data = const_cast<uint8_t *>(data), .len = size};
+  (void)sign->init(sign, nullptr, sm2256KeyPair->priKey);
+  (void)sign->update(sign, &mockInput);
+  HcfObjDestroy(sm2256KeyPair);
+  HcfObjDestroy(sign);
+}
+
+static void TestSignBrainpool(const uint8_t *data, size_t size) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("ECC_BrainPoolP160r1", &generator);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
+
+  HcfKeyPair *brainPoolP160r1KeyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &brainPoolP160r1KeyPair);
+  HcfObjDestroy(generator);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
+
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("ECC_BrainPoolP160r1|SHA1", &sign);
+  if (res != HCF_SUCCESS) {
+    HcfObjDestroy(brainPoolP160r1KeyPair);
+    return;
+  }
+  static HcfBlob mockInput = {.data = const_cast<uint8_t *>(data), .len = size};
+  (void)sign->init(sign, nullptr, brainPoolP160r1KeyPair->priKey);
+  (void)sign->update(sign, &mockInput);
+  HcfObjDestroy(brainPoolP160r1KeyPair);
+  HcfObjDestroy(sign);
+}
+
+static void TestSignEd25519(const uint8_t *data, size_t size) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("Ed25519", &generator);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
+
+  HcfKeyPair *ed25519KeyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &ed25519KeyPair);
+  HcfObjDestroy(generator);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
+
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("Ed25519", &sign);
+  if (res != HCF_SUCCESS) {
+    HcfObjDestroy(ed25519KeyPair);
+    return;
+  }
+  static HcfBlob mockInput = {.data = const_cast<uint8_t *>(data), .len = size};
+  (void)sign->init(sign, nullptr, ed25519KeyPair->priKey);
+  (void)sign->update(sign, &mockInput);
+  HcfObjDestroy(ed25519KeyPair);
+  HcfObjDestroy(sign);
+}
+
+bool HcfSignCreateFuzzTest(const uint8_t *data, size_t size) {
+  TestSign(data, size);
+  TestSignSm2(data, size);
+  TestSignBrainpool(data, size);
+  TestSignEd25519(data, size);
+  HcfSign *sign = nullptr;
+  std::string algoName(reinterpret_cast<const char *>(data), size);
+  HcfResult res = HcfSignCreate(algoName.c_str(), &sign);
+  if (res != HCF_SUCCESS) {
+    return false;
+  }
+  HcfObjDestroy(sign);
+  return true;
+}
+} // namespace OHOS
+
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::HcfSignCreateFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::HcfSignCreateFuzzTest(data, size);
+  return 0;
 }

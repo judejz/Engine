@@ -15,25 +15,25 @@
 #ifndef MD_IMPL_H
 #define MD_IMPL_H
 
+#include "blob.h"
 #include "ffi_remote_data.h"
 #include "md.h"
-#include "blob.h"
 
 namespace OHOS {
 namespace CryptoFramework {
 class MdImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(MdImpl, OHOS::FFI::FFIData)
+  DECL_TYPE(MdImpl, OHOS::FFI::FFIData)
 public:
-    explicit MdImpl(HcfMd *mdObj);
-    ~MdImpl();
-    HcfResult MdUpdate(HcfBlob *input);
-    HcfResult MdDoFinal(HcfBlob *output);
-    uint32_t GetMdLength(int32_t* errCode);
+  explicit MdImpl(HcfMd *mdObj);
+  ~MdImpl();
+  HcfResult MdUpdate(HcfBlob *input);
+  HcfResult MdDoFinal(HcfBlob *output);
+  uint32_t GetMdLength(int32_t *errCode);
 
 private:
-    HcfMd *mdObj_ = nullptr;
+  HcfMd *mdObj_ = nullptr;
 };
-}
-}
+} // namespace CryptoFramework
+} // namespace OHOS
 
 #endif

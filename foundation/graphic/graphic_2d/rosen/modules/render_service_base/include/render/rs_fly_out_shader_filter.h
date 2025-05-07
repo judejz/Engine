@@ -32,15 +32,15 @@ public:
 
     std::string GetDescription() override;
     Drawing::Brush GetBrush(const std::shared_ptr<Drawing::Image>& image) const;
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
+    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const Drawing::Rect& src,
+        const Drawing::Rect& dst) const override;
     void PreProcess(std::shared_ptr<Drawing::Image> image) override {};
     void PostProcess(Drawing::Canvas& canvas) override {};
     float GetDegree() const;
     uint32_t GetFlyMode() const;
     // 12 means anchor points of one patch
-    void CalculateDeformation(std::array<Drawing::Point, 12>& flyUp,
-        std::array<Drawing::Point, 12>& flyDown, const float deformWidth, const float deformHeight) const;
+    void CalculateDeformation(std::array<Drawing::Point, 12>& flyUp, std::array<Drawing::Point, 12>& flyDown,
+        const float deformWidth, const float deformHeight) const;
 
     std::shared_ptr<RSDrawingFilterOriginal> Compose(
         const std::shared_ptr<RSDrawingFilterOriginal>& other) const override

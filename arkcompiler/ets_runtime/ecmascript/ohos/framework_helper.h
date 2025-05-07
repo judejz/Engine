@@ -16,8 +16,8 @@
 #ifndef ECMASCRIPT_OHOS_FRAMEWORK_HELPER_H
 #define ECMASCRIPT_OHOS_FRAMEWORK_HELPER_H
 
-#include <string>
 #include <set>
+#include <string>
 #include <vector>
 
 #include "ecmascript/platform/file.h"
@@ -26,65 +26,55 @@
 namespace panda::ecmascript {
 class FrameworkHelper {
 public:
+  FrameworkHelper(JSThread *thread)
+      : thread_(thread), vm_(thread->GetEcmaVM()) {
+    FilePathInit();
+  }
 
-    FrameworkHelper(JSThread *thread)
-        : thread_(thread),
-          vm_(thread->GetEcmaVM())
-    {
-        FilePathInit();
+  ~FrameworkHelper() = default;
+
+  EcmaVM *GetEcmaVM() const { return vm_; }
+
+  void SetCompilerFrameworkAotPath(std::string frameworkAotPath) {
+    CompilerFrameworkAotPath_ = std::move(frameworkAotPath);
+  }
+
+  static void GetRealRecordName(CString &recordName) {
+    if (recordName == "_GLOBAL::func_main_0") {
+      recordName = "_GLOBAL";
     }
+  }
 
-    ~FrameworkHelper() = default;
+  const std::set<std::string> &GetFrameworkAbcFiles() const {
+    return frameworkAbcFiles_;
+  }
 
-    EcmaVM *GetEcmaVM() const
-    {
-        return vm_;
-    }
-
-    void SetCompilerFrameworkAotPath(std::string frameworkAotPath)
-    {
-        CompilerFrameworkAotPath_ = std::move(frameworkAotPath);
-    }
-
-    static void GetRealRecordName(CString &recordName)
-    {
-        if (recordName == "_GLOBAL::func_main_0") {
-            recordName = "_GLOBAL";
-        }
-    }
-
-    const std::set<std::string> &GetFrameworkAbcFiles() const
-    {
-        return frameworkAbcFiles_;
-    }
-
-    bool IsFrameworkAbcFile(const std::string& fileName) const
-    {
-        return frameworkAbcFiles_.find(fileName) != frameworkAbcFiles_.end();
-    }
+  bool IsFrameworkAbcFile(const std::string &fileName) const {
+    return frameworkAbcFiles_.find(fileName) != frameworkAbcFiles_.end();
+  }
 
 private:
-    void FilePathInit()
-    {
-        const std::vector<std::string> arkuiFileNames = {"/stateMgmt.abc"};
-        if (vm_->GetJSOptions().WasSetCompilerFrameworkAbcPath()) {
-            CompilerFrameworkAotPath_ = vm_->GetJSOptions().GetCompilerFrameworkAbcPath();
-        }
-        if (vm_->GetJSOptions().IsEnableFrameworkAOT()) {
-            for (const auto &name : arkuiFileNames) {
-                std::string fileName = CompilerFrameworkAotPath_ + name;
-                if (FileExist(fileName.c_str())) {
-                    frameworkAbcFiles_.insert(fileName);
-                }
-            }
-        }
+  void FilePathInit() {
+    const std::vector<std::string> arkuiFileNames = {"/stateMgmt.abc"};
+    if (vm_->GetJSOptions().WasSetCompilerFrameworkAbcPath()) {
+      CompilerFrameworkAotPath_ =
+          vm_->GetJSOptions().GetCompilerFrameworkAbcPath();
     }
+    if (vm_->GetJSOptions().IsEnableFrameworkAOT()) {
+      for (const auto &name : arkuiFileNames) {
+        std::string fileName = CompilerFrameworkAotPath_ + name;
+        if (FileExist(fileName.c_str())) {
+          frameworkAbcFiles_.insert(fileName);
+        }
+      }
+    }
+  }
 
-    [[maybe_unused]] JSThread *thread_ {nullptr};
-    EcmaVM *vm_ {nullptr};
+  [[maybe_unused]] JSThread *thread_{nullptr};
+  EcmaVM *vm_{nullptr};
 
-    std::set<std::string> frameworkAbcFiles_ {};
-    std::string CompilerFrameworkAotPath_ {"/etc/abc/framework"};
+  std::set<std::string> frameworkAbcFiles_{};
+  std::string CompilerFrameworkAotPath_{"/etc/abc/framework"};
 };
-}  // namespace panda::ecmascript::kungfu
+} // namespace panda::ecmascript
 #endif

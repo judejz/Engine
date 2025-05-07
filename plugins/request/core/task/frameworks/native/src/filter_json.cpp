@@ -14,6 +14,7 @@
  */
 
 #include "filter_json.h"
+
 #include "log.h"
 
 namespace OHOS::Plugin::Request {
@@ -24,15 +25,13 @@ const std::string JSON_ACTION = "action";
 const std::string JSON_MODE = "mode";
 
 /* Filter */
-void to_json(Json &json, const Filter &filter)
+void to_json(Json& json, const Filter& filter)
 {
-    json = Json({{JSON_BEFORE, filter.before},
-                {JSON_AFTER, filter.after},
-                {JSON_STATE, filter.state},
-                {JSON_ACTION, filter.action}});
+    json = Json({ { JSON_BEFORE, filter.before }, { JSON_AFTER, filter.after }, { JSON_STATE, filter.state },
+        { JSON_ACTION, filter.action } });
 }
 
-void from_json(const Json &json, Filter &filter)
+void from_json(const Json& json, Filter& filter)
 {
     if (json.find(JSON_BEFORE) != json.end() && json[JSON_BEFORE].is_number()) {
         json.at(JSON_BEFORE).get_to(filter.before);

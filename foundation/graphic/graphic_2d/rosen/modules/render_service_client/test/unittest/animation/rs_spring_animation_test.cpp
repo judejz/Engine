@@ -25,8 +25,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSSpringAnimationTest : public RSAnimationBaseTest {
-};
+class RSSpringAnimationTest : public RSAnimationBaseTest {};
 
 /**
  * @tc.name: GetTimingCurveTest001
@@ -178,9 +177,7 @@ HWTEST_F(RSSpringAnimationTest, RSNodeAnimateTest001, TestSize.Level1)
 
     RSAnimationTimingProtocol protocol;
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::SPRING;
-    auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        property->Set(ANIMATION_END_BOUNDS);
-    });
+    auto animations = RSNode::Animate(protocol, curve, [&property]() { property->Set(ANIMATION_END_BOUNDS); });
     /**
      * @tc.steps: step2. start GetTimingCurve test
      */

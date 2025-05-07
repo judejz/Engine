@@ -16,36 +16,38 @@
 #ifndef ACCOUNT_OBSERVER_H
 #define ACCOUNT_OBSERVER_H
 
+#include "account_listener.h"
 #include "os_account_subscribe_info.h"
 #include "os_account_subscriber.h"
-#include "account_listener.h"
 #include "screen_capture.h"
 
 namespace OHOS {
 namespace Media {
 class AccountObserverCallBack {
 public:
-    virtual ~AccountObserverCallBack() = default;
-    virtual bool StopAndRelease(AVScreenCaptureStateCode state);
+  virtual ~AccountObserverCallBack() = default;
+  virtual bool StopAndRelease(AVScreenCaptureStateCode state);
 };
 
 class AccountObserver {
 public:
-    static AccountObserver& GetInstance();
-    bool RegisterObserver();
-    void UnregisterObserver();
-    explicit AccountObserver();
-    ~AccountObserver();
-    bool OnAccountsSwitch();
-    bool RegisterAccountObserverCallBack(std::weak_ptr<AccountObserverCallBack> callback);
-    void UnregisterAccountObserverCallBack();
-private:
-    bool Init();
+  static AccountObserver &GetInstance();
+  bool RegisterObserver();
+  void UnregisterObserver();
+  explicit AccountObserver();
+  ~AccountObserver();
+  bool OnAccountsSwitch();
+  bool RegisterAccountObserverCallBack(
+      std::weak_ptr<AccountObserverCallBack> callback);
+  void UnregisterAccountObserverCallBack();
 
-    std::weak_ptr<AccountObserverCallBack> accountObserverCallBack_;
-    std::atomic<bool> isAccountListenerDied_ = true;
-    std::shared_ptr<AccountListener> accountListener_ = nullptr;
-    std::mutex mutex_;
+private:
+  bool Init();
+
+  std::weak_ptr<AccountObserverCallBack> accountObserverCallBack_;
+  std::atomic<bool> isAccountListenerDied_ = true;
+  std::shared_ptr<AccountListener> accountListener_ = nullptr;
+  std::mutex mutex_;
 };
 } // namespace Media
 } // namespace OHOS

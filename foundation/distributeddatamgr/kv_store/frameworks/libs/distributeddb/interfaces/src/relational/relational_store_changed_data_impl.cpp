@@ -18,22 +18,20 @@
 namespace DistributedDB {
 RelationalStoreChangedDataImpl::~RelationalStoreChangedDataImpl() = default;
 
-DB_API std::string RelationalStoreChangedDataImpl::GetDataChangeDevice() const
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    return changedDevice_;
+DB_API std::string RelationalStoreChangedDataImpl::GetDataChangeDevice() const {
+  std::lock_guard<std::mutex> lock(mutex_);
+  return changedDevice_;
 }
 
-DB_API void RelationalStoreChangedDataImpl::GetStoreProperty(StoreProperty &storeProperty) const
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    storeProperty = storeProperty_;
+DB_API void RelationalStoreChangedDataImpl::GetStoreProperty(
+    StoreProperty &storeProperty) const {
+  std::lock_guard<std::mutex> lock(mutex_);
+  storeProperty = storeProperty_;
 }
 
-void RelationalStoreChangedDataImpl::SetStoreProperty(const StoreProperty &storeProperty)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    storeProperty_ = storeProperty;
+void RelationalStoreChangedDataImpl::SetStoreProperty(
+    const StoreProperty &storeProperty) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  storeProperty_ = storeProperty;
 }
 } // namespace DistributedDB
-

@@ -16,26 +16,28 @@
 #ifndef HCF_NAPI_ECC_KEY_UTIL_H
 #define HCF_NAPI_ECC_KEY_UTIL_H
 
-#include <cstdint>
 #include "ecc_key_util.h"
 #include "log.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiECCKeyUtil {
 public:
-    explicit NapiECCKeyUtil();
-    ~NapiECCKeyUtil();
-    
-    static napi_value JsGenECCCommonParamsSpec(napi_env env, napi_callback_info info);
-    static napi_value ECCKeyUtilConstructor(napi_env env, napi_callback_info info);
-    static napi_value GenECCCommonParamSpec(napi_env env);
-    static napi_value JsConvertPoint(napi_env env, napi_callback_info info);
-    static napi_value JsGetEncodedPoint(napi_env env, napi_callback_info info);
-    static void DefineNapiECCKeyUtilJSClass(napi_env env, napi_value exports);
+  explicit NapiECCKeyUtil();
+  ~NapiECCKeyUtil();
+
+  static napi_value JsGenECCCommonParamsSpec(napi_env env,
+                                             napi_callback_info info);
+  static napi_value ECCKeyUtilConstructor(napi_env env,
+                                          napi_callback_info info);
+  static napi_value GenECCCommonParamSpec(napi_env env);
+  static napi_value JsConvertPoint(napi_env env, napi_callback_info info);
+  static napi_value JsGetEncodedPoint(napi_env env, napi_callback_info info);
+  static void DefineNapiECCKeyUtilJSClass(napi_env env, napi_value exports);
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

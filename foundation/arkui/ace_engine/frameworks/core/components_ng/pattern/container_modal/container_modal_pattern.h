@@ -30,7 +30,7 @@ public:
     ContainerModalPattern() = default;
     ~ContainerModalPattern() override = default;
 
-     void OnColorConfigurationUpdate() override;
+    void OnColorConfigurationUpdate() override;
 
     RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
     {
@@ -183,6 +183,7 @@ public:
 
     Dimension GetCustomTitleHeight();
     Dimension GetStackNodeRadius();
+
 protected:
     virtual RefPtr<UINode> GetTitleItemByIndex(const RefPtr<FrameNode>& controlButtonsNode, int32_t originIndex)
     {
@@ -216,6 +217,7 @@ protected:
     RectF buttonsRect_;
     Dimension titleHeight_ = CONTAINER_TITLE_HEIGHT;
     void InitTitleRowLayoutProperty(RefPtr<FrameNode> titleRow);
+
 private:
     void WindowFocus(bool isFocus);
     void SetTitleButtonHide(

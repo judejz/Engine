@@ -14,7 +14,6 @@
  */
 
 #include "core/common/app_bar_helper.h"
-
 #include "core/components_ng/pattern/ui_extension/ui_extension_model_ng.h"
 
 namespace OHOS::Ace {

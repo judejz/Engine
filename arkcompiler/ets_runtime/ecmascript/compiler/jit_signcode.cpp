@@ -19,31 +19,18 @@ namespace panda::ecmascript::kungfu {
 
 JitSignCode::JitSignCode() {}
 
-void JitSignCode::SetCodeSigner(JitCodeSignerBase *p)
-{
-    codeSigner_ = p;
-}
+void JitSignCode::SetCodeSigner(JitCodeSignerBase *p) { codeSigner_ = p; }
 
-JitCodeSignerBase *JitSignCode::GetCodeSigner()
-{
-    return codeSigner_;
-}
+JitCodeSignerBase *JitSignCode::GetCodeSigner() { return codeSigner_; }
 
-void JitSignCode::SetKind(int kind)
-{
-    kind_ = kind;
-}
+void JitSignCode::SetKind(int kind) { kind_ = kind; }
 
-int JitSignCode::GetKind()
-{
-    return kind_;
-}
+int JitSignCode::GetKind() { return kind_; }
 
-void JitSignCode::Reset()
-{
-    codeSigner_ = nullptr;
-    kind_ = 0;
-    signTableSize_ = 0;
+void JitSignCode::Reset() {
+  codeSigner_ = nullptr;
+  kind_ = 0;
+  signTableSize_ = 0;
 }
 
 } // namespace panda::ecmascript::kungfu

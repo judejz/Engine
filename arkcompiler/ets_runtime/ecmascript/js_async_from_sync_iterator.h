@@ -24,19 +24,21 @@
 namespace panda::ecmascript {
 class JSAsyncFromSyncIterator : public JSObject {
 public:
-    static JSHandle<JSTaggedValue> CreateAsyncFromSyncIterator(JSThread *thread,
-                                                               JSHandle<AsyncIteratorRecord> &syncIteratorRecord);
-    static JSTaggedValue AsyncFromSyncIteratorContinuation(JSThread *thread, JSHandle<JSTaggedValue> &result,
-                                                           JSHandle<PromiseCapability> &promiseCapability);
-    static JSTaggedValue AsyncFromSyncIterUnwarpFunction(EcmaRuntimeCallInfo *argv);
+  static JSHandle<JSTaggedValue> CreateAsyncFromSyncIterator(
+      JSThread *thread, JSHandle<AsyncIteratorRecord> &syncIteratorRecord);
+  static JSTaggedValue AsyncFromSyncIteratorContinuation(
+      JSThread *thread, JSHandle<JSTaggedValue> &result,
+      JSHandle<PromiseCapability> &promiseCapability);
+  static JSTaggedValue
+  AsyncFromSyncIterUnwarpFunction(EcmaRuntimeCallInfo *argv);
 
-    CAST_CHECK(JSAsyncFromSyncIterator, IsAsyncFromSyncIterator);
+  CAST_CHECK(JSAsyncFromSyncIterator, IsAsyncFromSyncIterator);
 
-    static constexpr size_t SYNC_ITERATOR_RECORD = JSObject::SIZE;
-    ACCESSORS(SyncIteratorRecord, SYNC_ITERATOR_RECORD, SIZE);
+  static constexpr size_t SYNC_ITERATOR_RECORD = JSObject::SIZE;
+  ACCESSORS(SyncIteratorRecord, SYNC_ITERATOR_RECORD, SIZE);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, SYNC_ITERATOR_RECORD, SIZE);
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, SYNC_ITERATOR_RECORD, SIZE);
+  DECL_DUMP()
 };
-}
-#endif  // ECMASCRIPT_JS_ASYNC_FROM_SYNC_ITERATOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JS_ASYNC_FROM_SYNC_ITERATOR_H

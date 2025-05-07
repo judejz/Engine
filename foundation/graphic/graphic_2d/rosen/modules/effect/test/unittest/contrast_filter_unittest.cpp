@@ -14,6 +14,7 @@
  */
 
 #include "contrast_filter_unittest.h"
+
 #include "contrast_filter.h"
 
 using namespace testing;

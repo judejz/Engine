@@ -18,64 +18,79 @@
 
 #include "cf_blob.h"
 #include "cf_object_base.h"
-#include "pub_key.h"
 #include "cf_result.h"
+#include "pub_key.h"
 #include "x509_cert_match_parameters.h"
 
 typedef struct HcfX509CertificateSpi HcfX509CertificateSpi;
 
 struct HcfX509CertificateSpi {
-    CfObjectBase base;
+  CfObjectBase base;
 
-    CfResult (*engineVerify)(HcfX509CertificateSpi *self, HcfPubKey *key);
+  CfResult (*engineVerify)(HcfX509CertificateSpi *self, HcfPubKey *key);
 
-    CfResult (*engineGetEncoded)(HcfX509CertificateSpi *self, CfEncodingBlob *encodedByte);
+  CfResult (*engineGetEncoded)(HcfX509CertificateSpi *self,
+                               CfEncodingBlob *encodedByte);
 
-    CfResult (*engineGetPublicKey)(HcfX509CertificateSpi *self, HcfPubKey **keyOut);
+  CfResult (*engineGetPublicKey)(HcfX509CertificateSpi *self,
+                                 HcfPubKey **keyOut);
 
-    CfResult (*engineCheckValidityWithDate)(HcfX509CertificateSpi *self, const char *date);
+  CfResult (*engineCheckValidityWithDate)(HcfX509CertificateSpi *self,
+                                          const char *date);
 
-    long (*engineGetVersion)(HcfX509CertificateSpi *self);
+  long (*engineGetVersion)(HcfX509CertificateSpi *self);
 
-    CfResult (*engineGetSerialNumber)(HcfX509CertificateSpi *self, CfBlob *out);
+  CfResult (*engineGetSerialNumber)(HcfX509CertificateSpi *self, CfBlob *out);
 
-    CfResult (*engineGetIssuerName)(HcfX509CertificateSpi *self, CfBlob *out);
+  CfResult (*engineGetIssuerName)(HcfX509CertificateSpi *self, CfBlob *out);
 
-    CfResult (*engineGetSubjectName)(HcfX509CertificateSpi *self, CfBlob *out);
+  CfResult (*engineGetSubjectName)(HcfX509CertificateSpi *self, CfBlob *out);
 
-    CfResult (*engineGetNotBeforeTime)(HcfX509CertificateSpi *self, CfBlob *outDate);
+  CfResult (*engineGetNotBeforeTime)(HcfX509CertificateSpi *self,
+                                     CfBlob *outDate);
 
-    CfResult (*engineGetNotAfterTime)(HcfX509CertificateSpi *self, CfBlob *outDate);
+  CfResult (*engineGetNotAfterTime)(HcfX509CertificateSpi *self,
+                                    CfBlob *outDate);
 
-    CfResult (*engineGetSignature)(HcfX509CertificateSpi *self, CfBlob *sigOut);
+  CfResult (*engineGetSignature)(HcfX509CertificateSpi *self, CfBlob *sigOut);
 
-    CfResult (*engineGetSignatureAlgName)(HcfX509CertificateSpi *self, CfBlob *outName);
+  CfResult (*engineGetSignatureAlgName)(HcfX509CertificateSpi *self,
+                                        CfBlob *outName);
 
-    CfResult (*engineGetSignatureAlgOid)(HcfX509CertificateSpi *self, CfBlob *out);
+  CfResult (*engineGetSignatureAlgOid)(HcfX509CertificateSpi *self,
+                                       CfBlob *out);
 
-    CfResult (*engineGetSignatureAlgParams)(HcfX509CertificateSpi *self, CfBlob *sigAlgParamsOut);
+  CfResult (*engineGetSignatureAlgParams)(HcfX509CertificateSpi *self,
+                                          CfBlob *sigAlgParamsOut);
 
-    CfResult (*engineGetKeyUsage)(HcfX509CertificateSpi *self, CfBlob *boolArr);
+  CfResult (*engineGetKeyUsage)(HcfX509CertificateSpi *self, CfBlob *boolArr);
 
-    CfResult (*engineGetExtKeyUsage)(HcfX509CertificateSpi *self, CfArray *keyUsageOut);
+  CfResult (*engineGetExtKeyUsage)(HcfX509CertificateSpi *self,
+                                   CfArray *keyUsageOut);
 
-    int32_t (*engineGetBasicConstraints)(HcfX509CertificateSpi *self);
+  int32_t (*engineGetBasicConstraints)(HcfX509CertificateSpi *self);
 
-    CfResult (*engineGetSubjectAltNames)(HcfX509CertificateSpi *self, CfArray *outName);
+  CfResult (*engineGetSubjectAltNames)(HcfX509CertificateSpi *self,
+                                       CfArray *outName);
 
-    CfResult (*engineGetIssuerAltNames)(HcfX509CertificateSpi *self, CfArray *outName);
+  CfResult (*engineGetIssuerAltNames)(HcfX509CertificateSpi *self,
+                                      CfArray *outName);
 
-    CfResult (*engineMatch)(HcfX509CertificateSpi *self, const HcfX509CertMatchParams *matchParams, bool *out);
+  CfResult (*engineMatch)(HcfX509CertificateSpi *self,
+                          const HcfX509CertMatchParams *matchParams, bool *out);
 
-    CfResult (*engineToString)(HcfX509CertificateSpi *self, CfBlob *out);
+  CfResult (*engineToString)(HcfX509CertificateSpi *self, CfBlob *out);
 
-    CfResult (*engineHashCode)(HcfX509CertificateSpi *self, CfBlob *out);
+  CfResult (*engineHashCode)(HcfX509CertificateSpi *self, CfBlob *out);
 
-    CfResult (*engineGetExtensionsObject)(HcfX509CertificateSpi *self, CfBlob *out);
+  CfResult (*engineGetExtensionsObject)(HcfX509CertificateSpi *self,
+                                        CfBlob *out);
 
-    CfResult (*engineGetCRLDistributionPointsURI)(HcfX509CertificateSpi *self, CfArray *outURI);
+  CfResult (*engineGetCRLDistributionPointsURI)(HcfX509CertificateSpi *self,
+                                                CfArray *outURI);
 
-    CfResult (*engineGetSubjectNameEx)(HcfX509CertificateSpi *self, CfEncodinigType encodingType, CfBlob *out);
+  CfResult (*engineGetSubjectNameEx)(HcfX509CertificateSpi *self,
+                                     CfEncodinigType encodingType, CfBlob *out);
 };
 
 #endif // CF_X509_CERTIFICATE_SPI_H

@@ -66,4 +66,4 @@ std::unique_ptr<CodecableValue> BridgeBinaryCodec::DecodeBuffer(const uint8_t* d
     BridgeBinaryUnmarshaller unMarshaller(dataPtr, size);
     return std::make_unique<CodecableValue>(BridgePackager::UnMarshalling(&unMarshaller));
 }
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge

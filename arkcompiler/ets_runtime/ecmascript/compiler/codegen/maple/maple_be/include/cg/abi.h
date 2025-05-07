@@ -16,21 +16,22 @@
 #ifndef MAPLEBE_INCLUDE_CG_ABI_H
 #define MAPLEBE_INCLUDE_CG_ABI_H
 
-#include <cstdint>
-#include "types_def.h"
 #include "operand.h"
+#include "types_def.h"
+#include <cstdint>
 
 namespace maplebe {
 enum ArgumentClass : uint8 {
-    kNoClass,
-    kIntegerClass,
-    kFloatClass,
-    kPointerClass,
-    kVectorClass,
-    kMemoryClass,
-    kShortVectorClass,
-    kCompositeTypeHFAClass, /* Homegeneous Floating-point Aggregates for AArch64 */
-    kCompositeTypeHVAClass, /* Homegeneous Short-Vector Aggregates for AArch64 */
+  kNoClass,
+  kIntegerClass,
+  kFloatClass,
+  kPointerClass,
+  kVectorClass,
+  kMemoryClass,
+  kShortVectorClass,
+  kCompositeTypeHFAClass, /* Homegeneous Floating-point Aggregates for AArch64
+                           */
+  kCompositeTypeHVAClass, /* Homegeneous Short-Vector Aggregates for AArch64 */
 };
 
 using regno_t = uint32_t;

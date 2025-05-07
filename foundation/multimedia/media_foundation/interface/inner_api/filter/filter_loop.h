@@ -18,12 +18,12 @@
 #ifndef FILTER_LOOP_H
 #define FILTER_LOOP_H
 
-#include <thread>
-#include <mutex>
 #include <condition_variable>
 #include <functional>
-#include <map>
 #include <list>
+#include <map>
+#include <mutex>
+#include <thread>
 
 namespace OHOS {
 namespace Media {
@@ -31,58 +31,59 @@ namespace Pipeline {
 
 using MsgId = uint64_t;
 struct MsgInfo {
-    int32_t what;
-    int32_t arg;
-    bool flushed;
+  int32_t what;
+  int32_t arg;
+  bool flushed;
 };
 
 class Filter;
 class FilterLoop {
 public:
-    FilterLoop(std::string name, Filter* filter);
-    virtual ~FilterLoop();
-    void SendAsyncMsg(int32_t what, int arg, int64_t delayUs = 0, bool isDataMsg = false);
+  FilterLoop(std::string name, Filter *filter);
+  virtual ~FilterLoop();
+  void SendAsyncMsg(int32_t what, int arg, int64_t delayUs = 0,
+                    bool isDataMsg = false);
 
-    static constexpr MsgId ASYNC_MSG_ID = 0;
+  static constexpr MsgId ASYNC_MSG_ID = 0;
 
-    void InitAsync(int arg = 0, int64_t delayUs = 0);
+  void InitAsync(int arg = 0, int64_t delayUs = 0);
 
-    void PrepareAsync(int arg = 0, int64_t delayUs = 0);
+  void PrepareAsync(int arg = 0, int64_t delayUs = 0);
 
-    void StartAsync(int arg = 0, int64_t delayUs = 0);
+  void StartAsync(int arg = 0, int64_t delayUs = 0);
 
-    void ResumeAsync(int arg = 0, int64_t delayUs = 0);
+  void ResumeAsync(int arg = 0, int64_t delayUs = 0);
 
-    void PauseAsync(int arg = 0, int64_t delayUs = 0);
+  void PauseAsync(int arg = 0, int64_t delayUs = 0);
 
-    void StopAsync(int arg = 0, int64_t delayUs = 0);
+  void StopAsync(int arg = 0, int64_t delayUs = 0);
 
-    void FlushAsync(int arg = 0, int64_t delayUs = 0);
+  void FlushAsync(int arg = 0, int64_t delayUs = 0);
 
-    void ReleaseAsync(int arg = 0, int64_t delayUs = 0);
+  void ReleaseAsync(int arg = 0, int64_t delayUs = 0);
 
-    void ProcessInputBufferAsync(int arg = 0, int64_t delayUs = 0);
+  void ProcessInputBufferAsync(int arg = 0, int64_t delayUs = 0);
 
-    void ProcessOutBufferAsync(int arg = 0, int64_t delayUs = 0);
-
-private:
-    void MainLoop();
-    uint32_t GenerateMsgId();
-    void HandleMessage(const MsgInfo &info);
-    using TimeUs = int64_t;
-    static TimeUs GetNowUs();
+  void ProcessOutBufferAsync(int arg = 0, int64_t delayUs = 0);
 
 private:
-    std::unique_ptr<std::thread> loopThread_;
-    std::mutex mutex_;
-    std::string name_;
-    bool threadNeedStop_ = false;
-    bool dataQueueRunning_ = false;
+  void MainLoop();
+  uint32_t GenerateMsgId();
+  void HandleMessage(const MsgInfo &info);
+  using TimeUs = int64_t;
+  static TimeUs GetNowUs();
 
-    std::map<TimeUs, MsgInfo> commandQueue_;  // msg will be sorted by timeUs
-    std::map<TimeUs, MsgInfo> dataQueue_;  // msg will be sorted by timeUs
-    std::condition_variable threadCond_;
-    Filter *filter_;
+private:
+  std::unique_ptr<std::thread> loopThread_;
+  std::mutex mutex_;
+  std::string name_;
+  bool threadNeedStop_ = false;
+  bool dataQueueRunning_ = false;
+
+  std::map<TimeUs, MsgInfo> commandQueue_; // msg will be sorted by timeUs
+  std::map<TimeUs, MsgInfo> dataQueue_;    // msg will be sorted by timeUs
+  std::condition_variable threadCond_;
+  Filter *filter_;
 };
 } // namespace Pipeline
 } // namespace Media

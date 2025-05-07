@@ -20,19 +20,19 @@
 
 namespace panda::ecmascript {
 struct ScopeDebugInfo {
-    CUnorderedMap<CString, uint32_t> scopeInfo;
+  CUnorderedMap<CString, uint32_t> scopeInfo;
 };
 
 class ScopeInfoExtractor {
 public:
-    ScopeInfoExtractor() = default;
-    virtual ~ScopeInfoExtractor() = default;
+  ScopeInfoExtractor() = default;
+  virtual ~ScopeInfoExtractor() = default;
 
-    DEFAULT_NOEXCEPT_MOVE_SEMANTIC(ScopeInfoExtractor);
-    DEFAULT_COPY_SEMANTIC(ScopeInfoExtractor);
+  DEFAULT_NOEXCEPT_MOVE_SEMANTIC(ScopeInfoExtractor);
+  DEFAULT_COPY_SEMANTIC(ScopeInfoExtractor);
 
-    static JSTaggedValue GenerateScopeInfo(JSThread *thread, uint16_t scopeId);
+  static JSTaggedValue GenerateScopeInfo(JSThread *thread, uint16_t scopeId);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSPANDAFILE_SCOPE_INFO_EXTRACTOR_H
+#endif // ECMASCRIPT_JSPANDAFILE_SCOPE_INFO_EXTRACTOR_H

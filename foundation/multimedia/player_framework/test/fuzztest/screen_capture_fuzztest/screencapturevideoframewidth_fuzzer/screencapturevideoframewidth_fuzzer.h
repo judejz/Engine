@@ -16,14 +16,14 @@
 #ifndef SCREENCAPTUREVIDEOFRAMEWIDTH_FUZZER
 #define SCREENCAPTUREVIDEOFRAMEWIDTH_FUZZER
 
+#include "test_screen_capture.h"
+#include <climits>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <fcntl.h>
 #include <securec.h>
 #include <unistd.h>
-#include <cstdint>
-#include <climits>
-#include <cstdio>
-#include <cstdlib>
-#include "test_screen_capture.h"
 
 #define FUZZ_PROJECT_NAME "screencapturevideoframewidth_fuzzer"
 
@@ -31,10 +31,10 @@ namespace OHOS {
 namespace Media {
 class ScreenCaptureVideoFrameWidthFuzzer : public TestScreenCapture {
 public:
-    ScreenCaptureVideoFrameWidthFuzzer();
-    ~ScreenCaptureVideoFrameWidthFuzzer();
-    bool FuzzScreenCaptureVideoFrameWidth(uint8_t *data, size_t size);
-    std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
+  ScreenCaptureVideoFrameWidthFuzzer();
+  ~ScreenCaptureVideoFrameWidthFuzzer();
+  bool FuzzScreenCaptureVideoFrameWidth(uint8_t *data, size_t size);
+  std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
 bool FuzzTestScreenCaptureVideoFrameWidth(uint8_t *data, size_t size);

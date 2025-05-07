@@ -27,12 +27,12 @@ FDGuard::FDGuard(int fd) : fd_(fd) {}
 
 FDGuard::FDGuard(int fd, bool autoClose) : fd_(fd), autoClose_(autoClose) {}
 
-FDGuard::FDGuard(FDGuard &&fdg) : fd_(fdg.fd_), autoClose_(fdg.autoClose_)
+FDGuard::FDGuard(FDGuard&& fdg) : fd_(fdg.fd_), autoClose_(fdg.autoClose_)
 {
     fdg.fd_ = -1;
 }
 
-FDGuard &FDGuard::operator=(FDGuard &&fdg)
+FDGuard& FDGuard::operator=(FDGuard&& fdg)
 {
     if (this == &fdg) {
         return *this;

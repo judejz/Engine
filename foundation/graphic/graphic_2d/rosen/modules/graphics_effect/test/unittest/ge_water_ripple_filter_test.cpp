@@ -12,19 +12,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include <gtest/gtest.h>
- 
+
 #include "ge_water_ripple_filter.h"
- 
+
 using namespace testing;
 using namespace testing::ext;
- 
+
 namespace OHOS {
 namespace GraphicsEffectEngine {
- 
+
 using namespace Rosen;
- 
+
 class GEWaterRippleFilterTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -32,31 +32,31 @@ public:
     void SetUp() override;
     void TearDown() override;
     std::shared_ptr<Drawing::Image> MakeImage(Drawing::Canvas& canvas);
- 
+
     static inline Drawing::Canvas canvas_;
     std::shared_ptr<Drawing::Image> image_ { nullptr };
- 
+
     // 1.0f, 1.0f, 2.0f, 2.0f is left top right bottom
     Drawing::Rect src_ { 1.0f, 1.0f, 2.0f, 2.0f };
     Drawing::Rect dst_ { 1.0f, 1.0f, 2.0f, 2.0f };
 };
- 
+
 void GEWaterRippleFilterTest::SetUpTestCase(void) {}
 void GEWaterRippleFilterTest::TearDownTestCase(void) {}
- 
+
 void GEWaterRippleFilterTest::SetUp()
 {
     canvas_.Restore();
- 
+
     Drawing::Bitmap bmp;
     Drawing::BitmapFormat format { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
     bmp.Build(50, 50, format); // 50, 50  bitmap size
     bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
     image_ = bmp.MakeImage();
 }
- 
+
 void GEWaterRippleFilterTest::TearDown() {}
- 
+
 /**
  * @tc.name: ProcessImage001
  * @tc.desc: Verify function ProcessImage
@@ -68,7 +68,7 @@ HWTEST_F(GEWaterRippleFilterTest, ProcessImage001, TestSize.Level1)
     auto geWaterRippleFilter = std::make_shared<GEWaterRippleFilter>(geWaterRippleFilterParams);
     EXPECT_NE(geWaterRippleFilter->ProcessImage(canvas_, image_, src_, dst_), image_);
 }
- 
+
 /**
  * @tc.name: ProcessImage002
  * @tc.desc: Verify function ProcessImage

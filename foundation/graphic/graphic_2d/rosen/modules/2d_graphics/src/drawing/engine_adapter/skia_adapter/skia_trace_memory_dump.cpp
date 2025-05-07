@@ -14,6 +14,7 @@
  */
 
 #include "skia_trace_memory_dump.h"
+
 #include "utils/log.h"
 
 namespace OHOS {
@@ -21,10 +22,11 @@ namespace Rosen {
 namespace Drawing {
 SkiaTraceMemoryDump::SkiaTraceMemoryDump(const char* categoryKey, bool itemizeType)
     : TraceMemoryDumpImpl(categoryKey, itemizeType),
-      skiaMemoryTrace_(std::make_shared<SkiaMemoryTracer>(categoryKey, itemizeType)) {}
+      skiaMemoryTrace_(std::make_shared<SkiaMemoryTracer>(categoryKey, itemizeType))
+{}
 
-void SkiaTraceMemoryDump::DumpNumericValue(const char* dumpName,
-    const char* valueName, const char* units, uint64_t value)
+void SkiaTraceMemoryDump::DumpNumericValue(
+    const char* dumpName, const char* valueName, const char* units, uint64_t value)
 {
     if (skiaMemoryTrace_ == nullptr) {
         LOGD("SkiaTraceMemoryDump::DumpNumericValue, skiaMemoryTrace_ is nullptr");
@@ -88,6 +90,6 @@ std::shared_ptr<SkiaMemoryTracer> SkiaTraceMemoryDump::GetTraceMemoryDump() cons
 {
     return skiaMemoryTrace_;
 }
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS

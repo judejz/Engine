@@ -30,7 +30,6 @@
 #include "core/components_ng/property/safe_area_insets.h"
 #include "core/pipeline/base/element_register.h"
 
-
 #undef private
 #undef protected
 

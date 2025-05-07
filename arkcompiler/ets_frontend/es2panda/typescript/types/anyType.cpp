@@ -17,38 +17,31 @@
 
 namespace panda::es2panda::checker {
 
-void AnyType::ToString(std::stringstream &ss) const
-{
-    ss << "any";
-}
+void AnyType::ToString(std::stringstream &ss) const { ss << "any"; }
 
-void AnyType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsAnyType()) {
-        relation->Result(true);
-    }
-}
-
-void AnyType::AssignmentTarget(TypeRelation *relation, [[maybe_unused]] Type *source)
-{
+void AnyType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsAnyType()) {
     relation->Result(true);
+  }
 }
 
-bool AnyType::AssignmentSource(TypeRelation *relation, [[maybe_unused]] Type *target)
-{
-    relation->Result(true);
-    return true;
+void AnyType::AssignmentTarget(TypeRelation *relation,
+                               [[maybe_unused]] Type *source) {
+  relation->Result(true);
 }
 
-TypeFacts AnyType::GetTypeFacts() const
-{
-    return TypeFacts::ALL;
+bool AnyType::AssignmentSource(TypeRelation *relation,
+                               [[maybe_unused]] Type *target) {
+  relation->Result(true);
+  return true;
 }
 
-Type *AnyType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                           [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
+TypeFacts AnyType::GetTypeFacts() const { return TypeFacts::ALL; }
+
+Type *AnyType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                           [[maybe_unused]] TypeRelation *relation,
+                           [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

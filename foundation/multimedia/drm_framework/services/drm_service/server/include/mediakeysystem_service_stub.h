@@ -16,30 +16,31 @@
 #ifndef OHOS_DRM_MEDIA_KEY_SYSTEM_SERVICE_STUB_H
 #define OHOS_DRM_MEDIA_KEY_SYSTEM_SERVICE_STUB_H
 
-#include <mutex>
-#include <map>
-#include <iostream>
-#include <vector>
-#include "i_mediakeysystem_service.h"
-#include "i_drm_listener.h"
-#include "iremote_stub.h"
 #include "drm_death_recipient.h"
+#include "i_drm_listener.h"
+#include "i_mediakeysystem_service.h"
+#include "iremote_stub.h"
 #include "remote_request_code.h"
+#include <iostream>
+#include <map>
+#include <mutex>
+#include <vector>
 
 namespace OHOS {
 namespace DrmStandard {
 class MediaKeySystemServiceStub : public IRemoteStub<IMediaKeySystemService> {
 public:
-    MediaKeySystemServiceStub();
-    ~MediaKeySystemServiceStub();
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option) override;
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+  MediaKeySystemServiceStub();
+  ~MediaKeySystemServiceStub();
+  virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                  MessageParcel &reply,
+                                  MessageOption &option) override;
+  int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
 
 private:
-    void MediaKeySystemClientDied(pid_t pid);
-    sptr<DrmDeathRecipient> deathRecipient_ = nullptr;
-    sptr<IDrmListener> clientListener_ = nullptr;
+  void MediaKeySystemClientDied(pid_t pid);
+  sptr<DrmDeathRecipient> deathRecipient_ = nullptr;
+  sptr<IDrmListener> clientListener_ = nullptr;
 };
 } // namespace DrmStandard
 } // namespace OHOS

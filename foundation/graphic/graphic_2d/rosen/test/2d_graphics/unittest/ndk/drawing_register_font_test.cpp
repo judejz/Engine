@@ -27,8 +27,7 @@ namespace OHOS {
 static const char* g_fontFamily = "Roboto-Black";
 static const char* g_fontPath = "/data/Roboto-Black.ttf";
 
-class NativeDrawingRegisterFontTest : public testing::Test {
-};
+class NativeDrawingRegisterFontTest : public testing::Test {};
 
 /*
  * @tc.name: NativeDrawingRegisterFontTest001
@@ -48,4 +47,4 @@ HWTEST_F(NativeDrawingRegisterFontTest, NativeDrawingRegisterFontTest001, TestSi
     }
     OH_Drawing_DestroyFontCollection(fontCollection);
 }
-}
+} // namespace OHOS

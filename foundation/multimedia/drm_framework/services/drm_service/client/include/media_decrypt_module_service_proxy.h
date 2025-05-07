@@ -16,28 +16,33 @@
 #ifndef OHOS_DRM_MEDIA_DECRYPT_MODULE_SERVICE_PROXY_H
 #define OHOS_DRM_MEDIA_DECRYPT_MODULE_SERVICE_PROXY_H
 
-#include "i_mediadecryptmodule_service.h"
-#include "remote_request_code.h"
-#include "iremote_proxy.h"
 #include "drm_log.h"
+#include "i_mediadecryptmodule_service.h"
+#include "iremote_proxy.h"
+#include "remote_request_code.h"
 
 namespace OHOS {
 namespace DrmStandard {
-class MediaDecryptModuleServiceProxy : public IRemoteProxy<IMediaDecryptModuleService> {
+class MediaDecryptModuleServiceProxy
+    : public IRemoteProxy<IMediaDecryptModuleService> {
 public:
-    explicit MediaDecryptModuleServiceProxy(const sptr<IRemoteObject> &impl);
-    virtual ~MediaDecryptModuleServiceProxy() = default;
-    int32_t Release() override;
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
-    int32_t DecryptMediaData(bool secureDecodrtState, IMediaDecryptModuleService::CryptInfo &cryptInfo,
-        IMediaDecryptModuleService::DrmBuffer &srcBuffer, IMediaDecryptModuleService::DrmBuffer &dstBuffer) override;
+  explicit MediaDecryptModuleServiceProxy(const sptr<IRemoteObject> &impl);
+  virtual ~MediaDecryptModuleServiceProxy() = default;
+  int32_t Release() override;
+  int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+  int32_t
+  DecryptMediaData(bool secureDecodrtState,
+                   IMediaDecryptModuleService::CryptInfo &cryptInfo,
+                   IMediaDecryptModuleService::DrmBuffer &srcBuffer,
+                   IMediaDecryptModuleService::DrmBuffer &dstBuffer) override;
 
 private:
-    static inline BrokerDelegator<MediaDecryptModuleServiceProxy> delegator_;
-    int32_t ProcessDrmBuffer(MessageParcel &data, IMediaDecryptModuleService::DrmBuffer &srcBuffer,
-        IMediaDecryptModuleService::DrmBuffer &dstBuffer);
+  static inline BrokerDelegator<MediaDecryptModuleServiceProxy> delegator_;
+  int32_t ProcessDrmBuffer(MessageParcel &data,
+                           IMediaDecryptModuleService::DrmBuffer &srcBuffer,
+                           IMediaDecryptModuleService::DrmBuffer &dstBuffer);
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_MEDIA_KEY_SYSTEM_SERVICE_PROXY_H

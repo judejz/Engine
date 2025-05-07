@@ -30,64 +30,64 @@
 #include "ecmascript/compiler/share_gate_meta_data.h"
 
 namespace panda::ecmascript::kungfu {
-    
+
 enum MachineType : uint8_t { // Bit width
-    NOVALUE = 0,
-    ANYVALUE,
-    ARCH,
-    FLEX,
-    I1,
-    I8,
-    I16,
-    I32,
-    I64,
-    F32,
-    F64,
+  NOVALUE = 0,
+  ANYVALUE,
+  ARCH,
+  FLEX,
+  I1,
+  I8,
+  I16,
+  I32,
+  I64,
+  F32,
+  F64,
 };
 
 enum class ICmpCondition : uint8_t {
-    EQ = 1,
-    UGT,
-    UGE,
-    ULT,
-    ULE,
-    NE,
-    SGT,
-    SGE,
-    SLT,
-    SLE,
+  EQ = 1,
+  UGT,
+  UGE,
+  ULT,
+  ULE,
+  NE,
+  SGT,
+  SGE,
+  SLT,
+  SLE,
 };
 
 enum class FCmpCondition : uint8_t {
-    ALW_FALSE = 0,
-    OEQ,
-    OGT,
-    OGE,
-    OLT,
-    OLE,
-    ONE,
-    ORD,
-    UNO,
-    UEQ,
-    UGT,
-    UGE,
-    ULT,
-    ULE,
-    UNE,
-    ALW_TRUE,
+  ALW_FALSE = 0,
+  OEQ,
+  OGT,
+  OGE,
+  OLT,
+  OLE,
+  ONE,
+  ORD,
+  UNO,
+  UEQ,
+  UGT,
+  UGE,
+  ULT,
+  ULE,
+  UNE,
+  ALW_TRUE,
 };
 
 std::string MachineTypeToStr(MachineType machineType);
 
 class BranchWeight {
 public:
-    static constexpr uint32_t ZERO_WEIGHT = 0;
-    static constexpr uint32_t ONE_WEIGHT = 1;
-    static constexpr uint32_t WEAK_WEIGHT = 10;
-    static constexpr uint32_t STRONG_WEIGHT = 1000;
-    static constexpr uint32_t DEOPT_WEIGHT = 2000;
+  static constexpr uint32_t ZERO_WEIGHT = 0;
+  static constexpr uint32_t ONE_WEIGHT = 1;
+  static constexpr uint32_t WEAK_WEIGHT = 10;
+  static constexpr uint32_t STRONG_WEIGHT = 1000;
+  static constexpr uint32_t DEOPT_WEIGHT = 2000;
 };
 
-}
+} // namespace panda::ecmascript::kungfu
 
-#endif  // ECMASCRIPT_COMPILER_LCR_GATE_META_DATA_H
+#endif // ECMASCRIPT_COMPILER_LCR_GATE_META_DATA_H

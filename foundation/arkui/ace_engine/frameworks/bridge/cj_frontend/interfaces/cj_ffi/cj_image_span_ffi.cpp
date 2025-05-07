@@ -16,6 +16,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_image_span_ffi.h"
 
 #include "cj_lambda.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/common/container.h"
 #include "core/components/common/layout/constants.h"
@@ -25,21 +26,11 @@
 using namespace OHOS::Ace::Framework;
 using namespace OHOS::Ace;
 
-const std::vector<ImageFit> IMAGE_FITS = {
-    ImageFit::FILL,
-    ImageFit::CONTAIN,
-    ImageFit::COVER,
-    ImageFit::NONE,
-    ImageFit::SCALE_DOWN,
-    ImageFit::FITWIDTH
-};
+const std::vector<ImageFit> IMAGE_FITS = { ImageFit::FILL, ImageFit::CONTAIN, ImageFit::COVER, ImageFit::NONE,
+    ImageFit::SCALE_DOWN, ImageFit::FITWIDTH };
 
-const std::vector<VerticalAlign> VERTICAL_ALIGNS = {
-    VerticalAlign::TOP,
-    VerticalAlign::CENTER,
-    VerticalAlign::BOTTOM,
-    VerticalAlign::BASELINE
-};
+const std::vector<VerticalAlign> VERTICAL_ALIGNS = { VerticalAlign::TOP, VerticalAlign::CENTER, VerticalAlign::BOTTOM,
+    VerticalAlign::BASELINE };
 
 TextBackgroundStyle ParseTextBackgroundStyle(uint32_t color, double radiusDouble, int32_t unit)
 {
@@ -60,17 +51,14 @@ TextBackgroundStyle ParseTextBackgroundStyle(uint32_t color, CBorderRadiuses rad
 {
     TextBackgroundStyle textBackgroundStyle;
     Color colorVal = Color(color);
-    Dimension topLeftValue(radiusValue.topLeftRadiuses,
-        static_cast<DimensionUnit>(radiusValue.topLeftUnit));
+    Dimension topLeftValue(radiusValue.topLeftRadiuses, static_cast<DimensionUnit>(radiusValue.topLeftUnit));
     CalcDimension topLeft = CalcDimension(topLeftValue);
-    Dimension topRightValue(radiusValue.topRightRadiuses,
-        static_cast<DimensionUnit>(radiusValue.topRightUnit));
+    Dimension topRightValue(radiusValue.topRightRadiuses, static_cast<DimensionUnit>(radiusValue.topRightUnit));
     CalcDimension topRight = CalcDimension(topRightValue);
-    Dimension bottomLeftValue(radiusValue.bottomLeftRadiuses,
-        static_cast<DimensionUnit>(radiusValue.bottomLeftUnit));
+    Dimension bottomLeftValue(radiusValue.bottomLeftRadiuses, static_cast<DimensionUnit>(radiusValue.bottomLeftUnit));
     CalcDimension bottomLeft = CalcDimension(bottomLeftValue);
-    Dimension bottomRightValue(radiusValue.bottomRightRadiuses,
-        static_cast<DimensionUnit>(radiusValue.bottomRightUnit));
+    Dimension bottomRightValue(
+        radiusValue.bottomRightRadiuses, static_cast<DimensionUnit>(radiusValue.bottomRightUnit));
     CalcDimension bottomRight = CalcDimension(bottomRightValue);
     textBackgroundStyle.backgroundColor = colorVal;
     textBackgroundStyle.backgroundRadius = { topLeft, topRight, bottomRight, bottomLeft };

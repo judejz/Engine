@@ -207,8 +207,7 @@ float OH_Drawing_FontGetTextSize(const OH_Drawing_Font*);
  * @since 12
  * @version 1.0
  */
-int OH_Drawing_FontCountText(OH_Drawing_Font*, const void* text, size_t byteLength,
-    OH_Drawing_TextEncoding encoding);
+int OH_Drawing_FontCountText(OH_Drawing_Font*, const void* text, size_t byteLength, OH_Drawing_TextEncoding encoding);
 
 /**
  * @brief Converts text into glyph indices.
@@ -254,8 +253,8 @@ void OH_Drawing_FontGetWidths(const OH_Drawing_Font*, const uint16_t* glyphs, in
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_FontMeasureSingleCharacter(const OH_Drawing_Font* font, const char* str,
-    float* textWidth);
+OH_Drawing_ErrorCode OH_Drawing_FontMeasureSingleCharacter(
+    const OH_Drawing_Font* font, const char* str, float* textWidth);
 
 /**
  * @brief Measures the width of text.

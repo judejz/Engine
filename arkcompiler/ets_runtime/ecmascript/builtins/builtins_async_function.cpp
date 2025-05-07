@@ -19,12 +19,14 @@
 
 namespace panda::ecmascript::builtins {
 // ecma2017 25.5.1.1 AsyncFunction (p1, p2, ... , pn, body)
-JSTaggedValue BuiltinsAsyncFunction::AsyncFunctionConstructor(EcmaRuntimeCallInfo *argv)
-{
-    ASSERT(argv);
-    BUILTINS_API_TRACE(argv->GetThread(), AsyncFunction, Constructor);
-    // not support
-    THROW_TYPE_ERROR_AND_RETURN(argv->GetThread(), "Not support eval. Forbidden using new AsyncFunction().",
-                                JSTaggedValue::Exception());
+JSTaggedValue
+BuiltinsAsyncFunction::AsyncFunctionConstructor(EcmaRuntimeCallInfo *argv) {
+  ASSERT(argv);
+  BUILTINS_API_TRACE(argv->GetThread(), AsyncFunction, Constructor);
+  // not support
+  THROW_TYPE_ERROR_AND_RETURN(
+      argv->GetThread(),
+      "Not support eval. Forbidden using new AsyncFunction().",
+      JSTaggedValue::Exception());
 }
-}  // namespace panda::ecmascript::builtins
+} // namespace panda::ecmascript::builtins

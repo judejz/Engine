@@ -284,13 +284,11 @@ shared_ptr<JsValue> JsiOffscreenCanvasBridge::JsGetContext(const shared_ptr<JsRu
         static const std::vector<std::tuple<std::string, RegisterFunctionType, RegisterFunctionType>> animationFuncs = {
             { "fillStyle", JsFillStyleGetter, JsFillStyleSetter },
             { "strokeStyle", JsStrokeStyleGetter, JsStrokeStyleSetter },
-            { "lineCap", JsLineCapGetter, JsLineCapSetter },
-            { "lineJoin", JsLineJoinGetter, JsLineJoinSetter },
+            { "lineCap", JsLineCapGetter, JsLineCapSetter }, { "lineJoin", JsLineJoinGetter, JsLineJoinSetter },
             { "miterLimit", JsMiterLimitGetter, JsMiterLimitSetter },
             { "lineWidth", JsLineWidthGetter, JsLineWidthSetter },
             { "textAlign", JsTextAlignGetter, JsTextAlignSetter },
-            { "textBaseline", JsTextBaselineGetter, JsTextBaselineSetter },
-            { "font", JsFontGetter, JsFontSetter },
+            { "textBaseline", JsTextBaselineGetter, JsTextBaselineSetter }, { "font", JsFontGetter, JsFontSetter },
             { "globalAlpha", JsAlphaGetter, JsAlphaSetter },
             { "globalCompositeOperation", JsCompositeOperationGetter, JsCompositeOperationSetter },
             { "lineDashOffset", JsLineDashOffsetGetter, JsLineDashOffsetSetter },
@@ -1048,8 +1046,8 @@ shared_ptr<JsValue> JsiOffscreenCanvasBridge::JsPath2DSetTransform(const shared_
         return runtime->NewUndefined();
     }
     holderPath->SetTransform(GetJsDoubleVal(runtime, argv[0]), GetJsDoubleVal(runtime, argv[1]),
-                             GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]),
-                             GetJsDoubleVal(runtime, argv[4]), GetJsDoubleVal(runtime, argv[5]));
+        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]), GetJsDoubleVal(runtime, argv[4]),
+        GetJsDoubleVal(runtime, argv[5]));
     return runtime->NewUndefined();
 }
 
@@ -1130,8 +1128,8 @@ shared_ptr<JsValue> JsiOffscreenCanvasBridge::JsPath2DArc(const shared_ptr<JsRun
         anticlockwise = (anti == 1);
     }
     holderPath->Arc(GetJsDoubleVal(runtime, argv[0]), GetJsDoubleVal(runtime, argv[1]),
-                    GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]),
-                    GetJsDoubleVal(runtime, argv[4]), anticlockwise);
+        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]), GetJsDoubleVal(runtime, argv[4]),
+        anticlockwise);
     return runtime->NewUndefined();
 }
 
@@ -1209,8 +1207,8 @@ shared_ptr<JsValue> JsiOffscreenCanvasBridge::JsPath2DBezierCurveTo(const shared
         return runtime->NewUndefined();
     }
     holderPath->BezierCurveTo(GetJsDoubleVal(runtime, argv[0]), GetJsDoubleVal(runtime, argv[1]),
-                              GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]),
-                              GetJsDoubleVal(runtime, argv[4]), GetJsDoubleVal(runtime, argv[5]));
+        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]), GetJsDoubleVal(runtime, argv[4]),
+        GetJsDoubleVal(runtime, argv[5]));
     return runtime->NewUndefined();
 }
 
@@ -1241,9 +1239,8 @@ shared_ptr<JsValue> JsiOffscreenCanvasBridge::JsPath2DEllipse(const shared_ptr<J
         anticlockwise = (anti == 1);
     }
     holderPath->Ellipse(GetJsDoubleVal(runtime, argv[0]), GetJsDoubleVal(runtime, argv[1]),
-                        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]),
-                        GetJsDoubleVal(runtime, argv[4]), GetJsDoubleVal(runtime, argv[5]),
-                        GetJsDoubleVal(runtime, argv[6]), anticlockwise);
+        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]), GetJsDoubleVal(runtime, argv[4]),
+        GetJsDoubleVal(runtime, argv[5]), GetJsDoubleVal(runtime, argv[6]), anticlockwise);
     return runtime->NewUndefined();
 }
 

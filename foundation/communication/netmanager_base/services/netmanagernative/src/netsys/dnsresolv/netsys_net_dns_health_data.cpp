@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "netnative_log_wrapper.h"
 #include "netsys_net_dns_health_data.h"
+#include "netnative_log_wrapper.h"
 
 namespace OHOS {
 namespace NetsysNative {
@@ -41,7 +41,6 @@ bool NetDnsHealthReport::Marshalling(Parcel &parcel) const
     }
     return true;
 }
-
 
 bool NetDnsHealthReport::Unmarshalling(Parcel &parcel, NetDnsHealthReport &healthReport)
 {

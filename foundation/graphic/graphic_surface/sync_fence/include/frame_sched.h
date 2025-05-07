@@ -22,34 +22,34 @@
 namespace OHOS {
 namespace Rosen {
 
-using InitFunc = void(*)();
-using MonitorGpuStartFunc = void(*)();
-using MonitorGpuEndFunc = void(*)();
-using SetFrameParamFunc = void(*)(int, int, int, int);
+using InitFunc = void (*)();
+using MonitorGpuStartFunc = void (*)();
+using MonitorGpuEndFunc = void (*)();
+using SetFrameParamFunc = void (*)(int, int, int, int);
 
 class FrameSched {
 public:
-    static FrameSched& GetInstance();
-    void SetFrameParam(int requestId, int load, int schedFrameNum, int value);
-    void MonitorGpuStart();
-    void MonitorGpuEnd();
+  static FrameSched &GetInstance();
+  void SetFrameParam(int requestId, int load, int schedFrameNum, int value);
+  void MonitorGpuStart();
+  void MonitorGpuEnd();
 
 private:
-    FrameSched();
-    ~FrameSched();
+  FrameSched();
+  ~FrameSched();
 
-    void Init();
+  void Init();
 
-    bool LoadLibrary();
-    void CloseLibrary();
-    void* LoadSymbol(const char* symName);
+  bool LoadLibrary();
+  void CloseLibrary();
+  void *LoadSymbol(const char *symName);
 
-    void* schedHandle_ = nullptr;
-    bool schedSoLoaded_ = false;
-    InitFunc initFunc_ = nullptr;
-    MonitorGpuStartFunc monitorGpuStartFunc_ = nullptr;
-    MonitorGpuEndFunc monitorGpuEndFunc_ = nullptr;
-    SetFrameParamFunc setFrameParamFunc_ = nullptr;
+  void *schedHandle_ = nullptr;
+  bool schedSoLoaded_ = false;
+  InitFunc initFunc_ = nullptr;
+  MonitorGpuStartFunc monitorGpuStartFunc_ = nullptr;
+  MonitorGpuEndFunc monitorGpuEndFunc_ = nullptr;
+  SetFrameParamFunc setFrameParamFunc_ = nullptr;
 };
 
 } // namespace Rosen

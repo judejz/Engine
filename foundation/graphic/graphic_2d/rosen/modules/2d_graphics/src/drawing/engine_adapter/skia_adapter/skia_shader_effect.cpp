@@ -22,21 +22,20 @@
 #include "include/core/SkTileMode.h"
 #include "include/effects/SkGradientShader.h"
 #include "include/effects/SkRuntimeEffect.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkShaderBase.h"
-
 #include "skia_helper.h"
 #include "skia_image.h"
 #include "skia_matrix.h"
 #include "skia_picture.h"
+#include "src/core/SkReadBuffer.h"
+#include "src/core/SkWriteBuffer.h"
+#include "src/shaders/SkShaderBase.h"
 
 #include "effect/shader_effect.h"
 #include "image/image.h"
 #include "image/picture.h"
-#include "utils/matrix.h"
 #include "utils/data.h"
 #include "utils/log.h"
+#include "utils/matrix.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -111,7 +110,7 @@ void SkiaShaderEffect::InitWithPicture(
 }
 
 void SkiaShaderEffect::InitWithLinearGradient(const Point& startPt, const Point& endPt,
-    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix *matrix)
+    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix* matrix)
 {
     SkPoint pts[2];
     pts[0].set(startPt.GetX(), startPt.GetY());
@@ -130,16 +129,16 @@ void SkiaShaderEffect::InitWithLinearGradient(const Point& startPt, const Point&
     for (size_t i = 0; i < pos.size(); ++i) {
         p.emplace_back(pos[i]);
     }
-    const SkMatrix *skMatrix = nullptr;
+    const SkMatrix* skMatrix = nullptr;
     if (matrix != nullptr) {
         skMatrix = &matrix->GetImpl<SkiaMatrix>()->ExportSkiaMatrix();
     }
-    shader_ = SkGradientShader::MakeLinear(pts, &c[0], pos.empty() ? nullptr : &p[0],
-        colorsCount, static_cast<SkTileMode>(mode), 0, skMatrix);
+    shader_ = SkGradientShader::MakeLinear(
+        pts, &c[0], pos.empty() ? nullptr : &p[0], colorsCount, static_cast<SkTileMode>(mode), 0, skMatrix);
 }
 
 void SkiaShaderEffect::InitWithRadialGradient(const Point& centerPt, scalar radius,
-    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix *matrix)
+    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix* matrix)
 {
     SkPoint center;
     center.set(centerPt.GetX(), centerPt.GetY());
@@ -157,17 +156,17 @@ void SkiaShaderEffect::InitWithRadialGradient(const Point& centerPt, scalar radi
     for (size_t i = 0; i < pos.size(); ++i) {
         p.emplace_back(pos[i]);
     }
-    const SkMatrix *skMatrix = nullptr;
+    const SkMatrix* skMatrix = nullptr;
     if (matrix != nullptr) {
         skMatrix = &matrix->GetImpl<SkiaMatrix>()->ExportSkiaMatrix();
     }
-    shader_ = SkGradientShader::MakeRadial(center, radius, &c[0],
-        pos.empty() ? nullptr : &p[0], colorsCount, static_cast<SkTileMode>(mode), 0, skMatrix);
+    shader_ = SkGradientShader::MakeRadial(
+        center, radius, &c[0], pos.empty() ? nullptr : &p[0], colorsCount, static_cast<SkTileMode>(mode), 0, skMatrix);
 }
 
 void SkiaShaderEffect::InitWithTwoPointConical(const Point& startPt, scalar startRadius, const Point& endPt,
     scalar endRadius, const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode,
-    const Matrix *matrix)
+    const Matrix* matrix)
 {
     SkPoint start;
     SkPoint end;
@@ -187,17 +186,17 @@ void SkiaShaderEffect::InitWithTwoPointConical(const Point& startPt, scalar star
     for (size_t i = 0; i < pos.size(); ++i) {
         p.emplace_back(pos[i]);
     }
-    const SkMatrix *skMatrix = nullptr;
+    const SkMatrix* skMatrix = nullptr;
     if (matrix != nullptr) {
         skMatrix = &matrix->GetImpl<SkiaMatrix>()->ExportSkiaMatrix();
     }
 
-    shader_ = SkGradientShader::MakeTwoPointConical(start, startRadius, end, endRadius,
-        &c[0], pos.empty() ? nullptr : &p[0], colorsCount, static_cast<SkTileMode>(mode), 0, skMatrix);
+    shader_ = SkGradientShader::MakeTwoPointConical(start, startRadius, end, endRadius, &c[0],
+        pos.empty() ? nullptr : &p[0], colorsCount, static_cast<SkTileMode>(mode), 0, skMatrix);
 }
 
 void SkiaShaderEffect::InitWithSweepGradient(const Point& centerPt, const std::vector<ColorQuad>& colors,
-    const std::vector<scalar>& pos, TileMode mode, scalar startAngle, scalar endAngle, const Matrix *matrix)
+    const std::vector<scalar>& pos, TileMode mode, scalar startAngle, scalar endAngle, const Matrix* matrix)
 {
     if (colors.empty()) {
         return;
@@ -212,13 +211,12 @@ void SkiaShaderEffect::InitWithSweepGradient(const Point& centerPt, const std::v
     for (size_t i = 0; i < pos.size(); ++i) {
         p.emplace_back(pos[i]);
     }
-    const SkMatrix *skMatrix = nullptr;
+    const SkMatrix* skMatrix = nullptr;
     if (matrix != nullptr) {
         skMatrix = &matrix->GetImpl<SkiaMatrix>()->ExportSkiaMatrix();
     }
-    shader_ = SkGradientShader::MakeSweep(centerPt.GetX(), centerPt.GetY(), &c[0],
-        pos.empty() ? nullptr : &p[0], colorsCount,
-        static_cast<SkTileMode>(mode), startAngle, endAngle, 0, skMatrix);
+    shader_ = SkGradientShader::MakeSweep(centerPt.GetX(), centerPt.GetY(), &c[0], pos.empty() ? nullptr : &p[0],
+        colorsCount, static_cast<SkTileMode>(mode), startAngle, endAngle, 0, skMatrix);
 }
 
 void SkiaShaderEffect::InitWithLightUp(const float& lightUpDeg, const ShaderEffect& imageShader)
@@ -252,10 +250,10 @@ void SkiaShaderEffect::InitWithLightUp(const float& lightUpDeg, const ShaderEffe
             }
         )";
         auto [effect, err] = SkRuntimeEffect::MakeForShader(SkString(prog));
-        sk_sp<SkShader> children[] = {imageShaderImpl_->GetShader()};
+        sk_sp<SkShader> children[] = { imageShaderImpl_->GetShader() };
         size_t childCount = 1;
-        shader_ = effect->makeShader(SkData::MakeWithCopy(
-            &lightUpDeg, sizeof(lightUpDeg)), children, childCount, nullptr, false);
+        shader_ = effect->makeShader(
+            SkData::MakeWithCopy(&lightUpDeg, sizeof(lightUpDeg)), children, childCount, nullptr, false);
     } else {
         LOGE("SkiaShaderEffect::InitWithLightUp: imageShader is nullptr");
     }

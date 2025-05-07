@@ -20,18 +20,18 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "certificate.h"
 #include "cf_blob.h"
 #include "cf_object_base.h"
 #include "cf_result.h"
-#include "certificate.h"
 
 typedef struct HcfX509CrlMatchParams HcfX509CrlMatchParams;
 struct HcfX509CrlMatchParams {
-    CfBlobArray *issuer;
-    HcfCertificate *x509Cert;
-    CfBlob *updateDateTime;
-    CfBlob *maxCRL;
-    CfBlob *minCRL;
+  CfBlobArray *issuer;
+  HcfCertificate *x509Cert;
+  CfBlob *updateDateTime;
+  CfBlob *maxCRL;
+  CfBlob *minCRL;
 };
 
 #endif // X509_CRL_MATCH_PARAMETERS_H

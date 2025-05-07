@@ -639,8 +639,8 @@ void FileReader::EnumerateBlocks(MethodDataAccessor method_acc, MethodItem *meth
             auto type_idx = catch_block.GetTypeIdx();
             if (type_idx != panda_file::INVALID_INDEX) {
                 File::EntityId catch_cls_id = file_->ResolveClassIndex(method_id, catch_block.GetTypeIdx());
-                catch_type_item = (file_->IsExternal(catch_cls_id)) ? CreateForeignClassItem(catch_cls_id) :
-                                                                      CreateClassItem(catch_cls_id);
+                catch_type_item = (file_->IsExternal(catch_cls_id)) ? CreateForeignClassItem(catch_cls_id)
+                                                                    : CreateClassItem(catch_cls_id);
                 method_item->AddIndexDependency(catch_type_item);
             }
             // Add new CatchBlock
@@ -683,8 +683,7 @@ MethodItem *FileReader::CreateMethodItem(ClassItem *cls, File::EntityId method_i
     }
 
     auto proto_item = container_.GetOrCreateProtoItem(ret_type_item, param_items);
-    auto method_item =
-        cls->AddMethod(method_str_item, proto_item, method_acc.GetAccessFlags(), std::move(param_items));
+    auto method_item = cls->AddMethod(method_str_item, proto_item, method_acc.GetAccessFlags(), std::move(param_items));
     if (method_item->HasRuntimeParamAnnotations()) {
         container_.CreateItem<ParamAnnotationsItem>(method_item, true);
     }
@@ -909,9 +908,8 @@ ForeignClassItem *FileReader::CreateForeignClassItem(File::EntityId class_id)
     return class_item;
 }
 
-void FileReader::CreateSuperClassItem(ClassDataAccessor& class_acc,
-                                      ClassItem* class_item,
-                                      const std::string& class_name)
+void FileReader::CreateSuperClassItem(ClassDataAccessor &class_acc, ClassItem *class_item,
+                                      const std::string &class_name)
 {
     auto super_class_id = class_acc.GetSuperClassId();
     if (super_class_id.GetOffset() != 0) {

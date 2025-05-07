@@ -25,6 +25,7 @@
 #ifndef ROSEN_CROSS_PLATFORM
 #include <iconsumer_surface.h>
 #include <surface.h>
+
 #include "sync_fence.h"
 #endif
 
@@ -65,7 +66,7 @@ public:
             buffer = nullptr;
             acquireFence = SyncFence::INVALID_FENCE;
             releaseFence = SyncFence::INVALID_FENCE;
-            damageRect = Rect {0, 0, 0, 0};
+            damageRect = Rect { 0, 0, 0, 0 };
 #endif
             timestamp = 0;
         }
@@ -73,7 +74,7 @@ public:
         sptr<SurfaceBuffer> buffer;
         sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
         sptr<SyncFence> releaseFence = SyncFence::INVALID_FENCE;
-        Rect damageRect = {0, 0, 0, 0};
+        Rect damageRect = { 0, 0, 0, 0 };
         OnDeleteBufferFunc bufferDeleteCb_ = nullptr;
 #endif
         int64_t timestamp = 0;
@@ -114,10 +115,7 @@ public:
         return holdBuffer_;
     }
 
-    void SetBuffer(
-        const sptr<SurfaceBuffer>& buffer,
-        const sptr<SyncFence>& acquireFence,
-        const Rect& damage,
+    void SetBuffer(const sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& acquireFence, const Rect& damage,
         const int64_t timestamp)
     {
         std::lock_guard<std::mutex> lock(bufMutex_);
@@ -302,6 +300,6 @@ private:
     std::map<uint64_t, SurfaceBufferEntry> bufferCache_;
     std::shared_ptr<SurfaceBufferEntry> holdBuffer_ = nullptr;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_SURFACE_HANDLER_H

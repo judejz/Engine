@@ -15,41 +15,37 @@
 
 #include "sequenceExpression.h"
 
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void SequenceExpression::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : sequence_) {
-        cb(it);
-    }
+void SequenceExpression::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : sequence_) {
+    cb(it);
+  }
 }
 
-void SequenceExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "SequenceExpression"}, {"expressions", sequence_}});
+void SequenceExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "SequenceExpression"}, {"expressions", sequence_}});
 }
 
-void SequenceExpression::Compile(compiler::PandaGen *pg) const
-{
-    for (const auto *it : sequence_) {
-        it->Compile(pg);
-    }
+void SequenceExpression::Compile(compiler::PandaGen *pg) const {
+  for (const auto *it : sequence_) {
+    it->Compile(pg);
+  }
 }
 
-checker::Type *SequenceExpression::Check(checker::Checker *checker) const
-{
-    // TODO(aszilagyi)
-    return checker->GlobalAnyType();
+checker::Type *SequenceExpression::Check(checker::Checker *checker) const {
+  // TODO(aszilagyi)
+  return checker->GlobalAnyType();
 }
 
-void SequenceExpression::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    for (auto iter = sequence_.begin(); iter != sequence_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
-    }
+void SequenceExpression::UpdateSelf(const NodeUpdater &cb,
+                                    [[maybe_unused]] binder::Binder *binder) {
+  for (auto iter = sequence_.begin(); iter != sequence_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

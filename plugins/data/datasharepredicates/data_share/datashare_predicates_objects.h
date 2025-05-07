@@ -16,8 +16,8 @@
 #ifndef DATASHARE_PREDICATES_OBJECTS_H
 #define DATASHARE_PREDICATES_OBJECTS_H
 
-#include <variant>
 #include <string>
+#include <variant>
 #include <vector>
 
 namespace OHOS {
@@ -44,12 +44,11 @@ enum class DataSharePredicatesObjectsType {
 using ObjectsType = DataSharePredicatesObjectsType;
 class MutliValue {
 public:
-
     /**
      * @brief Use Type replace variant namespace.
      */
-    using Type = std::variant<std::monostate, std::vector<int>, std::vector<int64_t>,
-        std::vector<std::string>, std::vector<double>>;
+    using Type = std::variant<std::monostate, std::vector<int>, std::vector<int64_t>, std::vector<std::string>,
+        std::vector<double>>;
     Type value;
 
     /**
@@ -65,15 +64,13 @@ public:
     /**
      * @brief Move Constructor.
      */
-    MutliValue(MutliValue::Type val) noexcept : value(std::move(val))
-    {
-    }
+    MutliValue(MutliValue::Type val) noexcept : value(std::move(val)) {}
 
     /**
      * @brief Copy constructor.
      */
-    MutliValue(const MutliValue &val) : value(val.value) {}
-    MutliValue &operator=(MutliValue &&object) noexcept
+    MutliValue(const MutliValue& val) : value(val.value) {}
+    MutliValue& operator=(MutliValue&& object) noexcept
     {
         if (this == &object) {
             return *this;
@@ -81,7 +78,7 @@ public:
         value = std::move(object.value);
         return *this;
     }
-    MutliValue &operator=(const MutliValue &object)
+    MutliValue& operator=(const MutliValue& object)
     {
         if (this == &object) {
             return *this;
@@ -95,30 +92,30 @@ public:
      *
      * @param int Specifies the parameter of the type.
      */
-    MutliValue(const std::vector<int> &val) : value(val) {}
+    MutliValue(const std::vector<int>& val) : value(val) {}
 
     /**
      * @brief constructor.
      *
      * @param int64_t Specifies the parameter of the type.
      */
-    MutliValue(const std::vector<int64_t> &val) : value(val) {}
+    MutliValue(const std::vector<int64_t>& val) : value(val) {}
 
     /**
      * @brief constructor.
      *
      * @param double Specifies the parameter of the type.
      */
-    MutliValue(const std::vector<double> &val) : value(val) {}
+    MutliValue(const std::vector<double>& val) : value(val) {}
 
     /**
      * @brief constructor.
      *
      * @param string Specifies the parameter of the type.
      */
-    MutliValue(const std::vector<std::string> &val) : value(val) {}
+    MutliValue(const std::vector<std::string>& val) : value(val) {}
 
-    operator std::vector<int> () const
+    operator std::vector<int>() const
     {
         if (std::get_if<std::vector<int>>(&value) != nullptr) {
             return std::get<std::vector<int>>(value);
@@ -126,7 +123,7 @@ public:
             return {};
         }
     }
-    operator std::vector<int64_t> () const
+    operator std::vector<int64_t>() const
     {
         if (std::get_if<std::vector<int64_t>>(&value) != nullptr) {
             return std::get<std::vector<int64_t>>(value);
@@ -134,7 +131,7 @@ public:
             return {};
         }
     }
-    operator std::vector<double> () const
+    operator std::vector<double>() const
     {
         if (std::get_if<std::vector<double>>(&value) != nullptr) {
             return std::get<std::vector<double>>(value);
@@ -142,7 +139,7 @@ public:
             return {};
         }
     }
-    operator std::vector<std::string> () const
+    operator std::vector<std::string>() const
     {
         if (std::get_if<std::vector<std::string>>(&value) != nullptr) {
             return std::get<std::vector<std::string>>(value);

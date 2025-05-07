@@ -22,19 +22,19 @@
 
 namespace OHOS::Ace::NG {
 class MenuItemConfiguration : public CommonConfiguration {
-    public:
-        MenuItemConfiguration(const std::string& value, const std::string& icon,
-            RefPtr<SymbolModifier> symbolModifier, int index, bool selected, bool enabled)
-            : CommonConfiguration(enabled), value_(value), icon_(icon), symbolModifier_(symbolModifier),
-              index_(index), selected_(selected) {}
-        std::string value_;
-        std::string icon_;
-        RefPtr<SymbolModifier> symbolModifier_;
-        int index_;
-        bool selected_;
+public:
+    MenuItemConfiguration(const std::string& value, const std::string& icon, RefPtr<SymbolModifier> symbolModifier,
+        int index, bool selected, bool enabled)
+        : CommonConfiguration(enabled), value_(value), icon_(icon), symbolModifier_(symbolModifier), index_(index),
+          selected_(selected)
+    {}
+    std::string value_;
+    std::string icon_;
+    RefPtr<SymbolModifier> symbolModifier_;
+    int index_;
+    bool selected_;
 };
-using SelectMakeCallback =
-    std::function<RefPtr<FrameNode>(const MenuItemConfiguration menuItemConfiguration)>;
+using SelectMakeCallback = std::function<RefPtr<FrameNode>(const MenuItemConfiguration menuItemConfiguration)>;
 class ACE_EXPORT SelectModelNG : public OHOS::Ace::SelectModel {
 public:
     void Create(const std::vector<SelectParam>& params) override;

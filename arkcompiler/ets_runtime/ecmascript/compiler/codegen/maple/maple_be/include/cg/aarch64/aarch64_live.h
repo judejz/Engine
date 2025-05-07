@@ -21,11 +21,12 @@
 namespace maplebe {
 class AArch64LiveAnalysis : public LiveAnalysis {
 public:
-    AArch64LiveAnalysis(CGFunc &func, MemPool &memPool) : LiveAnalysis(func, memPool) {}
-    ~AArch64LiveAnalysis() override = default;
-    bool CleanupBBIgnoreReg(regno_t reg) override;
-    void GenerateReturnBBDefUse(BB &bb) const override;
-    void ProcessCallInsnParam(BB &bb, const Insn &insn) const override;
+  AArch64LiveAnalysis(CGFunc &func, MemPool &memPool)
+      : LiveAnalysis(func, memPool) {}
+  ~AArch64LiveAnalysis() override = default;
+  bool CleanupBBIgnoreReg(regno_t reg) override;
+  void GenerateReturnBBDefUse(BB &bb) const override;
+  void ProcessCallInsnParam(BB &bb, const Insn &insn) const override;
 };
 } /* namespace maplebe */
 

@@ -19,13 +19,13 @@
 #include <memory>
 #include <vector>
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkShader.h"
 #include "include/core/SkColorFilter.h"
+#include "include/core/SkColorSpace.h"
 #include "include/core/SkImageFilter.h"
 #include "include/core/SkMaskFilter.h"
+#include "include/core/SkPaint.h"
 #include "include/core/SkPathEffect.h"
+#include "include/core/SkShader.h"
 #include "src/core/SkPaintDefaults.h"
 
 #include "draw/paint.h"

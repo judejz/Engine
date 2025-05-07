@@ -13,10 +13,9 @@
  * limitations under the License.
  */
 
+#include "locator.h"
 #include "nweb_export.h"
 #include "nweb_log.h"
-
-#include "locator.h"
 
 using namespace OHOS;
 using namespace OHOS::Location;
@@ -39,15 +38,13 @@ extern "C" OHOS_NWEB_EXPORT bool IsLocationEnable(bool& isEnabled)
 }
 
 extern "C" OHOS_NWEB_EXPORT bool StartLocating(
-    std::unique_ptr<RequestConfig>& requestConfig,
-    OHOS::sptr<ILocatorCallback>& callback)
+    std::unique_ptr<RequestConfig>& requestConfig, OHOS::sptr<ILocatorCallback>& callback)
 {
     if (!NWeb::g_locatorProxy || !requestConfig || !callback) {
         WVLOG_E("g_locatorProxy is nullptr");
         return false;
     }
-    LocationErrCode ret = NWeb::g_locatorProxy->StartLocatingV9(
-        requestConfig, callback);
+    LocationErrCode ret = NWeb::g_locatorProxy->StartLocatingV9(requestConfig, callback);
     if (ret != LocationErrCode::ERRCODE_SUCCESS) {
         WVLOG_E("StartLocating failed, errcode:%{public}d", ret);
         return false;

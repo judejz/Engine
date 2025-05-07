@@ -20,12 +20,7 @@
 
 namespace OHOS {
 namespace Media {
-enum class ResultNapiType {
-    TYPE_MEDIALIBRARY,
-    TYPE_USERFILE_MGR,
-    TYPE_PHOTOACCESS_HELPER,
-    TYPE_NAPI_MAX
-};
+enum class ResultNapiType { TYPE_MEDIALIBRARY, TYPE_USERFILE_MGR, TYPE_PHOTOACCESS_HELPER, TYPE_NAPI_MAX };
 
 enum MediaType {
     MEDIA_TYPE_FILE,
@@ -47,16 +42,11 @@ enum MediaType {
 
 enum class ResourceType {
     IMAGE_RESOURCE = 1, // corresponds to MEDIA_TYPE_IMAGE
-    VIDEO_RESOURCE, // corresponds to MEDIA_TYPE_VIDEO
+    VIDEO_RESOURCE,     // corresponds to MEDIA_TYPE_VIDEO
     PHOTO_PROXY,
 };
 
-enum PhotoAlbumType : int32_t {
-    USER = 0,
-    SYSTEM = 1024,
-    SOURCE = 2048,
-    SMART = 4096
-};
+enum PhotoAlbumType : int32_t { USER = 0, SYSTEM = 1024, SOURCE = 2048, SMART = 4096 };
 
 enum PhotoAlbumSubType : int32_t {
     USER_GENERIC = 1,
@@ -81,11 +71,7 @@ enum PhotoAlbumSubType : int32_t {
     ANY = std::numeric_limits<int32_t>::max()
 };
 
-enum class PhotoSubType : int32_t {
-    DEFAULT,
-    SCREENSHOT,
-    CAMERA
-};
+enum class PhotoSubType : int32_t { DEFAULT, SCREENSHOT, CAMERA };
 
 const std::string URI_PARAM_API_VERSION = "api_version";
 } // namespace Media

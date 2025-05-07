@@ -24,93 +24,93 @@
 
 namespace panda::ecmascript::tooling {
 enum class Result : uint8_t {
-    SUCCESS,
-    NOT_EXIST,
-    TYPE_ERROR,
+  SUCCESS,
+  NOT_EXIST,
+  TYPE_ERROR,
 };
 
 class TOOLCHAIN_EXPORT PtJson {
 public:
-    PtJson() = default;
-    explicit PtJson(cJSON *object) : object_(object) {}
-    ~PtJson() = default;
+  PtJson() = default;
+  explicit PtJson(cJSON *object) : object_(object) {}
+  ~PtJson() = default;
 
-    // Create empty json object
-    static std::unique_ptr<PtJson> CreateObject();
-    static std::unique_ptr<PtJson> CreateArray();
+  // Create empty json object
+  static std::unique_ptr<PtJson> CreateObject();
+  static std::unique_ptr<PtJson> CreateArray();
 
-    // Release cJSON object memory
-    void ReleaseRoot();
+  // Release cJSON object memory
+  void ReleaseRoot();
 
-    // String parse to json
-    static std::unique_ptr<PtJson> Parse(const std::string &data);
+  // String parse to json
+  static std::unique_ptr<PtJson> Parse(const std::string &data);
 
-    // To string
-    std::string Stringify() const;
+  // To string
+  std::string Stringify() const;
 
-    // Add Json child
-    bool Add(const char *key, bool value) const;
-    bool Add(const char *key, int32_t value) const;
-    bool Add(const char *key, int64_t value) const;
-    bool Add(const char *key, uint32_t value) const;
-    bool Add(const char *key, double value) const;
-    bool Add(const char *key, const char *value) const;
-    bool Add(const char *key, const std::unique_ptr<PtJson> &value) const;
+  // Add Json child
+  bool Add(const char *key, bool value) const;
+  bool Add(const char *key, int32_t value) const;
+  bool Add(const char *key, int64_t value) const;
+  bool Add(const char *key, uint32_t value) const;
+  bool Add(const char *key, double value) const;
+  bool Add(const char *key, const char *value) const;
+  bool Add(const char *key, const std::unique_ptr<PtJson> &value) const;
 
-    // Push back to array
-    bool Push(bool value) const;
-    bool Push(int32_t value) const;
-    bool Push(int64_t value) const;
-    bool Push(uint32_t value) const;
-    bool Push(double value) const;
-    bool Push(const char *value) const;
-    bool Push(const std::unique_ptr<PtJson> &value) const;
+  // Push back to array
+  bool Push(bool value) const;
+  bool Push(int32_t value) const;
+  bool Push(int64_t value) const;
+  bool Push(uint32_t value) const;
+  bool Push(double value) const;
+  bool Push(const char *value) const;
+  bool Push(const std::unique_ptr<PtJson> &value) const;
 
-    // Remove Json child
-    bool Remove(const char *key) const;
+  // Remove Json child
+  bool Remove(const char *key) const;
 
-    bool Contains(const char *key) const;
+  bool Contains(const char *key) const;
 
-    std::string GetKey() const;
+  std::string GetKey() const;
 
-    cJSON *GetJson() const;
+  cJSON *GetJson() const;
 
-    // Type check
-    bool IsBool() const;
-    bool IsNumber() const;
-    bool IsString() const;
-    bool IsObject() const;
-    bool IsArray() const;
-    bool IsNull() const;
+  // Type check
+  bool IsBool() const;
+  bool IsNumber() const;
+  bool IsString() const;
+  bool IsObject() const;
+  bool IsArray() const;
+  bool IsNull() const;
 
-    // Object accessor
-    bool GetBool(bool defaultValue = false) const;
-    int32_t GetInt(int32_t defaultValue = 0) const;
-    int64_t GetInt64(int64_t defaultValue = 0) const;
-    uint32_t GetUInt(uint32_t defaultValue = 0) const;
-    uint64_t GetUInt64(uint64_t defaultValue = 0) const;
-    double GetDouble(double defaultValue = 0.0) const;
-    std::string GetString() const;
+  // Object accessor
+  bool GetBool(bool defaultValue = false) const;
+  int32_t GetInt(int32_t defaultValue = 0) const;
+  int64_t GetInt64(int64_t defaultValue = 0) const;
+  uint32_t GetUInt(uint32_t defaultValue = 0) const;
+  uint64_t GetUInt64(uint64_t defaultValue = 0) const;
+  double GetDouble(double defaultValue = 0.0) const;
+  std::string GetString() const;
 
-    // Array accessor
-    int32_t GetSize() const;
-    std::unique_ptr<PtJson> Get(int32_t index) const;
+  // Array accessor
+  int32_t GetSize() const;
+  std::unique_ptr<PtJson> Get(int32_t index) const;
 
-    // Child item accessor
-    Result GetBool(const char *key, bool *value) const;
-    Result GetInt(const char *key, int32_t *value) const;
-    Result GetInt64(const char *key, int64_t *value) const;
-    Result GetUInt(const char *key, uint32_t *value) const;
-    Result GetUInt64(const char *key, uint64_t *value) const;
-    Result GetDouble(const char *key, double *value) const;
-    Result GetString(const char *key, std::string *value) const;
-    Result GetObject(const char *key, std::unique_ptr<PtJson> *value) const;
-    Result GetArray(const char *key, std::unique_ptr<PtJson> *value) const;
-    Result GetAny(const char *key, std::unique_ptr<PtJson> *value) const;
+  // Child item accessor
+  Result GetBool(const char *key, bool *value) const;
+  Result GetInt(const char *key, int32_t *value) const;
+  Result GetInt64(const char *key, int64_t *value) const;
+  Result GetUInt(const char *key, uint32_t *value) const;
+  Result GetUInt64(const char *key, uint64_t *value) const;
+  Result GetDouble(const char *key, double *value) const;
+  Result GetString(const char *key, std::string *value) const;
+  Result GetObject(const char *key, std::unique_ptr<PtJson> *value) const;
+  Result GetArray(const char *key, std::unique_ptr<PtJson> *value) const;
+  Result GetAny(const char *key, std::unique_ptr<PtJson> *value) const;
 
 private:
-    cJSON *object_ = nullptr;
+  cJSON *object_ = nullptr;
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript::tooling
 
-#endif  // ECMASCRIPT_TOOLING_BASE_PT_JSON_H
+#endif // ECMASCRIPT_TOOLING_BASE_PT_JSON_H

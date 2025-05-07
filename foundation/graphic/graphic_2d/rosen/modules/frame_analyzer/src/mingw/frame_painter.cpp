@@ -19,16 +19,11 @@
 
 namespace OHOS {
 namespace Rosen {
-FramePainter::FramePainter(FrameCollector &collector) : collector_(collector)
-{
-}
+FramePainter::FramePainter(FrameCollector& collector) : collector_(collector) {}
 
-void FramePainter::Draw(Drawing::Canvas &canvas)
-{
-}
+void FramePainter::Draw(Drawing::Canvas& canvas) {}
 
-
-double FramePainter::SumHeight(const struct FrameInfo &info)
+double FramePainter::SumHeight(const struct FrameInfo& info)
 {
     return 0;
 }

@@ -16,20 +16,20 @@
 #ifndef ST_DATA_SHARE_OBSERVER_CALLBACK_H
 #define ST_DATA_SHARE_OBSERVER_CALLBACK_H
 
-#include "datashare_helper.h"
 #include "audio_policy_service.h"
 #include "data_ability_observer_stub.h"
+#include "datashare_helper.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class DataShareObserverCallBack : public AAFwk::DataAbilityObserverStub {
 public:
-    explicit DataShareObserverCallBack();
-    ~DataShareObserverCallBack() override {};
-    void OnChange() override;
+  explicit DataShareObserverCallBack();
+  ~DataShareObserverCallBack() override{};
+  void OnChange() override;
 
 private:
-    AudioPolicyService& audioPolicyService_;
+  AudioPolicyService &audioPolicyService_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

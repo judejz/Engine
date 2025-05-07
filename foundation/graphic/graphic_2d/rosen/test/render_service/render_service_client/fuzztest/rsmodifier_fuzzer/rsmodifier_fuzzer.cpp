@@ -21,13 +21,13 @@
 #include <securec.h>
 
 #include "animation/rs_animation.h"
-#include "transaction/rs_interfaces.h"
-#include "ui/rs_canvas_node.h"
-#include "ui/rs_ui_director.h"
 #include "modifier/rs_modifier_manager.h"
 #include "modifier/rs_modifier_manager_map.h"
 #include "modifier/rs_property.h"
 #include "modifier/rs_property_modifier.h"
+#include "transaction/rs_interfaces.h"
+#include "ui/rs_canvas_node.h"
+#include "ui/rs_ui_director.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -241,4 +241,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::DoAttachAndDetachNode(data, size);
     return 0;
 }
-

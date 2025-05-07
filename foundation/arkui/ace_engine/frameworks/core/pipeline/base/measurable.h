@@ -86,10 +86,10 @@ public:
     }
 
 protected:
-    AnimatableDimension width_ {-1.0, DimensionUnit::PX};
-    AnimatableDimension height_ {-1.0, DimensionUnit::PX};
+    AnimatableDimension width_ { -1.0, DimensionUnit::PX };
+    AnimatableDimension height_ { -1.0, DimensionUnit::PX };
 };
 
-}  // namespace OHOS::Ace
+} // namespace OHOS::Ace
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_MEASURABLE_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_MEASURABLE_H

@@ -14,9 +14,9 @@
  */
 
 #include "drawing_shadow_layer.h"
-#include "drawing_helper.h"
 
 #include "drawing_canvas_utils.h"
+#include "drawing_helper.h"
 
 #include "effect/blur_draw_looper.h"
 

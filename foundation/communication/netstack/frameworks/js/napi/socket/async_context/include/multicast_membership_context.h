@@ -26,26 +26,26 @@
 namespace OHOS::NetStack::Socket {
 class MulticastMembershipContext final : public BaseContext {
 public:
-    DISALLOW_COPY_AND_MOVE(MulticastMembershipContext);
+  DISALLOW_COPY_AND_MOVE(MulticastMembershipContext);
 
-    MulticastMembershipContext() = delete;
+  MulticastMembershipContext() = delete;
 
-    MulticastMembershipContext(napi_env env, EventManager *manager);
+  MulticastMembershipContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
 
-    [[nodiscard]] int GetSocketFd() const;
+  [[nodiscard]] int GetSocketFd() const;
 
-    [[nodiscard]] int32_t GetErrorCode() const override;
+  [[nodiscard]] int32_t GetErrorCode() const override;
 
-    [[nodiscard]] std::string GetErrorMessage() const override;
+  [[nodiscard]] std::string GetErrorMessage() const override;
 
-    void SetSocketFd(int sock);
+  void SetSocketFd(int sock);
 
-    NetAddress address_;
+  NetAddress address_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace OHOS::NetStack::Socket
 

@@ -38,15 +38,12 @@ public:
     void TearDown() override;
 };
 
-void RSTransactionControllerTest::SetUpTestCase()
-{}
+void RSTransactionControllerTest::SetUpTestCase() {}
 
-void RSTransactionControllerTest::TearDownTestCase()
-{}
+void RSTransactionControllerTest::TearDownTestCase() {}
 
 void RSTransactionControllerTest::SetUp() {}
 void RSTransactionControllerTest::TearDown() {}
-
 
 /**
  * @tc.name: RSTransactionControllerTest001

@@ -27,24 +27,25 @@ namespace UDMF {
 class UnifiedDataProperties;
 class UnifiedDataPropertiesNapi {
 public:
-    static napi_value Constructor(napi_env env);
-    std::shared_ptr<UnifiedDataProperties> value_;
-    napi_ref delayDataRef_ = nullptr;
+  static napi_value Constructor(napi_env env);
+  std::shared_ptr<UnifiedDataProperties> value_;
+  napi_ref delayDataRef_ = nullptr;
 
 private:
-    static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static UnifiedDataPropertiesNapi *GetPropertiesNapi(
-        napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
-    static napi_value GetExtras(napi_env env, napi_callback_info info);
-    static napi_value SetExtras(napi_env env, napi_callback_info info);
-    static napi_value GetTag(napi_env env, napi_callback_info info);
-    static napi_value SetTag(napi_env env, napi_callback_info info);
-    static napi_value GetShareOptions(napi_env env, napi_callback_info info);
-    static napi_value SetShareOptions(napi_env env, napi_callback_info info);
-    static napi_value GetTimestamp(napi_env env, napi_callback_info info);
-    static napi_value GetDelayData(napi_env env, napi_callback_info info);
-    static napi_value SetDelayData(napi_env env, napi_callback_info info);
+  static napi_value New(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *data, void *hint);
+  static UnifiedDataPropertiesNapi *
+  GetPropertiesNapi(napi_env env, napi_callback_info info,
+                    std::shared_ptr<ContextBase> ctxt);
+  static napi_value GetExtras(napi_env env, napi_callback_info info);
+  static napi_value SetExtras(napi_env env, napi_callback_info info);
+  static napi_value GetTag(napi_env env, napi_callback_info info);
+  static napi_value SetTag(napi_env env, napi_callback_info info);
+  static napi_value GetShareOptions(napi_env env, napi_callback_info info);
+  static napi_value SetShareOptions(napi_env env, napi_callback_info info);
+  static napi_value GetTimestamp(napi_env env, napi_callback_info info);
+  static napi_value GetDelayData(napi_env env, napi_callback_info info);
+  static napi_value SetDelayData(napi_env env, napi_callback_info info);
 };
 } // namespace UDMF
 } // namespace OHOS

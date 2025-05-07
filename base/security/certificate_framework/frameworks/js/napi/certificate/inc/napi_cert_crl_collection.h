@@ -16,37 +16,34 @@
 #ifndef NAPI_CERT_CRL_COLLECTION_H
 #define NAPI_CERT_CRL_COLLECTION_H
 
+#include "cert_crl_collection.h"
+#include "cf_result.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi_x509_certificate.h"
 #include "napi_x509_crl.h"
-#include "cert_crl_collection.h"
-#include "cf_result.h"
 
 namespace OHOS {
 namespace CertFramework {
 
 class NapiCertCRLCollection {
 public:
-    explicit NapiCertCRLCollection(HcfCertCrlCollection *collection);
-    ~NapiCertCRLCollection();
+  explicit NapiCertCRLCollection(HcfCertCrlCollection *collection);
+  ~NapiCertCRLCollection();
 
-    static void DefineCertCRLCollectionJSClass(napi_env env, napi_value exports);
-    static napi_value CreateCertCRLCollection(napi_env env);
+  static void DefineCertCRLCollectionJSClass(napi_env env, napi_value exports);
+  static napi_value CreateCertCRLCollection(napi_env env);
 
-    napi_value SelectCerts(napi_env env, napi_callback_info info);
-    napi_value SelectCRLs(napi_env env, napi_callback_info info);
-    napi_value SelectCRLsRet(napi_env env, const HcfX509CrlArray *certs);
+  napi_value SelectCerts(napi_env env, napi_callback_info info);
+  napi_value SelectCRLs(napi_env env, napi_callback_info info);
+  napi_value SelectCRLsRet(napi_env env, const HcfX509CrlArray *certs);
 
-    HcfCertCrlCollection *GetCertCrlCollection()
-    {
-        return certCrlCollection_;
-    }
+  HcfCertCrlCollection *GetCertCrlCollection() { return certCrlCollection_; }
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfCertCrlCollection *certCrlCollection_;
+  HcfCertCrlCollection *certCrlCollection_;
 };
 
 } // namespace CertFramework

@@ -19,9 +19,9 @@
 
 #define private public
 #include "aafwk_app_mgr_client_adapter_impl.h"
-#include "aafwk_render_scheduler_impl.h"
 #include "aafwk_browser_client_adapter_impl.h"
 #include "aafwk_browser_host_impl.h"
+#include "aafwk_render_scheduler_impl.h"
 #undef private
 
 #include "aafwk_render_scheduler_host_adapter.h"
@@ -48,29 +48,25 @@ public:
     void TearDown();
 };
 
-void NWebAafwkAdapterTest::SetUpTestCase(void)
-{}
+void NWebAafwkAdapterTest::SetUpTestCase(void) {}
 
-void NWebAafwkAdapterTest::TearDownTestCase(void)
-{}
+void NWebAafwkAdapterTest::TearDownTestCase(void) {}
 
-void NWebAafwkAdapterTest::SetUp(void)
-{}
+void NWebAafwkAdapterTest::SetUp(void) {}
 
-void NWebAafwkAdapterTest::TearDown(void)
-{}
+void NWebAafwkAdapterTest::TearDown(void) {}
 
 class MockAppMgrClient : public AppMgrClient {
 public:
     MOCK_METHOD6(StartRenderProcess, int(const std::string&, int32_t, int32_t, int32_t, pid_t&, bool));
-    MOCK_METHOD2(GetRenderProcessTerminationStatus, int(pid_t, int &));
+    MOCK_METHOD2(GetRenderProcessTerminationStatus, int(pid_t, int&));
 };
 
 class RenderScheduler : public AafwkRenderSchedulerHostAdapter {
 public:
     void NotifyBrowserFd(int32_t ipcFd, int32_t sharedFd, int32_t crashFd);
-    void NotifyBrowser(int32_t ipcFd, int32_t sharedFd, int32_t crashFd,
-        std::shared_ptr<AafwkBrowserClientAdapter> adapter);
+    void NotifyBrowser(
+        int32_t ipcFd, int32_t sharedFd, int32_t crashFd, std::shared_ptr<AafwkBrowserClientAdapter> adapter);
 };
 
 void RenderScheduler::NotifyBrowserFd(int32_t ipcFd, int32_t sharedFd, int32_t crashFd)
@@ -80,8 +76,8 @@ void RenderScheduler::NotifyBrowserFd(int32_t ipcFd, int32_t sharedFd, int32_t c
     (void)crashFd;
 }
 
-void RenderScheduler::NotifyBrowser(int32_t ipcFd, int32_t sharedFd, int32_t crashFd,
-    std::shared_ptr<AafwkBrowserClientAdapter> adapter)
+void RenderScheduler::NotifyBrowser(
+    int32_t ipcFd, int32_t sharedFd, int32_t crashFd, std::shared_ptr<AafwkBrowserClientAdapter> adapter)
 {
     (void)ipcFd;
     (void)sharedFd;
@@ -90,13 +86,13 @@ void RenderScheduler::NotifyBrowser(int32_t ipcFd, int32_t sharedFd, int32_t cra
 }
 
 class MockBrowserClient : public BrowserClient {
-    explicit MockBrowserClient(const sptr<IRemoteObject> &impl);
+    explicit MockBrowserClient(const sptr<IRemoteObject>& impl);
 
     sptr<IRemoteObject> QueryRenderSurface(int32_t surface_id);
 
     void ReportThread(int32_t status, int32_t process_id, int32_t thread_id, int32_t role);
 
-    void PassSurface(sptr<Surface>surface, int64_t surface_id);
+    void PassSurface(sptr<Surface> surface, int64_t surface_id);
 
     void DestroyRenderSurface(int32_t surface_id);
 };
@@ -115,7 +111,7 @@ void MockBrowserClient::ReportThread(int32_t status, int32_t process_id, int32_t
     (void)role;
 }
 
-void MockBrowserClient::PassSurface(sptr<Surface>surface, int64_t surface_id)
+void MockBrowserClient::PassSurface(sptr<Surface> surface, int64_t surface_id)
 {
     (void)surface;
     (void)surface_id;
@@ -150,10 +146,10 @@ HWTEST_F(NWebAafwkAdapterTest, NWebInputEvent_AafwkAppMgrClientAdapterImpl_001, 
  */
 HWTEST_F(NWebAafwkAdapterTest, NWebAafwkAdapter_StartRenderProcess_002, TestSize.Level1)
 {
-    MockAppMgrClient *mock = new MockAppMgrClient();
-    g_adapter->appMgrClient_.reset((AppMgrClient *)mock);
-    EXPECT_CALL(*mock, StartRenderProcess(::testing::_, ::testing::_, ::testing::_,
-                                          ::testing::_, ::testing::_, ::testing::_))
+    MockAppMgrClient* mock = new MockAppMgrClient();
+    g_adapter->appMgrClient_.reset((AppMgrClient*)mock);
+    EXPECT_CALL(
+        *mock, StartRenderProcess(::testing::_, ::testing::_, ::testing::_, ::testing::_, ::testing::_, ::testing::_))
         .Times(1)
         .WillRepeatedly(::testing::Return(0));
     std::string renderParam = "test";
@@ -173,10 +169,10 @@ HWTEST_F(NWebAafwkAdapterTest, NWebAafwkAdapter_StartRenderProcess_002, TestSize
  */
 HWTEST_F(NWebAafwkAdapterTest, NWebAafwkAdapter_StartRenderProcess_003, TestSize.Level1)
 {
-    MockAppMgrClient *mock = new MockAppMgrClient();
-    g_adapter->appMgrClient_.reset((AppMgrClient *)mock);
-    EXPECT_CALL(*mock, StartRenderProcess(::testing::_, ::testing::_, ::testing::_,
-                                          ::testing::_, ::testing::_, ::testing::_))
+    MockAppMgrClient* mock = new MockAppMgrClient();
+    g_adapter->appMgrClient_.reset((AppMgrClient*)mock);
+    EXPECT_CALL(
+        *mock, StartRenderProcess(::testing::_, ::testing::_, ::testing::_, ::testing::_, ::testing::_, ::testing::_))
         .Times(1)
         .WillRepeatedly(::testing::Return(1));
     std::string renderParam = "test";
@@ -216,16 +212,11 @@ HWTEST_F(NWebAafwkAdapterTest, NWebAafwkAdapter_AttachRenderProcess_004, TestSiz
 HWTEST_F(NWebAafwkAdapterTest, NWebAafwkAdapter_GetRenderProcessTerminationStatus_005, TestSize.Level1)
 {
     int statused = 1;
-    MockAppMgrClient *mock = new MockAppMgrClient();
-    g_adapter->appMgrClient_.reset((AppMgrClient *)mock);
+    MockAppMgrClient* mock = new MockAppMgrClient();
+    g_adapter->appMgrClient_.reset((AppMgrClient*)mock);
     EXPECT_CALL(*mock, GetRenderProcessTerminationStatus(::testing::_, ::testing::_))
         .Times(1)
-        .WillRepeatedly(
-            ::testing::DoAll(
-                ::testing::SetArgReferee<1>(statused),
-                ::testing::Return(0)
-            )
-        );
+        .WillRepeatedly(::testing::DoAll(::testing::SetArgReferee<1>(statused), ::testing::Return(0)));
     pid_t red = 1;
     int result = g_adapter->GetRenderProcessTerminationStatus(red, statused);
     EXPECT_EQ(RESULT_OK, result);
@@ -240,16 +231,11 @@ HWTEST_F(NWebAafwkAdapterTest, NWebAafwkAdapter_GetRenderProcessTerminationStatu
 HWTEST_F(NWebAafwkAdapterTest, NWebAafwkAdapter_GetRenderProcessTerminationStatus_006, TestSize.Level1)
 {
     int statused = 1;
-    MockAppMgrClient *mock = new MockAppMgrClient();
-    g_adapter->appMgrClient_.reset((AppMgrClient *)mock);
+    MockAppMgrClient* mock = new MockAppMgrClient();
+    g_adapter->appMgrClient_.reset((AppMgrClient*)mock);
     EXPECT_CALL(*mock, GetRenderProcessTerminationStatus(::testing::_, ::testing::_))
         .Times(1)
-        .WillRepeatedly(
-            ::testing::DoAll(
-                ::testing::SetArgReferee<1>(statused),
-                ::testing::Return(1)
-            )
-        );
+        .WillRepeatedly(::testing::DoAll(::testing::SetArgReferee<1>(statused), ::testing::Return(1)));
     pid_t red = 1;
     int result = g_adapter->GetRenderProcessTerminationStatus(red, statused);
     EXPECT_NE(RESULT_OK, result);
@@ -264,16 +250,11 @@ HWTEST_F(NWebAafwkAdapterTest, NWebAafwkAdapter_GetRenderProcessTerminationStatu
 HWTEST_F(NWebAafwkAdapterTest, NWebAafwkAdapter_GetRenderProcessTerminationStatus_007, TestSize.Level1)
 {
     int statused = -1;
-    MockAppMgrClient *mock = new MockAppMgrClient();
-    g_adapter->appMgrClient_.reset((AppMgrClient *)mock);
+    MockAppMgrClient* mock = new MockAppMgrClient();
+    g_adapter->appMgrClient_.reset((AppMgrClient*)mock);
     EXPECT_CALL(*mock, GetRenderProcessTerminationStatus(::testing::_, ::testing::_))
         .Times(GET_TIMES_MAX_CNT)
-        .WillRepeatedly(
-            ::testing::DoAll(
-                ::testing::SetArgReferee<1>(statused),
-                ::testing::Return(0)
-            )
-        );
+        .WillRepeatedly(::testing::DoAll(::testing::SetArgReferee<1>(statused), ::testing::Return(0)));
     pid_t red = 1;
     int result = g_adapter->GetRenderProcessTerminationStatus(red, statused);
     EXPECT_NE(RESULT_OK, result);
@@ -621,4 +602,4 @@ HWTEST_F(NWebAafwkAdapterTest, NWebAafwkAdapter_browserHost_028, TestSize.Level1
     int32_t surface_id = 0;
     host->DestroyRenderSurface(surface_id);
 }
-}
+} // namespace OHOS::NWeb

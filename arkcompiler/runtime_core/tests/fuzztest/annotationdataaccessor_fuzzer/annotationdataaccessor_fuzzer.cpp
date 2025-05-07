@@ -20,7 +20,7 @@
 #include "libpandafile/class_data_accessor-inl.h"
 
 namespace OHOS {
-void AnnotationDataAccessorFuzzTest(const uint8_t* data, size_t size)
+void AnnotationDataAccessorFuzzTest(const uint8_t *data, size_t size)
 {
     try {
         auto pf = panda::panda_file::OpenPandaFileFromMemory(data, size);
@@ -47,7 +47,7 @@ void AnnotationDataAccessorFuzzTest(const uint8_t* data, size_t size)
 }  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::AnnotationDataAccessorFuzzTest(data, size);

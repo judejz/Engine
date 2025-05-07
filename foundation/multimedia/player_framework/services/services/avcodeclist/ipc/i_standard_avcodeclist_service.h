@@ -16,39 +16,39 @@
 #ifndef I_STANDARD_AVCODECLIST_SERVICE_H
 #define I_STANDARD_AVCODECLIST_SERVICE_H
 
+#include "avcodec_info.h"
+#include "buffer/avsharedmemory.h"
 #include "ipc_types.h"
 #include "iremote_broker.h"
 #include "iremote_proxy.h"
 #include "iremote_stub.h"
-#include "avcodec_info.h"
-#include "buffer/avsharedmemory.h"
 
 namespace OHOS {
 namespace Media {
 class IStandardAVCodecListService : public IRemoteBroker {
 public:
-    virtual ~IStandardAVCodecListService() = default;
-    virtual std::string FindVideoDecoder(const Format &format) = 0;
-    virtual std::string FindVideoEncoder(const Format &format) = 0;
-    virtual std::string FindAudioDecoder(const Format &format) = 0;
-    virtual std::string FindAudioEncoder(const Format &format) = 0;
-    virtual std::vector<CapabilityData>  GetCodecCapabilityInfos() = 0;
-    virtual int32_t DestroyStub() = 0;
+  virtual ~IStandardAVCodecListService() = default;
+  virtual std::string FindVideoDecoder(const Format &format) = 0;
+  virtual std::string FindVideoEncoder(const Format &format) = 0;
+  virtual std::string FindAudioDecoder(const Format &format) = 0;
+  virtual std::string FindAudioEncoder(const Format &format) = 0;
+  virtual std::vector<CapabilityData> GetCodecCapabilityInfos() = 0;
+  virtual int32_t DestroyStub() = 0;
 
-    /**
-     * IPC code ID
-     */
-    enum AVCodecListServiceMsg : int32_t {
-        SET_LISTENER_OBJ = 0,
-        FIND_VIDEO_DECODER,
-        FIND_VIDEO_ENCODER,
-        FIND_AUDIO_DECODER,
-        FIND_AUDIO_ENCODER,
-        GET_CAPABILITY_INFOS,
-        DESTROY
-    };
+  /**
+   * IPC code ID
+   */
+  enum AVCodecListServiceMsg : int32_t {
+    SET_LISTENER_OBJ = 0,
+    FIND_VIDEO_DECODER,
+    FIND_VIDEO_ENCODER,
+    FIND_AUDIO_DECODER,
+    FIND_AUDIO_ENCODER,
+    GET_CAPABILITY_INFOS,
+    DESTROY
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecListService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecListService");
 };
 } // namespace Media
 } // namespace OHOS

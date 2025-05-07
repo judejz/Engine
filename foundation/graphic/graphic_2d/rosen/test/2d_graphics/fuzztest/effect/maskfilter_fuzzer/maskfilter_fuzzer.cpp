@@ -14,9 +14,12 @@
  */
 
 #include "maskfilter_fuzzer.h"
+
 #include <cstddef>
 #include <cstdint>
+
 #include "get_object.h"
+
 #include "effect/mask_filter.h"
 
 namespace OHOS {
@@ -38,8 +41,8 @@ bool MaskFilterFuzzTest(const uint8_t* data, size_t size)
     uint32_t blurType = GetObject<uint32_t>();
     float sigma = GetObject<float>();
     bool respectCTM = GetObject<bool>();
-    std::shared_ptr<MaskFilter> maskFilter = MaskFilter::CreateBlurMaskFilter(
-        static_cast<BlurType>(blurType % BLURTYPE_SIZE), sigma, respectCTM);
+    std::shared_ptr<MaskFilter> maskFilter =
+        MaskFilter::CreateBlurMaskFilter(static_cast<BlurType>(blurType % BLURTYPE_SIZE), sigma, respectCTM);
     maskFilter->GetType();
     maskFilter->GetDrawingType();
     uint32_t t = GetObject<uint32_t>();

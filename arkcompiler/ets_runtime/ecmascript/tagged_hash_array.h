@@ -25,43 +25,50 @@
 namespace panda::ecmascript {
 class TaggedHashArray : public TaggedArray {
 public:
-    static constexpr uint32_t MAXIMUM_CAPACITY = 1 << 30;
-    static constexpr uint32_t UNTREEIFY_THRESHOLD = 6;
-    static constexpr uint32_t DEFAULT_INITIAL_CAPACITY = 1 << 4;
-    static constexpr float DEFAULT_LOAD_FACTOR = 0.75f;
-    static constexpr uint32_t TREEIFY_THRESHOLD = 8;
+  static constexpr uint32_t MAXIMUM_CAPACITY = 1 << 30;
+  static constexpr uint32_t UNTREEIFY_THRESHOLD = 6;
+  static constexpr uint32_t DEFAULT_INITIAL_CAPACITY = 1 << 4;
+  static constexpr float DEFAULT_LOAD_FACTOR = 0.75f;
+  static constexpr uint32_t TREEIFY_THRESHOLD = 8;
 
-    static TaggedHashArray *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsTaggedArray());
-        return static_cast<TaggedHashArray *>(object);
-    }
-    static JSTaggedValue Create(const JSThread *thread, uint32_t numberOfElements = DEFAULT_INITIAL_CAPACITY);
-    static JSTaggedValue SetVal(JSThread *thread, JSHandle<TaggedHashArray> table, int hash,
-                                JSHandle<JSTaggedValue> key, JSHandle<JSTaggedValue> value);
-    static JSHandle<TaggedHashArray> Resize(JSThread *thread, const JSHandle<TaggedHashArray> &oldTab,
-                                            uint32_t Capacity);
-    static JSHandle<LinkedNode> NewLinkedNode(JSThread *thread, int hash, JSHandle<JSTaggedValue> key,
-                                              JSHandle<JSTaggedValue> value);
-    static JSHandle<LinkedNode> CreateLinkedNodeFrom(JSThread *thread, JSHandle<RBTreeNode> treeNode);
-    static JSHandle<RBTreeNode> NewTreeNode(JSThread *thread, int hash, JSHandle<JSTaggedValue> key,
+  static TaggedHashArray *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsTaggedArray());
+    return static_cast<TaggedHashArray *>(object);
+  }
+  static JSTaggedValue
+  Create(const JSThread *thread,
+         uint32_t numberOfElements = DEFAULT_INITIAL_CAPACITY);
+  static JSTaggedValue SetVal(JSThread *thread, JSHandle<TaggedHashArray> table,
+                              int hash, JSHandle<JSTaggedValue> key,
+                              JSHandle<JSTaggedValue> value);
+  static JSHandle<TaggedHashArray>
+  Resize(JSThread *thread, const JSHandle<TaggedHashArray> &oldTab,
+         uint32_t Capacity);
+  static JSHandle<LinkedNode> NewLinkedNode(JSThread *thread, int hash,
+                                            JSHandle<JSTaggedValue> key,
                                             JSHandle<JSTaggedValue> value);
-    static JSHandle<RBTreeNode> CreateTreeNodeFrom(JSThread *thread, JSHandle<LinkedNode> linkedNode);
-    static JSHandle<JSTaggedValue> GetCurrentNode(JSThread *thread, JSMutableHandle<TaggedQueue> &queue,
-                                                  const JSHandle<TaggedHashArray> &tableArr, uint32_t &index);
-    JSTaggedValue GetNode(JSThread *thread, int hash, JSTaggedValue key);
-    JSTaggedValue RemoveNode(JSThread *thread, int hash, JSTaggedValue key);
-    void Clear(JSThread *thread);
-    inline static bool IsKey(JSTaggedValue key)
-    {
-        return !key.IsHole();
-    }
+  static JSHandle<LinkedNode>
+  CreateLinkedNodeFrom(JSThread *thread, JSHandle<RBTreeNode> treeNode);
+  static JSHandle<RBTreeNode> NewTreeNode(JSThread *thread, int hash,
+                                          JSHandle<JSTaggedValue> key,
+                                          JSHandle<JSTaggedValue> value);
+  static JSHandle<RBTreeNode>
+  CreateTreeNodeFrom(JSThread *thread, JSHandle<LinkedNode> linkedNode);
+  static JSHandle<JSTaggedValue>
+  GetCurrentNode(JSThread *thread, JSMutableHandle<TaggedQueue> &queue,
+                 const JSHandle<TaggedHashArray> &tableArr, uint32_t &index);
+  JSTaggedValue GetNode(JSThread *thread, int hash, JSTaggedValue key);
+  JSTaggedValue RemoveNode(JSThread *thread, int hash, JSTaggedValue key);
+  void Clear(JSThread *thread);
+  inline static bool IsKey(JSTaggedValue key) { return !key.IsHole(); }
 
-    DECL_DUMP()
+  DECL_DUMP()
 private:
-    static void TreeingBin(JSThread *thread, const JSHandle<TaggedHashArray> &tab, int hash);
-    static void NodeDisperse(JSThread *thread, const JSHandle<TaggedHashArray> &newTab,
-                             JSTaggedValue nodeVa, int index, int oldCapacity);
+  static void TreeingBin(JSThread *thread, const JSHandle<TaggedHashArray> &tab,
+                         int hash);
+  static void NodeDisperse(JSThread *thread,
+                           const JSHandle<TaggedHashArray> &newTab,
+                           JSTaggedValue nodeVa, int index, int oldCapacity);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_TAGGED_HASH_ARRAY_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_TAGGED_HASH_ARRAY_H

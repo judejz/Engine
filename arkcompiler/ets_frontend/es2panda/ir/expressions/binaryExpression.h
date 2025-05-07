@@ -21,82 +21,67 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 class PrivateNameFindResult;
 
 class BinaryExpression : public Expression {
 public:
-    explicit BinaryExpression(Expression *leftExpr, Expression *rightExpr, lexer::TokenType operatorType)
-        : Expression(AstNodeType::BINARY_EXPRESSION), left_(leftExpr), right_(rightExpr), operator_(operatorType)
-    {
-        if (right_->IsPrivateIdentifier()) {
-            throw Error{ErrorType::SYNTAX, "Unexpect private identifier", right_->Start().line, right_->Start().index};
-        }
+  explicit BinaryExpression(Expression *leftExpr, Expression *rightExpr,
+                            lexer::TokenType operatorType)
+      : Expression(AstNodeType::BINARY_EXPRESSION), left_(leftExpr),
+        right_(rightExpr), operator_(operatorType) {
+    if (right_->IsPrivateIdentifier()) {
+      throw Error{ErrorType::SYNTAX, "Unexpect private identifier",
+                  right_->Start().line, right_->Start().index};
     }
+  }
 
-    const Expression *Left() const
-    {
-        return left_;
-    }
+  const Expression *Left() const { return left_; }
 
-    Expression *Left()
-    {
-        return left_;
-    }
+  Expression *Left() { return left_; }
 
-    const Expression *Right() const
-    {
-        return right_;
-    }
+  const Expression *Right() const { return right_; }
 
-    Expression *Right()
-    {
-        return right_;
-    }
+  Expression *Right() { return right_; }
 
-    lexer::TokenType OperatorType() const
-    {
-        return operator_;
-    }
+  lexer::TokenType OperatorType() const { return operator_; }
 
-    bool IsLogical() const
-    {
-        return operator_ <= lexer::TokenType::PUNCTUATOR_LOGICAL_AND;
-    }
+  bool IsLogical() const {
+    return operator_ <= lexer::TokenType::PUNCTUATOR_LOGICAL_AND;
+  }
 
-    void SetLeft(Expression *expr)
-    {
-        left_ = expr;
-        SetStart(left_->Start());
-    }
+  void SetLeft(Expression *expr) {
+    left_ = expr;
+    SetStart(left_->Start());
+  }
 
-    void SetOperator(lexer::TokenType operatorType)
-    {
-        operator_ = operatorType;
-        type_ = AstNodeType::BINARY_EXPRESSION;
-    }
+  void SetOperator(lexer::TokenType operatorType) {
+    operator_ = operatorType;
+    type_ = AstNodeType::BINARY_EXPRESSION;
+  }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    void CompileLogical(compiler::PandaGen *pg) const;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  void CompileLogical(compiler::PandaGen *pg) const;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    void CompilePrivateIn(compiler::PandaGen *pg) const;
-    Expression *left_;
-    Expression *right_;
-    lexer::TokenType operator_;
+  void CompilePrivateIn(compiler::PandaGen *pg) const;
+  Expression *left_;
+  Expression *right_;
+  lexer::TokenType operator_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

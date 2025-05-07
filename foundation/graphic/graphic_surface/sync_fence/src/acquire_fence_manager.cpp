@@ -18,41 +18,38 @@
 
 namespace OHOS {
 
-SyncFenceTracker* AcquireFenceTracker::tracker_ = nullptr;
+SyncFenceTracker *AcquireFenceTracker::tracker_ = nullptr;
 
-AcquireFenceTracker::~AcquireFenceTracker()
-{
-    if (tracker_ != nullptr) {
-        delete tracker_;
-        tracker_ = nullptr;
-    }
+AcquireFenceTracker::~AcquireFenceTracker() {
+  if (tracker_ != nullptr) {
+    delete tracker_;
+    tracker_ = nullptr;
+  }
 }
 
-void AcquireFenceTracker::TrackFence(const sptr<SyncFence>& fence, bool traceTag)
-{
+void AcquireFenceTracker::TrackFence(const sptr<SyncFence> &fence,
+                                     bool traceTag) {
+  if (tracker_ == nullptr) {
+    tracker_ = new SyncFenceTracker("Acquire Fence");
     if (tracker_ == nullptr) {
-        tracker_ = new SyncFenceTracker("Acquire Fence");
-        if (tracker_ == nullptr) {
-            return;
-        }
+      return;
     }
-    tracker_->TrackFence(fence, traceTag);
+  }
+  tracker_->TrackFence(fence, traceTag);
 }
 
-void AcquireFenceTracker::SetBlurSize(int32_t blurSize)
-{
-    if (tracker_ == nullptr) {
-        return;
-    }
-    tracker_->SetBlurSize(blurSize);
+void AcquireFenceTracker::SetBlurSize(int32_t blurSize) {
+  if (tracker_ == nullptr) {
+    return;
+  }
+  tracker_->SetBlurSize(blurSize);
 }
 
-void AcquireFenceTracker::SetContainerNodeNum(int containerNodeNum)
-{
-    if (tracker_ == nullptr) {
-        return;
-    }
-    tracker_->SetContainerNodeNum(containerNodeNum);
+void AcquireFenceTracker::SetContainerNodeNum(int containerNodeNum) {
+  if (tracker_ == nullptr) {
+    return;
+  }
+  tracker_->SetContainerNodeNum(containerNodeNum);
 }
 
 } // namespace OHOS

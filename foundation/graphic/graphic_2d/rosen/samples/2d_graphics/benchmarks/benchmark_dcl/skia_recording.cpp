@@ -47,10 +47,10 @@ void SkiaRecording::InitConfigsFromParam()
 
 bool SkiaRecording::SetupMultiFrame()
 {
-    std::cout<< "Set up multi-frame capture, the frame number is " << captureFrameNum_ << std::endl;
+    std::cout << "Set up multi-frame capture, the frame number is " << captureFrameNum_ << std::endl;
     auto stream = std::make_unique<SkFILEWStream>(captureFileName_.c_str());
     if (!stream->isValid()) {
-        std::cout<< "Could not open " << captureFileName_ << " for writing." << std::endl;
+        std::cout << "Could not open " << captureFileName_ << " for writing." << std::endl;
         captureFrameNum_ = 0;
         captureMode_ = SkiaCaptureMode::NONE;
         return false;
@@ -68,10 +68,10 @@ bool SkiaRecording::SetupMultiFrame()
     // procs is passed as a pointer, but just as a method of having an optional default.
     // procs doesn't need to outlive this Make call.
 #ifdef NEW_SKIA
-    multiPic_ = SkMakeMultiPictureDocument(openMultiPicStream_.get(), &procs,
-        [sharingCtx = serialContext_.get()](const SkPicture* pic) {
-        SkSharingSerialContext::collectNonTextureImagesFromPicture(pic, sharingCtx);
-    });
+    multiPic_ = SkMakeMultiPictureDocument(
+        openMultiPicStream_.get(), &procs, [sharingCtx = serialContext_.get()](const SkPicture* pic) {
+            SkSharingSerialContext::collectNonTextureImagesFromPicture(pic, sharingCtx);
+        });
 #else
     multiPic_ = SkMakeMultiPictureDocument(openMultiPicStream_.get(), &procs);
 #endif
@@ -177,10 +177,10 @@ void SkiaRecording::SavePicture(const sk_sp<SkData>& data, const std::string& fi
     if (stream.isValid()) {
         stream.write(data->data(), data->size());
         stream.flush();
-        std::cout << "SKP Captured Drawing Output (" << stream.bytesWritten() << " bytes) for frame. " <<
-            filename << std::endl;
+        std::cout << "SKP Captured Drawing Output (" << stream.bytesWritten() << " bytes) for frame. " << filename
+                  << std::endl;
     } else {
         std::cout << "Save picture failed. " << filename << " is not valid for frame." << filename << std::endl;
     }
 }
-}
+} // namespace OHOS::Rosen

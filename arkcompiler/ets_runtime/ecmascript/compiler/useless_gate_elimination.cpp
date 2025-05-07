@@ -17,84 +17,78 @@
 
 namespace panda::ecmascript::kungfu {
 
-void UselessGateElimination::PushGate(GateRef gate)
-{
-    workList_.push_back(gate);
-    acc_.SetMark(gate, MarkCode::VISITED);
+void UselessGateElimination::PushGate(GateRef gate) {
+  workList_.push_back(gate);
+  acc_.SetMark(gate, MarkCode::VISITED);
 }
 
-void UselessGateElimination::InitList()
-{
-    circuit_->AdvanceTime();
-    GateRef returnList = acc_.GetReturnRoot();
-    auto uses = acc_.Uses(returnList);
-    for (auto useIt = uses.begin(); useIt != uses.end(); useIt++) {
-        PushGate(*useIt);
+void UselessGateElimination::InitList() {
+  circuit_->AdvanceTime();
+  GateRef returnList = acc_.GetReturnRoot();
+  auto uses = acc_.Uses(returnList);
+  for (auto useIt = uses.begin(); useIt != uses.end(); useIt++) {
+    PushGate(*useIt);
+  }
+  circuit_->GetAllGates(gateList_);
+  for (auto gate : gateList_) {
+    if (acc_.GetOpCode(gate) == OpCode::LOOP_BEGIN) {
+      PushGate(gate);
+    } else if (acc_.IsProlog(gate) || acc_.IsRoot(gate)) {
+      acc_.SetMark(gate, MarkCode::VISITED);
     }
-    circuit_->GetAllGates(gateList_);
-    for (auto gate : gateList_) {
-        if (acc_.GetOpCode(gate) == OpCode::LOOP_BEGIN) {
-            PushGate(gate);
-        } else if (acc_.IsProlog(gate) || acc_.IsRoot(gate)) {
-            acc_.SetMark(gate, MarkCode::VISITED);
-        }
+  }
+}
+
+void UselessGateElimination::MarkGate() {
+  while (!workList_.empty()) {
+    GateRef gate = workList_.back();
+    workList_.pop_back();
+    std::vector<GateRef> ins;
+    acc_.GetIns(gate, ins);
+    for (auto in : ins) {
+      if (acc_.GetMark(in) != MarkCode::VISITED) {
+        PushGate(in);
+      }
     }
+  }
 }
 
-void UselessGateElimination::MarkGate()
-{
-    while (!workList_.empty()) {
-        GateRef gate = workList_.back();
-        workList_.pop_back();
-        std::vector<GateRef> ins;
-        acc_.GetIns(gate, ins);
-        for (auto in : ins) {
-            if (acc_.GetMark(in) != MarkCode::VISITED) {
-                PushGate(in);
-            }
-        }
+void UselessGateElimination::ReplaceDead(GateRef gate) {
+  auto uses = acc_.Uses(gate);
+  for (auto it = uses.begin(); it != uses.end();) {
+    it = acc_.ReplaceIn(it, circuit_->DeadGate());
+  }
+  acc_.DeleteGate(gate);
+}
+
+void UselessGateElimination::EliminateUnmarkedGate() {
+  for (auto gate : gateList_) {
+    if (acc_.GetMark(gate) != MarkCode::VISITED) {
+      ReplaceDead(gate);
     }
+  }
 }
 
-void UselessGateElimination::ReplaceDead(GateRef gate)
-{
-    auto uses = acc_.Uses(gate);
-    for (auto it = uses.begin(); it != uses.end();) {
-        it = acc_.ReplaceIn(it, circuit_->DeadGate());
-    }
-    acc_.DeleteGate(gate);
+std::string UselessGateElimination::GetMethodName() { return methodName_; }
+
+void UselessGateElimination::Run() {
+  InitList();
+  MarkGate();
+  EliminateUnmarkedGate();
+  if (enableLog_) {
+    LOG_COMPILER(INFO) << "";
+    LOG_COMPILER(INFO) << "\033[34m"
+                       << "===================="
+                       << " After Useless Gate Elimination "
+                       << "[" << GetMethodName() << "]"
+                       << "===================="
+                       << "\033[0m";
+    circuit_->PrintAllGatesWithBytecode();
+    LOG_COMPILER(INFO)
+        << "\033[34m"
+        << "========================= End =========================="
+        << "\033[0m";
+  }
 }
 
-void UselessGateElimination::EliminateUnmarkedGate()
-{
-    for (auto gate : gateList_) {
-        if (acc_.GetMark(gate) != MarkCode::VISITED) {
-            ReplaceDead(gate);
-        }
-    }
-}
-
-std::string UselessGateElimination::GetMethodName()
-{
-    return methodName_;
-}
-
-void UselessGateElimination::Run()
-{
-    InitList();
-    MarkGate();
-    EliminateUnmarkedGate();
-    if (enableLog_) {
-        LOG_COMPILER(INFO) << "";
-        LOG_COMPILER(INFO) << "\033[34m"
-                           << "===================="
-                           << " After Useless Gate Elimination "
-                           << "[" << GetMethodName() << "]"
-                           << "===================="
-                           << "\033[0m";
-        circuit_->PrintAllGatesWithBytecode();
-        LOG_COMPILER(INFO) << "\033[34m" << "========================= End ==========================" << "\033[0m";
-    }
-}
-
-}
+} // namespace panda::ecmascript::kungfu

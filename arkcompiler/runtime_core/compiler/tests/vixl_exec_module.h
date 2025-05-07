@@ -129,7 +129,7 @@ public:
     void *CreateArray(T *array, int size, ArenaAllocator *object_allocator)
     {
         void *arr_data = object_allocator->Alloc(size * sizeof(T) + runtime_info_->GetArrayDataOffset(Arch::AARCH64));
-        ASSERT(IsInObjectsAddressSpace(static_cast<uintptr_t>arr_data));
+        ASSERT(IsInObjectsAddressSpace(static_cast<uintptr_t> arr_data));
         int *lenarr = reinterpret_cast<int *>(reinterpret_cast<char *>(arr_data) +
                                               runtime_info_->GetArrayLengthOffset(Arch::AARCH64));
         lenarr[0] = size;

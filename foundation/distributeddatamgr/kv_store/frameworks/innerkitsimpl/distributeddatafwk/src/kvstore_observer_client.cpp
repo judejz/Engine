@@ -20,32 +20,29 @@
 
 namespace OHOS {
 namespace DistributedKv {
-KvStoreObserverClient::KvStoreObserverClient(std::shared_ptr<KvStoreObserver> kvStoreObserver)
-    : kvStoreObserver_(kvStoreObserver)
-{
-    ZLOGI("start");
+KvStoreObserverClient::KvStoreObserverClient(
+    std::shared_ptr<KvStoreObserver> kvStoreObserver)
+    : kvStoreObserver_(kvStoreObserver) {
+  ZLOGI("start");
 }
 
-KvStoreObserverClient::~KvStoreObserverClient()
-{
-    ZLOGI("end");
+KvStoreObserverClient::~KvStoreObserverClient() { ZLOGI("end"); }
+
+void KvStoreObserverClient::OnChange(
+    const ChangeNotification &changeNotification) {
+  ZLOGI("start");
+  if (kvStoreObserver_ != nullptr) {
+    ZLOGI("SINGLE_VERSION start");
+    kvStoreObserver_->OnChange(changeNotification);
+  }
 }
 
-void KvStoreObserverClient::OnChange(const ChangeNotification &changeNotification)
-{
-    ZLOGI("start");
-    if (kvStoreObserver_ != nullptr) {
-        ZLOGI("SINGLE_VERSION start");
-        kvStoreObserver_->OnChange(changeNotification);
-    }
-}
-
-void KvStoreObserverClient::OnChange(const DataOrigin &origin, IKvStoreObserver::Keys &&keys)
-{
-    ZLOGI("start");
-    if (kvStoreObserver_ != nullptr) {
-        kvStoreObserver_->OnChange(origin, std::move(keys));
-    }
+void KvStoreObserverClient::OnChange(const DataOrigin &origin,
+                                     IKvStoreObserver::Keys &&keys) {
+  ZLOGI("start");
+  if (kvStoreObserver_ != nullptr) {
+    kvStoreObserver_->OnChange(origin, std::move(keys));
+  }
 }
 } // namespace DistributedKv
 } // namespace OHOS

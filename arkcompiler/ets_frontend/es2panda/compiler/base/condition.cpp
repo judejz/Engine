@@ -21,69 +21,71 @@
 
 namespace panda::es2panda::compiler {
 
-void Condition::Compile(PandaGen *pg, const ir::Expression *expr, Label *falseLabel)
-{
-    if (expr->IsBinaryExpression()) {
-        const auto *binExpr = expr->AsBinaryExpression();
+void Condition::Compile(PandaGen *pg, const ir::Expression *expr,
+                        Label *falseLabel) {
+  if (expr->IsBinaryExpression()) {
+    const auto *binExpr = expr->AsBinaryExpression();
 
-        switch (binExpr->OperatorType()) {
-            case lexer::TokenType::PUNCTUATOR_EQUAL:
-            case lexer::TokenType::PUNCTUATOR_NOT_EQUAL:
-            case lexer::TokenType::PUNCTUATOR_STRICT_EQUAL:
-            case lexer::TokenType::PUNCTUATOR_NOT_STRICT_EQUAL:
-            case lexer::TokenType::PUNCTUATOR_LESS_THAN:
-            case lexer::TokenType::PUNCTUATOR_LESS_THAN_EQUAL:
-            case lexer::TokenType::PUNCTUATOR_GREATER_THAN:
-            case lexer::TokenType::PUNCTUATOR_GREATER_THAN_EQUAL: {
-                // This is a special case
-                // These operators are expressed via cmp instructions and the following
-                // if-else branches. Condition also expressed via cmp instruction and
-                // the following if-else.
-                // the goal of this method is to merge these two sequences of instructions.
-                RegScope rs(pg);
-                VReg lhs = pg->AllocReg();
+    switch (binExpr->OperatorType()) {
+    case lexer::TokenType::PUNCTUATOR_EQUAL:
+    case lexer::TokenType::PUNCTUATOR_NOT_EQUAL:
+    case lexer::TokenType::PUNCTUATOR_STRICT_EQUAL:
+    case lexer::TokenType::PUNCTUATOR_NOT_STRICT_EQUAL:
+    case lexer::TokenType::PUNCTUATOR_LESS_THAN:
+    case lexer::TokenType::PUNCTUATOR_LESS_THAN_EQUAL:
+    case lexer::TokenType::PUNCTUATOR_GREATER_THAN:
+    case lexer::TokenType::PUNCTUATOR_GREATER_THAN_EQUAL: {
+      // This is a special case
+      // These operators are expressed via cmp instructions and the following
+      // if-else branches. Condition also expressed via cmp instruction and
+      // the following if-else.
+      // the goal of this method is to merge these two sequences of
+      // instructions.
+      RegScope rs(pg);
+      VReg lhs = pg->AllocReg();
 
-                binExpr->Left()->Compile(pg);
-                pg->StoreAccumulator(binExpr, lhs);
-                binExpr->Right()->Compile(pg);
-                pg->Condition(binExpr, binExpr->OperatorType(), lhs, falseLabel);
-                return;
-            }
-            case lexer::TokenType::PUNCTUATOR_LOGICAL_AND: {
-                binExpr->Left()->Compile(pg);
-                pg->BranchIfFalse(binExpr, falseLabel);
-
-                binExpr->Right()->Compile(pg);
-                pg->BranchIfFalse(binExpr, falseLabel);
-                return;
-            }
-            case lexer::TokenType::PUNCTUATOR_LOGICAL_OR: {
-                auto *endLabel = pg->AllocLabel();
-
-                binExpr->Left()->Compile(pg);
-                pg->BranchIfTrue(binExpr, endLabel);
-
-                binExpr->Right()->Compile(pg);
-                pg->BranchIfFalse(binExpr, falseLabel);
-                pg->SetLabel(binExpr, endLabel);
-                return;
-            }
-            default: {
-                break;
-            }
-        }
-    } else if (expr->IsUnaryExpression() &&
-               expr->AsUnaryExpression()->OperatorType() == lexer::TokenType::PUNCTUATOR_EXCLAMATION_MARK) {
-        expr->AsUnaryExpression()->Argument()->Compile(pg);
-
-        pg->Negate(expr);
-        pg->BranchIfFalse(expr, falseLabel);
-        return;
+      binExpr->Left()->Compile(pg);
+      pg->StoreAccumulator(binExpr, lhs);
+      binExpr->Right()->Compile(pg);
+      pg->Condition(binExpr, binExpr->OperatorType(), lhs, falseLabel);
+      return;
     }
+    case lexer::TokenType::PUNCTUATOR_LOGICAL_AND: {
+      binExpr->Left()->Compile(pg);
+      pg->BranchIfFalse(binExpr, falseLabel);
 
-    // General case including some binExpr i.E.(a+b)
-    expr->Compile(pg);
+      binExpr->Right()->Compile(pg);
+      pg->BranchIfFalse(binExpr, falseLabel);
+      return;
+    }
+    case lexer::TokenType::PUNCTUATOR_LOGICAL_OR: {
+      auto *endLabel = pg->AllocLabel();
+
+      binExpr->Left()->Compile(pg);
+      pg->BranchIfTrue(binExpr, endLabel);
+
+      binExpr->Right()->Compile(pg);
+      pg->BranchIfFalse(binExpr, falseLabel);
+      pg->SetLabel(binExpr, endLabel);
+      return;
+    }
+    default: {
+      break;
+    }
+    }
+  } else if (expr->IsUnaryExpression() &&
+             expr->AsUnaryExpression()->OperatorType() ==
+                 lexer::TokenType::PUNCTUATOR_EXCLAMATION_MARK) {
+    expr->AsUnaryExpression()->Argument()->Compile(pg);
+
+    pg->Negate(expr);
     pg->BranchIfFalse(expr, falseLabel);
+    return;
+  }
+
+  // General case including some binExpr i.E.(a+b)
+  expr->Compile(pg);
+  pg->BranchIfFalse(expr, falseLabel);
 }
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

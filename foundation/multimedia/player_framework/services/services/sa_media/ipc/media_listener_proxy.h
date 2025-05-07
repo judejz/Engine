@@ -22,13 +22,14 @@
 
 namespace OHOS {
 namespace Media {
-class MediaListenerProxy : public IRemoteProxy<IStandardMediaListener>, public NoCopyable {
+class MediaListenerProxy : public IRemoteProxy<IStandardMediaListener>,
+                           public NoCopyable {
 public:
-    explicit MediaListenerProxy(const sptr<IRemoteObject> &impl);
-    virtual ~MediaListenerProxy();
+  explicit MediaListenerProxy(const sptr<IRemoteObject> &impl);
+  virtual ~MediaListenerProxy();
 
 private:
-    static inline BrokerDelegator<MediaListenerProxy> delegator_;
+  static inline BrokerDelegator<MediaListenerProxy> delegator_;
 };
 } // namespace Media
 } // namespace OHOS

@@ -17,6 +17,7 @@
 #define CAMERA3D_H
 
 #include "drawing/engine_adapter/impl_interface/camera_impl.h"
+
 #include "utils/drawing_macros.h"
 #include "utils/matrix.h"
 #include "utils/scalar.h"

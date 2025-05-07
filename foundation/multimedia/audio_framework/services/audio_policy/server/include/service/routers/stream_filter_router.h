@@ -22,33 +22,33 @@ namespace OHOS {
 namespace AudioStandard {
 class StreamFilterRouter : public RouterBase {
 public:
-    std::string name_ = "stream_filter_router";
-    StreamFilterRouter() {};
-    ~StreamFilterRouter() {};
-    std::string GetClassName() override
-    {
-        return name_;
-    }
+  std::string name_ = "stream_filter_router";
+  StreamFilterRouter(){};
+  ~StreamFilterRouter(){};
+  std::string GetClassName() override { return name_; }
 
-    RouterType GetRouterType() override
-    {
-        return ROUTER_TYPE_STREAM_FILTER;
-    }
+  RouterType GetRouterType() override { return ROUTER_TYPE_STREAM_FILTER; }
 
-    std::unique_ptr<AudioDeviceDescriptor> GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetCallCaptureDevice(SourceType sourceType, int32_t clientUID) override;
-    vector<std::unique_ptr<AudioDeviceDescriptor>> GetRingRenderDevices(StreamUsage streamUsage,
-        int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetCallCaptureDevice(SourceType sourceType, int32_t clientUID) override;
+  vector<std::unique_ptr<AudioDeviceDescriptor>>
+  GetRingRenderDevices(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
 
 private:
-    bool IsIncomingDeviceInRemoteDevice(vector<unique_ptr<AudioDeviceDescriptor>> &descriptors,
-        sptr<AudioDeviceDescriptor> incomingDevice);
-    std::unique_ptr<AudioDeviceDescriptor> SelectRemoteCaptureDevice(
-        vector<unique_ptr<AudioDeviceDescriptor>> &descriptors, sptr<AudioDeviceDescriptor> incomingDevice,
-        bool &hasDescriptor);
+  bool IsIncomingDeviceInRemoteDevice(
+      vector<unique_ptr<AudioDeviceDescriptor>> &descriptors,
+      sptr<AudioDeviceDescriptor> incomingDevice);
+  std::unique_ptr<AudioDeviceDescriptor> SelectRemoteCaptureDevice(
+      vector<unique_ptr<AudioDeviceDescriptor>> &descriptors,
+      sptr<AudioDeviceDescriptor> incomingDevice, bool &hasDescriptor);
 };
 } // namespace AudioStandard
 } // namespace OHOS

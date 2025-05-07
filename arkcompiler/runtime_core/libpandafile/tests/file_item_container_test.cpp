@@ -44,8 +44,8 @@
 namespace panda::panda_file::test {
 constexpr uint8_t ISA_VERSION_FIRST_NUMBER = panda::panda_file::version[0];
 constexpr uint8_t ISA_VERSION_SECOND_NUMBER = panda::panda_file::version[1];
-constexpr uint8_t ISA_VERSION_THIRD_NUMBER = panda::panda_file::version[2]; // 2: the third number of ISA version
-constexpr uint8_t ISA_VERSION_FOURTH_NUMBER = panda::panda_file::version[3]; // 3: the fourth number of ISA version
+constexpr uint8_t ISA_VERSION_THIRD_NUMBER = panda::panda_file::version[2];   // 2: the third number of ISA version
+constexpr uint8_t ISA_VERSION_FOURTH_NUMBER = panda::panda_file::version[3];  // 3: the fourth number of ISA version
 constexpr size_t ELEM_WIDTH = 4;
 constexpr size_t ELEM_PER16 = 16 / ELEM_WIDTH;
 constexpr uint8_t API_VERSION = 11;
@@ -144,8 +144,8 @@ HWTEST(ItemContainer, TestRewriteChecksum, testing::ext::TestSize.Level0)
         }
         EXPECT_NE(writer.GetChecksum(), 0u);
         writer.CountChecksum(false);
-        size_t offset = static_cast<size_t>(reinterpret_cast<uint8_t *>(&(header.checksum)) -
-            reinterpret_cast<uint8_t *>(&header));
+        size_t offset =
+            static_cast<size_t>(reinterpret_cast<uint8_t *>(&(header.checksum)) - reinterpret_cast<uint8_t *>(&header));
         EXPECT_TRUE(writer.RewriteChecksum(offset));
         EXPECT_TRUE(writer.FinishWrite());
     }
@@ -180,11 +180,11 @@ HWTEST(ItemContainer, TestFileFormatVersionTooNewDeathTest, testing::ext::TestSi
         }
         header.magic = File::MAGIC;
         if (ISA_VERSION_FIRST_NUMBER + 1 < 256 && ISA_VERSION_SECOND_NUMBER + 1 < 256) {
-            header.version = {ISA_VERSION_FIRST_NUMBER + 1, ISA_VERSION_SECOND_NUMBER + 1,
-                ISA_VERSION_THIRD_NUMBER, ISA_VERSION_FOURTH_NUMBER};
+            header.version = {ISA_VERSION_FIRST_NUMBER + 1, ISA_VERSION_SECOND_NUMBER + 1, ISA_VERSION_THIRD_NUMBER,
+                              ISA_VERSION_FOURTH_NUMBER};
         } else {
-            header.version = {ISA_VERSION_FIRST_NUMBER, ISA_VERSION_SECOND_NUMBER,
-                ISA_VERSION_THIRD_NUMBER, ISA_VERSION_FOURTH_NUMBER};
+            header.version = {ISA_VERSION_FIRST_NUMBER, ISA_VERSION_SECOND_NUMBER, ISA_VERSION_THIRD_NUMBER,
+                              ISA_VERSION_FOURTH_NUMBER};
         }
         header.file_size = sizeof(File::Header);
 
@@ -229,12 +229,12 @@ static std::unique_ptr<const File> GetPandaFile(std::vector<uint8_t> &data)
     return File::OpenFromMemory(std::move(ptr));
 }
 
-void TestPandaFile(MemoryWriter& mem_writer, std::unique_ptr<const File>& panda_file,
-                   ClassItem* class_item, ClassItem* empty_class_item, StringItem* source_file,
-                   ClassDataAccessor class_data_accessor)
+void TestPandaFile(MemoryWriter &mem_writer, std::unique_ptr<const File> &panda_file, ClassItem *class_item,
+                   ClassItem *empty_class_item, StringItem *source_file, ClassDataAccessor class_data_accessor)
 {
-    EXPECT_THAT(panda_file->GetHeader()->version, ::testing::ElementsAre(ISA_VERSION_FIRST_NUMBER,
-        ISA_VERSION_SECOND_NUMBER, ISA_VERSION_THIRD_NUMBER, ISA_VERSION_FOURTH_NUMBER));
+    EXPECT_THAT(panda_file->GetHeader()->version,
+                ::testing::ElementsAre(ISA_VERSION_FIRST_NUMBER, ISA_VERSION_SECOND_NUMBER, ISA_VERSION_THIRD_NUMBER,
+                                       ISA_VERSION_FOURTH_NUMBER));
     EXPECT_EQ(panda_file->GetHeader()->file_size, mem_writer.GetData().size());
     EXPECT_EQ(panda_file->GetHeader()->foreign_off, 0U);
     EXPECT_EQ(panda_file->GetHeader()->foreign_size, 0U);
@@ -256,8 +256,8 @@ void TestPandaFile(MemoryWriter& mem_writer, std::unique_ptr<const File>& panda_
     EXPECT_EQ(class_data_accessor.GetSize(), class_item->GetSize());
 }
 
-void TestClassDataAccessor(std::unique_ptr<const File>& panda_file, ClassItem* class_item, ClassItem* iface_item,
-                           AnnotationItem* runtime_annotation_item, ClassDataAccessor class_data_accessor)
+void TestClassDataAccessor(std::unique_ptr<const File> &panda_file, ClassItem *class_item, ClassItem *iface_item,
+                           AnnotationItem *runtime_annotation_item, ClassDataAccessor class_data_accessor)
 {
     class_data_accessor.EnumerateInterfaces([&](File::EntityId id) {
         EXPECT_EQ(id.GetOffset(), iface_item->GetOffset());
@@ -282,9 +282,9 @@ void TestClassDataAccessor(std::unique_ptr<const File>& panda_file, ClassItem* c
     });
 }
 
-void TestAnnotationsAndFields(ClassDataAccessor class_data_accessor, AnnotationItem* annotation_item,
-                              std::unique_ptr<const File>& panda_file, ClassItem* class_item,
-                              FieldItem* field_item, StringItem* field_name)
+void TestAnnotationsAndFields(ClassDataAccessor class_data_accessor, AnnotationItem *annotation_item,
+                              std::unique_ptr<const File> &panda_file, ClassItem *class_item, FieldItem *field_item,
+                              StringItem *field_name)
 {
     class_data_accessor.EnumerateAnnotations([&](File::EntityId id) {
         EXPECT_EQ(id.GetOffset(), annotation_item->GetOffset());
@@ -309,8 +309,8 @@ void TestAnnotationsAndFields(ClassDataAccessor class_data_accessor, AnnotationI
     });
 }
 
-void TestMethods(ClassDataAccessor class_data_accessor, MethodItem* method_item, ClassItem* class_item,
-                 StringItem* method_name, ProtoItem* proto_item)
+void TestMethods(ClassDataAccessor class_data_accessor, MethodItem *method_item, ClassItem *class_item,
+                 StringItem *method_name, ProtoItem *proto_item)
 {
     class_data_accessor.EnumerateMethods([&](MethodDataAccessor &data_accessor) {
         EXPECT_FALSE(data_accessor.IsExternal());
@@ -507,8 +507,8 @@ HWTEST(ItemContainer, TestMethods, testing::ext::TestSize.Level0)
     });
 }
 
-void TestProtoDataAccessor(MemoryWriter& mem_writer, ClassItem* class_item, MethodItem* method_item,
-                           ProtoItem* proto_item, std::vector<Type::TypeId> types, std::vector<ClassItem *> ref_types)
+void TestProtoDataAccessor(MemoryWriter &mem_writer, ClassItem *class_item, MethodItem *method_item,
+                           ProtoItem *proto_item, std::vector<Type::TypeId> types, std::vector<ClassItem *> ref_types)
 {
     auto data = mem_writer.GetData();
     auto panda_file = GetPandaFile(data);
@@ -643,8 +643,7 @@ HWTEST(ItemContainer, TestDebugInfo, testing::ext::TestSize.Level0)
     std::vector<MethodParamItem> params_foreign;
     params_foreign.emplace_back(container.GetOrCreatePrimitiveTypeItem(Type::TypeId::I32));
     ProtoItem *proto_item_foreign = container.GetOrCreateProtoItem(ret_type_foreign, params_foreign);
-    container.CreateItem<ForeignMethodItem>(class_item_foreign,
-        method_name_foreign, proto_item_foreign, 0);
+    container.CreateItem<ForeignMethodItem>(class_item_foreign, method_name_foreign, proto_item_foreign, 0);
 
     // Add debug info
 
@@ -852,7 +851,7 @@ HWTEST(ItemContainer, ContainerChecksum, testing::ext::TestSize.Level0)
     EXPECT_EQ(file->GetHeader()->checksum, checksum);
 }
 
-void CreateItems(ItemContainer& container)
+void CreateItems(ItemContainer &container)
 {
     // Add classes
     ClassItem *empty_class_item = container.GetOrCreateClassItem("LTest;");
@@ -910,9 +909,8 @@ void CreateItems(ItemContainer& container)
     class_item_a->SetSourceFile(source_file);
 }
 
-void CheckItemBeforePGO1(std::list<std::unique_ptr<BaseItem>>::const_iterator& item,
-                         std::string_view PRIMITIVE_TYPE_ITEM,
-                         std::string_view PROTO_ITEM, std::string_view END_ITEM)
+void CheckItemBeforePGO1(std::list<std::unique_ptr<BaseItem>>::const_iterator &item,
+                         std::string_view PRIMITIVE_TYPE_ITEM, std::string_view PROTO_ITEM, std::string_view END_ITEM)
 {
     EXPECT_EQ((*item)->GetName(), CLASS_ITEM);
     EXPECT_EQ(panda::panda_file::pgo::ProfileOptimizer::GetNameInfo(*item), "Test");
@@ -939,9 +937,8 @@ void CheckItemBeforePGO1(std::list<std::unique_ptr<BaseItem>>::const_iterator& i
     item++;
 }
 
-void CheckItemBeforePGO2(std::list<std::unique_ptr<BaseItem>>::const_iterator& item,
-                         std::string_view PRIMITIVE_TYPE_ITEM,
-                         std::string_view PROTO_ITEM, std::string_view END_ITEM)
+void CheckItemBeforePGO2(std::list<std::unique_ptr<BaseItem>>::const_iterator &item,
+                         std::string_view PRIMITIVE_TYPE_ITEM, std::string_view PROTO_ITEM, std::string_view END_ITEM)
 {
     EXPECT_EQ((*item)->GetName(), STRING_ITEM);
     EXPECT_EQ(panda::panda_file::pgo::ProfileOptimizer::GetNameInfo(*item), "foo3");
@@ -973,9 +970,8 @@ void CheckItemBeforePGO2(std::list<std::unique_ptr<BaseItem>>::const_iterator& i
     item++;
 }
 
-void CheckItemAfterPGO1(std::list<std::unique_ptr<BaseItem>>::const_iterator& item,
-                        std::string_view PRIMITIVE_TYPE_ITEM,
-                        std::string_view PROTO_ITEM, std::string_view END_ITEM)
+void CheckItemAfterPGO1(std::list<std::unique_ptr<BaseItem>>::const_iterator &item,
+                        std::string_view PRIMITIVE_TYPE_ITEM, std::string_view PROTO_ITEM, std::string_view END_ITEM)
 {
     EXPECT_EQ((*item)->GetName(), STRING_ITEM);
     EXPECT_EQ(panda::panda_file::pgo::ProfileOptimizer::GetNameInfo(*item), "test_field");
@@ -1003,9 +999,8 @@ void CheckItemAfterPGO1(std::list<std::unique_ptr<BaseItem>>::const_iterator& it
     item++;
 }
 
-void CheckItemAfterPGO2(std::list<std::unique_ptr<BaseItem>>::const_iterator& item,
-                        std::string_view PRIMITIVE_TYPE_ITEM,
-                        std::string_view PROTO_ITEM, std::string_view END_ITEM)
+void CheckItemAfterPGO2(std::list<std::unique_ptr<BaseItem>>::const_iterator &item,
+                        std::string_view PRIMITIVE_TYPE_ITEM, std::string_view PROTO_ITEM, std::string_view END_ITEM)
 {
     EXPECT_EQ((*item)->GetName(), CLASS_ITEM);
     EXPECT_EQ(panda::panda_file::pgo::ProfileOptimizer::GetNameInfo(*item), "AA");
@@ -1076,7 +1071,7 @@ HWTEST(ItemContainer, TestProfileGuidedRelayout, testing::ext::TestSize.Level0)
     EXPECT_EQ(item, items.end());
 }
 
-void PerformTests(ItemContainer& container)
+void PerformTests(ItemContainer &container)
 {
     ASSERT_TRUE(container.GetItems().size() == 14);
 
@@ -1193,8 +1188,8 @@ HWTEST(ItemContainer, IndexedItemGlobalIndexTest, testing::ext::TestSize.Level0)
     // Create foreign field
     StringItem *foreign_field_name = container.GetOrCreateStringItem("foreign_field");
     PrimitiveTypeItem *foreign_field_type = container.GetOrCreatePrimitiveTypeItem(Type::TypeId::I32);
-    ForeignFieldItem *foreign_field_item = container.CreateItem<ForeignFieldItem>(foreign_class_item,
-        foreign_field_name, foreign_field_type);
+    ForeignFieldItem *foreign_field_item =
+        container.CreateItem<ForeignFieldItem>(foreign_class_item, foreign_field_name, foreign_field_type);
     EXPECT_EQ(foreign_field_item->GetIndexedItemCount(), 4U);
     EXPECT_EQ(container.GetIndexedItemCount(), foreign_field_item->GetIndexedItemCount() + 1);
 
@@ -1204,8 +1199,8 @@ HWTEST(ItemContainer, IndexedItemGlobalIndexTest, testing::ext::TestSize.Level0)
     std::vector<MethodParamItem> foreign_params;
     foreign_params.emplace_back(container.GetOrCreatePrimitiveTypeItem(Type::TypeId::I64));
     ProtoItem *foreign_proto_item = container.GetOrCreateProtoItem(foreign_ret_type, foreign_params);
-    ForeignMethodItem *foreign_method_item = container.CreateItem<ForeignMethodItem>(foreign_class_item,
-        foreign_method_name, foreign_proto_item, 0);
+    ForeignMethodItem *foreign_method_item =
+        container.CreateItem<ForeignMethodItem>(foreign_class_item, foreign_method_name, foreign_proto_item, 0);
     EXPECT_EQ(foreign_method_item->GetIndexedItemCount(), 9U);
     EXPECT_EQ(container.GetIndexedItemCount(), foreign_method_item->GetIndexedItemCount() + 1);
 

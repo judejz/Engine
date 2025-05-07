@@ -16,6 +16,7 @@
 #include <iostream>
 
 #include "pixel_map.h"
+
 #include "transaction/rs_interfaces.h"
 
 using namespace OHOS;

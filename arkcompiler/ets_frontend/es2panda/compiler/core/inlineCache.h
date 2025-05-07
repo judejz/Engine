@@ -22,15 +22,15 @@ namespace panda::es2panda::compiler {
 
 class InlineCache {
 public:
-    explicit InlineCache() = default;
+  explicit InlineCache() = default;
 
-    size_t Size() const;
-    uint32_t Offset(uint32_t slotSize);
+  size_t Size() const;
+  uint32_t Offset(uint32_t slotSize);
 
 private:
-    size_t size_ {};
+  size_t size_{};
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

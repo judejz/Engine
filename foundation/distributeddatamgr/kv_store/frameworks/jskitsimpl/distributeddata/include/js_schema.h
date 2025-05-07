@@ -16,47 +16,50 @@
 #define OHOS_SCHEMA_H
 #include <string>
 
-#include "js_util.h"
 #include "js_field_node.h"
+#include "js_util.h"
 #include "napi_queue.h"
 
 namespace OHOS::DistributedData {
 class JsSchema {
 public:
-    explicit JsSchema(napi_env env);
-    ~JsSchema();
+  explicit JsSchema(napi_env env);
+  ~JsSchema();
 
-    static napi_value Constructor(napi_env env);
+  static napi_value Constructor(napi_env env);
 
-    static napi_value New(napi_env env, napi_callback_info info);
-    
-    static napi_status ToJson(napi_env env, napi_value inner, JsSchema*& out);
-    std::string Dump();
+  static napi_value New(napi_env env, napi_callback_info info);
+
+  static napi_status ToJson(napi_env env, napi_value inner, JsSchema *&out);
+  std::string Dump();
+
 private:
-    static napi_value GetRootNode(napi_env env, napi_callback_info info);
-    static napi_value SetRootNode(napi_env env, napi_callback_info info);
-    static napi_value GetMode(napi_env env, napi_callback_info info);
-    static napi_value SetMode(napi_env env, napi_callback_info info);
-    static napi_value GetSkip(napi_env env, napi_callback_info info);
-    static napi_value SetSkip(napi_env env, napi_callback_info info);
-    static napi_value GetIndexes(napi_env env, napi_callback_info info);
-    static napi_value SetIndexes(napi_env env, napi_callback_info info);
+  static napi_value GetRootNode(napi_env env, napi_callback_info info);
+  static napi_value SetRootNode(napi_env env, napi_callback_info info);
+  static napi_value GetMode(napi_env env, napi_callback_info info);
+  static napi_value SetMode(napi_env env, napi_callback_info info);
+  static napi_value GetSkip(napi_env env, napi_callback_info info);
+  static napi_value SetSkip(napi_env env, napi_callback_info info);
+  static napi_value GetIndexes(napi_env env, napi_callback_info info);
+  static napi_value SetIndexes(napi_env env, napi_callback_info info);
 
-    template <typename T>
-    static napi_value GetContextValue(napi_env env, std::shared_ptr<ContextBase>& ctxt, T &value);
-    static JsSchema* GetSchema(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> &ctxt);
+  template <typename T>
+  static napi_value
+  GetContextValue(napi_env env, std::shared_ptr<ContextBase> &ctxt, T &value);
+  static JsSchema *GetSchema(napi_env env, napi_callback_info info,
+                             std::shared_ptr<ContextBase> &ctxt);
 
-    enum {
-        SCHEMA_MODE_SLOPPY,
-        SCHEMA_MODE_STRICT,
-    };
-    JsFieldNode* rootNode_ = nullptr;
-    napi_env env_ = nullptr;     // manage the root. set/get.
-    napi_ref ref_ = nullptr;     // manage the root. set/get.
+  enum {
+    SCHEMA_MODE_SLOPPY,
+    SCHEMA_MODE_STRICT,
+  };
+  JsFieldNode *rootNode_ = nullptr;
+  napi_env env_ = nullptr; // manage the root. set/get.
+  napi_ref ref_ = nullptr; // manage the root. set/get.
 
-    std::vector<std::string> indexes_;
-    uint32_t mode_ = SCHEMA_MODE_SLOPPY;
-    uint32_t skip_ = 0;
+  std::vector<std::string> indexes_;
+  uint32_t mode_ = SCHEMA_MODE_SLOPPY;
+  uint32_t skip_ = 0;
 };
 } // namespace OHOS::DistributedData
 #endif // OHOS_SCHEMA_H

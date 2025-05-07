@@ -23,9 +23,9 @@ class LightRefCountBase {
 public:
     inline LightRefCountBase();
 
-    inline int IncStrongRef(const void *id = nullptr); /* [in] */
+    inline int IncStrongRef(const void* id = nullptr); /* [in] */
 
-    inline int DecStrongRef(const void *id = nullptr); /* [in] */
+    inline int DecStrongRef(const void* id = nullptr); /* [in] */
 
     inline int GetRefCount() const;
 
@@ -36,19 +36,17 @@ private:
     std::atomic<int> refCount_;
 };
 
-LightRefCountBase::LightRefCountBase() : refCount_(0)
-{}
+LightRefCountBase::LightRefCountBase() : refCount_(0) {}
 
-LightRefCountBase::~LightRefCountBase()
-{}
+LightRefCountBase::~LightRefCountBase() {}
 
-int LightRefCountBase::IncStrongRef(const void *id) /* [in] */
+int LightRefCountBase::IncStrongRef(const void* id) /* [in] */
 {
     const int beforeCount = refCount_.fetch_add(1, std::memory_order_relaxed);
     return beforeCount + 1;
 }
 
-int LightRefCountBase::DecStrongRef(const void *id) /* [in] */
+int LightRefCountBase::DecStrongRef(const void* id) /* [in] */
 {
     const int beforeCount = refCount_.fetch_sub(1, std::memory_order_release);
     if (beforeCount - 1 == 0) {
@@ -61,6 +59,6 @@ int LightRefCountBase::GetRefCount() const
 {
     return refCount_.load(std::memory_order_relaxed);
 }
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_LIGHT_REFBASE_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_LIGHT_REFBASE_H

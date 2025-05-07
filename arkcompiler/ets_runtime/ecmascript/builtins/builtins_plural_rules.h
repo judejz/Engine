@@ -21,17 +21,17 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsPluralRules : public base::BuiltinsBase {
 public:
-    // 15.2.1 Intl.PluralRules ( [ locales [ , options ] ] )
-    static JSTaggedValue PluralRulesConstructor(EcmaRuntimeCallInfo *argv);
+  // 15.2.1 Intl.PluralRules ( [ locales [ , options ] ] )
+  static JSTaggedValue PluralRulesConstructor(EcmaRuntimeCallInfo *argv);
 
-    // 15.3.2 Intl.PluralRules.supportedLocalesOf ( locales [, options ] )
-    static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
+  // 15.3.2 Intl.PluralRules.supportedLocalesOf ( locales [, options ] )
+  static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
 
-    // 15.4.3 Intl.PluralRules.prototype.select( value )
-    static JSTaggedValue Select(EcmaRuntimeCallInfo *argv);
+  // 15.4.3 Intl.PluralRules.prototype.select( value )
+  static JSTaggedValue Select(EcmaRuntimeCallInfo *argv);
 
-    // 15.4.4 Intl.PluralRules.prototype.resolvedOptions ()
-    static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
+  // 15.4.4 Intl.PluralRules.prototype.resolvedOptions ()
+  static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_PLURAL_RULES_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_PLURAL_RULES_H

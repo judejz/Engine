@@ -20,74 +20,79 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 
-void AudioStateManager::SetPerferredMediaRenderDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor)
-{
-    perferredMediaRenderDevice_ = deviceDescriptor;
+void AudioStateManager::SetPerferredMediaRenderDevice(
+    const sptr<AudioDeviceDescriptor> &deviceDescriptor) {
+  perferredMediaRenderDevice_ = deviceDescriptor;
 }
 
-void AudioStateManager::SetPerferredCallRenderDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor)
-{
-    perferredCallRenderDevice_ = deviceDescriptor;
+void AudioStateManager::SetPerferredCallRenderDevice(
+    const sptr<AudioDeviceDescriptor> &deviceDescriptor) {
+  perferredCallRenderDevice_ = deviceDescriptor;
 }
 
-void AudioStateManager::SetPerferredCallCaptureDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    perferredCallCaptureDevice_ = deviceDescriptor;
+void AudioStateManager::SetPerferredCallCaptureDevice(
+    const sptr<AudioDeviceDescriptor> &deviceDescriptor) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  perferredCallCaptureDevice_ = deviceDescriptor;
 }
 
-void AudioStateManager::SetPerferredRingRenderDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor)
-{
-    perferredRingRenderDevice_ = deviceDescriptor;
+void AudioStateManager::SetPerferredRingRenderDevice(
+    const sptr<AudioDeviceDescriptor> &deviceDescriptor) {
+  perferredRingRenderDevice_ = deviceDescriptor;
 }
 
-void AudioStateManager::SetPerferredRecordCaptureDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor)
-{
-    perferredRecordCaptureDevice_ = deviceDescriptor;
+void AudioStateManager::SetPerferredRecordCaptureDevice(
+    const sptr<AudioDeviceDescriptor> &deviceDescriptor) {
+  perferredRecordCaptureDevice_ = deviceDescriptor;
 }
 
-void AudioStateManager::SetPerferredToneRenderDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor)
-{
-    perferredToneRenderDevice_ = deviceDescriptor;
+void AudioStateManager::SetPerferredToneRenderDevice(
+    const sptr<AudioDeviceDescriptor> &deviceDescriptor) {
+  perferredToneRenderDevice_ = deviceDescriptor;
 }
 
-unique_ptr<AudioDeviceDescriptor> AudioStateManager::GetPreferredMediaRenderDevice()
-{
-    unique_ptr<AudioDeviceDescriptor> devDesc = make_unique<AudioDeviceDescriptor>(perferredMediaRenderDevice_);
-    return devDesc;
+unique_ptr<AudioDeviceDescriptor>
+AudioStateManager::GetPreferredMediaRenderDevice() {
+  unique_ptr<AudioDeviceDescriptor> devDesc =
+      make_unique<AudioDeviceDescriptor>(perferredMediaRenderDevice_);
+  return devDesc;
 }
 
-unique_ptr<AudioDeviceDescriptor> AudioStateManager::GetPreferredCallRenderDevice()
-{
-    unique_ptr<AudioDeviceDescriptor> devDesc = make_unique<AudioDeviceDescriptor>(perferredCallRenderDevice_);
-    return devDesc;
+unique_ptr<AudioDeviceDescriptor>
+AudioStateManager::GetPreferredCallRenderDevice() {
+  unique_ptr<AudioDeviceDescriptor> devDesc =
+      make_unique<AudioDeviceDescriptor>(perferredCallRenderDevice_);
+  return devDesc;
 }
 
-unique_ptr<AudioDeviceDescriptor> AudioStateManager::GetPerferredCallCaptureDevice()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    unique_ptr<AudioDeviceDescriptor> devDesc = make_unique<AudioDeviceDescriptor>(perferredCallCaptureDevice_);
-    return devDesc;
+unique_ptr<AudioDeviceDescriptor>
+AudioStateManager::GetPerferredCallCaptureDevice() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  unique_ptr<AudioDeviceDescriptor> devDesc =
+      make_unique<AudioDeviceDescriptor>(perferredCallCaptureDevice_);
+  return devDesc;
 }
 
-unique_ptr<AudioDeviceDescriptor> AudioStateManager::GetPerferredRingRenderDevice()
-{
-    unique_ptr<AudioDeviceDescriptor> devDesc = make_unique<AudioDeviceDescriptor>(perferredRingRenderDevice_);
-    return devDesc;
+unique_ptr<AudioDeviceDescriptor>
+AudioStateManager::GetPerferredRingRenderDevice() {
+  unique_ptr<AudioDeviceDescriptor> devDesc =
+      make_unique<AudioDeviceDescriptor>(perferredRingRenderDevice_);
+  return devDesc;
 }
 
-unique_ptr<AudioDeviceDescriptor> AudioStateManager::GetPerferredRecordCaptureDevice()
-{
-    unique_ptr<AudioDeviceDescriptor> devDesc = make_unique<AudioDeviceDescriptor>(perferredRecordCaptureDevice_);
-    return devDesc;
+unique_ptr<AudioDeviceDescriptor>
+AudioStateManager::GetPerferredRecordCaptureDevice() {
+  unique_ptr<AudioDeviceDescriptor> devDesc =
+      make_unique<AudioDeviceDescriptor>(perferredRecordCaptureDevice_);
+  return devDesc;
 }
 
-unique_ptr<AudioDeviceDescriptor> AudioStateManager::GetPerferredToneRenderDevice()
-{
-    unique_ptr<AudioDeviceDescriptor> devDesc = make_unique<AudioDeviceDescriptor>(perferredToneRenderDevice_);
-    return devDesc;
+unique_ptr<AudioDeviceDescriptor>
+AudioStateManager::GetPerferredToneRenderDevice() {
+  unique_ptr<AudioDeviceDescriptor> devDesc =
+      make_unique<AudioDeviceDescriptor>(perferredToneRenderDevice_);
+  return devDesc;
 }
 
 } // namespace AudioStandard
 } // namespace OHOS
-

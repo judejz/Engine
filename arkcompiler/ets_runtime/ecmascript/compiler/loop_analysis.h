@@ -23,42 +23,42 @@
 
 namespace panda::ecmascript::kungfu {
 struct LoopInfo {
-    LoopInfo(Chunk* chunk, GateRef head)
-        : loopHead(head), loopBacks(chunk), loopExits(chunk), loopBodys(chunk) {}
-    GateRef loopHead{Circuit::NullGate()};
-    ChunkVector<GateRef> loopBacks;
-    ChunkVector<GateRef> loopExits;
-    ChunkVector<GateRef> loopBodys;
-    size_t size{0};
-    size_t maxDepth{0};
+  LoopInfo(Chunk *chunk, GateRef head)
+      : loopHead(head), loopBacks(chunk), loopExits(chunk), loopBodys(chunk) {}
+  GateRef loopHead{Circuit::NullGate()};
+  ChunkVector<GateRef> loopBacks;
+  ChunkVector<GateRef> loopExits;
+  ChunkVector<GateRef> loopBodys;
+  size_t size{0};
+  size_t maxDepth{0};
 };
 class LoopAnalysis {
 public:
-    LoopAnalysis(BytecodeCircuitBuilder* bcBuilder, Circuit *circuit, Chunk* chunk)
-        : bcBuilder_(bcBuilder), acc_(circuit), chunk_(chunk), loopInfos_(chunk) {}
-    ~LoopAnalysis() = default;
-    void Run();
-    void CollectLoopBody(LoopInfo* loopInfo);
-    void LoopExitElimination();
-    void PrintGraph();
-    void PrintLoop(LoopInfo* loopInfo);
-    const ChunkVector<LoopInfo*>& GetLoopTree() const
-    {
-        return loopInfos_;
-    }
+  LoopAnalysis(BytecodeCircuitBuilder *bcBuilder, Circuit *circuit,
+               Chunk *chunk)
+      : bcBuilder_(bcBuilder), acc_(circuit), chunk_(chunk), loopInfos_(chunk) {
+  }
+  ~LoopAnalysis() = default;
+  void Run();
+  void CollectLoopBody(LoopInfo *loopInfo);
+  void LoopExitElimination();
+  void PrintGraph();
+  void PrintLoop(LoopInfo *loopInfo);
+  const ChunkVector<LoopInfo *> &GetLoopTree() const { return loopInfos_; }
 
 private:
-    void UpdateLoopInfo(LoopInfo* loopInfo, GateRef gate, size_t dep);
-    size_t ComputeLoopDepth(GateRef cur, GateRef nex, size_t curDep);
-    void CollectUseGate(ChunkUnorderedMap<GateRef, size_t>& gateToDepth,
-        ChunkQueue<GateRef>& firstList, ChunkQueue<GateRef>& secondList,
-        LoopInfo* loopInfo, GateRef cur);
+  void UpdateLoopInfo(LoopInfo *loopInfo, GateRef gate, size_t dep);
+  size_t ComputeLoopDepth(GateRef cur, GateRef nex, size_t curDep);
+  void CollectUseGate(ChunkUnorderedMap<GateRef, size_t> &gateToDepth,
+                      ChunkQueue<GateRef> &firstList,
+                      ChunkQueue<GateRef> &secondList, LoopInfo *loopInfo,
+                      GateRef cur);
 
-    BytecodeCircuitBuilder* bcBuilder_{nullptr};
-    GateAccessor acc_;
-    Chunk* chunk_{nullptr};
-    ChunkVector<LoopInfo*> loopInfos_;
+  BytecodeCircuitBuilder *bcBuilder_{nullptr};
+  GateAccessor acc_;
+  Chunk *chunk_{nullptr};
+  ChunkVector<LoopInfo *> loopInfos_;
 };
 
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_LOOP_ANALYSIS_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_LOOP_ANALYSIS_H

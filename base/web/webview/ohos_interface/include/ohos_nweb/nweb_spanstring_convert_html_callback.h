@@ -27,7 +27,7 @@ public:
     NWebSpanstringConvertHtmlCallback() = default;
 
     virtual ~NWebSpanstringConvertHtmlCallback() = default;
-    virtual std::string SpanstringConvertHtml(const std::vector<uint8_t> &content) = 0;
+    virtual std::string SpanstringConvertHtml(const std::vector<uint8_t>& content) = 0;
 };
 
 } // namespace OHOS::NWeb

@@ -15,6 +15,7 @@
  */
 
 #include "color.h"
+
 #include <cstdint>
 
 namespace OHOS {
@@ -44,46 +45,36 @@ static ColorSpaceName Name(uint64_t color)
     return (ColorSpaceName)(color & 0xffffffff);
 }
 
-Color::Color(float r, float g, float b, float a)
-    : r(r), g(g), b(b), a(a) {}
+Color::Color(float r, float g, float b, float a) : r(r), g(g), b(b), a(a) {}
 
-Color::Color(float r, float g, float b, float a, const ColorSpaceName name)
-    : r(r), g(g), b(b), a(a), srcName(name) {}
+Color::Color(float r, float g, float b, float a, const ColorSpaceName name) : r(r), g(g), b(b), a(a), srcName(name) {}
 
 Color::Color(unsigned int color)
-    : r(Red((uint64_t)color<<32)),
-      g(Green((uint64_t)color<<32)),
-      b(Blue((uint64_t)color<<32)),
-      a(Alpha((uint64_t)color<<32)) {}
+    : r(Red((uint64_t)color << 32)), g(Green((uint64_t)color << 32)), b(Blue((uint64_t)color << 32)),
+      a(Alpha((uint64_t)color << 32))
+{}
 
-Color::Color(uint64_t color)
-    : r(Red(color)),
-      g(Green(color)),
-      b(Blue(color)),
-      a(Alpha(color)),
-      srcName(Name(color)) {}
+Color::Color(uint64_t color) : r(Red(color)), g(Green(color)), b(Blue(color)), a(Alpha(color)), srcName(Name(color)) {}
 
 uint64_t Color::PackValue() const
 {
     // shift 48, 40, 32 bits to get rgb value and pack the name into it
-    uint64_t argbn = ((uint64_t)(a * 255.0f + 0.5f) << 56) |
-                     ((uint64_t)(r * 255.0f + 0.5f) << 48) |
-                     ((uint64_t)(g * 255.0f + 0.5f) << 40) |
-                     ((uint64_t)(b * 255.0f + 0.5f) << 32) |
+    uint64_t argbn = ((uint64_t)(a * 255.0f + 0.5f) << 56) | ((uint64_t)(r * 255.0f + 0.5f) << 48) |
+                     ((uint64_t)(g * 255.0f + 0.5f) << 40) | ((uint64_t)(b * 255.0f + 0.5f) << 32) |
                      ((uint32_t)srcName);
     return argbn;
 }
 
 // alpha value not involved in convert
-Color Color::Convert(ColorSpaceConvertor &convertor) const
+Color Color::Convert(ColorSpaceConvertor& convertor) const
 {
-    Vector3 srcColor = {r, g, b};
+    Vector3 srcColor = { r, g, b };
     Vector3 dstColor = convertor.Convert(srcColor);
     // dstColor[0], dstColor[1], dstColor[2] : rgb
     return Color(dstColor[0], dstColor[1], dstColor[2], a, convertor.GetDstColorSpace().GetColorSpaceName());
 }
 
-Color Color::Convert(const ColorSpace &dst) const
+Color Color::Convert(const ColorSpace& dst) const
 {
     ColorSpaceConvertor convertor(ColorSpace(srcName), dst, GamutMappingMode::GAMUT_MAP_CONSTANT);
     return Convert(convertor);
@@ -95,7 +86,7 @@ Color Color::Convert(const ColorSpaceName dstName) const
     return Convert(convertor);
 }
 
-bool Color::ColorEqual(const Color &val) const
+bool Color::ColorEqual(const Color& val) const
 {
     if ((val.srcName != srcName)) {
         if ((srcName != ColorSpaceName::CUSTOM) && (val.srcName != ColorSpaceName::CUSTOM)) {
@@ -104,5 +95,5 @@ bool Color::ColorEqual(const Color &val) const
     }
     return FloatEqual(r, val.r) && FloatEqual(g, val.g) && FloatEqual(b, val.b) && FloatEqual(a, val.a);
 }
-}
-}
+} // namespace ColorManager
+} // namespace OHOS

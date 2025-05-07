@@ -24,10 +24,10 @@ namespace ModuleFileIO {
 using namespace OHOS::FileManagement::LibN;
 
 enum HASH_ALGORITHM_TYPE {
-    HASH_ALGORITHM_TYPE_MD5,
-    HASH_ALGORITHM_TYPE_SHA1,
-    HASH_ALGORITHM_TYPE_SHA256,
-    HASH_ALGORITHM_TYPE_UNSUPPORTED,
+  HASH_ALGORITHM_TYPE_MD5,
+  HASH_ALGORITHM_TYPE_SHA1,
+  HASH_ALGORITHM_TYPE_SHA256,
+  HASH_ALGORITHM_TYPE_UNSUPPORTED,
 };
 
 const std::map<std::string, HASH_ALGORITHM_TYPE> algorithmMaps = {
@@ -38,17 +38,17 @@ const std::map<std::string, HASH_ALGORITHM_TYPE> algorithmMaps = {
 
 class Hash final {
 public:
-    static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
 };
 
 class HashNExporter final : public NExporter {
 public:
-    inline static const std::string className_ = "Hash";
-    bool Export() override;
-    std::string GetClassName() override;
+  inline static const std::string className_ = "Hash";
+  bool Export() override;
+  std::string GetClassName() override;
 
-    HashNExporter(napi_env env, napi_value exports);
-    ~HashNExporter() = default;
+  HashNExporter(napi_env env, napi_value exports);
+  ~HashNExporter() = default;
 };
 const std::string PROCEDURE_HASH_NAME = "FileIOHash";
 } // namespace ModuleFileIO

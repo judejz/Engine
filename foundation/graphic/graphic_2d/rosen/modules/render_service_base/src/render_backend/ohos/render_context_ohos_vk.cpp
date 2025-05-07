@@ -15,11 +15,11 @@
 
 #include "ohos/render_context_ohos_vk.h"
 
+#include "render_backend_utils.h"
 #include "rs_trace.h"
-#include "utils/log.h"
 #include "window.h"
 
-#include "render_backend_utils.h"
+#include "utils/log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -109,5 +109,5 @@ void RenderContextOhosVk::SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame
         LOGE("Failed to swap buffers, vulkanWindow_ is nullptr");
     }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

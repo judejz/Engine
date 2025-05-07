@@ -19,69 +19,58 @@
 #include <cstring>
 
 #include "ecmascript/jspandafile/js_pandafile.h"
-#include "libpandafile/file.h"
 #include "libpandabase/macros.h"
+#include "libpandafile/file.h"
 
 namespace panda::ecmascript::tooling {
 class JSPtLocation {
 public:
-    using EntityId = panda_file::File::EntityId;
+  using EntityId = panda_file::File::EntityId;
 
-    JSPtLocation(const JSPandaFile *jsPandaFile, EntityId methodId, uint32_t bytecodeOffset,
-        const std::string &sourceFile = "") : jsPandaFile_(jsPandaFile), methodId_(methodId),
-        bytecodeOffset_(bytecodeOffset), sourceFile_(sourceFile)
-    {
-    }
+  JSPtLocation(const JSPandaFile *jsPandaFile, EntityId methodId,
+               uint32_t bytecodeOffset, const std::string &sourceFile = "")
+      : jsPandaFile_(jsPandaFile), methodId_(methodId),
+        bytecodeOffset_(bytecodeOffset), sourceFile_(sourceFile) {}
 
-    const JSPandaFile *GetJsPandaFile() const
-    {
-        return jsPandaFile_;
-    }
+  const JSPandaFile *GetJsPandaFile() const { return jsPandaFile_; }
 
-    const std::string &GetSourceFile() const
-    {
-        return sourceFile_;
-    }
+  const std::string &GetSourceFile() const { return sourceFile_; }
 
-    EntityId GetMethodId() const
-    {
-        return methodId_;
-    }
+  EntityId GetMethodId() const { return methodId_; }
 
-    uint32_t GetBytecodeOffset() const
-    {
-        return bytecodeOffset_;
-    }
+  uint32_t GetBytecodeOffset() const { return bytecodeOffset_; }
 
-    bool operator==(const JSPtLocation &location) const
-    {
-        return methodId_ == location.methodId_ && bytecodeOffset_ == location.bytecodeOffset_ &&
-               jsPandaFile_ == location.jsPandaFile_;
-    }
+  bool operator==(const JSPtLocation &location) const {
+    return methodId_ == location.methodId_ &&
+           bytecodeOffset_ == location.bytecodeOffset_ &&
+           jsPandaFile_ == location.jsPandaFile_;
+  }
 
-    std::string ToString() const
-    {
-        std::stringstream location;
-        location << "[";
-        location << "methodId:" << methodId_ << ", ";
-        location << "bytecodeOffset:" << bytecodeOffset_ << ", ";
-        location << "sourceFile:" << "\""<< sourceFile_ << "\""<< ", ";
-        location << "jsPandaFile:" << "\"" << jsPandaFile_->GetJSPandaFileDesc() << "\"";
-        location << "]";
-        return location.str();
-    }
+  std::string ToString() const {
+    std::stringstream location;
+    location << "[";
+    location << "methodId:" << methodId_ << ", ";
+    location << "bytecodeOffset:" << bytecodeOffset_ << ", ";
+    location << "sourceFile:"
+             << "\"" << sourceFile_ << "\""
+             << ", ";
+    location << "jsPandaFile:"
+             << "\"" << jsPandaFile_->GetJSPandaFileDesc() << "\"";
+    location << "]";
+    return location.str();
+  }
 
-    ~JSPtLocation() = default;
+  ~JSPtLocation() = default;
 
-    DEFAULT_COPY_SEMANTIC(JSPtLocation);
-    DEFAULT_MOVE_SEMANTIC(JSPtLocation);
+  DEFAULT_COPY_SEMANTIC(JSPtLocation);
+  DEFAULT_MOVE_SEMANTIC(JSPtLocation);
 
 private:
-    const JSPandaFile *jsPandaFile_ {nullptr};
-    EntityId methodId_;
-    uint32_t bytecodeOffset_ {0};
-    std::string sourceFile_; // mainly used for breakpoint
+  const JSPandaFile *jsPandaFile_{nullptr};
+  EntityId methodId_;
+  uint32_t bytecodeOffset_{0};
+  std::string sourceFile_; // mainly used for breakpoint
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 
-#endif  // ECMASCRIPT_DEBUGGER_JS_PT_LOCATION_H
+#endif // ECMASCRIPT_DEBUGGER_JS_PT_LOCATION_H

@@ -20,6 +20,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+
 #include "nweb.h"
 #include "nweb_cookie_manager.h"
 #include "nweb_data_base.h"
@@ -29,25 +30,25 @@
 
 namespace OHOS::NWeb {
 struct FrameRateSetting {
-    int32_t min_ {0};
-    int32_t max_ {0};
-    int32_t preferredFrameRate_ {0};
+    int32_t min_ { 0 };
+    int32_t max_ { 0 };
+    int32_t preferredFrameRate_ { 0 };
 };
 
 class OHOS_NWEB_EXPORT NWebHelper {
 public:
-    static NWebHelper &Instance();
+    static NWebHelper& Instance();
     ~NWebHelper();
     bool Init(bool from_ark = true);
     bool InitAndRun(bool from_ark = true);
-    static void TryPreReadLib(bool isFirstTimeStartUpWeb, const std::string &bundlePath);
+    static void TryPreReadLib(bool isFirstTimeStartUpWeb, const std::string& bundlePath);
 
     std::shared_ptr<NWeb> CreateNWeb(std::shared_ptr<NWebCreateInfo> create_info);
     std::shared_ptr<NWebCookieManager> GetCookieManager();
     std::shared_ptr<NWebDataBase> GetDataBase();
     std::shared_ptr<NWebWebStorage> GetWebStorage();
     std::shared_ptr<NWeb> GetNWeb(int32_t nweb_id);
-    void SetBundlePath(const std::string &path);
+    void SetBundlePath(const std::string& path);
     void SetHttpDns(std::shared_ptr<NWebDOHConfig> config);
     void SetWebTag(int32_t nwebId, const char* webTag);
     void PrepareForPageLoad(std::string url, bool preconnectable, int32_t numSockets);
@@ -61,27 +62,23 @@ public:
     void PauseAllTimers();
     void ResumeAllTimers();
 
-    void AddIntelligentTrackingPreventionBypassingList(
-        const std::vector<std::string>& hosts);
-    void RemoveIntelligentTrackingPreventionBypassingList(
-        const std::vector<std::string>& hosts);
+    void AddIntelligentTrackingPreventionBypassingList(const std::vector<std::string>& hosts);
+    void RemoveIntelligentTrackingPreventionBypassingList(const std::vector<std::string>& hosts);
     void ClearIntelligentTrackingPreventionBypassingList();
 
-    void PrefetchResource(const std::shared_ptr<NWebEnginePrefetchArgs> &pre_args,
-                          const std::map<std::string, std::string> &additional_http_headers,
-                          const std::string &cache_key,
-                          const uint32_t &cache_valid_time);
+    void PrefetchResource(const std::shared_ptr<NWebEnginePrefetchArgs>& pre_args,
+        const std::map<std::string, std::string>& additional_http_headers, const std::string& cache_key,
+        const uint32_t& cache_valid_time);
 
     void ClearPrefetchedResource(const std::vector<std::string>& cache_key_list);
 
     void SetRenderProcessMode(RenderProcessMode mode);
     RenderProcessMode GetRenderProcessMode();
 
-    void SetHostIP(
-        const std::string& hostName, const std::string& address, int32_t aliveTime);
+    void SetHostIP(const std::string& hostName, const std::string& address, int32_t aliveTime);
     void ClearHostIP(const std::string& hostName);
 
-    void WarmupServiceWorker(const std::string &url);
+    void WarmupServiceWorker(const std::string& url);
 
     void EnableWholeWebPageDrawing();
     std::shared_ptr<NWebAdsBlockManager> GetAdsBlockManager();
@@ -95,7 +92,7 @@ private:
     bool LoadEngine();
 
 private:
-    void *libHandleWebEngine_ = nullptr;
+    void* libHandleWebEngine_ = nullptr;
     std::string bundlePath_;
     std::string customSchemeCmdLine_;
     std::shared_ptr<NWebEngine> nwebEngine_ = nullptr;

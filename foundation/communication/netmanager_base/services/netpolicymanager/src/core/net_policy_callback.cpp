@@ -40,10 +40,9 @@ int32_t NetPolicyCallback::RegisterNetPolicyCallbackAsync(const sptr<INetPolicyC
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
     int32_t ret = NETMANAGER_SUCCESS;
-    ffrt::task_handle RegisterNetPolicyCallbackAsyncTask =
-        netPolicyCallbackFfrtQueue_->submit_h([this, callback, &ret]() {
-            ret = this->RegisterNetPolicyCallback(callback);
-        }, ffrt::task_attr().name("FfrtRegisterNetPolicyCallbackAsync"));
+    ffrt::task_handle RegisterNetPolicyCallbackAsyncTask = netPolicyCallbackFfrtQueue_->submit_h(
+        [this, callback, &ret]() { ret = this->RegisterNetPolicyCallback(callback); },
+        ffrt::task_attr().name("FfrtRegisterNetPolicyCallbackAsync"));
     netPolicyCallbackFfrtQueue_->wait(RegisterNetPolicyCallbackAsyncTask);
 
     return ret;
@@ -81,10 +80,9 @@ int32_t NetPolicyCallback::UnregisterNetPolicyCallbackAsync(const sptr<INetPolic
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
     int32_t ret = NETMANAGER_SUCCESS;
-    ffrt::task_handle UnregisterNetPolicyCallbackAsyncTask =
-        netPolicyCallbackFfrtQueue_->submit_h([this, callback, &ret]() {
-            ret = this->UnregisterNetPolicyCallback(callback);
-        }, ffrt::task_attr().name("FfrtUnregisterNetPolicyCallbackAsync"));
+    ffrt::task_handle UnregisterNetPolicyCallbackAsyncTask = netPolicyCallbackFfrtQueue_->submit_h(
+        [this, callback, &ret]() { ret = this->UnregisterNetPolicyCallback(callback); },
+        ffrt::task_attr().name("FfrtUnregisterNetPolicyCallbackAsync"));
     netPolicyCallbackFfrtQueue_->wait(UnregisterNetPolicyCallbackAsyncTask);
 
     return ret;
@@ -93,14 +91,14 @@ int32_t NetPolicyCallback::UnregisterNetPolicyCallbackAsync(const sptr<INetPolic
 int32_t NetPolicyCallback::UnregisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback)
 {
     NETMGR_LOG_I("Enter UnregisterNetPolicyCallback");
-    auto it = std::remove_if(
-        callbacks_.begin(), callbacks_.end(), [callback](const sptr<INetPolicyCallback> &tempCallback) -> bool {
-            if (tempCallback == nullptr || tempCallback->AsObject() == nullptr ||
-                tempCallback->AsObject().GetRefPtr() == nullptr) {
-                return true;
-            }
-            return callback->AsObject().GetRefPtr() == tempCallback->AsObject().GetRefPtr();
-        });
+    auto it = std::remove_if(callbacks_.begin(), callbacks_.end(),
+                             [callback](const sptr<INetPolicyCallback> &tempCallback) -> bool {
+                                 if (tempCallback == nullptr || tempCallback->AsObject() == nullptr ||
+                                     tempCallback->AsObject().GetRefPtr() == nullptr) {
+                                     return true;
+                                 }
+                                 return callback->AsObject().GetRefPtr() == tempCallback->AsObject().GetRefPtr();
+                             });
     callbacks_.erase(it, callbacks_.end());
     NETMGR_LOG_I("End UnregisterNetPolicyCallback");
     return NETMANAGER_SUCCESS;
@@ -114,10 +112,9 @@ int32_t NetPolicyCallback::NotifyNetUidPolicyChangeAsync(uint32_t uid, uint32_t 
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
     int32_t ret = NETMANAGER_SUCCESS;
-    ffrt::task_handle NotifyNetUidPolicyChangeAsyncTask =
-        netPolicyCallbackFfrtQueue_->submit_h([this, uid, policy, &ret]() {
-            ret = this->NotifyNetUidPolicyChange(uid, policy);
-        }, ffrt::task_attr().name("FfrtNotifyNetUidPolicyChangeAsync"));
+    ffrt::task_handle NotifyNetUidPolicyChangeAsyncTask = netPolicyCallbackFfrtQueue_->submit_h(
+        [this, uid, policy, &ret]() { ret = this->NotifyNetUidPolicyChange(uid, policy); },
+        ffrt::task_attr().name("FfrtNotifyNetUidPolicyChangeAsync"));
     netPolicyCallbackFfrtQueue_->wait(NotifyNetUidPolicyChangeAsyncTask);
 
     return ret;
@@ -143,10 +140,9 @@ int32_t NetPolicyCallback::NotifyNetUidRuleChangeAsync(uint32_t uid, uint32_t ru
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
     int32_t ret = NETMANAGER_SUCCESS;
-    ffrt::task_handle NotifyNetUidRuleChangeAsyncTask =
-        netPolicyCallbackFfrtQueue_->submit_h([this, uid, rule, &ret]() {
-            ret = this->NotifyNetUidRuleChange(uid, rule);
-        }, ffrt::task_attr().name("FfrtNotifyNetUidRuleChangeAsync"));
+    ffrt::task_handle NotifyNetUidRuleChangeAsyncTask = netPolicyCallbackFfrtQueue_->submit_h(
+        [this, uid, rule, &ret]() { ret = this->NotifyNetUidRuleChange(uid, rule); },
+        ffrt::task_attr().name("FfrtNotifyNetUidRuleChangeAsync"));
     netPolicyCallbackFfrtQueue_->wait(NotifyNetUidRuleChangeAsyncTask);
     return ret;
 }
@@ -171,10 +167,9 @@ int32_t NetPolicyCallback::NotifyNetBackgroundPolicyChangeAsync(bool isAllowed)
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
     int32_t ret = NETMANAGER_SUCCESS;
-    ffrt::task_handle NotifyNetBackgroundPolicyChangeAsyncTask =
-        netPolicyCallbackFfrtQueue_->submit_h([this, isAllowed, &ret]() {
-            ret = this->NotifyNetBackgroundPolicyChange(isAllowed);
-        }, ffrt::task_attr().name("FfrtNotifyNetBackgroundPolicyChangeAsync"));
+    ffrt::task_handle NotifyNetBackgroundPolicyChangeAsyncTask = netPolicyCallbackFfrtQueue_->submit_h(
+        [this, isAllowed, &ret]() { ret = this->NotifyNetBackgroundPolicyChange(isAllowed); },
+        ffrt::task_attr().name("FfrtNotifyNetBackgroundPolicyChangeAsync"));
     netPolicyCallbackFfrtQueue_->wait(NotifyNetBackgroundPolicyChangeAsyncTask);
     return ret;
 }
@@ -202,10 +197,9 @@ int32_t NetPolicyCallback::NotifyNetQuotaPolicyChangeAsync(const std::vector<Net
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
     int32_t ret = NETMANAGER_SUCCESS;
-    ffrt::task_handle NotifyNetQuotaPolicyChangeTask =
-        netPolicyCallbackFfrtQueue_->submit_h([this, &quotaPolicies, &ret]() {
-            ret = this->NotifyNetQuotaPolicyChange(quotaPolicies);
-        }, ffrt::task_attr().name("FfrtNotifyNetQuotaPolicyChangeAsync"));
+    ffrt::task_handle NotifyNetQuotaPolicyChangeTask = netPolicyCallbackFfrtQueue_->submit_h(
+        [this, &quotaPolicies, &ret]() { ret = this->NotifyNetQuotaPolicyChange(quotaPolicies); },
+        ffrt::task_attr().name("FfrtNotifyNetQuotaPolicyChangeAsync"));
     netPolicyCallbackFfrtQueue_->wait(NotifyNetQuotaPolicyChangeTask);
     return ret;
 }
@@ -229,10 +223,9 @@ int32_t NetPolicyCallback::NotifyNetMeteredIfacesChangeAsync(std::vector<std::st
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
     int32_t ret = NETMANAGER_SUCCESS;
-    ffrt::task_handle NotifyNetMeteredIfacesChangeTask =
-        netPolicyCallbackFfrtQueue_->submit_h([this, &ifaces, &ret]() {
-            ret = this->NotifyNetMeteredIfacesChange(ifaces);
-        }, ffrt::task_attr().name("FfrtNotifyNetMeteredIfacesChangeAsync"));
+    ffrt::task_handle NotifyNetMeteredIfacesChangeTask = netPolicyCallbackFfrtQueue_->submit_h(
+        [this, &ifaces, &ret]() { ret = this->NotifyNetMeteredIfacesChange(ifaces); },
+        ffrt::task_attr().name("FfrtNotifyNetMeteredIfacesChangeAsync"));
     netPolicyCallbackFfrtQueue_->wait(NotifyNetMeteredIfacesChangeTask);
     return ret;
 }

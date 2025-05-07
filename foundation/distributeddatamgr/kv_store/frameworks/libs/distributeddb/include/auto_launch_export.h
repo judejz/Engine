@@ -16,44 +16,46 @@
 #ifndef DISTRIBUTEDDB_AUTO_LAUNCH_EXPORT_H
 #define DISTRIBUTEDDB_AUTO_LAUNCH_EXPORT_H
 
-#include "types_export.h"
-#include "kv_store_observer.h"
 #include "kv_store_nb_delegate.h"
+#include "kv_store_observer.h"
 #include "store_observer.h"
+#include "types_export.h"
 
 namespace DistributedDB {
 struct AutoLaunchOption {
-    bool createIfNecessary = true;
-    bool isEncryptedDb = false;
-    CipherType cipher = CipherType::DEFAULT;
-    CipherPassword passwd;
-    std::string schema;
-    bool createDirByStoreIdOnly = false;
-    std::string dataDir;
-    KvStoreObserver *observer = nullptr;
-    int conflictType = 0;
-    KvStoreNbConflictNotifier notifier;
-    SecurityOption secOption;
-    bool isNeedIntegrityCheck = false;
-    bool isNeedRmCorruptedDb = false;
-    bool isNeedCompressOnSync = false;
-    uint8_t compressionRate = 100; // valid in [1, 100].
-    bool isAutoSync = true;
-    StoreObserver *storeObserver = nullptr;
-    bool syncDualTupleMode = false; // communicator label use dualTuple hash or not
-    uint32_t iterateTimes = 0;
+  bool createIfNecessary = true;
+  bool isEncryptedDb = false;
+  CipherType cipher = CipherType::DEFAULT;
+  CipherPassword passwd;
+  std::string schema;
+  bool createDirByStoreIdOnly = false;
+  std::string dataDir;
+  KvStoreObserver *observer = nullptr;
+  int conflictType = 0;
+  KvStoreNbConflictNotifier notifier;
+  SecurityOption secOption;
+  bool isNeedIntegrityCheck = false;
+  bool isNeedRmCorruptedDb = false;
+  bool isNeedCompressOnSync = false;
+  uint8_t compressionRate = 100; // valid in [1, 100].
+  bool isAutoSync = true;
+  StoreObserver *storeObserver = nullptr;
+  bool syncDualTupleMode =
+      false; // communicator label use dualTuple hash or not
+  uint32_t iterateTimes = 0;
 };
 
 struct AutoLaunchParam {
-    std::string userId;
-    std::string appId;
-    std::string storeId;
-    AutoLaunchOption option;
-    AutoLaunchNotifier notifier;
-    std::string path;
+  std::string userId;
+  std::string appId;
+  std::string storeId;
+  AutoLaunchOption option;
+  AutoLaunchNotifier notifier;
+  std::string path;
 };
 
-using AutoLaunchRequestCallback = std::function<bool (const std::string &identifier, AutoLaunchParam &param)>;
+using AutoLaunchRequestCallback =
+    std::function<bool(const std::string &identifier, AutoLaunchParam &param)>;
 } // namespace DistributedDB
 
 #endif // DISTRIBUTEDDB_AUTO_LAUNCH_EXPORT_H

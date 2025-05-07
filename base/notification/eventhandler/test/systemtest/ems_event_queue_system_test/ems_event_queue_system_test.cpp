@@ -33,100 +33,97 @@ const std::string THREAD_NAME_TEST1 = "threadNameTest1";
 const std::string THREAD_NAME_TEST2 = " ";
 const std::string THREAD_NAME_TEST3 = "@#￥#3243adsafdf_中文";
 const std::string THREAD_NAME_TEST4 = std::to_string(0);
-const std::string THREAD_NAME_TEST5 = std::to_string(0) + "@#￥#3243adsafdf_中文";
-}  // namespace
+const std::string THREAD_NAME_TEST5 =
+    std::to_string(0) + "@#￥#3243adsafdf_中文";
+} // namespace
 
 class EmsEventQueueSystemTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void EmsEventQueueSystemTest::SetUpTestCase(void)
-{}
+void EmsEventQueueSystemTest::SetUpTestCase(void) {}
 
-void EmsEventQueueSystemTest::TearDownTestCase(void)
-{}
+void EmsEventQueueSystemTest::TearDownTestCase(void) {}
 
-void EmsEventQueueSystemTest::SetUp(void)
-{}
+void EmsEventQueueSystemTest::SetUp(void) {}
 
-void EmsEventQueueSystemTest::TearDown(void)
-{}
+void EmsEventQueueSystemTest::TearDown(void) {}
 
 /*
  * @tc.name: IsQueueEmpty001
  * @tc.desc: check when queue is empty IsQueueEmpty return true
  * @tc.type: FUNC
  */
-HWTEST_F(EmsEventQueueSystemTest, IsQueueEmpty001, TestSize.Level1)
-{
-    std::shared_ptr<EventQueue> queue = std::make_shared<EventQueueBase>();
-    bool ret = queue->IsQueueEmpty();
-    EXPECT_TRUE(ret);
+HWTEST_F(EmsEventQueueSystemTest, IsQueueEmpty001, TestSize.Level1) {
+  std::shared_ptr<EventQueue> queue = std::make_shared<EventQueueBase>();
+  bool ret = queue->IsQueueEmpty();
+  EXPECT_TRUE(ret);
 }
 
 /*
  * @tc.name: IsQueueEmpty002
- * @tc.desc: check when queue is not empty has low event IsQueueEmpty return false
+ * @tc.desc: check when queue is not empty has low event IsQueueEmpty return
+ * false
  * @tc.type: FUNC
  */
-HWTEST_F(EmsEventQueueSystemTest, IsQueueEmpty002, TestSize.Level1)
-{
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<EventHandler>(runner);
-    auto event = InnerEvent::Get(EVENT_ID, EVENT_PARAM);
+HWTEST_F(EmsEventQueueSystemTest, IsQueueEmpty002, TestSize.Level1) {
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<EventHandler>(runner);
+  auto event = InnerEvent::Get(EVENT_ID, EVENT_PARAM);
 
-    /**
-     * @tc.steps: step1. send event and IsQueueEmpty
-     * @tc.expected: step1. when queue is not empty has low event IsQueueEmpty return false
-     */
-    handler->SendEvent(event, DELAY_TIME, EventQueue::Priority::LOW);
-    std::shared_ptr<EventQueue> queue = std::make_shared<EventQueueBase>();
-    bool ret = queue->IsQueueEmpty();
-    EXPECT_TRUE(ret);
+  /**
+   * @tc.steps: step1. send event and IsQueueEmpty
+   * @tc.expected: step1. when queue is not empty has low event IsQueueEmpty
+   * return false
+   */
+  handler->SendEvent(event, DELAY_TIME, EventQueue::Priority::LOW);
+  std::shared_ptr<EventQueue> queue = std::make_shared<EventQueueBase>();
+  bool ret = queue->IsQueueEmpty();
+  EXPECT_TRUE(ret);
 }
 
 /*
  * @tc.name: IsQueueEmpty003
- * @tc.desc: check when queue is not empty has idle event IsQueueEmpty return false
+ * @tc.desc: check when queue is not empty has idle event IsQueueEmpty return
+ * false
  * @tc.type: FUNC
  */
-HWTEST_F(EmsEventQueueSystemTest, IsQueueEmpty003, TestSize.Level1)
-{
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<EventHandler>(runner);
-    auto event = InnerEvent::Get(EVENT_ID, EVENT_PARAM);
-    handler->SendEvent(event, DELAY_TIME, EventQueue::Priority::IMMEDIATE);
-    std::shared_ptr<EventQueue> queue = std::make_shared<EventQueueBase>();
-    bool ret = queue->IsQueueEmpty();
-    EXPECT_TRUE(ret);
+HWTEST_F(EmsEventQueueSystemTest, IsQueueEmpty003, TestSize.Level1) {
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<EventHandler>(runner);
+  auto event = InnerEvent::Get(EVENT_ID, EVENT_PARAM);
+  handler->SendEvent(event, DELAY_TIME, EventQueue::Priority::IMMEDIATE);
+  std::shared_ptr<EventQueue> queue = std::make_shared<EventQueueBase>();
+  bool ret = queue->IsQueueEmpty();
+  EXPECT_TRUE(ret);
 }
 
 /*
  * @tc.name: IsIdle001
- * @tc.desc: check when queue is not empty has low event IsQueueEmpty return false
+ * @tc.desc: check when queue is not empty has low event IsQueueEmpty return
+ * false
  * @tc.type: FUNC
  */
-HWTEST_F(EmsEventQueueSystemTest, IsIdle001, TestSize.Level1)
-{
-    std::shared_ptr<EventQueue> queue = std::make_shared<EventQueueBase>();
-    bool ret = queue->IsIdle();
-    EXPECT_TRUE(ret);
+HWTEST_F(EmsEventQueueSystemTest, IsIdle001, TestSize.Level1) {
+  std::shared_ptr<EventQueue> queue = std::make_shared<EventQueueBase>();
+  bool ret = queue->IsIdle();
+  EXPECT_TRUE(ret);
 }
 
 /*
  * @tc.name: HasInnerEvent
- * @tc.desc: check when queue is not empty has low event IsQueueEmpty return false
+ * @tc.desc: check when queue is not empty has low event IsQueueEmpty return
+ * false
  * @tc.type: FUNC
  */
-HWTEST_F(EmsEventQueueSystemTest, HasInnerEvent001, TestSize.Level1)
-{
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<EventHandler>(runner);
-    std::shared_ptr<EventQueue> queue = std::make_shared<EventQueueBase>();
-    bool ret = queue->HasInnerEvent(handler, EVENT_ID);
-    EXPECT_FALSE(ret);
+HWTEST_F(EmsEventQueueSystemTest, HasInnerEvent001, TestSize.Level1) {
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<EventHandler>(runner);
+  std::shared_ptr<EventQueue> queue = std::make_shared<EventQueueBase>();
+  bool ret = queue->HasInnerEvent(handler, EVENT_ID);
+  EXPECT_FALSE(ret);
 }

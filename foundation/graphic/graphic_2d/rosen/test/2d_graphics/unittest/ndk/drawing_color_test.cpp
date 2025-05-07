@@ -13,10 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-
 #include "drawing_brush.h"
 #include "drawing_color.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;

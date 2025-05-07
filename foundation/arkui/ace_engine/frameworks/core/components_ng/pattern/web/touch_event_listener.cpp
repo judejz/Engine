@@ -16,11 +16,9 @@
 #include "core/components_ng/pattern/web/touch_event_listener.h"
 
 namespace OHOS::Ace::NG {
-TouchEventListener::TouchEventListener()
-{}
+TouchEventListener::TouchEventListener() {}
 
-TouchEventListener::~TouchEventListener()
-{}
+TouchEventListener::~TouchEventListener() {}
 
 void TouchEventListener::OnTouchEvent()
 {

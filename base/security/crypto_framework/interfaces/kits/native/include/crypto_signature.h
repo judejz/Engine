@@ -17,7 +17,8 @@
  * @addtogroup CryptoSignatureApi
  * @{
  *
- * @brief Describe openHarmony signature verification interfaces provide for applications.
+ * @brief Describe openHarmony signature verification interfaces provide for
+ * applications.
  *
  * @since 12
  */
@@ -36,8 +37,8 @@
 #ifndef CRYPTO_SIGNATURE_H
 #define CRYPTO_SIGNATURE_H
 
-#include "crypto_common.h"
 #include "crypto_asym_key.h"
+#include "crypto_common.h"
 #include <stdbool.h>
 
 #ifdef __cplusplus
@@ -50,18 +51,19 @@ extern "C" {
  * @since 12
  */
 typedef enum {
-    /** Indicates the algorithm name of the message digest function.*/
-    CRYPTO_PSS_MD_NAME_STR = 100,
-    /** Indicates the algorithm name for the mask generation function. */
-    CRYPTO_PSS_MGF_NAME_STR = 101,
-    /** Indicates the message digest parameter for the MGF1 mask generation function. */
-    CRYPTO_PSS_MGF1_NAME_STR = 102,
-    /** Indicates the salt length in bits. */
-    CRYPTO_PSS_SALT_LEN_INT = 103,
-    /** Indicates the value for the trailer field. */
-    CRYPTO_PSS_TRAILER_FIELD_INT = 104,
-    /** Indicates the value for user id. */
-    CRYPTO_SM2_USER_ID_DATABLOB = 105,
+  /** Indicates the algorithm name of the message digest function.*/
+  CRYPTO_PSS_MD_NAME_STR = 100,
+  /** Indicates the algorithm name for the mask generation function. */
+  CRYPTO_PSS_MGF_NAME_STR = 101,
+  /** Indicates the message digest parameter for the MGF1 mask generation
+     function. */
+  CRYPTO_PSS_MGF1_NAME_STR = 102,
+  /** Indicates the salt length in bits. */
+  CRYPTO_PSS_SALT_LEN_INT = 103,
+  /** Indicates the value for the trailer field. */
+  CRYPTO_PSS_TRAILER_FIELD_INT = 104,
+  /** Indicates the value for user id. */
+  CRYPTO_SM2_USER_ID_DATABLOB = 105,
 } CryptoSignature_ParamType;
 
 /**
@@ -74,48 +76,67 @@ typedef struct OH_CryptoVerify OH_CryptoVerify;
 /**
  * @brief Create a verify context according to the given algorithm name.
  *
- * @param algoName Indicates the algorithm name for generating the verify context. Example RSA1024|PKCS1|SHA256.
+ * @param algoName Indicates the algorithm name for generating the verify
+ * context. Example RSA1024|PKCS1|SHA256.
  * @param ctx Indicates the pointer to the verify context.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName, OH_CryptoVerify **verify);
+OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName,
+                                         OH_CryptoVerify **verify);
 
 /**
  * @brief Init verify context with given public Key.
  *
  * @param ctx Indicates the verify context.
  * @param pubKey indicates the public Key
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @see OH_CryptoVerify_Update
  * @see OH_CryptoVerify_Final
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify *ctx, OH_CryptoPubKey *pubKey);
+OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify *ctx,
+                                       OH_CryptoPubKey *pubKey);
 
 /**
  * @brief Used to append the message that needs to be verified.
  *
  * @param ctx Indicates the verify context.
  * @param in Indicates the data need to be verified.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @see OH_CryptoVerify_Init
  * @see OH_CryptoVerify_Final
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoVerify_Update(OH_CryptoVerify *ctx, Crypto_DataBlob *in);
+OH_Crypto_ErrCode OH_CryptoVerify_Update(OH_CryptoVerify *ctx,
+                                         Crypto_DataBlob *in);
 
 /**
  * @brief Used to verify the message.
@@ -128,7 +149,8 @@ OH_Crypto_ErrCode OH_CryptoVerify_Update(OH_CryptoVerify *ctx, Crypto_DataBlob *
  * @see OH_CryptoVerify_Update
  * @since 12
  */
-bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in, Crypto_DataBlob *signData);
+bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in,
+                           Crypto_DataBlob *signData);
 
 /**
  * @brief Used to recover signed data.
@@ -136,15 +158,21 @@ bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in, Crypto_Dat
  * @param ctx Indicates the verify context.
  * @param signData Indicates the signature data.
  * @param rawSignData Indicates the raw sign data.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify *ctx, Crypto_DataBlob *signData,
-    Crypto_DataBlob *rawSignData);
+OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify *ctx,
+                                          Crypto_DataBlob *signData,
+                                          Crypto_DataBlob *rawSignData);
 
 /**
  * @brief Get the algorithm name of the verify context.
@@ -161,15 +189,21 @@ const char *OH_CryptoVerify_GetAlgoName(OH_CryptoVerify *ctx);
  * @param ctx Indicates the verify context.
  * @param type Indicates the verify signature_paramType.
  * @param value Indicates the verify result.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx, CryptoSignature_ParamType type,
-    Crypto_DataBlob *value);
+OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx,
+                                           CryptoSignature_ParamType type,
+                                           Crypto_DataBlob *value);
 
 /**
  * @brief Get the specified parameter from the verify context.
@@ -177,15 +211,21 @@ OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx, CryptoSignature
  * @param ctx Indicates the verify context.
  * @param type Indicates the verify signature_paramType.
  * @param value Indicates the verify result.
- * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is successful.
- *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is invalid.
- *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation is not supported.
- *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory operation failed.
- *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto opertion failed.
+ * @return {@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 0 - If the operation is
+ * successful.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} 401 - If parameter is
+ * invalid.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 801 - If the operation
+ * is not supported.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 17620001 - If memory
+ * operation failed.
+ *         {@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 17630001 - If crypto
+ * opertion failed.
  * @since 12
  */
-OH_Crypto_ErrCode OH_CryptoVerify_GetParam(OH_CryptoVerify *ctx, CryptoSignature_ParamType type,
-    Crypto_DataBlob *value);
+OH_Crypto_ErrCode OH_CryptoVerify_GetParam(OH_CryptoVerify *ctx,
+                                           CryptoSignature_ParamType type,
+                                           Crypto_DataBlob *value);
 
 /**
  * @brief Destroy the verify context.

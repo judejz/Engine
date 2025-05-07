@@ -24,25 +24,25 @@
 namespace OHOS::NetStack::Http {
 class CacheProxy final {
 public:
-    CacheProxy() = delete;
+  CacheProxy() = delete;
 
-    explicit CacheProxy(HttpRequestOptions &requestOptions);
+  explicit CacheProxy(HttpRequestOptions &requestOptions);
 
-    bool ReadResponseFromCache(RequestContext *context);
+  bool ReadResponseFromCache(RequestContext *context);
 
-    void WriteResponseToCache(const HttpResponse &response);
+  void WriteResponseToCache(const HttpResponse &response);
 
-    static void RunCacheWithSize(size_t capacity);
+  static void RunCacheWithSize(size_t capacity);
 
-    static void RunCache();
+  static void RunCache();
 
-    static void FlushCache();
+  static void FlushCache();
 
-    static void StopCacheAndDelete();
+  static void StopCacheAndDelete();
 
 private:
-    std::string key_;
-    HttpCacheStrategy strategy_;
+  std::string key_;
+  HttpCacheStrategy strategy_;
 };
 } // namespace OHOS::NetStack::Http
 #endif // COMMUNICATIONNETSTACK_CACHE_PROXY_H

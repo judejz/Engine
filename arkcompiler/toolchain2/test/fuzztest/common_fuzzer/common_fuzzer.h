@@ -23,43 +23,38 @@
 namespace panda::ecmascript {
 class common_fuzzer {
 public:
-    common_fuzzer() = default;
-    ~common_fuzzer() = default;
+  common_fuzzer() = default;
+  ~common_fuzzer() = default;
 
-    EcmaVM* GetEcvm();
-    void DestroyEcvm(EcmaVM* vm);
-    std::string GetString(const uint8_t* data, size_t size);
+  EcmaVM *GetEcvm();
+  void DestroyEcvm(EcmaVM *vm);
+  std::string GetString(const uint8_t *data, size_t size);
 };
 
-EcmaVM* common_fuzzer::GetEcvm()
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    auto vm = JSNApi::CreateJSVM(option);
-    return vm;
+EcmaVM *common_fuzzer::GetEcvm() {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  return vm;
 }
 
-void common_fuzzer::DestroyEcvm(EcmaVM* vm)
-{
-    JSNApi::DestroyJSVM(vm);
-}
+void common_fuzzer::DestroyEcvm(EcmaVM *vm) { JSNApi::DestroyJSVM(vm); }
 
-std::string common_fuzzer::GetString(const uint8_t* data, size_t size)
-{
-    int index = 0;
-    std::string str(data, data + size);
-    if (size <= 0) {
-        return "";
-    }
-    if (size > MAXBYTELEN) {
-        size = MAXBYTELEN;
-    }
-    if (memcpy_s(&index, MAXBYTELEN, data, size) != 0) {
-        std::cout << "memcpy_s failed!";
-        UNREACHABLE();
-    }
-    return str;
+std::string common_fuzzer::GetString(const uint8_t *data, size_t size) {
+  int index = 0;
+  std::string str(data, data + size);
+  if (size <= 0) {
+    return "";
+  }
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&index, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  return str;
 }
-}
+} // namespace panda::ecmascript
 
 #endif

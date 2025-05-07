@@ -20,12 +20,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -33,35 +33,30 @@ class TSTypeParameterInstantiation;
 
 class TypeArgumentsExpression : public Expression {
 public:
-    explicit TypeArgumentsExpression(Expression *leftHandExpression,
-                                     TSTypeParameterInstantiation *typeArguments)
-        : Expression(AstNodeType::TYPE_ARGUMENTS_EXPRESSION),
-          leftHandExpression_(leftHandExpression),
-          typeArguments_(typeArguments)
-    {
-    }
+  explicit TypeArgumentsExpression(Expression *leftHandExpression,
+                                   TSTypeParameterInstantiation *typeArguments)
+      : Expression(AstNodeType::TYPE_ARGUMENTS_EXPRESSION),
+        leftHandExpression_(leftHandExpression), typeArguments_(typeArguments) {
+  }
 
-    const Expression *LeftHandExpression() const
-    {
-        return leftHandExpression_;
-    }
+  const Expression *LeftHandExpression() const { return leftHandExpression_; }
 
-    const TSTypeParameterInstantiation *TypeArguments() const
-    {
-        return typeArguments_;
-    }
+  const TSTypeParameterInstantiation *TypeArguments() const {
+    return typeArguments_;
+  }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *leftHandExpression_;
-    TSTypeParameterInstantiation *typeArguments_;
+  Expression *leftHandExpression_;
+  TSTypeParameterInstantiation *typeArguments_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

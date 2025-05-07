@@ -29,15 +29,11 @@ void ThrowError(napi_env env, int32_t errCode, const std::string& errorMsg)
 
 void ThrowTooFewParametersError(napi_env env)
 {
-    napi_throw(env, CreateJsError(env,
-        static_cast<int32_t>(AbilityErrorCode::ERROR_CODE_INVALID_PARAM),
-        ERR_MSG_TOO_FEW_PARAM));
+    napi_throw(env,
+        CreateJsError(env, static_cast<int32_t>(AbilityErrorCode::ERROR_CODE_INVALID_PARAM), ERR_MSG_TOO_FEW_PARAM));
 }
 
-
-void ThrowNoPermissionError(napi_env env, const std::string& permission)
-{
-}
+void ThrowNoPermissionError(napi_env env, const std::string& permission) {}
 
 void ThrowErrorByNativeErr(napi_env env, int32_t err)
 {
@@ -57,8 +53,9 @@ napi_value CreateNoPermissionError(napi_env env, const std::string& permission)
 napi_value CreateJsErrorByNativeErr(napi_env env, int32_t err, const std::string& permission)
 {
     auto errCode = GetJsErrorCodeByNativeError(err);
-    auto errMsg = (errCode == AbilityErrorCode::ERROR_CODE_PERMISSION_DENIED && !permission.empty()) ?
-        GetNoPermissionErrorMsg(permission) : GetErrorMsg(errCode);
+    auto errMsg = (errCode == AbilityErrorCode::ERROR_CODE_PERMISSION_DENIED && !permission.empty())
+                      ? GetNoPermissionErrorMsg(permission)
+                      : GetErrorMsg(errCode);
     return CreateJsError(env, static_cast<int32_t>(errCode), errMsg);
 }
 } // namespace AbilityRuntime

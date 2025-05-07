@@ -23,24 +23,16 @@ namespace DATABASE_UTILS {
 
 class Acl {
 public:
-    static constexpr uint16_t R_RIGHT = 4;
-    static constexpr uint16_t W_RIGHT = 2;
-    static constexpr uint16_t E_RIGHT = 1;
-    Acl(const std::string &path)
-    {
-    }
+  static constexpr uint16_t R_RIGHT = 4;
+  static constexpr uint16_t W_RIGHT = 2;
+  static constexpr uint16_t E_RIGHT = 1;
+  Acl(const std::string &path) {}
 
-    int32_t SetDefaultGroup(const uint32_t gid, const uint16_t mode)
-    {
-        return 0;
-    }
+  int32_t SetDefaultGroup(const uint32_t gid, const uint16_t mode) { return 0; }
 
-    int32_t SetDefaultUser(const uint32_t uid, const uint16_t mode)
-    {
-        return 0;
-    }
+  int32_t SetDefaultUser(const uint32_t uid, const uint16_t mode) { return 0; }
 };
-} // DATABASE_UTILS
+} // namespace DATABASE_UTILS
 } // namespace OHOS
 
 #endif // OHOS_DISTRIBUTED_DATA_DATABASE_UTILS_ACL_H

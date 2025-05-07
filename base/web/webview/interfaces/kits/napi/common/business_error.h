@@ -23,17 +23,17 @@ namespace OHOS {
 namespace NWebError {
 class BusinessError {
 public:
-static inline void ThrowError(napi_env env, int32_t err, const std::string& msg)
-{
-    napi_throw_error(env, std::to_string(err).c_str(), msg.c_str());
-}
+    static inline void ThrowError(napi_env env, int32_t err, const std::string& msg)
+    {
+        napi_throw_error(env, std::to_string(err).c_str(), msg.c_str());
+    }
 
-static napi_value CreateError(napi_env env, int32_t err);
+    static napi_value CreateError(napi_env env, int32_t err);
 
-static void ThrowErrorByErrcode(napi_env env, int32_t errCode);
+    static void ThrowErrorByErrcode(napi_env env, int32_t errCode);
 
-static void ThrowErrorByErrcode(napi_env env, int32_t errCode, const std::string& errorMsg);
+    static void ThrowErrorByErrcode(napi_env env, int32_t errCode, const std::string& errorMsg);
 };
-}
-}
+} // namespace NWebError
+} // namespace OHOS
 #endif

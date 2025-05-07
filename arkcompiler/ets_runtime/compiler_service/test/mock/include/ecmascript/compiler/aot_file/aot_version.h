@@ -21,15 +21,9 @@
 namespace panda::ecmascript {
 class AOTFileVersion {
 public:
-    AOTFileVersion() = delete;
-    static std::string GetAOTVersion()
-    {
-        return {};
-    }
-    static bool CheckAOTVersion(const std::string& oldVersion)
-    {
-        return false;
-    }
+  AOTFileVersion() = delete;
+  static std::string GetAOTVersion() { return {}; }
+  static bool CheckAOTVersion(const std::string &oldVersion) { return false; }
 };
-}  // namespace panda::ecmascript
-#endif  // MOCK_ECMASCRIPT_AOT_VERSION_H
+} // namespace panda::ecmascript
+#endif // MOCK_ECMASCRIPT_AOT_VERSION_H

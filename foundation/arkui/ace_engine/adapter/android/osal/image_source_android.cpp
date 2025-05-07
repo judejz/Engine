@@ -16,8 +16,9 @@
 #include "image_source_android.h"
 
 #include "image_source.h"
-#include "media_errors.h"
 #include "image_type.h"
+#include "media_errors.h"
+
 #include "base/image/pixel_map.h"
 
 namespace OHOS::Ace {
@@ -106,8 +107,7 @@ RefPtr<PixelMap> ImageSourceAndroid::CreatePixelMap()
     Media::DecodeOptions decodeOpts;
     auto pixelMap = imageSource_->CreatePixelMap(decodeOpts, errorCode);
     if (errorCode != Media::SUCCESS) {
-        TAG_LOGW(AceLogTag::ACE_IMAGE,
-            "create PixelMap from ImageSource failed, errorCode = %{public}u", errorCode);
+        TAG_LOGW(AceLogTag::ACE_IMAGE, "create PixelMap from ImageSource failed, errorCode = %{public}u", errorCode);
         return nullptr;
     }
     return PixelMap::Create(std::move(pixelMap));

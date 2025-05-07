@@ -20,35 +20,40 @@
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 
-#include "media_log.h"
-#include "audio_haptic_player.h"
 #include "audio_haptic_common_napi.h"
+#include "audio_haptic_player.h"
+#include "media_log.h"
 
 namespace OHOS {
 namespace Media {
 class AudioHapticPlayerCallbackNapi : public AudioHapticPlayerCallback {
 public:
-    explicit AudioHapticPlayerCallbackNapi(napi_env env);
-    ~AudioHapticPlayerCallbackNapi();
-    void SaveCallbackReference(const std::string &callbackName, napi_value callback);
-    void RemoveCallbackReference(const std::string &callbackName);
-    void OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override;
-    void OnEndOfStream(void) override;
-    void OnError(int32_t errorCode) override;
+  explicit AudioHapticPlayerCallbackNapi(napi_env env);
+  ~AudioHapticPlayerCallbackNapi();
+  void SaveCallbackReference(const std::string &callbackName,
+                             napi_value callback);
+  void RemoveCallbackReference(const std::string &callbackName);
+  void
+  OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override;
+  void OnEndOfStream(void) override;
+  void OnError(int32_t errorCode) override;
+
 private:
-    struct AudioHapticPlayerJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        AudioStandard::InterruptEvent interruptEvent;
-    };
+  struct AudioHapticPlayerJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    AudioStandard::InterruptEvent interruptEvent;
+  };
 
-    void OnInterruptJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback> &jsCb);
-    void OnEndOfStreamJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback> &jsCb);
+  void
+  OnInterruptJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback> &jsCb);
+  void
+  OnEndOfStreamJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback> &jsCb);
 
-    std::mutex cbMutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> audioInterruptCb_ = nullptr;
-    std::shared_ptr<AutoRef> endOfStreamCb_ = nullptr;
+  std::mutex cbMutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> audioInterruptCb_ = nullptr;
+  std::shared_ptr<AutoRef> endOfStreamCb_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

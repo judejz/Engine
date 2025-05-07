@@ -23,83 +23,78 @@ namespace panda::ecmascript {
 
 class SerializationChunk {
 public:
-    explicit SerializationChunk() {}
-    ~SerializationChunk()
-    {
-        if (begin_ != 0U) {
-            free(ToVoidPtr(begin_));
-        }
+  explicit SerializationChunk() {}
+  ~SerializationChunk() {
+    if (begin_ != 0U) {
+      free(ToVoidPtr(begin_));
     }
-    NO_COPY_SEMANTIC(SerializationChunk);
-    NO_MOVE_SEMANTIC(SerializationChunk);
+  }
+  NO_COPY_SEMANTIC(SerializationChunk);
+  NO_MOVE_SEMANTIC(SerializationChunk);
 
-    void Emplace(JSTaggedType value)
-    {
-        if (top_ == end_) {
-            Expand();
-        }
-        ASSERT(top_ < end_);
-        *reinterpret_cast<JSTaggedType *>(top_) = value;
-        top_ += JSTaggedValue::TaggedTypeSize();
+  void Emplace(JSTaggedType value) {
+    if (top_ == end_) {
+      Expand();
     }
+    ASSERT(top_ < end_);
+    *reinterpret_cast<JSTaggedType *>(top_) = value;
+    top_ += JSTaggedValue::TaggedTypeSize();
+  }
 
-    JSTaggedType Get(size_t index) const
-    {
-        ASSERT(begin_ + index * JSTaggedValue::TaggedTypeSize() < top_);
-        return *reinterpret_cast<JSTaggedType *>(begin_ + index * JSTaggedValue::TaggedTypeSize());
+  JSTaggedType Get(size_t index) const {
+    ASSERT(begin_ + index * JSTaggedValue::TaggedTypeSize() < top_);
+    return *reinterpret_cast<JSTaggedType *>(
+        begin_ + index * JSTaggedValue::TaggedTypeSize());
+  }
+
+  void Expand() {
+    ASSERT(top_ == end_);
+    size_t oldCapacity = end_ - begin_;
+    size_t newCapacity = 0;
+    if (oldCapacity == 0U) {
+      newCapacity = INITIAL_CHUNK_CAPACITY;
+    } else {
+      newCapacity = (end_ - begin_) * CHUNK_CAPACITY_INCREASE_RATE;
     }
-
-    void Expand()
-    {
-        ASSERT(top_ == end_);
-        size_t oldCapacity = end_ - begin_;
-        size_t newCapacity = 0;
-        if (oldCapacity == 0U) {
-            newCapacity = INITIAL_CHUNK_CAPACITY;
-        } else {
-            newCapacity = (end_ - begin_) * CHUNK_CAPACITY_INCREASE_RATE;
-        }
-        void *newChunk = malloc(newCapacity);
-        if (newChunk == nullptr) {
-            LOG_ECMA_MEM(FATAL) << "malloc failed, current alloc size = " << newCapacity;
-            UNREACHABLE();
-        }
-
-        if (begin_ != 0U) {
-            if (memcpy_s(newChunk, newCapacity, ToVoidPtr(begin_), end_ - begin_) != EOK) {
-                LOG_FULL(FATAL) << "memcpy_s fail";
-            }
-            free(ToVoidPtr(begin_));
-        }
-        begin_ = ToUintPtr(newChunk);
-        top_ = begin_ + oldCapacity;
-        end_ = begin_ + newCapacity;
+    void *newChunk = malloc(newCapacity);
+    if (newChunk == nullptr) {
+      LOG_ECMA_MEM(FATAL) << "malloc failed, current alloc size = "
+                          << newCapacity;
+      UNREACHABLE();
     }
 
-    bool Empty() const
-    {
-        return top_ == begin_;
+    if (begin_ != 0U) {
+      if (memcpy_s(newChunk, newCapacity, ToVoidPtr(begin_), end_ - begin_) !=
+          EOK) {
+        LOG_FULL(FATAL) << "memcpy_s fail";
+      }
+      free(ToVoidPtr(begin_));
     }
+    begin_ = ToUintPtr(newChunk);
+    top_ = begin_ + oldCapacity;
+    end_ = begin_ + newCapacity;
+  }
 
-    size_t Size() const
-    {
-        return (top_ - begin_) / JSTaggedValue::TaggedTypeSize();
-    }
+  bool Empty() const { return top_ == begin_; }
 
-    void Iterate(const RootVisitor &v)
-    {
-        for (uintptr_t slot = begin_; slot < top_; slot += JSTaggedValue::TaggedTypeSize()) {
-            v(Root::ROOT_VM, ObjectSlot(slot));
-        }
+  size_t Size() const {
+    return (top_ - begin_) / JSTaggedValue::TaggedTypeSize();
+  }
+
+  void Iterate(const RootVisitor &v) {
+    for (uintptr_t slot = begin_; slot < top_;
+         slot += JSTaggedValue::TaggedTypeSize()) {
+      v(Root::ROOT_VM, ObjectSlot(slot));
     }
+  }
 
 private:
-    static constexpr size_t INITIAL_CHUNK_CAPACITY = 1_KB;
-    static constexpr int CHUNK_CAPACITY_INCREASE_RATE = 2;
-    uintptr_t begin_ {0U};
-    uintptr_t end_ {0U};
-    uintptr_t top_ {0U};
+  static constexpr size_t INITIAL_CHUNK_CAPACITY = 1_KB;
+  static constexpr int CHUNK_CAPACITY_INCREASE_RATE = 2;
+  uintptr_t begin_{0U};
+  uintptr_t end_{0U};
+  uintptr_t top_{0U};
 };
-}
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_SERIALIZER_SERIALIZE_DATA_H
+#endif // ECMASCRIPT_SERIALIZER_SERIALIZE_DATA_H

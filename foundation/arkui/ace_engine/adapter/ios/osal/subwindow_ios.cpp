@@ -15,14 +15,15 @@
 
 #include "adapter/ios/osal/subwindow_ios.h"
 
-#include "adapter/ios/stage/uicontent/ace_view_sg.h"
-#include "adapter/ios/entrance/display_info.h"
-#include "core/components_ng/pattern/menu/menu_view.h"
-#include "core/components_ng/pattern/menu/wrapper/menu_wrapper_pattern.h"
 #include "display_manager.h"
-#include "frameworks/bridge/common/utils/engine_helper.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
 #include "window_option.h"
+
+#include "adapter/ios/entrance/display_info.h"
+#include "adapter/ios/stage/uicontent/ace_view_sg.h"
+#include "core/components_ng/pattern/menu/menu_view.h"
+#include "core/components_ng/pattern/menu/wrapper/menu_wrapper_pattern.h"
+#include "frameworks/bridge/common/utils/engine_helper.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -168,8 +169,8 @@ void SubwindowIos::ShowWindow(bool needFocus)
 
     CHECK_NULL_VOID(window_);
     TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "Show the subwindow %{public}s", window_->GetWindowName().c_str());
-    
-        // Set min window hot area so that sub window can transparent event.
+
+    // Set min window hot area so that sub window can transparent event.
     std::vector<Rect> rects;
     rects.emplace_back(MIN_WINDOW_HOT_AREA);
     SetHotAreas(rects, -1);
@@ -534,8 +535,7 @@ void SubwindowIos::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuS
     overlay->UpdateContextMenuDisappearPosition(offset);
 }
 
-RefPtr<NG::FrameNode> SubwindowIos::ShowDialogNG(
-    const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
+RefPtr<NG::FrameNode> SubwindowIos::ShowDialogNG(const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
 {
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Show dialog ng enter.");
     CHECK_NULL_RETURN(window_, nullptr);

@@ -16,21 +16,22 @@
 #ifndef PLUGINS_FILE_PICKER_IOS_PLUGIN_IMPL_H
 #define PLUGINS_FILE_PICKER_IOS_PLUGIN_IMPL_H
 
-#include <string>
 #include <memory>
+#include <string>
 #include <vector>
+
 #include "../native_document_view_picker.h"
 
 namespace OHOS::Plugin {
 
-    class DocumentFilePickerImpl final : public DocumentFilePicker {
-    public:
-        DocumentFilePickerImpl() {};
-        virtual ~DocumentFilePickerImpl() {};
+class DocumentFilePickerImpl final : public DocumentFilePicker {
+public:
+    DocumentFilePickerImpl() {};
+    virtual ~DocumentFilePickerImpl() {};
 
-        napi_value select(napi_env env, DocumentSelectOptions&);
-        napi_value save(napi_env env, DocumentSaveOptions&);
-    };
+    napi_value select(napi_env env, DocumentSelectOptions&);
+    napi_value save(napi_env env, DocumentSaveOptions&);
+};
 } // namespace OHOS::Plugin
 
 #endif // PLUGINS_FILE_PICKER_IOS_PLUGIN_IMPL_H

@@ -35,101 +35,95 @@ class TraceNode;
 
 class StreamWriter {
 public:
-    explicit StreamWriter(Stream *stream)
-        : stream_(stream), chunkSize_(stream->GetSize()), chunk_(chunkSize_), current_(0)
-    {
-    }
+  explicit StreamWriter(Stream *stream)
+      : stream_(stream), chunkSize_(stream->GetSize()), chunk_(chunkSize_),
+        current_(0) {}
 
-    void WriteString(const CString &str)
-    {
-        auto len = str.size();
-        ASSERT(len <= static_cast<size_t>(INT_MAX));
-        if (len == 0) {
-            return;
-        }
-        const char *cur = str.c_str();
-        const char *end = cur + len;
-        while (cur < end) {
-            int dstSize = chunkSize_ - current_;
-            int writeSize = std::min(static_cast<int>(end - cur), dstSize);
-            ASSERT(writeSize > 0);
-            if (memcpy_s(chunk_.data() + current_, dstSize, cur, writeSize) != EOK) {
-                LOG_FULL(FATAL) << "memcpy_s failed";
-            }
-            cur += writeSize;
-            current_ += writeSize;
-            MaybeWriteChunk();
-        }
+  void WriteString(const CString &str) {
+    auto len = str.size();
+    ASSERT(len <= static_cast<size_t>(INT_MAX));
+    if (len == 0) {
+      return;
     }
+    const char *cur = str.c_str();
+    const char *end = cur + len;
+    while (cur < end) {
+      int dstSize = chunkSize_ - current_;
+      int writeSize = std::min(static_cast<int>(end - cur), dstSize);
+      ASSERT(writeSize > 0);
+      if (memcpy_s(chunk_.data() + current_, dstSize, cur, writeSize) != EOK) {
+        LOG_FULL(FATAL) << "memcpy_s failed";
+      }
+      cur += writeSize;
+      current_ += writeSize;
+      MaybeWriteChunk();
+    }
+  }
 
-    void WriteChar(char c)
-    {
-        ASSERT(c != '\0');
-        ASSERT(current_ < chunkSize_);
-        chunk_[current_++] = c;
-        MaybeWriteChunk();
-    }
+  void WriteChar(char c) {
+    ASSERT(c != '\0');
+    ASSERT(current_ < chunkSize_);
+    chunk_[current_++] = c;
+    MaybeWriteChunk();
+  }
 
-    void WriteNumber(uint64_t num)
-    {
-        WriteString(ToCString(num));
-    }
+  void WriteNumber(uint64_t num) { WriteString(ToCString(num)); }
 
-    void End()
-    {
-        if (current_ > 0) {
-            WriteChunk();
-        }
-        stream_->EndOfStream();
+  void End() {
+    if (current_ > 0) {
+      WriteChunk();
     }
+    stream_->EndOfStream();
+  }
 
 private:
-    void MaybeWriteChunk()
-    {
-        ASSERT(current_ <= chunkSize_);
-        if (current_ == chunkSize_) {
-            WriteChunk();
-        }
+  void MaybeWriteChunk() {
+    ASSERT(current_ <= chunkSize_);
+    if (current_ == chunkSize_) {
+      WriteChunk();
     }
+  }
 
-    void WriteChunk()
-    {
-        stream_->WriteChunk(chunk_.data(), current_);
-        current_ = 0;
-    }
+  void WriteChunk() {
+    stream_->WriteChunk(chunk_.data(), current_);
+    current_ = 0;
+  }
 
-    Stream *stream_ {nullptr};
-    int chunkSize_ {0};
-    CVector<char> chunk_;
-    int current_ {0};
+  Stream *stream_{nullptr};
+  int chunkSize_{0};
+  CVector<char> chunk_;
+  int current_{0};
 };
 
 class HeapSnapshotJSONSerializer {
 public:
-    explicit HeapSnapshotJSONSerializer() = default;
-    ~HeapSnapshotJSONSerializer() = default;
-    NO_MOVE_SEMANTIC(HeapSnapshotJSONSerializer);
-    NO_COPY_SEMANTIC(HeapSnapshotJSONSerializer);
-    static bool Serialize(HeapSnapshot *snapshot, Stream *stream);
+  explicit HeapSnapshotJSONSerializer() = default;
+  ~HeapSnapshotJSONSerializer() = default;
+  NO_MOVE_SEMANTIC(HeapSnapshotJSONSerializer);
+  NO_COPY_SEMANTIC(HeapSnapshotJSONSerializer);
+  static bool Serialize(HeapSnapshot *snapshot, Stream *stream);
 
 private:
-    static constexpr char ASCII_US = 31;
-    static constexpr char ASCII_DEL = 127;
-    static constexpr uint8_t UTF8_MAX_BYTES = 4;
+  static constexpr char ASCII_US = 31;
+  static constexpr char ASCII_DEL = 127;
+  static constexpr uint8_t UTF8_MAX_BYTES = 4;
 
 private:
-    static void SerializeSnapshotHeader(HeapSnapshot *snapshot, StreamWriter *writer);
-    static void SerializeNodes(HeapSnapshot *snapshot, StreamWriter *writer);
-    static void SerializeEdges(HeapSnapshot *snapshot, StreamWriter *writer);
-    static void SerializeTraceFunctionInfo(HeapSnapshot *snapshot, StreamWriter *writer);
-    static void SerializeTraceTree(HeapSnapshot *snapshot, StreamWriter *writer);
-    static void SerializeTraceNode(TraceNode *node, StreamWriter *writer);
-    static void SerializeSamples(HeapSnapshot *snapshot, StreamWriter *writer);
-    static void SerializeLocations(StreamWriter *writer);
-    static void SerializeStringTable(HeapSnapshot *snapshot, StreamWriter *writer);
-    static void SerializeString(CString *str, StreamWriter *writer);
-    static void SerializeUnicodeChar(uint32_t unicodeChar, StreamWriter *writer);
-    static void SerializerSnapshotClosure(StreamWriter *writer);
+  static void SerializeSnapshotHeader(HeapSnapshot *snapshot,
+                                      StreamWriter *writer);
+  static void SerializeNodes(HeapSnapshot *snapshot, StreamWriter *writer);
+  static void SerializeEdges(HeapSnapshot *snapshot, StreamWriter *writer);
+  static void SerializeTraceFunctionInfo(HeapSnapshot *snapshot,
+                                         StreamWriter *writer);
+  static void SerializeTraceTree(HeapSnapshot *snapshot, StreamWriter *writer);
+  static void SerializeTraceNode(TraceNode *node, StreamWriter *writer);
+  static void SerializeSamples(HeapSnapshot *snapshot, StreamWriter *writer);
+  static void SerializeLocations(StreamWriter *writer);
+  static void SerializeStringTable(HeapSnapshot *snapshot,
+                                   StreamWriter *writer);
+  static void SerializeString(CString *str, StreamWriter *writer);
+  static void SerializeUnicodeChar(uint32_t unicodeChar, StreamWriter *writer);
+  static void SerializerSnapshotClosure(StreamWriter *writer);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_DFX_HPROF_HEAP_SNAPSHOT_SERIALIZER_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_DFX_HPROF_HEAP_SNAPSHOT_SERIALIZER_H

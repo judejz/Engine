@@ -24,21 +24,18 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class FontStylesTest : public testing::Test {
-};
+class FontStylesTest : public testing::Test {};
 
 FontStyles GetFontStyles(int weight, int style)
 {
-    FontStyles fs(static_cast<FontWeight>(weight),
-                  static_cast<FontStyle>(style));
+    FontStyles fs(static_cast<FontWeight>(weight), static_cast<FontStyle>(style));
     return fs;
 }
 
 FontStyles GetFontStyles(int weight, int width, int slant)
 {
-    FontStyles fs(static_cast<FontStyles::Weight>(weight),
-                  static_cast<FontStyles::Width>(width),
-                  static_cast<FontStyles::Slant>(slant));
+    FontStyles fs(static_cast<FontStyles::Weight>(weight), static_cast<FontStyles::Width>(width),
+        static_cast<FontStyles::Slant>(slant));
     return fs;
 }
 

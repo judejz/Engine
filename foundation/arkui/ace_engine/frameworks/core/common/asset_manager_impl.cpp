@@ -14,6 +14,7 @@
  */
 
 #include "core/common/asset_manager_impl.h"
+
 #include "base/utils/utils.h"
 
 namespace OHOS::Ace {

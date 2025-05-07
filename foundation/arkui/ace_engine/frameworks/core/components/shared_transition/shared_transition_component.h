@@ -58,7 +58,7 @@ private:
     ShareId shareId_;
     TweenOption option_;
     RefPtr<SharedTransitionEffect> effect_;
-    bool enablePopEnter_ = true;    // enable shared transition when page in pop enter scene.
+    bool enablePopEnter_ = true; // enable shared transition when page in pop enter scene.
     bool enablePopExit_ = true;
     bool enablePushEnter_ = true;
     bool enablePushExit_ = true;

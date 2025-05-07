@@ -18,48 +18,41 @@
 
 #include <fcntl.h>
 #include <memory>
-#include <unistd.h>
 #include <string>
+#include <unistd.h>
 
 namespace panda {
 namespace ecmascript {
 class ZipFileReader {
 public:
-    static std::shared_ptr<ZipFileReader> CreateZipFileReader(const std::string &filePath);
-    static size_t GetFileLen(const std::string &filePath);
+  static std::shared_ptr<ZipFileReader>
+  CreateZipFileReader(const std::string &filePath);
+  static size_t GetFileLen(const std::string &filePath);
 
-    ZipFileReader(const std::string &filePath) : filePath_(filePath) {}
-    ZipFileReader(ZipFileReader &) = delete;
-    void operator=(ZipFileReader &) = delete;
-    virtual ~ZipFileReader();
+  ZipFileReader(const std::string &filePath) : filePath_(filePath) {}
+  ZipFileReader(ZipFileReader &) = delete;
+  void operator=(ZipFileReader &) = delete;
+  virtual ~ZipFileReader();
 
-    virtual std::string ReadBuffer(size_t startPos, size_t bufferSize) = 0;
-    virtual bool ReadBuffer(uint8_t *dst, size_t startPos, size_t bufferSize) = 0;
-    size_t GetFileLen() const
-    {
-        return fileLen_;
-    }
-    int GetFd() const
-    {
-        return fd_;
-    }
-    void SetClosable(bool closable)
-    {
-        closable_ = closable;
-    }
-protected:
-    virtual bool init();
+  virtual std::string ReadBuffer(size_t startPos, size_t bufferSize) = 0;
+  virtual bool ReadBuffer(uint8_t *dst, size_t startPos, size_t bufferSize) = 0;
+  size_t GetFileLen() const { return fileLen_; }
+  int GetFd() const { return fd_; }
+  void SetClosable(bool closable) { closable_ = closable; }
 
 protected:
-    std::string filePath_;
-    size_t fileLen_ = 0;
+  virtual bool init();
 
-    // For safe memory, reserve this field and keep the file opened.
-    int fd_ = -1;
-    // close fd in destructor
-    bool closable_ = true;
+protected:
+  std::string filePath_;
+  size_t fileLen_ = 0;
+
+  // For safe memory, reserve this field and keep the file opened.
+  int fd_ = -1;
+  // close fd in destructor
+  bool closable_ = true;
 };
-}
-}
+} // namespace ecmascript
+} // namespace panda
 
 #endif

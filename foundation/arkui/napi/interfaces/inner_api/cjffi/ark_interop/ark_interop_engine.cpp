@@ -16,10 +16,10 @@
 #include <string>
 #include <unordered_map>
 
+#include "ark_interop_external.h"
 #include "ark_interop_internal.h"
 #include "ark_interop_log.h"
 #include "ark_interop_napi.h"
-#include "ark_interop_external.h"
 #include "jsnapi.h"
 #include "native_engine/impl/ark/ark_native_engine.h"
 #ifdef __OHOS__
@@ -219,8 +219,8 @@ ARKTS_Value ARKTS_ImportFromEntry(ARKTS_Engine engine, const char* entryPoint, c
     return ARKTS_FromHandle(value);
 }
 
-ARKTS_Value ARKTS_Require(
-    ARKTS_Env env, const char* target, bool isNativeModule, bool isAppModule, const char* relativePath)
+ARKTS_Value
+ARKTS_Require(ARKTS_Env env, const char* target, bool isNativeModule, bool isAppModule, const char* relativePath)
 {
     ARKTS_ASSERT_P(env, "env is null");
 
@@ -240,7 +240,7 @@ ARKTS_Value ARKTS_Require(
 
     if (relativePath) {
         ARKTS_Value args[] = { targetValue, ARKTS_CreateBool(isAppModule), ARKTS_CreateUndefined(),
-            ARKTS_CreateUtf8(env, relativePath, -1) };
+                               ARKTS_CreateUtf8(env, relativePath, -1) };
         return ARKTS_Call(env, funcValue, ARKTS_CreateUndefined(), sizeof(args) / sizeof(ARKTS_Value), args);
     } else {
         ARKTS_Value args[] = { targetValue, ARKTS_CreateBool(isAppModule) };

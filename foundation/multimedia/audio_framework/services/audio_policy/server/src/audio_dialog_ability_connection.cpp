@@ -24,49 +24,53 @@ namespace AudioStandard {
 std::atomic<bool> AudioDialogAbilityConnection::isDialogDestroy_(true);
 std::condition_variable AudioDialogAbilityConnection::dialogCondition_;
 
-void AudioDialogAbilityConnection::OnAbilityConnectDone(const AppExecFwk::ElementName &element,
-    const sptr<IRemoteObject> &remoteObject, int resultCode)
-{
-    AUDIO_INFO_LOG("element: %{public}s", element.GetURI().c_str());
-    std::unique_lock<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_LOG(remoteObject != nullptr, "remoteObject is nullptr");
+void AudioDialogAbilityConnection::OnAbilityConnectDone(
+    const AppExecFwk::ElementName &element,
+    const sptr<IRemoteObject> &remoteObject, int resultCode) {
+  AUDIO_INFO_LOG("element: %{public}s", element.GetURI().c_str());
+  std::unique_lock<std::mutex> lock(mutex_);
+  CHECK_AND_RETURN_LOG(remoteObject != nullptr, "remoteObject is nullptr");
 
-    if (!isDialogDestroy_.load()) {
-        auto status = dialogCondition_.wait_for(lock, std::chrono::seconds(WAIT_DIALOG_CLOSE_TIME_S),
-            [] () { return isDialogDestroy_.load(); });
-        if (status) {
-            AUDIO_INFO_LOG("wait safe dialog close failed.");
-            return;
-        }
+  if (!isDialogDestroy_.load()) {
+    auto status = dialogCondition_.wait_for(
+        lock, std::chrono::seconds(WAIT_DIALOG_CLOSE_TIME_S),
+        []() { return isDialogDestroy_.load(); });
+    if (status) {
+      AUDIO_INFO_LOG("wait safe dialog close failed.");
+      return;
     }
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    data.WriteInt32(MESSAGE_PARCEL_KEY_SIZE);
-    data.WriteString16(u"bundleName");
-    data.WriteString16(u"com.hmos.mediacontroller");
-    data.WriteString16(u"abilityName");
-    data.WriteString16(u"SafeDialogAbility");
-    data.WriteString16(u"parameters");
-    nlohmann::json param;
-    param["ability.want.params.uiExtensionType"] = "sys/commonUI";
-    param["sysDialogZOrder"] = SYS_DIALOG_TYPE_UPPER;
-    std::string paramStr = param.dump();
-    data.WriteString16(Str8ToStr16(paramStr));
-    int32_t errCode = remoteObject->SendRequest(IAbilityConnection::ON_ABILITY_CONNECT_DONE, data, reply, option);
-    CHECK_AND_RETURN_LOG(errCode == SUCCESS, "send ON_ABILITY_CONNECT_DONE failed");
-    isDialogDestroy_.store(false);
+  }
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  data.WriteInt32(MESSAGE_PARCEL_KEY_SIZE);
+  data.WriteString16(u"bundleName");
+  data.WriteString16(u"com.hmos.mediacontroller");
+  data.WriteString16(u"abilityName");
+  data.WriteString16(u"SafeDialogAbility");
+  data.WriteString16(u"parameters");
+  nlohmann::json param;
+  param["ability.want.params.uiExtensionType"] = "sys/commonUI";
+  param["sysDialogZOrder"] = SYS_DIALOG_TYPE_UPPER;
+  std::string paramStr = param.dump();
+  data.WriteString16(Str8ToStr16(paramStr));
+  int32_t errCode = remoteObject->SendRequest(
+      IAbilityConnection::ON_ABILITY_CONNECT_DONE, data, reply, option);
+  CHECK_AND_RETURN_LOG(errCode == SUCCESS,
+                       "send ON_ABILITY_CONNECT_DONE failed");
+  isDialogDestroy_.store(false);
 }
 
-void AudioDialogAbilityConnection::OnAbilityDisconnectDone(const AppExecFwk::ElementName &element, int resultCode)
-{
-    AUDIO_INFO_LOG("element: %{public}s, resultCode:%{public}d", element.GetURI().c_str(), resultCode);
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        isDialogDestroy_.store(true);
-        dialogCondition_.notify_all();
-    }
-    AudioPolicyService::GetAudioPolicyService().SafeVolumeDialogDisapper();
+void AudioDialogAbilityConnection::OnAbilityDisconnectDone(
+    const AppExecFwk::ElementName &element, int resultCode) {
+  AUDIO_INFO_LOG("element: %{public}s, resultCode:%{public}d",
+                 element.GetURI().c_str(), resultCode);
+  {
+    std::lock_guard<std::mutex> lock(mutex_);
+    isDialogDestroy_.store(true);
+    dialogCondition_.notify_all();
+  }
+  AudioPolicyService::GetAudioPolicyService().SafeVolumeDialogDisapper();
 }
 } // namespace AudioStandard
 } // namespace OHOS

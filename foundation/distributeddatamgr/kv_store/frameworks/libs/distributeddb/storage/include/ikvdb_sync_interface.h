@@ -25,9 +25,9 @@
 namespace DistributedDB {
 class IKvDBSyncInterface : public SyncGenericInterface {
 public:
-    // Constructor/Destructor.
-    IKvDBSyncInterface() = default;
-    ~IKvDBSyncInterface() override = default;
+  // Constructor/Destructor.
+  IKvDBSyncInterface() = default;
+  ~IKvDBSyncInterface() override = default;
 };
 } // namespace DistributedDB
 

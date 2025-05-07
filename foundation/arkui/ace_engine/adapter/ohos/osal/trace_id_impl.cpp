@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "frameworks/base/log/trace_id.h"
-
 #include "hitrace/trace.h"
+
+#include "frameworks/base/log/trace_id.h"
 
 namespace OHOS::Ace {
 

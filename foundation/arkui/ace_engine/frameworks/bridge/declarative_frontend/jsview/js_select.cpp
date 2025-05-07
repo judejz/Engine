@@ -25,12 +25,12 @@
 #include "base/log/ace_scoring_log.h"
 #include "base/utils/utils.h"
 #include "bridge/common/utils/utils.h"
+#include "bridge/declarative_frontend/ark_theme/theme_apply/js_select_theme.h"
 #include "bridge/declarative_frontend/engine/functions/js_function.h"
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
-#include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "bridge/declarative_frontend/jsview/js_symbol_modifier.h"
+#include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "bridge/declarative_frontend/jsview/models/select_model_impl.h"
-#include "bridge/declarative_frontend/ark_theme/theme_apply/js_select_theme.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/select/select_model.h"
@@ -879,12 +879,12 @@ void JSSelect::SetDivider(const JSCallbackInfo& info)
 
     if (info.Length() >= 1 && info[0]->IsObject()) {
         JSRef<JSObject> obj = JSRef<JSObject>::Cast(info[0]);
-       
+
         Dimension strokeWidth = defaultStrokeWidth;
         if (ConvertFromJSValueNG(obj->GetProperty("strokeWidth"), strokeWidth) && CheckDividerValue(strokeWidth)) {
             divider.strokeWidth = strokeWidth;
         }
-        
+
         Color color = defaultColor;
         if (ConvertFromJSValue(obj->GetProperty("color"), color)) {
             divider.color = color;
@@ -896,7 +896,7 @@ void JSSelect::SetDivider(const JSCallbackInfo& info)
         }
 
         Dimension endMargin = defaultMargin;
-        if (ConvertFromJSValueNG(obj->GetProperty("endMargin"), endMargin) &&  CheckDividerValue(endMargin)) {
+        if (ConvertFromJSValueNG(obj->GetProperty("endMargin"), endMargin) && CheckDividerValue(endMargin)) {
             divider.endMargin = endMargin;
         }
     } else if (info.Length() >= 1 && info[0]->IsNull()) {
@@ -905,7 +905,7 @@ void JSSelect::SetDivider(const JSCallbackInfo& info)
     SelectModel::GetInstance()->SetDivider(divider);
 }
 
-bool JSSelect::CheckDividerValue(const Dimension &dimension)
+bool JSSelect::CheckDividerValue(const Dimension& dimension)
 {
     if (dimension.Value() >= 0.0f && dimension.Unit() != DimensionUnit::PERCENT) {
         return true;

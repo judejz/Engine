@@ -16,31 +16,29 @@
 #ifndef NAPI_CERT_CHAIN_VALIDATOR_H
 #define NAPI_CERT_CHAIN_VALIDATOR_H
 
+#include "cert_chain_validator.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
-#include "cert_chain_validator.h"
 
 namespace OHOS {
 namespace CertFramework {
 class NapiCertChainValidator {
 public:
-    explicit NapiCertChainValidator(HcfCertChainValidator *certChainValidator);
-    ~NapiCertChainValidator();
+  explicit NapiCertChainValidator(HcfCertChainValidator *certChainValidator);
+  ~NapiCertChainValidator();
 
-    static void DefineCertChainValidatorJSClass(napi_env env, napi_value exports);
-    static napi_value CreateCertChainValidator(napi_env env, napi_callback_info info);
+  static void DefineCertChainValidatorJSClass(napi_env env, napi_value exports);
+  static napi_value CreateCertChainValidator(napi_env env,
+                                             napi_callback_info info);
 
-    napi_value Validate(napi_env env, napi_callback_info info);
+  napi_value Validate(napi_env env, napi_callback_info info);
 
-    HcfCertChainValidator *GetCertChainValidator()
-    {
-        return certChainValidator_;
-    }
+  HcfCertChainValidator *GetCertChainValidator() { return certChainValidator_; }
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfCertChainValidator *certChainValidator_ = nullptr;
+  HcfCertChainValidator *certChainValidator_ = nullptr;
 };
 } // namespace CertFramework
 } // namespace OHOS

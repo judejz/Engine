@@ -14,23 +14,22 @@
  */
 
 #include "common.h"
+
 #include "ans_inner_errors.h"
-#include "log.h"
 #include "js_native_api.h"
 #include "js_native_api_types.h"
+#include "log.h"
 #include "napi_common_util.h"
 
 namespace OHOS {
 namespace NotificationNapi {
 std::mutex Common::mutex_;
 
-Common::Common()
-{}
+Common::Common() {}
 
-Common::~Common()
-{}
+Common::~Common() {}
 
-napi_value Common::GetNotificationContentType(const napi_env &env, const napi_value &result, int32_t &type)
+napi_value Common::GetNotificationContentType(const napi_env& env, const napi_value& result, int32_t& type)
 {
     LOGD("enter");
 
@@ -70,5 +69,5 @@ napi_value Common::GetNotificationContentType(const napi_env &env, const napi_va
         return nullptr;
     }
 }
-}  // namespace NotificationNapi
-}  // namespace OHOS
+} // namespace NotificationNapi
+} // namespace OHOS

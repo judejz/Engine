@@ -26,34 +26,35 @@ namespace panda::es2panda::ir {
 
 void ThisExpression::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void ThisExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ThisExpression"}});
+void ThisExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ThisExpression"}});
 }
 
-void ThisExpression::Compile(compiler::PandaGen *pg) const
-{
-    binder::ScopeFindResult res = pg->Scope()->Find(binder::Binder::MANDATORY_PARAM_THIS);
+void ThisExpression::Compile(compiler::PandaGen *pg) const {
+  binder::ScopeFindResult res =
+      pg->Scope()->Find(binder::Binder::MANDATORY_PARAM_THIS);
 
-    ASSERT(res.variable && res.variable->IsLocalVariable());
-    if (pg->isDebuggerEvaluateExpressionMode()) {
-        pg->LoadObjByNameViaDebugger(this, binder::Binder::MANDATORY_PARAM_THIS, true);
-    } else {
-        pg->LoadAccFromLexEnv(this, res);
-    }
+  ASSERT(res.variable && res.variable->IsLocalVariable());
+  if (pg->isDebuggerEvaluateExpressionMode()) {
+    pg->LoadObjByNameViaDebugger(this, binder::Binder::MANDATORY_PARAM_THIS,
+                                 true);
+  } else {
+    pg->LoadAccFromLexEnv(this, res);
+  }
 
-    const ir::ScriptFunction *func = util::Helpers::GetContainingConstructor(this);
-    if (func && util::Helpers::GetClassDefiniton(func)->Super()) {
-        pg->ThrowIfSuperNotCorrectCall(this, 0);
-    }
+  const ir::ScriptFunction *func =
+      util::Helpers::GetContainingConstructor(this);
+  if (func && util::Helpers::GetClassDefiniton(func)->Super()) {
+    pg->ThrowIfSuperNotCorrectCall(this, 0);
+  }
 }
 
-checker::Type *ThisExpression::Check(checker::Checker *checker) const
-{
-    // TODO(aszilagyi)
-    return checker->GlobalAnyType();
+checker::Type *ThisExpression::Check(checker::Checker *checker) const {
+  // TODO(aszilagyi)
+  return checker->GlobalAnyType();
 }
 
-void ThisExpression::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void ThisExpression::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                                [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

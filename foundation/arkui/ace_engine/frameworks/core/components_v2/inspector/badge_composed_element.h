@@ -16,10 +16,10 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BADGE_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BADGE_COMPOSED_ELEMENT_H
 
-#include "core/components_v2/inspector/inspector_composed_element.h"
-#include "core/pipeline/base/composed_element.h"
 #include "core/components/badge/badge_element.h"
 #include "core/components/badge/render_badge.h"
+#include "core/components_v2/inspector/inspector_composed_element.h"
+#include "core/pipeline/base/composed_element.h"
 
 namespace OHOS::Ace::V2 {
 
@@ -48,4 +48,4 @@ private:
 
 } // namespace OHOS::Ace::V2
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BADGE_COMPOSED_ELEMENT_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BADGE_COMPOSED_ELEMENT_H

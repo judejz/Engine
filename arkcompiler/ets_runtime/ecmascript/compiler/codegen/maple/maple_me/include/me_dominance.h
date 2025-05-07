@@ -15,23 +15,17 @@
 #ifndef MAPLE_ME_INCLUDE_ME_DOMINANCE_H
 #define MAPLE_ME_INCLUDE_ME_DOMINANCE_H
 #include "dominance.h"
-#include "me_function.h"
 #include "maple_phase.h"
+#include "me_function.h"
 
 namespace maple {
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(MEDominance, MeFunction)
-Dominance *GetDomResult()
-{
-    return dom;
-}
+Dominance *GetDomResult() { return dom; }
 
-Dominance *GetPdomResult()
-{
-    return pdom;
-}
+Dominance *GetPdomResult() { return pdom; }
 OVERRIDE_DEPENDENCE
 Dominance *dom = nullptr;
 Dominance *pdom = nullptr;
 MAPLE_MODULE_PHASE_DECLARE_END
-}  // namespace maple
-#endif  // MAPLE_ME_INCLUDE_ME_DOMINANCE_H
+} // namespace maple
+#endif // MAPLE_ME_INCLUDE_ME_DOMINANCE_H

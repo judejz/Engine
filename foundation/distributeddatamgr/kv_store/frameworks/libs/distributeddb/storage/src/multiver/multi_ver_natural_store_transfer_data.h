@@ -17,25 +17,26 @@
 #define MULTI_VER_NATURAL_STORE_TRANSFER_DATA_H
 
 #ifndef OMIT_MULTI_VER
-#include <cstddef>
 #include "db_types.h"
 #include "macro_utils.h"
+#include <cstddef>
 
 namespace DistributedDB {
 class MultiVerNaturalStoreTransferData {
 public:
-    MultiVerNaturalStoreTransferData() {};
-    ~MultiVerNaturalStoreTransferData() {};
+  MultiVerNaturalStoreTransferData(){};
+  ~MultiVerNaturalStoreTransferData(){};
 
-    DISABLE_COPY_ASSIGN_MOVE(MultiVerNaturalStoreTransferData);
+  DISABLE_COPY_ASSIGN_MOVE(MultiVerNaturalStoreTransferData);
 
-    int SegmentAndTransferValueToHash(const Value &oriValue, std::vector<Value> &partValues) const;
+  int SegmentAndTransferValueToHash(const Value &oriValue,
+                                    std::vector<Value> &partValues) const;
 
 private:
-    size_t sliceLengthThreshold_ = 4194304; // 4MB
-    size_t blockSizeByte_ = 4194304; // 4MB
+  size_t sliceLengthThreshold_ = 4194304; // 4MB
+  size_t blockSizeByte_ = 4194304;        // 4MB
 };
 } // namespace DistributedDB
 
-#endif  // MULTI_VER_NATURAL_STORE_CONNECTION_H
+#endif // MULTI_VER_NATURAL_STORE_CONNECTION_H
 #endif

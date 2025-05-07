@@ -38,7 +38,7 @@ private:
 #endif
 
     VSyncCallback vSyncCallback_;
-    void *userData_;
+    void* userData_;
 
 #ifdef PLAYER_FRAMEWORK_ENABLE
     friend class VideoPlayerCallback;
@@ -54,8 +54,9 @@ public:
     };
     virtual ~VideoPlayerCallback() = default;
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(Media::PlayerOnInfoType type, int32_t extra, const Media::Format &infoBody) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
+    void OnInfo(Media::PlayerOnInfoType type, int32_t extra, const Media::Format& infoBody) override;
+
 private:
     std::shared_ptr<BootVideoPlayer> boot_;
 };

@@ -13,20 +13,21 @@
  * limitations under the License.
  */
 
-#include "demuxer_capi_mock.h"
 #include "avsource_capi_mock.h"
+#include "demuxer_capi_mock.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<DemuxerMock> AVDemuxerMockFactory::CreateDemuxer(std::shared_ptr<AVSourceMock> source)
-{
-    auto capiSource = std::static_pointer_cast<AVSourceCapiMock>(source);
-    OH_AVSource *avSource = (capiSource != nullptr) ? capiSource->GetAVSource() : nullptr;
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(avSource);
-    if (demuxer != nullptr) {
-        return std::make_shared<DemuxerCapiMock>(demuxer);
-    }
-    return nullptr;
+std::shared_ptr<DemuxerMock>
+AVDemuxerMockFactory::CreateDemuxer(std::shared_ptr<AVSourceMock> source) {
+  auto capiSource = std::static_pointer_cast<AVSourceCapiMock>(source);
+  OH_AVSource *avSource =
+      (capiSource != nullptr) ? capiSource->GetAVSource() : nullptr;
+  OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(avSource);
+  if (demuxer != nullptr) {
+    return std::make_shared<DemuxerCapiMock>(demuxer);
+  }
+  return nullptr;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

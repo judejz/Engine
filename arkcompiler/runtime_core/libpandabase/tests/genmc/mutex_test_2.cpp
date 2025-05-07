@@ -77,4 +77,4 @@ HWTEST(FMutexTest, TryLockTest, testing::ext::TestSize.Level0)
     ASSERT_FALSE(MutexDoNotCheckOnDeadlock());
 }
 
-}
+}  // namespace panda::test

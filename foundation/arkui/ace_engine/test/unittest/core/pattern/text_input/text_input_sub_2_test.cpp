@@ -40,9 +40,9 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor007, TestSize.Level1)
         model.SetFontSize(Dimension(20));
         model.SetShowError("error", false);
 
-    /**
-     * @tc.step: step1. Set UnderlineColor is null
-     */
+        /**
+         * @tc.step: step1. Set UnderlineColor is null
+         */
         UserUnderlineColor userColor;
         model.SetUserUnderlineColor(userColor);
     });
@@ -335,7 +335,7 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor007, TestSize.Level1)
     pattern_->SetShowKeyBoardOnFocus(false);
 
     eventHub_->SetEnabled(false);
-    
+
     /**
      * @tc.step: step18. Set userUnderlineColor.typing is BLUE and userUnderlineColor.disable is GREEN and
      *                userUnderlineColor.error is WHITE and userUnderlineColor.normal is BLACK
@@ -372,9 +372,7 @@ HWTEST_F(TextFieldUXTest, TextInputTypeToString007, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize show number icon text input.
      */
-    CreateTextField("", "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::URL);
-    });
+    CreateTextField("", "", [](TextFieldModelNG model) { model.SetType(TextInputType::URL); });
 
     /**
      * @tc.steps: step2. Call TextInputTypeToString.

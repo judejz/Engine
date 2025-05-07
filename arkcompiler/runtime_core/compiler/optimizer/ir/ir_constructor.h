@@ -113,7 +113,7 @@ public:
     }
 
     template <typename... Args>
-    IrConstructor &NewInst(size_t id, Args &&... args)
+    IrConstructor &NewInst(size_t id, Args &&...args)
     {
         ASSERT_DO(inst_map_.find(id) == inst_map_.end(),
                   std::cerr << "Instruction with same Id " << id << "already exists");

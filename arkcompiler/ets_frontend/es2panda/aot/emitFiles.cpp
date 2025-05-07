@@ -23,107 +23,115 @@
 #include <util/helpers.h>
 
 namespace panda::es2panda::aot {
-void EmitFileQueue::ScheduleEmitCacheJobs(EmitMergedAbcJob *emitMergedAbcJob)
-{
-    for (const auto &info: progsInfo_) {
-        // generate cache protoBins and set dependencies
-        if (!info.second->needUpdateCache) {
-            continue;
-        }
-        auto outputCacheIter = options_->CompilerOptions().cacheFiles.find(info.first);
-        if (outputCacheIter != options_->CompilerOptions().cacheFiles.end()) {
-            auto emitProtoJob = new EmitCacheJob(outputCacheIter->second, info.second);
-            emitProtoJob->DependsOn(emitMergedAbcJob);
-            jobs_.push_back(emitProtoJob);
-            jobsCount_++;
-        }
+void EmitFileQueue::ScheduleEmitCacheJobs(EmitMergedAbcJob *emitMergedAbcJob) {
+  for (const auto &info : progsInfo_) {
+    // generate cache protoBins and set dependencies
+    if (!info.second->needUpdateCache) {
+      continue;
     }
+    auto outputCacheIter =
+        options_->CompilerOptions().cacheFiles.find(info.first);
+    if (outputCacheIter != options_->CompilerOptions().cacheFiles.end()) {
+      auto emitProtoJob =
+          new EmitCacheJob(outputCacheIter->second, info.second);
+      emitProtoJob->DependsOn(emitMergedAbcJob);
+      jobs_.push_back(emitProtoJob);
+      jobsCount_++;
+    }
+  }
 }
 
-void EmitFileQueue::Schedule()
-{
-    ASSERT(jobsCount_ == 0);
-    std::unique_lock<std::mutex> lock(m_);
-    auto targetApi = options_->CompilerOptions().targetApiVersion;
-    auto targetSubApi = options_->CompilerOptions().targetApiSubVersion;
+void EmitFileQueue::Schedule() {
+  ASSERT(jobsCount_ == 0);
+  std::unique_lock<std::mutex> lock(m_);
+  auto targetApi = options_->CompilerOptions().targetApiVersion;
+  auto targetSubApi = options_->CompilerOptions().targetApiSubVersion;
 
-    if (mergeAbc_) {
-        // generate merged abc
-        auto emitMergedAbcJob = new EmitMergedAbcJob(options_->CompilerOutput(),
-            options_->CompilerOptions().transformLib, progsInfo_, targetApi, targetSubApi);
-        // Disable generating cached files when cross-program optimization is required, to prevent cached files from
-        // not being invalidated when their dependencies are changed
-        if (!options_->CompilerOptions().requireGlobalOptimization) {
-            ScheduleEmitCacheJobs(emitMergedAbcJob);
-        }
-        //  One job should be placed after those jobs which depend on it to prevent blocking
-        jobs_.push_back(emitMergedAbcJob);
+  if (mergeAbc_) {
+    // generate merged abc
+    auto emitMergedAbcJob = new EmitMergedAbcJob(
+        options_->CompilerOutput(), options_->CompilerOptions().transformLib,
+        progsInfo_, targetApi, targetSubApi);
+    // Disable generating cached files when cross-program optimization is
+    // required, to prevent cached files from not being invalidated when their
+    // dependencies are changed
+    if (!options_->CompilerOptions().requireGlobalOptimization) {
+      ScheduleEmitCacheJobs(emitMergedAbcJob);
+    }
+    //  One job should be placed after those jobs which depend on it to prevent
+    //  blocking
+    jobs_.push_back(emitMergedAbcJob);
+    jobsCount_++;
+  } else {
+    for (const auto &info : progsInfo_) {
+      try {
+        // generate multi abcs
+        auto outputFileName = options_->OutputFiles().empty()
+                                  ? options_->CompilerOutput()
+                                  : options_->OutputFiles().at(info.first);
+        auto emitSingleAbcJob =
+            new EmitSingleAbcJob(outputFileName, &(info.second->program),
+                                 statp_, targetApi, targetSubApi);
+        jobs_.push_back(emitSingleAbcJob);
         jobsCount_++;
-    } else {
-        for (const auto &info: progsInfo_) {
-            try {
-                // generate multi abcs
-                auto outputFileName = options_->OutputFiles().empty() ? options_->CompilerOutput() :
-                    options_->OutputFiles().at(info.first);
-                auto emitSingleAbcJob = new EmitSingleAbcJob(outputFileName, &(info.second->program), statp_,
-                                                             targetApi, targetSubApi);
-                jobs_.push_back(emitSingleAbcJob);
-                jobsCount_++;
-            } catch (std::exception &error) {
-                throw Error(ErrorType::GENERIC, error.what());
-            }
-        }
+      } catch (std::exception &error) {
+        throw Error(ErrorType::GENERIC, error.what());
+      }
     }
+  }
 
-    lock.unlock();
-    jobsAvailable_.notify_all();
+  lock.unlock();
+  jobsAvailable_.notify_all();
 }
 
-void EmitSingleAbcJob::Run()
-{
-    if (!panda::pandasm::AsmEmitter::Emit(panda::os::file::File::GetExtendedFilePath(outputFileName_), *prog_, statp_,
-        nullptr, true, nullptr, targetApiVersion_, targetApiSubVersion_)) {
-        throw Error(ErrorType::GENERIC, "Failed to emit " + outputFileName_ + ", error: " +
-            panda::pandasm::AsmEmitter::GetLastError());
-    }
-    for (auto *dependant : dependants_) {
-        dependant->Signal();
-    }
+void EmitSingleAbcJob::Run() {
+  if (!panda::pandasm::AsmEmitter::Emit(
+          panda::os::file::File::GetExtendedFilePath(outputFileName_), *prog_,
+          statp_, nullptr, true, nullptr, targetApiVersion_,
+          targetApiSubVersion_)) {
+    throw Error(ErrorType::GENERIC,
+                "Failed to emit " + outputFileName_ +
+                    ", error: " + panda::pandasm::AsmEmitter::GetLastError());
+  }
+  for (auto *dependant : dependants_) {
+    dependant->Signal();
+  }
 }
 
-void EmitMergedAbcJob::Run()
-{
-    std::vector<panda::pandasm::Program*> progs;
-    progs.reserve(progsInfo_.size());
-    for (const auto &info: progsInfo_) {
-        progs.push_back(&(info.second->program));
-    }
+void EmitMergedAbcJob::Run() {
+  std::vector<panda::pandasm::Program *> progs;
+  progs.reserve(progsInfo_.size());
+  for (const auto &info : progsInfo_) {
+    progs.push_back(&(info.second->program));
+  }
 
-    bool success = panda::pandasm::AsmEmitter::EmitPrograms(
-        panda::os::file::File::GetExtendedFilePath(outputFileName_), progs, true,
-        targetApiVersion_, targetApiSubVersion_);
+  bool success = panda::pandasm::AsmEmitter::EmitPrograms(
+      panda::os::file::File::GetExtendedFilePath(outputFileName_), progs, true,
+      targetApiVersion_, targetApiSubVersion_);
 
-    for (auto *dependant : dependants_) {
-        dependant->Signal();
-    }
+  for (auto *dependant : dependants_) {
+    dependant->Signal();
+  }
 
-    if (!success) {
-        throw Error(ErrorType::GENERIC, "Failed to emit " + outputFileName_ + ", error: " +
-            panda::pandasm::AsmEmitter::GetLastError() +
-            "\nIf you're using any cache file generated by older version of SDK, " +
-            "please try cleaning the cache files and rebuild");
-    }
+  if (!success) {
+    throw Error(ErrorType::GENERIC,
+                "Failed to emit " + outputFileName_ +
+                    ", error: " + panda::pandasm::AsmEmitter::GetLastError() +
+                    "\nIf you're using any cache file generated by older "
+                    "version of SDK, " +
+                    "please try cleaning the cache files and rebuild");
+  }
 
-    if (!transformLib_.empty()) {
-        util::Helpers::AopTransform(outputFileName_, transformLib_);
-    }
+  if (!transformLib_.empty()) {
+    util::Helpers::AopTransform(outputFileName_, transformLib_);
+  }
 }
 
-void EmitCacheJob::Run()
-{
-    std::unique_lock<std::mutex> lock(m_);
-    cond_.wait(lock, [this] { return dependencies_ == 0; });
-    panda::proto::ProtobufSnapshotGenerator::UpdateCacheFile(progCache_, outputProtoName_);
+void EmitCacheJob::Run() {
+  std::unique_lock<std::mutex> lock(m_);
+  cond_.wait(lock, [this] { return dependencies_ == 0; });
+  panda::proto::ProtobufSnapshotGenerator::UpdateCacheFile(progCache_,
+                                                           outputProtoName_);
 }
 
-}  // namespace panda::es2panda::util
+} // namespace panda::es2panda::aot

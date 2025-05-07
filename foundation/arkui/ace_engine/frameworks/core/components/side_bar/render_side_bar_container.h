@@ -19,11 +19,11 @@
 #include "base/geometry/dimension.h"
 #include "base/memory/referenced.h"
 #include "core/components/common/layout/constants.h"
-#include "core/components/stack/render_stack.h"
 #include "core/components/side_bar/side_bar_animation_controller.h"
 #include "core/components/side_bar/side_bar_container_component.h"
-#include "core/gestures/drag_recognizer.h"
+#include "core/components/stack/render_stack.h"
 #include "core/gestures/click_recognizer.h"
+#include "core/gestures/drag_recognizer.h"
 
 namespace OHOS::Ace {
 
@@ -31,9 +31,9 @@ constexpr Dimension DEFAUTL_MAX_SIDEBAR_WIDTH = 280.0_vp;
 constexpr Dimension DEFAUTL_MIN_SIDEBAR_WIDTH = 200.0_vp;
 constexpr Dimension DEFAUTL_SIDEBAR_WIDTH = 200.0_vp;
 
-
 class RenderSideBarContainer : public RenderStack {
     DECLARE_ACE_TYPE(RenderSideBarContainer, RenderStack);
+
 public:
     static RefPtr<RenderNode> Create();
     void Update(const RefPtr<Component>& component) override;
@@ -41,11 +41,11 @@ public:
     void UpdateElementPosition(double offset);
     double GetSidebarWidth() const;
     double GetSlidePosition() const;
-    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint,
-        const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
+        TouchTestResult& result) override;
 
     void PerformLayout() override;
-    
+
     bool GetShowSideBarContainer() const
     {
         return showSideBar_;
@@ -172,4 +172,4 @@ private:
 
 } // namespace OHOS::Ace
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RENDER_SIDE_BAR_CONTAINER_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RENDER_SIDE_BAR_CONTAINER_H

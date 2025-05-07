@@ -30,33 +30,31 @@ void WebviewJavaScriptExecuteCallback::InitJSExcute(napi_env env, napi_value exp
 {
     napi_value jsMsgTypeEnum = nullptr;
     napi_property_descriptor jsMsgTypeProperties[] = {
-        DECLARE_NAPI_STATIC_PROPERTY("NOT_SUPPORT", NapiParseUtils::ToInt32Value(env,
-            static_cast<int32_t>(JsMessageType::NOTSUPPORT))),
-        DECLARE_NAPI_STATIC_PROPERTY("STRING", NapiParseUtils::ToInt32Value(env,
-            static_cast<int32_t>(JsMessageType::STRING))),
-        DECLARE_NAPI_STATIC_PROPERTY("NUMBER", NapiParseUtils::ToInt32Value(env,
-            static_cast<int32_t>(JsMessageType::NUMBER))),
-        DECLARE_NAPI_STATIC_PROPERTY("BOOLEAN", NapiParseUtils::ToInt32Value(env,
-            static_cast<int32_t>(JsMessageType::BOOLEAN))),
-        DECLARE_NAPI_STATIC_PROPERTY("ARRAY_BUFFER", NapiParseUtils::ToInt32Value(env,
-            static_cast<int32_t>(JsMessageType::ARRAYBUFFER))),
-        DECLARE_NAPI_STATIC_PROPERTY("ARRAY", NapiParseUtils::ToInt32Value(env,
-            static_cast<int32_t>(JsMessageType::ARRAY)))
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "NOT_SUPPORT", NapiParseUtils::ToInt32Value(env, static_cast<int32_t>(JsMessageType::NOTSUPPORT))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "STRING", NapiParseUtils::ToInt32Value(env, static_cast<int32_t>(JsMessageType::STRING))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "NUMBER", NapiParseUtils::ToInt32Value(env, static_cast<int32_t>(JsMessageType::NUMBER))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "BOOLEAN", NapiParseUtils::ToInt32Value(env, static_cast<int32_t>(JsMessageType::BOOLEAN))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "ARRAY_BUFFER", NapiParseUtils::ToInt32Value(env, static_cast<int32_t>(JsMessageType::ARRAYBUFFER))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "ARRAY", NapiParseUtils::ToInt32Value(env, static_cast<int32_t>(JsMessageType::ARRAY)))
     };
     napi_define_class(env, JS_EXCUTE_MSG_ENUM_NAME.c_str(), JS_EXCUTE_MSG_ENUM_NAME.length(),
-        NapiParseUtils::CreateEnumConstructor, nullptr, sizeof(jsMsgTypeProperties) /
-        sizeof(jsMsgTypeProperties[0]), jsMsgTypeProperties, &jsMsgTypeEnum);
+        NapiParseUtils::CreateEnumConstructor, nullptr, sizeof(jsMsgTypeProperties) / sizeof(jsMsgTypeProperties[0]),
+        jsMsgTypeProperties, &jsMsgTypeEnum);
     napi_set_named_property(env, exports, JS_EXCUTE_MSG_ENUM_NAME.c_str(), jsMsgTypeEnum);
 
     napi_value jsMsgExtClass = nullptr;
-    napi_property_descriptor jsMsgExtClsProperties[] = {
-        DECLARE_NAPI_FUNCTION("getType", NapiJsMessageExt::GetType),
+    napi_property_descriptor jsMsgExtClsProperties[] = { DECLARE_NAPI_FUNCTION("getType", NapiJsMessageExt::GetType),
         DECLARE_NAPI_FUNCTION("getString", NapiJsMessageExt::GetString),
         DECLARE_NAPI_FUNCTION("getNumber", NapiJsMessageExt::GetNumber),
         DECLARE_NAPI_FUNCTION("getBoolean", NapiJsMessageExt::GetBoolean),
         DECLARE_NAPI_FUNCTION("getArrayBuffer", NapiJsMessageExt::GetArrayBuffer),
-        DECLARE_NAPI_FUNCTION("getArray", NapiJsMessageExt::GetArray)
-    };
+        DECLARE_NAPI_FUNCTION("getArray", NapiJsMessageExt::GetArray) };
     napi_define_class(env, JS_EXT_MSG_CLASS_NAME.c_str(), JS_EXT_MSG_CLASS_NAME.length(),
         NapiJsMessageExt::JsConstructor, nullptr, sizeof(jsMsgExtClsProperties) / sizeof(jsMsgExtClsProperties[0]),
         jsMsgExtClsProperties, &jsMsgExtClass);
@@ -67,8 +65,8 @@ void WebviewJavaScriptExecuteCallback::InitJSExcute(napi_env env, napi_value exp
 void WebviewJavaScriptExecuteCallback::OnReceiveValue(std::shared_ptr<NWebMessage> result)
 {
     WVLOG_D("WebviewJavaScriptExecuteCallback::OnReceiveValue start");
-    uv_loop_s *loop = nullptr;
-    uv_work_t *work = nullptr;
+    uv_loop_s* loop = nullptr;
+    uv_work_t* work = nullptr;
 
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
@@ -79,7 +77,7 @@ void WebviewJavaScriptExecuteCallback::OnReceiveValue(std::shared_ptr<NWebMessag
         return;
     }
 
-    JavaScriptExecuteParam *param = new (std::nothrow) JavaScriptExecuteParam();
+    JavaScriptExecuteParam* param = new (std::nothrow) JavaScriptExecuteParam();
     if (param == nullptr) {
         delete work;
         return;
@@ -92,7 +90,8 @@ void WebviewJavaScriptExecuteCallback::OnReceiveValue(std::shared_ptr<NWebMessag
 
     work->data = reinterpret_cast<void*>(param);
 
-    int ret = uv_queue_work_with_qos(loop, work, [](uv_work_t *work) {}, UvAfterWorkCb, uv_qos_user_initiated);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, UvAfterWorkCb, uv_qos_user_initiated);
     if (ret != 0) {
         if (param != nullptr) {
             delete param;
@@ -112,7 +111,7 @@ void WebviewJavaScriptExecuteCallback::UvAfterWorkCb(uv_work_t* work, int status
     if (!work) {
         return;
     }
-    JavaScriptExecuteParam *param = reinterpret_cast<JavaScriptExecuteParam*>(work->data);
+    JavaScriptExecuteParam* param = reinterpret_cast<JavaScriptExecuteParam*>(work->data);
     if (!param) {
         delete work;
         work = nullptr;
@@ -137,11 +136,11 @@ void WebviewJavaScriptExecuteCallback::UvAfterWorkCb(uv_work_t* work, int status
     work = nullptr;
 }
 
-void WebviewJavaScriptExecuteCallback::UvAfterWorkCbAsync(napi_env env, napi_ref callbackRef,
-    std::shared_ptr<NWebMessage> result, bool extention)
+void WebviewJavaScriptExecuteCallback::UvAfterWorkCbAsync(
+    napi_env env, napi_ref callbackRef, std::shared_ptr<NWebMessage> result, bool extention)
 {
     WVLOG_D("WebviewJavaScriptExecuteCallback::UvAfterWorkCbAsync");
-    napi_value setResult[INTEGER_TWO] = {0};
+    napi_value setResult[INTEGER_TWO] = { 0 };
     if (result->GetType() == NWebValue::Type::STRING && result->GetString().empty()) {
         setResult[INTEGER_ZERO] = BusinessError::CreateError(env, NWebError::INVALID_RESOURCE);
         napi_get_null(env, &setResult[INTEGER_ONE]);
@@ -154,15 +153,16 @@ void WebviewJavaScriptExecuteCallback::UvAfterWorkCbAsync(napi_env env, napi_ref
             NAPI_CALL_RETURN_VOID(env, napi_get_reference_value(env, g_jsMsgExtClassRef, &jsMsgExt));
             NAPI_CALL_RETURN_VOID(env, napi_new_instance(env, jsMsgExt, 0, NULL, &setResult[INTEGER_ONE]));
 
-            WebJsMessageExt *webJsMessageExt = new (std::nothrow) WebJsMessageExt(result);
+            WebJsMessageExt* webJsMessageExt = new (std::nothrow) WebJsMessageExt(result);
             if (webJsMessageExt == nullptr) {
                 WVLOG_E("new WebJsMessageExt failed.");
                 return;
             }
 
-            napi_status status = napi_wrap(env, setResult[INTEGER_ONE], webJsMessageExt,
-                [](napi_env env, void *data, void *hint) {
-                    WebJsMessageExt *webJsMessageExt = static_cast<WebJsMessageExt *>(data);
+            napi_status status = napi_wrap(
+                env, setResult[INTEGER_ONE], webJsMessageExt,
+                [](napi_env env, void* data, void* hint) {
+                    WebJsMessageExt* webJsMessageExt = static_cast<WebJsMessageExt*>(data);
                     delete webJsMessageExt;
                     webJsMessageExt = nullptr;
                 },
@@ -173,7 +173,7 @@ void WebviewJavaScriptExecuteCallback::UvAfterWorkCbAsync(napi_env env, napi_ref
             }
         }
     }
-    napi_value args[INTEGER_TWO] = {setResult[INTEGER_ZERO], setResult[INTEGER_ONE]};
+    napi_value args[INTEGER_TWO] = { setResult[INTEGER_ZERO], setResult[INTEGER_ONE] };
     napi_value callback = nullptr;
     napi_value callbackResult = nullptr;
 
@@ -182,11 +182,11 @@ void WebviewJavaScriptExecuteCallback::UvAfterWorkCbAsync(napi_env env, napi_ref
     napi_delete_reference(env, callbackRef);
 }
 
-void WebviewJavaScriptExecuteCallback::UvAfterWorkCbPromise(napi_env env, napi_deferred deferred,
-    std::shared_ptr<NWebMessage> result, bool extention)
+void WebviewJavaScriptExecuteCallback::UvAfterWorkCbPromise(
+    napi_env env, napi_deferred deferred, std::shared_ptr<NWebMessage> result, bool extention)
 {
     WVLOG_D("WebviewJavaScriptExecuteCallback::UvAfterWorkCbPromise");
-    napi_value setResult[INTEGER_TWO] = {0};
+    napi_value setResult[INTEGER_TWO] = { 0 };
     setResult[INTEGER_ZERO] = NWebError::BusinessError::CreateError(env, NWebError::INVALID_RESOURCE);
     if (!extention) {
         OHOS::NWeb::NapiParseUtils::ConvertNWebToNapiValue(env, result, setResult[INTEGER_ONE]);
@@ -202,15 +202,16 @@ void WebviewJavaScriptExecuteCallback::UvAfterWorkCbPromise(napi_env env, napi_d
             WVLOG_E("napi_new_instance failed.");
             return;
         }
-        WebJsMessageExt *webJsMessageExt = new (std::nothrow) WebJsMessageExt(result);
+        WebJsMessageExt* webJsMessageExt = new (std::nothrow) WebJsMessageExt(result);
         if (webJsMessageExt == nullptr) {
             WVLOG_E("new WebJsMessageExt failed.");
             return;
         }
 
-        status = napi_wrap(env, setResult[INTEGER_ONE], webJsMessageExt,
-            [](napi_env env, void *data, void *hint) {
-                WebJsMessageExt *webJsMessageExt = static_cast<WebJsMessageExt *>(data);
+        status = napi_wrap(
+            env, setResult[INTEGER_ONE], webJsMessageExt,
+            [](napi_env env, void* data, void* hint) {
+                WebJsMessageExt* webJsMessageExt = static_cast<WebJsMessageExt*>(data);
                 delete webJsMessageExt;
                 webJsMessageExt = nullptr;
             },
@@ -221,7 +222,7 @@ void WebviewJavaScriptExecuteCallback::UvAfterWorkCbPromise(napi_env env, napi_d
         }
     }
 
-    napi_value args[INTEGER_TWO] = {setResult[INTEGER_ZERO], setResult[INTEGER_ONE]};
+    napi_value args[INTEGER_TWO] = { setResult[INTEGER_ZERO], setResult[INTEGER_ONE] };
     if (result->GetType() == NWebValue::Type::STRING && result->GetString().empty()) {
         napi_reject_deferred(env, deferred, args[INTEGER_ZERO]);
     } else {
@@ -306,13 +307,13 @@ napi_value NapiJsMessageExt::GetType(napi_env env, napi_callback_info info)
     size_t argc = INTEGER_ONE;
     napi_value argv[INTEGER_ONE] = { 0 };
 
-    WebJsMessageExt *webJsMessageExt = nullptr;
+    WebJsMessageExt* webJsMessageExt = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     if (status != napi_status::napi_ok) {
         WVLOG_E("napi_get_cb_info failed.");
         return result;
     }
-    status = napi_unwrap(env, thisVar, (void **)&webJsMessageExt);
+    status = napi_unwrap(env, thisVar, (void**)&webJsMessageExt);
     if (status != napi_status::napi_ok) {
         WVLOG_E("napi_unwrap failed.");
         return result;
@@ -339,9 +340,9 @@ napi_value NapiJsMessageExt::GetString(napi_env env, napi_callback_info info)
     size_t argc = INTEGER_ONE;
     napi_value argv[INTEGER_ONE] = { 0 };
 
-    WebJsMessageExt *webJsMessageExt = nullptr;
+    WebJsMessageExt* webJsMessageExt = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr));
-    NAPI_CALL(env, napi_unwrap(env, thisVar, (void **)&webJsMessageExt));
+    NAPI_CALL(env, napi_unwrap(env, thisVar, (void**)&webJsMessageExt));
     if (webJsMessageExt == nullptr) {
         WVLOG_E("unwrap webJsMessageExt failed.");
         return result;
@@ -364,9 +365,9 @@ napi_value NapiJsMessageExt::GetNumber(napi_env env, napi_callback_info info)
     size_t argc = INTEGER_ONE;
     napi_value argv[INTEGER_ONE] = { 0 };
 
-    WebJsMessageExt *webJsMessageExt = nullptr;
+    WebJsMessageExt* webJsMessageExt = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr));
-    NAPI_CALL(env, napi_unwrap(env, thisVar, (void **)&webJsMessageExt));
+    NAPI_CALL(env, napi_unwrap(env, thisVar, (void**)&webJsMessageExt));
     if (webJsMessageExt == nullptr) {
         WVLOG_E("unwrap webJsMessageExt failed.");
         return result;
@@ -389,9 +390,9 @@ napi_value NapiJsMessageExt::GetBoolean(napi_env env, napi_callback_info info)
     size_t argc = INTEGER_ONE;
     napi_value argv[INTEGER_ONE] = { 0 };
 
-    WebJsMessageExt *webJsMessageExt = nullptr;
+    WebJsMessageExt* webJsMessageExt = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr));
-    NAPI_CALL(env, napi_unwrap(env, thisVar, (void **)&webJsMessageExt));
+    NAPI_CALL(env, napi_unwrap(env, thisVar, (void**)&webJsMessageExt));
     if (webJsMessageExt == nullptr) {
         WVLOG_E("unwrap webJsMessageExt failed.");
         return result;
@@ -413,9 +414,9 @@ napi_value NapiJsMessageExt::GetArrayBuffer(napi_env env, napi_callback_info inf
     size_t argc = INTEGER_ONE;
     napi_value argv[INTEGER_ONE] = { 0 };
 
-    WebJsMessageExt *webJsMessageExt = nullptr;
+    WebJsMessageExt* webJsMessageExt = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr));
-    NAPI_CALL(env, napi_unwrap(env, thisVar, (void **)&webJsMessageExt));
+    NAPI_CALL(env, napi_unwrap(env, thisVar, (void**)&webJsMessageExt));
     if (webJsMessageExt == nullptr) {
         WVLOG_E("unwrap webJsMessageExt failed.");
         return result;
@@ -436,9 +437,9 @@ napi_value NapiJsMessageExt::GetArray(napi_env env, napi_callback_info info)
     size_t argc = INTEGER_ONE;
     napi_value argv[INTEGER_ONE] = { 0 };
 
-    WebJsMessageExt *webJsMessageExt = nullptr;
+    WebJsMessageExt* webJsMessageExt = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr));
-    NAPI_CALL(env, napi_unwrap(env, thisVar, (void **)&webJsMessageExt));
+    NAPI_CALL(env, napi_unwrap(env, thisVar, (void**)&webJsMessageExt));
     if (webJsMessageExt == nullptr) {
         WVLOG_E("unwrap webJsMessageExt failed.");
         return result;

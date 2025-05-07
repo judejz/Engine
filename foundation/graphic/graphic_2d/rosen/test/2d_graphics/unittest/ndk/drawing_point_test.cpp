@@ -15,6 +15,7 @@
 
 #include "drawing_point.h"
 #include "gtest/gtest.h"
+
 #include "utils/scalar.h"
 
 using namespace testing;

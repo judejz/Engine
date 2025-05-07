@@ -16,8 +16,8 @@
 #ifndef ITHREAD_POOL_H
 #define ITHREAD_POOL_H
 
-#include <thread>
 #include "store_types.h"
+#include <thread>
 
 namespace DistributedDB {
 using Task = std::function<void()>;
@@ -25,22 +25,24 @@ using TaskId = uint64_t;
 using Duration = std::chrono::steady_clock::duration;
 class IThreadPool {
 public:
-    IThreadPool() = default;
-    virtual ~IThreadPool() = default;
+  IThreadPool() = default;
+  virtual ~IThreadPool() = default;
 
-    virtual TaskId Execute(const Task &task) = 0;
+  virtual TaskId Execute(const Task &task) = 0;
 
-    virtual TaskId Execute(const Task &task, Duration delay) = 0;
+  virtual TaskId Execute(const Task &task, Duration delay) = 0;
 
-    virtual TaskId Schedule(const Task &task, Duration interval) = 0;
+  virtual TaskId Schedule(const Task &task, Duration interval) = 0;
 
-    virtual TaskId Schedule(const Task &task, Duration delay, Duration interval) = 0;
+  virtual TaskId Schedule(const Task &task, Duration delay,
+                          Duration interval) = 0;
 
-    virtual TaskId Schedule(const Task &task, Duration delay, Duration interval, uint64_t times) = 0;
+  virtual TaskId Schedule(const Task &task, Duration delay, Duration interval,
+                          uint64_t times) = 0;
 
-    virtual bool Remove(const TaskId &taskId, bool wait) = 0;
+  virtual bool Remove(const TaskId &taskId, bool wait) = 0;
 
-    virtual TaskId Reset(const TaskId &taskId, Duration interval) = 0;
+  virtual TaskId Reset(const TaskId &taskId, Duration interval) = 0;
 };
-}
+} // namespace DistributedDB
 #endif // ITHREAD_POOL_H

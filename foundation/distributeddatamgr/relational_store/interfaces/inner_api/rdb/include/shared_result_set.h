@@ -30,25 +30,25 @@ namespace NativeRdb {
  */
 class API_EXPORT SharedResultSet {
 public:
-    /**
-     * @brief Constructor.
-     */
-    SharedResultSet() {}
+  /**
+   * @brief Constructor.
+   */
+  SharedResultSet() {}
 
-    /**
-     * @brief Destructor.
-     */
-    ~SharedResultSet() {}
+  /**
+   * @brief Destructor.
+   */
+  ~SharedResultSet() {}
 
-    /**
-     * @brief Obtains a block from the {@link SharedResultSet}.
-     */
-    virtual std::shared_ptr<AppDataFwk::SharedBlock> GetBlock() = 0;
+  /**
+   * @brief Obtains a block from the {@link SharedResultSet}.
+   */
+  virtual std::shared_ptr<AppDataFwk::SharedBlock> GetBlock() = 0;
 
-    /**
-     * @brief Called when the position of the result set changes.
-     */
-    virtual int OnGo(int oldRowIndex, int newRowIndex) = 0;
+  /**
+   * @brief Called when the position of the result set changes.
+   */
+  virtual int OnGo(int oldRowIndex, int newRowIndex) = 0;
 };
 } // namespace NativeRdb
 } // namespace OHOS

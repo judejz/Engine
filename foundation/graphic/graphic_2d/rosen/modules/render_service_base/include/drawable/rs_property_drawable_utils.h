@@ -28,14 +28,14 @@ public:
         const RSProperties& properties, const std::shared_ptr<RSBorder>& border, const bool& isOutline);
     static RRect GetInnerRRectForDrawingBorder(
         const RSProperties& properties, const std::shared_ptr<RSBorder>& border, const bool& isOutline);
-    static Color GetColorForShadowSyn(Drawing::Canvas* canvas, Drawing::Path& path, const Color& color,
-        const int& colorStrategy);
-    static std::shared_ptr<Drawing::Image> GetShadowRegionImage(Drawing::Canvas* canvas,
-        Drawing::Path& drPath, Drawing::Matrix& matrix);
+    static Color GetColorForShadowSyn(
+        Drawing::Canvas* canvas, Drawing::Path& path, const Color& color, const int& colorStrategy);
+    static std::shared_ptr<Drawing::Image> GetShadowRegionImage(
+        Drawing::Canvas* canvas, Drawing::Path& drPath, Drawing::Matrix& matrix);
     static bool PickColorSyn(Drawing::Canvas* canvas, Drawing::Path& drPath, Drawing::Matrix& matrix,
         RSColor& colorPicked, const int& colorStrategy);
-    static std::shared_ptr<Drawing::Image> GpuScaleImage(Drawing::Canvas* canvas,
-        const std::shared_ptr<Drawing::Image> image);
+    static std::shared_ptr<Drawing::Image> GpuScaleImage(
+        Drawing::Canvas* canvas, const std::shared_ptr<Drawing::Image> image);
     static void GetDarkColor(RSColor& color);
     static void CeilMatrixTrans(Drawing::Canvas* canvas);
     static void BeginForegroundFilter(RSPaintFilterCanvas& canvas, const RectF& bounds);
@@ -48,8 +48,8 @@ public:
     static void DrawColorFilter(Drawing::Canvas* canvas, const std::shared_ptr<Drawing::ColorFilter>& colorFilter);
     static void DrawLightUpEffect(Drawing::Canvas* canvas, const float lightUpEffectDegree);
     static void DrawDynamicDim(Drawing::Canvas* canvas, const float dynamicDimDegree);
-    static std::shared_ptr<Drawing::ShaderEffect> MakeDynamicDimShader(float dynamicDimDeg,
-        std::shared_ptr<Drawing::ShaderEffect> imageShader);
+    static std::shared_ptr<Drawing::ShaderEffect> MakeDynamicDimShader(
+        float dynamicDimDeg, std::shared_ptr<Drawing::ShaderEffect> imageShader);
     static std::shared_ptr<Drawing::ShaderEffect> MakeBinarizationShader(float low, float high, float thresholdLow,
         float thresholdHigh, std::shared_ptr<Drawing::ShaderEffect> imageShader);
     static std::shared_ptr<Drawing::RuntimeBlenderBuilder> MakeDynamicBrightnessBuilder();
@@ -57,8 +57,8 @@ public:
     static void DrawBinarization(Drawing::Canvas* canvas, const std::optional<Vector4f>& aiInvert);
     static void DrawPixelStretch(Drawing::Canvas* canvas, const std::optional<Vector4f>& pixelStretch,
         const RectF& boundsRect, const bool boundsGeoValid, const Drawing::TileMode pixelStretchTileMode);
-    static Drawing::Path CreateShadowPath(const std::shared_ptr<RSPath> rsPath,
-        const std::shared_ptr<RSPath>& clipBounds, const RRect& rrect);
+    static Drawing::Path CreateShadowPath(
+        const std::shared_ptr<RSPath> rsPath, const std::shared_ptr<RSPath>& clipBounds, const RRect& rrect);
     static void DrawShadow(Drawing::Canvas* canvas, Drawing::Path& path, const float& offsetX, const float& offsetY,
         const float& elevation, const bool& isFilled, Color spotColor);
     static void DrawShadowMaskFilter(Drawing::Canvas* canvas, Drawing::Path& path, const float& offsetX,
@@ -71,11 +71,11 @@ public:
     static void EndBlender(RSPaintFilterCanvas& canvas, int blendModeApplyType);
 
     static Color CalculateInvertColor(const Color& backgroundColor);
-    static Color GetInvertBackgroundColor(RSPaintFilterCanvas& canvas, bool needClipToBounds,
-        const Vector4f& boundsRect, const Color& backgroundColor);
+    static Color GetInvertBackgroundColor(
+        RSPaintFilterCanvas& canvas, bool needClipToBounds, const Vector4f& boundsRect, const Color& backgroundColor);
     RSB_EXPORT static int GetAndResetBlurCnt();
-    static bool GetGravityMatrix(const Gravity& gravity, const Drawing::Rect& rect, const float& w, const float& h,
-        Drawing::Matrix& mat);
+    static bool GetGravityMatrix(
+        const Gravity& gravity, const Drawing::Rect& rect, const float& w, const float& h, Drawing::Matrix& mat);
     static void DrawFilterWithDRM(Drawing::Canvas* canvas, bool isDark);
 
 private:

@@ -16,14 +16,14 @@
 #ifndef SOUNDPOOLPLAYSTOP_FUZZER
 #define SOUNDPOOLPLAYSTOP_FUZZER
 
+#include "test_soundpool.h"
+#include <climits>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <fcntl.h>
 #include <securec.h>
 #include <unistd.h>
-#include <cstdint>
-#include <climits>
-#include <cstdio>
-#include <cstdlib>
-#include "test_soundpool.h"
 
 #define FUZZ_PROJECT_NAME "soundpoolplaystop_fuzzer"
 
@@ -31,12 +31,12 @@ namespace OHOS {
 namespace Media {
 class SoundPoolPlayStopFuzzer : public TestSoundPool {
 public:
-    SoundPoolPlayStopFuzzer();
-    ~SoundPoolPlayStopFuzzer();
-    bool FuzzSoundPoolStop(uint8_t *data, size_t size);
-    bool FuzzSoundPoolPlay(uint8_t *data, size_t size);
-    static const int32_t waitTime1 = 1;
-    static const int32_t waitTime3 = 3;
+  SoundPoolPlayStopFuzzer();
+  ~SoundPoolPlayStopFuzzer();
+  bool FuzzSoundPoolStop(uint8_t *data, size_t size);
+  bool FuzzSoundPoolPlay(uint8_t *data, size_t size);
+  static const int32_t waitTime1 = 1;
+  static const int32_t waitTime3 = 3;
 };
 } // namespace Media
 bool FuzzTestSoundPoolPlay(uint8_t *data, size_t size);

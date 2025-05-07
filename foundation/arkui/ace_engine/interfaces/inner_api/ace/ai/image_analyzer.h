@@ -24,13 +24,14 @@
 #include <string>
 #include <vector>
 
+#include "third_party/node/src/js_native_api_types.h"
+
 #include "base/geometry/calc_dimension.h"
 #include "base/geometry/matrix4.h"
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/vector.h"
 #include "base/memory/ace_type.h"
 #include "core/components/common/layout/constants.h"
-#include "third_party/node/src/js_native_api_types.h"
 #include "core/components_ng/property/measure_property.h"
 
 namespace OHOS::Ace {
@@ -53,19 +54,9 @@ enum class ImageAnalyzerHolder {
     OTHERS,
 };
 
-enum class ImageAnalyzerState {
-    UNSUPPORTED = 0,
-    ONGOING,
-    STOPPED,
-    FINISHED
-};
+enum class ImageAnalyzerState { UNSUPPORTED = 0, ONGOING, STOPPED, FINISHED };
 
-enum class Status {
-    SELECTED = 0,
-    UNSELECTED,
-    MENU_SHOW,
-    MENU_HIDE
-};
+enum class Status { SELECTED = 0, UNSELECTED, MENU_SHOW, MENU_HIDE };
 
 struct TouchInfo {
     TouchPoint touchPoint;
@@ -79,7 +70,7 @@ struct PixelMapInfo {
 };
 
 struct AIButtonConfig {
-    std::vector<float> buttonOffset = {0.0f, 0.0f, 0.0f, 0.0f};
+    std::vector<float> buttonOffset = { 0.0f, 0.0f, 0.0f, 0.0f };
     bool isShow = true;
 };
 

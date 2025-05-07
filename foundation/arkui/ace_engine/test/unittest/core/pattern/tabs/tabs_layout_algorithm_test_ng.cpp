@@ -24,10 +24,10 @@ public:
 };
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure001
-* @tc.desc: test Measure
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure001
+ * @tc.desc: test Measure
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure001, TestSize.Level1)
 {
     /**
@@ -46,8 +46,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure001, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -101,10 +100,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure001, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure002
-* @tc.desc: test Measure when virtical is true and width is auto
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure002
+ * @tc.desc: test Measure when virtical is true and width is auto
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure002, TestSize.Level1)
 {
     /**
@@ -127,8 +126,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure002, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -183,10 +181,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure002, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure003
-* @tc.desc: test Measure when virtical is false and height is auto
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure003
+ * @tc.desc: test Measure when virtical is false and height is auto
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure003, TestSize.Level1)
 {
     /**
@@ -209,8 +207,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure003, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -265,10 +262,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure003, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure004
-* @tc.desc: test if width is adaptived when barOverlap is true
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure004
+ * @tc.desc: test if width is adaptived when barOverlap is true
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure004, TestSize.Level1)
 {
     /**
@@ -291,8 +288,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure004, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -347,10 +343,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure004, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure005
-* @tc.desc: test if height is adaptived when barOverlap is true
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure005
+ * @tc.desc: test if height is adaptived when barOverlap is true
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure005, TestSize.Level1)
 {
     /**
@@ -373,8 +369,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure005, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -429,10 +424,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure005, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure006
-* @tc.desc: test if width is adaptived when tabs has padding
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure006
+ * @tc.desc: test if width is adaptived when tabs has padding
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure006, TestSize.Level1)
 {
     /**
@@ -451,8 +446,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure006, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -510,10 +504,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure006, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure007
-* @tc.desc: test if height is adaptived when tabs has padding
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure007
+ * @tc.desc: test if height is adaptived when tabs has padding
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure007, TestSize.Level1)
 {
     /**
@@ -532,8 +526,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure007, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -591,10 +584,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure007, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure008
-* @tc.desc: test if width is adaptived when tabs has border
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure008
+ * @tc.desc: test if width is adaptived when tabs has border
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure008, TestSize.Level1)
 {
     /**
@@ -613,8 +606,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure008, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -672,10 +664,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure008, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure009
-* @tc.desc: test if height is adaptived when tabs has border
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure009
+ * @tc.desc: test if height is adaptived when tabs has border
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure009, TestSize.Level1)
 {
     /**
@@ -694,8 +686,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure009, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -753,10 +744,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure009, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure010
-* @tc.desc: test Measure when tabBar is default and width is auto
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure010
+ * @tc.desc: test Measure when tabBar is default and width is auto
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure010, TestSize.Level1)
 {
     /**
@@ -778,8 +769,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure010, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -834,10 +824,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure010, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure011
-* @tc.desc: test Measure when tabBar is default and height is auto
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure011
+ * @tc.desc: test Measure when tabBar is default and height is auto
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure011, TestSize.Level1)
 {
     /**
@@ -859,8 +849,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure011, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -915,10 +904,10 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure011, TestSize.Level1
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure012
-* @tc.desc: test if width is adaptived when tabs has padding and border
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure012
+ * @tc.desc: test if width is adaptived when tabs has padding and border
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure012, TestSize.Level1)
 {
     /**
@@ -937,8 +926,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure012, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -991,15 +979,15 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure012, TestSize.Level1
      */
     tabsLayoutAlgorithm->Measure(&layoutWrapper);
     auto tabsFrameSize = geometryNode->GetMarginFrameSize();
-    EXPECT_EQ(tabsFrameSize.Width(), TABS_PADDING*4 + SWIPER_WIDTH);
+    EXPECT_EQ(tabsFrameSize.Width(), TABS_PADDING * 4 + SWIPER_WIDTH);
     EXPECT_EQ(tabsFrameSize.Height(), layoutSize);
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure013
-* @tc.desc: test if height is adaptived when tabs has padding and border
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure013
+ * @tc.desc: test if height is adaptived when tabs has padding and border
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure013, TestSize.Level1)
 {
     /**
@@ -1018,8 +1006,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure013, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -1072,14 +1059,14 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure013, TestSize.Level1
     tabsLayoutAlgorithm->Measure(&layoutWrapper);
     auto tabsFrameSize = geometryNode->GetMarginFrameSize();
     EXPECT_EQ(tabsFrameSize.Width(), layoutSize);
-    EXPECT_EQ(tabsFrameSize.Height(), TABS_PADDING*4 + SWIPER_HEIGHT);
+    EXPECT_EQ(tabsFrameSize.Height(), TABS_PADDING * 4 + SWIPER_HEIGHT);
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure014
-* @tc.desc: test if width is adaptived when tabs has padding and overlap is true
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure014
+ * @tc.desc: test if width is adaptived when tabs has padding and overlap is true
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure014, TestSize.Level1)
 {
     /**
@@ -1099,8 +1086,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure014, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -1150,15 +1136,15 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure014, TestSize.Level1
      */
     tabsLayoutAlgorithm->Measure(&layoutWrapper);
     auto tabsFrameSize = geometryNode->GetMarginFrameSize();
-    EXPECT_EQ(tabsFrameSize.Width(), TABS_PADDING*2 + SWIPER_WIDTH);
+    EXPECT_EQ(tabsFrameSize.Width(), TABS_PADDING * 2 + SWIPER_WIDTH);
     EXPECT_EQ(tabsFrameSize.Height(), layoutSize);
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure015
-* @tc.desc: test if height is adaptived when tabs has padding and overlap is true
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure015
+ * @tc.desc: test if height is adaptived when tabs has padding and overlap is true
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure015, TestSize.Level1)
 {
     /**
@@ -1178,8 +1164,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure015, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -1230,14 +1215,14 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure015, TestSize.Level1
     tabsLayoutAlgorithm->Measure(&layoutWrapper);
     auto tabsFrameSize = geometryNode->GetMarginFrameSize();
     EXPECT_EQ(tabsFrameSize.Width(), layoutSize);
-    EXPECT_EQ(tabsFrameSize.Height(), TABS_PADDING*2 + SWIPER_HEIGHT);
+    EXPECT_EQ(tabsFrameSize.Height(), TABS_PADDING * 2 + SWIPER_HEIGHT);
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure016
-* @tc.desc: test if width is adaptived when tabs has border and overlap is true
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure016
+ * @tc.desc: test if width is adaptived when tabs has border and overlap is true
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure016, TestSize.Level1)
 {
     /**
@@ -1257,8 +1242,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure016, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -1311,15 +1295,15 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure016, TestSize.Level1
      */
     tabsLayoutAlgorithm->Measure(&layoutWrapper);
     auto tabsFrameSize = geometryNode->GetMarginFrameSize();
-    EXPECT_EQ(tabsFrameSize.Width(), TABS_PADDING*2 + SWIPER_WIDTH);
+    EXPECT_EQ(tabsFrameSize.Width(), TABS_PADDING * 2 + SWIPER_WIDTH);
     EXPECT_EQ(tabsFrameSize.Height(), layoutSize);
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure017
-* @tc.desc: test if height is adaptived when tabs has border and overlap is true
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure017
+ * @tc.desc: test if height is adaptived when tabs has border and overlap is true
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure017, TestSize.Level1)
 {
     /**
@@ -1339,8 +1323,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure017, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -1394,14 +1377,14 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure017, TestSize.Level1
     tabsLayoutAlgorithm->Measure(&layoutWrapper);
     auto tabsFrameSize = geometryNode->GetMarginFrameSize();
     EXPECT_EQ(tabsFrameSize.Width(), layoutSize);
-    EXPECT_EQ(tabsFrameSize.Height(), TABS_PADDING*2 + SWIPER_HEIGHT);
+    EXPECT_EQ(tabsFrameSize.Height(), TABS_PADDING * 2 + SWIPER_HEIGHT);
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure018
-* @tc.desc: test if width is adaptived when tabs has padding and border, and overlap is true
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure018
+ * @tc.desc: test if width is adaptived when tabs has padding and border, and overlap is true
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure018, TestSize.Level1)
 {
     /**
@@ -1421,8 +1404,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure018, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -1475,15 +1457,15 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure018, TestSize.Level1
      */
     tabsLayoutAlgorithm->Measure(&layoutWrapper);
     auto tabsFrameSize = geometryNode->GetMarginFrameSize();
-    EXPECT_EQ(tabsFrameSize.Width(), TABS_PADDING*4 + SWIPER_WIDTH);
+    EXPECT_EQ(tabsFrameSize.Width(), TABS_PADDING * 4 + SWIPER_WIDTH);
     EXPECT_EQ(tabsFrameSize.Height(), layoutSize);
 }
 
 /**
-* @tc.name: TabsLayoutAlgorithmMeasure019
-* @tc.desc: test if height is adaptived when tabs has padding and border, and overlap is true
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsLayoutAlgorithmMeasure019
+ * @tc.desc: test if height is adaptived when tabs has padding and border, and overlap is true
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure019, TestSize.Level1)
 {
     /**
@@ -1503,8 +1485,7 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure019, TestSize.Level1
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;
@@ -1557,6 +1538,6 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure019, TestSize.Level1
     tabsLayoutAlgorithm->Measure(&layoutWrapper);
     auto tabsFrameSize = geometryNode->GetMarginFrameSize();
     EXPECT_EQ(tabsFrameSize.Width(), layoutSize);
-    EXPECT_EQ(tabsFrameSize.Height(), TABS_PADDING*4 + SWIPER_HEIGHT);
+    EXPECT_EQ(tabsFrameSize.Height(), TABS_PADDING * 4 + SWIPER_HEIGHT);
 }
 } // namespace OHOS::Ace::NG

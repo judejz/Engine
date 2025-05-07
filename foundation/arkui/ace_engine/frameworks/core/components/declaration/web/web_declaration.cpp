@@ -92,12 +92,8 @@ void WebDeclaration::CallSpecializedMethod(const std::string& method, const std:
     }
 
     // Operator map for method
-    static const std::unordered_map<std::string,
-            void (*)(WebMethod&, const std::string&)>
-            methedOperators = {
-            { DOM_METHOD_RELOAD, [](WebMethod& webMethod, const std::string& args) {
-                webMethod.Reload();
-            } },
+    static const std::unordered_map<std::string, void (*)(WebMethod&, const std::string&)> methedOperators = {
+        { DOM_METHOD_RELOAD, [](WebMethod& webMethod, const std::string& args) { webMethod.Reload(); } },
     };
     auto operatorIter = methedOperators.find(method);
     if (operatorIter != methedOperators.end()) {

@@ -15,31 +15,27 @@
 
 #include "decorator.h"
 
-#include <ir/expression.h>
 #include <ir/astDump.h>
+#include <ir/expression.h>
 
 namespace panda::es2panda::ir {
 
-void Decorator::Iterate(const NodeTraverser &cb) const
-{
-    cb(expr_);
-}
+void Decorator::Iterate(const NodeTraverser &cb) const { cb(expr_); }
 
-void Decorator::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "Decorator"}, {"expression", expr_}});
+void Decorator::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "Decorator"}, {"expression", expr_}});
 }
 
 void Decorator::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *Decorator::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+Decorator::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void Decorator::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    expr_ = std::get<ir::AstNode *>(cb(expr_))->AsExpression();
+void Decorator::UpdateSelf(const NodeUpdater &cb,
+                           [[maybe_unused]] binder::Binder *binder) {
+  expr_ = std::get<ir::AstNode *>(cb(expr_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

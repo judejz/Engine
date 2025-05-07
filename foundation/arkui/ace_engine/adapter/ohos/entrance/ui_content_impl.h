@@ -25,20 +25,20 @@
 #include "interfaces/inner_api/ace/ui_content.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
 #include "interfaces/inner_api/ui_session/ui_content_stub_impl.h"
+#include "iremote_object.h"
 #include "key_event.h"
 #include "native_engine/native_engine.h"
 #include "native_engine/native_value.h"
 #include "wm/window.h"
 
-#include "adapter/ohos/entrance/distributed_ui_manager.h"
 #include "adapter/ohos/entrance/ace_viewport_config.h"
+#include "adapter/ohos/entrance/distributed_ui_manager.h"
 #include "base/thread/task_executor.h"
 #include "base/view_data/view_data_wrap.h"
 #include "core/common/asset_manager_impl.h"
 #include "core/common/render_boundary_manager.h"
 #include "core/common/update_config_manager.h"
 #include "core/components/common/properties/popup_param.h"
-#include "iremote_object.h"
 
 namespace OHOS::Accessibility {
 class AccessibilityElementInfo;
@@ -218,8 +218,8 @@ public:
 
     void UpdateResource() override;
 
-    int32_t CreateModalUIExtension(const AAFwk::Want& want,
-        const ModalUIExtensionCallbacks& callbacks, const ModalUIExtensionConfig& config) override;
+    int32_t CreateModalUIExtension(const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks,
+        const ModalUIExtensionConfig& config) override;
     void CloseModalUIExtension(int32_t sessionId) override;
 
     void SetParentToken(sptr<IRemoteObject> token) override;
@@ -230,27 +230,23 @@ public:
     bool DumpViewData(const RefPtr<NG::FrameNode>& node, RefPtr<ViewDataWrap> viewDataWrap,
         bool skipSubAutoFillContainer = false, bool needsRecordData = false);
 
-    void SearchElementInfoByAccessibilityId(
-        int64_t elementId, int32_t mode,
-        int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output) override;
-
-    void SearchElementInfosByText(
-        int64_t elementId, const std::string& text, int64_t baseParent,
+    void SearchElementInfoByAccessibilityId(int64_t elementId, int32_t mode, int64_t baseParent,
         std::list<Accessibility::AccessibilityElementInfo>& output) override;
 
-    void FindFocusedElementInfo(
-        int64_t elementId, int32_t focusType,
-        int64_t baseParent, Accessibility::AccessibilityElementInfo& output) override;
+    void SearchElementInfosByText(int64_t elementId, const std::string& text, int64_t baseParent,
+        std::list<Accessibility::AccessibilityElementInfo>& output) override;
 
-    void FocusMoveSearch(
-        int64_t elementId, int32_t direction,
-        int64_t baseParent, Accessibility::AccessibilityElementInfo& output) override;
+    void FindFocusedElementInfo(int64_t elementId, int32_t focusType, int64_t baseParent,
+        Accessibility::AccessibilityElementInfo& output) override;
+
+    void FocusMoveSearch(int64_t elementId, int32_t direction, int64_t baseParent,
+        Accessibility::AccessibilityElementInfo& output) override;
 
     bool NotifyExecuteAction(int64_t elementId, const std::map<std::string, std::string>& actionArguments,
         int32_t action, int64_t offset) override;
 
-    void HandleAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType,
-        int32_t eventType, int64_t timeMs) override;
+    void HandleAccessibilityHoverEvent(
+        float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs) override;
 
     int32_t GetInstanceId() override
     {
@@ -262,8 +258,8 @@ public:
     void RecoverForm(const std::string& statusData) override;
     Shadow GetPopupShadow();
 
-    int32_t CreateCustomPopupUIExtension(const AAFwk::Want& want,
-        const ModalUIExtensionCallbacks& callbacks, const CustomPopupUIExtensionConfig& config) override;
+    int32_t CreateCustomPopupUIExtension(const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks,
+        const CustomPopupUIExtensionConfig& config) override;
     void DestroyCustomPopupUIExtension(int32_t nodeId) override;
     void UpdateCustomPopupUIExtension(const CustomPopupUIExtensionConfig& config) override;
 

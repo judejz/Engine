@@ -18,6 +18,7 @@
 
 #include <parcel.h>
 #include <refbase.h>
+
 #include "animation/rs_animation_common.h"
 #include "animation/rs_animation_fraction.h"
 #include "common/rs_macros.h"

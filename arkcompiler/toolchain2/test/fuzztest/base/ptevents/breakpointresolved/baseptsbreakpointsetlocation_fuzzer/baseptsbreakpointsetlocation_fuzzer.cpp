@@ -15,9 +15,9 @@
 
 #include "baseptsbreakpointsetlocation_fuzzer.h"
 #include "ecmascript/napi/include/jsnapi.h"
+#include "test/fuzztest/common_fuzzer/common_fuzzer.h"
 #include "tooling/base/pt_events.h"
 #include "tooling/dispatcher.h"
-#include "test/fuzztest/common_fuzzer/common_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
@@ -26,37 +26,35 @@ using namespace panda::ecmascript::tooling;
 #define MAXBYTELEN sizeof(int32_t)
 
 namespace OHOS {
-    void BasePtsBreakpointSetLocationFuzzTest(const uint8_t* data, size_t size)
-    {
-        auto cn = std::make_unique<common_fuzzer>();
-        auto vm = cn->GetEcvm();
-        int index = 0;
-        int32_t sid = 2;
-        std::string str(data, data + size);
-        if (size <= 0) {
-            return;
-        }
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&index, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        BreakpointResolved breakpointResolved;
-        auto location = std::make_unique<Location>();
-        location->SetScriptId(sid).SetLine(index);
-        breakpointResolved.SetBreakpointId("00").SetLocation(std::move(location));
-        std::unique_ptr<PtJson> json = breakpointResolved.ToJson();
-        breakpointResolved.SetLocation(Location::Create(*json));
-        cn->DestroyEcvm(vm);
-    }
+void BasePtsBreakpointSetLocationFuzzTest(const uint8_t *data, size_t size) {
+  auto cn = std::make_unique<common_fuzzer>();
+  auto vm = cn->GetEcvm();
+  int index = 0;
+  int32_t sid = 2;
+  std::string str(data, data + size);
+  if (size <= 0) {
+    return;
+  }
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&index, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  BreakpointResolved breakpointResolved;
+  auto location = std::make_unique<Location>();
+  location->SetScriptId(sid).SetLine(index);
+  breakpointResolved.SetBreakpointId("00").SetLocation(std::move(location));
+  std::unique_ptr<PtJson> json = breakpointResolved.ToJson();
+  breakpointResolved.SetLocation(Location::Create(*json));
+  cn->DestroyEcvm(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BasePtsBreakpointSetLocationFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BasePtsBreakpointSetLocationFuzzTest(data, size);
+  return 0;
 }

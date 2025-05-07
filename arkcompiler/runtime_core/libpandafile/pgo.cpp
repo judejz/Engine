@@ -25,7 +25,7 @@ std::string ProfileOptimizer::GetNameInfo(const std::unique_ptr<BaseItem> &item)
     std::string identity;
     if (item->GetName() == CLASS_ITEM) {
         identity = static_cast<ClassItem *>(item.get())->GetNameItem()->GetData();
-        ASSERT(identity.find('L') == 0);                        // the first character must be 'L'
+        ASSERT(identity.find('L') == 0);  // the first character must be 'L'
         // must end with ";\0",2 indicates the end mark of the count
         ASSERT(identity.find(";\0") == identity.length() - 2);
         // remove 'L' and ";\0",3 indicates the number of characters that need to be removed
@@ -62,7 +62,7 @@ bool ProfileOptimizer::ParseProfileData()
         LOG(ERROR, PANDAFILE) << "failed to resolve profile file path: " << profile_file_path_;
         return false;
     }
-    
+
     std::ifstream file;
     file.open(path, std::ios::in);
     if (!file.is_open()) {

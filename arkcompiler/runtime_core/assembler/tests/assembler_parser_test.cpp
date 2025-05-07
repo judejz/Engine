@@ -26,8 +26,7 @@ namespace panda::pandasm {
 
 using namespace panda::pandasm;
 
-class ParserTest : public testing::Test {
-};
+class ParserTest : public testing::Test {};
 
 /**
  * @tc.name: parser_test_001
@@ -1841,13 +1840,13 @@ HWTEST_F(ParserTest, parser_test_054, TestSize.Level1)
 
     auto item = p.Parse(v);
     EXPECT_EQ(item.Value().literalarray_table.at("array").literals_[0].tag_, panda::panda_file::LiteralTag::ARRAY_U1);
-    EXPECT_EQ(
-        static_cast<uint64_t>(std::get<bool>(item.Value().literalarray_table.at("array").literals_[0].value_)), true);
+    EXPECT_EQ(static_cast<uint64_t>(std::get<bool>(item.Value().literalarray_table.at("array").literals_[0].value_)),
+              true);
     EXPECT_EQ(item.Value().literalarray_table.at("array").literals_[1].tag_, panda::panda_file::LiteralTag::ARRAY_U8);
     int8_t u8 = 2;
     int8_t i8 = -30;
-    EXPECT_EQ(
-        static_cast<uint8_t>(std::get<uint8_t>(item.Value().literalarray_table.at("array").literals_[1].value_)), u8);
+    EXPECT_EQ(static_cast<uint8_t>(std::get<uint8_t>(item.Value().literalarray_table.at("array").literals_[1].value_)),
+              u8);
     EXPECT_EQ(item.Value().literalarray_table.at("array").literals_[2].tag_, panda::panda_file::LiteralTag::ARRAY_I8);
     EXPECT_EQ(static_cast<int8_t>(std::get<uint8_t>(item.Value().literalarray_table.at("array").literals_[2].value_)),
               i8);
@@ -1865,10 +1864,10 @@ HWTEST_F(ParserTest, parser_test_054, TestSize.Level1)
     int32_t i32 = -700000;
     EXPECT_EQ(
         static_cast<uint32_t>(std::get<uint32_t>(item.Value().literalarray_table.at("array").literals_[5].value_)),
-       ui32);
+        ui32);
     EXPECT_EQ(item.Value().literalarray_table.at("array").literals_[6].tag_, panda::panda_file::LiteralTag::ARRAY_I32);
     EXPECT_EQ(static_cast<int32_t>(std::get<uint32_t>(item.Value().literalarray_table.at("array").literals_[6].value_)),
-             i32);
+              i32);
     EXPECT_EQ(item.Value().literalarray_table.at("array").literals_[7].tag_, panda::panda_file::LiteralTag::ARRAY_U64);
     uint64_t ui64 = 8000000;
     int64_t i64 = -90000000;
@@ -2412,4 +2411,4 @@ HWTEST_F(ParserTest, parser_test_064, TestSize.Level1)
 
     EXPECT_EQ(p.ShowError().err, Error::ErrorType::ERR_NONE);
 }
-}
+}  // namespace panda::pandasm

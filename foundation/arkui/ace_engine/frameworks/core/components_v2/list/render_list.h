@@ -27,8 +27,8 @@
 #include "core/components/scroll/scroll_edge_effect.h"
 #include "core/components/scroll/scrollable.h"
 #include "core/components_v2/list/list_component.h"
-#include "core/components_v2/list/render_list_item.h"
 #include "core/components_v2/list/list_item_generator.h"
+#include "core/components_v2/list/render_list_item.h"
 #include "core/gestures/raw_recognizer.h"
 #include "core/pipeline/base/render_node.h"
 
@@ -340,7 +340,7 @@ protected:
     void ResetEdgeEffect();
     void SetEdgeEffectAttribute();
     void CalculateMainScrollExtent(double curMainPos, double mainSize);
-    bool GetCurMainPosAndMainSize(double &curMainPos, double &mainSize);
+    bool GetCurMainPosAndMainSize(double& curMainPos, double& mainSize);
 
     // notify start position in global main axis when drag start
     void ProcessDragStart(double startPosition);
@@ -467,7 +467,7 @@ private:
     static void SetChildPosition(RefPtr<RenderNode> child, const Offset& offset);
     void AddChildItem(RefPtr<RenderNode> child);
     void AdjustForReachEnd(double mainSize, double curMainPos);
-    void AdjustForReachStart(double &curMainPos);
+    void AdjustForReachStart(double& curMainPos);
     Dimension listSpace_;
     double realMainSize_ = 0.0; // Real size of main axis.
     size_t startCachedCount_ = 0;

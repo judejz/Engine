@@ -16,14 +16,14 @@
 #ifndef AUDIO_STRATEGY_ROUTER_PARSER_H
 #define AUDIO_STRATEGY_ROUTER_PARSER_H
 
-#include <unordered_map>
-#include <string>
-#include <sstream>
 #include <libxml/parser.h>
 #include <libxml/tree.h>
+#include <sstream>
+#include <string>
+#include <unordered_map>
 
-#include "audio_policy_log.h"
 #include "audio_info.h"
+#include "audio_policy_log.h"
 #include "iport_observer.h"
 #include "parser.h"
 #include "router_base.h"
@@ -33,39 +33,40 @@ namespace AudioStandard {
 using namespace std;
 class AudioStrategyRouterParser : public Parser {
 public:
-    static constexpr char DEVICE_CONFIG_FILE[] = "system/etc/audio/audio_strategy_router.xml";
+  static constexpr char DEVICE_CONFIG_FILE[] =
+      "system/etc/audio/audio_strategy_router.xml";
 
-    bool LoadConfiguration() final;
-    bool Parse() final;
-    void Destroy() final;
+  bool LoadConfiguration() final;
+  bool Parse() final;
+  void Destroy() final;
 
-    AudioStrategyRouterParser()
-    {
-        AUDIO_DEBUG_LOG("AudioStrategyRouterParser ctor");
-    }
+  AudioStrategyRouterParser() {
+    AUDIO_DEBUG_LOG("AudioStrategyRouterParser ctor");
+  }
 
-    ~AudioStrategyRouterParser()
-    {
-        AUDIO_DEBUG_LOG("AudioStrategyRouterParser dtor");
-        Destroy();
-    }
+  ~AudioStrategyRouterParser() {
+    AUDIO_DEBUG_LOG("AudioStrategyRouterParser dtor");
+    Destroy();
+  }
 
-    std::vector<std::unique_ptr<RouterBase>> mediaRenderRouters_;
-    std::vector<std::unique_ptr<RouterBase>> callRenderRouters_;
-    std::vector<std::unique_ptr<RouterBase>> callCaptureRouters_;
-    std::vector<std::unique_ptr<RouterBase>> ringRenderRouters_;
-    std::vector<std::unique_ptr<RouterBase>> toneRenderRouters_;
-    std::vector<std::unique_ptr<RouterBase>> recordCaptureRouters_;
-    std::vector<std::unique_ptr<RouterBase>> voiceMessageRouters_;
+  std::vector<std::unique_ptr<RouterBase>> mediaRenderRouters_;
+  std::vector<std::unique_ptr<RouterBase>> callRenderRouters_;
+  std::vector<std::unique_ptr<RouterBase>> callCaptureRouters_;
+  std::vector<std::unique_ptr<RouterBase>> ringRenderRouters_;
+  std::vector<std::unique_ptr<RouterBase>> toneRenderRouters_;
+  std::vector<std::unique_ptr<RouterBase>> recordCaptureRouters_;
+  std::vector<std::unique_ptr<RouterBase>> voiceMessageRouters_;
 
 private:
-    bool ParseInternal(xmlNode *node);
-    void ParserStrategyInfo(xmlNode *node);
-    void AddRouters(std::vector<std::unique_ptr<RouterBase>> &routers, string &routeName);
-    string ExtractPropertyValue(const string &propName, xmlNode *node);
-    std::vector<std::string> split(const std::string &line, const std::string &sep);
+  bool ParseInternal(xmlNode *node);
+  void ParserStrategyInfo(xmlNode *node);
+  void AddRouters(std::vector<std::unique_ptr<RouterBase>> &routers,
+                  string &routeName);
+  string ExtractPropertyValue(const string &propName, xmlNode *node);
+  std::vector<std::string> split(const std::string &line,
+                                 const std::string &sep);
 
-    xmlDoc *doc_;
+  xmlDoc *doc_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

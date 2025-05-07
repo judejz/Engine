@@ -84,7 +84,7 @@ void InitHandler()
         return;
     }
 
-    auto func = reinterpret_cast<void(*)()>(dlsym(handle, "OnAceLoaded"));
+    auto func = reinterpret_cast<void (*)()>(dlsym(handle, "OnAceLoaded"));
     if (func == nullptr) {
         TAG_LOGI(AceLogTag::ACE_UIEVENT, "Failed to find func, reason: %{public}sn", dlerror());
         dlclose(handle);
@@ -111,5 +111,5 @@ void DeInit()
         g_loaded = false;
     }
 }
-} // namespace OHOS::Ace::Recorder
+} // namespace Recorder
 } // namespace OHOS::Ace

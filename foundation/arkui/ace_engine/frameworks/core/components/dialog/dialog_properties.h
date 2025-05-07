@@ -21,12 +21,12 @@
 #include "base/geometry/dimension_offset.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/shadow.h"
+#include "core/components/common/properties/text_style.h"
 #include "core/components_ng/event/click_event.h"
 #include "core/components_ng/property/border_property.h"
 #include "core/components_ng/property/transition_property.h"
 #include "core/event/ace_event_handler.h"
 #include "core/pipeline/base/component.h"
-#include "core/components/common/properties/text_style.h"
 
 namespace OHOS::Ace {
 
@@ -216,15 +216,15 @@ struct DialogProperties {
     bool autoCancel = true;               // pop dialog when click mask if autoCancel is true.
     bool customStyle = false;             // when true, dialog doesn't paint background or constraint child size.
     bool isMenu = false;
-    bool isSelect = false;                // init checkbox state
+    bool isSelect = false; // init checkbox state
     std::vector<ButtonInfo> buttons;
-    std::function<void()> onCancel;       // NG cancel callback
-    std::function<void(const int32_t& info)> onWillDismiss; // Cancel Dismiss Callback
-    std::function<void(int32_t, int32_t)> onSuccess;      // NG prompt success callback
-    std::function<void(const bool)> onChange;             // onChange success callback
-    std::function<void(DialogProperties&)> onLanguageChange;    // onLanguageChange callback
-    DialogAlignment alignment = DialogAlignment::DEFAULT; // Alignment of dialog.
-    DimensionOffset offset;                               // Offset which base on alignment of Dialog.
+    std::function<void()> onCancel;                          // NG cancel callback
+    std::function<void(const int32_t& info)> onWillDismiss;  // Cancel Dismiss Callback
+    std::function<void(int32_t, int32_t)> onSuccess;         // NG prompt success callback
+    std::function<void(const bool)> onChange;                // onChange success callback
+    std::function<void(DialogProperties&)> onLanguageChange; // onLanguageChange callback
+    DialogAlignment alignment = DialogAlignment::DEFAULT;    // Alignment of dialog.
+    DimensionOffset offset;                                  // Offset which base on alignment of Dialog.
     int32_t gridCount = -1;
     std::optional<Color> maskColor;
     std::optional<Color> backgroundColor;
@@ -236,7 +236,7 @@ struct DialogProperties {
     bool isMask = false;
     bool isModal = true;
     bool isScenceBoardDialog = false;
-    bool isSysBlurStyle = true;           // init use sysBlurStyle
+    bool isSysBlurStyle = true; // init use sysBlurStyle
     std::function<void()> customBuilder;
     std::optional<int32_t> backgroundBlurStyle;
     std::optional<NG::BorderWidthProperty> borderWidth;
@@ -254,7 +254,7 @@ struct DialogProperties {
 #endif
 
     // These attributes is used for CustomDialog.
-    RefPtr<AceType> customComponent;         // Used for CustomDialog in declarative.
+    RefPtr<AceType> customComponent;           // Used for CustomDialog in declarative.
     std::function<void(bool)> onStatusChanged; // Called when dialog appear or disappear.
 
     // These attributes is used for ActionSheet.

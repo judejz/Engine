@@ -25,7 +25,8 @@
 namespace OHOS {
 namespace CertFramework {
 
-bool BuildX509CrlMatchParams(napi_env env, napi_value arg, HcfX509CrlMatchParams *&matchParams);
+bool BuildX509CrlMatchParams(napi_env env, napi_value arg,
+                             HcfX509CrlMatchParams *&matchParams);
 void FreeX509CrlMatchParams(HcfX509CrlMatchParams *&matchParams);
 
 } // namespace CertFramework

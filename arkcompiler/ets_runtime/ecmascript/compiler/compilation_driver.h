@@ -27,150 +27,142 @@ struct LOptions;
 class Module;
 class CompilationDriver {
 public:
-    CompilationDriver(PGOProfilerDecoder &profilerDecoder,
-                      BytecodeInfoCollector* collector,
-                      AOTFileGenerator *fileGenerator,
-                      const std::string &fileName,
-                      const std::string &triple,
-                      LOptions *lOptions,
-                      CompilerLog *log,
-                      bool outputAsm,
-                      size_t maxMethodsInModule);
-    ~CompilationDriver() = default;
+  CompilationDriver(PGOProfilerDecoder &profilerDecoder,
+                    BytecodeInfoCollector *collector,
+                    AOTFileGenerator *fileGenerator,
+                    const std::string &fileName, const std::string &triple,
+                    LOptions *lOptions, CompilerLog *log, bool outputAsm,
+                    size_t maxMethodsInModule);
+  ~CompilationDriver() = default;
 
-    NO_COPY_SEMANTIC(CompilationDriver);
-    NO_MOVE_SEMANTIC(CompilationDriver);
+  NO_COPY_SEMANTIC(CompilationDriver);
+  NO_MOVE_SEMANTIC(CompilationDriver);
 
-    bool IsPGOLoaded() const
-    {
-        return pfDecoder_.IsLoaded();
-    }
+  bool IsPGOLoaded() const { return pfDecoder_.IsLoaded(); }
 
-    template <class Callback>
-    void CompileMethod(const Callback &cb,
-                       const CString &recordName,
-                       const std::string &methodName,
-                       MethodLiteral *methodLiteral,
-                       uint32_t methodOffset,
-                       const MethodPcInfo &methodPcInfo,
-                       MethodInfo &methodInfo)
-    {
-        Module *module = GetModule();
-        cb(recordName, methodName, methodLiteral, methodOffset,
-            methodPcInfo, methodInfo, module);
-        IncCompiledMethod();
-        CompileModuleThenDestroyIfNeeded(false);
-    }
+  template <class Callback>
+  void CompileMethod(const Callback &cb, const CString &recordName,
+                     const std::string &methodName,
+                     MethodLiteral *methodLiteral, uint32_t methodOffset,
+                     const MethodPcInfo &methodPcInfo, MethodInfo &methodInfo) {
+    Module *module = GetModule();
+    cb(recordName, methodName, methodLiteral, methodOffset, methodPcInfo,
+       methodInfo, module);
+    IncCompiledMethod();
+    CompileModuleThenDestroyIfNeeded(false);
+  }
 
-    template <class Callback>
-    void Run(const CallMethodFlagMap &callMethonFlagMap, const Callback &cb)
-    {
-        SetCurrentCompilationFile();
-        const auto &methodPcInfos = bytecodeInfo_.GetMethodPcInfos();
-        for (auto &[methodId, methodInfo] : bytecodeInfo_.GetMethodList()) {
-            bytecodeInfo_.AddMethodOffsetToRecordName(methodId, methodInfo.GetRecordName());
-            auto &methodPcInfo = methodPcInfos[methodInfo.GetMethodPcInfoIndex()];
-            auto methodLiteral = jsPandaFile_->FindMethodLiteral(methodId);
-            if (methodLiteral == nullptr) {
-                continue;
-            }
-            const std::string methodName(MethodLiteral::GetMethodName(jsPandaFile_, methodLiteral->GetMethodId()));
-            if (!callMethonFlagMap.IsAotCompile(jsPandaFile_->GetNormalizedFileDesc(),
-                                                methodLiteral->GetMethodId().GetOffset())) {
-                bytecodeInfo_.AddSkippedMethod(methodId);
-            } else {
-                if (!methodInfo.IsCompiled()) {
-                    methodInfo.SetIsCompiled(true);
-                    CompileMethod(cb, methodInfo.GetRecordName(), methodName, methodLiteral,
-                        methodId, methodPcInfo, methodInfo);
-                }
-            }
+  template <class Callback>
+  void Run(const CallMethodFlagMap &callMethonFlagMap, const Callback &cb) {
+    SetCurrentCompilationFile();
+    const auto &methodPcInfos = bytecodeInfo_.GetMethodPcInfos();
+    for (auto &[methodId, methodInfo] : bytecodeInfo_.GetMethodList()) {
+      bytecodeInfo_.AddMethodOffsetToRecordName(methodId,
+                                                methodInfo.GetRecordName());
+      auto &methodPcInfo = methodPcInfos[methodInfo.GetMethodPcInfoIndex()];
+      auto methodLiteral = jsPandaFile_->FindMethodLiteral(methodId);
+      if (methodLiteral == nullptr) {
+        continue;
+      }
+      const std::string methodName(MethodLiteral::GetMethodName(
+          jsPandaFile_, methodLiteral->GetMethodId()));
+      if (!callMethonFlagMap.IsAotCompile(
+              jsPandaFile_->GetNormalizedFileDesc(),
+              methodLiteral->GetMethodId().GetOffset())) {
+        bytecodeInfo_.AddSkippedMethod(methodId);
+      } else {
+        if (!methodInfo.IsCompiled()) {
+          methodInfo.SetIsCompiled(true);
+          CompileMethod(cb, methodInfo.GetRecordName(), methodName,
+                        methodLiteral, methodId, methodPcInfo, methodInfo);
         }
-        CompileLastModuleThenDestroyIfNeeded();
-        StoreConstantPoolInfo();
+      }
     }
+    CompileLastModuleThenDestroyIfNeeded();
+    StoreConstantPoolInfo();
+  }
 
-    void FetchPGOMismatchResult();
+  void FetchPGOMismatchResult();
 
-    uint32_t GetCompilerMethodCount() const
-    {
-        return compiledMethodCnt_;
-    }
+  uint32_t GetCompilerMethodCount() const { return compiledMethodCnt_; }
+
 protected:
-    // add maxMethodsInModule_ functions in a module and when a module is
-    // full(maxMethodsInModule_ functions have been put into) or the module is the last module,
-    // compile it and the destroy it.
-    Module *GetModule();
+  // add maxMethodsInModule_ functions in a module and when a module is
+  // full(maxMethodsInModule_ functions have been put into) or the module is the
+  // last module, compile it and the destroy it.
+  Module *GetModule();
 
-    void IncCompiledMethod();
+  void IncCompiledMethod();
 
-    bool IsCurModuleFull() const;
+  bool IsCurModuleFull() const;
 
-    void CompileModuleThenDestroyIfNeeded(bool isJit = false);
+  void CompileModuleThenDestroyIfNeeded(bool isJit = false);
 
-    void CompileLastModuleThenDestroyIfNeeded();
+  void CompileLastModuleThenDestroyIfNeeded();
 
-    std::vector<std::string> SplitString(const std::string &str, const char ch) const;
+  std::vector<std::string> SplitString(const std::string &str,
+                                       const char ch) const;
 
-    void SetCurrentCompilationFile() const;
+  void SetCurrentCompilationFile() const;
 
-    void StoreConstantPoolInfo() const;
+  void StoreConstantPoolInfo() const;
 
-    CompilationEnv *compilationEnv_ {nullptr};
-    const JSPandaFile *jsPandaFile_ {nullptr};
-    PGOProfilerDecoder &pfDecoder_;
-    BytecodeInfoCollector* collector_;
-    BCInfo &bytecodeInfo_;
-    uint32_t compiledMethodCnt_ {0};
-    AOTFileGenerator *fileGenerator_ {nullptr};
-    std::string fileName_ {};
-    std::string triple_ {};
-    LOptions *lOptions_ {nullptr};
-    CompilerLog *log_ {nullptr};
-    bool outputAsm_ {false};
-    size_t maxMethodsInModule_ {0};
+  CompilationEnv *compilationEnv_{nullptr};
+  const JSPandaFile *jsPandaFile_{nullptr};
+  PGOProfilerDecoder &pfDecoder_;
+  BytecodeInfoCollector *collector_;
+  BCInfo &bytecodeInfo_;
+  uint32_t compiledMethodCnt_{0};
+  AOTFileGenerator *fileGenerator_{nullptr};
+  std::string fileName_{};
+  std::string triple_{};
+  LOptions *lOptions_{nullptr};
+  CompilerLog *log_{nullptr};
+  bool outputAsm_{false};
+  size_t maxMethodsInModule_{0};
 };
 
 class JitCompilationDriver : public CompilationDriver {
 public:
-    JitCompilationDriver(PGOProfilerDecoder &profilerDecoder,
-                         BytecodeInfoCollector* collector,
-                         AOTFileGenerator *fileGenerator,
-                         const std::string &fileName,
-                         const std::string &triple,
-                         LOptions *lOptions,
-                         CompilerLog *log,
-                         bool outputAsm,
-                         size_t maxMethodsInModule)
-        : CompilationDriver(profilerDecoder, collector, fileGenerator, fileName, triple, lOptions,
-                            log, outputAsm, maxMethodsInModule) { };
-    ~JitCompilationDriver() = default;
-    bool RunCg();
-    Module *GetModule();
+  JitCompilationDriver(PGOProfilerDecoder &profilerDecoder,
+                       BytecodeInfoCollector *collector,
+                       AOTFileGenerator *fileGenerator,
+                       const std::string &fileName, const std::string &triple,
+                       LOptions *lOptions, CompilerLog *log, bool outputAsm,
+                       size_t maxMethodsInModule)
+      : CompilationDriver(profilerDecoder, collector, fileGenerator, fileName,
+                          triple, lOptions, log, outputAsm,
+                          maxMethodsInModule){};
+  ~JitCompilationDriver() = default;
+  bool RunCg();
+  Module *GetModule();
 
-    template <class Callback>
-    bool CompileMethod(const JSPandaFile *jsPandaFile, MethodLiteral *methodLiteral,
-                       JSHandle<ProfileTypeInfo> &profileTypeInfo, const uint8_t *pcStart,
-                       const panda_file::File::Header *header, ApEntityId abcId, const Callback &cb)
-    {
-        SetCurrentCompilationFile();
-        if (methodLiteral == nullptr) {
-            return false;
-        }
-        const std::string methodName(MethodLiteral::GetMethodName(jsPandaFile, methodLiteral->GetMethodId()));
-
-        auto &methodList = bytecodeInfo_.GetMethodList();
-        const auto &methodPcInfos = bytecodeInfo_.GetMethodPcInfos();
-        auto &methodInfo = methodList.at(methodLiteral->GetMethodId().GetOffset());
-
-        auto &methodPcInfo = methodPcInfos[methodInfo.GetMethodPcInfoIndex()];
-        auto methodOffset = methodLiteral->GetMethodId().GetOffset();
-        bytecodeInfo_.EraseSkippedMethod(methodOffset);
-
-        Module *module = GetModule();
-        return cb(bytecodeInfo_.GetRecordNameWithIndex(0), methodName, methodLiteral, profileTypeInfo,
-            methodOffset, methodPcInfo, methodInfo, module, pcStart, header, abcId);
+  template <class Callback>
+  bool
+  CompileMethod(const JSPandaFile *jsPandaFile, MethodLiteral *methodLiteral,
+                JSHandle<ProfileTypeInfo> &profileTypeInfo,
+                const uint8_t *pcStart, const panda_file::File::Header *header,
+                ApEntityId abcId, const Callback &cb) {
+    SetCurrentCompilationFile();
+    if (methodLiteral == nullptr) {
+      return false;
     }
+    const std::string methodName(MethodLiteral::GetMethodName(
+        jsPandaFile, methodLiteral->GetMethodId()));
+
+    auto &methodList = bytecodeInfo_.GetMethodList();
+    const auto &methodPcInfos = bytecodeInfo_.GetMethodPcInfos();
+    auto &methodInfo = methodList.at(methodLiteral->GetMethodId().GetOffset());
+
+    auto &methodPcInfo = methodPcInfos[methodInfo.GetMethodPcInfoIndex()];
+    auto methodOffset = methodLiteral->GetMethodId().GetOffset();
+    bytecodeInfo_.EraseSkippedMethod(methodOffset);
+
+    Module *module = GetModule();
+    return cb(bytecodeInfo_.GetRecordNameWithIndex(0), methodName,
+              methodLiteral, profileTypeInfo, methodOffset, methodPcInfo,
+              methodInfo, module, pcStart, header, abcId);
+  }
 };
 } // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_COMPILATION_DRIVER_H
+#endif // ECMASCRIPT_COMPILER_COMPILATION_DRIVER_H

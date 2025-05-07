@@ -17,108 +17,113 @@
 #define LIBPANDABASE_ECMASCRIPT_MEM_CONTAINERS_H
 
 #include <deque>
+#include <functional>
 #include <list>
-#include <stack>
-#include <queue>
-#include <vector>
-#include <set>
-#include <string>
 #include <map>
+#include <queue>
+#include <set>
+#include <stack>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
-#include <functional>
+#include <vector>
 
 #include "ecmascript/mem/chunk_allocator.h"
 
 namespace panda::ecmascript {
-template<typename T>
+template <typename T>
 class PUBLIC_API ChunkVector : public std::vector<T, ChunkAllocator<T>> {
 public:
-    explicit ChunkVector(Chunk *chunk) : std::vector<T, ChunkAllocator<T>>(ChunkAllocator<T>(chunk)) {}
+  explicit ChunkVector(Chunk *chunk)
+      : std::vector<T, ChunkAllocator<T>>(ChunkAllocator<T>(chunk)) {}
 
-    ChunkVector(size_t size, Chunk *chunk) : std::vector<T, ChunkAllocator<T>>(size, T(), ChunkAllocator<T>(chunk)) {}
+  ChunkVector(size_t size, Chunk *chunk)
+      : std::vector<T, ChunkAllocator<T>>(size, T(), ChunkAllocator<T>(chunk)) {
+  }
 
-    ChunkVector(size_t size, T def, Chunk *chunk)
-        : std::vector<T, ChunkAllocator<T>>(size, def, ChunkAllocator<T>(chunk))
-    {
-    }
-    ~ChunkVector() = default;
-    NO_COPY_SEMANTIC(ChunkVector);
-    NO_MOVE_SEMANTIC(ChunkVector);
+  ChunkVector(size_t size, T def, Chunk *chunk)
+      : std::vector<T, ChunkAllocator<T>>(size, def, ChunkAllocator<T>(chunk)) {
+  }
+  ~ChunkVector() = default;
+  NO_COPY_SEMANTIC(ChunkVector);
+  NO_MOVE_SEMANTIC(ChunkVector);
 };
 
-template<typename T>
+template <typename T>
 class PUBLIC_API ChunkDeque : public std::deque<T, ChunkAllocator<T>> {
 public:
-    explicit ChunkDeque(Chunk *chunk) : std::deque<T, ChunkAllocator<T>>(ChunkAllocator<T>(chunk)) {}
-    ~ChunkDeque() = default;
+  explicit ChunkDeque(Chunk *chunk)
+      : std::deque<T, ChunkAllocator<T>>(ChunkAllocator<T>(chunk)) {}
+  ~ChunkDeque() = default;
 };
 
-template<typename T>
+template <typename T>
 class PUBLIC_API ChunkQueue : public std::queue<T, ChunkDeque<T>> {
 public:
-    explicit ChunkQueue(Chunk *chunk) : std::queue<T, ChunkDeque<T>>(ChunkDeque<T>(chunk)) {}
-    ~ChunkQueue() = default;
+  explicit ChunkQueue(Chunk *chunk)
+      : std::queue<T, ChunkDeque<T>>(ChunkDeque<T>(chunk)) {}
+  ~ChunkQueue() = default;
 };
 
-template<typename T>
+template <typename T>
 class PUBLIC_API ChunkStack : public std::stack<T, ChunkDeque<T>> {
 public:
-    explicit ChunkStack(Chunk *chunk) : std::stack<T, ChunkDeque<T>>(ChunkDeque<T>(chunk)) {}
-    ~ChunkStack() = default;
+  explicit ChunkStack(Chunk *chunk)
+      : std::stack<T, ChunkDeque<T>>(ChunkDeque<T>(chunk)) {}
+  ~ChunkStack() = default;
 };
 
-template<typename K, typename Compare = std::less<K>>
+template <typename K, typename Compare = std::less<K>>
 class PUBLIC_API ChunkSet : public std::set<K, Compare, ChunkAllocator<K>> {
 public:
-    // Constructs an empty set.
-    explicit ChunkSet(Chunk *chunk)
-        : std::set<K, Compare, ChunkAllocator<K>>(Compare(), ChunkAllocator<K>(chunk))
-    {
-    }
-    ~ChunkSet() = default;
+  // Constructs an empty set.
+  explicit ChunkSet(Chunk *chunk)
+      : std::set<K, Compare, ChunkAllocator<K>>(Compare(),
+                                                ChunkAllocator<K>(chunk)) {}
+  ~ChunkSet() = default;
 };
 
-template<typename K, typename V, typename Compare = std::less<K>>
-class PUBLIC_API ChunkMap : public std::map<K, V, Compare, ChunkAllocator<std::pair<const K, V>>> {
+template <typename K, typename V, typename Compare = std::less<K>>
+class PUBLIC_API ChunkMap
+    : public std::map<K, V, Compare, ChunkAllocator<std::pair<const K, V>>> {
 public:
-    // Constructs an empty map.
-    explicit ChunkMap(Chunk *chunk)
-        : std::map<K, V, Compare, ChunkAllocator<std::pair<const K, V>>>(Compare(),
-                                                                         ChunkAllocator<std::pair<const K, V>>(chunk))
-    {
-    }
-    ~ChunkMap() = default;
+  // Constructs an empty map.
+  explicit ChunkMap(Chunk *chunk)
+      : std::map<K, V, Compare, ChunkAllocator<std::pair<const K, V>>>(
+            Compare(), ChunkAllocator<std::pair<const K, V>>(chunk)) {}
+  ~ChunkMap() = default;
 };
 
-template<typename K, typename V, typename Hash = std::hash<K>, typename KeyEqual = std::equal_to<K>>
-class PUBLIC_API ChunkUnorderedMap : public std::unordered_map<K, V, Hash, KeyEqual,
-                                                               ChunkAllocator<std::pair<const K, V>>> {
+template <typename K, typename V, typename Hash = std::hash<K>,
+          typename KeyEqual = std::equal_to<K>>
+class PUBLIC_API ChunkUnorderedMap
+    : public std::unordered_map<K, V, Hash, KeyEqual,
+                                ChunkAllocator<std::pair<const K, V>>> {
 public:
-    // NOLINTNEXTLINE(readability-magic-numbers)
-    explicit ChunkUnorderedMap(Chunk *chunk, size_t bucket_count = 100)
-        : std::unordered_map<K, V, Hash, KeyEqual, ChunkAllocator<std::pair<const K, V>>>(
-              bucket_count, Hash(), KeyEqual(), ChunkAllocator<std::pair<const K, V>>(chunk))
-    {
-    }
-    ~ChunkUnorderedMap() = default;
-    NO_COPY_SEMANTIC(ChunkUnorderedMap);
-    NO_MOVE_SEMANTIC(ChunkUnorderedMap);
+  // NOLINTNEXTLINE(readability-magic-numbers)
+  explicit ChunkUnorderedMap(Chunk *chunk, size_t bucket_count = 100)
+      : std::unordered_map<K, V, Hash, KeyEqual,
+                           ChunkAllocator<std::pair<const K, V>>>(
+            bucket_count, Hash(), KeyEqual(),
+            ChunkAllocator<std::pair<const K, V>>(chunk)) {}
+  ~ChunkUnorderedMap() = default;
+  NO_COPY_SEMANTIC(ChunkUnorderedMap);
+  NO_MOVE_SEMANTIC(ChunkUnorderedMap);
 };
 
-template<typename K, typename V, typename Compare = std::less<K>>
-class PUBLIC_API ChunkMultimap : public std::multimap<K, V, Compare, ChunkAllocator<std::pair<const K, V>>> {
+template <typename K, typename V, typename Compare = std::less<K>>
+class PUBLIC_API ChunkMultimap
+    : public std::multimap<K, V, Compare,
+                           ChunkAllocator<std::pair<const K, V>>> {
 public:
-    // Constructs an empty multimap.
-    explicit ChunkMultimap(Chunk *chunk)
-        : std::multimap<K, V, Compare, ChunkAllocator<std::pair<const K, V>>>(
-              Compare(), ChunkAllocator<std::pair<const K, V>>(chunk))
-    {
-    }
-    ~ChunkMultimap() = default;
-    NO_COPY_SEMANTIC(ChunkMultimap);
-    NO_MOVE_SEMANTIC(ChunkMultimap);
+  // Constructs an empty multimap.
+  explicit ChunkMultimap(Chunk *chunk)
+      : std::multimap<K, V, Compare, ChunkAllocator<std::pair<const K, V>>>(
+            Compare(), ChunkAllocator<std::pair<const K, V>>(chunk)) {}
+  ~ChunkMultimap() = default;
+  NO_COPY_SEMANTIC(ChunkMultimap);
+  NO_MOVE_SEMANTIC(ChunkMultimap);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // LIBPANDABASE_ECMASCRIPT_MEM_CONTAINERS_H
+#endif // LIBPANDABASE_ECMASCRIPT_MEM_CONTAINERS_H

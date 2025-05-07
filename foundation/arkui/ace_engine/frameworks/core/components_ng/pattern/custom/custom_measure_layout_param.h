@@ -33,6 +33,7 @@ public:
     RefPtr<LayoutWrapper> GetOrCreateChild() const;
     LayoutConstraintF CreateChildConstraint() const;
     void UpdateSize(const SizeF& size);
+
 private:
     MeasureLayoutParam* parent_;
     int32_t index_ = 0;
@@ -68,6 +69,7 @@ public:
     virtual void Init() {}
     virtual void UpdateSize(int32_t index, const SizeF& size) {}
     virtual void Update(LayoutWrapper* layoutWrapper);
+
 private:
     LayoutWrapper* layoutWrapper_;
     std::vector<MeasureLayoutChild> children_;

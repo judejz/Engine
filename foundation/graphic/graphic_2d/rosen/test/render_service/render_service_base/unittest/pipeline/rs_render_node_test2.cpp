@@ -15,19 +15,20 @@
 
 #include <gtest/gtest.h>
 
+#include "offscreen_render/rs_offscreen_render_thread.h"
+#include "skia_adapter/skia_canvas.h"
+
 #include "common/rs_obj_abs_geometry.h"
 #include "drawable/rs_property_drawable_foreground.h"
-#include "offscreen_render/rs_offscreen_render_thread.h"
 #include "params/rs_render_params.h"
-#include "pipeline/rs_context.h"
 #include "pipeline/rs_canvas_render_node.h"
+#include "pipeline/rs_context.h"
 #include "pipeline/rs_dirty_region_manager.h"
 #include "pipeline/rs_display_render_node.h"
 #include "pipeline/rs_render_node.h"
 #include "pipeline/rs_render_thread_visitor.h"
 #include "pipeline/rs_root_render_node.h"
 #include "pipeline/rs_surface_render_node.h"
-#include "skia_adapter/skia_canvas.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -281,8 +282,8 @@ HWTEST_F(RSRenderNodeTest2, UpdateBufferDirtyRegion, TestSize.Level1)
 {
     RSRenderNode node(id, context);
     node.UpdateBufferDirtyRegion();
-    RectI dirtyRect{0, 0, 1000, 1000};
-    RectI drawRegion{0, 0, 1000, 1000};
+    RectI dirtyRect { 0, 0, 1000, 1000 };
+    RectI drawRegion { 0, 0, 1000, 1000 };
     node.UpdateBufferDirtyRegion(dirtyRect, drawRegion);
     ASSERT_TRUE(true);
 }
@@ -357,7 +358,7 @@ HWTEST_F(RSRenderNodeTest2, UpdateAbsDirtyRegion001, TestSize.Level1)
 {
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.UpdateAbsDirtyRegion(*rsDirtyManager, clipRect);
     ASSERT_TRUE(true);
 }
@@ -372,10 +373,10 @@ HWTEST_F(RSRenderNodeTest2, UpdateAbsDirtyRegion002, TestSize.Level1)
 {
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.isSelfDrawingNode_ = true;
-    node.absDrawRect_ = {1, 2, 3, 4};
-    node.oldAbsDrawRect_ = {2, 2, 3, 4};
+    node.absDrawRect_ = { 1, 2, 3, 4 };
+    node.oldAbsDrawRect_ = { 2, 2, 3, 4 };
     node.UpdateAbsDirtyRegion(*rsDirtyManager, clipRect);
     ASSERT_TRUE(true);
 }
@@ -390,10 +391,10 @@ HWTEST_F(RSRenderNodeTest2, UpdateAbsDirtyRegion003, TestSize.Level1)
 {
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.isSelfDrawingNode_ = true;
-    node.absDrawRect_ = {1, 2, 3, 4};
-    node.oldAbsDrawRect_ = {2, 2, 3, 4};
+    node.absDrawRect_ = { 1, 2, 3, 4 };
+    node.oldAbsDrawRect_ = { 2, 2, 3, 4 };
     node.shouldPaint_ = false;
     node.isLastVisible_ = true;
     node.UpdateAbsDirtyRegion(*rsDirtyManager, clipRect);
@@ -410,10 +411,10 @@ HWTEST_F(RSRenderNodeTest2, UpdateAbsDirtyRegion004, TestSize.Level1)
 {
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.isSelfDrawingNode_ = true;
-    node.absDrawRect_ = {1, 2, 3, 4};
-    node.oldAbsDrawRect_ = {2, 2, 3, 4};
+    node.absDrawRect_ = { 1, 2, 3, 4 };
+    node.oldAbsDrawRect_ = { 2, 2, 3, 4 };
     node.shouldPaint_ = true;
     node.isLastVisible_ = true;
     node.UpdateAbsDirtyRegion(*rsDirtyManager, clipRect);
@@ -430,7 +431,7 @@ HWTEST_F(RSRenderNodeTest2, UpdateDrawRectAndDirtyRegion001, TestSize.Level1)
 {
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     Drawing::Matrix matrix;
     node.SetDirty();
     ASSERT_EQ(node.UpdateDrawRectAndDirtyRegion(*rsDirtyManager, false, clipRect, matrix), true);
@@ -446,7 +447,7 @@ HWTEST_F(RSRenderNodeTest2, UpdateDrawRectAndDirtyRegion002, TestSize.Level1)
 {
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     Drawing::Matrix matrix;
     node.SetDirty();
     auto& properties = node.GetMutableRenderProperties();
@@ -470,7 +471,7 @@ HWTEST_F(RSRenderNodeTest2, UpdateDrawRectAndDirtyRegion002, TestSize.Level1)
 HWTEST_F(RSRenderNodeTest2, UpdateDrawRect001, TestSize.Level1)
 {
     RSRenderNode node(id, context);
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     Drawing::Matrix matrix;
     RSRenderNode parentNode(id + 1, context);
     bool accumGeoDirty = true;
@@ -487,7 +488,7 @@ HWTEST_F(RSRenderNodeTest2, UpdateDrawRect001, TestSize.Level1)
 HWTEST_F(RSRenderNodeTest2, UpdateDrawRect002, TestSize.Level1)
 {
     RSRenderNode node(id, context);
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     Drawing::Matrix matrix;
     auto& properties = node.GetMutableRenderProperties();
     properties.sandbox_ = std::make_unique<Sandbox>();
@@ -538,7 +539,7 @@ HWTEST_F(RSRenderNodeTest2, Update001, TestSize.Level1)
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
     std::shared_ptr<RSRenderNode> parentNode;
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.shouldPaint_ = false;
     node.isLastVisible_ = false;
     bool parentDirty = true;
@@ -556,7 +557,7 @@ HWTEST_F(RSRenderNodeTest2, Update002, TestSize.Level1)
     RSRenderNode node(id, context);
     std::shared_ptr<RSDirtyRegionManager> rsDirtyManager = std::make_shared<RSDirtyRegionManager>();
     std::shared_ptr<RSRenderNode> parentNode;
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.shouldPaint_ = true;
     node.isLastVisible_ = false;
     node.SetDirty();
@@ -594,8 +595,8 @@ HWTEST_F(RSRenderNodeTest2, GetMutableRenderProperties, TestSize.Level1)
 HWTEST_F(RSRenderNodeTest2, UpdateBufferDirtyRegion001, TestSize.Level1)
 {
     RSRenderNode node(id, context);
-    RectI dirtyRect{0, 0, 1000, 1000};
-    RectI drawRegion{0, 0, 1000, 1000};
+    RectI dirtyRect { 0, 0, 1000, 1000 };
+    RectI drawRegion { 0, 0, 1000, 1000 };
     ASSERT_EQ(node.UpdateBufferDirtyRegion(dirtyRect, drawRegion), false);
 }
 
@@ -681,7 +682,7 @@ HWTEST_F(RSRenderNodeTest2, MapAndUpdateChildrenRect002, TestSize.Level1)
     node.shouldPaint_ = false;
     auto& properties = node.GetMutableRenderProperties();
     properties.boundsGeo_ = std::make_shared<RSObjAbsGeometry>();
-    node.selfDrawRect_ = {0, 0, 1000, 1000};
+    node.selfDrawRect_ = { 0, 0, 1000, 1000 };
     node.MapAndUpdateChildrenRect();
     ASSERT_TRUE(true);
 }
@@ -701,9 +702,9 @@ HWTEST_F(RSRenderNodeTest2, MapAndUpdateChildrenRect003, TestSize.Level1)
     auto& properties = nodeTest->GetMutableRenderProperties();
     properties.boundsGeo_ = std::make_shared<RSObjAbsGeometry>();
     properties.SetClipToFrame(true);
-    surfaceNode->selfDrawRect_ = {0, 0, 1000, 1100};
-    surfaceNode->childrenRect_ = {0, 0, 1000, 1000};
-    nodeTest->selfDrawRect_ = {0, 0, 1000, 800};
+    surfaceNode->selfDrawRect_ = { 0, 0, 1000, 1100 };
+    surfaceNode->childrenRect_ = { 0, 0, 1000, 1000 };
+    nodeTest->selfDrawRect_ = { 0, 0, 1000, 800 };
     surfaceNode->parent_ = nodeTest;
     surfaceNode->MapAndUpdateChildrenRect();
     ASSERT_TRUE(true);
@@ -724,9 +725,9 @@ HWTEST_F(RSRenderNodeTest2, MapAndUpdateChildrenRect004, TestSize.Level1)
     auto& properties = nodeTest->GetMutableRenderProperties();
     properties.boundsGeo_ = std::make_shared<RSObjAbsGeometry>();
     properties.SetClipToFrame(false);
-    surfaceNode->selfDrawRect_ = {0, 0, 1000, 1100};
-    surfaceNode->childrenRect_ = {0, 0, 1000, 1000};
-    nodeTest->selfDrawRect_ = {0, 0, 1000, 800};
+    surfaceNode->selfDrawRect_ = { 0, 0, 1000, 1100 };
+    surfaceNode->childrenRect_ = { 0, 0, 1000, 1000 };
+    nodeTest->selfDrawRect_ = { 0, 0, 1000, 800 };
     surfaceNode->parent_ = nodeTest;
     surfaceNode->MapAndUpdateChildrenRect();
     ASSERT_TRUE(true);
@@ -750,7 +751,7 @@ HWTEST_F(RSRenderNodeTest2, MapAndUpdateChildrenRect005, TestSize.Level1)
     Vector2f vec2f(1.0f, 1.0f);
     inNode->GetMutableRenderProperties().sandbox_->position_ = vec2f;
     inNode->SetSharedTransitionParam(sharedTransitionParam);
-    inNode->selfDrawRect_ = {0, 0, 1000, 1000};
+    inNode->selfDrawRect_ = { 0, 0, 1000, 1000 };
     inNode->MapAndUpdateChildrenRect();
     ASSERT_TRUE(true);
 }
@@ -877,8 +878,8 @@ HWTEST_F(RSRenderNodeTest2, UpdateFilterRegionInSkippedSubTree001, TestSize.Leve
     RSBaseRenderNode subTreeRoot(id + 1, context);
     auto& properties1 = subTreeRoot.GetMutableRenderProperties();
     properties1.boundsGeo_ = std::make_shared<RSObjAbsGeometry>();
-    RectI filterRect{0, 0, 1000, 1000};
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI filterRect { 0, 0, 1000, 1000 };
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.UpdateFilterRegionInSkippedSubTree(*rsDirtyManager, subTreeRoot, filterRect, clipRect);
     ASSERT_TRUE(true);
 }
@@ -898,9 +899,9 @@ HWTEST_F(RSRenderNodeTest2, UpdateFilterRegionInSkippedSubTree002, TestSize.Leve
     RSBaseRenderNode subTreeRoot(id + 1, context);
     auto& properties1 = subTreeRoot.GetMutableRenderProperties();
     properties1.boundsGeo_ = std::make_shared<RSObjAbsGeometry>();
-    RectI filterRect{0, 0, 1000, 1000};
+    RectI filterRect { 0, 0, 1000, 1000 };
     node.lastFilterRegion_ = filterRect;
-    RectI clipRect{0, 0, 1000, 1000};
+    RectI clipRect { 0, 0, 1000, 1000 };
     node.UpdateFilterRegionInSkippedSubTree(*rsDirtyManager, subTreeRoot, filterRect, clipRect);
     ASSERT_TRUE(true);
 }

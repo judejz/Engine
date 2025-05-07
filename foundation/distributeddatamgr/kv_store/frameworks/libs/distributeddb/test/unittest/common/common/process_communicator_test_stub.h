@@ -16,10 +16,10 @@
 #ifndef PROCESSCOMMUNICATOR_TEST_STUB_H_H
 #define PROCESSCOMMUNICATOR_TEST_STUB_H_H
 
-#include <string>
-#include <vector>
 #include <cstdint>
 #include <functional>
+#include <string>
+#include <vector>
 
 #include "iprocess_communicator.h"
 #include "store_types.h"
@@ -27,66 +27,53 @@
 namespace DistributedDB {
 class ProcessCommunicatorTestStub : public IProcessCommunicator {
 public:
-    ProcessCommunicatorTestStub() {}
-    ~ProcessCommunicatorTestStub() override {}
+  ProcessCommunicatorTestStub() {}
+  ~ProcessCommunicatorTestStub() override {}
 
-    DBStatus Start(const std::string &processLabel) override
-    {
-        return OK;
-    }
+  DBStatus Start(const std::string &processLabel) override { return OK; }
 
-    // The Stop should only be called after Start successfully
-    DBStatus Stop() override
-    {
-        return OK;
-    }
+  // The Stop should only be called after Start successfully
+  DBStatus Stop() override { return OK; }
 
-    DBStatus RegOnDeviceChange(const OnDeviceChange &callback) override
-    {
-        return OK;
-    }
-    DBStatus RegOnDataReceive(const OnDataReceive &callback) override
-    {
-        return OK;
-    }
+  DBStatus RegOnDeviceChange(const OnDeviceChange &callback) override {
+    return OK;
+  }
+  DBStatus RegOnDataReceive(const OnDataReceive &callback) override {
+    return OK;
+  }
 
-    DBStatus SendData(const DeviceInfos &dstDevInfo, const uint8_t *data, uint32_t length) override
-    {
-        if (isCommErr) {
-            return COMM_FAILURE;
-        }
-        return OK;
+  DBStatus SendData(const DeviceInfos &dstDevInfo, const uint8_t *data,
+                    uint32_t length) override {
+    if (isCommErr) {
+      return COMM_FAILURE;
     }
+    return OK;
+  }
 
-    uint32_t GetMtuSize() override
-    {
-        return 1 * 1024 * 1024; // 1MB
-    }
+  uint32_t GetMtuSize() override {
+    return 1 * 1024 * 1024; // 1MB
+  }
 
-    DeviceInfos GetLocalDeviceInfos() override
-    {
-        DeviceInfos info;
-        info.identifier = "default";
-        return info;
-    }
+  DeviceInfos GetLocalDeviceInfos() override {
+    DeviceInfos info;
+    info.identifier = "default";
+    return info;
+  }
 
-    std::vector<DeviceInfos> GetRemoteOnlineDeviceInfosList() override
-    {
-        std::vector<DeviceInfos> info;
-        return info;
-    }
+  std::vector<DeviceInfos> GetRemoteOnlineDeviceInfosList() override {
+    std::vector<DeviceInfos> info;
+    return info;
+  }
 
-    bool IsSameProcessLabelStartedOnPeerDevice(const DeviceInfos &peerDevInfo) override
-    {
-        return true;
-    }
+  bool IsSameProcessLabelStartedOnPeerDevice(
+      const DeviceInfos &peerDevInfo) override {
+    return true;
+  }
 
-    void SetCommErr(bool commErr)
-    {
-        isCommErr = commErr;
-    }
+  void SetCommErr(bool commErr) { isCommErr = commErr; }
+
 private:
-    bool isCommErr = false;
+  bool isCommErr = false;
 };
 } // namespace DistributedDB
 

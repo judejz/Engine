@@ -17,9 +17,10 @@
 #define PLUGINS_REQUEST_IOS_CERTIFICATE_UTILS_H
 
 #import <Foundation/Foundation.h>
+
 #import "OHNetworkKit.h"
 
 namespace OHOS::Plugin::Request::CertificateUtils {
-void InstallCertificateChain(OHSessionManager *sessionCtrl_);
+void InstallCertificateChain(OHSessionManager* sessionCtrl_);
 } // namespace OHOS::Plugin::Request::CertificateUtils
 #endif // PLUGINS_REQUEST_IOS_CERTIFICATE_UTILS_H

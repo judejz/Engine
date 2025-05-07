@@ -24,7 +24,8 @@ namespace Ssl {
 /**
  * Verifying Certificates with System Prefabricated Certificates
  * @param cert Certificates to be verified
- * @return Returns 0, verify the certificate successfully, otherwise it will fail
+ * @return Returns 0, verify the certificate successfully, otherwise it will
+ * fail
  */
 uint32_t NetStackVerifyCertification(const CertBlob *cert);
 
@@ -32,9 +33,11 @@ uint32_t NetStackVerifyCertification(const CertBlob *cert);
  * Verifying Certificates with Certificate that user specified
  * @param cert Certificates to be verified
  * @param caCert Certificates that user specified
- * @return Returns 0, verify the certificate successfully, otherwise it will fail
+ * @return Returns 0, verify the certificate successfully, otherwise it will
+ * fail
  */
-uint32_t NetStackVerifyCertification(const CertBlob *cert, const CertBlob *caCert);
+uint32_t NetStackVerifyCertification(const CertBlob *cert,
+                                     const CertBlob *caCert);
 
 } // namespace Ssl
 } // namespace NetStack

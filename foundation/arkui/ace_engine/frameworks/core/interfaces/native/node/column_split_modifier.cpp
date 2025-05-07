@@ -28,22 +28,22 @@ constexpr Dimension DEFAULT_DIVIDER_START = Dimension(0.0, DimensionUnit::VP);
 constexpr Dimension DEFAULT_DIVIDER_END = Dimension(0.0, DimensionUnit::VP);
 void SetColumnSplitResizable(ArkUINodeHandle node, ArkUI_Bool resizable)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LinearSplitModelNG::SetResizable(frameNode, NG::SplitType::COLUMN_SPLIT, resizable);
 }
 
 void ResetColumnSplitResizable(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LinearSplitModelNG::SetResizable(frameNode, NG::SplitType::COLUMN_SPLIT, DEFAULT_COLUMN_SPLIT_RESIZABLE);
 }
 
-void SetColumnSplitDivider(ArkUINodeHandle node, ArkUI_Float32 stVal, int32_t stUnit,
-    ArkUI_Float32 endVal, int32_t endUnit)
+void SetColumnSplitDivider(
+    ArkUINodeHandle node, ArkUI_Float32 stVal, int32_t stUnit, ArkUI_Float32 endVal, int32_t endUnit)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     Dimension startMarginDimension(stVal, static_cast<DimensionUnit>(stUnit));
     Dimension endMarginDimension(endVal, static_cast<DimensionUnit>(endUnit));
@@ -53,7 +53,7 @@ void SetColumnSplitDivider(ArkUINodeHandle node, ArkUI_Float32 stVal, int32_t st
 
 void ResetColumnSplitDivider(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LinearSplitModelNG::SetDivider(frameNode, SplitType::COLUMN_SPLIT, { DEFAULT_DIVIDER_START, DEFAULT_DIVIDER_END });
 }
@@ -62,7 +62,7 @@ namespace NodeModifier {
 const ArkUIColumnSplitModifier* GetColumnSplitModifier()
 {
     static const ArkUIColumnSplitModifier modifier = { SetColumnSplitDivider, ResetColumnSplitDivider,
-                                                       SetColumnSplitResizable, ResetColumnSplitResizable };
+        SetColumnSplitResizable, ResetColumnSplitResizable };
     return &modifier;
 }
 
@@ -72,5 +72,5 @@ const CJUIColumnSplitModifier* GetCJUIColumnSplitModifier()
         SetColumnSplitResizable, ResetColumnSplitResizable };
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

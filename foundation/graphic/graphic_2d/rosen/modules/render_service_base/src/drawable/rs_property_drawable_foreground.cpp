@@ -473,9 +473,7 @@ RSDrawable::Ptr RSPointLightDrawable::OnGenerate(const RSRenderNode& node)
 Drawing::RecordingCanvas::DrawFunc RSPointLightDrawable::CreateDrawFunc() const
 {
     auto ptr = std::static_pointer_cast<const RSPointLightDrawable>(shared_from_this());
-    return [ptr](Drawing::Canvas* canvas, const Drawing::Rect* rect) {
-        ptr->DrawLight(canvas);
-    };
+    return [ptr](Drawing::Canvas* canvas, const Drawing::Rect* rect) { ptr->DrawLight(canvas); };
 }
 
 bool RSPointLightDrawable::OnUpdate(const RSRenderNode& node)
@@ -490,8 +488,8 @@ bool RSPointLightDrawable::OnUpdate(const RSRenderNode& node)
 void RSPointLightDrawable::OnSync()
 {
     lightSourcesAndPosVec_.clear();
-    const auto& lightSourcesAndPosMap  = properties_.GetIlluminated()->GetLightSourcesAndPosMap();
-    for (auto &pair : lightSourcesAndPosMap) {
+    const auto& lightSourcesAndPosMap = properties_.GetIlluminated()->GetLightSourcesAndPosMap();
+    for (auto& pair : lightSourcesAndPosMap) {
         lightSourcesAndPosVec_.push_back(pair);
     }
     properties_.GetIlluminated()->ClearLightSourcesAndPosMap();
@@ -512,7 +510,7 @@ void RSPointLightDrawable::OnSync()
         float borderRadius = rrect.radius_[0].x_;
         // half width and half height requires divide by 2.0f
         auto borderRRect = RRect(RectF(borderRect.left_ + borderWidth_ / 2.0f, borderRect.top_ + borderWidth_ / 2.0f,
-            borderRect.width_ - borderWidth_, borderRect.height_ - borderWidth_),
+                                     borderRect.width_ - borderWidth_, borderRect.height_ - borderWidth_),
             borderRadius - borderWidth_ / 2.0f, borderRadius - borderWidth_ / 2.0f);
         borderRRect_ = RSPropertyDrawableUtils::RRect2DrawingRRect(borderRRect);
     }

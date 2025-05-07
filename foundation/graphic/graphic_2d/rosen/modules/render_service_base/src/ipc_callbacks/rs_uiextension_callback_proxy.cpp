@@ -24,8 +24,7 @@ namespace OHOS {
 namespace Rosen {
 RSUIExtensionCallbackProxy::RSUIExtensionCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSIUIExtensionCallback>(impl)
-{
-}
+{}
 
 void RSUIExtensionCallbackProxy::OnUIExtension(std::shared_ptr<RSUIExtensionData> uiExtensionData, uint64_t userId)
 {

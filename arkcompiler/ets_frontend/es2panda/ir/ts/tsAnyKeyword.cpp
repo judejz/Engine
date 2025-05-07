@@ -15,30 +15,29 @@
 
 #include "tsAnyKeyword.h"
 
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
 void TSAnyKeyword::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void TSAnyKeyword::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSAnyKeyword"}});
+void TSAnyKeyword::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSAnyKeyword"}});
 }
 
 void TSAnyKeyword::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSAnyKeyword::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSAnyKeyword::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *TSAnyKeyword::GetType(checker::Checker *checker) const
-{
-    return checker->GlobalAnyType();
+checker::Type *TSAnyKeyword::GetType(checker::Checker *checker) const {
+  return checker->GlobalAnyType();
 }
 
-void TSAnyKeyword::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void TSAnyKeyword::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                              [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

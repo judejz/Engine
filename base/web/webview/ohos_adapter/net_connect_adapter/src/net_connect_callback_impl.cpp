@@ -13,11 +13,10 @@
  * limitations under the License.
  */
 
-#include "net_connect_adapter_impl.h"
-
 #include "cellular_data_client.h"
 #include "core_service_client.h"
 #include "net_capabilities_adapter_impl.h"
+#include "net_connect_adapter_impl.h"
 #include "net_connect_utils.h"
 #include "net_connection_properties_adapter_impl.h"
 #include "nweb_log.h"
@@ -25,7 +24,7 @@
 namespace OHOS::NWeb {
 NetConnectCallbackImpl::NetConnectCallbackImpl(std::shared_ptr<NetConnCallback> cb) : cb_(cb) {}
 
-int32_t NetConnectCallbackImpl::NetAvailable(sptr<NetHandle> &netHandle)
+int32_t NetConnectCallbackImpl::NetAvailable(sptr<NetHandle>& netHandle)
 {
     if (netHandle == nullptr) {
         WVLOG_E("NetConnCallback enter, net available, netHandle is nullptr.");
@@ -40,8 +39,8 @@ int32_t NetConnectCallbackImpl::NetAvailable(sptr<NetHandle> &netHandle)
     return 0;
 }
 
-int32_t NetConnectCallbackImpl::NetCapabilitiesChange(sptr<NetHandle> &netHandle,
-                                                      const sptr<NetAllCapabilities> &netAllCap)
+int32_t NetConnectCallbackImpl::NetCapabilitiesChange(
+    sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap)
 {
     if (netHandle == nullptr || netAllCap == nullptr) {
         WVLOG_E("NetConnCallback enter, NetCapabilitiesChange, netHandle or netAllCap is nullptr.");
@@ -81,7 +80,7 @@ int32_t NetConnectCallbackImpl::NetCapabilitiesChange(sptr<NetHandle> &netHandle
     return 0;
 }
 
-int32_t NetConnectCallbackImpl::NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info)
+int32_t NetConnectCallbackImpl::NetConnectionPropertiesChange(sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info)
 {
     if (netHandle == nullptr || info == nullptr) {
         WVLOG_E("NetConnCallback enter, NetConnectionPropertiesChange, netHandle or info is nullptr.");
@@ -99,7 +98,7 @@ int32_t NetConnectCallbackImpl::NetConnectionPropertiesChange(sptr<NetHandle> &n
     return 0;
 }
 
-int32_t NetConnectCallbackImpl::NetLost(sptr<NetHandle> &netHandle)
+int32_t NetConnectCallbackImpl::NetLost(sptr<NetHandle>& netHandle)
 {
     WVLOG_I("NetConnCallback enter, NetLost, net id = %{public}d.", netHandle->GetNetId());
     if (cb_ != nullptr) {
@@ -117,10 +116,10 @@ int32_t NetConnectCallbackImpl::NetUnavailable()
     return 0;
 }
 
-int32_t NetConnectCallbackImpl::NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked)
+int32_t NetConnectCallbackImpl::NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked)
 {
     WVLOG_I("NetConnCallback enter, NetBlockStatusChange, net id = %{public}d, blocked = %{public}d.",
         netHandle->GetNetId(), blocked);
     return 0;
 }
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb

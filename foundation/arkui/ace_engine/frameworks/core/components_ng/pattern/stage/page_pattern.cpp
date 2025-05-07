@@ -20,13 +20,13 @@
 #include "base/perfmonitor/perf_monitor.h"
 #include "base/utils/time_util.h"
 #include "base/utils/utils.h"
+#include "bridge/common/utils/engine_helper.h"
 #include "core/animation/animator.h"
 #include "core/common/container.h"
 #include "core/common/recorder/event_recorder.h"
 #include "core/components/common/properties/alignment.h"
-#include "core/pipeline_ng/pipeline_context.h"
 #include "core/components_ng/base/observer_handler.h"
-#include "bridge/common/utils/engine_helper.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
 
@@ -130,8 +130,8 @@ bool PagePattern::TriggerPageTransition(PageTransitionType type, const std::func
     return renderContext->TriggerPageTransition(type, wrappedOnFinish);
 }
 
-bool PagePattern::ProcessAutoSave(const std::function<void()>& onFinish,
-    const std::function<void()>& onUIExtNodeBindingCompleted)
+bool PagePattern::ProcessAutoSave(
+    const std::function<void()>& onFinish, const std::function<void()>& onUIExtNodeBindingCompleted)
 {
     auto host = GetHost();
     CHECK_NULL_RETURN(host, false);
@@ -436,8 +436,7 @@ void PagePattern::StopPageTransition()
     }
     AnimationOption option(Curves::LINEAR, 0);
     AnimationUtils::Animate(
-        option, [host]() { host->UpdateAnimatablePropertyFloat(KEY_PAGE_TRANSITION_PROPERTY, 0.0f); },
-        nullptr);
+        option, [host]() { host->UpdateAnimatablePropertyFloat(KEY_PAGE_TRANSITION_PROPERTY, 0.0f); }, nullptr);
     host->DeleteAnimatablePropertyFloat(KEY_PAGE_TRANSITION_PROPERTY);
     FirePageTransitionFinish();
 }

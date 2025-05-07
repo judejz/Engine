@@ -30,6 +30,7 @@ namespace OHOS::Ace {
 template<typename T>
 class KeyframeAnimation : public Animation<T> {
     DECLARE_ACE_TYPE(KeyframeAnimation, Animation<T>);
+
 public:
     KeyframeAnimation() = default;
 

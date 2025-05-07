@@ -19,35 +19,31 @@
 
 namespace panda::es2panda::ir {
 
-void TSTypeOperator::Iterate(const NodeTraverser &cb) const
-{
-    cb(type_);
-}
+void TSTypeOperator::Iterate(const NodeTraverser &cb) const { cb(type_); }
 
-void TSTypeOperator::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({
-        {"type", "TSTypeOperator"},
-        {"operator", AstDumper::TypeOperatorToString(operatorType_)},
-        {"typeAnnotation", type_},
-    });
+void TSTypeOperator::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({
+      {"type", "TSTypeOperator"},
+      {"operator", AstDumper::TypeOperatorToString(operatorType_)},
+      {"typeAnnotation", type_},
+  });
 }
 
 void TSTypeOperator::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSTypeOperator::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSTypeOperator::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *TSTypeOperator::GetType([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSTypeOperator::GetType([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSTypeOperator::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    type_ = std::get<ir::AstNode *>(cb(type_))->AsExpression();
+void TSTypeOperator::UpdateSelf(const NodeUpdater &cb,
+                                [[maybe_unused]] binder::Binder *binder) {
+  type_ = std::get<ir::AstNode *>(cb(type_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

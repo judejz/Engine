@@ -24,14 +24,14 @@ namespace FileManagement {
 namespace ModuleFileIO {
 class Close final {
 public:
-    static napi_value Sync(napi_env env, napi_callback_info info);
-    static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
 };
 
 struct FileStruct {
-    bool isFd = false;
-    int fd;
-    FileEntity *fileEntity;
+  bool isFd = false;
+  int fd;
+  FileEntity *fileEntity;
 };
 
 const std::string PROCEDURE_CLOSE_NAME = "FileIOClose";

@@ -14,6 +14,7 @@
  */
 
 #include "mesh_unittest.h"
+
 #include "mesh.h"
 
 using namespace testing;

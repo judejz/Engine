@@ -31,12 +31,12 @@ namespace Rosen {
 class RSB_EXPORT RSScreenCapability : public Parcelable {
 public:
     RSScreenCapability() = default;
-    RSScreenCapability(std::string name, ScreenInterfaceType type, uint32_t phyWidth,
-        uint32_t phyHeight, uint32_t supportLayers, uint32_t virtualDispCount,
-        bool supportWriteBack, const std::vector<RSScreenProps>& props);
+    RSScreenCapability(std::string name, ScreenInterfaceType type, uint32_t phyWidth, uint32_t phyHeight,
+        uint32_t supportLayers, uint32_t virtualDispCount, bool supportWriteBack,
+        const std::vector<RSScreenProps>& props);
     ~RSScreenCapability() = default;
-    [[nodiscard]] static RSScreenCapability* Unmarshalling(Parcel &parcel);
-    bool Marshalling(Parcel &parcel) const override;
+    [[nodiscard]] static RSScreenCapability* Unmarshalling(Parcel& parcel);
+    bool Marshalling(Parcel& parcel) const override;
 
     void SetName(const std::string& name);
     void SetType(ScreenInterfaceType type);
@@ -57,8 +57,8 @@ public:
     const std::vector<RSScreenProps>& GetProps() const;
 
 private:
-    bool WriteVector(const std::vector<RSScreenProps>& props, Parcel &parcel) const;
-    static bool ReadVector(std::vector<RSScreenProps>& unmarProps, uint32_t unmarPropCount, Parcel &parcel);
+    bool WriteVector(const std::vector<RSScreenProps>& props, Parcel& parcel) const;
+    static bool ReadVector(std::vector<RSScreenProps>& unmarProps, uint32_t unmarPropCount, Parcel& parcel);
     std::string name_;
     ScreenInterfaceType type_ = DISP_INVALID;
     uint32_t phyWidth_ = 0;

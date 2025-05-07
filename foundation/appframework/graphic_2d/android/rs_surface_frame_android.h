@@ -25,34 +25,35 @@ namespace OHOS {
 namespace Rosen {
 class RSSurfaceFrameAndroid : public RSSurfaceFrame {
 public:
-    RSSurfaceFrameAndroid(int32_t width, int32_t height);
-    ~RSSurfaceFrameAndroid() override = default;
+  RSSurfaceFrameAndroid(int32_t width, int32_t height);
+  ~RSSurfaceFrameAndroid() override = default;
 
-    void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override;
-    int32_t GetBufferAge() const override;
+  void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                       int32_t height) override;
+  int32_t GetBufferAge() const override;
 #ifndef USE_ROSEN_DRAWING
-    SkCanvas* GetCanvas() override;
-    sk_sp<SkSurface> GetSurface() override;
+  SkCanvas *GetCanvas() override;
+  sk_sp<SkSurface> GetSurface() override;
 #else
-    Drawing::Canvas* GetCanvas() override;
-    std::shared_ptr<Drawing::Surface> GetSurface() override;
+  Drawing::Canvas *GetCanvas() override;
+  std::shared_ptr<Drawing::Surface> GetSurface() override;
 #endif
-    void SetRenderContext(RenderContext* context) override;
+  void SetRenderContext(RenderContext *context) override;
 
 private:
-    friend class RSSurfaceAndroid;
+  friend class RSSurfaceAndroid;
 
-    bool CreateSurface();
+  bool CreateSurface();
 
-    RenderContext *renderContext_ = nullptr;
-    std::unique_ptr<uint32_t[]> addr_ = nullptr;
-    int32_t width_ = 0;
-    int32_t height_ = 0;
-    int32_t bpp_ = 0;
+  RenderContext *renderContext_ = nullptr;
+  std::unique_ptr<uint32_t[]> addr_ = nullptr;
+  int32_t width_ = 0;
+  int32_t height_ = 0;
+  int32_t bpp_ = 0;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkSurface> surface_ = nullptr;
+  sk_sp<SkSurface> surface_ = nullptr;
 #else
-    std::shared_ptr<Drawing::Surface> surface_ = nullptr;
+  std::shared_ptr<Drawing::Surface> surface_ = nullptr;
 #endif
 };
 

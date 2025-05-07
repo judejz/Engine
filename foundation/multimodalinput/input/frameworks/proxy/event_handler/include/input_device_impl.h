@@ -32,39 +32,43 @@ namespace MMI {
 class NetPacket;
 class InputDeviceImpl final {
 public:
-    static InputDeviceImpl& GetInstance();
-    DISALLOW_COPY_AND_MOVE(InputDeviceImpl);
-    ~InputDeviceImpl() = default;
+  static InputDeviceImpl &GetInstance();
+  DISALLOW_COPY_AND_MOVE(InputDeviceImpl);
+  ~InputDeviceImpl() = default;
 
-    using FunInputDevInfo = std::function<void(std::shared_ptr<InputDevice>)>;
-    using FunInputDevIds = std::function<void(std::vector<int32_t>&)>;
-    using FunInputDevKeys = std::function<void(std::vector<bool>&)>;
-    using FunKeyboardTypes = std::function<void(int32_t)>;
-    using InputDevListenerPtr = std::shared_ptr<IInputDeviceListener>;
+  using FunInputDevInfo = std::function<void(std::shared_ptr<InputDevice>)>;
+  using FunInputDevIds = std::function<void(std::vector<int32_t> &)>;
+  using FunInputDevKeys = std::function<void(std::vector<bool> &)>;
+  using FunKeyboardTypes = std::function<void(int32_t)>;
+  using InputDevListenerPtr = std::shared_ptr<IInputDeviceListener>;
 
-    int32_t RegisterDevListener(const std::string &type, InputDevListenerPtr listener);
-    int32_t UnregisterDevListener(const std::string &type, InputDevListenerPtr listener = nullptr);
-    int32_t GetInputDeviceIds(FunInputDevIds callback);
-    int32_t GetInputDevice(int32_t deviceId, FunInputDevInfo callback);
-    int32_t SupportKeys(int32_t deviceId, std::vector<int32_t> keyCodes, FunInputDevKeys callback);
-    int32_t GetKeyboardType(int32_t deviceId, FunKeyboardTypes callback);
-    int32_t SetKeyboardRepeatDelay(int32_t delay);
-    int32_t SetKeyboardRepeatRate(int32_t rate);
-    int32_t GetKeyboardRepeatDelay(std::function<void(int32_t)> callback);
-    int32_t GetKeyboardRepeatRate(std::function<void(int32_t)> callback);
-    void OnInputDevice(int32_t userData, std::shared_ptr<InputDevice> devData);
-    void OnInputDeviceIds(int32_t userData, std::vector<int32_t> &ids);
-    void OnSupportKeys(int32_t userData, std::vector<bool> &keystrokeAbility);
-    void OnDevListener(int32_t deviceId, const std::string &type);
-    void OnKeyboardType(int32_t userData, int32_t keyboardType);
-    int32_t GetUserData();
+  int32_t RegisterDevListener(const std::string &type,
+                              InputDevListenerPtr listener);
+  int32_t UnregisterDevListener(const std::string &type,
+                                InputDevListenerPtr listener = nullptr);
+  int32_t GetInputDeviceIds(FunInputDevIds callback);
+  int32_t GetInputDevice(int32_t deviceId, FunInputDevInfo callback);
+  int32_t SupportKeys(int32_t deviceId, std::vector<int32_t> keyCodes,
+                      FunInputDevKeys callback);
+  int32_t GetKeyboardType(int32_t deviceId, FunKeyboardTypes callback);
+  int32_t SetKeyboardRepeatDelay(int32_t delay);
+  int32_t SetKeyboardRepeatRate(int32_t rate);
+  int32_t GetKeyboardRepeatDelay(std::function<void(int32_t)> callback);
+  int32_t GetKeyboardRepeatRate(std::function<void(int32_t)> callback);
+  void OnInputDevice(int32_t userData, std::shared_ptr<InputDevice> devData);
+  void OnInputDeviceIds(int32_t userData, std::vector<int32_t> &ids);
+  void OnSupportKeys(int32_t userData, std::vector<bool> &keystrokeAbility);
+  void OnDevListener(int32_t deviceId, const std::string &type);
+  void OnKeyboardType(int32_t userData, int32_t keyboardType);
+  int32_t GetUserData();
 
 private:
-    InputDeviceImpl() = default;
-    std::map<std::string, std::list<InputDevListenerPtr>> devListener_ = { { "change", {} } };
-    int32_t userData_ { 0 };
-    bool isListeningProcess_ { false };
-    std::mutex mtx_;
+  InputDeviceImpl() = default;
+  std::map<std::string, std::list<InputDevListenerPtr>> devListener_ = {
+      {"change", {}}};
+  int32_t userData_{0};
+  bool isListeningProcess_{false};
+  std::mutex mtx_;
 };
 } // namespace MMI
 } // namespace OHOS

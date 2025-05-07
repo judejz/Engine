@@ -49,8 +49,7 @@ void JSCalendarController::JSBind(BindingTarget globalObj)
     JSClass<JSCalendarController>::Declare("CalendarController");
     JSClass<JSCalendarController>::CustomMethod("backToToday", &JSCalendarController::BackToToday);
     JSClass<JSCalendarController>::CustomMethod("goTo", &JSCalendarController::GoTo);
-    JSClass<JSCalendarController>::Bind(globalObj,
-        JSCalendarController::Constructor, JSCalendarController::Destructor);
+    JSClass<JSCalendarController>::Bind(globalObj, JSCalendarController::Constructor, JSCalendarController::Destructor);
 }
 
 void JSCalendarController::Constructor(const JSCallbackInfo& args)

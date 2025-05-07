@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "ecmascript/js_api/js_api_vector_iterator.h"
 #include "ecmascript/containers/containers_private.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/js_api/js_api_vector.h"
+#include "ecmascript/js_api/js_api_vector_iterator.h"
 #include "ecmascript/js_iterator.h"
 #include "ecmascript/tagged_tree.h"
 #include "ecmascript/tests/test_helper.h"
@@ -27,168 +27,190 @@ using namespace panda::ecmascript;
 namespace panda::test {
 class JSAPIVectorIteratorTest : public BaseTestWithScope<false> {
 protected:
-    JSHandle<JSAPIVector> CreateVector()
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+  JSHandle<JSAPIVector> CreateVector() {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
 
-        JSHandle<JSTaggedValue> globalObject = env->GetJSGlobalObject();
-        JSHandle<JSTaggedValue> key(factory->NewFromASCII("ArkPrivate"));
-        JSHandle<JSTaggedValue> value =
-            JSObject::GetProperty(thread, JSHandle<JSTaggedValue>(globalObject), key).GetValue();
+    JSHandle<JSTaggedValue> globalObject = env->GetJSGlobalObject();
+    JSHandle<JSTaggedValue> key(factory->NewFromASCII("ArkPrivate"));
+    JSHandle<JSTaggedValue> value =
+        JSObject::GetProperty(thread, JSHandle<JSTaggedValue>(globalObject),
+                              key)
+            .GetValue();
 
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 6);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(value.GetTaggedValue());
-        ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue(static_cast<int>(containers::ContainerTag::Vector)));
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 6);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(value.GetTaggedValue());
+    ecmaRuntimeCallInfo->SetCallArg(
+        0, JSTaggedValue(static_cast<int>(containers::ContainerTag::Vector)));
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = containers::ContainersPrivate::Load(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result =
+        containers::ContainersPrivate::Load(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
 
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPIVector> jsVector(
-            factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        jsVector->SetLength(0);
-        return jsVector;
-    }
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPIVector> jsVector(factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor));
+    jsVector->SetLength(0);
+    return jsVector;
+  }
 };
 
 /**
  * @tc.name: SetIteratedSet
- * @tc.desc: Call the "SetIteratedSet" function, check whether the result returned through "GetIteratedSet"
- *           function from the JSAPIVectorIterator is within expectations.
+ * @tc.desc: Call the "SetIteratedSet" function, check whether the result
+ * returned through "GetIteratedSet" function from the JSAPIVectorIterator is
+ * within expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIVectorIteratorTest, SetIteratedVector)
-{
-    constexpr uint32_t DEFAULT_LENGTH = 10;
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
-    JSHandle<JSAPIVector> jsVector = CreateVector();
-    EXPECT_TRUE(*jsVector != nullptr);
-    JSHandle<JSAPIVectorIterator> vectorIterator = factory->NewJSAPIVectorIterator(jsVector);
+HWTEST_F_L0(JSAPIVectorIteratorTest, SetIteratedVector) {
+  constexpr uint32_t DEFAULT_LENGTH = 10;
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
+  JSHandle<JSAPIVector> jsVector = CreateVector();
+  EXPECT_TRUE(*jsVector != nullptr);
+  JSHandle<JSAPIVectorIterator> vectorIterator =
+      factory->NewJSAPIVectorIterator(jsVector);
 
-    std::string vectorValue("vectorvalue");
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = vectorValue + std::to_string(i);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        JSAPIVector::Add(thread, jsVector, value);
-    }
-    vectorIterator->SetIteratedVector(thread, jsVector.GetTaggedValue());
-    JSHandle<JSAPIVector> VectorTo(thread, JSAPIVector::Cast(vectorIterator->GetIteratedVector().GetTaggedObject()));
-    EXPECT_EQ(VectorTo->GetSize(), static_cast<int>(DEFAULT_LENGTH));
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = vectorValue + std::to_string(i);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        EXPECT_EQ(JSAPIVector::Get(thread, jsVector, i), value.GetTaggedValue());
-    }
+  std::string vectorValue("vectorvalue");
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = vectorValue + std::to_string(i);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    JSAPIVector::Add(thread, jsVector, value);
+  }
+  vectorIterator->SetIteratedVector(thread, jsVector.GetTaggedValue());
+  JSHandle<JSAPIVector> VectorTo(
+      thread,
+      JSAPIVector::Cast(vectorIterator->GetIteratedVector().GetTaggedObject()));
+  EXPECT_EQ(VectorTo->GetSize(), static_cast<int>(DEFAULT_LENGTH));
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = vectorValue + std::to_string(i);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    EXPECT_EQ(JSAPIVector::Get(thread, jsVector, i), value.GetTaggedValue());
+  }
 }
 
 /**
  * @tc.name: SetNextIndex
- * @tc.desc: Call the "SetNextIndex" function, check whether the result returned through "GetNextIndex"
- *           function from the JSAPIVectorIterator is within expectations.
+ * @tc.desc: Call the "SetNextIndex" function, check whether the result returned
+ * through "GetNextIndex" function from the JSAPIVectorIterator is within
+ * expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIVectorIteratorTest, SetNextIndex)
-{
-    constexpr uint32_t DEFAULT_LENGTH = 10;
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIVector> jsVector = CreateVector();
-    EXPECT_TRUE(*jsVector != nullptr);
-    JSHandle<JSAPIVectorIterator> vectorIterator = factory->NewJSAPIVectorIterator(jsVector);
-    EXPECT_EQ(vectorIterator->GetNextIndex(), 0U);
+HWTEST_F_L0(JSAPIVectorIteratorTest, SetNextIndex) {
+  constexpr uint32_t DEFAULT_LENGTH = 10;
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIVector> jsVector = CreateVector();
+  EXPECT_TRUE(*jsVector != nullptr);
+  JSHandle<JSAPIVectorIterator> vectorIterator =
+      factory->NewJSAPIVectorIterator(jsVector);
+  EXPECT_EQ(vectorIterator->GetNextIndex(), 0U);
 
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        vectorIterator->SetNextIndex(i);
-        EXPECT_EQ(vectorIterator->GetNextIndex(), i);
-    }
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    vectorIterator->SetNextIndex(i);
+    EXPECT_EQ(vectorIterator->GetNextIndex(), i);
+  }
 }
 
 /**
  * @tc.name: Next
- * @tc.desc: Create an iterator of JSAPIVector,and then loop through the elements of the iterator to check
- *           whether the elements through "Next" function are consistent.
+ * @tc.desc: Create an iterator of JSAPIVector,and then loop through the
+ * elements of the iterator to check whether the elements through "Next"
+ * function are consistent.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIVectorIteratorTest, Next)
-{
-    constexpr uint32_t DEFAULT_LENGTH = 10;
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
-    JSHandle<JSTaggedValue> valueStr = thread->GlobalConstants()->GetHandledValueString();
-    JSHandle<JSAPIVector> jsVector = CreateVector();
-    std::string vectorValue("vectorvalue");
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = vectorValue + std::to_string(i);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        JSAPIVector::Add(thread, jsVector, value);
-    }
-    JSHandle<JSAPIVectorIterator> vectorIterator = factory->NewJSAPIVectorIterator(jsVector);
-    // traversal iterator
-    for (uint32_t i = 0; i <= DEFAULT_LENGTH; i++) {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(vectorIterator.GetTaggedValue());
+HWTEST_F_L0(JSAPIVectorIteratorTest, Next) {
+  constexpr uint32_t DEFAULT_LENGTH = 10;
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
+  JSHandle<JSTaggedValue> valueStr =
+      thread->GlobalConstants()->GetHandledValueString();
+  JSHandle<JSAPIVector> jsVector = CreateVector();
+  std::string vectorValue("vectorvalue");
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = vectorValue + std::to_string(i);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    JSAPIVector::Add(thread, jsVector, value);
+  }
+  JSHandle<JSAPIVectorIterator> vectorIterator =
+      factory->NewJSAPIVectorIterator(jsVector);
+  // traversal iterator
+  for (uint32_t i = 0; i <= DEFAULT_LENGTH; i++) {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(vectorIterator.GetTaggedValue());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIVectorIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIVectorIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
 
-        JSHandle<JSObject> resultObj(thread, result);
-        std::string resultValue = vectorValue + std::to_string(i);
-        if (i <= DEFAULT_LENGTH - 1U) {
-            value.Update(factory->NewFromStdString(resultValue).GetTaggedValue());
-            EXPECT_EQ(JSTaggedValue::SameValue(
-            JSObject::GetProperty(thread, resultObj, valueStr).GetValue(), value), true);
-        }
-        else {
-            EXPECT_TRUE(vectorIterator->GetIteratedVector().IsUndefined());
-            EXPECT_TRUE(JSObject::GetProperty(thread, resultObj, valueStr).GetValue()->IsUndefined());
-        }
+    JSHandle<JSObject> resultObj(thread, result);
+    std::string resultValue = vectorValue + std::to_string(i);
+    if (i <= DEFAULT_LENGTH - 1U) {
+      value.Update(factory->NewFromStdString(resultValue).GetTaggedValue());
+      EXPECT_EQ(
+          JSTaggedValue::SameValue(
+              JSObject::GetProperty(thread, resultObj, valueStr).GetValue(),
+              value),
+          true);
+    } else {
+      EXPECT_TRUE(vectorIterator->GetIteratedVector().IsUndefined());
+      EXPECT_TRUE(JSObject::GetProperty(thread, resultObj, valueStr)
+                      .GetValue()
+                      ->IsUndefined());
     }
+  }
 }
 
 /**
  * @tc.name: Next
- * @tc.desc: test special return of Next, including throw exception and return undefined
+ * @tc.desc: test special return of Next, including throw exception and return
+ * undefined
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIVectorIteratorTest, SpecialReturnOfNext)
-{
-    JSHandle<JSAPIVector> jsVector = CreateVector();
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIVectorIterator> vectorIterator = factory->NewJSAPIVectorIterator(jsVector);
-    vectorIterator->SetIteratedVector(thread, JSTaggedValue::Undefined());
+HWTEST_F_L0(JSAPIVectorIteratorTest, SpecialReturnOfNext) {
+  JSHandle<JSAPIVector> jsVector = CreateVector();
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIVectorIterator> vectorIterator =
+      factory->NewJSAPIVectorIterator(jsVector);
+  vectorIterator->SetIteratedVector(thread, JSTaggedValue::Undefined());
 
-    // test Next exception
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  // test Next exception
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIVectorIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        EXPECT_EXCEPTION();
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIVectorIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    EXPECT_EXCEPTION();
+  }
 
-    // test Next return undefined
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(vectorIterator.GetTaggedValue());
+  // test Next return undefined
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(vectorIterator.GetTaggedValue());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIVectorIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIVectorIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
+  }
 }
-}  // namespace panda::ecmascript
+} // namespace panda::test

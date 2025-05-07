@@ -16,8 +16,8 @@
 #ifndef SKIA_SURFACE_H
 #define SKIA_SURFACE_H
 
-#include "include/core/SkSurface.h"
 #include "include/core/SkImage.h"
+#include "include/core/SkSurface.h"
 
 #include "draw/surface.h"
 #include "impl_interface/surface_impl.h"
@@ -43,12 +43,12 @@ public:
     bool Bind(const FrameBuffer& frameBuffer) override;
 #ifdef RS_ENABLE_VK
     static std::shared_ptr<Surface> MakeFromBackendRenderTarget(GPUContext* gpuContext, const TextureInfo& info,
-        TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
-        void (*deleteVkImage)(void *), void* cleanHelper);
+        TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void*),
+        void* cleanHelper);
 #endif
     static std::shared_ptr<Surface> MakeFromBackendTexture(GPUContext* gpuContext, const TextureInfo& info,
-        TextureOrigin origin, int sampleCnt, ColorType colorType,
-        std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void *), void* cleanHelper);
+        TextureOrigin origin, int sampleCnt, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
+        void (*deleteVkImage)(void*), void* cleanHelper);
     static std::shared_ptr<Surface> MakeRenderTarget(GPUContext* gpuContext, bool budgeted, const ImageInfo& imageInfo);
 #endif
     static std::shared_ptr<Surface> MakeRaster(const ImageInfo& imageInfo);
@@ -62,7 +62,7 @@ public:
     BackendTexture GetBackendTexture(BackendAccess access) const override;
     void SetSkSurface(const sk_sp<SkSurface>& skSurface);
     void FlushAndSubmit(bool syncCpu) override;
-    void Flush(FlushInfo *drawingflushInfo = nullptr) override;
+    void Flush(FlushInfo* drawingflushInfo = nullptr) override;
 #ifdef RS_ENABLE_VK
     void Wait(int32_t time, const VkSemaphore& semaphore) override;
     void SetDrawingArea(const std::vector<RectI>& rects) override;
@@ -71,6 +71,7 @@ public:
     sk_sp<SkSurface> GetSkSurface() const;
     int Width() const override;
     int Height() const override;
+
 private:
     void PostSkSurfaceToTargetThread();
     sk_sp<SkSurface> skSurface_ = nullptr;

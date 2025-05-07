@@ -27,27 +27,28 @@ class DebuggerImpl;
 
 class JSPtHooks : public PtHooks {
 public:
-    explicit JSPtHooks(DebuggerImpl *debugger) : debugger_(debugger) {}
-    ~JSPtHooks() override = default;
+  explicit JSPtHooks(DebuggerImpl *debugger) : debugger_(debugger) {}
+  ~JSPtHooks() override = default;
 
-    void DebuggerStmt(const JSPtLocation &location) override;
-    void Breakpoint(const JSPtLocation &location) override;
-    void LoadModule(std::string_view pandaFileName, std::string_view entryPoint) override;
-    void Exception(const JSPtLocation &location) override;
-    bool SingleStep(const JSPtLocation &location) override;
-    bool NativeOut() override;
-    void NativeCalling(const void *nativeAddress) override;
-    void NativeReturn(const void *nativeAddress) override;
-    void VmStart() override {}
-    void VmDeath() override {}
-    void SendableMethodEntry(JSHandle<Method> method) override;
+  void DebuggerStmt(const JSPtLocation &location) override;
+  void Breakpoint(const JSPtLocation &location) override;
+  void LoadModule(std::string_view pandaFileName,
+                  std::string_view entryPoint) override;
+  void Exception(const JSPtLocation &location) override;
+  bool SingleStep(const JSPtLocation &location) override;
+  bool NativeOut() override;
+  void NativeCalling(const void *nativeAddress) override;
+  void NativeReturn(const void *nativeAddress) override;
+  void VmStart() override {}
+  void VmDeath() override {}
+  void SendableMethodEntry(JSHandle<Method> method) override;
 
 private:
-    NO_COPY_SEMANTIC(JSPtHooks);
-    NO_MOVE_SEMANTIC(JSPtHooks);
+  NO_COPY_SEMANTIC(JSPtHooks);
+  NO_MOVE_SEMANTIC(JSPtHooks);
 
-    DebuggerImpl *debugger_ {nullptr};
-    bool firstTime_ {true};
+  DebuggerImpl *debugger_{nullptr};
+  bool firstTime_{true};
 };
-}  // namespace panda::ecmascript::tooling
-#endif  // ECMASCRIPT_TOOLING_BACKEND_JS_PT_HOOKS_H
+} // namespace panda::ecmascript::tooling
+#endif // ECMASCRIPT_TOOLING_BACKEND_JS_PT_HOOKS_H

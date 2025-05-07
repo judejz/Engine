@@ -14,10 +14,12 @@
  */
 
 #include "cj_menu_item_group_ffi.h"
+
 #include "cj_lambda.h"
+
+#include "core/common/container.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/menu/menu_item_group/menu_item_group_view.h"
-#include "core/common/container.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
@@ -36,7 +38,7 @@ void FfiOHOSAceFrameworkMenuItemGroupCreateByString(const char* header, const ch
     }
 }
 
-void FfiOHOSAceFrameworkMenuItemGroupCreateByBuilder(void(*header)(), void(*footer)())
+void FfiOHOSAceFrameworkMenuItemGroupCreateByBuilder(void (*header)(), void (*footer)())
 {
     NG::MenuItemGroupView::Create();
     RefPtr<NG::UINode> rheader;

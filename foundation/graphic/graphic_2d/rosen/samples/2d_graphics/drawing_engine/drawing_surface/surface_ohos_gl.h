@@ -17,9 +17,10 @@
 #define SURFACE_OHOS_GL_H
 
 #include <surface.h>
+
 #include "surface.h"
-#include "surface_ohos.h"
 #include "surface_frame_ohos_gl.h"
+#include "surface_ohos.h"
 #include "window.h"
 
 namespace OHOS {
@@ -40,6 +41,7 @@ public:
     bool NativeFlushFrame(std::unique_ptr<SurfaceFrame>& frame) override;
     SkCanvas* GetSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
     Drawing::Canvas* GetCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
+
 private:
     std::unique_ptr<SurfaceFrameOhosGl> frame_;
 };

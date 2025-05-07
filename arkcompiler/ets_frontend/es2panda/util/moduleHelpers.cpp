@@ -15,57 +15,62 @@
 
 #include "moduleHelpers.h"
 
-#include <util/helpers.h>
 #include <libpandabase/utils/hash.h>
 #include <protobufSnapshotGenerator.h>
+#include <util/helpers.h>
 
 namespace panda::es2panda::util {
-void ModuleHelpers::CompileNpmModuleEntryList(const std::string &entriesInfo,
-    panda::es2panda::CompilerOptions &options, std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo,
-    panda::ArenaAllocator *allocator)
-{
-    std::stringstream ss;
-    if (!util::Helpers::ReadFileToBuffer(entriesInfo, ss)) {
-        return;
+void ModuleHelpers::CompileNpmModuleEntryList(
+    const std::string &entriesInfo, panda::es2panda::CompilerOptions &options,
+    std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo,
+    panda::ArenaAllocator *allocator) {
+  std::stringstream ss;
+  if (!util::Helpers::ReadFileToBuffer(entriesInfo, ss)) {
+    return;
+  }
+
+  uint32_t hash = 0;
+  auto cacheFileIter = options.cacheFiles.find(entriesInfo);
+  if (cacheFileIter != options.cacheFiles.end()) {
+    hash = GetHash32String(reinterpret_cast<const uint8_t *>(ss.str().c_str()));
+
+    auto cacheProgramInfo =
+        panda::proto::ProtobufSnapshotGenerator::GetCacheContext(
+            cacheFileIter->second, allocator);
+    if (cacheProgramInfo != nullptr && cacheProgramInfo->hashCode == hash) {
+      auto *cache = allocator->New<util::ProgramCache>(
+          hash, std::move(cacheProgramInfo->program));
+      progsInfo.insert({entriesInfo, cache});
+      return;
     }
+  }
 
-    uint32_t hash = 0;
-    auto cacheFileIter = options.cacheFiles.find(entriesInfo);
-    if (cacheFileIter != options.cacheFiles.end()) {
-        hash = GetHash32String(reinterpret_cast<const uint8_t *>(ss.str().c_str()));
+  auto *prog = allocator->New<panda::pandasm::Program>();
+  CHECK_NOT_NULL(prog);
+  std::string line;
+  while (getline(ss, line)) {
+    std::size_t pos = line.find(":");
+    std::string recordName = line.substr(0, pos);
+    std::string field = line.substr(pos + 1);
 
-        auto cacheProgramInfo = panda::proto::ProtobufSnapshotGenerator::GetCacheContext(cacheFileIter->second,
-            allocator);
-        if (cacheProgramInfo != nullptr && cacheProgramInfo->hashCode == hash) {
-            auto *cache = allocator->New<util::ProgramCache>(hash, std::move(cacheProgramInfo->program));
-            progsInfo.insert({entriesInfo, cache});
-            return;
-        }
-    }
-
-    auto *prog = allocator->New<panda::pandasm::Program>();
-    CHECK_NOT_NULL(prog);
-    std::string line;
-    while (getline(ss, line)) {
-        std::size_t pos = line.find(":");
-        std::string recordName = line.substr(0, pos);
-        std::string field = line.substr(pos + 1);
-
-        auto langExt = panda::pandasm::extensions::Language::ECMASCRIPT;
-        auto entryNameField = panda::pandasm::Field(langExt);
-        entryNameField.name = field;
-        entryNameField.type = panda::pandasm::Type("u8", 0);
-        entryNameField.metadata->SetValue(panda::pandasm::ScalarValue::Create<panda::pandasm::Value::Type::U8>(
+    auto langExt = panda::pandasm::extensions::Language::ECMASCRIPT;
+    auto entryNameField = panda::pandasm::Field(langExt);
+    entryNameField.name = field;
+    entryNameField.type = panda::pandasm::Type("u8", 0);
+    entryNameField.metadata->SetValue(
+        panda::pandasm::ScalarValue::Create<panda::pandasm::Value::Type::U8>(
             static_cast<bool>(0)));
 
-        panda::pandasm::Record *entryRecord = new panda::pandasm::Record(recordName, langExt);
-        entryRecord->field_list.emplace_back(std::move(entryNameField));
-        prog->record_table.emplace(recordName, std::move(*entryRecord));
-        delete entryRecord;
-        entryRecord = nullptr;
-    }
+    panda::pandasm::Record *entryRecord =
+        new panda::pandasm::Record(recordName, langExt);
+    entryRecord->field_list.emplace_back(std::move(entryNameField));
+    prog->record_table.emplace(recordName, std::move(*entryRecord));
+    delete entryRecord;
+    entryRecord = nullptr;
+  }
 
-    auto *cache = allocator->New<util::ProgramCache>(hash, std::move(*prog), true);
-    progsInfo.insert({entriesInfo, cache});
+  auto *cache =
+      allocator->New<util::ProgramCache>(hash, std::move(*prog), true);
+  progsInfo.insert({entriesInfo, cache});
 }
-}  // namespace panda::es2panda::util
+} // namespace panda::es2panda::util

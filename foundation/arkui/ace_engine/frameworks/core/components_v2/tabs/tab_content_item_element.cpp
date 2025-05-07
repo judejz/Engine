@@ -56,4 +56,4 @@ void TabContentItemElement::PerformBuild()
     UpdateChild(GetFirstChild(), newComponets);
 }
 
-} // namespace OHOS::Ace::v2
+} // namespace OHOS::Ace::V2

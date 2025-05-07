@@ -18,12 +18,12 @@
 
 #include <memory>
 #include <string>
-#include "rosen_text/ui/font_collection.h"
-#include "rosen_text/ui/typography.h"
 
 #include "rosen_text/properties/placeholder_run.h"
 #include "rosen_text/properties/text_style.h"
 #include "rosen_text/properties/typography_style.h"
+#include "rosen_text/ui/font_collection.h"
+#include "rosen_text/ui/typography.h"
 
 namespace rosen {
 class Typography;

@@ -731,8 +731,8 @@ HWTEST(LIBZIPARCHIVE, UnZipUncompressedPandaFile, testing::ext::TestSize.Level0)
 HWTEST(LIBZIPARCHIVE, IllegalPathTest, testing::ext::TestSize.Level0)
 {
     static const char *archivename = "__LIBZIPARCHIVE__ILLEGALPATHTEST__.zip";
-    int ret = CreateOrAddFileIntoZip(archivename, "illegal_path.abc", nullptr, 0, APPEND_STATUS_ADDINZIP,
-                                     Z_NO_COMPRESSION);
+    int ret =
+        CreateOrAddFileIntoZip(archivename, "illegal_path.abc", nullptr, 0, APPEND_STATUS_ADDINZIP, Z_NO_COMPRESSION);
     ASSERT_EQ(ret, ZIPARCHIVE_ERR);
     ZipArchiveHandle zipfile = nullptr;
     ASSERT_EQ(OpenArchive(zipfile, archivename), ZIPARCHIVE_ERR);

@@ -45,18 +45,18 @@ const std::string CERT_TAG_VALIDATE_PARAMS = "validationParameters";
 const std::string CERT_TAG_KEYSTORE = "keystore";
 
 enum ResultCode {
-    JS_SUCCESS = 0,
-    JS_ERR_CERT_INVALID_PARAMS = 401,
-    JS_ERR_CERT_NOT_SUPPORT = 801,
-    JS_ERR_CERT_OUT_OF_MEMORY = 19020001,
-    JS_ERR_CERT_RUNTIME_ERROR = 19020002,
-    JS_ERR_CERT_CRYPTO_OPERATION = 19030001,
-    JS_ERR_CERT_SIGNATURE_FAILURE = 19030002,
-    JS_ERR_CERT_NOT_YET_VALID = 19030003,
-    JS_ERR_CERT_HAS_EXPIRED = 19030004,
-    JS_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY = 19030005,
-    JS_ERR_KEYUSAGE_NO_CERTSIGN = 19030006,
-    JS_ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE = 19030007
+  JS_SUCCESS = 0,
+  JS_ERR_CERT_INVALID_PARAMS = 401,
+  JS_ERR_CERT_NOT_SUPPORT = 801,
+  JS_ERR_CERT_OUT_OF_MEMORY = 19020001,
+  JS_ERR_CERT_RUNTIME_ERROR = 19020002,
+  JS_ERR_CERT_CRYPTO_OPERATION = 19030001,
+  JS_ERR_CERT_SIGNATURE_FAILURE = 19030002,
+  JS_ERR_CERT_NOT_YET_VALID = 19030003,
+  JS_ERR_CERT_HAS_EXPIRED = 19030004,
+  JS_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY = 19030005,
+  JS_ERR_KEYUSAGE_NO_CERTSIGN = 19030006,
+  JS_ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE = 19030007
 };
 
 enum AsyncType { ASYNC_TYPE_CALLBACK = 1, ASYNC_TYPE_PROMISE = 2 };
@@ -77,7 +77,8 @@ const std::string CERT_MATCH_TAG_CERT_POLICY = "certPolicy";
 const std::string CERT_MATCH_TAG_PRIVATE_KEY_VALID = "privateKeyValid";
 const std::string CERT_MATCH_TAG_SERIAL_NUMBER = "serialNumber";
 const std::string CERT_MATCH_TAG_SUBJECT = "subject";
-const std::string CERT_MATCH_TAG_SUBJECT_KEY_IDENTIFIER = "subjectKeyIdentifier";
+const std::string CERT_MATCH_TAG_SUBJECT_KEY_IDENTIFIER =
+    "subjectKeyIdentifier";
 const std::string CERT_MATCH_TAG_PUBLIC_KEY = "publicKey";
 const std::string CERT_MATCH_TAG_PUBLIC_KEY_ALGID = "publicKeyAlgID";
 
@@ -97,8 +98,10 @@ const std::string CERT_CHAIN_TRUSTANCHOR_TAG_CASUBJECT = "CASubject";
 const std::string CERT_CHAIN_VALIDATE_TAG_DATE = "date";
 const std::string CERT_CHAIN_VALIDATE_TAG_TRUSTANCHORS = "trustAnchors";
 const std::string CERT_CHAIN_VALIDATE_TAG_CERTCRLS = "certCRLs";
-const std::string CERT_CHAIN_VALIDATE_TAG_REVOCATIONCHECKPARAM = "revocationCheckParam";
-const std::string CERT_CHAIN_VALIDATE_TAG_OCSP_REQ_EXTENSION = "ocspRequestExtension";
+const std::string CERT_CHAIN_VALIDATE_TAG_REVOCATIONCHECKPARAM =
+    "revocationCheckParam";
+const std::string CERT_CHAIN_VALIDATE_TAG_OCSP_REQ_EXTENSION =
+    "ocspRequestExtension";
 const std::string CERT_CHAIN_VALIDATE_TAG_OCSP_RESP_URI = "ocspResponderURI";
 const std::string CERT_CHAIN_VALIDATE_TAG_OCSP_RESP_CERT = "ocspResponderCert";
 const std::string CERT_CHAIN_VALIDATE_TAG_OCSP_RESPS = "ocspResponses";
@@ -113,7 +116,8 @@ const std::string CERT_CHAIN_VALIDATE_RESULLT_TAG_TRUSTANCHOR = "trustAnchor";
 const std::string CERT_CHAIN_VALIDATE_RESULLT_TAG_X509CERT = "entityCert";
 
 const std::string CERT_CHAIN_BUILD_RESULLT_TAG_CERTCHAIN = "certChain";
-const std::string CERT_CHAIN_BUILD_RESULLT_TAG_VALIDATERESULT = "validationResult";
+const std::string CERT_CHAIN_BUILD_RESULLT_TAG_VALIDATERESULT =
+    "validationResult";
 
 } // namespace CertFramework
 } // namespace OHOS

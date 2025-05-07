@@ -16,26 +16,26 @@
 #ifndef MAC_IMPL_H
 #define MAC_IMPL_H
 
+#include "blob.h"
 #include "ffi_remote_data.h"
 #include "mac.h"
-#include "blob.h"
 
 namespace OHOS {
 namespace CryptoFramework {
 class MacImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(MacImpl, OHOS::FFI::FFIData)
+  DECL_TYPE(MacImpl, OHOS::FFI::FFIData)
 public:
-    explicit MacImpl(HcfMac *macObj);
-    ~MacImpl();
-    HcfResult MacInit(HcfSymKey *symKey);
-    HcfResult MacUpdate(HcfBlob *input);
-    HcfResult MacDoFinal(HcfBlob *output);
-    uint32_t GetMacLength();
+  explicit MacImpl(HcfMac *macObj);
+  ~MacImpl();
+  HcfResult MacInit(HcfSymKey *symKey);
+  HcfResult MacUpdate(HcfBlob *input);
+  HcfResult MacDoFinal(HcfBlob *output);
+  uint32_t GetMacLength();
 
 private:
-    HcfMac *macObj_ = nullptr;
+  HcfMac *macObj_ = nullptr;
 };
-}
-}
+} // namespace CryptoFramework
+} // namespace OHOS
 
 #endif // MAC_IMPL_H

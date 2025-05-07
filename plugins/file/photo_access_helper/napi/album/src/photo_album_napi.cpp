@@ -17,20 +17,20 @@
 
 #include <nlohmann/json.hpp>
 
-#include "photo_album_napi.h"
 #include "fetch_file_result_napi.h"
 #include "file_asset_napi.h"
-#include "medialibrary_client_errno.h"
 #include "log.h"
+#include "medialibrary_client_errno.h"
+#include "photo_album_napi.h"
 #include "userfile_client.h"
-#include "userfilemgr_uri.h"
 #include "userfile_manager_types.h"
+#include "userfilemgr_uri.h"
 
 using namespace std;
 using namespace OHOS::DataShare;
 
 namespace OHOS::Media {
-thread_local PhotoAlbum *PhotoAlbumNapi::pAlbumData_ = nullptr;
+thread_local PhotoAlbum* PhotoAlbumNapi::pAlbumData_ = nullptr;
 thread_local napi_ref PhotoAlbumNapi::constructor_ = nullptr;
 thread_local napi_ref PhotoAlbumNapi::photoAccessConstructor_ = nullptr;
 static const string PHOTO_ALBUM_CLASS = "UserFileMgrPhotoAlbum";
@@ -39,7 +39,7 @@ static const string COUNT_GROUP_BY = "count(*) AS count";
 
 struct TrashAlbumExecuteOpt {
     napi_env env;
-    void *data;
+    void* data;
     string tracerLabel;
     string uri;
 };
@@ -52,8 +52,7 @@ PhotoAlbumNapi::~PhotoAlbumNapi() = default;
 
 napi_value PhotoAlbumNapi::PhotoAccessInit(napi_env env, napi_value exports)
 {
-    NapiClassInfo info = {
-        .name = PHOTOACCESS_PHOTO_ALBUM_CLASS,
+    NapiClassInfo info = { .name = PHOTOACCESS_PHOTO_ALBUM_CLASS,
         .ref = &photoAccessConstructor_,
         .constructor = PhotoAlbumNapiConstructor,
         .props = {
@@ -66,14 +65,13 @@ napi_value PhotoAlbumNapi::PhotoAccessInit(napi_env env, napi_value exports)
             DECLARE_NAPI_GETTER("albumSubtype", JSGetPhotoAlbumSubType),
             DECLARE_NAPI_FUNCTION("commitModify", PhotoAccessHelperCommitModify),
             DECLARE_NAPI_FUNCTION("getAssets", JSPhoteAccessGetPhotoAssets),
-        }
-    };
+        } };
 
     MediaLibraryNapiUtils::NapiDefineClass(env, exports, info);
     return exports;
 }
 
-napi_value PhotoAlbumNapi::CreatePhotoAlbumNapi(napi_env env, unique_ptr<PhotoAlbum> &albumData)
+napi_value PhotoAlbumNapi::CreatePhotoAlbumNapi(napi_env env, unique_ptr<PhotoAlbum>& albumData)
 {
     if (albumData == nullptr) {
         return nullptr;
@@ -229,15 +227,17 @@ napi_value PhotoAlbumNapi::PhotoAlbumNapiConstructor(napi_env env, napi_callback
     if (pAlbumData_ != nullptr) {
         obj->SetPhotoAlbumNapiProperties();
     }
-    CHECK_ARGS(env, napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()),
-        PhotoAlbumNapi::PhotoAlbumNapiDestructor, nullptr, nullptr), JS_INNER_FAIL);
+    CHECK_ARGS(env,
+        napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), PhotoAlbumNapi::PhotoAlbumNapiDestructor, nullptr,
+            nullptr),
+        JS_INNER_FAIL);
     obj.release();
     return thisVar;
 }
 
-void PhotoAlbumNapi::PhotoAlbumNapiDestructor(napi_env env, void *nativeObject, void *finalizeHint)
+void PhotoAlbumNapi::PhotoAlbumNapiDestructor(napi_env env, void* nativeObject, void* finalizeHint)
 {
-    auto *album = reinterpret_cast<PhotoAlbumNapi*>(nativeObject);
+    auto* album = reinterpret_cast<PhotoAlbumNapi*>(nativeObject);
     if (album != nullptr) {
         delete album;
         album = nullptr;
@@ -256,7 +256,7 @@ napi_value UnwrapPhotoAlbumObject(napi_env env, napi_callback_info info, PhotoAl
         return result;
     }
 
-    CHECK_ARGS(env, napi_unwrap(env, thisVar, reinterpret_cast<void **>(obj)), JS_INNER_FAIL);
+    CHECK_ARGS(env, napi_unwrap(env, thisVar, reinterpret_cast<void**>(obj)), JS_INNER_FAIL);
     if (obj == nullptr) {
         NapiError::ThrowError(env, JS_ERR_PARAMETER_INVALID);
         return result;
@@ -268,29 +268,29 @@ napi_value UnwrapPhotoAlbumObject(napi_env env, napi_callback_info info, PhotoAl
 
 napi_value PhotoAlbumNapi::JSPhotoAccessGetAlbumName(napi_env env, napi_callback_info info)
 {
-    PhotoAlbumNapi *obj = nullptr;
+    PhotoAlbumNapi* obj = nullptr;
     CHECK_NULLPTR_RET(UnwrapPhotoAlbumObject(env, info, &obj));
     LOGE("JSPhotoAccessGetAlbumName");
     napi_value jsResult = nullptr;
-    CHECK_ARGS(env, napi_create_string_utf8(env, obj->GetAlbumName().c_str(), NAPI_AUTO_LENGTH, &jsResult),
-        JS_INNER_FAIL);
+    CHECK_ARGS(
+        env, napi_create_string_utf8(env, obj->GetAlbumName().c_str(), NAPI_AUTO_LENGTH, &jsResult), JS_INNER_FAIL);
     return jsResult;
 }
 
 napi_value PhotoAlbumNapi::JSPhotoAccessGetAlbumUri(napi_env env, napi_callback_info info)
 {
-    PhotoAlbumNapi *obj = nullptr;
+    PhotoAlbumNapi* obj = nullptr;
     CHECK_NULLPTR_RET(UnwrapPhotoAlbumObject(env, info, &obj));
 
     napi_value jsResult = nullptr;
-    CHECK_ARGS(env, napi_create_string_utf8(env, obj->GetAlbumUri().c_str(), NAPI_AUTO_LENGTH, &jsResult),
-        JS_INNER_FAIL);
+    CHECK_ARGS(
+        env, napi_create_string_utf8(env, obj->GetAlbumUri().c_str(), NAPI_AUTO_LENGTH, &jsResult), JS_INNER_FAIL);
     return jsResult;
 }
 
 napi_value PhotoAlbumNapi::JSPhotoAccessGetAlbumCount(napi_env env, napi_callback_info info)
 {
-    PhotoAlbumNapi *obj = nullptr;
+    PhotoAlbumNapi* obj = nullptr;
     CHECK_NULLPTR_RET(UnwrapPhotoAlbumObject(env, info, &obj));
 
     napi_value jsResult = nullptr;
@@ -300,7 +300,7 @@ napi_value PhotoAlbumNapi::JSPhotoAccessGetAlbumCount(napi_env env, napi_callbac
 
 napi_value PhotoAlbumNapi::JSPhotoAccessGetAlbumImageCount(napi_env env, napi_callback_info info)
 {
-    PhotoAlbumNapi *obj = nullptr;
+    PhotoAlbumNapi* obj = nullptr;
     CHECK_NULLPTR_RET(UnwrapPhotoAlbumObject(env, info, &obj));
 
     napi_value jsResult = nullptr;
@@ -310,7 +310,7 @@ napi_value PhotoAlbumNapi::JSPhotoAccessGetAlbumImageCount(napi_env env, napi_ca
 
 napi_value PhotoAlbumNapi::JSPhotoAccessGetAlbumVideoCount(napi_env env, napi_callback_info info)
 {
-    PhotoAlbumNapi *obj = nullptr;
+    PhotoAlbumNapi* obj = nullptr;
     CHECK_NULLPTR_RET(UnwrapPhotoAlbumObject(env, info, &obj));
 
     napi_value jsResult = nullptr;
@@ -320,7 +320,7 @@ napi_value PhotoAlbumNapi::JSPhotoAccessGetAlbumVideoCount(napi_env env, napi_ca
 
 napi_value PhotoAlbumNapi::JSGetPhotoAlbumType(napi_env env, napi_callback_info info)
 {
-    PhotoAlbumNapi *obj = nullptr;
+    PhotoAlbumNapi* obj = nullptr;
     CHECK_NULLPTR_RET(UnwrapPhotoAlbumObject(env, info, &obj));
 
     napi_value jsResult = nullptr;
@@ -330,7 +330,7 @@ napi_value PhotoAlbumNapi::JSGetPhotoAlbumType(napi_env env, napi_callback_info 
 
 napi_value PhotoAlbumNapi::JSGetPhotoAlbumSubType(napi_env env, napi_callback_info info)
 {
-    PhotoAlbumNapi *obj = nullptr;
+    PhotoAlbumNapi* obj = nullptr;
     CHECK_NULLPTR_RET(UnwrapPhotoAlbumObject(env, info, &obj));
 
     napi_value jsResult = nullptr;
@@ -338,7 +338,7 @@ napi_value PhotoAlbumNapi::JSGetPhotoAlbumSubType(napi_env env, napi_callback_in
     return jsResult;
 }
 
-napi_value GetStringArg(napi_env env, napi_callback_info info, PhotoAlbumNapi **obj, string &output)
+napi_value GetStringArg(napi_env env, napi_callback_info info, PhotoAlbumNapi** obj, string& output)
 {
     size_t argc = ARGS_ONE;
     napi_value argv[ARGS_ONE];
@@ -359,7 +359,7 @@ napi_value GetStringArg(napi_env env, napi_callback_info info, PhotoAlbumNapi **
     CHECK_ARGS(env, napi_get_value_string_utf8(env, argv[PARAM0], buffer, FILENAME_MAX, &res), JS_INNER_FAIL);
     output = string(buffer);
 
-    CHECK_ARGS(env, napi_unwrap(env, thisVar, reinterpret_cast<void **>(obj)), JS_INNER_FAIL);
+    CHECK_ARGS(env, napi_unwrap(env, thisVar, reinterpret_cast<void**>(obj)), JS_INNER_FAIL);
     if (obj == nullptr) {
         NapiError::ThrowError(env, JS_ERR_PARAMETER_INVALID);
         return result;
@@ -371,7 +371,7 @@ napi_value GetStringArg(napi_env env, napi_callback_info info, PhotoAlbumNapi **
 
 napi_value PhotoAlbumNapi::JSPhotoAccessSetAlbumName(napi_env env, napi_callback_info info)
 {
-    PhotoAlbumNapi *obj = nullptr;
+    PhotoAlbumNapi* obj = nullptr;
     string albumName;
     CHECK_NULLPTR_RET(GetStringArg(env, info, &obj, albumName));
     obj->photoAlbumPtr->SetAlbumName(albumName);
@@ -381,8 +381,8 @@ napi_value PhotoAlbumNapi::JSPhotoAccessSetAlbumName(napi_env env, napi_callback
     return result;
 }
 
-static napi_value ParseArgsCommitModify(napi_env env, napi_callback_info info,
-    unique_ptr<PhotoAlbumNapiAsyncContext> &context)
+static napi_value ParseArgsCommitModify(
+    napi_env env, napi_callback_info info, unique_ptr<PhotoAlbumNapiAsyncContext>& context)
 {
     constexpr size_t minArgs = ARGS_ZERO;
     constexpr size_t maxArgs = ARGS_ONE;
@@ -407,20 +407,20 @@ static napi_value ParseArgsCommitModify(napi_env env, napi_callback_info info,
     return result;
 }
 
-static void JSCommitModifyExecute(napi_env env, void *data)
+static void JSCommitModifyExecute(napi_env env, void* data)
 {
-    auto *context = static_cast<PhotoAlbumNapiAsyncContext*>(data);
-    string commitModifyUri = (context->resultNapiType == ResultNapiType::TYPE_USERFILE_MGR) ?
-        UFM_UPDATE_PHOTO_ALBUM : PAH_UPDATE_PHOTO_ALBUM;
+    auto* context = static_cast<PhotoAlbumNapiAsyncContext*>(data);
+    string commitModifyUri = (context->resultNapiType == ResultNapiType::TYPE_USERFILE_MGR) ? UFM_UPDATE_PHOTO_ALBUM
+                                                                                            : PAH_UPDATE_PHOTO_ALBUM;
     std::string uri(commitModifyUri);
     int changedRows = UserFileClient::Update(uri, context->predicates, context->valuesBucket);
     context->SaveError(changedRows);
     context->changedRows = changedRows;
 }
 
-static void JSCommitModifyCompleteCallback(napi_env env, napi_status status, void *data)
+static void JSCommitModifyCompleteCallback(napi_env env, napi_status status, void* data)
 {
-    auto *context = static_cast<PhotoAlbumNapiAsyncContext*>(data);
+    auto* context = static_cast<PhotoAlbumNapiAsyncContext*>(data);
     auto jsContext = make_unique<JSAsyncContextOutput>();
     jsContext->status = false;
     CHECK_ARGS_RET_VOID(env, napi_get_undefined(env, &jsContext->data), JS_INNER_FAIL);
@@ -432,8 +432,8 @@ static void JSCommitModifyCompleteCallback(napi_env env, napi_status status, voi
     }
 
     if (context->work != nullptr) {
-        MediaLibraryNapiUtils::InvokeJSAsyncMethod(env, context->deferred, context->callbackRef,
-                                                   context->work, *jsContext);
+        MediaLibraryNapiUtils::InvokeJSAsyncMethod(
+            env, context->deferred, context->callbackRef, context->work, *jsContext);
     }
     delete context;
 }
@@ -444,12 +444,12 @@ napi_value PhotoAlbumNapi::PhotoAccessHelperCommitModify(napi_env env, napi_call
     CHECK_NULLPTR_RET(ParseArgsCommitModify(env, info, asyncContext));
     asyncContext->resultNapiType = ResultNapiType::TYPE_PHOTOACCESS_HELPER;
 
-    return MediaLibraryNapiUtils::NapiCreateAsyncWork(env, asyncContext, "JSCommitModify", JSCommitModifyExecute,
-        JSCommitModifyCompleteCallback);
+    return MediaLibraryNapiUtils::NapiCreateAsyncWork(
+        env, asyncContext, "JSCommitModify", JSCommitModifyExecute, JSCommitModifyCompleteCallback);
 }
 
-static int32_t GetPredicatesByAlbumTypes(const shared_ptr<PhotoAlbum> &photoAlbum,
-    DataSharePredicates &predicates, const bool hiddenOnly)
+static int32_t GetPredicatesByAlbumTypes(
+    const shared_ptr<PhotoAlbum>& photoAlbum, DataSharePredicates& predicates, const bool hiddenOnly)
 {
     auto albumId = photoAlbum->GetAlbumId();
     auto subType = photoAlbum->GetPhotoAlbumSubType();
@@ -471,8 +471,8 @@ static int32_t GetPredicatesByAlbumTypes(const shared_ptr<PhotoAlbum> &photoAlbu
     return MediaLibraryNapiUtils::GetSystemAlbumPredicates(subType, predicates, hiddenOnly);
 }
 
-static napi_value ParseArgsGetPhotoAssets(napi_env env, napi_callback_info info,
-    unique_ptr<PhotoAlbumNapiAsyncContext> &context)
+static napi_value ParseArgsGetPhotoAssets(
+    napi_env env, napi_callback_info info, unique_ptr<PhotoAlbumNapiAsyncContext>& context)
 {
     constexpr size_t minArgs = ARGS_ONE;
     constexpr size_t maxArgs = ARGS_TWO;
@@ -485,8 +485,8 @@ static napi_value ParseArgsGetPhotoAssets(napi_env env, napi_callback_info info,
 
     auto photoAlbum = context->objectInfo->GetPhotoAlbumInstance();
     GetPredicatesByAlbumTypes(photoAlbum, context->predicates, photoAlbum->GetHiddenOnly());
-    CHECK_NULLPTR_RET(MediaLibraryNapiUtils::AddDefaultAssetColumns(env, context->fetchColumn,
-        PhotoColumn::IsPhotoColumn));
+    CHECK_NULLPTR_RET(
+        MediaLibraryNapiUtils::AddDefaultAssetColumns(env, context->fetchColumn, PhotoColumn::IsPhotoColumn));
     if (photoAlbum->GetHiddenOnly() || photoAlbum->GetPhotoAlbumSubType() == PhotoAlbumSubType::HIDDEN) {
         if (!MediaLibraryNapiUtils::IsSystemApp()) {
             NapiError::ThrowError(env, E_CHECK_SYSTEMAPP_FAIL, "This interface can be called only by system apps");
@@ -501,7 +501,7 @@ static napi_value ParseArgsGetPhotoAssets(napi_env env, napi_callback_info info,
     return result;
 }
 
-void ConvertColumnsForPortrait(PhotoAlbumNapiAsyncContext *context)
+void ConvertColumnsForPortrait(PhotoAlbumNapiAsyncContext* context)
 {
     if (context == nullptr) {
         return;
@@ -515,9 +515,9 @@ void ConvertColumnsForPortrait(PhotoAlbumNapiAsyncContext *context)
     }
 }
 
-static void JSPhotoAccessGetPhotoAssetsExecute(napi_env env, void *data)
+static void JSPhotoAccessGetPhotoAssetsExecute(napi_env env, void* data)
 {
-    auto *context = static_cast<PhotoAlbumNapiAsyncContext *>(data);
+    auto* context = static_cast<PhotoAlbumNapiAsyncContext*>(data);
     ConvertColumnsForPortrait(context);
     int32_t errCode = 0;
     auto resultSet = UserFileClient::Query(context->predicates, context->fetchColumn, errCode);
@@ -529,22 +529,22 @@ static void JSPhotoAccessGetPhotoAssetsExecute(napi_env env, void *data)
     context->fetchResult->SetResultNapiType(ResultNapiType::TYPE_PHOTOACCESS_HELPER);
 }
 
-static void GetPhotoMapQueryResult(napi_env env, PhotoAlbumNapiAsyncContext *context,
-    unique_ptr<JSAsyncContextOutput> &jsContext)
+static void GetPhotoMapQueryResult(
+    napi_env env, PhotoAlbumNapiAsyncContext* context, unique_ptr<JSAsyncContextOutput>& jsContext)
 {
     napi_value fetchRes = FetchFileResultNapi::CreateFetchFileResult(env, move(context->fetchResult));
     if (fetchRes == nullptr) {
-        MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, ERR_MEM_ALLOCATION,
-            "Failed to create js object for FetchFileResult");
+        MediaLibraryNapiUtils::CreateNapiErrorObject(
+            env, jsContext->error, ERR_MEM_ALLOCATION, "Failed to create js object for FetchFileResult");
         return;
     }
     jsContext->data = fetchRes;
     jsContext->status = true;
 }
 
-static void JSGetPhotoAssetsCallbackComplete(napi_env env, napi_status status, void *data)
+static void JSGetPhotoAssetsCallbackComplete(napi_env env, napi_status status, void* data)
 {
-    auto *context = static_cast<PhotoAlbumNapiAsyncContext *>(data);
+    auto* context = static_cast<PhotoAlbumNapiAsyncContext*>(data);
 
     unique_ptr<JSAsyncContextOutput> jsContext = make_unique<JSAsyncContextOutput>();
     jsContext->status = false;
@@ -555,13 +555,13 @@ static void JSGetPhotoAssetsCallbackComplete(napi_env env, napi_status status, v
         GetPhotoMapQueryResult(env, context, jsContext);
     } else {
         LOGE("No fetch file result found!");
-        MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, ERR_INVALID_OUTPUT,
-            "Failed to get fetchFileResult from DB");
+        MediaLibraryNapiUtils::CreateNapiErrorObject(
+            env, jsContext->error, ERR_INVALID_OUTPUT, "Failed to get fetchFileResult from DB");
     }
 
     if (context->work != nullptr) {
-        MediaLibraryNapiUtils::InvokeJSAsyncMethod(env, context->deferred, context->callbackRef,
-                                                   context->work, *jsContext);
+        MediaLibraryNapiUtils::InvokeJSAsyncMethod(
+            env, context->deferred, context->callbackRef, context->work, *jsContext);
     }
     delete context;
 }
@@ -571,7 +571,7 @@ napi_value PhotoAlbumNapi::JSPhoteAccessGetPhotoAssets(napi_env env, napi_callba
     unique_ptr<PhotoAlbumNapiAsyncContext> asyncContext = make_unique<PhotoAlbumNapiAsyncContext>();
     CHECK_NULLPTR_RET(ParseArgsGetPhotoAssets(env, info, asyncContext));
 
-    return MediaLibraryNapiUtils::NapiCreateAsyncWork(env, asyncContext, "JSGetPhotoAssets",
-        JSPhotoAccessGetPhotoAssetsExecute, JSGetPhotoAssetsCallbackComplete);
+    return MediaLibraryNapiUtils::NapiCreateAsyncWork(
+        env, asyncContext, "JSGetPhotoAssets", JSPhotoAccessGetPhotoAssetsExecute, JSGetPhotoAssetsCallbackComplete);
 }
 } // namespace OHOS::Media

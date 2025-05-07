@@ -28,8 +28,7 @@ const char WEB_METHOD[] = "method";
 const char WEB_EVENT[] = "event";
 const char WEB_RESULT_FAIL[] = "fail";
 
-WebResource::~WebResource()
-{}
+WebResource::~WebResource() {}
 
 void WebResource::Release(const std::function<void(bool)>& onRelease)
 {

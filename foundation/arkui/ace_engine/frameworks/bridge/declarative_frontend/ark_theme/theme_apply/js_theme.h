@@ -304,6 +304,7 @@ public:
     {
         return ConvertJsValueToColor(colors_[INTERACTIVE_CLICK]);
     }
+
 private:
     Color ConvertJsValueToColor(const JSRef<JSVal>& jsValue) const
     {
@@ -329,6 +330,7 @@ public:
     {
         return colors_;
     }
+
 private:
     JSThemeColors colors_;
 };

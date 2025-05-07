@@ -14,7 +14,6 @@
  */
 
 #include "adapter/ohos/osal/drawing_color_filter_ohos.h"
-
 #include "core/components_ng/render/drawing_mock.h"
 
 namespace OHOS::Ace {

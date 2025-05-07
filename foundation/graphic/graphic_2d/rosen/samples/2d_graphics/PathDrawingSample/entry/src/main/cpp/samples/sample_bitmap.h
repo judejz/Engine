@@ -18,17 +18,18 @@
 #include <ace/xcomponent/native_interface_xcomponent.h>
 #include <arpa/nameser.h>
 #include <bits/alltypes.h>
-#include <native_window/external_window.h>
-#include <native_drawing/drawing_bitmap.h>
-#include <native_drawing/drawing_color.h>
-#include <native_drawing/drawing_canvas.h>
-#include <native_drawing/drawing_pen.h>
-#include <native_drawing/drawing_brush.h>
-#include <native_drawing/drawing_path.h>
 #include <cstdint>
 #include <map>
-#include <sys/mman.h>
+#include <native_drawing/drawing_bitmap.h>
+#include <native_drawing/drawing_brush.h>
+#include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_color.h>
+#include <native_drawing/drawing_path.h>
+#include <native_drawing/drawing_pen.h>
+#include <native_window/external_window.h>
 #include <string>
+#include <sys/mman.h>
+
 #include "napi/native_api.h"
 
 class SampleBitMap {
@@ -38,48 +39,48 @@ public:
     explicit SampleBitMap(std::string id) : id_(id) {}
     static napi_value NapiDrawPattern(napi_env env, napi_callback_info info);
     static napi_value NapiDrawText(napi_env env, napi_callback_info info);
-    static void Release(std::string &id);
+    static void Release(std::string& id);
     void DrawTextInPath();
     void DrawText();
     void SetWidth(uint64_t width);
     void SetHeight(uint64_t height);
-    void SetNativeWindow(OHNativeWindow *nativeWindow);
+    void SetNativeWindow(OHNativeWindow* nativeWindow);
     void Prepare();
     void Create();
     void DisPlay();
     void DrawPath();
     void DrawPathHelper();
     void Export(napi_env env, napi_value exports);
-    void RegisterCallback(OH_NativeXComponent *nativeXComponent);
-    static SampleBitMap *GetInstance(std::string &id);
+    void RegisterCallback(OH_NativeXComponent* nativeXComponent);
+    static SampleBitMap* GetInstance(std::string& id);
     std::string id_;
+
 private:
     OH_NativeXComponent_Callback renderCallback_;
     uint64_t width_ = 0;
     uint64_t height_ = 0;
 
-    OH_Drawing_Bitmap *cBitmap_ = nullptr;
-    OH_Drawing_Canvas *cCanvas_ = nullptr;
+    OH_Drawing_Bitmap* cBitmap_ = nullptr;
+    OH_Drawing_Canvas* cCanvas_ = nullptr;
 
-    OH_Drawing_Path *cPath_ = nullptr;
-    OH_Drawing_Brush *cBrush_ = nullptr;
-    OH_Drawing_Pen *cPen_ = nullptr;
-    OHNativeWindow *nativeWindow_ = nullptr;
-    uint32_t *mappedAddr_ = nullptr;
-    BufferHandle *bufferHandle_ = nullptr;
-    struct NativeWindowBuffer *buffer_ = nullptr;
+    OH_Drawing_Path* cPath_ = nullptr;
+    OH_Drawing_Brush* cBrush_ = nullptr;
+    OH_Drawing_Pen* cPen_ = nullptr;
+    OHNativeWindow* nativeWindow_ = nullptr;
+    uint32_t* mappedAddr_ = nullptr;
+    BufferHandle* bufferHandle_ = nullptr;
+    struct NativeWindowBuffer* buffer_ = nullptr;
     int fenceFd_ = 0;
-    OH_Drawing_ShaderEffect *shaderEffect_ = nullptr;
-    OH_Drawing_Rect *cRect_ = nullptr;
-    OH_Drawing_Point *startPt_ = nullptr;
-    OH_Drawing_Point *endPt_ = nullptr;
-    OH_Drawing_Rect *cRect2_ = nullptr;
-    OH_Drawing_Image *cImage_ = nullptr;
-    OH_Drawing_Bitmap *cBitmap2_ = nullptr;
-    OH_Drawing_SamplingOptions *cOptions_ = nullptr;
-    OH_Drawing_Point *cCenter_ = nullptr;
-    OH_Drawing_RoundRect *cRRect_ = nullptr;
+    OH_Drawing_ShaderEffect* shaderEffect_ = nullptr;
+    OH_Drawing_Rect* cRect_ = nullptr;
+    OH_Drawing_Point* startPt_ = nullptr;
+    OH_Drawing_Point* endPt_ = nullptr;
+    OH_Drawing_Rect* cRect2_ = nullptr;
+    OH_Drawing_Image* cImage_ = nullptr;
+    OH_Drawing_Bitmap* cBitmap2_ = nullptr;
+    OH_Drawing_SamplingOptions* cOptions_ = nullptr;
+    OH_Drawing_Point* cCenter_ = nullptr;
+    OH_Drawing_RoundRect* cRRect_ = nullptr;
 };
-
 
 #endif

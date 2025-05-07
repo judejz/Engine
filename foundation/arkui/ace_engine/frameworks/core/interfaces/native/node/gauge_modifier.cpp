@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 #include "core/interfaces/native/node/gauge_modifier.h"
-#include "core/pipeline/base/element_register.h"
+
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/gauge/gauge_model_ng.h"
-#include "core/components/common/layout/constants.h"
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
 constexpr float MIN_VALUE = 0.0f;
@@ -244,10 +245,8 @@ const ArkUIGaugeModifier* GetGaugeModifier()
 {
     static const ArkUIGaugeModifier modifier = { SetGaugeValue, ResetGaugeValue, SetGaugeStartAngle,
         ResetGaugeStartAngle, SetGaugeEndAngle, ResetGaugeEndAngle, SetGaugeStrokeWidth, ResetGaugeStrokeWidth,
-        SetShadowOptions, ResetShadowOptions, SetIsShowIndicator,
-        SetIndicatorIconPath, ResetIndicatorIconPath, SetIndicatorSpace, ResetIndicatorSpace,
-        SetColors, ResetColors, SetGradientColors, ResetGradientColors
-    };
+        SetShadowOptions, ResetShadowOptions, SetIsShowIndicator, SetIndicatorIconPath, ResetIndicatorIconPath,
+        SetIndicatorSpace, ResetIndicatorSpace, SetColors, ResetColors, SetGradientColors, ResetGradientColors };
 
     return &modifier;
 }
@@ -256,12 +255,10 @@ const CJUIGaugeModifier* GetCJUIGaugeModifier()
 {
     static const CJUIGaugeModifier modifier = { SetGaugeValue, ResetGaugeValue, SetGaugeStartAngle,
         ResetGaugeStartAngle, SetGaugeEndAngle, ResetGaugeEndAngle, SetGaugeStrokeWidth, ResetGaugeStrokeWidth,
-        SetShadowOptions, ResetShadowOptions, SetIsShowIndicator,
-        SetIndicatorIconPath, ResetIndicatorIconPath, SetIndicatorSpace, ResetIndicatorSpace,
-        SetColors, ResetColors, SetGradientColors, ResetGradientColors
-    };
+        SetShadowOptions, ResetShadowOptions, SetIsShowIndicator, SetIndicatorIconPath, ResetIndicatorIconPath,
+        SetIndicatorSpace, ResetIndicatorSpace, SetColors, ResetColors, SetGradientColors, ResetGradientColors };
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

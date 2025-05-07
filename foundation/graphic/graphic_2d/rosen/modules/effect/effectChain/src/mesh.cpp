@@ -42,8 +42,8 @@ void Mesh::Use()
     glVertexAttribPointer(0, DEFAULT_VERTEX_POINT_SIZE, GL_FLOAT, GL_FALSE, DEFAULT_STRIDE * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
     // color attribute
-    glVertexAttribPointer(1, DEFAULT_TEXTURE_POINT_SIZE, GL_FLOAT, GL_FALSE,
-        DEFAULT_STRIDE * sizeof(float), (void*)(DEFAULT_OFFSET * sizeof(float)));
+    glVertexAttribPointer(1, DEFAULT_TEXTURE_POINT_SIZE, GL_FLOAT, GL_FALSE, DEFAULT_STRIDE * sizeof(float),
+        (void*)(DEFAULT_OFFSET * sizeof(float)));
     glEnableVertexAttribArray(1);
 }
 
@@ -53,5 +53,5 @@ void Mesh::Delete()
     glDeleteBuffers(1, &VBO_);
     glDeleteBuffers(1, &EBO_);
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

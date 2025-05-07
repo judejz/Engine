@@ -73,7 +73,8 @@ public:
     virtual OffsetF GetDragUpperLeftCoordinates() = 0;
 
     virtual void InitSpanImageLayout(const std::vector<int32_t>& placeholderIndex,
-        const std::vector<RectF>& rectsForPlaceholders, OffsetF contentOffset) {}
+        const std::vector<RectF>& rectsForPlaceholders, OffsetF contentOffset)
+    {}
 
     virtual OffsetF GetContentOffset()
     {

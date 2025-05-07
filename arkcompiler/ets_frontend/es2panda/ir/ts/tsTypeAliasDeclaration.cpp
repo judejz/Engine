@@ -16,51 +16,51 @@
 #include "tsTypeAliasDeclaration.h"
 
 #include <binder/scope.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
 #include <ir/expressions/identifier.h>
 #include <ir/ts/tsTypeParameter.h>
 #include <ir/ts/tsTypeParameterDeclaration.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void TSTypeAliasDeclaration::Iterate(const NodeTraverser &cb) const
-{
-    cb(id_);
+void TSTypeAliasDeclaration::Iterate(const NodeTraverser &cb) const {
+  cb(id_);
 
-    if (typeParams_) {
-        cb(typeParams_);
-    }
+  if (typeParams_) {
+    cb(typeParams_);
+  }
 
-    cb(typeAnnotation_);
+  cb(typeAnnotation_);
 }
 
-void TSTypeAliasDeclaration::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSTypeAliasDeclaration"},
-                 {"id", id_},
-                 {"typeAnnotation", typeAnnotation_},
-                 {"typeParameters", AstDumper::Optional(typeParams_)},
-                 {"declare", AstDumper::Optional(declare_)}});
+void TSTypeAliasDeclaration::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSTypeAliasDeclaration"},
+               {"id", id_},
+               {"typeAnnotation", typeAnnotation_},
+               {"typeParameters", AstDumper::Optional(typeParams_)},
+               {"declare", AstDumper::Optional(declare_)}});
 }
 
-void TSTypeAliasDeclaration::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSTypeAliasDeclaration::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSTypeAliasDeclaration::Check(checker::Checker *checker) const
-{
-    typeAnnotation_->Check(checker);
-    return nullptr;
+checker::Type *TSTypeAliasDeclaration::Check(checker::Checker *checker) const {
+  typeAnnotation_->Check(checker);
+  return nullptr;
 }
 
-void TSTypeAliasDeclaration::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    id_ = std::get<ir::AstNode *>(cb(id_))->AsIdentifier();
+void TSTypeAliasDeclaration::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  id_ = std::get<ir::AstNode *>(cb(id_))->AsIdentifier();
 
-    if (typeParams_) {
-        typeParams_ = std::get<ir::AstNode *>(cb(typeParams_))->AsTSTypeParameterDeclaration();
-    }
+  if (typeParams_) {
+    typeParams_ = std::get<ir::AstNode *>(cb(typeParams_))
+                      ->AsTSTypeParameterDeclaration();
+  }
 
-    typeAnnotation_ = std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
+  typeAnnotation_ =
+      std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -128,7 +128,7 @@ RenderSvgBase::~RenderSvgBase()
 
 void RenderSvgBase::PaintDirectly(RenderContext& context, const Offset& offset)
 {
-    for (const auto& item: GetChildren()) {
+    for (const auto& item : GetChildren()) {
         auto child = AceType::DynamicCast<RenderSvgBase>(item);
         if (!child) {
             // find svg base node from box node child
@@ -186,19 +186,19 @@ double RenderSvgBase::ConvertDimensionToPx(const Dimension& value, LengthType ty
 
 static inline bool IsKeyWord(const std::string& value)
 {
-    static const std::set<std::string> keyWords = {"left", "right", "top", "bottom", "center"};
+    static const std::set<std::string> keyWords = { "left", "right", "top", "bottom", "center" };
     return keyWords.find(value) != keyWords.end();
 }
 
 static inline bool IsValidHorizontalKeyWord(const std::string& value)
 {
-    static const std::set<std::string> keyWords = {"left", "right", "center"};
+    static const std::set<std::string> keyWords = { "left", "right", "center" };
     return keyWords.find(value) != keyWords.end();
 }
 
 static inline bool IsValidVerticalKeyWord(const std::string& value)
 {
-    static const std::set<std::string> keyWords = {"top", "bottom", "center"};
+    static const std::set<std::string> keyWords = { "top", "bottom", "center" };
     return keyWords.find(value) != keyWords.end();
 }
 
@@ -232,13 +232,8 @@ static std::pair<Dimension, Dimension> FindInKeyWordsMap(const std::string& valu
 
 std::pair<Dimension, Dimension> RenderSvgBase::CreateTransformOrigin(const std::string& transformOrigin) const
 {
-    static const std::map<std::string, Dimension> keyMap = {
-        {"left", 0.0_pct},
-        {"right", 1.0_pct},
-        {"center", 0.5_pct},
-        {"top", 0.0_pct},
-        {"bottom", 1.0_pct}
-    };
+    static const std::map<std::string, Dimension> keyMap = { { "left", 0.0_pct }, { "right", 1.0_pct },
+        { "center", 0.5_pct }, { "top", 0.0_pct }, { "bottom", 1.0_pct } };
     Dimension x;
     Dimension y;
     std::vector<std::string> values;
@@ -792,8 +787,8 @@ void RenderSvgBase::PaintMaskLayer(RenderContext& context, const Offset& svg, co
     if (!maskId_.empty()) {
         RefPtr<RenderSvgMask> renderMask = AceType::DynamicCast<RenderSvgMask>(GetMaskFromRoot(maskId_));
         if (renderMask != nullptr) {
-            renderMask->PaintMaskLayer(context, svg, renderMask->IsDefaultMaskUnits() ?
-                GetPaintBounds(current) : GetViewBoxFromRoot());
+            renderMask->PaintMaskLayer(
+                context, svg, renderMask->IsDefaultMaskUnits() ? GetPaintBounds(current) : GetViewBoxFromRoot());
         }
     }
 }
@@ -803,8 +798,7 @@ void RenderSvgBase::PaintMaskLayer(RenderContext& context, const Offset& svg, co
     if (!maskId_.empty()) {
         RefPtr<RenderSvgMask> renderMask = AceType::DynamicCast<RenderSvgMask>(GetMaskFromRoot(maskId_));
         if (renderMask != nullptr) {
-            renderMask->PaintMaskLayer(context, svg, renderMask->IsDefaultMaskUnits() ?
-                bounds : GetViewBoxFromRoot());
+            renderMask->PaintMaskLayer(context, svg, renderMask->IsDefaultMaskUnits() ? bounds : GetViewBoxFromRoot());
         }
     }
 }
@@ -831,7 +825,7 @@ std::tuple<const Matrix4, float, float> RenderSvgBase::GetRawTransformInfo()
         pivotX = transformInfo_->rotateCenter.GetX() / GetLayoutSize().Width();
         pivotY = transformInfo_->rotateCenter.GetY() / GetLayoutSize().Height();
     }
-    return {transformInfo_->matrix4, pivotX, pivotY};
+    return { transformInfo_->matrix4, pivotX, pivotY };
 }
 
 const Matrix4 RenderSvgBase::GetTransformMatrix4()
@@ -839,8 +833,8 @@ const Matrix4 RenderSvgBase::GetTransformMatrix4()
     transformInfo_ = (!animateTransformAttrs_.empty()) ? SvgTransform::CreateInfoFromMap(animateTransformAttrs_)
                                                        : SvgTransform::CreateInfoFromString(transform_);
     if (transformInfo_->hasRotateCenter) {
-        transformInfo_->matrix4 = RenderTransform::GetTransformByOffset(
-            transformInfo_->matrix4, transformInfo_->rotateCenter);
+        transformInfo_->matrix4 =
+            RenderTransform::GetTransformByOffset(transformInfo_->matrix4, transformInfo_->rotateCenter);
     }
     return RenderTransform::GetTransformByOffset(transformInfo_->matrix4, GetTransformOffset());
 }
@@ -849,8 +843,8 @@ const Matrix4 RenderSvgBase::GetTransformMatrix4Raw()
 {
     transformInfo_ = SvgTransform::CreateInfoFromString(transform_);
     if (transformInfo_->hasRotateCenter) {
-        transformInfo_->matrix4 = RenderTransform::GetTransformByOffset(
-            transformInfo_->matrix4, transformInfo_->rotateCenter);
+        transformInfo_->matrix4 =
+            RenderTransform::GetTransformByOffset(transformInfo_->matrix4, transformInfo_->rotateCenter);
     }
     return transformInfo_->matrix4;
 }
@@ -891,15 +885,14 @@ void RenderSvgBase::UpdateGradient(FillState& fillState)
         auto gradientInfo = RadialGradientInfo();
         Dimension radialHorizontalSize = Dimension(
             radialGradient.radialHorizontalSize.value().Value(), radialGradient.radialHorizontalSize.value().Unit());
-        gradientInfo.r =
-            ConvertDimensionToPx(radialGradient.radialHorizontalSize ? radialHorizontalSize :
-                0.5_pct, sqrt(width * height));
-        Dimension radialCenterX = Dimension(
-            radialGradient.radialCenterX.value().Value(), radialGradient.radialCenterX.value().Unit());
+        gradientInfo.r = ConvertDimensionToPx(
+            radialGradient.radialHorizontalSize ? radialHorizontalSize : 0.5_pct, sqrt(width * height));
+        Dimension radialCenterX =
+            Dimension(radialGradient.radialCenterX.value().Value(), radialGradient.radialCenterX.value().Unit());
         gradientInfo.cx =
             ConvertDimensionToPx(radialGradient.radialCenterX ? radialCenterX : 0.5_pct, width) + bounds.Left();
-        Dimension radialCenterY = Dimension(
-            radialGradient.radialCenterY.value().Value(), radialGradient.radialCenterY.value().Unit());
+        Dimension radialCenterY =
+            Dimension(radialGradient.radialCenterY.value().Value(), radialGradient.radialCenterY.value().Unit());
         gradientInfo.cy =
             ConvertDimensionToPx(radialGradient.radialCenterY ? radialCenterY : 0.5_pct, height) + bounds.Top();
         if (radialGradient.fRadialCenterX && radialGradient.fRadialCenterX->IsValid()) {

@@ -98,11 +98,7 @@ HWTEST_F(DrawCfgTest, draw_cfg_test_001, TestSize.Level1)
     const char *abc_file = DRAW_CFG_TEST_ABC_DIR "regallocTest.abc";
     const char *dump_file = DRAW_CFG_TEST_OUT_DIR "regallocTest.dump";
     std::set<std::string> test_methods {
-        "func",
-        "func2",
-        "func3",
-        "func4",
-        "func_main_0",
+        "func", "func2", "func3", "func4", "func_main_0",
     };
 
     std::filesystem::create_directory(DRAW_CFG_TEST_OUT_DIR);
@@ -132,11 +128,7 @@ HWTEST_F(DrawCfgTest, draw_cfg_test_002, TestSize.Level1)
     const char *abc_file = DRAW_CFG_TEST_ABC_DIR "regallocTest.abc";
     const char *dump_file = DRAW_CFG_TEST_OUT_DIR "regallocTest.dump";
     std::set<std::string> test_methods {
-        "func",
-        "func2",
-        "func3",
-        "func4",
-        "func_main_0",
+        "func", "func2", "func3", "func4", "func_main_0",
     };
 
     std::filesystem::create_directory(DRAW_CFG_TEST_OUT_DIR);

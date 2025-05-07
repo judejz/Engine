@@ -17,11 +17,11 @@
 
 #include <memory>
 
+#include "ge_shader_filter_params.h"
+
 #include "effect/color_filter.h"
 #include "effect/runtime_effect.h"
 #include "effect/runtime_shader_builder.h"
-
-#include "ge_shader_filter_params.h"
 
 namespace OHOS {
 namespace Rosen {

@@ -14,8 +14,8 @@
  */
 
 #include "daterefnew_fuzzer.h"
-#include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/ecma_string-inl.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
@@ -23,87 +23,83 @@ using namespace panda::ecmascript;
 #define MAXBYTELEN sizeof(double)
 
 namespace OHOS {
-    void DateRefNewFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        double input = 0;
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed";
-            UNREACHABLE();
-        }
-        if (std::isnan(input)) {
-            input = ecmascript::base::NAN_VALUE;
-        }
-        DateRef::New(vm, input);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void DateRefGetTimeFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        double input = 0;
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed";
-            UNREACHABLE();
-        }
-        if (std::isnan(input)) {
-            input = ecmascript::base::NAN_VALUE;
-        }
-        Local<DateRef> date = DateRef::New(vm, input);
-        date->GetTime(vm);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void DateRefToStringFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        double input = 0;
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed";
-            UNREACHABLE();
-        }
-        if (std::isnan(input)) {
-            input = ecmascript::base::NAN_VALUE;
-        }
-        Local<DateRef> date = DateRef::New(vm, input);
-        date->ToString(vm);
-        JSNApi::DestroyJSVM(vm);
-    }
+void DateRefNewFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  double input = 0;
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed";
+    UNREACHABLE();
+  }
+  if (std::isnan(input)) {
+    input = ecmascript::base::NAN_VALUE;
+  }
+  DateRef::New(vm, input);
+  JSNApi::DestroyJSVM(vm);
 }
 
+void DateRefGetTimeFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  double input = 0;
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed";
+    UNREACHABLE();
+  }
+  if (std::isnan(input)) {
+    input = ecmascript::base::NAN_VALUE;
+  }
+  Local<DateRef> date = DateRef::New(vm, input);
+  date->GetTime(vm);
+  JSNApi::DestroyJSVM(vm);
+}
+
+void DateRefToStringFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  double input = 0;
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed";
+    UNREACHABLE();
+  }
+  if (std::isnan(input)) {
+    input = ecmascript::base::NAN_VALUE;
+  }
+  Local<DateRef> date = DateRef::New(vm, input);
+  date->ToString(vm);
+  JSNApi::DestroyJSVM(vm);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::DateRefNewFuzzTest(data, size);
-    OHOS::DateRefGetTimeFuzzTest(data, size);
-    OHOS::DateRefToStringFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::DateRefNewFuzzTest(data, size);
+  OHOS::DateRefGetTimeFuzzTest(data, size);
+  OHOS::DateRefToStringFuzzTest(data, size);
+  return 0;
 }

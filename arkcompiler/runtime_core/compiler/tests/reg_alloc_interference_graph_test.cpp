@@ -19,8 +19,7 @@
 #include "optimizer/optimizations/regalloc/interference_graph.h"
 
 namespace panda::compiler {
-class RegAllocInterferenceTest : public GraphTest {
-};
+class RegAllocInterferenceTest : public GraphTest {};
 
 namespace {
 constexpr unsigned DEFAULT_CAPACITY1 = 10;

@@ -15,8 +15,8 @@
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_select_bridge.h"
 
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
-#include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "bridge/declarative_frontend/jsview/js_symbol_modifier.h"
+#include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "core/components_ng/base/frame_node.h"
 
 namespace OHOS::Ace::NG {
@@ -31,7 +31,7 @@ bool ParseDividerDimension(const EcmaVM* vm, const Local<JSValueRef>& value, Cal
 {
     return !ArkTSUtils::ParseJsDimensionVpNG(vm, value, valueDim, false) || LessNotEqual(valueDim.Value(), 0.0f) ||
            (valueDim.Unit() != DimensionUnit::PX && valueDim.Unit() != DimensionUnit::VP &&
-           valueDim.Unit() != DimensionUnit::LPX && valueDim.Unit() != DimensionUnit::FP);
+               valueDim.Unit() != DimensionUnit::LPX && valueDim.Unit() != DimensionUnit::FP);
 }
 
 void PopulateValues(const CalcDimension& dividerStrokeWidth, const CalcDimension& dividerStartMargin,
@@ -715,7 +715,7 @@ ArkUINativeModuleValue SelectBridge::SetControlSize(ArkUIRuntimeCallInfo* runtim
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
     Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> controlSizeArg = runtimeCallInfo->GetCallArgRef(1);  // 1: index of width value
+    Local<JSValueRef> controlSizeArg = runtimeCallInfo->GetCallArgRef(1); // 1: index of width value
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
     auto controlSize = controlSizeArg->Int32Value(vm);
     if (!ArkTSUtils::ParseJsInteger(vm, controlSizeArg, controlSize)) {
@@ -751,14 +751,11 @@ Local<panda::ObjectRef> SelectBridge::ConstructSelect(EcmaVM* vm, FrameNode* fra
     RefPtr<Framework::JSSymbolGlyphModifier> selectSymbol =
         AceType::DynamicCast<Framework::JSSymbolGlyphModifier>(config.symbolModifier_);
     const char* keysOfSelect[] = { "value", "icon", "symbolIcon", "selected", "index", "triggerSelect",
-        "frameNodeId_"};
+        "frameNodeId_" };
     Local<JSValueRef> valuesOfSelect[] = { panda::StringRef::NewFromUtf8(vm, config.value_.c_str()),
-        panda::StringRef::NewFromUtf8(vm, config.icon_.c_str()),
-        selectSymbol->symbol_->GetLocalHandle(),
-        panda::BooleanRef::New(vm, config.selected_),
-        panda::NumberRef::New(vm, config.index_),
-        panda::FunctionRef::New(vm, JsSelectChangeCallback),
-        panda::NumberRef::New(vm, frameNode->GetId())};
+        panda::StringRef::NewFromUtf8(vm, config.icon_.c_str()), selectSymbol->symbol_->GetLocalHandle(),
+        panda::BooleanRef::New(vm, config.selected_), panda::NumberRef::New(vm, config.index_),
+        panda::FunctionRef::New(vm, JsSelectChangeCallback), panda::NumberRef::New(vm, frameNode->GetId()) };
     return panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keysOfSelect), keysOfSelect, valuesOfSelect);
 }
 

@@ -18,12 +18,10 @@
 #include "ecmascript/debugger/debugger_api.h"
 
 namespace panda::ecmascript::tooling {
-PtScript::PtScript(ScriptId scriptId, const std::string &fileName, const std::string &url, const std::string &source)
-    : scriptId_(scriptId),
-      fileName_(fileName),
-      url_(url),
-      scriptSource_(source)
-{
-    endLine_ = std::count(scriptSource_.begin(), scriptSource_.end(), '\n');
+PtScript::PtScript(ScriptId scriptId, const std::string &fileName,
+                   const std::string &url, const std::string &source)
+    : scriptId_(scriptId), fileName_(fileName), url_(url),
+      scriptSource_(source) {
+  endLine_ = std::count(scriptSource_.begin(), scriptSource_.end(), '\n');
 }
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling

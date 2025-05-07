@@ -37,11 +37,11 @@ enum class ScreenSizeType {
 
 constexpr size_t SCREEN_SIZE_COUNT = static_cast<size_t>(ScreenSizeType::XL) + 1;
 const inline std::map<ScreenSizeType, std::string> SCREEN_SIZE_VALUES = {
-    {ScreenSizeType::XS, "xs"},
-    {ScreenSizeType::SM, "sm"},
-    {ScreenSizeType::MD, "md"},
-    {ScreenSizeType::LG, "lg"},
-    {ScreenSizeType::XL, "xl"},
+    { ScreenSizeType::XS, "xs" },
+    { ScreenSizeType::SM, "sm" },
+    { ScreenSizeType::MD, "md" },
+    { ScreenSizeType::LG, "lg" },
+    { ScreenSizeType::XL, "xl" },
 };
 
 inline bool IsValid(ScreenSizeType val)
@@ -126,12 +126,12 @@ public:
 
     ~ArrayByScreenType() = default;
 
-    const T& operator [](ScreenSizeType idx) const
+    const T& operator[](ScreenSizeType idx) const
     {
         return values_[static_cast<size_t>(idx)];
     }
 
-    T& operator [](ScreenSizeType idx)
+    T& operator[](ScreenSizeType idx)
     {
         return values_[static_cast<size_t>(idx)];
     }
@@ -147,6 +147,7 @@ public:
         auto idx = ScreenSystemManager::GetInstance().GetCurrentSize();
         return values_[static_cast<size_t>(idx)];
     }
+
 private:
     std::array<T, SCREEN_SIZE_COUNT> values_;
 };

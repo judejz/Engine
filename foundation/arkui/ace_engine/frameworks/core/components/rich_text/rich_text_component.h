@@ -20,8 +20,8 @@
 
 #include "base/geometry/size.h"
 #include "base/utils/utils.h"
-#include "core/components/declaration/web/web_client.h"
 #include "core/components/declaration/richtext/rich_text_declaration.h"
+#include "core/components/declaration/web/web_client.h"
 #include "core/pipeline/base/element.h"
 
 namespace OHOS::Ace {

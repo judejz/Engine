@@ -16,29 +16,27 @@
 #ifndef HISTREAMER_PLUGIN_PACKAGE_H
 #define HISTREAMER_PLUGIN_PACKAGE_H
 
-#include <vector>
-#include <functional>
 #include "plugin_definition.h"
+#include <functional>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 
-class PluginPackage : public PackageRegister, public std::enable_shared_from_this<PluginPackage> {
+class PluginPackage : public PackageRegister,
+                      public std::enable_shared_from_this<PluginPackage> {
 public:
-    bool LoadPluginPackage(std::string packageName);
-    bool UnLoadPluginPackage();
-    Status AddPlugin(const PluginDefBase& def);
-    Status AddPackage(const PackageDef& def)
-    {
-        return Status::OK;
-    }
-    std::vector<std::shared_ptr<PluginDefBase>> GetAllPlugins();
+  bool LoadPluginPackage(std::string packageName);
+  bool UnLoadPluginPackage();
+  Status AddPlugin(const PluginDefBase &def);
+  Status AddPackage(const PackageDef &def) { return Status::OK; }
+  std::vector<std::shared_ptr<PluginDefBase>> GetAllPlugins();
 
 private:
-    std::vector<std::shared_ptr<PluginDefBase>> pluginDefList_;
-    std::string packageName_;
-    void* soHandler_;
+  std::vector<std::shared_ptr<PluginDefBase>> pluginDefList_;
+  std::string packageName_;
+  void *soHandler_;
 };
 } // namespace Plugins
 } // namespace Media

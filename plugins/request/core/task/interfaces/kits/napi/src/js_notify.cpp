@@ -16,18 +16,19 @@
 #include "js_notify.h"
 
 #include <uv.h>
+
 #include "log.h"
 #include "napi_utils.h"
 
 namespace OHOS::Plugin::Request {
 struct CallbackHolder {
-    std::shared_ptr<JsNotify> self {nullptr};
+    std::shared_ptr<JsNotify> self { nullptr };
     std::string params;
     napi_env env;
 };
 
-JsNotify::JsNotify(napi_env env,
-    napi_value cb, Version version, Action action) : env_(env), version_(version), action_(action)
+JsNotify::JsNotify(napi_env env, napi_value cb, Version version, Action action)
+    : env_(env), version_(version), action_(action)
 {
     napi_ref ref = nullptr;
     napi_status ret = NapiUtils::GetFunctionRef(env, cb, ref);
@@ -38,26 +39,24 @@ JsNotify::JsNotify(napi_env env,
     callback_ = std::make_shared<JsRefHolder>(env, ref);
 }
 
-JsNotify::~JsNotify()
-{
-}
+JsNotify::~JsNotify() {}
 
-void JsNotify::OnCallback(const std::string &params)
+void JsNotify::OnCallback(const std::string& params)
 {
     REQUEST_HILOGI("on callback in");
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
         REQUEST_HILOGE("Failed to get uv event loop");
         return;
     }
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         REQUEST_HILOGE("Failed to create uv work");
         return;
     }
 
-    CallbackHolder *holder = new (std::nothrow) CallbackHolder();
+    CallbackHolder* holder = new (std::nothrow) CallbackHolder();
     if (holder == nullptr) {
         REQUEST_HILOGE("holder is null");
         delete work;
@@ -67,11 +66,11 @@ void JsNotify::OnCallback(const std::string &params)
     holder->params = params;
     holder->env = env_;
 
-    work->data = reinterpret_cast<void *>(holder);
+    work->data = reinterpret_cast<void*>(holder);
     int ret = uv_queue_work(
-        loop, work, [](uv_work_t *work) {},
-        [](uv_work_t *work, int statusInt) {
-            auto holder = static_cast<CallbackHolder *>(work->data);
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int statusInt) {
+            auto holder = static_cast<CallbackHolder*>(work->data);
             if (holder != nullptr && holder->self != nullptr) {
                 napi_value undefined = 0;
                 napi_get_undefined(holder->env, &undefined);

@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace {
 class CryptoOsslCommonTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void CryptoOsslCommonTest::SetUpTestCase() {}
@@ -34,45 +34,38 @@ void CryptoOsslCommonTest::TearDownTestCase() {}
 void CryptoOsslCommonTest::SetUp() {}
 void CryptoOsslCommonTest::TearDown() {}
 
-HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest01, TestSize.Level0)
-{
-    HcfResult ret = GetCurveNameByCurveId(0, nullptr);
-    EXPECT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest01, TestSize.Level0) {
+  HcfResult ret = GetCurveNameByCurveId(0, nullptr);
+  EXPECT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest02, TestSize.Level0)
-{
-    HcfResult ret = GetNidByCurveNameValue(0, nullptr);
-    EXPECT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest02, TestSize.Level0) {
+  HcfResult ret = GetNidByCurveNameValue(0, nullptr);
+  EXPECT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest03, TestSize.Level0)
-{
-    HcfResult ret = GetGroupNameByNid(0, nullptr);
-    EXPECT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest03, TestSize.Level0) {
+  HcfResult ret = GetGroupNameByNid(0, nullptr);
+  EXPECT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest04, TestSize.Level0)
-{
-    HcfResult ret = GetFormatTypeByFormatValue(0, nullptr);
-    EXPECT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest04, TestSize.Level0) {
+  HcfResult ret = GetFormatTypeByFormatValue(0, nullptr);
+  EXPECT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest05, TestSize.Level0)
-{
-    HcfResult ret = GetAlgNameByBits(0, nullptr);
-    EXPECT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest05, TestSize.Level0) {
+  HcfResult ret = GetAlgNameByBits(0, nullptr);
+  EXPECT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest06, TestSize.Level0)
-{
-    HcfResult ret = GetOpensslCurveId(0, nullptr);
-    EXPECT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest06, TestSize.Level0) {
+  HcfResult ret = GetOpensslCurveId(0, nullptr);
+  EXPECT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest07, TestSize.Level0)
-{
-    HcfResult ret = GetSm2SpecStringSm3(nullptr);
-    EXPECT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoOsslCommonTest, CryptoOsslCommonTest07, TestSize.Level0) {
+  HcfResult ret = GetSm2SpecStringSm3(nullptr);
+  EXPECT_EQ(ret, HCF_INVALID_PARAMS);
 }
-}
+} // namespace

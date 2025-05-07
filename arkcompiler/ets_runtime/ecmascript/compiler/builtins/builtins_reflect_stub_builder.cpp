@@ -15,28 +15,28 @@
 
 #include "ecmascript/compiler/builtins/builtins_reflect_stub_builder.h"
 
+#include "ecmascript/compiler/profiler_operation.h"
 #include "ecmascript/compiler/stub_builder-inl.h"
 #include "ecmascript/js_arguments.h"
-#include "ecmascript/compiler/profiler_operation.h"
 
 namespace panda::ecmascript::kungfu {
-void BuiltinsReflectStubBuilder::Get(Variable *result, Label *exit, Label *slowPath)
-{
-    auto env = GetEnvironment();
-    GateRef obj = GetCallArg0(numArgs_);
-    Label isEcmaObject(env);
-    BRANCH(IsEcmaObject(obj), &isEcmaObject, slowPath);
-    Bind(&isEcmaObject);
+void BuiltinsReflectStubBuilder::Get(Variable *result, Label *exit,
+                                     Label *slowPath) {
+  auto env = GetEnvironment();
+  GateRef obj = GetCallArg0(numArgs_);
+  Label isEcmaObject(env);
+  BRANCH(IsEcmaObject(obj), &isEcmaObject, slowPath);
+  Bind(&isEcmaObject);
+  {
+    GateRef key = GetCallArg1(numArgs_);
+    Label twoArg(env);
+    BRANCH(Int64Equal(numArgs_, IntPtr(2)), &twoArg, slowPath); // 2 : two args
+    Bind(&twoArg);
     {
-        GateRef key = GetCallArg1(numArgs_);
-        Label twoArg(env);
-        BRANCH(Int64Equal(numArgs_, IntPtr(2)), &twoArg, slowPath); // 2 : two args
-        Bind(&twoArg);
-        {
-            *result = GetPropertyByValue(glue_, obj, key, ProfileOperation());
-            BRANCH(TaggedIsHole(result->ReadVariable()), slowPath, exit);
-        }
+      *result = GetPropertyByValue(glue_, obj, key, ProfileOperation());
+      BRANCH(TaggedIsHole(result->ReadVariable()), slowPath, exit);
     }
+  }
 }
 
-}  // namespace panda::ecmascript::kungfu
+} // namespace panda::ecmascript::kungfu

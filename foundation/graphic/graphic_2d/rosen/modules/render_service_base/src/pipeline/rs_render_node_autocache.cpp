@@ -46,8 +46,8 @@ void RSRenderNode::OpincSetInAppStateEnd(bool& unchangeMarkInApp)
     }
 }
 
-void RSRenderNode::OpincQuickMarkStableNode(bool& unchangeMarkInApp, bool& unchangeMarkEnable,
-    bool isAccessibilityChanged)
+void RSRenderNode::OpincQuickMarkStableNode(
+    bool& unchangeMarkInApp, bool& unchangeMarkEnable, bool isAccessibilityChanged)
 {
     if (!unchangeMarkInApp) {
         return;
@@ -59,8 +59,8 @@ void RSRenderNode::OpincQuickMarkStableNode(bool& unchangeMarkInApp, bool& uncha
     if (!unchangeMarkEnable) {
         return;
     }
-    auto isSelfDirty = IsSubTreeDirty() || IsContentDirty() ||
-        nodeGroupType_ > RSRenderNode::NodeGroupType::NONE || (isOpincRootFlag_ && isAccessibilityChanged);
+    auto isSelfDirty = IsSubTreeDirty() || IsContentDirty() || nodeGroupType_ > RSRenderNode::NodeGroupType::NONE ||
+                       (isOpincRootFlag_ && isAccessibilityChanged);
     if (isSelfDirty) {
         NodeCacheStateChange(NodeChangeType::SELF_DIRTY);
     } else if (nodeCacheState_ != NodeCacheState::STATE_UNCHANGE) {
@@ -93,9 +93,8 @@ std::string RSRenderNode::QuickGetNodeDebugInfo()
 {
     std::string ret("");
 #ifdef DDGR_ENABLE_FEATURE_OPINC_DFX
-    AppendFormat(ret, "%llx, IsSTD:%d s:%d uc:%d suggest:%d support:%d rootF:%d",
-        GetId(), IsSubTreeDirty(), nodeCacheState_, unchangeCount_, GetSuggestOpincNode(),
-        OpincGetNodeSupportFlag(), isOpincRootFlag_);
+    AppendFormat(ret, "%llx, IsSTD:%d s:%d uc:%d suggest:%d support:%d rootF:%d", GetId(), IsSubTreeDirty(),
+        nodeCacheState_, unchangeCount_, GetSuggestOpincNode(), OpincGetNodeSupportFlag(), isOpincRootFlag_);
 #endif
     return ret;
 }
@@ -113,8 +112,8 @@ bool RSRenderNode::IsMarkedRenderGroup()
 
 bool RSRenderNode::OpincForcePrepareSubTree()
 {
-    bool flag = (!(IsSubTreeDirty() || IsContentDirty())) && GetSuggestOpincNode() &&
-        OpincGetNodeSupportFlag() && !isOpincRootFlag_;
+    bool flag = (!(IsSubTreeDirty() || IsContentDirty())) && GetSuggestOpincNode() && OpincGetNodeSupportFlag() &&
+                !isOpincRootFlag_;
     if (flag) {
         SetParentSubTreeDirty();
     }
@@ -144,8 +143,8 @@ bool RSRenderNode::GetSuggestOpincNode() const
 void RSRenderNode::NodeCacheStateChange(NodeChangeType type)
 {
 #ifdef DDGR_ENABLE_FEATURE_OPINC_DFX
-    RS_TRACE_NAME_FMT("NodeCacheStateChange %llx, type:%d r%d unc:%d uncU:%d",
-        GetId(), type, nodeCacheState_, unchangeCount_, unchangeCountUpper_);
+    RS_TRACE_NAME_FMT("NodeCacheStateChange %llx, type:%d r%d unc:%d uncU:%d", GetId(), type, nodeCacheState_,
+        unchangeCount_, unchangeCountUpper_);
 #endif
     switch (type) {
         case NodeChangeType::KEEP_UNCHANGE:

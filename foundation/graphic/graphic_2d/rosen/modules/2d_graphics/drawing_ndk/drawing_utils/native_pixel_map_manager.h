@@ -18,11 +18,7 @@
 #include <mutex>
 #include <unordered_map>
 
-enum class NativePixelMapType : uint8_t {
-    OBJECT_UNKNOWN,
-    OBJECT_FROM_JS,
-    OBJECT_FROM_C
-};
+enum class NativePixelMapType : uint8_t { OBJECT_UNKNOWN, OBJECT_FROM_JS, OBJECT_FROM_C };
 
 class NativePixelMapManager {
 public:
@@ -37,6 +33,7 @@ public:
     NativePixelMapManager(const NativePixelMapManager&&) = delete;
     NativePixelMapManager& operator=(const NativePixelMapManager&) = delete;
     NativePixelMapManager& operator=(const NativePixelMapManager&&) = delete;
+
 private:
     NativePixelMapManager() = default;
     std::unordered_map<void*, NativePixelMapType> mapper_;

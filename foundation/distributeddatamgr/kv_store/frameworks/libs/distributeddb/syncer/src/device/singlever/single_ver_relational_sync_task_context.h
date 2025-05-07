@@ -22,36 +22,39 @@
 namespace DistributedDB {
 class SingleVerRelationalSyncTaskContext : public SingleVerSyncTaskContext {
 public:
+  explicit SingleVerRelationalSyncTaskContext();
 
-    explicit SingleVerRelationalSyncTaskContext();
+  DISABLE_COPY_ASSIGN_MOVE(SingleVerRelationalSyncTaskContext);
 
-    DISABLE_COPY_ASSIGN_MOVE(SingleVerRelationalSyncTaskContext);
+  void Clear() override;
+  std::string GetQuerySyncId() const override;
+  std::string GetDeleteSyncId() const override;
 
-    void Clear() override;
-    std::string GetQuerySyncId() const override;
-    std::string GetDeleteSyncId() const override;
+  void SetRelationalSyncStrategy(const RelationalSyncStrategy &strategy,
+                                 bool isSchemaSync);
+  std::pair<bool, bool>
+  GetSchemaSyncStatus(QuerySyncObject &querySyncObject) const override;
 
-    void SetRelationalSyncStrategy(const RelationalSyncStrategy &strategy, bool isSchemaSync);
-    std::pair<bool, bool> GetSchemaSyncStatus(QuerySyncObject &querySyncObject) const override;
+  void SchemaChange() override;
 
-    void SchemaChange() override;
+  bool IsSchemaCompatible() const override;
 
-    bool IsSchemaCompatible() const override;
 protected:
-    ~SingleVerRelationalSyncTaskContext() override;
-    void CopyTargetData(const ISyncTarget *target, const TaskParam &taskParam) override;
+  ~SingleVerRelationalSyncTaskContext() override;
+  void CopyTargetData(const ISyncTarget *target,
+                      const TaskParam &taskParam) override;
 
-    mutable std::mutex querySyncIdMutex_;
-    std::string querySyncId_;
+  mutable std::mutex querySyncIdMutex_;
+  std::string querySyncId_;
 
-    mutable std::mutex deleteSyncIdMutex_;
-    std::string deleteSyncId_;
+  mutable std::mutex deleteSyncIdMutex_;
+  std::string deleteSyncId_;
 
-    // for relational syncStrategy
-    mutable std::mutex syncStrategyMutex_;
-    RelationalSyncStrategy relationalSyncStrategy_;
-    bool isSchemaSync_ = false;
+  // for relational syncStrategy
+  mutable std::mutex syncStrategyMutex_;
+  RelationalSyncStrategy relationalSyncStrategy_;
+  bool isSchemaSync_ = false;
 };
-}
+} // namespace DistributedDB
 #endif // RELATIONAL_STORE
 #endif // SINGLE_VER_RELATIONAL_SYNC_TASK_CONTEXT_H

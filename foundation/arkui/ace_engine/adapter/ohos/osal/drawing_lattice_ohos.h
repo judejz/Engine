@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_DRAWING_LATTICE_OHOS_H
 
 #include <memory>
+
 #include "draw/core_canvas.h"
 
 #include "base/image/drawing_lattice.h"
@@ -25,8 +26,7 @@ namespace OHOS::Ace {
 
 class DrawingLatticeOhos : public DrawingLattice {
 public:
-    explicit DrawingLatticeOhos(std::shared_ptr<Rosen::Drawing::Lattice> lattice)
-        : lattice_(std::move(lattice)) {}
+    explicit DrawingLatticeOhos(std::shared_ptr<Rosen::Drawing::Lattice> lattice) : lattice_(std::move(lattice)) {}
     ~DrawingLatticeOhos() override = default;
     void* GetDrawingLatticeSptrAddr() override;
 

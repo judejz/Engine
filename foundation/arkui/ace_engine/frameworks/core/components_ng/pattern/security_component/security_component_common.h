@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_COMMON_H
 
 #include <cstdint>
+
 #include "base/geometry/dimension.h"
 #include "core/components/common/layout/constants.h"
 

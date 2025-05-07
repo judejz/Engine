@@ -16,56 +16,52 @@
 #include "ecmascript/dfx/vmstat/caller_stat.h"
 
 namespace panda::ecmascript {
-void PandaRuntimeTimer::Start(PandaRuntimeCallerStat *callerStat, PandaRuntimeTimer *parent)
-{
-    parent_ = parent;
-    callerStat_ = callerStat;
-    uint64_t nowTime = Now();
-    if (parent != nullptr) {
-        parent_->Pause(nowTime);
-    }
-    Resume(nowTime);
+void PandaRuntimeTimer::Start(PandaRuntimeCallerStat *callerStat,
+                              PandaRuntimeTimer *parent) {
+  parent_ = parent;
+  callerStat_ = callerStat;
+  uint64_t nowTime = Now();
+  if (parent != nullptr) {
+    parent_->Pause(nowTime);
+  }
+  Resume(nowTime);
 }
 
-PandaRuntimeTimer *PandaRuntimeTimer::Stop()
-{
-    uint64_t nowTime = Now();
-    Pause(nowTime);
-    if (parent_ != nullptr) {
-        parent_->Resume(nowTime);
-    }
-    UpdateCallerState();
-    elapsed_ = 0;
-    return parent_;
+PandaRuntimeTimer *PandaRuntimeTimer::Stop() {
+  uint64_t nowTime = Now();
+  Pause(nowTime);
+  if (parent_ != nullptr) {
+    parent_->Resume(nowTime);
+  }
+  UpdateCallerState();
+  elapsed_ = 0;
+  return parent_;
 }
 
-void PandaRuntimeTimer::Pause(uint64_t now)
-{
-    if (!IsStarted()) {
-        return;
-    }
-    elapsed_ += (now - start_);
-    start_ = 0;
+void PandaRuntimeTimer::Pause(uint64_t now) {
+  if (!IsStarted()) {
+    return;
+  }
+  elapsed_ += (now - start_);
+  start_ = 0;
 }
 
-void PandaRuntimeTimer::Resume(uint64_t now)
-{
-    if (IsStarted()) {
-        return;
-    }
-    start_ = now;
+void PandaRuntimeTimer::Resume(uint64_t now) {
+  if (IsStarted()) {
+    return;
+  }
+  start_ = now;
 }
 
-void PandaRuntimeTimer::Snapshot()
-{
-    uint64_t nowTime = Now();
-    Pause(nowTime);
+void PandaRuntimeTimer::Snapshot() {
+  uint64_t nowTime = Now();
+  Pause(nowTime);
 
-    PandaRuntimeTimer *timer = this;
-    while (timer != nullptr) {
-        timer->UpdateCallerState();
-        timer = timer->parent_;
-    }
-    Resume(nowTime);
+  PandaRuntimeTimer *timer = this;
+  while (timer != nullptr) {
+    timer->UpdateCallerState();
+    timer = timer->parent_;
+  }
+  Resume(nowTime);
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

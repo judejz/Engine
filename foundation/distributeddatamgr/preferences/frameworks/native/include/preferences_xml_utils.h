@@ -22,28 +22,28 @@ namespace OHOS {
 namespace NativePreferences {
 class Element {
 public:
-    std::string tag_;
-    std::string key_;
-    std::string value_;
+  std::string tag_;
+  std::string key_;
+  std::string value_;
 
-    std::vector<Element> children_;
+  std::vector<Element> children_;
 };
 
 class PreferencesXmlUtils {
 public:
-    static bool ReadSettingXml(const std::string &fileName, const std::string &bundleName,
-        const std::string &dataGroupId, std::vector<Element> &settings);
-    static bool WriteSettingXml(const std::string &fileName, const std::string &bundleName,
-        const std::string &dataGroupId, const std::vector<Element> &settings);
-    static void LimitXmlPermission(const std::string &fileName);
+  static bool ReadSettingXml(const std::string &fileName,
+                             const std::string &bundleName,
+                             const std::string &dataGroupId,
+                             std::vector<Element> &settings);
+  static bool WriteSettingXml(const std::string &fileName,
+                              const std::string &bundleName,
+                              const std::string &dataGroupId,
+                              const std::vector<Element> &settings);
+  static void LimitXmlPermission(const std::string &fileName);
 
 private:
-    PreferencesXmlUtils()
-    {
-    }
-    ~PreferencesXmlUtils()
-    {
-    }
+  PreferencesXmlUtils() {}
+  ~PreferencesXmlUtils() {}
 };
 } // End of namespace NativePreferences
 } // End of namespace OHOS

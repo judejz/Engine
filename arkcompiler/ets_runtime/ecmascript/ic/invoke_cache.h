@@ -22,30 +22,39 @@
 namespace panda::ecmascript {
 class InvokeCache {
 public:
-    static constexpr size_t MONO_CASE_NUM = 2;
-    static constexpr size_t POLY_CASE_NUM = 4;
+  static constexpr size_t MONO_CASE_NUM = 2;
+  static constexpr size_t POLY_CASE_NUM = 4;
 
-    static bool SetMonoConstuctCacheSlot(JSThread *thread, ProfileTypeInfo *profileTypeInfo, uint32_t slotId,
-                                         JSTaggedValue newTarget, JSTaggedValue initialHClass);
+  static bool SetMonoConstuctCacheSlot(JSThread *thread,
+                                       ProfileTypeInfo *profileTypeInfo,
+                                       uint32_t slotId, JSTaggedValue newTarget,
+                                       JSTaggedValue initialHClass);
 
-    static bool SetPolyConstuctCacheSlot(JSThread *thread, ProfileTypeInfo *profileTypeInfo, uint32_t slotId,
-                                         uint8_t length, JSTaggedValue newTargetArray,
-                                         JSTaggedValue initialHClassArray);
+  static bool SetPolyConstuctCacheSlot(JSThread *thread,
+                                       ProfileTypeInfo *profileTypeInfo,
+                                       uint32_t slotId, uint8_t length,
+                                       JSTaggedValue newTargetArray,
+                                       JSTaggedValue initialHClassArray);
 
-    static JSTaggedValue CheckPolyInvokeCache(JSTaggedValue cachedArray, JSTaggedValue func);
+  static JSTaggedValue CheckPolyInvokeCache(JSTaggedValue cachedArray,
+                                            JSTaggedValue func);
 
-    static JSTaggedValue Construct(JSThread *thread, JSTaggedValue firstValue, JSTaggedValue secondValue,
-                                   JSTaggedValue ctor, JSTaggedValue newTarget, uint16_t firstArgIdx,
-                                   uint16_t length);
+  static JSTaggedValue Construct(JSThread *thread, JSTaggedValue firstValue,
+                                 JSTaggedValue secondValue, JSTaggedValue ctor,
+                                 JSTaggedValue newTarget, uint16_t firstArgIdx,
+                                 uint16_t length);
 
-    static bool SetMonoInlineCallCacheSlot(JSThread *thread, ProfileTypeInfo *profileTypeInfo, uint32_t slotId,
-                                           JSTaggedValue callee);
+  static bool SetMonoInlineCallCacheSlot(JSThread *thread,
+                                         ProfileTypeInfo *profileTypeInfo,
+                                         uint32_t slotId, JSTaggedValue callee);
 
-    static bool SetPolyInlineCallCacheSlot(JSThread *thread, ProfileTypeInfo *profileTypeInfo, uint32_t slotId,
-                                           uint8_t length, JSTaggedValue calleeArray);
+  static bool SetPolyInlineCallCacheSlot(JSThread *thread,
+                                         ProfileTypeInfo *profileTypeInfo,
+                                         uint32_t slotId, uint8_t length,
+                                         JSTaggedValue calleeArray);
 
-    static bool DecideCanBeInlined(Method *method);
+  static bool DecideCanBeInlined(Method *method);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_IC_INVOKE_CACHE_H
+#endif // ECMASCRIPT_IC_INVOKE_CACHE_H

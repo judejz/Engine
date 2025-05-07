@@ -14,6 +14,7 @@
  */
 
 #include "egl_manager_test.h"
+
 #include "egl_manager.h"
 
 using namespace testing;
@@ -31,7 +32,7 @@ namespace Rosen {
  */
 HWTEST_F(EglManagerTest, EGLDisplay001, TestSize.Level1)
 {
-    auto &manager = EglManager::GetInstance();
+    auto& manager = EglManager::GetInstance();
     manager.Init();
     EXPECT_EQ(manager.GetConfig(EglManager::EGL_SUPPORT_VERSION, nullptr), nullptr);
 }
@@ -45,7 +46,7 @@ HWTEST_F(EglManagerTest, EGLDisplay001, TestSize.Level1)
  */
 HWTEST_F(EglManagerTest, Deinit, TestSize.Level1)
 {
-    auto &manager = EglManager::GetInstance();
+    auto& manager = EglManager::GetInstance();
     EXPECT_EQ(manager.Init(), EGL_TRUE);
     EXPECT_EQ(manager.Init(), EGL_TRUE);
     manager.Deinit();

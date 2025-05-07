@@ -16,9 +16,9 @@
 #ifndef HCF_KDF_H
 #define HCF_KDF_H
 
-#include "result.h"
-#include "object_base.h"
 #include "kdf_params.h"
+#include "object_base.h"
+#include "result.h"
 
 typedef struct HcfKdf HcfKdf;
 /**
@@ -28,11 +28,11 @@ typedef struct HcfKdf HcfKdf;
  * @version 1.0
  */
 struct HcfKdf {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    const char *(*getAlgorithm)(HcfKdf *self);
+  const char *(*getAlgorithm)(HcfKdf *self);
 
-    HcfResult (*generateSecret)(HcfKdf *self, HcfKdfParamsSpec* paramsSpec);
+  HcfResult (*generateSecret)(HcfKdf *self, HcfKdfParamsSpec *paramsSpec);
 };
 
 #ifdef __cplusplus
@@ -40,7 +40,8 @@ extern "C" {
 #endif
 
 /**
- * @brief Generate a corresponding key derivation operation kdf object according to the algorithm name.
+ * @brief Generate a corresponding key derivation operation kdf object according
+ * to the algorithm name.
  *
  * @param transformation Specifies the type of generated kdf object.
  * @param returnObj The address of the pointer to the generated kdf object.

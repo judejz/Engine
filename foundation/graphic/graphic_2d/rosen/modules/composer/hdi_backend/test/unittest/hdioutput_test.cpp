@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "hdi_output.h"
 #include <gtest/gtest.h>
+
+#include "hdi_output.h"
 #include "mock_hdi_device.h"
 
 using namespace testing;
@@ -43,80 +44,80 @@ void HdiOutputTest::TearDownTestCase() {}
 namespace {
 
 /*
-* Function: GetFrameBufferSurface001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetFrameBufferSurface()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputTest, GetFrameBufferSurface001, Function | MediumTest| Level1)
+ * Function: GetFrameBufferSurface001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetFrameBufferSurface()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputTest, GetFrameBufferSurface001, Function | MediumTest | Level1)
 {
     ASSERT_EQ(HdiOutputTest::hdiOutput_->GetFrameBufferSurface(), nullptr);
 }
 
 /*
-* Function: GetFramebuffer001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetFramebuffer()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputTest, GetFramebuffer001, Function | MediumTest| Level1)
+ * Function: GetFramebuffer001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetFramebuffer()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputTest, GetFramebuffer001, Function | MediumTest | Level1)
 {
     ASSERT_EQ(HdiOutputTest::hdiOutput_->GetFramebuffer(), nullptr);
 }
 
 /*
-* Function: GetScreenId001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenId()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputTest, GetScreenId001, Function | MediumTest| Level1)
+ * Function: GetScreenId001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenId()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputTest, GetScreenId001, Function | MediumTest | Level1)
 {
     ASSERT_EQ(HdiOutputTest::hdiOutput_->GetScreenId(), 0u);
 }
 
 /*
-* Function: Commit001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call Commit()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputTest, Commit001, Function | MediumTest| Level1)
+ * Function: Commit001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Commit()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputTest, Commit001, Function | MediumTest | Level1)
 {
     sptr<SyncFence> fbFence = SyncFence::INVALID_FENCE;
     ASSERT_EQ(HdiOutputTest::hdiOutput_->Commit(fbFence), ROSEN_ERROR_NOT_INIT);
 }
 
 /*
-* Function: ClearFrameBuffer001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1.call ClearFrameBuffer()
-*                  2.check ret
-*/
+ * Function: ClearFrameBuffer001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1.call ClearFrameBuffer()
+ *                  2.check ret
+ */
 HWTEST_F(HdiOutputTest, ClearFrameBuffer001, Function | MediumTest | Level1)
 {
     ASSERT_EQ(HdiOutputTest::hdiOutput_->ClearFrameBuffer(), GSERROR_OK);
 }
 
 /*
-* Function: Init001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call Init()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputTest, Init001, Function | MediumTest| Level1)
+ * Function: Init001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Init()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputTest, Init001, Function | MediumTest | Level1)
 {
     ASSERT_EQ(hdiOutput_->SetHdiOutputDevice(hdiDeviceMock_), ROSEN_ERROR_OK);
     // device_ is already set
@@ -126,41 +127,41 @@ HWTEST_F(HdiOutputTest, Init001, Function | MediumTest| Level1)
 }
 
 /*
-* Function: GetFrameBufferSurface002
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetFrameBufferSurface
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputTest, GetFrameBufferSurface002, Function | MediumTest| Level3)
+ * Function: GetFrameBufferSurface002
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetFrameBufferSurface
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputTest, GetFrameBufferSurface002, Function | MediumTest | Level3)
 {
     ASSERT_NE(HdiOutputTest::hdiOutput_->GetFrameBufferSurface(), nullptr);
 }
 
 /*
-* Function: GetFramebuffer002
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetFramebuffer
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputTest, GetFramebuffer002, Function | MediumTest| Level3)
+ * Function: GetFramebuffer002
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetFramebuffer
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputTest, GetFramebuffer002, Function | MediumTest | Level3)
 {
     ASSERT_EQ(HdiOutputTest::hdiOutput_->GetFramebuffer(), nullptr);
 }
 
 /*
-* Function: GetOutputDamage001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetOutputDamages()
-*                  2. call GetOutputDamages()
-*                  3. check ret
-*/
-HWTEST_F(HdiOutputTest, GetOutputDamage001, Function | MediumTest| Level3)
+ * Function: GetOutputDamage001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetOutputDamages()
+ *                  2. call GetOutputDamages()
+ *                  3. check ret
+ */
+HWTEST_F(HdiOutputTest, GetOutputDamage001, Function | MediumTest | Level3)
 {
     GraphicIRect iRect = {
         .x = 0,
@@ -180,15 +181,15 @@ HWTEST_F(HdiOutputTest, GetOutputDamage001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: GetLayerCompCapacity
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetLayerCompCapacity
-*                  2. call GetLayerCompCapacity
-*                  3. check ret
-*/
-HWTEST_F(HdiOutputTest, GetLayerCompCapacity001, Function | MediumTest| Level3)
+ * Function: GetLayerCompCapacity
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetLayerCompCapacity
+ *                  2. call GetLayerCompCapacity
+ *                  3. check ret
+ */
+HWTEST_F(HdiOutputTest, GetLayerCompCapacity001, Function | MediumTest | Level3)
 {
     uint32_t layerCompositionCapacity = 8;
     HdiOutputTest::hdiOutput_->SetLayerCompCapacity(layerCompositionCapacity);
@@ -196,15 +197,15 @@ HWTEST_F(HdiOutputTest, GetLayerCompCapacity001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: GetDirectClientCompEnableStatus001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetDirectClientCompEnableStatus
-*                  2. call GetDirectClientCompEnableStatus
-*                  3. check ret
+ * Function: GetDirectClientCompEnableStatus001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetDirectClientCompEnableStatus
+ *                  2. call GetDirectClientCompEnableStatus
+ *                  3. check ret
  */
-HWTEST_F(HdiOutputTest, GetDirectClientCompEnableStatus001, Function | MediumTest| Level1)
+HWTEST_F(HdiOutputTest, GetDirectClientCompEnableStatus001, Function | MediumTest | Level1)
 {
     bool enablStatus = false;
     HdiOutputTest::hdiOutput_->SetDirectClientCompEnableStatus(enablStatus);
@@ -212,15 +213,15 @@ HWTEST_F(HdiOutputTest, GetDirectClientCompEnableStatus001, Function | MediumTes
 }
 
 /*
-* Function: GetDirectClientCompEnableStatus002
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetDirectClientCompEnableStatus
-*                  2. call GetDirectClientCompEnableStatus
-*                  3. check ret
+ * Function: GetDirectClientCompEnableStatus002
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetDirectClientCompEnableStatus
+ *                  2. call GetDirectClientCompEnableStatus
+ *                  3. check ret
  */
-HWTEST_F(HdiOutputTest, GetDirectClientCompEnableStatus002, Function | MediumTest| Level1)
+HWTEST_F(HdiOutputTest, GetDirectClientCompEnableStatus002, Function | MediumTest | Level1)
 {
     bool enablStatus = true;
     HdiOutputTest::hdiOutput_->SetDirectClientCompEnableStatus(enablStatus);
@@ -228,14 +229,14 @@ HWTEST_F(HdiOutputTest, GetDirectClientCompEnableStatus002, Function | MediumTes
 }
 
 /*
-* Function: Commit002
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call Commit()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputTest, Commit002, Function | MediumTest| Level1)
+ * Function: Commit002
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Commit()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputTest, Commit002, Function | MediumTest | Level1)
 {
     EXPECT_CALL(*hdiDeviceMock_, Commit(_, _)).WillRepeatedly(testing::Return(0));
     sptr<SyncFence> fbFence = SyncFence::INVALID_FENCE;
@@ -243,27 +244,27 @@ HWTEST_F(HdiOutputTest, Commit002, Function | MediumTest| Level1)
 }
 
 /*
-* Function: ClearFrameBuffer002
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1.call ClearFrameBuffer()
-*                  2.check ret
-*/
+ * Function: ClearFrameBuffer002
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1.call ClearFrameBuffer()
+ *                  2.check ret
+ */
 HWTEST_F(HdiOutputTest, ClearFrameBuffer002, Function | MediumTest | Level1)
 {
     ASSERT_EQ(HdiOutputTest::hdiOutput_->ClearFrameBuffer(), GSERROR_CONSUMER_DISCONNECTED);
 }
 
 /*
-* Function: CommitAndGetReleaseFence001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call CommitAndGetReleaseFence()
-*                  2. check ret
-*/
-HWTEST_F(HdiOutputTest, CommitAndGetReleaseFence001, Function | MediumTest| Level1)
+ * Function: CommitAndGetReleaseFence001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CommitAndGetReleaseFence()
+ *                  2. check ret
+ */
+HWTEST_F(HdiOutputTest, CommitAndGetReleaseFence001, Function | MediumTest | Level1)
 {
     EXPECT_CALL(*hdiDeviceMock_, CommitAndGetReleaseFence(_, _, _, _, _, _, _)).WillRepeatedly(testing::Return(0));
     sptr<SyncFence> fbFence = SyncFence::INVALID_FENCE;
@@ -274,13 +275,13 @@ HWTEST_F(HdiOutputTest, CommitAndGetReleaseFence001, Function | MediumTest| Leve
 }
 
 /*
-* Function: ReorderLayerInfoLocked001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1.call ReorderLayerInfoLocked() with invalid param
-*                  2.no crash
-*/
+ * Function: ReorderLayerInfoLocked001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1.call ReorderLayerInfoLocked() with invalid param
+ *                  2.no crash
+ */
 HWTEST_F(HdiOutputTest, ReorderLayerInfoLocked001, Function | MediumTest | Level1)
 {
     std::shared_ptr<HdiOutput> output = HdiOutput::CreateHdiOutput(0);
@@ -293,13 +294,13 @@ HWTEST_F(HdiOutputTest, ReorderLayerInfoLocked001, Function | MediumTest | Level
 }
 
 /*
-* Function: DumpFps001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1.call DumpFps() with invalid param
-*                  2.no crash
-*/
+ * Function: DumpFps001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1.call DumpFps() with invalid param
+ *                  2.no crash
+ */
 HWTEST_F(HdiOutputTest, DumpFps001, Function | MediumTest | Level1)
 {
     std::shared_ptr<HdiOutput> output = HdiOutput::CreateHdiOutput(0);

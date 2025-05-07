@@ -26,13 +26,14 @@ namespace OHOS {
 namespace MMI {
 class EventFilterProxy final : public IRemoteProxy<IEventFilter> {
 public:
-    explicit EventFilterProxy(const sptr<IRemoteObject> &impl);
-    DISALLOW_COPY_AND_MOVE(EventFilterProxy);
-    ~EventFilterProxy() override = default;
-    bool HandleKeyEvent(const std::shared_ptr<KeyEvent> event) override;
-    bool HandlePointerEvent(const std::shared_ptr<PointerEvent> event) override;
+  explicit EventFilterProxy(const sptr<IRemoteObject> &impl);
+  DISALLOW_COPY_AND_MOVE(EventFilterProxy);
+  ~EventFilterProxy() override = default;
+  bool HandleKeyEvent(const std::shared_ptr<KeyEvent> event) override;
+  bool HandlePointerEvent(const std::shared_ptr<PointerEvent> event) override;
+
 private:
-    static inline BrokerDelegator<EventFilterProxy> delegator_;
+  static inline BrokerDelegator<EventFilterProxy> delegator_;
 };
 } // namespace MMI
 } // namespace OHOS

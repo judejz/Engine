@@ -15,12 +15,12 @@
 
 #include "webgl/webgl_renderbuffer.h"
 
+#include "context/webgl2_rendering_context_base.h"
+#include "context/webgl_rendering_context_base.h"
 #include "napi/n_class.h"
 #include "napi/n_func_arg.h"
 #include "napi/n_val.h"
 #include "util/util.h"
-#include "context/webgl_rendering_context_base.h"
-#include "context/webgl2_rendering_context_base.h"
 
 namespace OHOS {
 namespace Rosen {

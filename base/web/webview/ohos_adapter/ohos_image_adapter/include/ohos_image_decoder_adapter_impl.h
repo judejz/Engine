@@ -39,10 +39,7 @@ public:
     int32_t GetImageWidth() override;
     int32_t GetImageHeight() override;
     bool DecodeToPixelMap(const uint8_t* data, uint32_t size) override;
-    bool Decode(const uint8_t* data,
-                uint32_t size,
-                AllocatorType type,
-                bool useYuv) override;
+    bool Decode(const uint8_t* data, uint32_t size, AllocatorType type, bool useYuv) override;
     int32_t GetFd() override;
     int32_t GetStride() override;
     int32_t GetOffset() override;
@@ -50,7 +47,10 @@ public:
     void* GetNativeWindowBuffer() override;
     int32_t GetPlanesCount() override;
     void ReleasePixelMap() override;
-    Media::PixelMap* GetPixelMap() { return pixelMap_.get(); }
+    Media::PixelMap* GetPixelMap()
+    {
+        return pixelMap_.get();
+    }
 
 private:
     Media::ImageInfo imageInfo_;
@@ -58,6 +58,6 @@ private:
     OHNativeWindowBuffer* nativeWindowBuffer_ = nullptr;
 };
 
-}  // namespace NWeb
-}  // namespace OHOS
-#endif  // OHOS_IMAGE_DECODER_ADAPTER_IMPL
+} // namespace NWeb
+} // namespace OHOS
+#endif // OHOS_IMAGE_DECODER_ADAPTER_IMPL

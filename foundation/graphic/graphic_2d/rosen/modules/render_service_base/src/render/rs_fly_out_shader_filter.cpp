@@ -14,10 +14,11 @@
  */
 #include "render/rs_fly_out_shader_filter.h"
 
+#include "src/core/SkOpts.h"
+
 #include "common/rs_common_def.h"
 #include "common/rs_optional_trace.h"
 #include "platform/common/rs_log.h"
-#include "src/core/SkOpts.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -35,7 +36,6 @@ static const size_t POINT_NUM = 12; // 12 anchor points of a patch
 static const uint32_t FLY_OUT_MODE = 0;
 static const uint32_t FLY_IN_MODE = 1;
 
-
 RSFlyOutShaderFilter::RSFlyOutShaderFilter(float degree, uint32_t flyMode)
     : RSDrawingFilterOriginal(nullptr), degree_(degree), flyMode_(flyMode)
 {
@@ -45,7 +45,6 @@ RSFlyOutShaderFilter::RSFlyOutShaderFilter(float degree, uint32_t flyMode)
     hash_ = SkOpts::hash(&degree_, sizeof(degree_), hash_);
     hash_ = SkOpts::hash(&flyMode_, sizeof(flyMode_), hash_);
 }
-
 
 RSFlyOutShaderFilter::~RSFlyOutShaderFilter() = default;
 
@@ -97,7 +96,7 @@ void RSFlyOutShaderFilter::CalculateDeformation(std::array<Drawing::Point, POINT
         flyUp[11].Offset(flyOutOffsetTwo, 0); // Point 11 is a2 on the upper one-third of the left edge
     } else if (flyMode_ == FLY_IN_MODE) {
         // upper half part
-        flyUp[5].Offset(flyInOffsetOne, flyInOffsetHeight); // Point 5 is d2 on the upper two-thirds of the right edge
+        flyUp[5].Offset(flyInOffsetOne, flyInOffsetHeight);   // Point 5 is d2 on the upper two-thirds of the right edge
         flyUp[10].Offset(-flyInOffsetOne, flyInOffsetHeight); // Point 10 is c2 on the upper two-thirds of left edge
         // lower half part
         flyDown[4].Offset(-flyInOffsetOne, -flyInOffsetHeight); // Point 4 is d3 on the lower two-thirds of right edge
@@ -124,45 +123,42 @@ void RSFlyOutShaderFilter::DrawImageRect(Drawing::Canvas& canvas, const std::sha
 
     int imageWidth = image->GetWidth();
     int imageHeight = image->GetHeight();
-    float width = imageWidth; // the width of two deformation part
+    float width = imageWidth;         // the width of two deformation part
     float height = imageHeight / 2.0; // the height of two deformation part
     // 4 coordinates of image texture
-    const std::array<Drawing::Point, 4> texCoordsUp = {
-        Drawing::Point{ 0.0f, 0.0f }, Drawing::Point{ imageWidth, 0.0f },
-        Drawing::Point{ imageWidth, height }, Drawing::Point{ 0.0f, height } };
+    const std::array<Drawing::Point, 4> texCoordsUp = { Drawing::Point { 0.0f, 0.0f },
+        Drawing::Point { imageWidth, 0.0f }, Drawing::Point { imageWidth, height }, Drawing::Point { 0.0f, height } };
     // 4 coordinates of image texture
-    const std::array<Drawing::Point, 4> texCoordsDown = {
-        Drawing::Point{ 0.0f, height }, Drawing::Point{ imageWidth, height },
-        Drawing::Point{ imageWidth, imageHeight}, Drawing::Point{ 0.0f, imageHeight } };
+    const std::array<Drawing::Point, 4> texCoordsDown = { Drawing::Point { 0.0f, height },
+        Drawing::Point { imageWidth, height }, Drawing::Point { imageWidth, imageHeight },
+        Drawing::Point { 0.0f, imageHeight } };
 
     // coordinates init of deformation part
-    float segmentWidthOne = width / 3.0; // Anchor point 1 is located at one-third of the width.
-    float segmentWidthTwo = width / 3.0 * 2.0; // Anchor point 2 is located at two-thirds of the width.
-    float segmentHeightOne = height / 3.0; // Anchor point 1 is located at one-third of the height.
-    float segmentHeightTwo = height / 3.0 * 2.0; // Anchor point 2 is located at two-thirds of the height.
-    std::array<Drawing::Point, POINT_NUM> flyUp = {
-        // top edge control points of upper part
-        Drawing::Point{0.0f, 0.0f}, Drawing::Point{segmentWidthOne, 0.0f},
-        Drawing::Point{segmentWidthTwo, 0.0f}, Drawing::Point{width, 0.0f},
+    float segmentWidthOne = width / 3.0;            // Anchor point 1 is located at one-third of the width.
+    float segmentWidthTwo = width / 3.0 * 2.0;      // Anchor point 2 is located at two-thirds of the width.
+    float segmentHeightOne = height / 3.0;          // Anchor point 1 is located at one-third of the height.
+    float segmentHeightTwo = height / 3.0 * 2.0;    // Anchor point 2 is located at two-thirds of the height.
+    std::array<Drawing::Point, POINT_NUM> flyUp = { // top edge control points of upper part
+        Drawing::Point { 0.0f, 0.0f }, Drawing::Point { segmentWidthOne, 0.0f },
+        Drawing::Point { segmentWidthTwo, 0.0f }, Drawing::Point { width, 0.0f },
         // right edge control points of upper part
-        Drawing::Point{width, segmentHeightOne}, Drawing::Point{width, segmentHeightTwo},
+        Drawing::Point { width, segmentHeightOne }, Drawing::Point { width, segmentHeightTwo },
         // bottom edge control points of upper part
-        Drawing::Point{width, height}, Drawing::Point{segmentWidthTwo, height},
-        Drawing::Point{segmentWidthOne, height}, Drawing::Point{0.0f, height},
+        Drawing::Point { width, height }, Drawing::Point { segmentWidthTwo, height },
+        Drawing::Point { segmentWidthOne, height }, Drawing::Point { 0.0f, height },
         // left edge control points of upper part
-        Drawing::Point{0.0f, segmentHeightTwo}, Drawing::Point{0.0f, segmentHeightOne}
+        Drawing::Point { 0.0f, segmentHeightTwo }, Drawing::Point { 0.0f, segmentHeightOne }
     };
-    std::array<Drawing::Point, POINT_NUM> flyDown = {
-        // top edge control points of lower part
-        Drawing::Point{0.0f, height}, Drawing::Point{segmentWidthOne, height},
-        Drawing::Point{segmentWidthTwo, height}, Drawing::Point{width, height},
+    std::array<Drawing::Point, POINT_NUM> flyDown = { // top edge control points of lower part
+        Drawing::Point { 0.0f, height }, Drawing::Point { segmentWidthOne, height },
+        Drawing::Point { segmentWidthTwo, height }, Drawing::Point { width, height },
         // right edge control points of lower part
-        Drawing::Point{width, height + segmentHeightOne}, Drawing::Point{width, height + segmentHeightTwo},
+        Drawing::Point { width, height + segmentHeightOne }, Drawing::Point { width, height + segmentHeightTwo },
         // bottom edge control points of lower part
-        Drawing::Point{width, imageHeight}, Drawing::Point{segmentWidthTwo, imageHeight},
-        Drawing::Point{segmentWidthOne, imageHeight}, Drawing::Point{0.0f, imageHeight},
+        Drawing::Point { width, imageHeight }, Drawing::Point { segmentWidthTwo, imageHeight },
+        Drawing::Point { segmentWidthOne, imageHeight }, Drawing::Point { 0.0f, imageHeight },
         // left edge control points of lower part
-        Drawing::Point{0.0f, height + segmentHeightTwo}, Drawing::Point{0.0f, height + segmentHeightOne}
+        Drawing::Point { 0.0f, height + segmentHeightTwo }, Drawing::Point { 0.0f, height + segmentHeightOne }
     };
 
     // deformation coordinate

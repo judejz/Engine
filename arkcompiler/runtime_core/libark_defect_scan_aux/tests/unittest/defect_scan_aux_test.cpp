@@ -44,8 +44,8 @@ static const Function *CheckFunction(std::unique_ptr<const AbcFile> &abc_file, s
     return func0;
 }
 
-static bool ContainDefinedFunction(std::unique_ptr<const AbcFile> &abc_file,
-                                   const Function *par_func, std::string_view func_name)
+static bool ContainDefinedFunction(std::unique_ptr<const AbcFile> &abc_file, const Function *par_func,
+                                   std::string_view func_name)
 {
     if (abc_file == nullptr) {
         EXPECT_NE(abc_file, nullptr);
@@ -62,8 +62,8 @@ static bool ContainDefinedFunction(std::unique_ptr<const AbcFile> &abc_file,
     return false;
 }
 
-static bool ContainMemberFunction(std::unique_ptr<const AbcFile> &abc_file,
-                                  const Class *class0, std::string_view func_name)
+static bool ContainMemberFunction(std::unique_ptr<const AbcFile> &abc_file, const Class *class0,
+                                  std::string_view func_name)
 {
     if (abc_file == nullptr) {
         EXPECT_NE(abc_file, nullptr);
@@ -466,28 +466,25 @@ HWTEST(DefectScanAuxTest, GraphTest, testing::ext::TestSize.Level0)
         inst_cnt_table.insert_or_assign(type, inst_cnt_table[type] + 1);
     });
     uint32_t newobj_cnt = inst_cnt_table[InstType::NEWOBJRANGE_IMM8_IMM8_V8] +
-                            inst_cnt_table[InstType::NEWOBJRANGE_IMM16_IMM8_V8] +
-                            inst_cnt_table[InstType::WIDE_NEWOBJRANGE_PREF_IMM16_V8];
+                          inst_cnt_table[InstType::NEWOBJRANGE_IMM16_IMM8_V8] +
+                          inst_cnt_table[InstType::WIDE_NEWOBJRANGE_PREF_IMM16_V8];
     EXPECT_EQ(newobj_cnt, 2U);
-    uint32_t ldlex_cnt = inst_cnt_table[InstType::LDLEXVAR_IMM4_IMM4] +
-                            inst_cnt_table[InstType::LDLEXVAR_IMM8_IMM8] +
-                            inst_cnt_table[InstType::WIDE_LDLEXVAR_PREF_IMM16_IMM16];
+    uint32_t ldlex_cnt = inst_cnt_table[InstType::LDLEXVAR_IMM4_IMM4] + inst_cnt_table[InstType::LDLEXVAR_IMM8_IMM8] +
+                         inst_cnt_table[InstType::WIDE_LDLEXVAR_PREF_IMM16_IMM16];
     EXPECT_EQ(ldlex_cnt, 7U);
-    EXPECT_EQ(
-        inst_cnt_table[InstType::LDOBJBYNAME_IMM8_ID16] + inst_cnt_table[InstType::LDOBJBYNAME_IMM16_ID16], 4U);
+    EXPECT_EQ(inst_cnt_table[InstType::LDOBJBYNAME_IMM8_ID16] + inst_cnt_table[InstType::LDOBJBYNAME_IMM16_ID16], 4U);
     EXPECT_EQ(inst_cnt_table[InstType::CALLTHIS1_IMM8_V8_V8], 3U);
     EXPECT_EQ(inst_cnt_table[InstType::CALLTHIS2_IMM8_V8_V8_V8], 1U);
-    EXPECT_EQ(inst_cnt_table[InstType::DEFINEFUNC_IMM8_ID16_IMM8] +
-                                inst_cnt_table[InstType::DEFINEFUNC_IMM16_ID16_IMM8],
-                            1U);
+    EXPECT_EQ(
+        inst_cnt_table[InstType::DEFINEFUNC_IMM8_ID16_IMM8] + inst_cnt_table[InstType::DEFINEFUNC_IMM16_ID16_IMM8], 1U);
     EXPECT_EQ(inst_cnt_table[InstType::CALLARG0_IMM8], 1U);
     EXPECT_EQ(inst_cnt_table[InstType::CALLARG1_IMM8_V8], 1U);
     EXPECT_EQ(inst_cnt_table[InstType::LDEXTERNALMODULEVAR_IMM8] +
-                                inst_cnt_table[InstType::WIDE_LDEXTERNALMODULEVAR_PREF_IMM16],
-                            1U);
+                  inst_cnt_table[InstType::WIDE_LDEXTERNALMODULEVAR_PREF_IMM16],
+              1U);
     EXPECT_EQ(inst_cnt_table[InstType::GETMODULENAMESPACE_IMM8] +
-                                inst_cnt_table[InstType::WIDE_GETMODULENAMESPACE_PREF_IMM16],
-                            0U);
+                  inst_cnt_table[InstType::WIDE_GETMODULENAMESPACE_PREF_IMM16],
+              0U);
     EXPECT_EQ(inst_cnt_table[InstType::OPCODE_PARAMETER], 5U);
 }
 
@@ -508,9 +505,8 @@ HWTEST(DefectScanAuxTest, BasicBlockTest, testing::ext::TestSize.Level0)
     EXPECT_EQ(bb1.GetPredBlocks()[0], bb0);
     auto bb1_succ_bb = bb1.GetSuccBlocks();
     EXPECT_EQ(bb1_succ_bb.size(), 2U);
-    ASSERT_TRUE(
-        (bb1_succ_bb[0].GetSuccBlocks().size() == 2 && bb1_succ_bb[1].GetSuccBlocks().size() == 1) ||
-        (bb1_succ_bb[0].GetSuccBlocks().size() == 1 && bb1_succ_bb[1].GetSuccBlocks().size() == 2));
+    ASSERT_TRUE((bb1_succ_bb[0].GetSuccBlocks().size() == 2 && bb1_succ_bb[1].GetSuccBlocks().size() == 1) ||
+                (bb1_succ_bb[0].GetSuccBlocks().size() == 1 && bb1_succ_bb[1].GetSuccBlocks().size() == 2));
     auto bb2 = graph.GetEndBasicBlock();
     auto bb2_pred_bb = bb2.GetPredBlocks();
     EXPECT_EQ(bb2_pred_bb.size(), 2U);
@@ -549,7 +545,7 @@ HWTEST(DefectScanAuxTest, InstTest1, testing::ext::TestSize.Level0)
     ASSERT_TRUE(std::find(param1_usrs.begin(), param1_usrs.end(), call_inst0) != param1_usrs.end());
     auto call_inst0_in3_type = call_inst0_ins[3].GetType();
     ASSERT_TRUE(call_inst0_in3_type == InstType::LDOBJBYNAME_IMM8_ID16 ||
-                            call_inst0_in3_type == InstType::LDOBJBYNAME_IMM16_ID16);
+                call_inst0_in3_type == InstType::LDOBJBYNAME_IMM16_ID16);
     EXPECT_EQ(call_inst0_ins[3].GetUserInsts().size(), 1U);
     EXPECT_EQ(call_inst0_ins[3].GetUserInsts()[0], call_inst0);
 }
@@ -569,10 +565,10 @@ HWTEST(DefectScanAuxTest, InstTest2, testing::ext::TestSize.Level0)
     EXPECT_EQ(call_inst1_ins.size(), 2U);
     auto call_inst1_in0_type = call_inst1_ins[1].GetType();
     ASSERT_TRUE(call_inst1_in0_type == InstType::LDEXTERNALMODULEVAR_IMM8 ||
-                            call_inst1_in0_type == InstType::WIDE_LDEXTERNALMODULEVAR_PREF_IMM16);
+                call_inst1_in0_type == InstType::WIDE_LDEXTERNALMODULEVAR_PREF_IMM16);
     EXPECT_EQ(call_inst1_ins[1].GetUserInsts().size(), 2U);
     ASSERT_TRUE((call_inst1_ins[1].GetUserInsts()[0] == call_inst1) ||
-                            (call_inst1_ins[1].GetUserInsts()[1] == call_inst1));
+                (call_inst1_ins[1].GetUserInsts()[1] == call_inst1));
     auto phi_inst = call_inst1_ins[0];
     EXPECT_EQ(phi_inst.GetType(), InstType::OPCODE_PHI);
     auto phi_inst_ins = phi_inst.GetInputInsts();

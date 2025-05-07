@@ -14,6 +14,7 @@
  */
 
 #include "ohos_nweb/bridge/ark_web_spanstring_convert_html_callback_wrapper.h"
+
 #include "base/bridge/ark_web_bridge_macros.h"
 
 namespace OHOS::ArkWeb {
@@ -23,7 +24,7 @@ ArkWebSpanstringConvertHtmlCallbackWrapper::ArkWebSpanstringConvertHtmlCallbackW
     : ark_web_spanstring_convert_html_callback_(ark_web_spanstring_convert_html_callback)
 {}
 
-std::string ArkWebSpanstringConvertHtmlCallbackWrapper::SpanstringConvertHtml(const std::vector<uint8_t> &content)
+std::string ArkWebSpanstringConvertHtmlCallbackWrapper::SpanstringConvertHtml(const std::vector<uint8_t>& content)
 {
     ArkWebUint8Vector stContent = ArkWebBasicVectorClassToStruct<uint8_t, ArkWebUint8Vector>(content);
     ArkWebString htmlArkString = ark_web_spanstring_convert_html_callback_->SpanstringConvertHtml(stContent);

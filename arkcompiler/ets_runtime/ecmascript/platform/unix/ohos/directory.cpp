@@ -18,23 +18,20 @@
 #include <directory_ex.h>
 
 namespace panda::ecmascript {
-bool ForceCreateDirectory(const std::string &path)
-{
-    if (!OHOS::ForceCreateDirectory(path)) {
-        return false;
-    }
-    return true;
+bool ForceCreateDirectory(const std::string &path) {
+  if (!OHOS::ForceCreateDirectory(path)) {
+    return false;
+  }
+  return true;
 }
 
-bool SetDirModeAsDefault(const std::string &path)
-{
-    mode_t mode = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
-    return OHOS::ChangeModeDirectory(path, mode);
+bool SetDirModeAsDefault(const std::string &path) {
+  mode_t mode = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
+  return OHOS::ChangeModeDirectory(path, mode);
 }
 
-bool SetFileModeAsDefault(const std::string &filename)
-{
-    mode_t mode = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
-    return OHOS::ChangeModeFile(filename, mode);
+bool SetFileModeAsDefault(const std::string &filename) {
+  mode_t mode = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
+  return OHOS::ChangeModeFile(filename, mode);
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

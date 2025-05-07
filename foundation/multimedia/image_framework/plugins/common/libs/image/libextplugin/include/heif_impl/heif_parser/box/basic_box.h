@@ -22,43 +22,44 @@ namespace OHOS {
 namespace ImagePlugin {
 class HeifFtypBox : public HeifBox {
 public:
-    HeifFtypBox() : HeifBox(BOX_TYPE_FTYP) {}
+  HeifFtypBox() : HeifBox(BOX_TYPE_FTYP) {}
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
+
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
 private:
-    uint32_t majorBrand_ = 0;
-    uint32_t minorVersion_ = 0;
-    std::vector<heif_brand> compatibleBrands_;
+  uint32_t majorBrand_ = 0;
+  uint32_t minorVersion_ = 0;
+  std::vector<heif_brand> compatibleBrands_;
 };
 
 class HeifMetaBox : public HeifFullBox {
 public:
-    HeifMetaBox() : HeifFullBox(BOX_TYPE_META) {}
+  HeifMetaBox() : HeifFullBox(BOX_TYPE_META) {}
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 };
 
 class HeifHdlrBox : public HeifFullBox {
 public:
-    HeifHdlrBox() : HeifFullBox(BOX_TYPE_HDLR) {}
+  HeifHdlrBox() : HeifFullBox(BOX_TYPE_HDLR) {}
 
-    uint32_t GetHandlerType() const { return handlerType_; }
+  uint32_t GetHandlerType() const { return handlerType_; }
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
 private:
-    uint32_t isPreDefined_ = 0;
-    uint32_t handlerType_ = HANDLER_TYPE_PICT;
-    static const uint8_t HDLR_BOX_RESERVED_SIZE = 3;
-    uint32_t reserved_[HDLR_BOX_RESERVED_SIZE] = {0};
-    std::string name_;
+  uint32_t isPreDefined_ = 0;
+  uint32_t handlerType_ = HANDLER_TYPE_PICT;
+  static const uint8_t HDLR_BOX_RESERVED_SIZE = 3;
+  uint32_t reserved_[HDLR_BOX_RESERVED_SIZE] = {0};
+  std::string name_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

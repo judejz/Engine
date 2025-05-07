@@ -25,29 +25,33 @@
 namespace panda::ecmascript {
 class JSForInIterator : public JSObject {
 public:
-    CAST_CHECK(JSForInIterator, IsForinIterator);
+  CAST_CHECK(JSForInIterator, IsForinIterator);
 
-    static JSTaggedValue NextInternal(JSThread *thread, const JSHandle<JSForInIterator> &it);
-    static JSTaggedValue NextInternalSlowpath(JSThread *thread, const JSHandle<JSForInIterator> &it);
+  static JSTaggedValue NextInternal(JSThread *thread,
+                                    const JSHandle<JSForInIterator> &it);
+  static JSTaggedValue
+  NextInternalSlowpath(JSThread *thread, const JSHandle<JSForInIterator> &it);
 
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *msg);
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *msg);
 
-    static constexpr size_t OBJECT_OFFSET = JSObject::SIZE;
-    ACCESSORS(Object, OBJECT_OFFSET, CACHED_HCLASS_OFFSET)
-    ACCESSORS(CachedHclass, CACHED_HCLASS_OFFSET, KEYS_OFFSET)
-    ACCESSORS(Keys, KEYS_OFFSET, INDEX_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(Index, uint32_t, INDEX_OFFSET, LENGTH_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(Length, uint32_t, LENGTH_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t OBJECT_OFFSET = JSObject::SIZE;
+  ACCESSORS(Object, OBJECT_OFFSET, CACHED_HCLASS_OFFSET)
+  ACCESSORS(CachedHclass, CACHED_HCLASS_OFFSET, KEYS_OFFSET)
+  ACCESSORS(Keys, KEYS_OFFSET, INDEX_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(Index, uint32_t, INDEX_OFFSET, LENGTH_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(Length, uint32_t, LENGTH_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, OBJECT_OFFSET, INDEX_OFFSET)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, OBJECT_OFFSET, INDEX_OFFSET)
+  DECL_DUMP()
 
 private:
-    static bool IsEnumCacheValid(JSTaggedValue receiver, JSTaggedValue cachedHclass, EnumCacheKind kind);
-    static bool NeedCheckProperty(JSTaggedValue receiver);
-    static bool HasProperty(JSThread *thread, JSHandle<JSTaggedValue> receiver, JSHandle<JSTaggedValue> key);
+  static bool IsEnumCacheValid(JSTaggedValue receiver,
+                               JSTaggedValue cachedHclass, EnumCacheKind kind);
+  static bool NeedCheckProperty(JSTaggedValue receiver);
+  static bool HasProperty(JSThread *thread, JSHandle<JSTaggedValue> receiver,
+                          JSHandle<JSTaggedValue> key);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_FORIN_ITERATOR_H
+#endif // ECMASCRIPT_JS_FORIN_ITERATOR_H

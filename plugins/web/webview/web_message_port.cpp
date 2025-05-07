@@ -13,15 +13,16 @@
  * limitations under the License.
  */
 
-#include "log.h"
-#include "inner_api/plugin_utils_inner.h"
 #include "web_message_port.h"
+
+#include "inner_api/plugin_utils_inner.h"
+#include "log.h"
 
 namespace OHOS::Plugin {
 namespace {
 const std::string WEB_MESSAGE_PORT_ONE = "port1";
 const std::string WEB_MESSAGE_PORT_TWO = "port2";
-}
+} // namespace
 
 thread_local std::map<int32_t, std::map<std::string, const WebMessagePort*>> WebMessagePort::webMessagePortArray_;
 
@@ -35,7 +36,7 @@ void WebMessagePort::InsertPort(const WebMessagePort* webMessagePort)
     }
     auto iter = webMessagePortArray_.find(webId);
     if (iter == webMessagePortArray_.end()) {
-        std::map<std::string, const WebMessagePort*> port = {{ portHandle, webMessagePort }};
+        std::map<std::string, const WebMessagePort*> port = { { portHandle, webMessagePort } };
         webMessagePortArray_[webId] = port;
     } else {
         (iter->second)[portHandle] = webMessagePort;
@@ -105,8 +106,8 @@ void WebMessagePort::UvJsCallbackThreadWorker(uv_work_t* work, int status)
 
 void WebMessagePort::OnMessage(int32_t webId, const std::string& portHandle, const std::string& result)
 {
-    LOGI("WebMessagePort OnMessage webId: %{public}d, portHandle: %{public}s, result: %{public}s.",
-        webId, portHandle.c_str(), result.c_str());
+    LOGI("WebMessagePort OnMessage webId: %{public}d, portHandle: %{public}s, result: %{public}s.", webId,
+        portHandle.c_str(), result.c_str());
     if (result.empty()) {
         return;
     }
@@ -137,8 +138,8 @@ void WebMessagePort::OnMessage(int32_t webId, const std::string& portHandle, con
         }
 
         work->data = reinterpret_cast<void*>(param.get());
-        int ret = uv_queue_work_with_qos(loop, work, [](uv_work_t* work) {}, UvJsCallbackThreadWorker,
-            uv_qos_user_initiated);
+        int ret = uv_queue_work_with_qos(
+            loop, work, [](uv_work_t* work) {}, UvJsCallbackThreadWorker, uv_qos_user_initiated);
         if (ret != 0) {
             if (work != nullptr) {
                 delete work;

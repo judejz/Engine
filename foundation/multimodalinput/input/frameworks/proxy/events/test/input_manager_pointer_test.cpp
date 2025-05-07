@@ -63,13 +63,12 @@ constexpr int64_t POINTER_ITEM_DOWNTIME_THREE = 10003;
 constexpr int64_t POINTER_ITEM_DOWNTIME_FOUR = 10009;
 constexpr int64_t POINTER_ITEM_DOWNTIME_FIVE = 10010;
 
-HapInfoParams infoManagerTestInfoParms = {
-    .userID = 1,
-    .bundleName = "InputManagerPointerTest",
-    .instIndex = 0,
-    .appIDDesc = "test",
-    .isSystemApp = true
-};
+HapInfoParams infoManagerTestInfoParms = {.userID = 1,
+                                          .bundleName =
+                                              "InputManagerPointerTest",
+                                          .instIndex = 0,
+                                          .appIDDesc = "test",
+                                          .isSystemApp = true};
 
 PermissionDef infoManagerTestPermDef = {
     .permissionName = "ohos.permission.test",
@@ -85,114 +84,107 @@ PermissionDef infoManagerTestPermDef = {
 PermissionStateFull infoManagerTestState = {
     .permissionName = "ohos.permission.test",
     .isGeneral = true,
-    .resDeviceID = { "local" },
-    .grantStatus = { PermissionState::PERMISSION_GRANTED },
-    .grantFlags = { 1 },
+    .resDeviceID = {"local"},
+    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = {1},
 };
 
 HapPolicyParams infoManagerTestPolicyPrams = {
     .apl = APL_SYSTEM_CORE,
     .domain = "test.domain",
-    .permList = { infoManagerTestPermDef },
-    .permStateList = { infoManagerTestState }
-};
+    .permList = {infoManagerTestPermDef},
+    .permStateList = {infoManagerTestState}};
 } // namespace
 
 class AccessToken {
 public:
-    AccessToken()
-    {
-        currentID_ = GetSelfTokenID();
-        AccessTokenIDEx tokenIdEx = AccessTokenKit::AllocHapToken(infoManagerTestInfoParms, infoManagerTestPolicyPrams);
-        accessID_ = tokenIdEx.tokenIDEx;
-        SetSelfTokenID(accessID_);
-    }
-    ~AccessToken()
-    {
-        AccessTokenKit::DeleteToken(accessID_);
-        SetSelfTokenID(currentID_);
-    }
+  AccessToken() {
+    currentID_ = GetSelfTokenID();
+    AccessTokenIDEx tokenIdEx = AccessTokenKit::AllocHapToken(
+        infoManagerTestInfoParms, infoManagerTestPolicyPrams);
+    accessID_ = tokenIdEx.tokenIDEx;
+    SetSelfTokenID(accessID_);
+  }
+  ~AccessToken() {
+    AccessTokenKit::DeleteToken(accessID_);
+    SetSelfTokenID(currentID_);
+  }
+
 private:
-    uint64_t currentID_ = 0;
-    uint64_t accessID_ = 0;
+  uint64_t currentID_ = 0;
+  uint64_t accessID_ = 0;
 };
 
 class InputManagerPointerTest : public testing::Test {
 public:
-    void SetUp();
-    void TearDown();
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    std::string GetEventDump();
+  void SetUp();
+  void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  std::string GetEventDump();
 
 private:
-    int32_t prePointerSpeed_ { 5 };
-    int32_t prePrimaryButton_ { 0 };
-    int32_t preScrollRows_ { 3 };
-    int32_t preTouchpadPointerSpeed_ { 9 };
-    int32_t preRightClickType_ { 1 };
-    int32_t prePointerSize_ { 1 };
-    int32_t prePointerColor_ { -1 };
-    bool preHoverScrollState_ { true };
-    bool preScrollSwitch_ { true };
-    bool preScrollDirection_ { true };
-    bool preTapSwitch_ { true };
-    bool prePinchSwitch_ { true };
-    bool preSwipeSwitch_ { true };
-    bool preRotateSwitch_ { true };
+  int32_t prePointerSpeed_{5};
+  int32_t prePrimaryButton_{0};
+  int32_t preScrollRows_{3};
+  int32_t preTouchpadPointerSpeed_{9};
+  int32_t preRightClickType_{1};
+  int32_t prePointerSize_{1};
+  int32_t prePointerColor_{-1};
+  bool preHoverScrollState_{true};
+  bool preScrollSwitch_{true};
+  bool preScrollDirection_{true};
+  bool preTapSwitch_{true};
+  bool prePinchSwitch_{true};
+  bool preSwipeSwitch_{true};
+  bool preRotateSwitch_{true};
 };
 
-void InputManagerPointerTest::SetUpTestCase()
-{
-    ASSERT_TRUE(TestUtil->Init());
+void InputManagerPointerTest::SetUpTestCase() { ASSERT_TRUE(TestUtil->Init()); }
+
+void InputManagerPointerTest::TearDownTestCase(void) {}
+
+void InputManagerPointerTest::SetUp() {
+  TestUtil->SetRecvFlag(RECV_FLAG::RECV_FOCUS);
+  InputManager::GetInstance()->GetPointerSpeed(prePointerSpeed_);
+  InputManager::GetInstance()->GetMousePrimaryButton(prePrimaryButton_);
+  InputManager::GetInstance()->GetHoverScrollState(preHoverScrollState_);
+  InputManager::GetInstance()->GetMouseScrollRows(preScrollRows_);
+  InputManager::GetInstance()->GetTouchpadScrollSwitch(preScrollSwitch_);
+  InputManager::GetInstance()->GetTouchpadScrollDirection(preScrollDirection_);
+  InputManager::GetInstance()->GetTouchpadTapSwitch(preTapSwitch_);
+  InputManager::GetInstance()->GetTouchpadPointerSpeed(
+      preTouchpadPointerSpeed_);
+  InputManager::GetInstance()->GetTouchpadPinchSwitch(prePinchSwitch_);
+  InputManager::GetInstance()->GetTouchpadSwipeSwitch(preSwipeSwitch_);
+  InputManager::GetInstance()->GetTouchpadRightClickType(preRightClickType_);
+  InputManager::GetInstance()->GetTouchpadRotateSwitch(preRotateSwitch_);
+  InputManager::GetInstance()->GetPointerSize(prePointerSize_);
+  InputManager::GetInstance()->GetPointerColor(prePointerColor_);
 }
 
-void InputManagerPointerTest::TearDownTestCase(void)
-{
+void InputManagerPointerTest::TearDown() {
+  TestUtil->AddEventDump("");
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->SetPointerSpeed(prePointerSpeed_);
+  InputManager::GetInstance()->SetMousePrimaryButton(prePrimaryButton_);
+  InputManager::GetInstance()->SetHoverScrollState(preHoverScrollState_);
+  InputManager::GetInstance()->SetMouseScrollRows(preScrollRows_);
+  InputManager::GetInstance()->SetTouchpadScrollSwitch(preScrollSwitch_);
+  InputManager::GetInstance()->SetTouchpadScrollDirection(preScrollDirection_);
+  InputManager::GetInstance()->SetTouchpadTapSwitch(preTapSwitch_);
+  InputManager::GetInstance()->SetTouchpadPointerSpeed(
+      preTouchpadPointerSpeed_);
+  InputManager::GetInstance()->SetTouchpadPinchSwitch(prePinchSwitch_);
+  InputManager::GetInstance()->SetTouchpadSwipeSwitch(preSwipeSwitch_);
+  InputManager::GetInstance()->SetTouchpadRotateSwitch(preRotateSwitch_);
+  InputManager::GetInstance()->SetTouchpadRightClickType(preRightClickType_);
+  InputManager::GetInstance()->SetPointerSize(prePointerSize_);
+  InputManager::GetInstance()->SetPointerColor(prePointerColor_);
 }
 
-void InputManagerPointerTest::SetUp()
-{
-    TestUtil->SetRecvFlag(RECV_FLAG::RECV_FOCUS);
-    InputManager::GetInstance()->GetPointerSpeed(prePointerSpeed_);
-    InputManager::GetInstance()->GetMousePrimaryButton(prePrimaryButton_);
-    InputManager::GetInstance()->GetHoverScrollState(preHoverScrollState_);
-    InputManager::GetInstance()->GetMouseScrollRows(preScrollRows_);
-    InputManager::GetInstance()->GetTouchpadScrollSwitch(preScrollSwitch_);
-    InputManager::GetInstance()->GetTouchpadScrollDirection(preScrollDirection_);
-    InputManager::GetInstance()->GetTouchpadTapSwitch(preTapSwitch_);
-    InputManager::GetInstance()->GetTouchpadPointerSpeed(preTouchpadPointerSpeed_);
-    InputManager::GetInstance()->GetTouchpadPinchSwitch(prePinchSwitch_);
-    InputManager::GetInstance()->GetTouchpadSwipeSwitch(preSwipeSwitch_);
-    InputManager::GetInstance()->GetTouchpadRightClickType(preRightClickType_);
-    InputManager::GetInstance()->GetTouchpadRotateSwitch(preRotateSwitch_);
-    InputManager::GetInstance()->GetPointerSize(prePointerSize_);
-    InputManager::GetInstance()->GetPointerColor(prePointerColor_);
-}
-
-void InputManagerPointerTest::TearDown()
-{
-    TestUtil->AddEventDump("");
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->SetPointerSpeed(prePointerSpeed_);
-    InputManager::GetInstance()->SetMousePrimaryButton(prePrimaryButton_);
-    InputManager::GetInstance()->SetHoverScrollState(preHoverScrollState_);
-    InputManager::GetInstance()->SetMouseScrollRows(preScrollRows_);
-    InputManager::GetInstance()->SetTouchpadScrollSwitch(preScrollSwitch_);
-    InputManager::GetInstance()->SetTouchpadScrollDirection(preScrollDirection_);
-    InputManager::GetInstance()->SetTouchpadTapSwitch(preTapSwitch_);
-    InputManager::GetInstance()->SetTouchpadPointerSpeed(preTouchpadPointerSpeed_);
-    InputManager::GetInstance()->SetTouchpadPinchSwitch(prePinchSwitch_);
-    InputManager::GetInstance()->SetTouchpadSwipeSwitch(preSwipeSwitch_);
-    InputManager::GetInstance()->SetTouchpadRotateSwitch(preRotateSwitch_);
-    InputManager::GetInstance()->SetTouchpadRightClickType(preRightClickType_);
-    InputManager::GetInstance()->SetPointerSize(prePointerSize_);
-    InputManager::GetInstance()->SetPointerColor(prePointerColor_);
-}
-
-std::string InputManagerPointerTest::GetEventDump()
-{
-    return TestUtil->GetEventDump();
+std::string InputManagerPointerTest::GetEventDump() {
+  return TestUtil->GetEventDump();
 }
 
 /**
@@ -201,14 +193,15 @@ std::string InputManagerPointerTest::GetEventDump()
  * @tc.type: FUNC
  * @tc.require: I5HMF3 I5HMEF
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeave_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent014()};
-    ASSERT_NE(pointerEvent, nullptr);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_MouseEventEnterAndLeave_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  std::shared_ptr<PointerEvent> pointerEvent{
+      InputManagerUtil::SetupPointerEvent014()};
+  ASSERT_NE(pointerEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    AccessToken accessToken;
-    SimulateInputEventUtilTest(pointerEvent);
+  AccessToken accessToken;
+  SimulateInputEventUtilTest(pointerEvent);
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
@@ -218,14 +211,14 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeav
  * @tc.type: FUNC
  * @tc.require: I5HMF3 I5HMEF
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeave_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    std::shared_ptr<KeyEvent> keyEvent{InputManagerUtil::SetupKeyEvent002()};
-    ASSERT_NE(keyEvent, nullptr);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_MouseEventEnterAndLeave_002, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  std::shared_ptr<KeyEvent> keyEvent{InputManagerUtil::SetupKeyEvent002()};
+  ASSERT_NE(keyEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    AccessToken accessToken;
-    SimulateInputEventUtilTest(keyEvent);
+  AccessToken accessToken;
+  SimulateInputEventUtilTest(keyEvent);
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 }
 
@@ -235,31 +228,33 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeav
  * @tc.type: FUNC
  * @tc.require: I5HMF3 I5HMEF
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeave_003, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    std::shared_ptr<KeyEvent> keyEvent{InputManagerUtil::SetupKeyEvent003()};
-    ASSERT_NE(keyEvent, nullptr);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_MouseEventEnterAndLeave_003, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  std::shared_ptr<KeyEvent> keyEvent{InputManagerUtil::SetupKeyEvent003()};
+  ASSERT_NE(keyEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    AccessToken accessToken;
-    SimulateInputEventUtilTest(keyEvent);
+  AccessToken accessToken;
+  SimulateInputEventUtilTest(keyEvent);
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 }
 
 /**
  * @tc.name: InputManagerPointerTest_MouseEventEnterAndLeave_004
- * @tc.desc: Verify that the mouse moves to the navigation bar to leave the window
+ * @tc.desc: Verify that the mouse moves to the navigation bar to leave the
+ * window
  * @tc.type: FUNC
  * @tc.require: I5HMF3 I5HMEF
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeave_004, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent015()};
-    ASSERT_NE(pointerEvent, nullptr);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_MouseEventEnterAndLeave_004, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  std::shared_ptr<PointerEvent> pointerEvent{
+      InputManagerUtil::SetupPointerEvent015()};
+  ASSERT_NE(pointerEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    AccessToken accessToken;
-    SimulateInputEventUtilTest(pointerEvent);
+  AccessToken accessToken;
+  SimulateInputEventUtilTest(pointerEvent);
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
@@ -269,17 +264,22 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeav
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMonitor_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto pointerEventFun = [](std::shared_ptr<PointerEvent> event) { MMI_HILOGD("Add monitor success"); };
-    int32_t monitorId = InputManager::GetInstance()->AddMonitor(pointerEventFun);
-#if (defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)) && defined(OHOS_BUILD_ENABLE_MONITOR)
-    ASSERT_NE(monitorId, INVALID_HANDLER_ID);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMonitor_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto pointerEventFun = [](std::shared_ptr<PointerEvent> event) {
+    MMI_HILOGD("Add monitor success");
+  };
+  int32_t monitorId = InputManager::GetInstance()->AddMonitor(pointerEventFun);
+#if (defined(OHOS_BUILD_ENABLE_POINTER) ||                                     \
+     defined(OHOS_BUILD_ENABLE_TOUCH)) &&                                      \
+    defined(OHOS_BUILD_ENABLE_MONITOR)
+  ASSERT_NE(monitorId, INVALID_HANDLER_ID);
 #else
-    ASSERT_EQ(monitorId, ERROR_UNSUPPORT);
-#endif // OHOS_BUILD_ENABLE_MONITOR ||  OHOS_BUILD_ENABLE_TOUCH && OHOS_BUILD_ENABLE_MONITOR
-    InputManager::GetInstance()->RemoveMonitor(monitorId);
+  ASSERT_EQ(monitorId, ERROR_UNSUPPORT);
+#endif // OHOS_BUILD_ENABLE_MONITOR ||  OHOS_BUILD_ENABLE_TOUCH &&
+       // OHOS_BUILD_ENABLE_MONITOR
+  InputManager::GetInstance()->RemoveMonitor(monitorId);
 }
 
 /**
@@ -288,17 +288,19 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMonitor_001, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMonitor_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
-    int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMonitor_002,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
+    MMI_HILOGD("Add monitor success");
+  };
+  int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
 #if defined(OHOS_BUILD_ENABLE_KEYBOARD) && defined(OHOS_BUILD_ENABLE_MONITOR)
-    ASSERT_NE(monitorId, INVALID_HANDLER_ID);
+  ASSERT_NE(monitorId, INVALID_HANDLER_ID);
 #else
-    ASSERT_EQ(monitorId, ERROR_UNSUPPORT);
+  ASSERT_EQ(monitorId, ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_KEYBOARD || OHOS_BUILD_ENABLE_MONITOR
-    InputManager::GetInstance()->RemoveMonitor(monitorId);
+  InputManager::GetInstance()->RemoveMonitor(monitorId);
 }
 
 /**
@@ -307,24 +309,24 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMonitor_002, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddScreenMonitor_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto pointerEvent = InputManagerUtil::SetupPointerEvent001();
-    ASSERT_NE(pointerEvent, nullptr);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_OnAddScreenMonitor_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto pointerEvent = InputManagerUtil::SetupPointerEvent001();
+  ASSERT_NE(pointerEvent, nullptr);
 
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_TRUE(callbackPtr != nullptr);
-    int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_TRUE(callbackPtr != nullptr);
+  int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
 #ifdef OHOS_BUILD_ENABLE_MONITOR
-    EXPECT_TRUE(IsValidHandlerId(monitorId));
+  EXPECT_TRUE(IsValidHandlerId(monitorId));
 #else
-    EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
+  EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_MONITOR
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 
-    InputManagerUtil::TestMonitor(monitorId, pointerEvent);
-    InputManagerUtil::TestRemoveMonitor(monitorId);
+  InputManagerUtil::TestMonitor(monitorId, pointerEvent);
+  InputManagerUtil::TestRemoveMonitor(monitorId);
 }
 
 /**
@@ -333,46 +335,46 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddScreenMonitor_001
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddScreenMonitor_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
-    const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
-    std::vector<int32_t> ids(N_TEST_CASES);
-    std::vector<std::shared_ptr<InputEventCallback>> cbs(N_TEST_CASES);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_OnAddScreenMonitor_002, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
+  const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
+  std::vector<int32_t> ids(N_TEST_CASES);
+  std::vector<std::shared_ptr<InputEventCallback>> cbs(N_TEST_CASES);
 
-    for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; i++) {
-        cbs[i] = GetPtr<InputEventCallback>();
-        ASSERT_TRUE(cbs[i] != nullptr);
-        ids[i] = InputManagerUtil::TestAddMonitor(cbs[i]);
+  for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; i++) {
+    cbs[i] = GetPtr<InputEventCallback>();
+    ASSERT_TRUE(cbs[i] != nullptr);
+    ids[i] = InputManagerUtil::TestAddMonitor(cbs[i]);
 #ifdef OHOS_BUILD_ENABLE_MONITOR
-        EXPECT_TRUE(IsValidHandlerId(ids[i]));
+    EXPECT_TRUE(IsValidHandlerId(ids[i]));
 #else
-        EXPECT_EQ(ids[i], ERROR_UNSUPPORT);
+    EXPECT_EQ(ids[i], ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_MONITOR
-        std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  }
 
-    auto pointerEvent = InputManagerUtil::SetupPointerEvent002();
-    InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
+  auto pointerEvent = InputManagerUtil::SetupPointerEvent002();
+  InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
 
-    for (const auto &id : ids) {
-        std::string sPointerEs = GetEventDump();
-        MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
+  for (const auto &id : ids) {
+    std::string sPointerEs = GetEventDump();
+    MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
 #if defined(OHOS_BUILD_ENABLE_TOUCH) && defined(OHOS_BUILD_ENABLE_MONITOR)
-        ASSERT_TRUE(!sPointerEs.empty());
+    ASSERT_TRUE(!sPointerEs.empty());
 #else
-        ASSERT_TRUE(sPointerEs.empty());
+    ASSERT_TRUE(sPointerEs.empty());
 #endif // OHOS_BUILD_ENABLE_TOUCH && OHOS_BUILD_ENABLE_MONITOR
-        if (IsValidHandlerId(id)) {
-            InputManagerUtil::TestRemoveMonitor(id);
-        }
-        std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+    if (IsValidHandlerId(id)) {
+      InputManagerUtil::TestRemoveMonitor(id);
     }
+    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  }
 
-    for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; i++) {
-        InputManagerUtil::TestRemoveMonitor(ids[i]);
-    }
+  for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; i++) {
+    InputManagerUtil::TestRemoveMonitor(ids[i]);
+  }
 }
 
 /**
@@ -381,31 +383,31 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddScreenMonitor_002
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddScreenMonitor_003, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto pointerEvent = InputManagerUtil::SetupPointerEvent003();
-    ASSERT_NE(pointerEvent, nullptr);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_OnAddScreenMonitor_003, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto pointerEvent = InputManagerUtil::SetupPointerEvent003();
+  ASSERT_NE(pointerEvent, nullptr);
 
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_TRUE(callbackPtr != nullptr);
-    int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_TRUE(callbackPtr != nullptr);
+  int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
 #ifdef OHOS_BUILD_ENABLE_MONITOR
-    EXPECT_TRUE(IsValidHandlerId(monitorId));
+  EXPECT_TRUE(IsValidHandlerId(monitorId));
 #else
-    EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
+  EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_MONITOR
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 
 #if defined(OHOS_BUILD_ENABLE_TOUCH) && defined(OHOS_BUILD_ENABLE_MONITOR)
-    TestSimulateInputEvent(pointerEvent);
+  TestSimulateInputEvent(pointerEvent);
 #endif // OHOS_BUILD_ENABLE_TOUCH && OHOS_BUILD_ENABLE_MONITOR
 
-    if (IsValidHandlerId(monitorId)) {
-        InputManagerUtil::TestRemoveMonitor(monitorId);
-        std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    }
+  if (IsValidHandlerId(monitorId)) {
     InputManagerUtil::TestRemoveMonitor(monitorId);
+    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  }
+  InputManagerUtil::TestRemoveMonitor(monitorId);
 }
 
 /**
@@ -414,35 +416,35 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddScreenMonitor_003
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto pointerEvent = PointerEvent::Create();
-    ASSERT_NE(pointerEvent, nullptr);
-    PointerEvent::PointerItem item;
-    item.SetDownTime(POINTER_ITEM_DOWNTIME_THREE);
-    item.SetPressed(true);
-    item.SetDisplayX(POINTER_ITEM_DISPLAY_X_ONE);
-    item.SetDeviceId(1);
-    item.SetDisplayY(POINTER_ITEM_DISPLAY_Y_TWO);
-    item.SetPointerId(0);
-    pointerEvent->AddPointerItem(item);
-    pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_DOWN);
-    pointerEvent->SetPointerId(0);
-    pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_OnAddTouchPadMonitor_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto pointerEvent = PointerEvent::Create();
+  ASSERT_NE(pointerEvent, nullptr);
+  PointerEvent::PointerItem item;
+  item.SetDownTime(POINTER_ITEM_DOWNTIME_THREE);
+  item.SetPressed(true);
+  item.SetDisplayX(POINTER_ITEM_DISPLAY_X_ONE);
+  item.SetDeviceId(1);
+  item.SetDisplayY(POINTER_ITEM_DISPLAY_Y_TWO);
+  item.SetPointerId(0);
+  pointerEvent->AddPointerItem(item);
+  pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_DOWN);
+  pointerEvent->SetPointerId(0);
+  pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
 
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_TRUE(callbackPtr != nullptr);
-    int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_TRUE(callbackPtr != nullptr);
+  int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
 #ifdef OHOS_BUILD_ENABLE_MONITOR
-    EXPECT_TRUE(IsValidHandlerId(monitorId));
+  EXPECT_TRUE(IsValidHandlerId(monitorId));
 #else
-    EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
+  EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_MONITOR
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 
-    InputManagerUtil::TestMonitor(monitorId, pointerEvent);
-    InputManagerUtil::TestRemoveMonitor(monitorId);
+  InputManagerUtil::TestMonitor(monitorId, pointerEvent);
+  InputManagerUtil::TestRemoveMonitor(monitorId);
 }
 
 /**
@@ -451,35 +453,35 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto pointerEvent = PointerEvent::Create();
-    ASSERT_NE(pointerEvent, nullptr);
-    PointerEvent::PointerItem item;
-    item.SetPointerId(0);
-    item.SetDownTime(POINTER_ITEM_DOWNTIME_TWO);
-    item.SetDisplayX(POINTER_ITEM_DISPLAY_X_TWO);
-    item.SetPressed(true);
-    item.SetDeviceId(1);
-    item.SetDisplayY(POINTER_ITEM_DISPLAY_Y_THREE);
-    pointerEvent->AddPointerItem(item);
-    pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_MOVE);
-    pointerEvent->SetPointerId(0);
-    pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_OnAddTouchPadMonitor_002, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto pointerEvent = PointerEvent::Create();
+  ASSERT_NE(pointerEvent, nullptr);
+  PointerEvent::PointerItem item;
+  item.SetPointerId(0);
+  item.SetDownTime(POINTER_ITEM_DOWNTIME_TWO);
+  item.SetDisplayX(POINTER_ITEM_DISPLAY_X_TWO);
+  item.SetPressed(true);
+  item.SetDeviceId(1);
+  item.SetDisplayY(POINTER_ITEM_DISPLAY_Y_THREE);
+  pointerEvent->AddPointerItem(item);
+  pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_MOVE);
+  pointerEvent->SetPointerId(0);
+  pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
 
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_TRUE(callbackPtr != nullptr);
-    int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_TRUE(callbackPtr != nullptr);
+  int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
 #ifdef OHOS_BUILD_ENABLE_MONITOR
-    EXPECT_TRUE(IsValidHandlerId(monitorId));
+  EXPECT_TRUE(IsValidHandlerId(monitorId));
 #else
-    EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
+  EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_MONITOR
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 
-    InputManagerUtil::TestMonitor(monitorId, pointerEvent);
-    InputManagerUtil::TestRemoveMonitor(monitorId);
+  InputManagerUtil::TestMonitor(monitorId, pointerEvent);
+  InputManagerUtil::TestRemoveMonitor(monitorId);
 }
 
 /**
@@ -488,35 +490,35 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_003, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto pointerEvent = PointerEvent::Create();
-    ASSERT_NE(pointerEvent, nullptr);
-    PointerEvent::PointerItem item;
-    item.SetDownTime(POINTER_ITEM_DOWNTIME_ONE);
-    item.SetPointerId(0);
-    item.SetPressed(true);
-    item.SetDisplayY(POINTER_ITEM_DISPLAY_Y_FOUR);
-    item.SetDeviceId(1);
-    item.SetDisplayX(POINTER_ITEM_DISPLAY_X_FOUR);
-    pointerEvent->AddPointerItem(item);
-    pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_UP);
-    pointerEvent->SetPointerId(0);
-    pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_OnAddTouchPadMonitor_003, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto pointerEvent = PointerEvent::Create();
+  ASSERT_NE(pointerEvent, nullptr);
+  PointerEvent::PointerItem item;
+  item.SetDownTime(POINTER_ITEM_DOWNTIME_ONE);
+  item.SetPointerId(0);
+  item.SetPressed(true);
+  item.SetDisplayY(POINTER_ITEM_DISPLAY_Y_FOUR);
+  item.SetDeviceId(1);
+  item.SetDisplayX(POINTER_ITEM_DISPLAY_X_FOUR);
+  pointerEvent->AddPointerItem(item);
+  pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_UP);
+  pointerEvent->SetPointerId(0);
+  pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
 
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_TRUE(callbackPtr != nullptr);
-    int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_TRUE(callbackPtr != nullptr);
+  int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
 #ifdef OHOS_BUILD_ENABLE_MONITOR
-    EXPECT_TRUE(IsValidHandlerId(monitorId));
+  EXPECT_TRUE(IsValidHandlerId(monitorId));
 #else
-    EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
+  EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_MONITOR
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 
-    InputManagerUtil::TestMonitor(monitorId, pointerEvent);
-    InputManagerUtil::TestRemoveMonitor(monitorId);
+  InputManagerUtil::TestMonitor(monitorId, pointerEvent);
+  InputManagerUtil::TestRemoveMonitor(monitorId);
 }
 
 /**
@@ -525,57 +527,57 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_004, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
-    auto pointerEvent = PointerEvent::Create();
-    ASSERT_NE(pointerEvent, nullptr);
-    PointerEvent::PointerItem item;
-    item.SetDownTime(POINTER_ITEM_DOWNTIME_FOUR);
-    item.SetDeviceId(1);
-    item.SetPointerId(0);
-    item.SetPressed(true);
-    item.SetDisplayX(POINTER_ITEM_DISPLAY_X_THREE);
-    item.SetDisplayY(POINTER_ITEM_DISPLAY_Y_FIVE);
-    pointerEvent->AddPointerItem(item);
-    pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_UP);
-    pointerEvent->SetPointerId(0);
-    pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_OnAddTouchPadMonitor_004, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
+  auto pointerEvent = PointerEvent::Create();
+  ASSERT_NE(pointerEvent, nullptr);
+  PointerEvent::PointerItem item;
+  item.SetDownTime(POINTER_ITEM_DOWNTIME_FOUR);
+  item.SetDeviceId(1);
+  item.SetPointerId(0);
+  item.SetPressed(true);
+  item.SetDisplayX(POINTER_ITEM_DISPLAY_X_THREE);
+  item.SetDisplayY(POINTER_ITEM_DISPLAY_Y_FIVE);
+  pointerEvent->AddPointerItem(item);
+  pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_UP);
+  pointerEvent->SetPointerId(0);
+  pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
 
-    const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
-    std::vector<int32_t> ids(N_TEST_CASES);
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_TRUE(callbackPtr != nullptr);
-    for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; ++i) {
-        ids[i] = InputManagerUtil::TestAddMonitor(callbackPtr);
+  const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
+  std::vector<int32_t> ids(N_TEST_CASES);
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_TRUE(callbackPtr != nullptr);
+  for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; ++i) {
+    ids[i] = InputManagerUtil::TestAddMonitor(callbackPtr);
 #ifdef OHOS_BUILD_ENABLE_MONITOR
-        EXPECT_TRUE(IsValidHandlerId(ids[i]));
+    EXPECT_TRUE(IsValidHandlerId(ids[i]));
 #else
-        EXPECT_EQ(ids[i], ERROR_UNSUPPORT);
+    EXPECT_EQ(ids[i], ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_MONITOR
-        std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  }
 
-    InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
+  InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
 
-    for (const auto &id : ids) {
-        std::string sPointerEs = GetEventDump();
-        MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
+  for (const auto &id : ids) {
+    std::string sPointerEs = GetEventDump();
+    MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_MONITOR)
-        ASSERT_TRUE(!sPointerEs.empty());
+    ASSERT_TRUE(!sPointerEs.empty());
 #else
-        ASSERT_TRUE(sPointerEs.empty());
+    ASSERT_TRUE(sPointerEs.empty());
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_MONITOR
-        if (IsValidHandlerId(id)) {
-            InputManagerUtil::TestRemoveMonitor(id);
-        }
-        std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+    if (IsValidHandlerId(id)) {
+      InputManagerUtil::TestRemoveMonitor(id);
     }
+    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  }
 
-    for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; ++i) {
-        InputManagerUtil::TestRemoveMonitor(ids[i]);
-    }
+  for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; ++i) {
+    InputManagerUtil::TestRemoveMonitor(ids[i]);
+  }
 }
 
 /**
@@ -584,35 +586,35 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_005, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto pointerEvent = PointerEvent::Create();
-    ASSERT_NE(pointerEvent, nullptr);
-    PointerEvent::PointerItem item;
-    item.SetDownTime(POINTER_ITEM_DOWNTIME_FIVE);
-    item.SetPointerId(0);
-    item.SetDeviceId(1);
-    item.SetPressed(true);
-    item.SetDisplayX(POINTER_ITEM_DISPLAY_X_FIVE);
-    item.SetDisplayY(POINTER_ITEM_DISPLAY_Y_ONE);
-    pointerEvent->AddPointerItem(item);
-    pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_DOWN);
-    pointerEvent->SetPointerId(0);
-    pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_OnAddTouchPadMonitor_005, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto pointerEvent = PointerEvent::Create();
+  ASSERT_NE(pointerEvent, nullptr);
+  PointerEvent::PointerItem item;
+  item.SetDownTime(POINTER_ITEM_DOWNTIME_FIVE);
+  item.SetPointerId(0);
+  item.SetDeviceId(1);
+  item.SetPressed(true);
+  item.SetDisplayX(POINTER_ITEM_DISPLAY_X_FIVE);
+  item.SetDisplayY(POINTER_ITEM_DISPLAY_Y_ONE);
+  pointerEvent->AddPointerItem(item);
+  pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_DOWN);
+  pointerEvent->SetPointerId(0);
+  pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
 
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_TRUE(callbackPtr != nullptr);
-    int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_TRUE(callbackPtr != nullptr);
+  int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
 #ifdef OHOS_BUILD_ENABLE_MONITOR
-    EXPECT_TRUE(IsValidHandlerId(monitorId));
+  EXPECT_TRUE(IsValidHandlerId(monitorId));
 #else
-    EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
+  EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_MONITOR
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 
-    InputManagerUtil::TestMonitor(monitorId, pointerEvent);
-    InputManagerUtil::TestRemoveMonitor(monitorId);
+  InputManagerUtil::TestMonitor(monitorId, pointerEvent);
+  InputManagerUtil::TestRemoveMonitor(monitorId);
 }
 
 /**
@@ -621,22 +623,22 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_NE(callbackPtr, nullptr);
-    int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_NE(callbackPtr, nullptr);
+  int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
 #ifdef OHOS_BUILD_ENABLE_MONITOR
-    EXPECT_TRUE(IsValidHandlerId(monitorId));
+  EXPECT_TRUE(IsValidHandlerId(monitorId));
 #else
-    EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
+  EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_MONITOR
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 
-    auto pointerEvent = InputManagerUtil::SetupPointerEvent005();
-    InputManagerUtil::TestMonitor(monitorId, pointerEvent);
-    InputManagerUtil::TestRemoveMonitor(monitorId);
+  auto pointerEvent = InputManagerUtil::SetupPointerEvent005();
+  InputManagerUtil::TestMonitor(monitorId, pointerEvent);
+  InputManagerUtil::TestRemoveMonitor(monitorId);
 }
 
 /**
@@ -645,23 +647,23 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_001, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_003, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_TRUE(callbackPtr != nullptr);
-    int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_003,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_TRUE(callbackPtr != nullptr);
+  int32_t monitorId = InputManagerUtil::TestAddMonitor(callbackPtr);
 #ifdef OHOS_BUILD_ENABLE_MONITOR
-    EXPECT_TRUE(IsValidHandlerId(monitorId));
+  EXPECT_TRUE(IsValidHandlerId(monitorId));
 #else
-    EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
+  EXPECT_EQ(monitorId, ERROR_UNSUPPORT);
 #endif // OHOS_BUILD_ENABLE_MONITOR
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 
-    auto pointerEvent = InputManagerUtil::SetupPointerEvent007();
-    ASSERT_TRUE(pointerEvent != nullptr);
-    InputManagerUtil::TestMonitor(monitorId, pointerEvent);
-    InputManagerUtil::TestRemoveMonitor(monitorId);
+  auto pointerEvent = InputManagerUtil::SetupPointerEvent007();
+  ASSERT_TRUE(pointerEvent != nullptr);
+  InputManagerUtil::TestMonitor(monitorId, pointerEvent);
+  InputManagerUtil::TestRemoveMonitor(monitorId);
 }
 
 /**
@@ -670,42 +672,42 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_003, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_004, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
-    const std::vector<int32_t>::size_type N_TEST_CASES{MAX_N_INPUT_HANDLERS - 1};
-    std::vector<int32_t> ids;
-    int32_t maxMonitor = 0;
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_004,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
+  const std::vector<int32_t>::size_type N_TEST_CASES{MAX_N_INPUT_HANDLERS - 1};
+  std::vector<int32_t> ids;
+  int32_t maxMonitor = 0;
 
-    for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; ++i) {
-        auto callbackPtr = GetPtr<InputEventCallback>();
-        ASSERT_TRUE(callbackPtr != nullptr);
-        maxMonitor = InputManagerUtil::TestAddMonitor(callbackPtr);
-        if (IsValidHandlerId(maxMonitor)) {
-            ids.push_back(maxMonitor);
-            std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-        }
+  for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; ++i) {
+    auto callbackPtr = GetPtr<InputEventCallback>();
+    ASSERT_TRUE(callbackPtr != nullptr);
+    maxMonitor = InputManagerUtil::TestAddMonitor(callbackPtr);
+    if (IsValidHandlerId(maxMonitor)) {
+      ids.push_back(maxMonitor);
+      std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
     }
+  }
 
-    auto pointerEvent = InputManagerUtil::SetupPointerEvent007();
-    pointerEvent->AddFlag(PointerEvent::EVENT_FLAG_NO_INTERCEPT);
-    ASSERT_TRUE(pointerEvent != nullptr);
-    InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
-    maxMonitor = 0;
-    for (const auto &id : ids) {
-        if (!GetEventDump().empty()) {
-            maxMonitor++;
-        }
-        if (IsValidHandlerId(id)) {
-            InputManagerUtil::TestRemoveMonitor(id);
-            std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-        }
+  auto pointerEvent = InputManagerUtil::SetupPointerEvent007();
+  pointerEvent->AddFlag(PointerEvent::EVENT_FLAG_NO_INTERCEPT);
+  ASSERT_TRUE(pointerEvent != nullptr);
+  InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
+  maxMonitor = 0;
+  for (const auto &id : ids) {
+    if (!GetEventDump().empty()) {
+      maxMonitor++;
     }
+    if (IsValidHandlerId(id)) {
+      InputManagerUtil::TestRemoveMonitor(id);
+      std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+    }
+  }
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_MONITOR)
-    ASSERT_EQ(maxMonitor, ids.size());
+  ASSERT_EQ(maxMonitor, ids.size());
 #else
-    ASSERT_EQ(maxMonitor, 0);
+  ASSERT_EQ(maxMonitor, 0);
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_MONITOR
 }
 
@@ -715,39 +717,39 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_004, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddKeyboardMonitor_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
-    const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
-    std::vector<int32_t> ids;
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_TRUE(callbackPtr != nullptr);
-    for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; ++i) {
-        int32_t id = InputManagerUtil::TestAddMonitor(callbackPtr);
-        if (IsValidHandlerId(id)) {
-            ids.push_back(id);
-            std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-        }
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_OnAddKeyboardMonitor_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
+  const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
+  std::vector<int32_t> ids;
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_TRUE(callbackPtr != nullptr);
+  for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; ++i) {
+    int32_t id = InputManagerUtil::TestAddMonitor(callbackPtr);
+    if (IsValidHandlerId(id)) {
+      ids.push_back(id);
+      std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
     }
+  }
 
-    auto injectEvent = InputManagerUtil::SetupKeyEvent001();
-    ASSERT_TRUE(injectEvent != nullptr);
-    InputManager::GetInstance()->SimulateInputEvent(injectEvent);
+  auto injectEvent = InputManagerUtil::SetupKeyEvent001();
+  ASSERT_TRUE(injectEvent != nullptr);
+  InputManager::GetInstance()->SimulateInputEvent(injectEvent);
 
-    for (const auto &id : ids) {
-        std::string sPointerEs = GetEventDump();
-        MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
+  for (const auto &id : ids) {
+    std::string sPointerEs = GetEventDump();
+    MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
 #if defined(OHOS_BUILD_ENABLE_KEYBOARD) && defined(OHOS_BUILD_ENABLE_MONITOR)
-        ASSERT_TRUE(!sPointerEs.empty());
+    ASSERT_TRUE(!sPointerEs.empty());
 #else
-        ASSERT_TRUE(sPointerEs.empty());
+    ASSERT_TRUE(sPointerEs.empty());
 #endif // OHOS_BUILD_ENABLE_KEYBOARD && OHOS_BUILD_ENABLE_MONITOR
-        if (IsValidHandlerId(id)) {
-            InputManagerUtil::TestRemoveMonitor(id);
-        }
-        std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+    if (IsValidHandlerId(id)) {
+      InputManagerUtil::TestRemoveMonitor(id);
     }
+    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  }
 }
 
 /**
@@ -756,35 +758,35 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddKeyboardMonitor_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddKeyboardMonitor_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
-    std::vector<int32_t> ids;
-    auto callbackPtr = GetPtr<InputEventCallback>();
-    ASSERT_TRUE(callbackPtr != nullptr);
-    for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; ++i) {
-        int32_t id = InputManagerUtil::TestAddMonitor(callbackPtr);
-        if (IsValidHandlerId(id)) {
-            ids.push_back(id);
-            std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-        }
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_OnAddKeyboardMonitor_002, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
+  std::vector<int32_t> ids;
+  auto callbackPtr = GetPtr<InputEventCallback>();
+  ASSERT_TRUE(callbackPtr != nullptr);
+  for (std::vector<int32_t>::size_type i = 0; i < N_TEST_CASES; ++i) {
+    int32_t id = InputManagerUtil::TestAddMonitor(callbackPtr);
+    if (IsValidHandlerId(id)) {
+      ids.push_back(id);
+      std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
     }
+  }
 
-    auto injectEvent = InputManagerUtil::SetupKeyEvent001();
-    ASSERT_TRUE(injectEvent != nullptr);
-    injectEvent->SetKeyCode(KeyEvent::KEYCODE_UNKNOWN);
-    InputManager::GetInstance()->SimulateInputEvent(injectEvent);
+  auto injectEvent = InputManagerUtil::SetupKeyEvent001();
+  ASSERT_TRUE(injectEvent != nullptr);
+  injectEvent->SetKeyCode(KeyEvent::KEYCODE_UNKNOWN);
+  InputManager::GetInstance()->SimulateInputEvent(injectEvent);
 
-    for (const auto &id : ids) {
-        std::string sPointerEs = GetEventDump();
-        MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
-        ASSERT_TRUE(sPointerEs.empty());
-        if (IsValidHandlerId(id)) {
-            InputManagerUtil::TestRemoveMonitor(id);
-        }
-        std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  for (const auto &id : ids) {
+    std::string sPointerEs = GetEventDump();
+    MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
+    ASSERT_TRUE(sPointerEs.empty());
+    if (IsValidHandlerId(id)) {
+      InputManagerUtil::TestRemoveMonitor(id);
     }
+    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  }
 }
 
 /**
@@ -793,36 +795,40 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddKeyboardMonitor_0
  * @tc.type: FUNC
  * @tc.require: I5HMDY
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetWindowInputEventConsumer_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto runner = AppExecFwk::EventRunner::Create("cooperateHdrTest");
-    ASSERT_TRUE(runner != nullptr);
-    auto eventHandler = std::make_shared<AppExecFwk::EventHandler>(runner);
-    ASSERT_TRUE(eventHandler != nullptr);
-    uint64_t runnerThreadId = 0;
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetWindowInputEventConsumer_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto runner = AppExecFwk::EventRunner::Create("cooperateHdrTest");
+  ASSERT_TRUE(runner != nullptr);
+  auto eventHandler = std::make_shared<AppExecFwk::EventHandler>(runner);
+  ASSERT_TRUE(eventHandler != nullptr);
+  uint64_t runnerThreadId = 0;
 
-    auto fun = [&runnerThreadId]() {
-        runnerThreadId = GetThisThreadId();
-        MMI_HILOGD("Create eventHandler is threadId:%{public}" PRIu64, runnerThreadId);
-        ASSERT_TRUE(runnerThreadId != 0);
-    };
-    eventHandler->PostSyncTask(fun, AppExecFwk::EventHandler::Priority::IMMEDIATE);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    auto consumer = GetPtr<WindowEventConsumer>();
-    ASSERT_TRUE(consumer != nullptr);
-    MMI::InputManager::GetInstance()->SetWindowInputEventConsumer(consumer, eventHandler);
-    auto pointerEvent = InputManagerUtil::SetupPointerEvent005();
-    pointerEvent->AddFlag(PointerEvent::EVENT_FLAG_NO_INTERCEPT);
-    ASSERT_TRUE(pointerEvent != nullptr);
-    AccessToken accessToken;
-    InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    uint64_t consumerThreadId = consumer->GetConsumerThreadId();
+  auto fun = [&runnerThreadId]() {
+    runnerThreadId = GetThisThreadId();
+    MMI_HILOGD("Create eventHandler is threadId:%{public}" PRIu64,
+               runnerThreadId);
+    ASSERT_TRUE(runnerThreadId != 0);
+  };
+  eventHandler->PostSyncTask(fun,
+                             AppExecFwk::EventHandler::Priority::IMMEDIATE);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  auto consumer = GetPtr<WindowEventConsumer>();
+  ASSERT_TRUE(consumer != nullptr);
+  MMI::InputManager::GetInstance()->SetWindowInputEventConsumer(consumer,
+                                                                eventHandler);
+  auto pointerEvent = InputManagerUtil::SetupPointerEvent005();
+  pointerEvent->AddFlag(PointerEvent::EVENT_FLAG_NO_INTERCEPT);
+  ASSERT_TRUE(pointerEvent != nullptr);
+  AccessToken accessToken;
+  InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  uint64_t consumerThreadId = consumer->GetConsumerThreadId();
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    EXPECT_EQ(runnerThreadId, consumerThreadId);
+  EXPECT_EQ(runnerThreadId, consumerThreadId);
 #else
-    ASSERT_TRUE(runnerThreadId != consumerThreadId);
+  ASSERT_TRUE(runnerThreadId != consumerThreadId);
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
@@ -832,37 +838,41 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetWindowInputEventCon
  * @tc.type: FUNC
  * @tc.require: I5HMDY
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetWindowInputEventConsumer_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    const std::string threadTest = "threadNameTest";
-    auto runner = AppExecFwk::EventRunner::Create(threadTest);
-    ASSERT_TRUE(runner != nullptr);
-    auto eventHandler = std::make_shared<AppExecFwk::EventHandler>(runner);
-    ASSERT_TRUE(eventHandler != nullptr);
-    uint64_t runnerThreadId = 0;
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetWindowInputEventConsumer_002,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  const std::string threadTest = "threadNameTest";
+  auto runner = AppExecFwk::EventRunner::Create(threadTest);
+  ASSERT_TRUE(runner != nullptr);
+  auto eventHandler = std::make_shared<AppExecFwk::EventHandler>(runner);
+  ASSERT_TRUE(eventHandler != nullptr);
+  uint64_t runnerThreadId = 0;
 
-    auto fun = [&runnerThreadId]() {
-        runnerThreadId = GetThisThreadId();
-        MMI_HILOGD("Create eventHandler is threadId:%{public}" PRIu64, runnerThreadId);
-        ASSERT_TRUE(runnerThreadId != 0);
-    };
-    eventHandler->PostSyncTask(fun, AppExecFwk::EventHandler::Priority::IMMEDIATE);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    auto consumer = GetPtr<WindowEventConsumer>();
-    ASSERT_TRUE(consumer != nullptr);
-    MMI::InputManager::GetInstance()->SetWindowInputEventConsumer(consumer, eventHandler);
-    auto keyEvent = InputManagerUtil::SetupKeyEvent001();
-    ASSERT_TRUE(keyEvent != nullptr);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_A);
-    AccessToken accessToken;
-    InputManager::GetInstance()->SimulateInputEvent(keyEvent);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    uint64_t consumerThreadId = consumer->GetConsumerThreadId();
+  auto fun = [&runnerThreadId]() {
+    runnerThreadId = GetThisThreadId();
+    MMI_HILOGD("Create eventHandler is threadId:%{public}" PRIu64,
+               runnerThreadId);
+    ASSERT_TRUE(runnerThreadId != 0);
+  };
+  eventHandler->PostSyncTask(fun,
+                             AppExecFwk::EventHandler::Priority::IMMEDIATE);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  auto consumer = GetPtr<WindowEventConsumer>();
+  ASSERT_TRUE(consumer != nullptr);
+  MMI::InputManager::GetInstance()->SetWindowInputEventConsumer(consumer,
+                                                                eventHandler);
+  auto keyEvent = InputManagerUtil::SetupKeyEvent001();
+  ASSERT_TRUE(keyEvent != nullptr);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_A);
+  AccessToken accessToken;
+  InputManager::GetInstance()->SimulateInputEvent(keyEvent);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  uint64_t consumerThreadId = consumer->GetConsumerThreadId();
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    EXPECT_EQ(runnerThreadId, consumerThreadId);
+  EXPECT_EQ(runnerThreadId, consumerThreadId);
 #else
-    ASSERT_TRUE(runnerThreadId != consumerThreadId);
+  ASSERT_TRUE(runnerThreadId != consumerThreadId);
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 }
 
@@ -872,10 +882,11 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetWindowInputEventCon
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MoveMouse_01, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    ASSERT_NO_FATAL_FAILURE(InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO, MOVE_MOUSE_OFFSET_TWO));
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MoveMouse_01,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  ASSERT_NO_FATAL_FAILURE(InputManager::GetInstance()->MoveMouse(
+      MOVE_MOUSE_OFFSET_TWO, MOVE_MOUSE_OFFSET_TWO));
 }
 
 /**
@@ -884,11 +895,11 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MoveMouse_01, TestSize
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MoveMouse_02, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    ASSERT_NO_FATAL_FAILURE(
-        InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THIRTEEN, MOVE_MOUSE_OFFSET_THREE));
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MoveMouse_02,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  ASSERT_NO_FATAL_FAILURE(InputManager::GetInstance()->MoveMouse(
+      MOVE_MOUSE_OFFSET_THIRTEEN, MOVE_MOUSE_OFFSET_THREE));
 }
 
 /**
@@ -897,13 +908,14 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MoveMouse_02, TestSize
  * @tc.type: FUNC
  * @tc.require: I5HMCB
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseHotArea_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupMouseEvent001()};
-    ASSERT_TRUE(pointerEvent != nullptr);
-    InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
-    ASSERT_EQ(pointerEvent->GetSourceType(), PointerEvent::SOURCE_TYPE_MOUSE);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseHotArea_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  std::shared_ptr<PointerEvent> pointerEvent{
+      InputManagerUtil::SetupMouseEvent001()};
+  ASSERT_TRUE(pointerEvent != nullptr);
+  InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
+  ASSERT_EQ(pointerEvent->GetSourceType(), PointerEvent::SOURCE_TYPE_MOUSE);
 }
 
 /**
@@ -912,12 +924,13 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseHotArea_001, Test
  * @tc.type: FUNC
  * @tc.require: I5HMCB
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseHotArea_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupMouseEvent002()};
-    ASSERT_TRUE(pointerEvent != nullptr);
-    ASSERT_EQ(pointerEvent->GetSourceType(), PointerEvent::SOURCE_TYPE_MOUSE);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseHotArea_002,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  std::shared_ptr<PointerEvent> pointerEvent{
+      InputManagerUtil::SetupMouseEvent002()};
+  ASSERT_TRUE(pointerEvent != nullptr);
+  ASSERT_EQ(pointerEvent->GetSourceType(), PointerEvent::SOURCE_TYPE_MOUSE);
 }
 
 /**
@@ -926,12 +939,13 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseHotArea_002, Test
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerLocation_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t x = 0;
-    int32_t y = 0;
-    ASSERT_NO_FATAL_FAILURE(InputManager::GetInstance()->SetPointerLocation(x, y));
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetPointerLocation_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t x = 0;
+  int32_t y = 0;
+  ASSERT_NO_FATAL_FAILURE(
+      InputManager::GetInstance()->SetPointerLocation(x, y));
 }
 
 /**
@@ -940,12 +954,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerLocation_001
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerLocation_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t x = 300;
-    int32_t y = 300;
-    ASSERT_TRUE(InputManager::GetInstance()->SetPointerLocation(x, y) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetPointerLocation_002, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t x = 300;
+  int32_t y = 300;
+  ASSERT_TRUE(InputManager::GetInstance()->SetPointerLocation(x, y) == RET_OK);
 }
 
 /**
@@ -954,12 +968,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerLocation_002
  * @tc.type: FUNC
  * @tc.require: I530VT
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerVisible_001, TestSize.Level1)
-{
-    bool isVisible{true};
-    if (InputManager::GetInstance()->SetPointerVisible(isVisible) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->IsPointerVisible() == isVisible);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerVisible_001,
+         TestSize.Level1) {
+  bool isVisible{true};
+  if (InputManager::GetInstance()->SetPointerVisible(isVisible) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->IsPointerVisible() == isVisible);
+  }
 }
 
 /**
@@ -968,12 +982,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerVisible_001,
  * @tc.type: FUNC
  * @tc.require: I530VT
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerVisible_002, TestSize.Level1)
-{
-    bool isVisible{false};
-    if (InputManager::GetInstance()->SetPointerVisible(isVisible) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->IsPointerVisible() == isVisible);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerVisible_002,
+         TestSize.Level1) {
+  bool isVisible{false};
+  if (InputManager::GetInstance()->SetPointerVisible(isVisible) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->IsPointerVisible() == isVisible);
+  }
 }
 
 /**
@@ -982,27 +996,34 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerVisible_002,
  * @tc.type: FUNC
  * @tc.require: I530XP I530UX
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    const int32_t speed = INVAID_VALUE;
-    InputManager::GetInstance()->SetPointerSpeed(speed);
-    int32_t speed1;
-    InputManager::GetInstance()->GetPointerSpeed(speed1);
-    ASSERT_EQ(speed1, 1);
-    InputManager::GetInstance()->MoveMouse(-MOVE_MOUSE_OFFSET_ONE, MOVE_MOUSE_OFFSET_ONE);
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO, MOVE_MOUSE_OFFSET_TWO);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THREE, MOVE_MOUSE_OFFSET_FOUR);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_FIVE, MOVE_MOUSE_OFFSET_SIX);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_SEVEN, MOVE_MOUSE_OFFSET_EIGHT);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_NINE, MOVE_MOUSE_OFFSET_TEN);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ELEVEN, MOVE_MOUSE_OFFSET_TWELVE);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  const int32_t speed = INVAID_VALUE;
+  InputManager::GetInstance()->SetPointerSpeed(speed);
+  int32_t speed1;
+  InputManager::GetInstance()->GetPointerSpeed(speed1);
+  ASSERT_EQ(speed1, 1);
+  InputManager::GetInstance()->MoveMouse(-MOVE_MOUSE_OFFSET_ONE,
+                                         MOVE_MOUSE_OFFSET_ONE);
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO,
+                                         MOVE_MOUSE_OFFSET_TWO);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THREE,
+                                         MOVE_MOUSE_OFFSET_FOUR);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_FIVE,
+                                         MOVE_MOUSE_OFFSET_SIX);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_SEVEN,
+                                         MOVE_MOUSE_OFFSET_EIGHT);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_NINE,
+                                         MOVE_MOUSE_OFFSET_TEN);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ELEVEN,
+                                         MOVE_MOUSE_OFFSET_TWELVE);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 }
 
 /**
@@ -1011,27 +1032,34 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_001, Tes
  * @tc.type: FUNC
  * @tc.require: I530XP I530UX
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    const int32_t speed = 1;
-    InputManager::GetInstance()->SetPointerSpeed(speed);
-    int32_t speed1;
-    InputManager::GetInstance()->GetPointerSpeed(speed1);
-    ASSERT_EQ(speed1, speed);
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ONE, MOVE_MOUSE_OFFSET_ONE);
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO, MOVE_MOUSE_OFFSET_TWO);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THREE, MOVE_MOUSE_OFFSET_FOUR);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_FIVE, MOVE_MOUSE_OFFSET_SIX);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_SEVEN, MOVE_MOUSE_OFFSET_EIGHT);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_NINE, MOVE_MOUSE_OFFSET_TEN);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ELEVEN, MOVE_MOUSE_OFFSET_TWELVE);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_002,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  const int32_t speed = 1;
+  InputManager::GetInstance()->SetPointerSpeed(speed);
+  int32_t speed1;
+  InputManager::GetInstance()->GetPointerSpeed(speed1);
+  ASSERT_EQ(speed1, speed);
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ONE,
+                                         MOVE_MOUSE_OFFSET_ONE);
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO,
+                                         MOVE_MOUSE_OFFSET_TWO);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THREE,
+                                         MOVE_MOUSE_OFFSET_FOUR);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_FIVE,
+                                         MOVE_MOUSE_OFFSET_SIX);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_SEVEN,
+                                         MOVE_MOUSE_OFFSET_EIGHT);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_NINE,
+                                         MOVE_MOUSE_OFFSET_TEN);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ELEVEN,
+                                         MOVE_MOUSE_OFFSET_TWELVE);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 }
 
 /**
@@ -1040,27 +1068,34 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_002, Tes
  * @tc.type: FUNC
  * @tc.require: I530XP I530UX
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_003, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    const int32_t speed = POINTER_SPEED_ONE;
-    InputManager::GetInstance()->SetPointerSpeed(speed);
-    int32_t speed1;
-    InputManager::GetInstance()->GetPointerSpeed(speed1);
-    ASSERT_EQ(speed1, speed);
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ONE, MOVE_MOUSE_OFFSET_ONE);
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO, MOVE_MOUSE_OFFSET_TWO);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THREE, MOVE_MOUSE_OFFSET_FOUR);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_FIVE, MOVE_MOUSE_OFFSET_SIX);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_SEVEN, MOVE_MOUSE_OFFSET_EIGHT);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_NINE, MOVE_MOUSE_OFFSET_TEN);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ELEVEN, MOVE_MOUSE_OFFSET_TWELVE);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_003,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  const int32_t speed = POINTER_SPEED_ONE;
+  InputManager::GetInstance()->SetPointerSpeed(speed);
+  int32_t speed1;
+  InputManager::GetInstance()->GetPointerSpeed(speed1);
+  ASSERT_EQ(speed1, speed);
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ONE,
+                                         MOVE_MOUSE_OFFSET_ONE);
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO,
+                                         MOVE_MOUSE_OFFSET_TWO);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THREE,
+                                         MOVE_MOUSE_OFFSET_FOUR);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_FIVE,
+                                         MOVE_MOUSE_OFFSET_SIX);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_SEVEN,
+                                         MOVE_MOUSE_OFFSET_EIGHT);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_NINE,
+                                         MOVE_MOUSE_OFFSET_TEN);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ELEVEN,
+                                         MOVE_MOUSE_OFFSET_TWELVE);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 }
 
 /**
@@ -1069,27 +1104,34 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_003, Tes
  * @tc.type: FUNC
  * @tc.require: I530XP I530UX
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_004, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    const int32_t speed = POINTER_SPEED_FOUR;
-    InputManager::GetInstance()->SetPointerSpeed(speed);
-    int32_t speed1;
-    InputManager::GetInstance()->GetPointerSpeed(speed1);
-    ASSERT_EQ(speed1, speed);
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ONE, MOVE_MOUSE_OFFSET_ONE);
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO, MOVE_MOUSE_OFFSET_TWO);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THREE, MOVE_MOUSE_OFFSET_FOUR);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_FIVE, MOVE_MOUSE_OFFSET_SIX);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_SEVEN, MOVE_MOUSE_OFFSET_EIGHT);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_NINE, MOVE_MOUSE_OFFSET_TEN);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ELEVEN, MOVE_MOUSE_OFFSET_TWELVE);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_004,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  const int32_t speed = POINTER_SPEED_FOUR;
+  InputManager::GetInstance()->SetPointerSpeed(speed);
+  int32_t speed1;
+  InputManager::GetInstance()->GetPointerSpeed(speed1);
+  ASSERT_EQ(speed1, speed);
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ONE,
+                                         MOVE_MOUSE_OFFSET_ONE);
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO,
+                                         MOVE_MOUSE_OFFSET_TWO);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THREE,
+                                         MOVE_MOUSE_OFFSET_FOUR);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_FIVE,
+                                         MOVE_MOUSE_OFFSET_SIX);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_SEVEN,
+                                         MOVE_MOUSE_OFFSET_EIGHT);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_NINE,
+                                         MOVE_MOUSE_OFFSET_TEN);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ELEVEN,
+                                         MOVE_MOUSE_OFFSET_TWELVE);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 }
 
 /**
@@ -1098,27 +1140,34 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_004, Tes
  * @tc.type: FUNC
  * @tc.require: I530XP I530UX
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_005, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    const int32_t speed = POINTER_SPEED_FIVE;
-    InputManager::GetInstance()->SetPointerSpeed(speed);
-    int32_t speed1;
-    InputManager::GetInstance()->GetPointerSpeed(speed1);
-    ASSERT_EQ(speed1, POINTER_SPEED_FOUR);
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ONE, MOVE_MOUSE_OFFSET_ONE);
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO, MOVE_MOUSE_OFFSET_TWO);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THREE, MOVE_MOUSE_OFFSET_FOUR);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_FIVE, MOVE_MOUSE_OFFSET_SIX);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_SEVEN, MOVE_MOUSE_OFFSET_EIGHT);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_NINE, MOVE_MOUSE_OFFSET_TEN);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
-    InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ELEVEN, MOVE_MOUSE_OFFSET_TWELVE);
-    std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_005,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  const int32_t speed = POINTER_SPEED_FIVE;
+  InputManager::GetInstance()->SetPointerSpeed(speed);
+  int32_t speed1;
+  InputManager::GetInstance()->GetPointerSpeed(speed1);
+  ASSERT_EQ(speed1, POINTER_SPEED_FOUR);
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ONE,
+                                         MOVE_MOUSE_OFFSET_ONE);
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_TWO,
+                                         MOVE_MOUSE_OFFSET_TWO);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_THREE,
+                                         MOVE_MOUSE_OFFSET_FOUR);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_FIVE,
+                                         MOVE_MOUSE_OFFSET_SIX);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_SEVEN,
+                                         MOVE_MOUSE_OFFSET_EIGHT);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_NINE,
+                                         MOVE_MOUSE_OFFSET_TEN);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
+  InputManager::GetInstance()->MoveMouse(MOVE_MOUSE_OFFSET_ELEVEN,
+                                         MOVE_MOUSE_OFFSET_TWELVE);
+  std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 }
 
 /**
@@ -1127,11 +1176,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointSpeed_005, Tes
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetHoverScrollState_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    ASSERT_TRUE(InputManager::GetInstance()->SetHoverScrollState(false) == RET_OK);
-    InputManager::GetInstance()->SetHoverScrollState(true);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetHoverScrollState_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  ASSERT_TRUE(InputManager::GetInstance()->SetHoverScrollState(false) ==
+              RET_OK);
+  InputManager::GetInstance()->SetHoverScrollState(true);
 }
 
 /**
@@ -1140,10 +1190,10 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetHoverScrollState_00
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetHoverScrollState_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    ASSERT_TRUE(InputManager::GetInstance()->SetHoverScrollState(true) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetHoverScrollState_002, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  ASSERT_TRUE(InputManager::GetInstance()->SetHoverScrollState(true) == RET_OK);
 }
 
 /**
@@ -1152,14 +1202,15 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetHoverScrollState_00
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetHoverScrollState_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool state = true;
-    if (InputManager::GetInstance()->SetHoverScrollState(state) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetHoverScrollState(state) == RET_OK);
-        ASSERT_TRUE(state);
-    }
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_GetHoverScrollState_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool state = true;
+  if (InputManager::GetInstance()->SetHoverScrollState(state) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetHoverScrollState(state) ==
+                RET_OK);
+    ASSERT_TRUE(state);
+  }
 }
 
 /**
@@ -1168,13 +1219,15 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetHoverScrollState_00
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMousePrimaryButton_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t primaryButton = 1;
-    ASSERT_TRUE(InputManager::GetInstance()->SetMousePrimaryButton(primaryButton) == RET_OK);
-    primaryButton = 0;
-    ASSERT_TRUE(InputManager::GetInstance()->SetMousePrimaryButton(primaryButton) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetMousePrimaryButton_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t primaryButton = 1;
+  ASSERT_TRUE(InputManager::GetInstance()->SetMousePrimaryButton(
+                  primaryButton) == RET_OK);
+  primaryButton = 0;
+  ASSERT_TRUE(InputManager::GetInstance()->SetMousePrimaryButton(
+                  primaryButton) == RET_OK);
 }
 
 /**
@@ -1183,11 +1236,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMousePrimaryButton_
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMousePrimaryButton_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t primaryButton = INVAID_VALUE;
-    ASSERT_TRUE(InputManager::GetInstance()->SetMousePrimaryButton(primaryButton) == RET_ERR);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetMousePrimaryButton_002, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t primaryButton = INVAID_VALUE;
+  ASSERT_TRUE(InputManager::GetInstance()->SetMousePrimaryButton(
+                  primaryButton) == RET_ERR);
 }
 
 /**
@@ -1196,14 +1250,16 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMousePrimaryButton_
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetMousePrimaryButton_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t primaryButton = 1;
-    if (InputManager::GetInstance()->SetMousePrimaryButton(primaryButton) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetMousePrimaryButton(primaryButton) == RET_OK);
-        ASSERT_EQ(primaryButton, PrimaryButton::RIGHT_BUTTON);
-    }
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_GetMousePrimaryButton_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t primaryButton = 1;
+  if (InputManager::GetInstance()->SetMousePrimaryButton(primaryButton) ==
+      RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetMousePrimaryButton(
+                    primaryButton) == RET_OK);
+    ASSERT_EQ(primaryButton, PrimaryButton::RIGHT_BUTTON);
+  }
 }
 
 /**
@@ -1212,11 +1268,11 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetMousePrimaryButton_
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseScrollRows_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t rows = 1;
-    ASSERT_TRUE(InputManager::GetInstance()->SetMouseScrollRows(rows) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetMouseScrollRows_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t rows = 1;
+  ASSERT_TRUE(InputManager::GetInstance()->SetMouseScrollRows(rows) == RET_OK);
 }
 
 /**
@@ -1225,15 +1281,16 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseScrollRows_001
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetMouseScrollRows_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t rows = 50;
-    int32_t newRows = 3;
-    if (InputManager::GetInstance()->SetMouseScrollRows(rows) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetMouseScrollRows(newRows) == RET_OK);
-        ASSERT_EQ(rows, newRows);
-    }
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_GetMouseScrollRows_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t rows = 50;
+  int32_t newRows = 3;
+  if (InputManager::GetInstance()->SetMouseScrollRows(rows) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetMouseScrollRows(newRows) ==
+                RET_OK);
+    ASSERT_EQ(rows, newRows);
+  }
 }
 
 /**
@@ -1242,25 +1299,29 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetMouseScrollRows_001
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    const std::string iconPath = "/system/etc/multimodalinput/mouse_icon/North_South.svg";
-    PointerStyle pointerStyle;
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
-    ASSERT_NE(pixelMap, nullptr);
-    pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetMouseIcon(windowId, (void *)pixelMap.get()) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-        ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
-    } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
-    } else {
-        ASSERT_TRUE(false);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  const std::string iconPath =
+      "/system/etc/multimodalinput/mouse_icon/North_South.svg";
+  PointerStyle pointerStyle;
+  std::unique_ptr<OHOS::Media::PixelMap> pixelMap =
+      InputManagerUtil::SetMouseIconTest(iconPath);
+  ASSERT_NE(pixelMap, nullptr);
+  pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
+  if (InputManager::GetInstance()->SetMouseIcon(
+          windowId, (void *)pixelMap.get()) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                    windowId, pointerStyle) == RET_OK);
+    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
+  } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
+    ASSERT_FALSE(false); // errors occur
+  } else {
+    ASSERT_TRUE(false);
+  }
 }
 
 /**
@@ -1269,25 +1330,29 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_001, Test
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    const std::string iconPath = "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
-    PointerStyle pointerStyle;
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
-    ASSERT_NE(pixelMap, nullptr);
-    pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetMouseIcon(windowId, (void *)pixelMap.get()) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-        ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
-    } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
-    } else {
-        ASSERT_TRUE(false);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_002,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  const std::string iconPath =
+      "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
+  PointerStyle pointerStyle;
+  std::unique_ptr<OHOS::Media::PixelMap> pixelMap =
+      InputManagerUtil::SetMouseIconTest(iconPath);
+  ASSERT_NE(pixelMap, nullptr);
+  pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
+  if (InputManager::GetInstance()->SetMouseIcon(
+          windowId, (void *)pixelMap.get()) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                    windowId, pointerStyle) == RET_OK);
+    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
+  } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
+    ASSERT_FALSE(false); // errors occur
+  } else {
+    ASSERT_TRUE(false);
+  }
 }
 
 /**
@@ -1296,24 +1361,29 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_002, Test
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_003, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    PointerStyle pointerStyle;
-    pointerStyle.id = MOUSE_ICON::DEFAULT;
-    int32_t ret = InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle);
-    ASSERT_TRUE(ret == RET_OK);
-    const std::string iconPath = "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
-    ASSERT_TRUE(pixelMap != nullptr);
-    pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    ret = InputManager::GetInstance()->SetMouseIcon(INVAID_VALUE, (void *)pixelMap.get());
-    ASSERT_EQ(ret, RET_ERR);
-    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEFAULT);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_003,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  PointerStyle pointerStyle;
+  pointerStyle.id = MOUSE_ICON::DEFAULT;
+  int32_t ret =
+      InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle);
+  ASSERT_TRUE(ret == RET_OK);
+  const std::string iconPath =
+      "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
+  std::unique_ptr<OHOS::Media::PixelMap> pixelMap =
+      InputManagerUtil::SetMouseIconTest(iconPath);
+  ASSERT_TRUE(pixelMap != nullptr);
+  pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
+  ret = InputManager::GetInstance()->SetMouseIcon(INVAID_VALUE,
+                                                  (void *)pixelMap.get());
+  ASSERT_EQ(ret, RET_ERR);
+  ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                  windowId, pointerStyle) == RET_OK);
+  ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEFAULT);
 }
 
 /**
@@ -1322,20 +1392,23 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_003, Test
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseHotSpot_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    PointerStyle pointerStyle;
-    pointerStyle.id = MOUSE_ICON::CROSS;
-    if (InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-        ASSERT_EQ(pointerStyle.id, MOUSE_ICON::CROSS);
-    }
-    ASSERT_FALSE(
-        InputManager::GetInstance()->SetMouseHotSpot(windowId, MOUSE_ICON_HOT_SPOT, MOUSE_ICON_HOT_SPOT) == RET_OK);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseHotSpot_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  PointerStyle pointerStyle;
+  pointerStyle.id = MOUSE_ICON::CROSS;
+  if (InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle) ==
+      RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                    windowId, pointerStyle) == RET_OK);
+    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::CROSS);
+  }
+  ASSERT_FALSE(InputManager::GetInstance()->SetMouseHotSpot(
+                   windowId, MOUSE_ICON_HOT_SPOT, MOUSE_ICON_HOT_SPOT) ==
+               RET_OK);
 }
 
 /**
@@ -1344,26 +1417,32 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseHotSpot_001, T
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseHotSpot_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    const std::string iconPath = "/system/etc/multimodalinput/mouse_icon/Default.svg";
-    PointerStyle pointerStyle;
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
-    ASSERT_NE(pixelMap, nullptr);
-    pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetMouseIcon(windowId, (void *)pixelMap.get()) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-        ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
-        ASSERT_TRUE(
-            InputManager::GetInstance()->SetMouseHotSpot(windowId, MOUSE_ICON_HOT_SPOT, MOUSE_ICON_HOT_SPOT) == RET_OK);
-    } else {
-        ASSERT_FALSE(
-            InputManager::GetInstance()->SetMouseHotSpot(windowId, MOUSE_ICON_HOT_SPOT, MOUSE_ICON_HOT_SPOT) == RET_OK);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseHotSpot_002,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  const std::string iconPath =
+      "/system/etc/multimodalinput/mouse_icon/Default.svg";
+  PointerStyle pointerStyle;
+  std::unique_ptr<OHOS::Media::PixelMap> pixelMap =
+      InputManagerUtil::SetMouseIconTest(iconPath);
+  ASSERT_NE(pixelMap, nullptr);
+  pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
+  if (InputManager::GetInstance()->SetMouseIcon(
+          windowId, (void *)pixelMap.get()) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                    windowId, pointerStyle) == RET_OK);
+    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
+    ASSERT_TRUE(InputManager::GetInstance()->SetMouseHotSpot(
+                    windowId, MOUSE_ICON_HOT_SPOT, MOUSE_ICON_HOT_SPOT) ==
+                RET_OK);
+  } else {
+    ASSERT_FALSE(InputManager::GetInstance()->SetMouseHotSpot(
+                     windowId, MOUSE_ICON_HOT_SPOT, MOUSE_ICON_HOT_SPOT) ==
+                 RET_OK);
+  }
 }
 
 /**
@@ -1372,18 +1451,20 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseHotSpot_002, T
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerStyle_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    PointerStyle pointerStyle;
-    pointerStyle.id = MOUSE_ICON::CROSS;
-    if (InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-        ASSERT_EQ(pointerStyle.id, MOUSE_ICON::CROSS);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerStyle_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  PointerStyle pointerStyle;
+  pointerStyle.id = MOUSE_ICON::CROSS;
+  if (InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle) ==
+      RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                    windowId, pointerStyle) == RET_OK);
+    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::CROSS);
+  }
 }
 
 /**
@@ -1392,16 +1473,18 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerStyle_001, T
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerStyle_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    uint32_t windowId = INVAID_VALUE;
-    PointerStyle pointerStyle;
-    pointerStyle.id = MOUSE_ICON::CROSS;
-    if (InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-        ASSERT_EQ(pointerStyle.id, MOUSE_ICON::CROSS);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerStyle_002,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  uint32_t windowId = INVAID_VALUE;
+  PointerStyle pointerStyle;
+  pointerStyle.id = MOUSE_ICON::CROSS;
+  if (InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle) ==
+      RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                    windowId, pointerStyle) == RET_OK);
+    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::CROSS);
+  }
 }
 
 /**
@@ -1410,11 +1493,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerStyle_002, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadScrollSwitch_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool flag = false;
-    ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadScrollSwitch(flag) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetTouchpadScrollSwitch_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool flag = false;
+  ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadScrollSwitch(flag) ==
+              RET_OK);
 }
 
 /**
@@ -1423,14 +1507,15 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadScrollSwitc
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadScrollSwitch_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool flag = true;
-    InputManager::GetInstance()->SetTouchpadScrollSwitch(flag);
-    bool newFlag = true;
-    ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadScrollSwitch(newFlag) == RET_OK);
-    ASSERT_TRUE(flag == newFlag);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_GetTouchpadScrollSwitch_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool flag = true;
+  InputManager::GetInstance()->SetTouchpadScrollSwitch(flag);
+  bool newFlag = true;
+  ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadScrollSwitch(newFlag) ==
+              RET_OK);
+  ASSERT_TRUE(flag == newFlag);
 }
 
 /**
@@ -1439,11 +1524,13 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadScrollSwitc
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadScrollDirection_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool state = false;
-    ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadScrollDirection(state) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetTouchpadScrollDirection_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool state = false;
+  ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadScrollDirection(state) ==
+              RET_OK);
 }
 
 /**
@@ -1452,14 +1539,16 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadScrollDirec
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadScrollDirection_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool state = true;
-    InputManager::GetInstance()->SetTouchpadScrollDirection(state);
-    bool newState = true;
-    ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadScrollDirection(newState) == RET_OK);
-    ASSERT_TRUE(state == newState);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_GetTouchpadScrollDirection_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool state = true;
+  InputManager::GetInstance()->SetTouchpadScrollDirection(state);
+  bool newState = true;
+  ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadScrollDirection(
+                  newState) == RET_OK);
+  ASSERT_TRUE(state == newState);
 }
 
 /**
@@ -1468,11 +1557,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadScrollDirec
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadTapSwitch_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool flag = false;
-    ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadTapSwitch(flag) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetTouchpadTapSwitch_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool flag = false;
+  ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadTapSwitch(flag) ==
+              RET_OK);
 }
 
 /**
@@ -1481,14 +1571,15 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadTapSwitch_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadTapSwitch_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool flag = true;
-    InputManager::GetInstance()->SetTouchpadTapSwitch(flag);
-    bool newFlag = true;
-    ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadTapSwitch(newFlag) == RET_OK);
-    ASSERT_TRUE(flag == newFlag);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_GetTouchpadTapSwitch_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool flag = true;
+  InputManager::GetInstance()->SetTouchpadTapSwitch(flag);
+  bool newFlag = true;
+  ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadTapSwitch(newFlag) ==
+              RET_OK);
+  ASSERT_TRUE(flag == newFlag);
 }
 
 /**
@@ -1497,11 +1588,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadTapSwitch_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadPointerSpeed_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t speed = POINTER_SPEED_ONE;
-    ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadPointerSpeed(speed) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetTouchpadPointerSpeed_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t speed = POINTER_SPEED_ONE;
+  ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadPointerSpeed(speed) ==
+              RET_OK);
 }
 
 /**
@@ -1510,14 +1602,15 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadPointerSpee
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadPointerSpeed_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t speed = POINTER_SPEED_TWO;
-    InputManager::GetInstance()->SetTouchpadPointerSpeed(speed);
-    int32_t newSpeed = POINTER_SPEED_THREE;
-    ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadPointerSpeed(newSpeed) == RET_OK);
-    ASSERT_TRUE(speed == newSpeed);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_GetTouchpadPointerSpeed_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t speed = POINTER_SPEED_TWO;
+  InputManager::GetInstance()->SetTouchpadPointerSpeed(speed);
+  int32_t newSpeed = POINTER_SPEED_THREE;
+  ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadPointerSpeed(newSpeed) ==
+              RET_OK);
+  ASSERT_TRUE(speed == newSpeed);
 }
 
 /**
@@ -1526,11 +1619,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadPointerSpee
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadPinchSwitch_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool flag = false;
-    ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadPinchSwitch(flag) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetTouchpadPinchSwitch_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool flag = false;
+  ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadPinchSwitch(flag) ==
+              RET_OK);
 }
 
 /**
@@ -1539,14 +1633,15 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadPinchSwitch
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadPinchSwitch_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool flag = true;
-    InputManager::GetInstance()->SetTouchpadPinchSwitch(flag);
-    bool newFlag = true;
-    ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadPinchSwitch(newFlag) == RET_OK);
-    ASSERT_TRUE(flag == newFlag);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_GetTouchpadPinchSwitch_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool flag = true;
+  InputManager::GetInstance()->SetTouchpadPinchSwitch(flag);
+  bool newFlag = true;
+  ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadPinchSwitch(newFlag) ==
+              RET_OK);
+  ASSERT_TRUE(flag == newFlag);
 }
 
 /**
@@ -1555,11 +1650,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadPinchSwitch
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadSwipeSwitch_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool flag = false;
-    ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadSwipeSwitch(flag) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetTouchpadSwipeSwitch_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool flag = false;
+  ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadSwipeSwitch(flag) ==
+              RET_OK);
 }
 
 /**
@@ -1568,14 +1664,15 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadSwipeSwitch
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadSwipeSwitch_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    bool flag = true;
-    InputManager::GetInstance()->SetTouchpadSwipeSwitch(flag);
-    bool newFlag = true;
-    ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadSwipeSwitch(newFlag) == RET_OK);
-    ASSERT_TRUE(flag == newFlag);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_GetTouchpadSwipeSwitch_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  bool flag = true;
+  InputManager::GetInstance()->SetTouchpadSwipeSwitch(flag);
+  bool newFlag = true;
+  ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadSwipeSwitch(newFlag) ==
+              RET_OK);
+  ASSERT_TRUE(flag == newFlag);
 }
 
 /**
@@ -1584,11 +1681,13 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadSwipeSwitch
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadRightClickType_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t type = 1;
-    ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadRightClickType(type) == RET_OK);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_SetTouchpadRightClickType_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t type = 1;
+  ASSERT_TRUE(InputManager::GetInstance()->SetTouchpadRightClickType(type) ==
+              RET_OK);
 }
 
 /**
@@ -1597,14 +1696,16 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetTouchpadRightClickT
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadRightClickType_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t type = RIGHT_CLICK_TYPE;
-    InputManager::GetInstance()->SetTouchpadRightClickType(type);
-    int32_t newType = 1;
-    ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadRightClickType(newType) == RET_OK);
-    ASSERT_TRUE(type == newType);
+HWTEST_F(InputManagerPointerTest,
+         InputManagerPointerTest_GetTouchpadRightClickType_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t type = RIGHT_CLICK_TYPE;
+  InputManager::GetInstance()->SetTouchpadRightClickType(type);
+  int32_t newType = 1;
+  ASSERT_TRUE(InputManager::GetInstance()->GetTouchpadRightClickType(newType) ==
+              RET_OK);
+  ASSERT_TRUE(type == newType);
 }
 
 /**
@@ -1613,13 +1714,13 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetTouchpadRightClickT
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerSize_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t setSize = 3;
-    ASSERT_TRUE(InputManager::GetInstance()->SetPointerSize(setSize) == RET_OK);
-    setSize = 1;
-    InputManager::GetInstance()->SetPointerSize(setSize);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerSize_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t setSize = 3;
+  ASSERT_TRUE(InputManager::GetInstance()->SetPointerSize(setSize) == RET_OK);
+  setSize = 1;
+  InputManager::GetInstance()->SetPointerSize(setSize);
 }
 
 /**
@@ -1628,14 +1729,14 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerSize_001, Te
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetPointerSize_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t setSize = 1;
-    ASSERT_TRUE(InputManager::GetInstance()->SetPointerSize(setSize) == RET_OK);
-    int32_t getSize = 3;
-    ASSERT_TRUE(InputManager::GetInstance()->GetPointerSize(getSize) == RET_OK);
-    ASSERT_TRUE(setSize == getSize);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetPointerSize_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t setSize = 1;
+  ASSERT_TRUE(InputManager::GetInstance()->SetPointerSize(setSize) == RET_OK);
+  int32_t getSize = 3;
+  ASSERT_TRUE(InputManager::GetInstance()->GetPointerSize(getSize) == RET_OK);
+  ASSERT_TRUE(setSize == getSize);
 }
 
 /**
@@ -1644,30 +1745,30 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetPointerSize_001, Te
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerColor_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    std::vector<int32_t> deviceIds;
-    auto callback = [&deviceIds] (std::vector<int32_t> ids) {
-        deviceIds = ids;
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerColor_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  std::vector<int32_t> deviceIds;
+  auto callback = [&deviceIds](std::vector<int32_t> ids) { deviceIds = ids; };
+  int32_t ret = InputManager::GetInstance()->GetDeviceIds(callback);
+  ASSERT_EQ(ret, RET_OK);
+  for (const auto &devicedId : deviceIds) {
+    std::shared_ptr<InputDevice> device;
+    auto tmpcallback = [&device](std::shared_ptr<InputDevice> inputDevice) {
+      device = inputDevice;
     };
-    int32_t ret = InputManager::GetInstance()->GetDeviceIds(callback);
-    ASSERT_EQ(ret, RET_OK);
-    for (const auto& devicedId : deviceIds) {
-        std::shared_ptr<InputDevice> device;
-        auto tmpcallback = [&device] (std::shared_ptr<InputDevice> inputDevice) {
-            device = inputDevice;
-        };
-        ASSERT_EQ(InputManager::GetInstance()->GetDevice(devicedId, tmpcallback), RET_OK);
-        ASSERT_TRUE(device != nullptr);
-        if (device->HasCapability(InputDeviceCapability::INPUT_DEV_CAP_POINTER)) {
-            int32_t setColor = 0xA946F1;
-            ASSERT_TRUE(InputManager::GetInstance()->SetPointerColor(setColor) == RET_OK);
-            setColor = 0x000000;
-            InputManager::GetInstance()->SetPointerColor(setColor);
-            break;
-        }
+    ASSERT_EQ(InputManager::GetInstance()->GetDevice(devicedId, tmpcallback),
+              RET_OK);
+    ASSERT_TRUE(device != nullptr);
+    if (device->HasCapability(InputDeviceCapability::INPUT_DEV_CAP_POINTER)) {
+      int32_t setColor = 0xA946F1;
+      ASSERT_TRUE(InputManager::GetInstance()->SetPointerColor(setColor) ==
+                  RET_OK);
+      setColor = 0x000000;
+      InputManager::GetInstance()->SetPointerColor(setColor);
+      break;
     }
+  }
 }
 
 /**
@@ -1676,31 +1777,32 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerColor_001, T
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetPointerColor_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    std::vector<int32_t> deviceIds;
-    auto callback = [&deviceIds] (std::vector<int32_t> ids) {
-        deviceIds = ids;
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetPointerColor_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  std::vector<int32_t> deviceIds;
+  auto callback = [&deviceIds](std::vector<int32_t> ids) { deviceIds = ids; };
+  int32_t ret = InputManager::GetInstance()->GetDeviceIds(callback);
+  ASSERT_EQ(ret, RET_OK);
+  for (const auto &devicedId : deviceIds) {
+    std::shared_ptr<InputDevice> device;
+    auto tmpcallback = [&device](std::shared_ptr<InputDevice> inputDevice) {
+      device = inputDevice;
     };
-    int32_t ret = InputManager::GetInstance()->GetDeviceIds(callback);
-    ASSERT_EQ(ret, RET_OK);
-    for (const auto& devicedId : deviceIds) {
-        std::shared_ptr<InputDevice> device;
-        auto tmpcallback = [&device] (std::shared_ptr<InputDevice> inputDevice) {
-            device = inputDevice;
-        };
-        ASSERT_EQ(InputManager::GetInstance()->GetDevice(devicedId, tmpcallback), RET_OK);
-        ASSERT_TRUE(device != nullptr);
-        if (device->HasCapability(InputDeviceCapability::INPUT_DEV_CAP_POINTER)) {
-            int32_t setColor = 0x000000;
-            ASSERT_TRUE(InputManager::GetInstance()->SetPointerColor(setColor) == RET_OK);
-            int32_t getColor = 3;
-            ASSERT_TRUE(InputManager::GetInstance()->GetPointerColor(getColor) == RET_OK);
-            ASSERT_TRUE(setColor == getColor);
-            break;
-        }
+    ASSERT_EQ(InputManager::GetInstance()->GetDevice(devicedId, tmpcallback),
+              RET_OK);
+    ASSERT_TRUE(device != nullptr);
+    if (device->HasCapability(InputDeviceCapability::INPUT_DEV_CAP_POINTER)) {
+      int32_t setColor = 0x000000;
+      ASSERT_TRUE(InputManager::GetInstance()->SetPointerColor(setColor) ==
+                  RET_OK);
+      int32_t getColor = 3;
+      ASSERT_TRUE(InputManager::GetInstance()->GetPointerColor(getColor) ==
+                  RET_OK);
+      ASSERT_TRUE(setColor == getColor);
+      break;
     }
+  }
 }
 
 /**
@@ -1709,25 +1811,29 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetPointerColor_001, T
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    const std::string iconPath = "/system/etc/multimodalinput/mouse_icon/North_South.svg";
-    PointerStyle pointerStyle;
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
-    ASSERT_NE(pixelMap, nullptr);
-    pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void *)pixelMap.get(), 32, 32) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-        ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
-    } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
-    } else {
-        ASSERT_TRUE(false);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  const std::string iconPath =
+      "/system/etc/multimodalinput/mouse_icon/North_South.svg";
+  PointerStyle pointerStyle;
+  std::unique_ptr<OHOS::Media::PixelMap> pixelMap =
+      InputManagerUtil::SetMouseIconTest(iconPath);
+  ASSERT_NE(pixelMap, nullptr);
+  pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
+  if (InputManager::GetInstance()->SetCustomCursor(
+          windowId, (void *)pixelMap.get(), 32, 32) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                    windowId, pointerStyle) == RET_OK);
+    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
+  } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
+    ASSERT_FALSE(false); // errors occur
+  } else {
+    ASSERT_TRUE(false);
+  }
 }
 
 /**
@@ -1736,25 +1842,29 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_001, T
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    const std::string iconPath = "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
-    PointerStyle pointerStyle;
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
-    ASSERT_NE(pixelMap, nullptr);
-    pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void *)pixelMap.get(), 64, 64) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-        ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
-    } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
-    } else {
-        ASSERT_TRUE(false);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_002,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  const std::string iconPath =
+      "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
+  PointerStyle pointerStyle;
+  std::unique_ptr<OHOS::Media::PixelMap> pixelMap =
+      InputManagerUtil::SetMouseIconTest(iconPath);
+  ASSERT_NE(pixelMap, nullptr);
+  pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
+  if (InputManager::GetInstance()->SetCustomCursor(
+          windowId, (void *)pixelMap.get(), 64, 64) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                    windowId, pointerStyle) == RET_OK);
+    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
+  } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
+    ASSERT_FALSE(false); // errors occur
+  } else {
+    ASSERT_TRUE(false);
+  }
 }
 
 /**
@@ -1763,24 +1873,29 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_002, T
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_003, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    PointerStyle pointerStyle;
-    pointerStyle.id = MOUSE_ICON::DEFAULT;
-    int32_t ret = InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle);
-    ASSERT_TRUE(ret == RET_OK);
-    const std::string iconPath = "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
-    ASSERT_TRUE(pixelMap != nullptr);
-    pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    ret = InputManager::GetInstance()->SetCustomCursor(INVAID_VALUE, (void *)pixelMap.get(), 0, 0);
-    ASSERT_EQ(ret, RET_ERR);
-    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEFAULT);
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_003,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  PointerStyle pointerStyle;
+  pointerStyle.id = MOUSE_ICON::DEFAULT;
+  int32_t ret =
+      InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle);
+  ASSERT_TRUE(ret == RET_OK);
+  const std::string iconPath =
+      "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
+  std::unique_ptr<OHOS::Media::PixelMap> pixelMap =
+      InputManagerUtil::SetMouseIconTest(iconPath);
+  ASSERT_TRUE(pixelMap != nullptr);
+  pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
+  ret = InputManager::GetInstance()->SetCustomCursor(
+      INVAID_VALUE, (void *)pixelMap.get(), 0, 0);
+  ASSERT_EQ(ret, RET_ERR);
+  ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                  windowId, pointerStyle) == RET_OK);
+  ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEFAULT);
 }
 
 /**
@@ -1789,25 +1904,29 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_003, T
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_004, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    const std::string iconPath = "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
-    PointerStyle pointerStyle;
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
-    ASSERT_NE(pixelMap, nullptr);
-    pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void *)pixelMap.get()) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-        ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
-    } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
-    } else {
-        ASSERT_TRUE(false);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_004,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  const std::string iconPath =
+      "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
+  PointerStyle pointerStyle;
+  std::unique_ptr<OHOS::Media::PixelMap> pixelMap =
+      InputManagerUtil::SetMouseIconTest(iconPath);
+  ASSERT_NE(pixelMap, nullptr);
+  pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
+  if (InputManager::GetInstance()->SetCustomCursor(
+          windowId, (void *)pixelMap.get()) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                    windowId, pointerStyle) == RET_OK);
+    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
+  } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
+    ASSERT_FALSE(false); // errors occur
+  } else {
+    ASSERT_TRUE(false);
+  }
 }
 
 /**
@@ -1816,26 +1935,30 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_004, T
  * @tc.type: FUNC
  * @tc.require: I530XS
  */
-HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_005, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto window = WindowUtilsTest::GetInstance()->GetWindow();
-    CHKPV(window);
-    uint32_t windowId = window->GetWindowId();
-    const std::string iconPath = "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
-    PointerStyle pointerStyle;
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
-    ASSERT_NE(pixelMap, nullptr);
-    pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    int32_t focusX = 64;
-    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void *)pixelMap.get(), focusX) == RET_OK) {
-        ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
-        ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
-    } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
-    } else {
-        ASSERT_TRUE(false);
-    }
+HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_005,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto window = WindowUtilsTest::GetInstance()->GetWindow();
+  CHKPV(window);
+  uint32_t windowId = window->GetWindowId();
+  const std::string iconPath =
+      "/system/etc/multimodalinput/mouse_icon/Zoom_Out.svg";
+  PointerStyle pointerStyle;
+  std::unique_ptr<OHOS::Media::PixelMap> pixelMap =
+      InputManagerUtil::SetMouseIconTest(iconPath);
+  ASSERT_NE(pixelMap, nullptr);
+  pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
+  int32_t focusX = 64;
+  if (InputManager::GetInstance()->SetCustomCursor(
+          windowId, (void *)pixelMap.get(), focusX) == RET_OK) {
+    ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(
+                    windowId, pointerStyle) == RET_OK);
+    ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
+  } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
+    ASSERT_FALSE(false); // errors occur
+  } else {
+    ASSERT_TRUE(false);
+  }
 }
 } // namespace MMI
 } // namespace OHOS

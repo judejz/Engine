@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
+#include "rs_trace.h"
 #include "rs_upload_resource_thread.h"
 
-#include "platform/common/rs_system_properties.h"
-#include "rs_trace.h"
 #include "platform/common/rs_log.h"
+#include "platform/common/rs_system_properties.h"
 
 namespace OHOS::Rosen {
 
@@ -27,8 +27,8 @@ void UploadTextureWithDrawing(bool paraUpload, const std::shared_ptr<Drawing::Im
     auto& instance = RSUploadResourceThread::Instance();
     if (paraUpload && instance.IsEnable() && imageUp &&
         (instance.ImageSupportParallelUpload(imageUp->GetWidth(), imageUp->GetHeight()))) {
-        std::function<void()> uploadTexturetask =
-            [image = imageUp, pixelMap = pixelMapUp, count = instance.GetFrameCount()]() -> void {
+        std::function<void()> uploadTexturetask = [image = imageUp, pixelMap = pixelMapUp,
+                                                      count = instance.GetFrameCount()]() -> void {
             auto& instance = RSUploadResourceThread::Instance();
             auto grContext = instance.GetShareGrContext();
             if (grContext && image && pixelMap && instance.TaskIsValid(count)) {
@@ -47,4 +47,4 @@ void UploadTextureWithDrawing(bool paraUpload, const std::shared_ptr<Drawing::Im
         RSUploadResourceThread::Instance().PostTask(uploadTexturetask, std::to_string(uniqueId));
     }
 }
-}
+} // namespace OHOS::Rosen

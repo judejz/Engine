@@ -21,8 +21,7 @@
 using namespace testing::ext;
 
 namespace panda::pandasm {
-class EcmascriptMetaTest : public testing::Test {
-};
+class EcmascriptMetaTest : public testing::Test {};
 
 /**
  * @tc.name: ecmascript_meta_test_001
@@ -148,4 +147,4 @@ HWTEST_F(EcmascriptMetaTest, ecmascript_meta_test_004, TestSize.Level1)
     EXPECT_EQ(err.GetMessage(), "test message");
     EXPECT_EQ(err.GetType(), pandasm::Metadata::Error::Type::MISSING_ATTRIBUTE);
 }
-} // namespace panda::pandasm
+}  // namespace panda::pandasm

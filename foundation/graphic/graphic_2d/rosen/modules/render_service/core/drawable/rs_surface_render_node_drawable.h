@@ -29,9 +29,9 @@
 
 #include "common/rs_common_def.h"
 #include "drawable/rs_render_node_drawable.h"
+#include "params/rs_display_render_params.h"
 #include "params/rs_surface_render_params.h"
 #include "pipeline/rs_base_render_engine.h"
-#include "params/rs_display_render_params.h"
 #include "pipeline/rs_surface_render_node.h"
 
 namespace OHOS::Rosen {
@@ -109,14 +109,13 @@ public:
     void ClearCacheSurfaceInThread();
     void ClearCacheSurface(bool isClearCompletedCacheSurface = true);
 
-    std::shared_ptr<Drawing::Surface> GetCacheSurface(uint32_t threadIndex, bool needCheckThread,
-        bool releaseAfterGet = false);
+    std::shared_ptr<Drawing::Surface> GetCacheSurface(
+        uint32_t threadIndex, bool needCheckThread, bool releaseAfterGet = false);
     bool NeedInitCacheSurface();
-    std::shared_ptr<Drawing::Image> GetCompletedImage(RSPaintFilterCanvas& canvas, uint32_t threadIndex,
-        bool isUIFirst);
-    using ClearCacheSurfaceFunc =
-        std::function<void(std::shared_ptr<Drawing::Surface>&&,
-        std::shared_ptr<Drawing::Surface>&&, uint32_t, uint32_t)>;
+    std::shared_ptr<Drawing::Image> GetCompletedImage(
+        RSPaintFilterCanvas& canvas, uint32_t threadIndex, bool isUIFirst);
+    using ClearCacheSurfaceFunc = std::function<void(
+        std::shared_ptr<Drawing::Surface>&&, std::shared_ptr<Drawing::Surface>&&, uint32_t, uint32_t)>;
     void InitCacheSurface(Drawing::GPUContext* grContext, ClearCacheSurfaceFunc func = nullptr,
         uint32_t threadIndex = UNI_MAIN_THREAD_INDEX);
 
@@ -262,6 +261,7 @@ public:
     {
         return surfaceNodeType_ == RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE && GetName() == "pointer window";
     }
+
 private:
     explicit RSSurfaceRenderNodeDrawable(std::shared_ptr<const RSRenderNode>&& node);
     void CacheImgForCapture(RSPaintFilterCanvas& canvas, RSDisplayRenderNodeDrawable& curDisplayNode);
@@ -297,8 +297,8 @@ private:
     // DMA Buffer
     bool DrawUIFirstCacheWithDma(RSPaintFilterCanvas& canvas, RSSurfaceRenderParams& surfaceParams);
     void DrawDmaBufferWithGPU(RSPaintFilterCanvas& canvas);
-    void DrawSelfDrawingNodeBuffer(RSPaintFilterCanvas& canvas,
-        const RSSurfaceRenderParams& surfaceParams, BufferDrawParam& params);
+    void DrawSelfDrawingNodeBuffer(
+        RSPaintFilterCanvas& canvas, const RSSurfaceRenderParams& surfaceParams, BufferDrawParam& params);
 
     void ClipHoleForSelfDrawingNode(RSPaintFilterCanvas& canvas, RSSurfaceRenderParams& surfaceParams);
     void DrawBufferForRotationFixed(RSPaintFilterCanvas& canvas, RSSurfaceRenderParams& surfaceParams);
@@ -337,7 +337,7 @@ private:
     NodePriorityType priority_ = NodePriorityType::MAIN_PRIORITY;
     bool hasHdrPresent_ = false;
     // hdr
-    int32_t displayNit_ = 500; // default sdr luminance
+    int32_t displayNit_ = 500;     // default sdr luminance
     float brightnessRatio_ = 1.0f; // 1.of means no discount.
     GraphicColorGamut targetColorGamut_ = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
     ScreenId screenId_ = INVALID_SCREEN_ID;

@@ -35,6 +35,7 @@ enum class VisualState {
 template<class AttributeID>
 class StateAttributeBase : public virtual AceType {
     DECLARE_ACE_TYPE(StateAttributeBase<AttributeID>, AceType);
+
 public:
     explicit StateAttributeBase(AttributeID id) : id_(id) {}
     virtual ~StateAttributeBase() {}
@@ -44,10 +45,9 @@ public:
 template<class AttributeID, class Attribute>
 class StateAttributeValue : public StateAttributeBase<AttributeID> {
     DECLARE_ACE_TYPE(StateAttributeValue, StateAttributeBase<AttributeID>);
+
 public:
-    StateAttributeValue(AttributeID id, Attribute value)
-        : StateAttributeBase<AttributeID>(id), value_(value)
-    {}
+    StateAttributeValue(AttributeID id, Attribute value) : StateAttributeBase<AttributeID>(id), value_(value) {}
     virtual ~StateAttributeValue() {}
     Attribute value_;
 };
@@ -70,8 +70,7 @@ public:
     void AddAttribute(AttributeID attribute, AttributeType value, VisualState state)
     {
         int stateIdx = static_cast<int>(state);
-        stateAttrs_[stateIdx].push_back(
-            MakeRefPtr<StateAttributeValue<AttributeID, AttributeType>>(attribute, value));
+        stateAttrs_[stateIdx].push_back(MakeRefPtr<StateAttributeValue<AttributeID, AttributeType>>(attribute, value));
     }
 
     const std::vector<RefPtr<StateAttributeBase<AttributeID>>>& GetAttributesForState(VisualState state)

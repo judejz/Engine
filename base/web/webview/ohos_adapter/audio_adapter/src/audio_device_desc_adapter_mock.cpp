@@ -27,12 +27,8 @@ std::string AudioDeviceDescAdapterImpl::GetDeviceName()
     return "";
 }
 
-void AudioDeviceDescAdapterImpl::SetDeviceId(int32_t id)
-{
-}
+void AudioDeviceDescAdapterImpl::SetDeviceId(int32_t id) {}
 
-void AudioDeviceDescAdapterImpl::SetDeviceName(std::string name)
-{
-}
+void AudioDeviceDescAdapterImpl::SetDeviceName(std::string name) {}
 
 } // namespace OHOS::NWeb

@@ -27,15 +27,15 @@ namespace TextEngine {
 class TypographyBuilderImpl : public TypographyBuilder {
 public:
     TypographyBuilderImpl(const TypographyStyle& ys, std::shared_ptr<FontProviders> fontProviders);
-    void PushStyle(const TextStyle &style) override;
+    void PushStyle(const TextStyle& style) override;
     void PopStyle() override;
-    void AppendSpan(const std::shared_ptr<AnySpan> &as) override;
-    void AppendSpan(const std::shared_ptr<TextSpan> &ts);
-    void AppendSpan(const std::string &text) override;
-    void AppendSpan(const std::u16string &text) override;
-    void AppendSpan(const std::u32string &text) override;
-    void AppendSpan(const std::vector<uint16_t> &text) override;
-    void AppendSpan(const std::vector<uint32_t> &text) override;
+    void AppendSpan(const std::shared_ptr<AnySpan>& as) override;
+    void AppendSpan(const std::shared_ptr<TextSpan>& ts);
+    void AppendSpan(const std::string& text) override;
+    void AppendSpan(const std::u16string& text) override;
+    void AppendSpan(const std::u32string& text) override;
+    void AppendSpan(const std::vector<uint16_t>& text) override;
+    void AppendSpan(const std::vector<uint32_t>& text) override;
     std::shared_ptr<Typography> Build() override;
 
 private:
@@ -45,8 +45,8 @@ private:
     std::vector<VariantSpan> spans_;
     std::shared_ptr<TextSpan> lastTextSpan_ = nullptr;
 };
-} // namespace OHOS
-} // namespace Rosen
 } // namespace TextEngine
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_TYPOGRAPHY_BUILDER_IMPL_H

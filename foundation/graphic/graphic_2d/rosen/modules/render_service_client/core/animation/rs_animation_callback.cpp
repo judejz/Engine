@@ -14,6 +14,7 @@
  */
 
 #include "animation/rs_animation_callback.h"
+
 #include "rs_trace.h"
 
 namespace OHOS {
@@ -52,8 +53,8 @@ void AnimationRepeatCallback::Execute()
     }
 }
 
-InteractiveAnimatorFinishCallback::InteractiveAnimatorFinishCallback(
-    std::function<void()> callback) : AnimationCallback(std::move(callback))
+InteractiveAnimatorFinishCallback::InteractiveAnimatorFinishCallback(std::function<void()> callback)
+    : AnimationCallback(std::move(callback))
 {}
 } // namespace Rosen
 } // namespace OHOS

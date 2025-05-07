@@ -14,26 +14,28 @@
  */
 
 #include "color_picker.h"
-#include "hilog/log.h"
+
+#include <cmath>
+#include <utility>
+
+#include "color.h"
 #include "effect_errors.h"
 #include "effect_utils.h"
-#include "color.h"
-#include "pixel_map.h"
+#include "hilog/log.h"
 #include "include/core/SkBitmap.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkImageFilter.h"
-#include "include/effects/SkImageFilters.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkColor.h"
 #include "include/core/SkColorFilter.h"
 #include "include/core/SkColorSpace.h"
+#include "include/core/SkFont.h"
+#include "include/core/SkImageFilter.h"
 #include "include/core/SkImageInfo.h"
 #include "include/core/SkPaint.h"
 #include "include/core/SkPixmap.h"
-#include "include/core/SkFont.h"
+#include "include/core/SkRect.h"
 #include "include/core/SkTypeface.h"
-#include <cmath>
-#include <utility>
+#include "include/effects/SkImageFilters.h"
+#include "pixel_map.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -61,22 +63,22 @@ std::shared_ptr<Media::PixelMap> ColorPicker::CreateScaledPixelMap(const std::sh
     return std::move(newPixelMap);
 }
 
-std::shared_ptr<ColorPicker> ColorPicker::CreateColorPicker(const std::shared_ptr<Media::PixelMap>& pixmap,
-    uint32_t &errorCode)
+std::shared_ptr<ColorPicker> ColorPicker::CreateColorPicker(
+    const std::shared_ptr<Media::PixelMap>& pixmap, uint32_t& errorCode)
 {
     if (pixmap == nullptr) {
         EFFECT_LOG_I("[ColorPicker]failed to create ColorPicker with null pixmap.");
         errorCode = ERR_EFFECT_INVALID_VALUE;
         return nullptr;
     }
-    
+
     std::shared_ptr<Media::PixelMap> scaledPixelMap = CreateScaledPixelMap(pixmap);
     if (scaledPixelMap == nullptr) {
         EFFECT_LOG_I("[ColorPicker]failed to scale pixelmap, scaledPixelMap is nullptr.");
         errorCode = ERR_EFFECT_INVALID_VALUE;
         return nullptr;
     }
-    ColorPicker *colorPicker = new (std::nothrow) ColorPicker(scaledPixelMap);
+    ColorPicker* colorPicker = new (std::nothrow) ColorPicker(scaledPixelMap);
     if (colorPicker == nullptr) {
         EFFECT_LOG_I("[ColorPicker]failed to create ColorPicker with pixmap.");
         errorCode = ERR_EFFECT_INVALID_VALUE;
@@ -87,8 +89,8 @@ std::shared_ptr<ColorPicker> ColorPicker::CreateColorPicker(const std::shared_pt
     return std::shared_ptr<ColorPicker>(colorPicker);
 }
 
-std::shared_ptr<ColorPicker> ColorPicker::CreateColorPicker(const std::shared_ptr<Media::PixelMap>& pixmap,
-    double* coordinates, uint32_t &errorCode)
+std::shared_ptr<ColorPicker> ColorPicker::CreateColorPicker(
+    const std::shared_ptr<Media::PixelMap>& pixmap, double* coordinates, uint32_t& errorCode)
 {
     if (pixmap == nullptr) {
         EFFECT_LOG_I("[ColorPicker]failed to create ColorPicker with null pixmap.");
@@ -97,7 +99,7 @@ std::shared_ptr<ColorPicker> ColorPicker::CreateColorPicker(const std::shared_pt
     }
 
     std::shared_ptr<Media::PixelMap> scaledPixelMap = CreateScaledPixelMap(pixmap);
-    ColorPicker *colorPicker = new (std::nothrow) ColorPicker(scaledPixelMap, coordinates);
+    ColorPicker* colorPicker = new (std::nothrow) ColorPicker(scaledPixelMap, coordinates);
     if (colorPicker == nullptr) {
         EFFECT_LOG_I("[ColorPicker]failed to create ColorPicker with pixmap.");
         errorCode = ERR_EFFECT_INVALID_VALUE;
@@ -122,7 +124,7 @@ std::shared_ptr<Media::PixelMap> ColorPicker::GetScaledPixelMap()
     return std::move(newPixelMap);
 }
 
-uint32_t ColorPicker::GetMainColor(ColorManager::Color &color)
+uint32_t ColorPicker::GetMainColor(ColorManager::Color& color)
 {
     if (pixelmap_ == nullptr) {
         return ERR_EFFECT_INVALID_VALUE;
@@ -144,11 +146,12 @@ uint32_t ColorPicker::GetMainColor(ColorManager::Color &color)
     return SUCCESS;
 }
 
-ColorPicker::ColorPicker(std::shared_ptr<Media::PixelMap> pixmap):ColorExtract(pixmap) {}
-ColorPicker::ColorPicker(
-    std::shared_ptr<Media::PixelMap> pixmap, double* coordinates):ColorExtract(pixmap, coordinates) {}
+ColorPicker::ColorPicker(std::shared_ptr<Media::PixelMap> pixmap) : ColorExtract(pixmap) {}
+ColorPicker::ColorPicker(std::shared_ptr<Media::PixelMap> pixmap, double* coordinates)
+    : ColorExtract(pixmap, coordinates)
+{}
 
-uint32_t ColorPicker::GetLargestProportionColor(ColorManager::Color &color) const
+uint32_t ColorPicker::GetLargestProportionColor(ColorManager::Color& color) const
 {
     if (featureColors_.empty()) {
         return ERR_EFFECT_INVALID_VALUE;
@@ -157,13 +160,13 @@ uint32_t ColorPicker::GetLargestProportionColor(ColorManager::Color &color) cons
     return SUCCESS;
 }
 
-uint32_t ColorPicker::GetHighestSaturationColor(ColorManager::Color &color) const
+uint32_t ColorPicker::GetHighestSaturationColor(ColorManager::Color& color) const
 {
     if (featureColors_.empty()) {
         return ERR_EFFECT_INVALID_VALUE;
     }
     uint32_t colorPicked = 0;
-    HSV hsv = {0};
+    HSV hsv = { 0 };
     double maxSaturation = 0.0;
     for (size_t i = 0; i < featureColors_.size(); i++) {
         hsv = RGB2HSV(featureColors_[i].first);
@@ -181,7 +184,7 @@ uint32_t ColorPicker::GetGrayscaleMSD() const
     return grayMsd_;
 }
 
-uint32_t ColorPicker::GetAverageColor(ColorManager::Color &color) const
+uint32_t ColorPicker::GetAverageColor(ColorManager::Color& color) const
 {
     uint32_t colorPicked = 0;
     uint32_t redSum = 0;
@@ -247,9 +250,9 @@ HSV ColorPicker::RGB2HSV(uint32_t rgb) const
     double minComponent, maxComponent;
     double delta;
     HSV hsv;
-    r = GetARGB32ColorR(rgb) / 255.0;  // 255.0 is used to normalize color to [0, 1].
-    g = GetARGB32ColorG(rgb) / 255.0;  // 255.0 is used to normalize color to [0, 1].
-    b = GetARGB32ColorB(rgb) / 255.0;  // 255.0 is used to normalize color to [0, 1].
+    r = GetARGB32ColorR(rgb) / 255.0; // 255.0 is used to normalize color to [0, 1].
+    g = GetARGB32ColorG(rgb) / 255.0; // 255.0 is used to normalize color to [0, 1].
+    b = GetARGB32ColorB(rgb) / 255.0; // 255.0 is used to normalize color to [0, 1].
     if (r > g) {
         maxComponent = std::max(r, b);
         minComponent = std::min(g, b);
@@ -282,11 +285,11 @@ HSV ColorPicker::RGB2HSV(uint32_t rgb) const
             h = 60 * (r - g) / delta + 240; // 60,240 is used to calculate color's hue, ranging between 0 and 360.
         }
     }
-    hsv.h = (int)(h + 0.5); // Hue add 0.5 to round up.
+    hsv.h = (int)(h + 0.5);                        // Hue add 0.5 to round up.
     hsv.h = (hsv.h > 359) ? (hsv.h - 360) : hsv.h; // 359 is used to adjust hue to range [0, 360].
-    hsv.h = (hsv.h < 0) ? (hsv.h + 360) : hsv.h; // Adjust hue to range [0, 360].
-    hsv.s = s * 100; // Adjust saturation to range [0, 100].
-    hsv.v = v * 100; // Adjust value to range [0, 100].
+    hsv.h = (hsv.h < 0) ? (hsv.h + 360) : hsv.h;   // Adjust hue to range [0, 360].
+    hsv.s = s * 100;                               // Adjust saturation to range [0, 100].
+    hsv.v = v * 100;                               // Adjust value to range [0, 100].
 
     return hsv;
 }
@@ -294,19 +297,19 @@ HSV ColorPicker::RGB2HSV(uint32_t rgb) const
 void ColorPicker::AdjustHSVToDefinedIterval(HSV& hsv) const
 {
     if (hsv.h > 360) { // Adjust hue to range [0, 360].
-        hsv.h = 360; // Adjust hue to range [0, 360].
+        hsv.h = 360;   // Adjust hue to range [0, 360].
     }
     if (hsv.h < 0) {
         hsv.h = 0;
     }
     if (hsv.s > 100) { // Adjust saturation to range [0, 100].
-        hsv.s = 100; // Adjust saturation to range [0, 100].
+        hsv.s = 100;   // Adjust saturation to range [0, 100].
     }
     if (hsv.s < 0) {
         hsv.s = 0;
     }
     if (hsv.v > 100) { // Adjust value to range [0, 100].
-        hsv.v = 100; // Adjust value to range [0, 100].
+        hsv.v = 100;   // Adjust value to range [0, 100].
     }
     if (hsv.v < 0) {
         hsv.v = 0;
@@ -325,9 +328,9 @@ uint32_t ColorPicker::HSVtoRGB(HSV hsv) const
     float rgb_max = hsv.v * 2.55f;
 
     /**
-    * Each time the saturation decreases from 100, the minimum value that RGB can achieve increases
-    * linearly by 1/100 from 0 to the maximum value set by the brightness.
-    */
+     * Each time the saturation decreases from 100, the minimum value that RGB can achieve increases
+     * linearly by 1/100 from 0 to the maximum value set by the brightness.
+     */
     float rgb_min = rgb_max * (100 - hsv.s) / 100.0f;
 
     int i = hsv.h / 60;

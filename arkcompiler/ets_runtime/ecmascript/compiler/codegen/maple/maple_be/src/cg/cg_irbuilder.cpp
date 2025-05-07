@@ -14,183 +14,205 @@
  */
 
 #include "cg_irbuilder.h"
-#include "isa.h"
-#include "cg.h"
 #include "cfi.h"
+#include "cg.h"
 #include "dbg.h"
+#include "isa.h"
 
 namespace maplebe {
-Insn &InsnBuilder::BuildInsn(MOperator opCode, const InsnDesc &idesc)
-{
-    auto *newInsn = mp->New<Insn>(*mp, opCode);
-    newInsn->SetInsnDescrption(idesc);
-    IncreaseInsnNum();
-    return *newInsn;
+Insn &InsnBuilder::BuildInsn(MOperator opCode, const InsnDesc &idesc) {
+  auto *newInsn = mp->New<Insn>(*mp, opCode);
+  newInsn->SetInsnDescrption(idesc);
+  IncreaseInsnNum();
+  return *newInsn;
 }
 
-Insn &InsnBuilder::BuildInsn(MOperator opCode, Operand &o0)
-{
-    const InsnDesc &tMd = Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
-    return BuildInsn(opCode, tMd).AddOpndChain(o0);
+Insn &InsnBuilder::BuildInsn(MOperator opCode, Operand &o0) {
+  const InsnDesc &tMd =
+      Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
+  return BuildInsn(opCode, tMd).AddOpndChain(o0);
 }
-Insn &InsnBuilder::BuildInsn(MOperator opCode, Operand &o0, Operand &o1)
-{
-    const InsnDesc &tMd = Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
-    return BuildInsn(opCode, tMd).AddOpndChain(o0).AddOpndChain(o1);
+Insn &InsnBuilder::BuildInsn(MOperator opCode, Operand &o0, Operand &o1) {
+  const InsnDesc &tMd =
+      Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
+  return BuildInsn(opCode, tMd).AddOpndChain(o0).AddOpndChain(o1);
 }
-Insn &InsnBuilder::BuildInsn(MOperator opCode, Operand &o0, Operand &o1, Operand &o2)
-{
-    const InsnDesc &tMd = Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
-    return BuildInsn(opCode, tMd).AddOpndChain(o0).AddOpndChain(o1).AddOpndChain(o2);
-}
-
-Insn &InsnBuilder::BuildInsn(MOperator opCode, Operand &o0, Operand &o1, Operand &o2, Operand &o3)
-{
-    const InsnDesc &tMd = Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
-    return BuildInsn(opCode, tMd).AddOpndChain(o0).AddOpndChain(o1).AddOpndChain(o2).AddOpndChain(o3);
+Insn &InsnBuilder::BuildInsn(MOperator opCode, Operand &o0, Operand &o1,
+                             Operand &o2) {
+  const InsnDesc &tMd =
+      Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
+  return BuildInsn(opCode, tMd)
+      .AddOpndChain(o0)
+      .AddOpndChain(o1)
+      .AddOpndChain(o2);
 }
 
-Insn &InsnBuilder::BuildInsn(MOperator opCode, Operand &o0, Operand &o1, Operand &o2, Operand &o3, Operand &o4)
-{
-    const InsnDesc &tMd = Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
-    Insn &nI = BuildInsn(opCode, tMd);
-    return nI.AddOpndChain(o0).AddOpndChain(o1).AddOpndChain(o2).AddOpndChain(o3).AddOpndChain(o4);
+Insn &InsnBuilder::BuildInsn(MOperator opCode, Operand &o0, Operand &o1,
+                             Operand &o2, Operand &o3) {
+  const InsnDesc &tMd =
+      Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
+  return BuildInsn(opCode, tMd)
+      .AddOpndChain(o0)
+      .AddOpndChain(o1)
+      .AddOpndChain(o2)
+      .AddOpndChain(o3);
 }
 
-Insn &InsnBuilder::BuildInsn(MOperator opCode, std::vector<Operand *> &opnds)
-{
-    const InsnDesc &tMd = Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
-    Insn &nI = BuildInsn(opCode, tMd);
-    for (auto *opnd : opnds) {
-        nI.AddOperand(*opnd);
-    }
-    return nI;
+Insn &InsnBuilder::BuildInsn(MOperator opCode, Operand &o0, Operand &o1,
+                             Operand &o2, Operand &o3, Operand &o4) {
+  const InsnDesc &tMd =
+      Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
+  Insn &nI = BuildInsn(opCode, tMd);
+  return nI.AddOpndChain(o0)
+      .AddOpndChain(o1)
+      .AddOpndChain(o2)
+      .AddOpndChain(o3)
+      .AddOpndChain(o4);
 }
 
-Insn &InsnBuilder::BuildCfiInsn(MOperator opCode)
-{
-    auto *nI = mp->New<cfi::CfiInsn>(*mp, opCode);
-    IncreaseInsnNum();
-    return *nI;
-}
-Insn &InsnBuilder::BuildDbgInsn(MOperator opCode)
-{
-    auto *nI = mp->New<mpldbg::DbgInsn>(*mp, opCode);
-    IncreaseInsnNum();
-    return *nI;
+Insn &InsnBuilder::BuildInsn(MOperator opCode, std::vector<Operand *> &opnds) {
+  const InsnDesc &tMd =
+      Globals::GetInstance()->GetTarget()->GetTargetMd(opCode);
+  Insn &nI = BuildInsn(opCode, tMd);
+  for (auto *opnd : opnds) {
+    nI.AddOperand(*opnd);
+  }
+  return nI;
 }
 
-VectorInsn &InsnBuilder::BuildVectorInsn(MOperator opCode, const InsnDesc &idesc)
-{
-    auto *newInsn = mp->New<VectorInsn>(*mp, opCode);
-    newInsn->SetInsnDescrption(idesc);
-    IncreaseInsnNum();
-    return *newInsn;
+Insn &InsnBuilder::BuildCfiInsn(MOperator opCode) {
+  auto *nI = mp->New<cfi::CfiInsn>(*mp, opCode);
+  IncreaseInsnNum();
+  return *nI;
+}
+Insn &InsnBuilder::BuildDbgInsn(MOperator opCode) {
+  auto *nI = mp->New<mpldbg::DbgInsn>(*mp, opCode);
+  IncreaseInsnNum();
+  return *nI;
 }
 
-ImmOperand &OperandBuilder::CreateImm(uint32 size, int64 value, MemPool *mp)
-{
-    return mp ? *mp->New<ImmOperand>(value, size, false) : *alloc.New<ImmOperand>(value, size, false);
+VectorInsn &InsnBuilder::BuildVectorInsn(MOperator opCode,
+                                         const InsnDesc &idesc) {
+  auto *newInsn = mp->New<VectorInsn>(*mp, opCode);
+  newInsn->SetInsnDescrption(idesc);
+  IncreaseInsnNum();
+  return *newInsn;
 }
 
-ImmOperand &OperandBuilder::CreateImm(uint32 size, int64 value, bool isSigned, MemPool *mp)
-{
-    return mp ? *mp->New<ImmOperand>(value, size, isSigned) : *alloc.New<ImmOperand>(value, size, isSigned);
+ImmOperand &OperandBuilder::CreateImm(uint32 size, int64 value, MemPool *mp) {
+  return mp ? *mp->New<ImmOperand>(value, size, false)
+            : *alloc.New<ImmOperand>(value, size, false);
 }
 
-ImmOperand &OperandBuilder::CreateImm(const MIRSymbol &symbol, int64 offset, int32 relocs, MemPool *mp)
-{
-    return mp ? *mp->New<ImmOperand>(symbol, offset, relocs, false)
-              : *alloc.New<ImmOperand>(symbol, offset, relocs, false);
+ImmOperand &OperandBuilder::CreateImm(uint32 size, int64 value, bool isSigned,
+                                      MemPool *mp) {
+  return mp ? *mp->New<ImmOperand>(value, size, isSigned)
+            : *alloc.New<ImmOperand>(value, size, isSigned);
 }
 
-OfstOperand &OperandBuilder::CreateOfst(int64 offset, uint32 size, MemPool *mp)
-{
-    return mp ? *mp->New<OfstOperand>(offset, size) : *alloc.New<OfstOperand>(offset, size);
+ImmOperand &OperandBuilder::CreateImm(const MIRSymbol &symbol, int64 offset,
+                                      int32 relocs, MemPool *mp) {
+  return mp ? *mp->New<ImmOperand>(symbol, offset, relocs, false)
+            : *alloc.New<ImmOperand>(symbol, offset, relocs, false);
 }
 
-MemOperand &OperandBuilder::CreateMem(uint32 size, MemPool *mp)
-{
-    return mp ? *mp->New<MemOperand>(size) : *alloc.New<MemOperand>(size);
+OfstOperand &OperandBuilder::CreateOfst(int64 offset, uint32 size,
+                                        MemPool *mp) {
+  return mp ? *mp->New<OfstOperand>(offset, size)
+            : *alloc.New<OfstOperand>(offset, size);
 }
 
-MemOperand &OperandBuilder::CreateMem(RegOperand &baseOpnd, int64 offset, uint32 size, MemPool *mp)
-{
-    OfstOperand &ofstOperand = CreateOfst(offset, baseOpnd.GetSize());
-    if (mp != nullptr) {
-        return *mp->New<MemOperand>(&baseOpnd, &ofstOperand, size);
-    }
-    return *alloc.New<MemOperand>(&baseOpnd, &ofstOperand, size);
+MemOperand &OperandBuilder::CreateMem(uint32 size, MemPool *mp) {
+  return mp ? *mp->New<MemOperand>(size) : *alloc.New<MemOperand>(size);
 }
 
-MemOperand &OperandBuilder::CreateMem(uint32 size, RegOperand &baseOpnd, ImmOperand &ofstOperand, MemPool *mp)
-{
-    if (mp != nullptr) {
-        return *mp->New<MemOperand>(size, &baseOpnd, nullptr, &ofstOperand, nullptr);
-    }
-    return *alloc.New<MemOperand>(size, &baseOpnd, nullptr, &ofstOperand, nullptr);
+MemOperand &OperandBuilder::CreateMem(RegOperand &baseOpnd, int64 offset,
+                                      uint32 size, MemPool *mp) {
+  OfstOperand &ofstOperand = CreateOfst(offset, baseOpnd.GetSize());
+  if (mp != nullptr) {
+    return *mp->New<MemOperand>(&baseOpnd, &ofstOperand, size);
+  }
+  return *alloc.New<MemOperand>(&baseOpnd, &ofstOperand, size);
 }
 
-MemOperand &OperandBuilder::CreateMem(uint32 size, RegOperand &baseOpnd, ImmOperand &ofstOperand,
-                                      const MIRSymbol &symbol, MemPool *mp)
-{
-    if (mp != nullptr) {
-        return *mp->New<MemOperand>(MemOperand::kAddrModeLo12Li, size, baseOpnd, nullptr, &ofstOperand, &symbol);
-    }
-    return *alloc.New<MemOperand>(MemOperand::kAddrModeLo12Li, size, baseOpnd, nullptr, &ofstOperand, &symbol);
+MemOperand &OperandBuilder::CreateMem(uint32 size, RegOperand &baseOpnd,
+                                      ImmOperand &ofstOperand, MemPool *mp) {
+  if (mp != nullptr) {
+    return *mp->New<MemOperand>(size, &baseOpnd, nullptr, &ofstOperand,
+                                nullptr);
+  }
+  return *alloc.New<MemOperand>(size, &baseOpnd, nullptr, &ofstOperand,
+                                nullptr);
 }
 
-BitShiftOperand &OperandBuilder::CreateBitShift(BitShiftOperand::ShiftOp op, uint32 amount, uint32 bitLen, MemPool *mp)
-{
-    if (mp != nullptr) {
-        return *mp->New<BitShiftOperand>(op, amount, bitLen);
-    }
-    return *alloc.New<BitShiftOperand>(op, amount, bitLen);
+MemOperand &OperandBuilder::CreateMem(uint32 size, RegOperand &baseOpnd,
+                                      ImmOperand &ofstOperand,
+                                      const MIRSymbol &symbol, MemPool *mp) {
+  if (mp != nullptr) {
+    return *mp->New<MemOperand>(MemOperand::kAddrModeLo12Li, size, baseOpnd,
+                                nullptr, &ofstOperand, &symbol);
+  }
+  return *alloc.New<MemOperand>(MemOperand::kAddrModeLo12Li, size, baseOpnd,
+                                nullptr, &ofstOperand, &symbol);
 }
 
-RegOperand &OperandBuilder::CreateVReg(uint32 size, RegType type, MemPool *mp)
-{
-    regno_t vRegNO = virtualReg.GetNextVregNO(type, size / k8BitSize);
-    RegOperand &rp = mp ? *mp->New<RegOperand>(vRegNO, size, type) : *alloc.New<RegOperand>(vRegNO, size, type);
-    maplebe::VregInfo::vRegOperandTable[vRegNO] = &rp;
-    return rp;
+BitShiftOperand &OperandBuilder::CreateBitShift(BitShiftOperand::ShiftOp op,
+                                                uint32 amount, uint32 bitLen,
+                                                MemPool *mp) {
+  if (mp != nullptr) {
+    return *mp->New<BitShiftOperand>(op, amount, bitLen);
+  }
+  return *alloc.New<BitShiftOperand>(op, amount, bitLen);
 }
 
-RegOperand &OperandBuilder::CreateVReg(regno_t vRegNO, uint32 size, RegType type, MemPool *mp)
-{
-    RegOperand &rp = mp ? *mp->New<RegOperand>(vRegNO, size, type) : *alloc.New<RegOperand>(vRegNO, size, type);
-    maplebe::VregInfo::vRegOperandTable[vRegNO] = &rp;
-    return rp;
+RegOperand &OperandBuilder::CreateVReg(uint32 size, RegType type, MemPool *mp) {
+  regno_t vRegNO = virtualReg.GetNextVregNO(type, size / k8BitSize);
+  RegOperand &rp = mp ? *mp->New<RegOperand>(vRegNO, size, type)
+                      : *alloc.New<RegOperand>(vRegNO, size, type);
+  maplebe::VregInfo::vRegOperandTable[vRegNO] = &rp;
+  return rp;
 }
 
-RegOperand &OperandBuilder::CreatePReg(regno_t pRegNO, uint32 size, RegType type, MemPool *mp)
-{
-    return mp ? *mp->New<RegOperand>(pRegNO, size, type) : *alloc.New<RegOperand>(pRegNO, size, type);
+RegOperand &OperandBuilder::CreateVReg(regno_t vRegNO, uint32 size,
+                                       RegType type, MemPool *mp) {
+  RegOperand &rp = mp ? *mp->New<RegOperand>(vRegNO, size, type)
+                      : *alloc.New<RegOperand>(vRegNO, size, type);
+  maplebe::VregInfo::vRegOperandTable[vRegNO] = &rp;
+  return rp;
 }
 
-ListOperand &OperandBuilder::CreateList(MemPool *mp)
-{
-    return mp ? *mp->New<ListOperand>(alloc) : *alloc.New<ListOperand>(alloc);
+RegOperand &OperandBuilder::CreatePReg(regno_t pRegNO, uint32 size,
+                                       RegType type, MemPool *mp) {
+  return mp ? *mp->New<RegOperand>(pRegNO, size, type)
+            : *alloc.New<RegOperand>(pRegNO, size, type);
 }
 
-FuncNameOperand &OperandBuilder::CreateFuncNameOpnd(MIRSymbol &symbol, MemPool *mp)
-{
-    return mp ? *mp->New<FuncNameOperand>(symbol) : *alloc.New<FuncNameOperand>(symbol);
+ListOperand &OperandBuilder::CreateList(MemPool *mp) {
+  return mp ? *mp->New<ListOperand>(alloc) : *alloc.New<ListOperand>(alloc);
 }
 
-LabelOperand &OperandBuilder::CreateLabel(const char *parent, LabelIdx idx, MemPool *mp)
-{
-    return mp ? *mp->New<LabelOperand>(parent, idx, *mp) : *alloc.New<LabelOperand>(parent, idx, *alloc.GetMemPool());
+FuncNameOperand &OperandBuilder::CreateFuncNameOpnd(MIRSymbol &symbol,
+                                                    MemPool *mp) {
+  return mp ? *mp->New<FuncNameOperand>(symbol)
+            : *alloc.New<FuncNameOperand>(symbol);
 }
 
-CommentOperand &OperandBuilder::CreateComment(const std::string &s, MemPool *mp)
-{
-    return mp ? *mp->New<CommentOperand>(s, *mp) : *alloc.New<CommentOperand>(s, *alloc.GetMemPool());
+LabelOperand &OperandBuilder::CreateLabel(const char *parent, LabelIdx idx,
+                                          MemPool *mp) {
+  return mp ? *mp->New<LabelOperand>(parent, idx, *mp)
+            : *alloc.New<LabelOperand>(parent, idx, *alloc.GetMemPool());
 }
 
-CommentOperand &OperandBuilder::CreateComment(const MapleString &s, MemPool *mp)
-{
-    return mp ? *mp->New<CommentOperand>(s.c_str(), *mp) : *alloc.New<CommentOperand>(s.c_str(), *alloc.GetMemPool());
+CommentOperand &OperandBuilder::CreateComment(const std::string &s,
+                                              MemPool *mp) {
+  return mp ? *mp->New<CommentOperand>(s, *mp)
+            : *alloc.New<CommentOperand>(s, *alloc.GetMemPool());
 }
 
-}  // namespace maplebe
+CommentOperand &OperandBuilder::CreateComment(const MapleString &s,
+                                              MemPool *mp) {
+  return mp ? *mp->New<CommentOperand>(s.c_str(), *mp)
+            : *alloc.New<CommentOperand>(s.c_str(), *alloc.GetMemPool());
+}
+
+} // namespace maplebe

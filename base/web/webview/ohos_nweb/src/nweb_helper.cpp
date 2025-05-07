@@ -18,27 +18,26 @@
 #include <cstdint>
 #include <dirent.h>
 #include <dlfcn.h>
+#include <fcntl.h>
 #include <memory>
 #include <refbase.h>
 #include <surface.h>
 #include <sys/stat.h>
 #include <thread>
 #include <unistd.h>
-#include <fcntl.h>
 
 #include "application_context.h"
 #include "ark_web_nweb_bridge_helper.h"
 #include "config_policy_utils.h"
 #include "locale_config.h"
 #include "nweb_adapter_helper.h"
+#include "nweb_c_api.h"
 #include "nweb_enhance_surface_adapter.h"
+#include "nweb_hisysevent.h"
 #include "nweb_log.h"
 #include "nweb_surface_adapter.h"
 #include "parameter.h"
 #include "parameters.h"
-
-#include "nweb_hisysevent.h"
-#include "nweb_c_api.h"
 
 namespace {
 const int32_t NS_TO_S = 1000000000;
@@ -106,8 +105,7 @@ static bool g_isFirstTimeStartUp = false;
     DO(WebDownloadItem_SetReceivedSlices)            \
     DO(WebDownloadItem_SetGuid)                      \
     DO(DestroyBeforeDownloadCallbackWrapper)         \
-    DO(DestroyDownloadItemCallbackWrapper)           \
-
+    DO(DestroyDownloadItemCallbackWrapper)
 
 struct NWebCApi {
     // Generate a function pointer field for every NWeb C API function.
@@ -116,9 +114,10 @@ struct NWebCApi {
 #undef GEN_FN_PTR
 };
 
-template <typename Fn> void LoadFunction(void *handle, const char *functionName, Fn *fnOut)
+template<typename Fn>
+void LoadFunction(void* handle, const char* functionName, Fn* fnOut)
 {
-    void *fn = dlsym(handle, functionName);
+    void* fn = dlsym(handle, functionName);
     if (!fn) {
         WVLOG_E("%{public}s not found.", functionName);
         return;
@@ -126,9 +125,9 @@ template <typename Fn> void LoadFunction(void *handle, const char *functionName,
     *fnOut = reinterpret_cast<Fn>(fn);
 }
 
-NWebCApi *g_nwebCApi = nullptr;
+NWebCApi* g_nwebCApi = nullptr;
 
-void LoadNWebCApi(void *handle, NWebCApi *api)
+void LoadNWebCApi(void* handle, NWebCApi* api)
 {
     // Initialize each NWebExApi function pointer field from the DLL
 #define LOAD_FN_PTR(fn) LoadFunction(handle, #fn, &api->impl_##fn);
@@ -136,7 +135,7 @@ void LoadNWebCApi(void *handle, NWebCApi *api)
 #undef LOAD_FN_PTR
 }
 
-bool LoadNWebSDK(void *handle)
+bool LoadNWebSDK(void* handle)
 {
     if (g_nwebCApi) {
         WVLOG_E("LoadNWebSDK had loaded.");
@@ -148,7 +147,7 @@ bool LoadNWebSDK(void *handle)
         return false;
     }
 
-    auto *nwebCApi = new NWebCApi();
+    auto* nwebCApi = new NWebCApi();
     if (nwebCApi == nullptr) {
         WVLOG_E("nwebCApi is nullptr.");
         return false;
@@ -158,9 +157,9 @@ bool LoadNWebSDK(void *handle)
     return true;
 }
 #undef FOR_EACH_API_FN
-}
+} // namespace
 
-extern "C" void WebDownloadManager_PutDownloadCallback(WebDownloadDelegateCallback *callback)
+extern "C" void WebDownloadManager_PutDownloadCallback(WebDownloadDelegateCallback* callback)
 {
     if (!g_nwebCApi->impl_WebDownloadManager_PutDownloadCallback) {
         WVLOG_E("WebDownloadManager_PutDownloadCallback not found.");
@@ -169,7 +168,7 @@ extern "C" void WebDownloadManager_PutDownloadCallback(WebDownloadDelegateCallba
     g_nwebCApi->impl_WebDownloadManager_PutDownloadCallback(callback);
 }
 
-extern "C" void WebDownloader_SetDownloadBeforeStart(WebDownloadDelegateCallback *callback, OnDownloadBeforeStart fun)
+extern "C" void WebDownloader_SetDownloadBeforeStart(WebDownloadDelegateCallback* callback, OnDownloadBeforeStart fun)
 {
     if (!g_nwebCApi->impl_WebDownloader_SetDownloadBeforeStart) {
         WVLOG_E("WebDownloader_SetDownloadBeforeStart not found.");
@@ -178,7 +177,7 @@ extern "C" void WebDownloader_SetDownloadBeforeStart(WebDownloadDelegateCallback
     g_nwebCApi->impl_WebDownloader_SetDownloadBeforeStart(callback, fun);
 }
 
-extern "C" void WebDownloader_SetDownloadDidUpdate(WebDownloadDelegateCallback *callback, OnDownloadDidUpdate fun)
+extern "C" void WebDownloader_SetDownloadDidUpdate(WebDownloadDelegateCallback* callback, OnDownloadDidUpdate fun)
 {
     if (!g_nwebCApi->impl_WebDownloader_SetDownloadDidUpdate) {
         WVLOG_E("WebDownloader_SetDownloadDidUpdate not found");
@@ -187,7 +186,7 @@ extern "C" void WebDownloader_SetDownloadDidUpdate(WebDownloadDelegateCallback *
     g_nwebCApi->impl_WebDownloader_SetDownloadDidUpdate(callback, fun);
 }
 
-extern "C" void WebDownloader_ResumeDownloadStatic(const NWebDownloadItem *downloadItem)
+extern "C" void WebDownloader_ResumeDownloadStatic(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloader_ResumeDownloadStatic) {
         WVLOG_E("WebDownloader_ResumeDownloadStatic not found.");
@@ -205,7 +204,7 @@ extern "C" void WebDownloader_StartDownload(int32_t nwebId, const char* url)
     g_nwebCApi->impl_WebDownloader_StartDownload(nwebId, url);
 }
 
-extern "C" void WebDownloader_CreateDownloadDelegateCallback(WebDownloadDelegateCallback **callback)
+extern "C" void WebDownloader_CreateDownloadDelegateCallback(WebDownloadDelegateCallback** callback)
 {
     if (!g_nwebCApi || !g_nwebCApi->impl_WebDownloader_CreateDownloadDelegateCallback) {
         WVLOG_E("WebDownloader_CreateDownloadDelegateCallback not found.");
@@ -215,7 +214,7 @@ extern "C" void WebDownloader_CreateDownloadDelegateCallback(WebDownloadDelegate
     return g_nwebCApi->impl_WebDownloader_CreateDownloadDelegateCallback(callback);
 }
 
-extern "C" void WebDownload_Continue(const WebBeforeDownloadCallbackWrapper *wrapper, const char *downloadPath)
+extern "C" void WebDownload_Continue(const WebBeforeDownloadCallbackWrapper* wrapper, const char* downloadPath)
 {
     if (!g_nwebCApi->impl_WebDownload_Continue) {
         WVLOG_E("WebDownload_Continue not found.");
@@ -224,7 +223,7 @@ extern "C" void WebDownload_Continue(const WebBeforeDownloadCallbackWrapper *wra
     g_nwebCApi->impl_WebDownload_Continue(wrapper, downloadPath);
 }
 
-extern "C" void WebDownload_CancelBeforeDownload(const WebBeforeDownloadCallbackWrapper *wrapper)
+extern "C" void WebDownload_CancelBeforeDownload(const WebBeforeDownloadCallbackWrapper* wrapper)
 {
     if (!g_nwebCApi->impl_WebDownload_CancelBeforeDownload) {
         WVLOG_E("WebDownload_CancelBeforeDownload not found.");
@@ -233,7 +232,7 @@ extern "C" void WebDownload_CancelBeforeDownload(const WebBeforeDownloadCallback
     g_nwebCApi->impl_WebDownload_CancelBeforeDownload(wrapper);
 }
 
-extern "C" void WebDownload_PauseBeforeDownload(const WebBeforeDownloadCallbackWrapper *wrapper)
+extern "C" void WebDownload_PauseBeforeDownload(const WebBeforeDownloadCallbackWrapper* wrapper)
 {
     if (!g_nwebCApi->impl_WebDownload_PauseBeforeDownload) {
         WVLOG_E("WebDownload_PauseBeforeDownload not found.");
@@ -242,7 +241,7 @@ extern "C" void WebDownload_PauseBeforeDownload(const WebBeforeDownloadCallbackW
     g_nwebCApi->impl_WebDownload_PauseBeforeDownload(wrapper);
 }
 
-extern "C" void WebDownload_ResumeBeforeDownload(const WebBeforeDownloadCallbackWrapper *wrapper)
+extern "C" void WebDownload_ResumeBeforeDownload(const WebBeforeDownloadCallbackWrapper* wrapper)
 {
     if (!g_nwebCApi->impl_WebDownload_ResumeBeforeDownload) {
         WVLOG_E("WebDownload_ResumeBeforeDownload not found.");
@@ -251,7 +250,7 @@ extern "C" void WebDownload_ResumeBeforeDownload(const WebBeforeDownloadCallback
     g_nwebCApi->impl_WebDownload_ResumeBeforeDownload(wrapper);
 }
 
-extern "C" void WebDownload_Cancel(const WebDownloadItemCallbackWrapper *wrapper)
+extern "C" void WebDownload_Cancel(const WebDownloadItemCallbackWrapper* wrapper)
 {
     if (!g_nwebCApi->impl_WebDownload_Cancel) {
         WVLOG_E("WebDownload_Cancel not found.");
@@ -260,7 +259,7 @@ extern "C" void WebDownload_Cancel(const WebDownloadItemCallbackWrapper *wrapper
     g_nwebCApi->impl_WebDownload_Cancel(wrapper);
 }
 
-extern "C" void WebDownload_Pause(const WebDownloadItemCallbackWrapper *wrapper)
+extern "C" void WebDownload_Pause(const WebDownloadItemCallbackWrapper* wrapper)
 {
     if (!g_nwebCApi->impl_WebDownload_Pause) {
         WVLOG_E("WebDownload_Pause not found");
@@ -269,7 +268,7 @@ extern "C" void WebDownload_Pause(const WebDownloadItemCallbackWrapper *wrapper)
     g_nwebCApi->impl_WebDownload_Pause(wrapper);
 }
 
-extern "C" void WebDownload_Resume(const WebDownloadItemCallbackWrapper *wrapper)
+extern "C" void WebDownload_Resume(const WebDownloadItemCallbackWrapper* wrapper)
 {
     if (!g_nwebCApi->impl_WebDownload_Resume) {
         WVLOG_E("WebDownload_Resume not found.");
@@ -294,7 +293,7 @@ extern "C" NWebDownloadItemState WebDownload_GetItemStateByGuid(const std::strin
     return g_nwebCApi->impl_WebDownload_GetItemStateByGuid(guid);
 }
 
-extern "C" char *WebDownloadItem_Guid(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_Guid(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_Guid) {
         WVLOG_E("WebDownloadItem_Guid not found.");
@@ -303,7 +302,7 @@ extern "C" char *WebDownloadItem_Guid(const NWebDownloadItem *downloadItem)
     return g_nwebCApi->impl_WebDownloadItem_Guid(downloadItem);
 }
 
-extern "C" long WebDownloadItem_GetDownloadItemId(const NWebDownloadItem *downloadItem)
+extern "C" long WebDownloadItem_GetDownloadItemId(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_GetDownloadItemId) {
         return false;
@@ -311,7 +310,7 @@ extern "C" long WebDownloadItem_GetDownloadItemId(const NWebDownloadItem *downlo
     return g_nwebCApi->impl_WebDownloadItem_GetDownloadItemId(downloadItem);
 }
 
-extern "C" NWebDownloadItemState WebDownloadItem_GetState(const NWebDownloadItem *downloadItem)
+extern "C" NWebDownloadItemState WebDownloadItem_GetState(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_GetState) {
         return NWebDownloadItemState::MAX_DOWNLOAD_STATE;
@@ -319,7 +318,7 @@ extern "C" NWebDownloadItemState WebDownloadItem_GetState(const NWebDownloadItem
     return g_nwebCApi->impl_WebDownloadItem_GetState(downloadItem);
 }
 
-extern "C" int WebDownloadItem_CurrentSpeed(const NWebDownloadItem *downloadItem)
+extern "C" int WebDownloadItem_CurrentSpeed(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_CurrentSpeed) {
         WVLOG_E("WebDownloadItem_CurrentSpeed not found.");
@@ -328,7 +327,7 @@ extern "C" int WebDownloadItem_CurrentSpeed(const NWebDownloadItem *downloadItem
     return g_nwebCApi->impl_WebDownloadItem_CurrentSpeed(downloadItem);
 }
 
-extern "C" int WebDownloadItem_PercentComplete(const NWebDownloadItem *downloadItem)
+extern "C" int WebDownloadItem_PercentComplete(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_PercentComplete) {
         WVLOG_E("WebDownloadItem_TotalBytes not found.");
@@ -337,7 +336,7 @@ extern "C" int WebDownloadItem_PercentComplete(const NWebDownloadItem *downloadI
     return g_nwebCApi->impl_WebDownloadItem_PercentComplete(downloadItem);
 }
 
-extern "C" int64_t WebDownloadItem_TotalBytes(const NWebDownloadItem *downloadItem)
+extern "C" int64_t WebDownloadItem_TotalBytes(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_TotalBytes) {
         WVLOG_E("WebDownloadItem_TotalBytes not found.");
@@ -346,7 +345,7 @@ extern "C" int64_t WebDownloadItem_TotalBytes(const NWebDownloadItem *downloadIt
     return g_nwebCApi->impl_WebDownloadItem_TotalBytes(downloadItem);
 }
 
-extern "C" int64_t WebDownloadItem_ReceivedBytes(const NWebDownloadItem *downloadItem)
+extern "C" int64_t WebDownloadItem_ReceivedBytes(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_ReceivedBytes) {
         WVLOG_E("WebDownloadItem_ReceivedBytes not found.");
@@ -355,7 +354,7 @@ extern "C" int64_t WebDownloadItem_ReceivedBytes(const NWebDownloadItem *downloa
     return g_nwebCApi->impl_WebDownloadItem_ReceivedBytes(downloadItem);
 }
 
-extern "C" char *WebDownloadItem_FullPath(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_FullPath(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_FullPath) {
         WVLOG_E("WebDownloadItem_FullPath not found");
@@ -364,7 +363,7 @@ extern "C" char *WebDownloadItem_FullPath(const NWebDownloadItem *downloadItem)
     return g_nwebCApi->impl_WebDownloadItem_FullPath(downloadItem);
 }
 
-extern "C" char *WebDownloadItem_Url(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_Url(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_Url) {
         WVLOG_E("WebDownloadItem_Url not found.");
@@ -373,7 +372,7 @@ extern "C" char *WebDownloadItem_Url(const NWebDownloadItem *downloadItem)
     return g_nwebCApi->impl_WebDownloadItem_Url(downloadItem);
 }
 
-extern "C" char *WebDownloadItem_OriginalUrl(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_OriginalUrl(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_OriginalUrl) {
         WVLOG_E("WebDownloadItem_OriginalUrl not found.");
@@ -382,7 +381,7 @@ extern "C" char *WebDownloadItem_OriginalUrl(const NWebDownloadItem *downloadIte
     return g_nwebCApi->impl_WebDownloadItem_OriginalUrl(downloadItem);
 }
 
-extern "C" char *WebDownloadItem_SuggestedFileName(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_SuggestedFileName(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_SuggestedFileName) {
         WVLOG_E("WebDownloadItem_SuggestedFileName not found.");
@@ -391,7 +390,7 @@ extern "C" char *WebDownloadItem_SuggestedFileName(const NWebDownloadItem *downl
     return g_nwebCApi->impl_WebDownloadItem_SuggestedFileName(downloadItem);
 }
 
-extern "C" char *WebDownloadItem_ContentDisposition(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_ContentDisposition(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_ContentDisposition) {
         WVLOG_E("WebDownloadItem_ContentDisposition not found.");
@@ -400,7 +399,7 @@ extern "C" char *WebDownloadItem_ContentDisposition(const NWebDownloadItem *down
     return g_nwebCApi->impl_WebDownloadItem_ContentDisposition(downloadItem);
 }
 
-extern "C" char *WebDownloadItem_ETag(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_ETag(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_ETag) {
         WVLOG_E("WebDownloadItem_ETag not found.");
@@ -409,7 +408,7 @@ extern "C" char *WebDownloadItem_ETag(const NWebDownloadItem *downloadItem)
     return g_nwebCApi->impl_WebDownloadItem_ETag(downloadItem);
 }
 
-extern "C" char *WebDownloadItem_MimeType(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_MimeType(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_MimeType) {
         WVLOG_E("WebDownloadItem_MimeType not found.");
@@ -418,7 +417,7 @@ extern "C" char *WebDownloadItem_MimeType(const NWebDownloadItem *downloadItem)
     return g_nwebCApi->impl_WebDownloadItem_MimeType(downloadItem);
 }
 
-extern "C" bool WebDownloadItem_IsPaused(const NWebDownloadItem *downloadItem)
+extern "C" bool WebDownloadItem_IsPaused(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_IsPaused) {
         WVLOG_E("WebDownloadItem_IsPaused not found.");
@@ -427,7 +426,7 @@ extern "C" bool WebDownloadItem_IsPaused(const NWebDownloadItem *downloadItem)
     return g_nwebCApi->impl_WebDownloadItem_IsPaused(downloadItem);
 }
 
-extern "C" char *WebDownloadItem_Method(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_Method(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_Method) {
         WVLOG_E("WebDownloadItem_Method not found.");
@@ -436,7 +435,7 @@ extern "C" char *WebDownloadItem_Method(const NWebDownloadItem *downloadItem)
     return g_nwebCApi->impl_WebDownloadItem_Method(downloadItem);
 }
 
-extern "C" int WebDownloadItem_LastErrorCode(const NWebDownloadItem *downloadItem)
+extern "C" int WebDownloadItem_LastErrorCode(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_LastErrorCode) {
         WVLOG_E("WebDownloadItem_LastErrorCode not found.");
@@ -445,7 +444,7 @@ extern "C" int WebDownloadItem_LastErrorCode(const NWebDownloadItem *downloadIte
     return g_nwebCApi->impl_WebDownloadItem_LastErrorCode(downloadItem);
 }
 
-extern "C" char *WebDownloadItem_ReceivedSlices(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_ReceivedSlices(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_ReceivedSlices) {
         WVLOG_E("WebDownloadItem_ReceivedSlices not found.");
@@ -454,7 +453,7 @@ extern "C" char *WebDownloadItem_ReceivedSlices(const NWebDownloadItem *download
     return g_nwebCApi->impl_WebDownloadItem_ReceivedSlices(downloadItem);
 }
 
-extern "C" char *WebDownloadItem_LastModified(const NWebDownloadItem *downloadItem)
+extern "C" char* WebDownloadItem_LastModified(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_LastModified) {
         WVLOG_E("WebDownloadItem_LastModified not found.");
@@ -463,7 +462,7 @@ extern "C" char *WebDownloadItem_LastModified(const NWebDownloadItem *downloadIt
     return g_nwebCApi->impl_WebDownloadItem_LastModified(downloadItem);
 }
 
-extern "C" int WebDownloadItem_NWebId(const NWebDownloadItem *downloadItem)
+extern "C" int WebDownloadItem_NWebId(const NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_NWebId) {
         WVLOG_E("WebDownloadItem_NWebId not found.");
@@ -472,7 +471,7 @@ extern "C" int WebDownloadItem_NWebId(const NWebDownloadItem *downloadItem)
     return g_nwebCApi->impl_WebDownloadItem_NWebId(downloadItem);
 }
 
-extern "C" void WebDownloadItem_CreateWebDownloadItem(NWebDownloadItem **downloadItem)
+extern "C" void WebDownloadItem_CreateWebDownloadItem(NWebDownloadItem** downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_CreateWebDownloadItem) {
         WVLOG_E("WebDownloadItem_CreateWebDownloadItem not found.");
@@ -481,7 +480,7 @@ extern "C" void WebDownloadItem_CreateWebDownloadItem(NWebDownloadItem **downloa
     g_nwebCApi->impl_WebDownloadItem_CreateWebDownloadItem(downloadItem);
 }
 
-extern "C" void WebDownloadItem_Destroy(NWebDownloadItem *downloadItem)
+extern "C" void WebDownloadItem_Destroy(NWebDownloadItem* downloadItem)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_Destroy) {
         WVLOG_E("WebDownloadItem_Destroy not found.");
@@ -490,7 +489,7 @@ extern "C" void WebDownloadItem_Destroy(NWebDownloadItem *downloadItem)
     g_nwebCApi->impl_WebDownloadItem_Destroy(downloadItem);
 }
 
-extern "C" void DestroyBeforeDownloadCallbackWrapper(WebBeforeDownloadCallbackWrapper *wrapper)
+extern "C" void DestroyBeforeDownloadCallbackWrapper(WebBeforeDownloadCallbackWrapper* wrapper)
 {
     if (!g_nwebCApi->impl_DestroyBeforeDownloadCallbackWrapper) {
         WVLOG_E("DestroyBeforeDownloadCallbackWrapper not found.");
@@ -499,7 +498,7 @@ extern "C" void DestroyBeforeDownloadCallbackWrapper(WebBeforeDownloadCallbackWr
     g_nwebCApi->impl_DestroyBeforeDownloadCallbackWrapper(wrapper);
 }
 
-extern "C" void DestroyDownloadItemCallbackWrapper(WebDownloadItemCallbackWrapper *wrapper)
+extern "C" void DestroyDownloadItemCallbackWrapper(WebDownloadItemCallbackWrapper* wrapper)
 {
     if (!g_nwebCApi->impl_DestroyDownloadItemCallbackWrapper) {
         WVLOG_E("DestroyDownloadItemCallbackWrapper not found.");
@@ -508,7 +507,7 @@ extern "C" void DestroyDownloadItemCallbackWrapper(WebDownloadItemCallbackWrappe
     g_nwebCApi->impl_DestroyDownloadItemCallbackWrapper(wrapper);
 }
 
-extern "C" void WebDownloadItem_SetGuid(NWebDownloadItem *downloadItem, const char *guid)
+extern "C" void WebDownloadItem_SetGuid(NWebDownloadItem* downloadItem, const char* guid)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_SetGuid) {
         WVLOG_E("WebDownloadItem_SetGuid not found.");
@@ -517,7 +516,7 @@ extern "C" void WebDownloadItem_SetGuid(NWebDownloadItem *downloadItem, const ch
     g_nwebCApi->impl_WebDownloadItem_SetGuid(downloadItem, guid);
 }
 
-extern "C" void WebDownloadItem_SetUrl(NWebDownloadItem *downloadItem, const char *url)
+extern "C" void WebDownloadItem_SetUrl(NWebDownloadItem* downloadItem, const char* url)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_SetUrl) {
         WVLOG_E("WebDownloadItem_SetUrl not found.");
@@ -526,7 +525,7 @@ extern "C" void WebDownloadItem_SetUrl(NWebDownloadItem *downloadItem, const cha
     g_nwebCApi->impl_WebDownloadItem_SetUrl(downloadItem, url);
 }
 
-extern "C" void WebDownloadItem_SetFullPath(NWebDownloadItem *downloadItem, const char *fullPath)
+extern "C" void WebDownloadItem_SetFullPath(NWebDownloadItem* downloadItem, const char* fullPath)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_SetFullPath) {
         WVLOG_E("WebDownloadItem_SetFullPath not found.");
@@ -535,7 +534,7 @@ extern "C" void WebDownloadItem_SetFullPath(NWebDownloadItem *downloadItem, cons
     g_nwebCApi->impl_WebDownloadItem_SetFullPath(downloadItem, fullPath);
 }
 
-extern "C" void WebDownloadItem_SetETag(NWebDownloadItem *downloadItem, const char *etag)
+extern "C" void WebDownloadItem_SetETag(NWebDownloadItem* downloadItem, const char* etag)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_SetETag) {
         WVLOG_E("WebDownloadItem_SetETag not found.");
@@ -544,7 +543,7 @@ extern "C" void WebDownloadItem_SetETag(NWebDownloadItem *downloadItem, const ch
     g_nwebCApi->impl_WebDownloadItem_SetETag(downloadItem, etag);
 }
 
-extern "C" void WebDownloadItem_SetLastModified(NWebDownloadItem *downloadItem, const char *lastModified)
+extern "C" void WebDownloadItem_SetLastModified(NWebDownloadItem* downloadItem, const char* lastModified)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_SetLastModified) {
         WVLOG_E("WebDownloadItem_SetLastModified not found.");
@@ -553,7 +552,7 @@ extern "C" void WebDownloadItem_SetLastModified(NWebDownloadItem *downloadItem, 
     g_nwebCApi->impl_WebDownloadItem_SetLastModified(downloadItem, lastModified);
 }
 
-extern "C" void WebDownloadItem_SetMimeType(NWebDownloadItem *downloadItem, const char *mimeType)
+extern "C" void WebDownloadItem_SetMimeType(NWebDownloadItem* downloadItem, const char* mimeType)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_SetMimeType) {
         WVLOG_E("WebDownloadItem_SetMimeType not found.");
@@ -562,7 +561,7 @@ extern "C" void WebDownloadItem_SetMimeType(NWebDownloadItem *downloadItem, cons
     g_nwebCApi->impl_WebDownloadItem_SetMimeType(downloadItem, mimeType);
 }
 
-extern "C" void WebDownloadItem_SetReceivedBytes(NWebDownloadItem *downloadItem, int64_t receivedBytes)
+extern "C" void WebDownloadItem_SetReceivedBytes(NWebDownloadItem* downloadItem, int64_t receivedBytes)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_SetReceivedBytes) {
         WVLOG_E("WebDownloadItem_SetReceivedBytes not found.");
@@ -571,7 +570,7 @@ extern "C" void WebDownloadItem_SetReceivedBytes(NWebDownloadItem *downloadItem,
     g_nwebCApi->impl_WebDownloadItem_SetReceivedBytes(downloadItem, receivedBytes);
 }
 
-extern "C" void WebDownloadItem_SetTotalBytes(NWebDownloadItem *downloadItem, int64_t totalBytes)
+extern "C" void WebDownloadItem_SetTotalBytes(NWebDownloadItem* downloadItem, int64_t totalBytes)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_SetTotalBytes) {
         WVLOG_E("WebDownloadItem_SetTotalBytes not found.");
@@ -580,7 +579,7 @@ extern "C" void WebDownloadItem_SetTotalBytes(NWebDownloadItem *downloadItem, in
     g_nwebCApi->impl_WebDownloadItem_SetTotalBytes(downloadItem, totalBytes);
 }
 
-extern "C" void WebDownloadItem_SetReceivedSlices(NWebDownloadItem *downloadItem, const char *receivedSlices)
+extern "C" void WebDownloadItem_SetReceivedSlices(NWebDownloadItem* downloadItem, const char* receivedSlices)
 {
     if (!g_nwebCApi->impl_WebDownloadItem_SetReceivedSlices) {
         WVLOG_E("WebDownloadItem_SetReceivedSlices not found.");
@@ -595,7 +594,7 @@ bool NWebHelper::LoadNWebSDK()
     return ::LoadNWebSDK(libHandleWebEngine_);
 }
 
-NWebHelper &NWebHelper::Instance()
+NWebHelper& NWebHelper::Instance()
 {
     static NWebHelper helper;
     return helper;
@@ -619,7 +618,7 @@ bool NWebHelper::LoadLib(bool from_ark)
     Dl_namespace dlns;
     dlns_init(&dlns, "nweb_ns");
     dlns_create(&dlns, loadLibPath.c_str());
-    void *libHandleWebEngine = dlopen_ns(&dlns, LIB_NAME_WEB_ENGINE.c_str(), RTLD_NOW | RTLD_GLOBAL);
+    void* libHandleWebEngine = dlopen_ns(&dlns, LIB_NAME_WEB_ENGINE.c_str(), RTLD_NOW | RTLD_GLOBAL);
     if (libHandleWebEngine == nullptr) {
         WVLOG_E("fail to dlopen %{public}s, errmsg=%{public}s", LIB_NAME_WEB_ENGINE.c_str(), dlerror());
         return false;
@@ -644,7 +643,7 @@ bool NWebHelper::LoadLib(bool from_ark)
         loadLibPath = bundlePath_ + "/" + RELATIVE_PATH_FOR_MOCK;
     }
     const std::string libPathWebEngine = loadLibPath + "/" + LIB_NAME_WEB_ENGINE;
-    void *libHandleWebEngine = ::dlopen(libPathWebEngine.c_str(), RTLD_NOW);
+    void* libHandleWebEngine = ::dlopen(libPathWebEngine.c_str(), RTLD_NOW);
     if (libHandleWebEngine == nullptr) {
         WVLOG_E("fail to dlopen %{public}s, errmsg=%{public}s", libPathWebEngine.c_str(), dlerror());
         return false;
@@ -708,12 +707,12 @@ bool NWebHelper::LoadEngine()
     return false;
 }
 
-static void DoPreReadLib(const std::string &bundlePath)
+static void DoPreReadLib(const std::string& bundlePath)
 {
     WVLOG_I("NWebHelper PreReadLib");
     std::string libPathWebEngine = bundlePath + "/" + RELATIVE_PATH_FOR_BUNDLE + "/" + LIB_NAME_WEB_ENGINE;
 
-    char tempPath[PATH_MAX] = {0};
+    char tempPath[PATH_MAX] = { 0 };
     if (realpath(libPathWebEngine.c_str(), tempPath) == nullptr) {
         WVLOG_E("path to realpath error");
         return;
@@ -727,7 +726,7 @@ static void DoPreReadLib(const std::string &bundlePath)
     }
 
     static const int SINGLE_READ_SIZE = 5 * 1024 * 1024;
-    char *buf = new (std::nothrow) char[SINGLE_READ_SIZE];
+    char* buf = new (std::nothrow) char[SINGLE_READ_SIZE];
     if (buf == nullptr) {
         WVLOG_E("malloc buf failed");
         return;
@@ -754,7 +753,7 @@ static void DoPreReadLib(const std::string &bundlePath)
     WVLOG_I("NWebHelper PreReadLib Finish");
 }
 
-void NWebHelper::TryPreReadLib(bool isFirstTimeStartUpWeb, const std::string &bundlePath)
+void NWebHelper::TryPreReadLib(bool isFirstTimeStartUpWeb, const std::string& bundlePath)
 {
     g_isFirstTimeStartUp = isFirstTimeStartUpWeb;
     if (isFirstTimeStartUpWeb) {
@@ -765,7 +764,7 @@ void NWebHelper::TryPreReadLib(bool isFirstTimeStartUpWeb, const std::string &bu
     DoPreReadLib(bundlePath);
 }
 
-static void TryPreReadLibForFirstlyAppStartUp(const std::string &bundlePath)
+static void TryPreReadLibForFirstlyAppStartUp(const std::string& bundlePath)
 {
     if (g_isFirstTimeStartUp) {
         std::thread preReadThread([bundlePath]() { DoPreReadLib(bundlePath); });
@@ -842,7 +841,7 @@ void NWebAdapterHelper::ReadConfigIfNeeded()
     NWebConfigHelper::Instance().ReadConfigIfNeeded();
 }
 
-void NWebHelper::SetBundlePath(const std::string &path)
+void NWebHelper::SetBundlePath(const std::string& path)
 {
     bundlePath_ = path;
 }
@@ -977,8 +976,7 @@ void NWebHelper::SetConnectionTimeout(const int32_t& timeout)
     WVLOG_I("timeout value in NWebHelper: %{public}d", timeout);
 }
 
-void NWebHelper::AddIntelligentTrackingPreventionBypassingList(
-    const std::vector<std::string>& hosts)
+void NWebHelper::AddIntelligentTrackingPreventionBypassingList(const std::vector<std::string>& hosts)
 {
     if (nwebEngine_ == nullptr) {
         WVLOG_E("nweb engine is nullptr");
@@ -1028,10 +1026,9 @@ void NWebHelper::ResumeAllTimers()
     nwebEngine_->ResumeAllTimers();
 }
 
-void NWebHelper::PrefetchResource(const std::shared_ptr<NWebEnginePrefetchArgs> &pre_args,
-                                  const std::map<std::string, std::string> &additional_http_headers,
-                                  const std::string &cache_key,
-                                  const uint32_t &cache_valid_time)
+void NWebHelper::PrefetchResource(const std::shared_ptr<NWebEnginePrefetchArgs>& pre_args,
+    const std::map<std::string, std::string>& additional_http_headers, const std::string& cache_key,
+    const uint32_t& cache_valid_time)
 {
     if (nwebEngine_ == nullptr) {
         WVLOG_E("nweb engine is nullptr");
@@ -1103,7 +1100,7 @@ void NWebHelper::ClearHostIP(const std::string& hostName)
     nwebEngine_->ClearHostIP(hostName);
 }
 
-void NWebHelper::WarmupServiceWorker(const std::string &url)
+void NWebHelper::WarmupServiceWorker(const std::string& url)
 {
     if (nwebEngine_ == nullptr) {
         WVLOG_E("nweb engine is nullptr");
@@ -1152,7 +1149,7 @@ std::shared_ptr<NWebAdsBlockManager> NWebHelper::GetAdsBlockManager()
     return nwebEngine_->GetAdsBlockManager();
 }
 
-NWebAdapterHelper &NWebAdapterHelper::Instance()
+NWebAdapterHelper& NWebAdapterHelper::Instance()
 {
     static NWebAdapterHelper helper;
     return helper;
@@ -1173,8 +1170,7 @@ static int64_t GetCurrentRealTimeNs()
 }
 
 std::shared_ptr<NWeb> NWebAdapterHelper::CreateNWeb(sptr<Surface> surface,
-    std::shared_ptr<NWebEngineInitArgsImpl> initArgs,
-    uint32_t width, uint32_t height, bool incognitoMode)
+    std::shared_ptr<NWebEngineInitArgsImpl> initArgs, uint32_t width, uint32_t height, bool incognitoMode)
 {
     int64_t startTime = GetCurrentRealTimeNs();
     if (surface == nullptr) {
@@ -1185,8 +1181,7 @@ std::shared_ptr<NWeb> NWebAdapterHelper::CreateNWeb(sptr<Surface> surface,
         WVLOG_E("input size %{public}u*%{public}u is invalid.", width, height);
         return nullptr;
     }
-    auto createInfo = NWebSurfaceAdapter::Instance().GetCreateInfo(
-        surface, initArgs, width, height, incognitoMode);
+    auto createInfo = NWebSurfaceAdapter::Instance().GetCreateInfo(surface, initArgs, width, height, incognitoMode);
     NWebConfigHelper::Instance().ParseConfig(initArgs);
 
     // obtain bundle path
@@ -1207,7 +1202,7 @@ std::shared_ptr<NWeb> NWebAdapterHelper::CreateNWeb(sptr<Surface> surface,
     return nweb;
 }
 
-std::shared_ptr<NWeb> NWebAdapterHelper::CreateNWeb(void *enhanceSurfaceInfo,
+std::shared_ptr<NWeb> NWebAdapterHelper::CreateNWeb(void* enhanceSurfaceInfo,
     std::shared_ptr<NWebEngineInitArgsImpl> initArgs, uint32_t width, uint32_t height, bool incognitoMode)
 {
     int64_t startTime = GetCurrentRealTimeNs();
@@ -1219,8 +1214,8 @@ std::shared_ptr<NWeb> NWebAdapterHelper::CreateNWeb(void *enhanceSurfaceInfo,
         WVLOG_E("input size %{public}u*%{public}u is invalid.", width, height);
         return nullptr;
     }
-    auto createInfo = NWebEnhanceSurfaceAdapter::Instance().GetCreateInfo(
-        enhanceSurfaceInfo, initArgs, width, height, incognitoMode);
+    auto createInfo =
+        NWebEnhanceSurfaceAdapter::Instance().GetCreateInfo(enhanceSurfaceInfo, initArgs, width, height, incognitoMode);
     auto nweb = NWebHelper::Instance().CreateNWeb(createInfo);
     if (nweb == nullptr) {
         WVLOG_E("fail to create nweb instance");
@@ -1242,7 +1237,7 @@ std::vector<FrameRateSetting> NWebAdapterHelper::GetPerfConfig(const std::string
     return perfConfig;
 }
 
-std::string NWebAdapterHelper::ParsePerfConfig(const std::string &configNodeName, const std::string &argsNodeName)
+std::string NWebAdapterHelper::ParsePerfConfig(const std::string& configNodeName, const std::string& argsNodeName)
 {
     std::string config = NWebConfigHelper::Instance().ParsePerfConfig(configNodeName, argsNodeName);
     return config;

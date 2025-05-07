@@ -37,9 +37,9 @@ using namespace testing::ext;
 
 namespace OHOS::Ace::NG {
 namespace {
-    ViewAbstractModelNG viewAbstractModelNG;
-    RefPtr<MockTaskExecutor> MOCK_TASK_EXECUTOR;
-    int32_t flag = 0;
+ViewAbstractModelNG viewAbstractModelNG;
+RefPtr<MockTaskExecutor> MOCK_TASK_EXECUTOR;
+int32_t flag = 0;
 }; // namespace
 
 class ViewAbstractModelTestNg : public testing::Test {

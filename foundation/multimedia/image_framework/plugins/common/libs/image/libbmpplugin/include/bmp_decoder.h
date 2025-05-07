@@ -16,55 +16,56 @@
 #ifndef BMP_DECODER_H
 #define BMP_DECODER_H
 
-#include <cstdint>
-#include <string>
-#include "include/codec/SkCodec.h"
 #include "abs_image_decoder.h"
 #include "bmp_stream.h"
+#include "include/codec/SkCodec.h"
 #include "plugin_class_base.h"
+#include <cstdint>
+#include <string>
 
 namespace OHOS {
 namespace ImagePlugin {
 using namespace Media;
 
 enum class BmpDecodingState : int32_t {
-    UNDECIDED = 0,
-    SOURCE_INITED = 1,
-    BASE_INFO_PARSED = 2,
-    IMAGE_DECODING = 3,
-    IMAGE_ERROR = 4,
-    IMAGE_DECODED = 5
+  UNDECIDED = 0,
+  SOURCE_INITED = 1,
+  BASE_INFO_PARSED = 2,
+  IMAGE_DECODING = 3,
+  IMAGE_ERROR = 4,
+  IMAGE_DECODED = 5
 };
 
-class BmpDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class BmpDecoder : public AbsImageDecoder,
+                   public OHOS::MultimediaPlugin::PluginClassBase {
 public:
-    BmpDecoder() = default;
-    virtual ~BmpDecoder() override {};
-    void SetSource(InputDataStream &sourceStream) override;
-    void Reset() override;
-    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info) override;
-    uint32_t Decode(uint32_t index, DecodeContext &context) override;
-    uint32_t GetImageSize(uint32_t index, Size &size) override;
-    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context) override;
+  BmpDecoder() = default;
+  virtual ~BmpDecoder() override{};
+  void SetSource(InputDataStream &sourceStream) override;
+  void Reset() override;
+  uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts,
+                            PlImageInfo &info) override;
+  uint32_t Decode(uint32_t index, DecodeContext &context) override;
+  uint32_t GetImageSize(uint32_t index, Size &size) override;
+  uint32_t PromoteIncrementalDecode(uint32_t index,
+                                    ProgDecodeContext &context) override;
 #ifdef IMAGE_COLORSPACE_FLAG
-    bool IsSupportICCProfile() override
-    {
-        return false;
-    }
+  bool IsSupportICCProfile() override { return false; }
 #endif
 
 private:
-    DISALLOW_COPY_AND_MOVE(BmpDecoder);
-    bool DecodeHeader();
-    AlphaType ConvertToAlphaType(SkAlphaType alphaType);
-    SkColorType ConvertToColorType(PixelFormat format, PixelFormat &outputFormat);
-    uint32_t SetContextPixelsBuffer(uint64_t byteCount, DecodeContext &context, SkImageInfo &dstInfo);
-    uint32_t SetShareMemBuffer(uint64_t byteCount, DecodeContext &context);
-    InputDataStream *stream_ = nullptr;
-    std::unique_ptr<SkCodec> codec_ = nullptr;
-    SkImageInfo info_;
-    SkColorType desireColor_ = kUnknown_SkColorType;
-    BmpDecodingState state_ = BmpDecodingState::UNDECIDED;
+  DISALLOW_COPY_AND_MOVE(BmpDecoder);
+  bool DecodeHeader();
+  AlphaType ConvertToAlphaType(SkAlphaType alphaType);
+  SkColorType ConvertToColorType(PixelFormat format, PixelFormat &outputFormat);
+  uint32_t SetContextPixelsBuffer(uint64_t byteCount, DecodeContext &context,
+                                  SkImageInfo &dstInfo);
+  uint32_t SetShareMemBuffer(uint64_t byteCount, DecodeContext &context);
+  InputDataStream *stream_ = nullptr;
+  std::unique_ptr<SkCodec> codec_ = nullptr;
+  SkImageInfo info_;
+  SkColorType desireColor_ = kUnknown_SkColorType;
+  BmpDecodingState state_ = BmpDecodingState::UNDECIDED;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

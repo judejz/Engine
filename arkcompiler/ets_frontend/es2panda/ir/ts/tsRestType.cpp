@@ -20,39 +20,34 @@
 
 namespace panda::es2panda::ir {
 
-void TSRestType::Iterate(const NodeTraverser &cb) const
-{
-    cb(type_);
-}
+void TSRestType::Iterate(const NodeTraverser &cb) const { cb(type_); }
 
-void TSRestType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSRestType"}, {"typeAnnotation", type_}});
+void TSRestType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSRestType"}, {"typeAnnotation", type_}});
 }
 
 void TSRestType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSRestType::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    // TODO(xucheng): Implement checker for ts rest type
-    return nullptr;
+checker::Type *
+TSRestType::Check([[maybe_unused]] checker::Checker *checker) const {
+  // TODO(xucheng): Implement checker for ts rest type
+  return nullptr;
 }
 
-checker::Type *TSRestType::GetType(checker::Checker *checker) const
-{
-    auto found = checker->NodeCache().find(this);
-    if (found != checker->NodeCache().end()) {
-        return found->second;
-    }
+checker::Type *TSRestType::GetType(checker::Checker *checker) const {
+  auto found = checker->NodeCache().find(this);
+  if (found != checker->NodeCache().end()) {
+    return found->second;
+  }
 
-    checker::Type *type = type_->AsTypeNode()->GetType(checker);
-    checker->NodeCache().insert({this, type});
-    return type;
+  checker::Type *type = type_->AsTypeNode()->GetType(checker);
+  checker->NodeCache().insert({this, type});
+  return type;
 }
 
-void TSRestType::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    type_ = std::get<ir::AstNode *>(cb(type_))->AsExpression();
+void TSRestType::UpdateSelf(const NodeUpdater &cb,
+                            [[maybe_unused]] binder::Binder *binder) {
+  type_ = std::get<ir::AstNode *>(cb(type_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

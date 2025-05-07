@@ -22,16 +22,18 @@
 namespace panda::proto {
 class SourceLocation {
 public:
-    static void Serialize(const panda::pandasm::SourceLocation &location,
-                          protoPanda::SourceLocation &protoLocation);
-    static void Deserialize(const protoPanda::SourceLocation &protoLocation, panda::pandasm::SourceLocation &location);
+  static void Serialize(const panda::pandasm::SourceLocation &location,
+                        protoPanda::SourceLocation &protoLocation);
+  static void Deserialize(const protoPanda::SourceLocation &protoLocation,
+                          panda::pandasm::SourceLocation &location);
 };
 
 class SourcePosition {
 public:
-    static void Serialize(const panda::pandasm::SourcePosition &position,
-                          protoPanda::SourcePosition &protoPosition);
-    static void Deserialize(const protoPanda::SourcePosition &protoPosition, panda::pandasm::SourcePosition &position);
+  static void Serialize(const panda::pandasm::SourcePosition &position,
+                        protoPanda::SourcePosition &protoPosition);
+  static void Deserialize(const protoPanda::SourcePosition &protoPosition,
+                          panda::pandasm::SourcePosition &position);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

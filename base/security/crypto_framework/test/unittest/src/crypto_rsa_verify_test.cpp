@@ -13,16 +13,15 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include "securec.h"
 #include "asy_key_generator.h"
 #include "blob.h"
+#include "cstring"
 #include "detailed_rsa_key_params.h"
 #include "memory.h"
 #include "openssl_common.h"
+#include "securec.h"
 #include "signature.h"
-#include "cstring"
-
+#include <gtest/gtest.h>
 
 using namespace std;
 using namespace testing::ext;
@@ -30,10 +29,10 @@ using namespace testing::ext;
 namespace {
 class CryptoRsaVerifyTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void CryptoRsaVerifyTest::SetUp() {}
@@ -92,1129 +91,1136 @@ const char *g_mgf1Name = "MGF1";
 constexpr int PSS_INVLAID_SALTLEN = -5;
 constexpr int PSS_NORMAL_SALTLEN = 32;
 constexpr int PSS_TRAILER_FIELD_LEN = 1;
+} // namespace
+
+static void RemoveLastChar(const unsigned char *str, unsigned char *dest,
+                           uint32_t destLen) {
+  for (size_t i = 0; i < destLen; i++) {
+    dest[i] = str[i];
+  }
+  return;
 }
 
-static void RemoveLastChar(const unsigned char *str, unsigned char *dest, uint32_t destLen)
-{
-    for (size_t i = 0; i < destLen; i++) {
-        dest[i] = str[i];
-    }
-    return;
-}
-
-static void EndianSwap(unsigned char *pData, int startIndex, int length)
-{
-    int cnt = length / 2;
-    int start = startIndex;
-    int end  = startIndex + length - 1;
-    unsigned char tmp;
-    for (int i = 0; i < cnt; i++) {
-        tmp = pData[start + i];
-        pData[start + i] = pData[end - i];
-        pData[end - i] = tmp;
-    }
+static void EndianSwap(unsigned char *pData, int startIndex, int length) {
+  int cnt = length / 2;
+  int start = startIndex;
+  int end = startIndex + length - 1;
+  unsigned char tmp;
+  for (int i = 0; i < cnt; i++) {
+    tmp = pData[start + i];
+    pData[start + i] = pData[end - i];
+    pData[end - i] = tmp;
+  }
 }
 
 // 2048 defined the length of byte array
-static void GenerateRsa2048CorrectCommonKeySpec(unsigned char *dataN, HcfRsaCommParamsSpec *returnSpec)
-{
-    RemoveLastChar(CORRECT_N, dataN, RSA_2048_N_BYTE_SIZE);
-    if (!IsBigEndian()) {
-        // the device is not big endian
-        EndianSwap(dataN, 0, RSA_2048_N_BYTE_SIZE);
-    }
-    returnSpec->n.data = dataN;
-    returnSpec->n.len = RSA_2048_N_BYTE_SIZE;
-    returnSpec->base.algName = const_cast<char *>(g_rsaAlgName);
-    returnSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
-    return;
+static void
+GenerateRsa2048CorrectCommonKeySpec(unsigned char *dataN,
+                                    HcfRsaCommParamsSpec *returnSpec) {
+  RemoveLastChar(CORRECT_N, dataN, RSA_2048_N_BYTE_SIZE);
+  if (!IsBigEndian()) {
+    // the device is not big endian
+    EndianSwap(dataN, 0, RSA_2048_N_BYTE_SIZE);
+  }
+  returnSpec->n.data = dataN;
+  returnSpec->n.len = RSA_2048_N_BYTE_SIZE;
+  returnSpec->base.algName = const_cast<char *>(g_rsaAlgName);
+  returnSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
+  return;
 }
 
-static void GenerateRsa2048CorrectKeyPairSpec(unsigned char *dataN, unsigned char *dataE, unsigned char *dataD,
-    HcfRsaKeyPairParamsSpec *returnPairSpec)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
-    RemoveLastChar(CORRECT_E, dataE, RSA_2048_E_BYTE_SIZE);
-    RemoveLastChar(CORRECT_D, dataD, RSA_2048_D_BYTE_SIZE);
-    if (!IsBigEndian()) {
-        // the device is not big endian
-        EndianSwap(dataE, 0, RSA_2048_E_BYTE_SIZE);
-        EndianSwap(dataD, 0, RSA_2048_D_BYTE_SIZE);
-    }
-    returnPairSpec->pk.data = dataE;
-    returnPairSpec->pk.len = RSA_2048_E_BYTE_SIZE;
-    returnPairSpec->sk.data = dataD;
-    returnPairSpec->sk.len = RSA_2048_D_BYTE_SIZE;
-    returnPairSpec->base = rsaCommSpec;
-    returnPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
+static void
+GenerateRsa2048CorrectKeyPairSpec(unsigned char *dataN, unsigned char *dataE,
+                                  unsigned char *dataD,
+                                  HcfRsaKeyPairParamsSpec *returnPairSpec) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+  RemoveLastChar(CORRECT_E, dataE, RSA_2048_E_BYTE_SIZE);
+  RemoveLastChar(CORRECT_D, dataD, RSA_2048_D_BYTE_SIZE);
+  if (!IsBigEndian()) {
+    // the device is not big endian
+    EndianSwap(dataE, 0, RSA_2048_E_BYTE_SIZE);
+    EndianSwap(dataD, 0, RSA_2048_D_BYTE_SIZE);
+  }
+  returnPairSpec->pk.data = dataE;
+  returnPairSpec->pk.len = RSA_2048_E_BYTE_SIZE;
+  returnPairSpec->sk.data = dataD;
+  returnPairSpec->sk.len = RSA_2048_D_BYTE_SIZE;
+  returnPairSpec->base = rsaCommSpec;
+  returnPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest100, TestSize.Level0)
-{
-    HcfVerify *verify = nullptr;
-    int32_t res = HcfVerifyCreate("RSA1024|PSS|SHA256", &verify);
-    EXPECT_NE(res, HCF_SUCCESS);
-    ASSERT_EQ(verify, nullptr);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest100, TestSize.Level0) {
+  HcfVerify *verify = nullptr;
+  int32_t res = HcfVerifyCreate("RSA1024|PSS|SHA256", &verify);
+  EXPECT_NE(res, HCF_SUCCESS);
+  ASSERT_EQ(verify, nullptr);
 
-    HcfObjDestroy(verify);
+  HcfObjDestroy(verify);
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest110, TestSize.Level0)
-{
-    HcfVerify *verify = nullptr;
-    int32_t res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(verify, nullptr);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest110, TestSize.Level0) {
+  HcfVerify *verify = nullptr;
+  int32_t res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(verify, nullptr);
 
-    HcfObjDestroy(verify);
+  HcfObjDestroy(verify);
 }
 
 // incorrect case : init signer with nullptr public key.
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest120, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest120, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(verify);
+  HcfObjDestroy(verify);
 }
 
 // incorrect case : init signer with private Key.
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest130, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest130, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, (HcfPubKey *)keyPair->priKey);
-    EXPECT_NE(res, HCF_SUCCESS);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, (HcfPubKey *)keyPair->priKey);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
 }
 
 // incorrect case : init with other class (not cipher).
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest140, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest140, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init((HcfVerify *)generator, nullptr, keyPair->pubKey);
-    EXPECT_NE(res, HCF_SUCCESS);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init((HcfVerify *)generator, nullptr, keyPair->pubKey);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
 }
 
 // incorrect case : update with other class (not cipher).
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest150, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest150, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    uint8_t plan[] = "this is rsa verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    res = verify->update((HcfVerify *)generator, &input);
-    EXPECT_NE(res, HCF_SUCCESS);
+  uint8_t plan[] = "this is rsa verify test.";
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  res = verify->update((HcfVerify *)generator, &input);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(verify);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(generator);
 }
 
 // incorrect case : verify with other class (not cipher).
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest160, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest160, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    uint8_t plan[] = "this is rsa verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    bool result = verify->verify((HcfVerify *)generator, &input, &input);
-    EXPECT_NE(result, true);
+  uint8_t plan[] = "this is rsa verify test.";
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  bool result = verify->verify((HcfVerify *)generator, &input, &input);
+  EXPECT_NE(result, true);
 
-    HcfObjDestroy(verify);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(generator);
 }
 
 // incorrect case : use update function before intialize.
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest170, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest170, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    uint8_t plan[] = "this is rsa verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    res = verify->update(verify, &input);
-    EXPECT_NE(res, HCF_SUCCESS);
+  uint8_t plan[] = "this is rsa verify test.";
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  res = verify->update(verify, &input);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(verify);
+  HcfObjDestroy(verify);
 }
 
 // incorrect case : use verify function before intialize.
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest180, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest180, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    uint8_t plan[] = "this is rsa verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    bool result = verify->verify(verify, nullptr, &input);
-    EXPECT_NE(result, true);
+  uint8_t plan[] = "this is rsa verify test.";
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  bool result = verify->verify(verify, nullptr, &input);
+  EXPECT_NE(result, true);
 
-    HcfObjDestroy(verify);
+  HcfObjDestroy(verify);
 }
 
 // incorrect case : update with nullptr inputBlob.
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest190, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest190, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->update(verify, nullptr);
-    EXPECT_NE(res, 1);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->update(verify, nullptr);
+  EXPECT_NE(res, 1);
 
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // incorrect case : verify with nullptr outputBlob.
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest191, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest191, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, nullptr, nullptr);
-    EXPECT_NE(res, 1);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, nullptr, nullptr);
+  EXPECT_NE(res, 1);
 
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // incorrect case : init verify twice
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest192, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest192, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_NE(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest200, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa verify test.";
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest200, TestSize.Level0) {
+  uint8_t plan[] = "this is rsa verify test.";
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &input, &verifyData);
-    HcfObjDestroy(sign);
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &input, &verifyData);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    bool result = verify->verify(verify, &input, &verifyData);
-    EXPECT_EQ(result, true);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  bool result = verify->verify(verify, &input, &verifyData);
+  EXPECT_EQ(result, true);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest210, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa verify test aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest210, TestSize.Level0) {
+  uint8_t plan[] =
+      "this is rsa verify test "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &input, &verifyData);
-    HcfObjDestroy(sign);
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &input, &verifyData);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &input, &verifyData);
-    EXPECT_EQ(res, 1);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &input, &verifyData);
+  EXPECT_EQ(res, 1);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest220, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa verify test aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest220, TestSize.Level0) {
+  uint8_t plan[] =
+      "this is rsa verify test "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &input, &verifyData);
-    HcfObjDestroy(sign);
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &input, &verifyData);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &input, &verifyData);
-    EXPECT_EQ(res, 1);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &input, &verifyData);
+  EXPECT_EQ(res, 1);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest230, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa verify test aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest230, TestSize.Level0) {
+  uint8_t plan[] =
+      "this is rsa verify test "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &input, &verifyData);
-    HcfObjDestroy(sign);
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &input, &verifyData);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PKCS1|SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &input, &verifyData);
-    EXPECT_EQ(res, 1);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PKCS1|SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &input, &verifyData);
+  EXPECT_EQ(res, 1);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest240, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa verify test aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    uint8_t errorverify[] = "asdfasdfasdfasf";
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest240, TestSize.Level0) {
+  uint8_t plan[] =
+      "this is rsa verify test "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  uint8_t errorverify[] = "asdfasdfasdfasf";
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfBlob invalidverifyData = {.data = errorverify, .len = strlen((char *)errorverify)};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &input, &verifyData);
-    HcfObjDestroy(sign);
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfBlob invalidverifyData = {.data = errorverify,
+                               .len = strlen((char *)errorverify)};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &input, &verifyData);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PKCS1|SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &input, &invalidverifyData);
-    EXPECT_EQ(res, 0);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PKCS1|SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &input, &invalidverifyData);
+  EXPECT_EQ(res, 0);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // Incorrect case: different mode
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest250, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa verify test aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest250, TestSize.Level0) {
+  uint8_t plan[] =
+      "this is rsa verify test "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &input, &verifyData);
-    HcfObjDestroy(sign);
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &input, &verifyData);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &input, &verifyData);
-    EXPECT_EQ(res, 0);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &input, &verifyData);
+  EXPECT_EQ(res, 0);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // Incorrect case: different mgf1md
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest260, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa verify test aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest260, TestSize.Level0) {
+  uint8_t plan[] =
+      "this is rsa verify test "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &input, &verifyData);
-    HcfObjDestroy(sign);
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &input, &verifyData);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &input, &verifyData);
-    EXPECT_EQ(res, 0);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &input, &verifyData);
+  EXPECT_EQ(res, 0);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-
 // Incorrect case: different pkcs1 md, verify fail
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest270, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa verify test aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest270, TestSize.Level0) {
+  uint8_t plan[] =
+      "this is rsa verify test "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &input, &verifyData);
-    HcfObjDestroy(sign);
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &input, &verifyData);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PKCS1|SHA512", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &input, &verifyData);
-    EXPECT_EQ(res, 0);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PKCS1|SHA512", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &input, &verifyData);
+  EXPECT_EQ(res, 0);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // check update_func in PSS padding
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest280, TestSize.Level0)
-{
-    uint8_t plan1[] = "this is rsa verify test plane1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    uint8_t plan2[] = "this is rsa verify test plane2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest280, TestSize.Level0) {
+  uint8_t plan1[] =
+      "this is rsa verify test plane1 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  uint8_t plan2[] =
+      "this is rsa verify test plane2 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
-    HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->update(sign, &input);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &inputEx, &verifyData);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(sign);
+  HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
+  HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->update(sign, &input);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &inputEx, &verifyData);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->update(verify, &input);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &inputEx, &verifyData);
-    EXPECT_EQ(res, 1);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->update(verify, &input);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &inputEx, &verifyData);
+  EXPECT_EQ(res, 1);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // check update in PKCS1 padding
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest290, TestSize.Level0)
-{
-    uint8_t plan1[] = "this is rsa verify test plane1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    uint8_t plan2[] = "this is rsa verify test plane2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    uint8_t plan3[] = "this is rsa verify test plane3 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest290, TestSize.Level0) {
+  uint8_t plan1[] =
+      "this is rsa verify test plane1 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  uint8_t plan2[] =
+      "this is rsa verify test plane2 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  uint8_t plan3[] =
+      "this is rsa verify test plane3 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
 
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input1 = {.data = plan1, .len = strlen((char *)plan1)};
-    HcfBlob input2 = {.data = plan2, .len = strlen((char *)plan2)};
-    HcfBlob input3 = {.data = plan3, .len = strlen((char *)plan3)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->update(sign, &input1);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->update(sign, &input2);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &input3, &verifyData);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(sign);
+  HcfBlob input1 = {.data = plan1, .len = strlen((char *)plan1)};
+  HcfBlob input2 = {.data = plan2, .len = strlen((char *)plan2)};
+  HcfBlob input3 = {.data = plan3, .len = strlen((char *)plan3)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->update(sign, &input1);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->update(sign, &input2);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &input3, &verifyData);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PKCS1|SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->update(verify, &input1);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->update(verify, &input2);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &input3, &verifyData);
-    EXPECT_EQ(res, 1);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PKCS1|SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->update(verify, &input1);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->update(verify, &input2);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &input3, &verifyData);
+  EXPECT_EQ(res, 1);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // incorrect case : pss set before init -> fail -> success(new)
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest300, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest300, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->update(verify, nullptr);
-    EXPECT_NE(res, 1);
+  res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->update(verify, nullptr);
+  EXPECT_NE(res, 1);
 
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // incorrect case : pss set abnormal len
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest301, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest301, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_INVLAID_SALTLEN);
-    EXPECT_NE(res, HCF_SUCCESS);
-    res = verify->update(verify, nullptr);
-    EXPECT_NE(res, 1);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_INVLAID_SALTLEN);
+  EXPECT_NE(res, HCF_SUCCESS);
+  res = verify->update(verify, nullptr);
+  EXPECT_NE(res, 1);
 
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // correct case : pss set abnormal len after init
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest302, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest302, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->update(verify, nullptr);
-    EXPECT_NE(res, 1);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->update(verify, nullptr);
+  EXPECT_NE(res, 1);
 
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // correct case : pss get func after init except saltLen.
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest303, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest303, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    int32_t retInt = 0;
-    res = verify->getVerifySpecInt(verify, PSS_TRAILER_FIELD_INT, &retInt);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_EQ(retInt, PSS_TRAILER_FIELD_LEN);
-    res = verify->update(verify, nullptr);
-    EXPECT_NE(res, 1);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  int32_t retInt = 0;
+  res = verify->getVerifySpecInt(verify, PSS_TRAILER_FIELD_INT, &retInt);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_EQ(retInt, PSS_TRAILER_FIELD_LEN);
+  res = verify->update(verify, nullptr);
+  EXPECT_NE(res, 1);
 
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // get string
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest304, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest304, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    char *retStr = nullptr;
-    res = verify->getVerifySpecString(verify, PSS_MD_NAME_STR, &retStr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_STREQ(g_sha256MdName, retStr);
-    res = verify->update(verify, nullptr);
-    EXPECT_NE(res, 1);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  char *retStr = nullptr;
+  res = verify->getVerifySpecString(verify, PSS_MD_NAME_STR, &retStr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_STREQ(g_sha256MdName, retStr);
+  res = verify->update(verify, nullptr);
+  EXPECT_NE(res, 1);
 
-    HcfFree(retStr);
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(retStr);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest305, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest305, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    char *retStr = nullptr;
-    res = verify->getVerifySpecString(verify, PSS_MGF_NAME_STR, &retStr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_STREQ(g_mgf1Name, retStr);
-    res = verify->update(verify, nullptr);
-    EXPECT_NE(res, 1);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  char *retStr = nullptr;
+  res = verify->getVerifySpecString(verify, PSS_MGF_NAME_STR, &retStr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_STREQ(g_mgf1Name, retStr);
+  res = verify->update(verify, nullptr);
+  EXPECT_NE(res, 1);
 
-    HcfFree(retStr);
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(retStr);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest306, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest306, TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    char *retStr = nullptr;
-    res = verify->getVerifySpecString(verify, PSS_MGF1_MD_STR, &retStr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_STREQ(g_sha256MdName, retStr);
-    res = verify->update(verify, nullptr);
-    EXPECT_NE(res, 1);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  char *retStr = nullptr;
+  res = verify->getVerifySpecString(verify, PSS_MGF1_MD_STR, &retStr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_STREQ(g_sha256MdName, retStr);
+  res = verify->update(verify, nullptr);
+  EXPECT_NE(res, 1);
 
-    HcfFree(retStr);
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(retStr);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // incorrect case : pkcs1 set pss saltLen
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest307, TestSize.Level3)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest307, TestSize.Level3) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PKCS1|SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PKCS1|SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
-    EXPECT_NE(res, HCF_SUCCESS);
-    res = verify->update(verify, nullptr);
-    EXPECT_NE(res, 1);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
+  EXPECT_NE(res, HCF_SUCCESS);
+  res = verify->update(verify, nullptr);
+  EXPECT_NE(res, 1);
 
-    HcfObjDestroy(verify);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(verify);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest308, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa verify test aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest308, TestSize.Level0) {
+  uint8_t plan[] =
+      "this is rsa verify test "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &input, &verifyData);
-    HcfObjDestroy(sign);
+  HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &input, &verifyData);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PKCS1|SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &input, &verifyData);
-    EXPECT_EQ(res, 1);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PKCS1|SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &input, &verifyData);
+  EXPECT_EQ(res, 1);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 // old key and test update setSignSpecInt func
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest001, TestSize.Level0)
-{
-    uint8_t plan1[] = "this is rsa verify test plane1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    uint8_t plan2[] = "this is rsa verify test plane2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    HcfAsyKeyGenerator *generator = nullptr;
-    int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest001, TestSize.Level0) {
+  uint8_t plan1[] =
+      "this is rsa verify test plane1 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  uint8_t plan2[] =
+      "this is rsa verify test plane2 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  HcfAsyKeyGenerator *generator = nullptr;
+  int32_t res = HcfAsyKeyGeneratorCreate("RSA2048|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfPubKey *pubkey = keyPair->pubKey;
-    HcfPriKey *prikey = keyPair->priKey;
+  HcfPubKey *pubkey = keyPair->pubKey;
+  HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
-    HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, prikey);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
+  HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, prikey);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    // set sign pss saltlen
-    res = sign->setSignSpecInt(sign, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->update(sign, &input);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &inputEx, &verifyData);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(sign);
+  // set sign pss saltlen
+  res = sign->setSignSpecInt(sign, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->update(sign, &input);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &inputEx, &verifyData);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, pubkey);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, pubkey);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    // set verify attribute
-    res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  // set verify attribute
+  res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = verify->update(verify, &input);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &inputEx, &verifyData);
-    // true == 1
-    EXPECT_EQ(res, 1);
-    HcfObjDestroy(verify);
+  res = verify->update(verify, &input);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &inputEx, &verifyData);
+  // true == 1
+  EXPECT_EQ(res, 1);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest002, TestSize.Level0)
-{
-    uint8_t plan1[] = "this is rsa verify test plane1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    uint8_t plan2[] = "this is rsa verify test plane2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    int32_t res = HCF_SUCCESS;
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest002, TestSize.Level0) {
+  uint8_t plan1[] =
+      "this is rsa verify test plane1 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  uint8_t plan2[] =
+      "this is rsa verify test plane2 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  int32_t res = HCF_SUCCESS;
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
-    HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    // set sign pss saltlen
-    res = sign->setSignSpecInt(sign, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->init(sign, nullptr, keyPair->priKey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->update(sign, &input);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &inputEx, &verifyData);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(sign);
+  HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
+  HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  // set sign pss saltlen
+  res = sign->setSignSpecInt(sign, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->init(sign, nullptr, keyPair->priKey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->update(sign, &input);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &inputEx, &verifyData);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, keyPair->pubKey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    // set verify attribute
-    res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->update(verify, &input);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &inputEx, &verifyData);
-    // true == 1
-    EXPECT_EQ(res, 1);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, keyPair->pubKey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  // set verify attribute
+  res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->update(verify, &input);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &inputEx, &verifyData);
+  // true == 1
+  EXPECT_EQ(res, 1);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // test verify pss signature, sign after init and verify before init.
-HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest003, TestSize.Level0)
-{
-    uint8_t plan1[] = "this is rsa verify test plane1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    uint8_t plan2[] = "this is rsa verify test plane2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
-    int32_t res = HCF_SUCCESS;
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest003, TestSize.Level0) {
+  uint8_t plan1[] =
+      "this is rsa verify test plane1 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  uint8_t plan2[] =
+      "this is rsa verify test plane2 "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.";
+  int32_t res = HCF_SUCCESS;
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
-    HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
-    HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfSign *sign = nullptr;
-    res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
+  HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
+  HcfBlob verifyData = {.data = nullptr, .len = 0};
+  HcfSign *sign = nullptr;
+  res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = sign->init(sign, nullptr, keyPair->priKey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->setSignSpecInt(sign, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->update(sign, &input);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = sign->sign(sign, &inputEx, &verifyData);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(sign);
+  res = sign->init(sign, nullptr, keyPair->priKey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->setSignSpecInt(sign, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->update(sign, &input);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = sign->sign(sign, &inputEx, &verifyData);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(sign);
 
-    HcfVerify *verify = nullptr;
-    res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    // set verify attribute
-    res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, keyPair->pubKey);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->update(verify, &input);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->verify(verify, &inputEx, &verifyData);
-    // true == 1
-    EXPECT_EQ(res, 1);
-    HcfObjDestroy(verify);
+  HcfVerify *verify = nullptr;
+  res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  // set verify attribute
+  res = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, PSS_NORMAL_SALTLEN);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->init(verify, nullptr, keyPair->pubKey);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->update(verify, &input);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = verify->verify(verify, &inputEx, &verifyData);
+  // true == 1
+  EXPECT_EQ(res, 1);
+  HcfObjDestroy(verify);
 
-    HcfFree(verifyData.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(verifyData.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
-}
+} // namespace

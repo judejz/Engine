@@ -18,8 +18,7 @@
 #include "runtime/jit/profiling_data.h"
 
 namespace panda::test {
-class ProfilingRunnerTest : public testing::Test {
-};
+class ProfilingRunnerTest : public testing::Test {};
 
 static constexpr auto SOURCE = R"(
 .function void main() <static> {

@@ -16,39 +16,31 @@
 #define LOG_TAG "AudioEffectRotation"
 #endif
 
-#include "audio_effect_chain_adapter.h"
 #include "audio_effect_rotation.h"
+#include "audio_effect_chain_adapter.h"
 #include "audio_effect_log.h"
 
 namespace OHOS {
 namespace AudioStandard {
 #ifdef WINDOW_MANAGER_ENABLE
-AudioEffectRotation::AudioEffectRotation()
-{
-    AUDIO_DEBUG_LOG("created!");
-    rotationState_ = 0;
+AudioEffectRotation::AudioEffectRotation() {
+  AUDIO_DEBUG_LOG("created!");
+  rotationState_ = 0;
 }
 
-AudioEffectRotation::~AudioEffectRotation()
-{
-    AUDIO_DEBUG_LOG("destroyed!");
+AudioEffectRotation::~AudioEffectRotation() { AUDIO_DEBUG_LOG("destroyed!"); }
+
+std::shared_ptr<AudioEffectRotation> AudioEffectRotation::GetInstance() {
+  static std::shared_ptr<AudioEffectRotation> effectRotation =
+      std::make_shared<AudioEffectRotation>();
+  return effectRotation;
 }
 
-std::shared_ptr<AudioEffectRotation> AudioEffectRotation::GetInstance()
-{
-    static std::shared_ptr<AudioEffectRotation> effectRotation = std::make_shared<AudioEffectRotation>();
-    return effectRotation;
+void AudioEffectRotation::SetRotation(uint32_t rotationState) {
+  rotationState_ = rotationState;
 }
 
-void AudioEffectRotation::SetRotation(uint32_t rotationState)
-{
-    rotationState_ = rotationState;
-}
-
-uint32_t AudioEffectRotation::GetRotation()
-{
-    return rotationState_;
-}
+uint32_t AudioEffectRotation::GetRotation() { return rotationState_; }
 #endif
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

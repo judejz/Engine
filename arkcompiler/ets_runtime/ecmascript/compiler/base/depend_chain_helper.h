@@ -22,67 +22,54 @@
 
 namespace panda::ecmascript::kungfu {
 class DependChains : public ChunkObject {
-public:struct Node {
-        Node(GateRef gate, Node* next) : gate(gate), next(next) {}
-        GateRef gate;
-        Node *next;
-    };
+public:
+  struct Node {
+    Node(GateRef gate, Node *next) : gate(gate), next(next) {}
+    GateRef gate;
+    Node *next;
+  };
 
-    struct DependChainIterator {
-    public:
-        DependChainIterator(Node* node) : node_(node) {}
+  struct DependChainIterator {
+  public:
+    DependChainIterator(Node *node) : node_(node) {}
 
-        DependChainIterator& operator++()
-        {
-            ASSERT(node_ != nullptr);
-            node_ = node_->next;
-            return *this;
-        }
-
-        bool operator!=(const DependChainIterator& that) const
-        {
-            return node_ != that.node_;
-        }
-
-        GateRef GetCurrentGate()
-        {
-            return node_->gate;
-        }
-    private:
-        Node* node_;
-    };
-
-    DependChains(Chunk* chunk) : chunk_(chunk) {}
-    ~DependChains() = default;
-
-    DependChains* UpdateNode(GateRef gate);
-    bool Equals(DependChains* that);
-    void Merge(DependChains* that);
-    void CopyFrom(DependChains *other)
-    {
-        head_ = other->head_;
-        size_ = other->size_;
-    }
-    
-    GateRef GetHeadGate()
-    {
-        return head_->gate;
+    DependChainIterator &operator++() {
+      ASSERT(node_ != nullptr);
+      node_ = node_->next;
+      return *this;
     }
 
-    DependChainIterator begin()
-    {
-        return DependChainIterator(head_);
+    bool operator!=(const DependChainIterator &that) const {
+      return node_ != that.node_;
     }
 
-    DependChainIterator end()
-    {
-        return DependChainIterator(nullptr);
-    }
+    GateRef GetCurrentGate() { return node_->gate; }
 
-    private:
-        Node *head_{nullptr};
-        size_t size_ {0};
-        Chunk* chunk_;
+  private:
+    Node *node_;
+  };
+
+  DependChains(Chunk *chunk) : chunk_(chunk) {}
+  ~DependChains() = default;
+
+  DependChains *UpdateNode(GateRef gate);
+  bool Equals(DependChains *that);
+  void Merge(DependChains *that);
+  void CopyFrom(DependChains *other) {
+    head_ = other->head_;
+    size_ = other->size_;
+  }
+
+  GateRef GetHeadGate() { return head_->gate; }
+
+  DependChainIterator begin() { return DependChainIterator(head_); }
+
+  DependChainIterator end() { return DependChainIterator(nullptr); }
+
+private:
+  Node *head_{nullptr};
+  size_t size_{0};
+  Chunk *chunk_;
 };
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_DEPEND_CHAIN_HELPER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_DEPEND_CHAIN_HELPER_H

@@ -22,11 +22,11 @@
 namespace OHOS::NetStack::Http {
 class HttpTime {
 public:
-    static time_t StrTimeToTimestamp(const std::string &time_str);
+  static time_t StrTimeToTimestamp(const std::string &time_str);
 
-    static time_t GetNowTimeSeconds();
+  static time_t GetNowTimeSeconds();
 
-    static std::string GetNowTimeGMT();
+  static std::string GetNowTimeGMT();
 };
 } // namespace OHOS::NetStack::Http
 #endif // HTTP_TIME_H

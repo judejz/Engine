@@ -51,8 +51,8 @@ public:
     }
 
     static const OffsetF CalcIndicatrFrameOffSet(const RefPtr<SwiperLayoutProperty>& swiperLayoutProperty,
-                                                const RefPtr<SwiperIndicatorLayoutProperty>& indicatorLayoutProperty,
-                                                float indicatorWidth, float indicatorHeight)
+        const RefPtr<SwiperIndicatorLayoutProperty>& indicatorLayoutProperty, float indicatorWidth,
+        float indicatorHeight)
     {
         auto direction = Axis::HORIZONTAL;
         float swiperPaddingLeft = 0.0f;
@@ -94,12 +94,10 @@ public:
             swiperHeight = layoutConstraint->parentIdealSize.Height().value_or(0.0f);
         }
 
-        return OffsetF {CalcIndicatrOffSetX(left, right, swiperPaddingLeft, swiperPaddingRight,
-                                            borderWidthLeft, borderWidthRight,
-                                            swiperWidth, indicatorWidth, direction),
-                        CalcIndicatrOffsetY(top, bottom, swiperPaddingTop, swiperPaddingBottom,
-                                            borderWidthTop, borderWidthBottom,
-                                            swiperHeight, indicatorHeight, direction)};
+        return OffsetF { CalcIndicatrOffSetX(left, right, swiperPaddingLeft, swiperPaddingRight, borderWidthLeft,
+                             borderWidthRight, swiperWidth, indicatorWidth, direction),
+            CalcIndicatrOffsetY(top, bottom, swiperPaddingTop, swiperPaddingBottom, borderWidthTop, borderWidthBottom,
+                swiperHeight, indicatorHeight, direction) };
     }
 
     static float GetValidEdgeLength(float swiperLength, float indicatorLength, const Dimension& edge)
@@ -130,9 +128,8 @@ public:
 
 private:
     static float CalcIndicatrOffSetX(const std::optional<Dimension>& left, const std::optional<Dimension>& right,
-                                    float swiperPaddingLeft, float swiperPaddingRight,
-                                    float borderWidthLeft, float borderWidthRight,
-                                    float swiperWidth, float indicatorWidth, const Axis& direction)
+        float swiperPaddingLeft, float swiperPaddingRight, float borderWidthLeft, float borderWidthRight,
+        float swiperWidth, float indicatorWidth, const Axis& direction)
     {
         float offsetX = 0.0f;
         if (left.has_value() && GreatOrEqual(left.value().Value(), 0)) {
@@ -143,8 +140,9 @@ private:
             offsetX = swiperWidth - indicatorWidth - rightValue - swiperPaddingRight - borderWidthRight;
         } else {
             if (direction == Axis::HORIZONTAL) {
-                offsetX = (swiperWidth - swiperPaddingRight - borderWidthRight +
-                    swiperPaddingLeft + borderWidthLeft - indicatorWidth) * 0.5f;
+                offsetX = (swiperWidth - swiperPaddingRight - borderWidthRight + swiperPaddingLeft + borderWidthLeft -
+                              indicatorWidth) *
+                          0.5f;
             } else {
                 offsetX = swiperWidth - indicatorWidth - swiperPaddingRight - borderWidthRight;
             }
@@ -153,9 +151,8 @@ private:
     }
 
     static float CalcIndicatrOffsetY(const std::optional<Dimension>& top, const std::optional<Dimension>& bottom,
-                                    float swiperPaddingTop, float swiperPaddingBottom,
-                                    float borderWidthTop, float borderWidthBottom,
-                                    float swiperHeight, float indicatorHeight, const Axis& direction)
+        float swiperPaddingTop, float swiperPaddingBottom, float borderWidthTop, float borderWidthBottom,
+        float swiperHeight, float indicatorHeight, const Axis& direction)
     {
         float offsetY = 0.0f;
         if (top.has_value() && GreatOrEqual(top.value().Value(), 0)) {
@@ -168,8 +165,9 @@ private:
             if (direction == Axis::HORIZONTAL) {
                 offsetY = swiperHeight - indicatorHeight - swiperPaddingBottom - borderWidthBottom;
             } else {
-                offsetY = (swiperHeight - swiperPaddingBottom - borderWidthBottom +
-                    swiperPaddingTop + borderWidthTop - indicatorHeight) * 0.5f;
+                offsetY = (swiperHeight - swiperPaddingBottom - borderWidthBottom + swiperPaddingTop + borderWidthTop -
+                              indicatorHeight) *
+                          0.5f;
             }
         }
         return offsetY;

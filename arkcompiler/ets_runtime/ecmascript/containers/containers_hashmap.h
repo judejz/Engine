@@ -22,22 +22,22 @@
 namespace panda::ecmascript::containers {
 class ContainersHashMap : public base::BuiltinsBase {
 public:
-    static JSTaggedValue HashMapConstructor(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue HasKey(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue HasValue(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Replace(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Keys(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Values(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Entries(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Set(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue SetAll(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Remove(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Get(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Clear(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetLength(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue IsEmpty(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue HashMapConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue HasKey(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue HasValue(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Replace(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Keys(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Values(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Entries(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Set(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue SetAll(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Remove(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Get(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Clear(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLength(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue IsEmpty(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::containers
-#endif  // ECMASCRIPT_CONTAINERS_CONTAINERS_HASHMAP_H
+} // namespace panda::ecmascript::containers
+#endif // ECMASCRIPT_CONTAINERS_CONTAINERS_HASHMAP_H

@@ -25,8 +25,7 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsMatrix final {
 public:
-    explicit JsMatrix(std::shared_ptr<Matrix> matrix)
-        : m_matrix(matrix) {};
+    explicit JsMatrix(std::shared_ptr<Matrix> matrix) : m_matrix(matrix) {};
     ~JsMatrix();
 
     static napi_value Init(napi_env env, napi_value exportObj);
@@ -56,8 +55,8 @@ public:
 
     std::shared_ptr<Matrix> GetMatrix();
     static napi_value GetAll(napi_env env, napi_callback_info info);
-private:
 
+private:
     napi_value OnGetValue(napi_env env, napi_callback_info info);
     napi_value OnPostRotate(napi_env env, napi_callback_info info);
     napi_value OnPostTranslate(napi_env env, napi_callback_info info);
