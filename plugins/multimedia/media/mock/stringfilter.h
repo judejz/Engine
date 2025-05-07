@@ -22,26 +22,26 @@ namespace OHOS {
 namespace HiviewDFX {
 class StringFilter {
 public:
-    StringFilter();
-    ~StringFilter() {}
-    // Transform special char to escaped form ("lookup table" method)
-    std::string EscapeToRaw(const std::string &text);
-    // Check lexical ("finite state machine" method)
-    bool IsValidName(const std::string &text, unsigned int maxSize);
-    static StringFilter& GetInstance();
+  StringFilter();
+  ~StringFilter() {}
+  // Transform special char to escaped form ("lookup table" method)
+  std::string EscapeToRaw(const std::string &text);
+  // Check lexical ("finite state machine" method)
+  bool IsValidName(const std::string &text, unsigned int maxSize);
+  static StringFilter &GetInstance();
 
 private:
-    static constexpr int CHAR_RANGE = 128;
-    static constexpr int MAP_STR_LEN = 3;
+  static constexpr int CHAR_RANGE = 128;
+  static constexpr int MAP_STR_LEN = 3;
 
-    static constexpr int STATE_NUM = 2;
-    static constexpr int STATE_BEGIN = 0;
-    static constexpr int STATE_RUN = 1;
-    static constexpr int STATE_STOP = -1;
+  static constexpr int STATE_NUM = 2;
+  static constexpr int STATE_BEGIN = 0;
+  static constexpr int STATE_RUN = 1;
+  static constexpr int STATE_STOP = -1;
 
-    static char charTab_[CHAR_RANGE][MAP_STR_LEN];
-    static int statTab_[STATE_NUM][CHAR_RANGE];
-    static StringFilter filter_;
+  static char charTab_[CHAR_RANGE][MAP_STR_LEN];
+  static int statTab_[STATE_NUM][CHAR_RANGE];
+  static StringFilter filter_;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

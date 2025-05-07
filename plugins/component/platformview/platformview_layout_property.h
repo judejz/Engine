@@ -21,27 +21,24 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT PlatformViewLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(PlatformViewLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(PlatformViewLayoutProperty, LayoutProperty);
 
 public:
-    PlatformViewLayoutProperty() = default;
+  PlatformViewLayoutProperty() = default;
 
-    ~PlatformViewLayoutProperty() override = default;
+  ~PlatformViewLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<PlatformViewLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<PlatformViewLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-    }
-    
+  void Reset() override { LayoutProperty::Reset(); }
+
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(PlatformViewLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(PlatformViewLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORMVIEW_LAYOUT_PROPERTY_H

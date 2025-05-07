@@ -19,26 +19,21 @@
 #include "log.h"
 
 namespace OHOS::Plugin {
-std::unique_ptr<Trace> Trace::Create()
-{
-    return std::make_unique<TraceImpl>();
-}
+std::unique_ptr<Trace> Trace::Create() { return std::make_unique<TraceImpl>(); }
 
-void TraceImpl::AsyncTraceBegin(int32_t taskId, const char* name)
-{
+void TraceImpl::AsyncTraceBegin(int32_t taskId, const char *name) {
 #if defined(__ANDROID_API__) && __ANDROID_API__ >= 29
-    ATrace_beginAsyncSection(name, taskId);
-#else defined(__ANDROID_API__) && __ANDROID_API__>=23 && __ANDROID_API__ < 29
-    ATrace_beginSection(name);
+  ATrace_beginAsyncSection(name, taskId);
+#else defined(__ANDROID_API__) && __ANDROID_API__ >= 23 && __ANDROID_API__ < 29
+  ATrace_beginSection(name);
 #endif
 }
 
-void TraceImpl::AsyncTraceEnd(int32_t taskId, const char* name)
-{
+void TraceImpl::AsyncTraceEnd(int32_t taskId, const char *name) {
 #if defined(__ANDROID_API__) && __ANDROID_API__ >= 29
-    ATrace_endAsyncSection(name, taskId);
-#else defined(__ANDROID_API__) && __ANDROID_API__>=23 && __ANDROID_API__ < 29
-    ATrace_endSection();
+  ATrace_endAsyncSection(name, taskId);
+#else defined(__ANDROID_API__) && __ANDROID_API__ >= 23 && __ANDROID_API__ < 29
+  ATrace_endSection();
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace OHOS::Plugin

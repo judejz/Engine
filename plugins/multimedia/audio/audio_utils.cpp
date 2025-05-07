@@ -18,9 +18,6 @@
 namespace OHOS {
 namespace AudioStandard {
 
-bool PermissionUtil::VerifySelfPermission()
-{
-    return true;
-}
+bool PermissionUtil::VerifySelfPermission() { return true; }
 } // namespace AudioStandard
 } // namespace OHOS

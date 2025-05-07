@@ -25,12 +25,13 @@ namespace Global {
 namespace I18n {
 class NAPIUtils {
 public:
-    static std::string GetString(napi_env &env, napi_value &value, int32_t &code);
-    static bool GetStringArrayFromJsParam(
-        napi_env env, napi_value &jsArray, const std::string& valueName, std::vector<std::string> &strArray);
-    static napi_value CreateString(napi_env env, const std::string &str);
-    static void VerifyType(napi_env env, const std::string& valueName, const std::string& type,
-        napi_value argv);
+  static std::string GetString(napi_env &env, napi_value &value, int32_t &code);
+  static bool GetStringArrayFromJsParam(napi_env env, napi_value &jsArray,
+                                        const std::string &valueName,
+                                        std::vector<std::string> &strArray);
+  static napi_value CreateString(napi_env env, const std::string &str);
+  static void VerifyType(napi_env env, const std::string &valueName,
+                         const std::string &type, napi_value argv);
 };
 
 } // namespace I18n

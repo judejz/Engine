@@ -15,10 +15,10 @@
 #ifndef GLOBAL_i18n_COLLATOR_H
 #define GLOBAL_i18n_COLLATOR_H
 
-#include <string>
 #include <map>
-#include <vector>
 #include <set>
+#include <string>
+#include <vector>
 
 #include "locale_info.h"
 #include "memory"
@@ -30,45 +30,47 @@ namespace OHOS {
 namespace Global {
 namespace I18n {
 typedef enum CompareResult {
-    INVALID = -2,
-    SMALLER,
-    EQUAL,
-    GREATER,
+  INVALID = -2,
+  SMALLER,
+  EQUAL,
+  GREATER,
 } CompareResult;
 
 class Collator {
 public:
-    Collator(std::vector<std::string> &localeTags, std::map<std::string, std::string> &options);
-    ~Collator();
-    CompareResult Compare(const std::string &first, const std::string &second);
-    void ResolvedOptions(std::map<std::string, std::string> &options);
+  Collator(std::vector<std::string> &localeTags,
+           std::map<std::string, std::string> &options);
+  ~Collator();
+  CompareResult Compare(const std::string &first, const std::string &second);
+  void ResolvedOptions(std::map<std::string, std::string> &options);
 
 private:
-    std::string localeStr;
-    std::string localeMatcher;
-    std::string usage;
-    std::string sensitivity;
-    std::string ignorePunctuation;
-    std::string numeric;
-    std::string caseFirst;
-    std::string collation;
+  std::string localeStr;
+  std::string localeMatcher;
+  std::string usage;
+  std::string sensitivity;
+  std::string ignorePunctuation;
+  std::string numeric;
+  std::string caseFirst;
+  std::string collation;
 
-    std::unique_ptr<LocaleInfo> localeInfo = nullptr;
-    icu::Locale locale;
-    icu::Collator *collatorPtr = nullptr;
-    bool createSuccess = false;
+  std::unique_ptr<LocaleInfo> localeInfo = nullptr;
+  icu::Locale locale;
+  icu::Collator *collatorPtr = nullptr;
+  bool createSuccess = false;
 
-    std::set<std::string> GetValidLocales();
-    std::string ParseOption(std::map<std::string, std::string> &options, const std::string &key);
-    void ParseAllOptions(std::map<std::string, std::string> &options);
-    bool IsValidCollation(std::string &collation);
-    void SetCollation();
-    void SetUsage();
-    void SetNumeric();
-    void SetCaseFirst();
-    void SetSensitivity();
-    void SetIgnorePunctuation();
-    bool InitCollator();
+  std::set<std::string> GetValidLocales();
+  std::string ParseOption(std::map<std::string, std::string> &options,
+                          const std::string &key);
+  void ParseAllOptions(std::map<std::string, std::string> &options);
+  bool IsValidCollation(std::string &collation);
+  void SetCollation();
+  void SetUsage();
+  void SetNumeric();
+  void SetCaseFirst();
+  void SetSensitivity();
+  void SetIgnorePunctuation();
+  bool InitCollator();
 };
 } // namespace I18n
 } // namespace Global

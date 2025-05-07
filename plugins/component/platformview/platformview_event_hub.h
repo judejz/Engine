@@ -21,28 +21,28 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 
 namespace OHOS::Ace::NG {
-using ExternalEvent = std::function<void(const std::string&, const uint32_t, const bool)>;
+using ExternalEvent =
+    std::function<void(const std::string &, const uint32_t, const bool)>;
 class PlatformViewEventHub : public EventHub {
-    DECLARE_ACE_TYPE(PlatformViewEventHub, EventHub)
+  DECLARE_ACE_TYPE(PlatformViewEventHub, EventHub)
 
 public:
-    PlatformViewEventHub() = default;
-    ~PlatformViewEventHub() override = default;
+  PlatformViewEventHub() = default;
+  ~PlatformViewEventHub() override = default;
 
-    void SetOnSurfaceInitEvent(ExternalEvent&& surfaceInitEvent)
-    {
-        surfaceInitEvent_ = std::move(surfaceInitEvent);
-    }
+  void SetOnSurfaceInitEvent(ExternalEvent &&surfaceInitEvent) {
+    surfaceInitEvent_ = std::move(surfaceInitEvent);
+  }
 
-    void FireSurfaceInitEvent(const std::string& componentId, const uint32_t nodeId) const
-    {
-        if (surfaceInitEvent_) {
-            surfaceInitEvent_(componentId, nodeId, false);
-        }
+  void FireSurfaceInitEvent(const std::string &componentId,
+                            const uint32_t nodeId) const {
+    if (surfaceInitEvent_) {
+      surfaceInitEvent_(componentId, nodeId, false);
     }
+  }
 
 private:
-    ExternalEvent surfaceInitEvent_;
+  ExternalEvent surfaceInitEvent_;
 };
 } // namespace OHOS::Ace::NG
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORMVIEW_EVENT_HUB_H

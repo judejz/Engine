@@ -21,11 +21,11 @@
 namespace OHOS::Plugin {
 class WebMessagePortAndroid : public WebMessagePort {
 public:
-    WebMessagePortAndroid(int32_t webId, const std::string& portHandle);
-    ~WebMessagePortAndroid() = default;
-    void ClosePort() override;
-    ErrCode PostMessageEvent(const std::string& webMessage) override;
-    ErrCode OnMessageEvent() override;
+  WebMessagePortAndroid(int32_t webId, const std::string &portHandle);
+  ~WebMessagePortAndroid() = default;
+  void ClosePort() override;
+  ErrCode PostMessageEvent(const std::string &webMessage) override;
+  ErrCode OnMessageEvent() override;
 };
 } // namespace OHOS::Plugin
 

@@ -23,12 +23,12 @@
 namespace OHOS::Plugin {
 class RunningLockImpl final : public RunningLock {
 public:
-    RunningLockImpl(const std::string &name, RunningLockType type);
-    ~RunningLockImpl() override = default;
-    void Init(RunningLockAsyncCallbackInfo *ptr) override;
-    bool IsUsed() override;
-    void Lock(uint32_t timeOutMs = 0) override;
-    void UnLock() override;
+  RunningLockImpl(const std::string &name, RunningLockType type);
+  ~RunningLockImpl() override = default;
+  void Init(RunningLockAsyncCallbackInfo *ptr) override;
+  bool IsUsed() override;
+  void Lock(uint32_t timeOutMs = 0) override;
+  void UnLock() override;
 };
-}  // namespace OHOS::Plugin
-#endif  // PLUGINS_RUNNINGLOCK_IOS_RUNNINGLOCK_IMPL_H
+} // namespace OHOS::Plugin
+#endif // PLUGINS_RUNNINGLOCK_IOS_RUNNINGLOCK_IMPL_H

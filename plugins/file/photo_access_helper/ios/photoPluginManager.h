@@ -16,7 +16,7 @@
 #import <Foundation/Foundation.h>
 #import <Photos/Photos.h>
 
-typedef void(^CallBack)(NSArray<NSString *> * _Nonnull results, int errorCode);
+typedef void (^CallBack)(NSArray<NSString *> *_Nonnull results, int errorCode);
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -24,22 +24,25 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (instancetype)shareManager;
 
--(void)startPhotoPickerIosWithType:(NSString *)type callBack:(CallBack)photoPickerResult;
+- (void)startPhotoPickerIosWithType:(NSString *)type
+                           callBack:(CallBack)photoPickerResult;
 
 - (BOOL)checkPhotoPermission;
 
--(PHFetchResult *)getPhotoFetchResultPredicate:(NSString *)predicate
-                                    fetchLimit:(int)fetchLimit
-                                        offset:(int)offset
-                                       sortKey:(NSDictionary<NSString *, NSNumber *> *)sortDic
-                               localIdentifier:(NSString *)localIdentifier;
+- (PHFetchResult *)
+    getPhotoFetchResultPredicate:(NSString *)predicate
+                      fetchLimit:(int)fetchLimit
+                          offset:(int)offset
+                         sortKey:(NSDictionary<NSString *, NSNumber *> *)sortDic
+                 localIdentifier:(NSString *)localIdentifier;
 
--(PHFetchResult *)getAlbumFetchResultLimit:(int)fetchLimit
-                                    offset:(int)offset
-                                   sortKey:(NSDictionary<NSString *, NSNumber *> *)sortDic
-                                 albumType:(int)albumType
-                              albumSubType:(long long)albumSubType;
-                             
+- (PHFetchResult *)
+    getAlbumFetchResultLimit:(int)fetchLimit
+                      offset:(int)offset
+                     sortKey:(NSDictionary<NSString *, NSNumber *> *)sortDic
+                   albumType:(int)albumType
+                albumSubType:(long long)albumSubType;
+
 @end
 
 NS_ASSUME_NONNULL_END

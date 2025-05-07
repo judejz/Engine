@@ -15,83 +15,91 @@
 
 #ifndef PLUGINS_REQUEST_JS_TASK_H
 #define PLUGINS_REQUEST_JS_TASK_H
-#include <map>
-#include <string>
-#include <vector>
-#include <unordered_set>
 #include "async_call.h"
 #include "constant.h"
 #include "i_task.h"
 #include "js_notify.h"
 #include "napi/native_api.h"
 #include "napi_utils.h"
+#include <map>
+#include <string>
+#include <unordered_set>
+#include <vector>
 
 namespace OHOS::Plugin::Request {
 class JsTask final {
 public:
-    JsTask() = default;
-    ~JsTask() = default;
-    JsTask(JsTask const &) = delete;
-    void operator=(JsTask const &) = delete;
-    JsTask(JsTask &&) = delete;
-    JsTask &operator=(JsTask &&) = delete;
+  JsTask() = default;
+  ~JsTask() = default;
+  JsTask(JsTask const &) = delete;
+  void operator=(JsTask const &) = delete;
+  JsTask(JsTask &&) = delete;
+  JsTask &operator=(JsTask &&) = delete;
 
-    static napi_value On(napi_env env, napi_callback_info info);
-    static napi_value Off(napi_env env, napi_callback_info info);
-    static napi_value Pause(napi_env env, napi_callback_info info);
-    static napi_value QueryMimeType(napi_env env, napi_callback_info info);
-    static napi_value Query(napi_env env, napi_callback_info info);
-    static napi_value Remove(napi_env env, napi_callback_info info);
-    static napi_value Resume(napi_env env, napi_callback_info info);
-    static napi_value Start(napi_env env, napi_callback_info info);
-    static napi_value Stop(napi_env env, napi_callback_info info);
-    static std::map<Reason, DownloadErrorCode> failMap_;
-
-private:
-    struct JsParam {
-        std::string type = "";
-        napi_value callback = nullptr;
-        ITask *task = nullptr;
-    };
-    enum { BOOL_RES, STR_RES, INFO_RES };
-    struct ExecContext : public AsyncCall::Context {
-        ITask *task = nullptr;
-        bool boolRes = false;
-        std::string strRes = "";
-        DownloadInfo infoRes {};
-    };
-
-    using Event = std::function<int32_t(const std::shared_ptr<ExecContext> &)>;
-    static napi_value Exec(napi_env env, napi_callback_info info, const std::string &execType);
-
-    static int32_t StartExec(const std::shared_ptr<ExecContext> &context);
-    static int32_t StopExec(const std::shared_ptr<ExecContext> &context);
-    static int32_t PauseExec(const std::shared_ptr<ExecContext> &context);
-    static int32_t QueryMimeTypeExec(const std::shared_ptr<ExecContext> &context);
-    static int32_t QueryExec(const std::shared_ptr<ExecContext> &context);
-    static int32_t RemoveExec(const std::shared_ptr<ExecContext> &context);
-    static int32_t ResumeExec(const std::shared_ptr<ExecContext> &context);
-
-    static napi_status ParseInputParameters(napi_env env, size_t argc, napi_value self,
-        const std::shared_ptr<ExecContext> &context);
-    static ExceptionError ParseOnOffParameters(napi_env env, napi_callback_info info, bool IsRequiredParam,
-        JsParam &jsParam);
-    static napi_status GetResult(napi_env env, const std::shared_ptr<ExecContext> &context,
-        const std::string &execType, napi_value &result);
-    static void GetDownloadInfo(const TaskInfo &infoRes, DownloadInfo &info);
-    static bool IsSupportType(const std::string &type, Version version);
-    static void UnifiedType(std::string &type);
-    static std::shared_ptr<JsNotify> CreateNotify(napi_env env,
-        const std::string &type, napi_value callback, Version version, Action action);
+  static napi_value On(napi_env env, napi_callback_info info);
+  static napi_value Off(napi_env env, napi_callback_info info);
+  static napi_value Pause(napi_env env, napi_callback_info info);
+  static napi_value QueryMimeType(napi_env env, napi_callback_info info);
+  static napi_value Query(napi_env env, napi_callback_info info);
+  static napi_value Remove(napi_env env, napi_callback_info info);
+  static napi_value Resume(napi_env env, napi_callback_info info);
+  static napi_value Start(napi_env env, napi_callback_info info);
+  static napi_value Stop(napi_env env, napi_callback_info info);
+  static std::map<Reason, DownloadErrorCode> failMap_;
 
 private:
-    static std::unordered_set<std::string> supportEventsV10_;
-    static std::unordered_set<std::string> supportEventsV9_;
-    static std::map<std::string, Event> functionMap_;
-    static std::map<std::string, uint32_t> resMap_;
-    static std::map<State, DownloadStatus> stateMap_;
-    static std::mutex listenerMutex_;
-    static std::map<std::string, std::vector<std::shared_ptr<JsNotify>>> listenerMap_;
+  struct JsParam {
+    std::string type = "";
+    napi_value callback = nullptr;
+    ITask *task = nullptr;
+  };
+  enum { BOOL_RES, STR_RES, INFO_RES };
+  struct ExecContext : public AsyncCall::Context {
+    ITask *task = nullptr;
+    bool boolRes = false;
+    std::string strRes = "";
+    DownloadInfo infoRes{};
+  };
+
+  using Event = std::function<int32_t(const std::shared_ptr<ExecContext> &)>;
+  static napi_value Exec(napi_env env, napi_callback_info info,
+                         const std::string &execType);
+
+  static int32_t StartExec(const std::shared_ptr<ExecContext> &context);
+  static int32_t StopExec(const std::shared_ptr<ExecContext> &context);
+  static int32_t PauseExec(const std::shared_ptr<ExecContext> &context);
+  static int32_t QueryMimeTypeExec(const std::shared_ptr<ExecContext> &context);
+  static int32_t QueryExec(const std::shared_ptr<ExecContext> &context);
+  static int32_t RemoveExec(const std::shared_ptr<ExecContext> &context);
+  static int32_t ResumeExec(const std::shared_ptr<ExecContext> &context);
+
+  static napi_status
+  ParseInputParameters(napi_env env, size_t argc, napi_value self,
+                       const std::shared_ptr<ExecContext> &context);
+  static ExceptionError ParseOnOffParameters(napi_env env,
+                                             napi_callback_info info,
+                                             bool IsRequiredParam,
+                                             JsParam &jsParam);
+  static napi_status GetResult(napi_env env,
+                               const std::shared_ptr<ExecContext> &context,
+                               const std::string &execType, napi_value &result);
+  static void GetDownloadInfo(const TaskInfo &infoRes, DownloadInfo &info);
+  static bool IsSupportType(const std::string &type, Version version);
+  static void UnifiedType(std::string &type);
+  static std::shared_ptr<JsNotify> CreateNotify(napi_env env,
+                                                const std::string &type,
+                                                napi_value callback,
+                                                Version version, Action action);
+
+private:
+  static std::unordered_set<std::string> supportEventsV10_;
+  static std::unordered_set<std::string> supportEventsV9_;
+  static std::map<std::string, Event> functionMap_;
+  static std::map<std::string, uint32_t> resMap_;
+  static std::map<State, DownloadStatus> stateMap_;
+  static std::mutex listenerMutex_;
+  static std::map<std::string, std::vector<std::shared_ptr<JsNotify>>>
+      listenerMap_;
 };
 } // namespace OHOS::Plugin::Request
 

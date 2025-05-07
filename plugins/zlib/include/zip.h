@@ -37,104 +37,80 @@ class WriterDelegate;
 // All parameters paths are expected to be absolute.
 class FileAccessor {
 public:
-    virtual ~FileAccessor() = default;
+  virtual ~FileAccessor() = default;
 
-    struct DirectoryContentEntry {
-        DirectoryContentEntry(const FilePath& path, bool directory) : path(path), isDirectory(directory) {}
-        FilePath path;
-        bool isDirectory = false;
-    };
+  struct DirectoryContentEntry {
+    DirectoryContentEntry(const FilePath &path, bool directory)
+        : path(path), isDirectory(directory) {}
+    FilePath path;
+    bool isDirectory = false;
+  };
 };
 
 class ZipParams {
 public:
-    ZipParams(const FilePath& srcDir, const FilePath& destFile);
+  ZipParams(const FilePath &srcDir, const FilePath &destFile);
 
-    // Does not take ownership of |destFd|.
-    ZipParams(const FilePath& srcDir, int destFd);
-    virtual ~ZipParams() {}
-    int DestFd() const
-    {
-        return destFd_;
-    }
+  // Does not take ownership of |destFd|.
+  ZipParams(const FilePath &srcDir, int destFd);
+  virtual ~ZipParams() {}
+  int DestFd() const { return destFd_; }
 
-    const FilePath& SrcDir() const
-    {
-        return srcDir_;
-    }
+  const FilePath &SrcDir() const { return srcDir_; }
 
-    const FilePath& DestFile() const
-    {
-        return destFile_;
-    }
+  const FilePath &DestFile() const { return destFile_; }
 
-    // Restricts the files actually zipped to the paths listed in
-    // |srcRelativePaths|. They must be relative to the |srcDir| passed in the
-    // constructor and will be used as the file names in the created zip file. All
-    // source paths must be under |srcDir| in the file system hierarchy.
-    void SetFilesTozip(const std::vector<FilePath>& srcRelativePaths)
-    {
-        srcFiles_ = srcRelativePaths;
-    }
-    const std::vector<FilePath>& GetFilesTozip() const
-    {
-        return srcFiles_;
-    }
+  // Restricts the files actually zipped to the paths listed in
+  // |srcRelativePaths|. They must be relative to the |srcDir| passed in the
+  // constructor and will be used as the file names in the created zip file. All
+  // source paths must be under |srcDir| in the file system hierarchy.
+  void SetFilesTozip(const std::vector<FilePath> &srcRelativePaths) {
+    srcFiles_ = srcRelativePaths;
+  }
+  const std::vector<FilePath> &GetFilesTozip() const { return srcFiles_; }
 
-    using FilterCallback = std::function<bool(const FilePath&)>;
-    void SetFilterCallback(FilterCallback filterCallback)
-    {
-        filterCallback_ = filterCallback;
-    }
-    const FilterCallback& GetFilterCallback() const
-    {
-        return filterCallback_;
-    }
+  using FilterCallback = std::function<bool(const FilePath &)>;
+  void SetFilterCallback(FilterCallback filterCallback) {
+    filterCallback_ = filterCallback;
+  }
+  const FilterCallback &GetFilterCallback() const { return filterCallback_; }
 
-    void SetIncludeHiddenFiles(bool includeHiddenFiles)
-    {
-        includeHiddenFiles_ = includeHiddenFiles;
-    }
-    bool GetIncludeHiddenFiles() const
-    {
-        return includeHiddenFiles_;
-    }
+  void SetIncludeHiddenFiles(bool includeHiddenFiles) {
+    includeHiddenFiles_ = includeHiddenFiles;
+  }
+  bool GetIncludeHiddenFiles() const { return includeHiddenFiles_; }
 
-    // Sets a custom file accessor for file operations. Default is to directly
-    // access the files (with fopen and the rest).
-    // Useful in cases where running in a sandbox process and file access has to
-    // go through IPC, for example.
-    void SetFileAccessor(std::unique_ptr<FileAccessor> file_accessor)
-    {
-        fileAccessor_ = std::move(file_accessor);
-    }
-    FileAccessor* GetFileAccessor() const
-    {
-        return fileAccessor_.get();
-    }
+  // Sets a custom file accessor for file operations. Default is to directly
+  // access the files (with fopen and the rest).
+  // Useful in cases where running in a sandbox process and file access has to
+  // go through IPC, for example.
+  void SetFileAccessor(std::unique_ptr<FileAccessor> file_accessor) {
+    fileAccessor_ = std::move(file_accessor);
+  }
+  FileAccessor *GetFileAccessor() const { return fileAccessor_.get(); }
 
 private:
-    FilePath srcDir_;
+  FilePath srcDir_;
 
-    FilePath destFile_;
+  FilePath destFile_;
 
-    int destFd_ = kInvalidPlatformFile;
+  int destFd_ = kInvalidPlatformFile;
 
-    // The relative paths to the files that should be included in the zip file. If
-    // this is empty, all files in |srcDir_| are included.
-    std::vector<FilePath> srcFiles_;
+  // The relative paths to the files that should be included in the zip file. If
+  // this is empty, all files in |srcDir_| are included.
+  std::vector<FilePath> srcFiles_;
 
-    // Filter used to exclude files from the ZIP file. Only effective when
-    // |srcFiles_| is empty.
-    FilterCallback filterCallback_;
+  // Filter used to exclude files from the ZIP file. Only effective when
+  // |srcFiles_| is empty.
+  FilterCallback filterCallback_;
 
-    // Whether hidden files should be included in the ZIP file. Only effective
-    // when |srcFiles_| is empty.
-    bool includeHiddenFiles_ = true;
+  // Whether hidden files should be included in the ZIP file. Only effective
+  // when |srcFiles_| is empty.
+  bool includeHiddenFiles_ = true;
 
-    // Abstraction around file system access used to read files. An implementation
-    // that accesses files directly is provided by default.
-    std::unique_ptr<FileAccessor> fileAccessor_;
+  // Abstraction around file system access used to read files. An implementation
+  // that accesses files directly is provided by default.
+  std::unique_ptr<FileAccessor> fileAccessor_;
 };
 
 // Convenience method for callers who don't need to set up the filter callback.
@@ -147,8 +123,9 @@ private:
 // srcDir = /ziptest/zipdata/zip1/zip1-1.cpp
 // destFile = /ziptest/hapresult/singlefile.zip
 // options is default value.
-bool Zip(const std::string& srcPath, const std::string& destPath, bool includeHiddenFiles, const OPTIONS options,
-    std::shared_ptr<ZlibCallbackInfo> zlibCallbackInfo);
+bool Zip(const std::string &srcPath, const std::string &destPath,
+         bool includeHiddenFiles, const OPTIONS options,
+         std::shared_ptr<ZlibCallbackInfo> zlibCallbackInfo);
 
 // Unzip the contents of zipFile into destDir.
 // example No1
@@ -158,8 +135,9 @@ bool Zip(const std::string& srcPath, const std::string& destPath, bool includeHi
 // srcDir = /ziptest/hapresult/singlefile.zip
 // destFile = /ziptest/hapunzipdir/single
 // options is default value.
-bool Unzip(const std::string& srcFile, const std::string& destFile, const OPTIONS options,
-    std::shared_ptr<ZlibCallbackInfo> zlibCallbackInfo);
+bool Unzip(const std::string &srcFile, const std::string &destFile,
+           const OPTIONS options,
+           std::shared_ptr<ZlibCallbackInfo> zlibCallbackInfo);
 
 } // namespace LIBZIP
 } // namespace AppExecFwk

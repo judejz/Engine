@@ -20,22 +20,25 @@
 #import <SystemConfiguration/SystemConfiguration.h>
 
 typedef NS_ENUM(NSInteger, OHNetStatus) {
-    OHNetStatusUnknown          = -1,
-    OHNetStatusNotReachable     = 0,
-    OHNetStatusReachableViaWWAN = 1,
-    OHNetStatusReachableViaWiFi = 2,
+  OHNetStatusUnknown = -1,
+  OHNetStatusNotReachable = 0,
+  OHNetStatusReachableViaWWAN = 1,
+  OHNetStatusReachableViaWiFi = 2,
 };
 
-FOUNDATION_EXPORT NSString* OHStringFromNetworkReachabilityStatus(OHNetStatus status);
+FOUNDATION_EXPORT NSString *
+OHStringFromNetworkReachabilityStatus(OHNetStatus status);
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface OHNetStatusMonitor : NSObject
 
-@property (readonly, nonatomic, assign) OHNetStatus networkReachabilityStatus;
-@property (readonly, nonatomic, assign, getter = isReachable) BOOL reachable;
-@property (readonly, nonatomic, assign, getter = isReachableViaWWAN) BOOL reachableViaWWAN;
-@property (readonly, nonatomic, assign, getter = isReachableViaWiFi) BOOL reachableViaWiFi;
+@property(readonly, nonatomic, assign) OHNetStatus networkReachabilityStatus;
+@property(readonly, nonatomic, assign, getter=isReachable) BOOL reachable;
+@property(readonly, nonatomic, assign, getter=isReachableViaWWAN)
+    BOOL reachableViaWWAN;
+@property(readonly, nonatomic, assign, getter=isReachableViaWiFi)
+    BOOL reachableViaWiFi;
 
 + (instancetype)sharedMonitor;
 - (void)startMonitoring;

@@ -22,12 +22,13 @@
 namespace OHOS::Plugin {
 class AbilityAccessCtrlImpl final : public AbilityAccessCtrl {
 public:
-    AbilityAccessCtrlImpl() = default;
-    ~AbilityAccessCtrlImpl() override = default;
+  AbilityAccessCtrlImpl() = default;
+  ~AbilityAccessCtrlImpl() override = default;
 
-    bool CheckPermission(const std::string& permission) override;
-    void RequestPermissions(
-        const std::vector<std::string>& permissions, RequestPermissionCallback callback, void* data) override;
+  bool CheckPermission(const std::string &permission) override;
+  void RequestPermissions(const std::vector<std::string> &permissions,
+                          RequestPermissionCallback callback,
+                          void *data) override;
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_ABILIT_ACCESS_CONTROL_ANDROID_JAVA_JNI_IMPL_H

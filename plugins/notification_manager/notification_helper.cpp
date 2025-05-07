@@ -18,36 +18,35 @@
 
 namespace OHOS {
 namespace Notification {
-std::shared_ptr<AnsNotification> notificationPtr = AnsNotification::GetInstance();
+std::shared_ptr<AnsNotification> notificationPtr =
+    AnsNotification::GetInstance();
 void NotificationHelper::PublishNotification(const NotificationRequest &request,
-    void* asynccallbackinfo, NotificationCallback callback)
-{
-    notificationPtr->PublishNotification(request, asynccallbackinfo, callback);
+                                             void *asynccallbackinfo,
+                                             NotificationCallback callback) {
+  notificationPtr->PublishNotification(request, asynccallbackinfo, callback);
 }
 
-ErrorCode NotificationHelper::CancelNotification(const std::string &label, int32_t notificationId)
-{
-    return notificationPtr->CancelNotification(notificationId);
+ErrorCode NotificationHelper::CancelNotification(const std::string &label,
+                                                 int32_t notificationId) {
+  return notificationPtr->CancelNotification(notificationId);
 }
 
-ErrorCode NotificationHelper::CancelAllNotifications()
-{
-    return notificationPtr->CancelAllNotifications();
+ErrorCode NotificationHelper::CancelAllNotifications() {
+  return notificationPtr->CancelAllNotifications();
 }
 
-void NotificationHelper::IsAllowedNotifySelf(void* asynccallbackinfo, EnableNotificationCallback callback)
-{
-    notificationPtr->IsAllowedNotifySelf(asynccallbackinfo, callback);
+void NotificationHelper::IsAllowedNotifySelf(
+    void *asynccallbackinfo, EnableNotificationCallback callback) {
+  notificationPtr->IsAllowedNotifySelf(asynccallbackinfo, callback);
 }
 
-ErrorCode NotificationHelper::SetBadgeNumber(int32_t badgeNumber)
-{
-    return notificationPtr->SetBadgeNumber(badgeNumber);
+ErrorCode NotificationHelper::SetBadgeNumber(int32_t badgeNumber) {
+  return notificationPtr->SetBadgeNumber(badgeNumber);
 }
 
-void NotificationHelper::RequestEnableNotification(void* asynccallbackinfo, NotificationCallback callback)
-{
-    notificationPtr->RequestEnableNotification(asynccallbackinfo, callback);
+void NotificationHelper::RequestEnableNotification(
+    void *asynccallbackinfo, NotificationCallback callback) {
+  notificationPtr->RequestEnableNotification(asynccallbackinfo, callback);
 }
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS

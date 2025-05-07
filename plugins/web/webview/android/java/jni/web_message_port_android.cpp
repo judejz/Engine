@@ -20,20 +20,20 @@ using namespace OHOS::NWebError;
 
 namespace OHOS::Plugin {
 WebMessagePortAndroid::WebMessagePortAndroid(int32_t webId,
-    const std::string& portHandle) : WebMessagePort(webId, portHandle) {}
+                                             const std::string &portHandle)
+    : WebMessagePort(webId, portHandle) {}
 
-void WebMessagePortAndroid::ClosePort()
-{
-    WebviewControllerJni::CloseWebMessagePort(GetWebId(), GetPortHandle());
+void WebMessagePortAndroid::ClosePort() {
+  WebviewControllerJni::CloseWebMessagePort(GetWebId(), GetPortHandle());
 }
 
-ErrCode WebMessagePortAndroid::PostMessageEvent(const std::string& webMessage)
-{
-    return WebviewControllerJni::PostMessageEvent(GetWebId(), GetPortHandle(), webMessage);
+ErrCode WebMessagePortAndroid::PostMessageEvent(const std::string &webMessage) {
+  return WebviewControllerJni::PostMessageEvent(GetWebId(), GetPortHandle(),
+                                                webMessage);
 }
 
-ErrCode WebMessagePortAndroid::OnMessageEvent()
-{
-    return WebviewControllerJni::OnWebMessagePortEvent(GetWebId(), GetPortHandle());
+ErrCode WebMessagePortAndroid::OnMessageEvent() {
+  return WebviewControllerJni::OnWebMessagePortEvent(GetWebId(),
+                                                     GetPortHandle());
 }
 } // namespace OHOS::Plugin

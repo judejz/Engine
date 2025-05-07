@@ -21,12 +21,12 @@
 namespace OHOS::Plugin {
 class RequestPlugin {
 public:
-    RequestPlugin() = default;
-    virtual ~RequestPlugin() = default;
+  RequestPlugin() = default;
+  virtual ~RequestPlugin() = default;
 
-    static std::unique_ptr<RequestPlugin> Create();
+  static std::unique_ptr<RequestPlugin> Create();
 
-    virtual void Download() = 0;
+  virtual void Download() = 0;
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_REQUEST_PLUGIN_REQUEST_PLUGIN_H

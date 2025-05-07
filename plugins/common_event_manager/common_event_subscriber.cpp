@@ -19,15 +19,15 @@ namespace OHOS {
 namespace Plugin {
 CommonEventSubscriber::CommonEventSubscriber() {}
 
-CommonEventSubscriber::CommonEventSubscriber(const CommonEventSubscribeInfo& subscribeInfo)
-    : subscribeInfo_(subscribeInfo)
-{}
+CommonEventSubscriber::CommonEventSubscriber(
+    const CommonEventSubscribeInfo &subscribeInfo)
+    : subscribeInfo_(subscribeInfo) {}
 
 CommonEventSubscriber::~CommonEventSubscriber() {}
 
-const CommonEventSubscribeInfo& CommonEventSubscriber::GetSubscribeInfo() const
-{
-    return subscribeInfo_;
+const CommonEventSubscribeInfo &
+CommonEventSubscriber::GetSubscribeInfo() const {
+  return subscribeInfo_;
 }
 } // namespace Plugin
 } // namespace OHOS

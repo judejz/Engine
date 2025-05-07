@@ -15,13 +15,12 @@
 
 #include "log.h"
 
-#include "wifi_receive_callback.h"
 #include "plugins/wifi_manager/wifi_callback.h"
 #include "plugins/wifi_manager/wifi_device.h"
+#include "wifi_receive_callback.h"
 
 namespace OHOS::Plugin {
-void WifiReceiveCallback::ReceiveCallback(const std::string& key, int code)
-{
-    WifiCallback::GetInstance().SendCallback(key, code);
+void WifiReceiveCallback::ReceiveCallback(const std::string &key, int code) {
+  WifiCallback::GetInstance().SendCallback(key, code);
 }
 } // namespace OHOS::Plugin

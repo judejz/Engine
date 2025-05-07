@@ -15,41 +15,36 @@
 
 #include <cstring>
 
+#include "log.h"
 #include <map>
 #include <mutex>
-#include "log.h"
 
 #include "wifi_device_impl.h"
 #include "wifi_device_jni.h"
 
 namespace OHOS::Plugin {
-std::shared_ptr<WifiDevice> WifiDevice::GetInstance(int systemAbilityId, int instId)
-{
-    return std::make_shared<WifiDeviceImpl>();
+std::shared_ptr<WifiDevice> WifiDevice::GetInstance(int systemAbilityId,
+                                                    int instId) {
+  return std::make_shared<WifiDeviceImpl>();
 }
 
-ErrCode WifiDeviceImpl::GetLinkedInfo(WifiLinkedInfo& info)
-{
-    return WiFiDeviceJni::GetInstance().GetLinkedInfo(info);
+ErrCode WifiDeviceImpl::GetLinkedInfo(WifiLinkedInfo &info) {
+  return WiFiDeviceJni::GetInstance().GetLinkedInfo(info);
 }
 
-ErrCode WifiDeviceImpl::IsWifiActive(bool& bActive)
-{
-    return WiFiDeviceJni::GetInstance().IsWifiActive(bActive);
+ErrCode WifiDeviceImpl::IsWifiActive(bool &bActive) {
+  return WiFiDeviceJni::GetInstance().IsWifiActive(bActive);
 }
 
-ErrCode WifiDeviceImpl::IsConnected(bool& isConnected)
-{
-    return WiFiDeviceJni::GetInstance().IsConnected(isConnected);
+ErrCode WifiDeviceImpl::IsConnected(bool &isConnected) {
+  return WiFiDeviceJni::GetInstance().IsConnected(isConnected);
 }
 
-ErrCode WifiDeviceImpl::On(const std::string& key)
-{
-    return WiFiDeviceJni::GetInstance().On(key);
+ErrCode WifiDeviceImpl::On(const std::string &key) {
+  return WiFiDeviceJni::GetInstance().On(key);
 }
 
-ErrCode WifiDeviceImpl::Off(const std::string& key)
-{
-    return WiFiDeviceJni::GetInstance().Off(key);
+ErrCode WifiDeviceImpl::Off(const std::string &key) {
+  return WiFiDeviceJni::GetInstance().Off(key);
 }
 } // namespace OHOS::Plugin

@@ -21,10 +21,11 @@
 
 namespace OHOS {
 namespace Plugin {
-void CommonEventReceiver::ReceiveCommonEvent(std::string key, std::string action, std::string json)
-{
-    LOGI("CommonEventReceiver ReceiveCommonEvent called.");
-    CommonEvent::GetInstance().ReceiveCommonEvent(key, action, json);
+void CommonEventReceiver::ReceiveCommonEvent(std::string key,
+                                             std::string action,
+                                             std::string json) {
+  LOGI("CommonEventReceiver ReceiveCommonEvent called.");
+  CommonEvent::GetInstance().ReceiveCommonEvent(key, action, json);
 }
 } // namespace Plugin
 } // namespace OHOS

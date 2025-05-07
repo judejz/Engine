@@ -21,14 +21,14 @@
 namespace OHOS::Plugin {
 class I18N {
 public:
-    I18N() = default;
-    virtual ~I18N() = default;
-    static std::unique_ptr<I18N> Create();
-    virtual bool Is24HourClock() = 0;
-    virtual std::string GetSystemLocale();
-    virtual std::string GetSystemLanguage();
-    virtual std::string GetSystemRegion();
-    virtual std::string GetSystemTimezone();
+  I18N() = default;
+  virtual ~I18N() = default;
+  static std::unique_ptr<I18N> Create();
+  virtual bool Is24HourClock() = 0;
+  virtual std::string GetSystemLocale();
+  virtual std::string GetSystemLanguage();
+  virtual std::string GetSystemRegion();
+  virtual std::string GetSystemTimezone();
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_I18N_PLUGIN_I18N_PLUGIN_H

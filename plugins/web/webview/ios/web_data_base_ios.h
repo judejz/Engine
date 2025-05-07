@@ -16,21 +16,25 @@
 #ifndef PLUGINS_WEB_WEBVIEW_IOS_WEB_DATA_BASE_IOS_H
 #define PLUGINS_WEB_WEBVIEW_IOS_WEB_DATA_BASE_IOS_H
 
-#include <memory>
-#include <map>
 #include "web_errors.h"
+#include <map>
+#include <memory>
 
 namespace OHOS::Plugin {
 class WebDataBaseIOS final {
 public:
-    WebDataBaseIOS() = delete;
-    ~WebDataBaseIOS() = delete;
-    static bool ExistHttpAuthCredentials();
-    static ErrCode DeleteHttpAuthCredentials();
-    static ErrCode SaveHttpAuthCredentials(const std::string& host, const std::string& realm,
-        const std::string& username, const char* password);
-    static ErrCode GetHttpAuthCredentials(const std::string& host, const std::string& realm,
-        std::string& username, char* password, uint32_t passwordSize);
+  WebDataBaseIOS() = delete;
+  ~WebDataBaseIOS() = delete;
+  static bool ExistHttpAuthCredentials();
+  static ErrCode DeleteHttpAuthCredentials();
+  static ErrCode SaveHttpAuthCredentials(const std::string &host,
+                                         const std::string &realm,
+                                         const std::string &username,
+                                         const char *password);
+  static ErrCode GetHttpAuthCredentials(const std::string &host,
+                                        const std::string &realm,
+                                        std::string &username, char *password,
+                                        uint32_t passwordSize);
 };
 } // namespace OHOS::Plugin
 #endif

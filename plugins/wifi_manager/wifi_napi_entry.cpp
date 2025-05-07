@@ -23,39 +23,38 @@
 
 namespace OHOS::Plugin {
 #ifdef ANDROID_PLATFORM
-static void WifiManagerPluginJniRegister()
-{
-    const char className[] = "ohos.ace.plugin.wifimanager.WifiDevicePlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&WiFiDeviceJni::Register, className);
+static void WifiManagerPluginJniRegister() {
+  const char className[] = "ohos.ace.plugin.wifimanager.WifiDevicePlugin";
+  ARKUI_X_Plugin_RegisterJavaPlugin(&WiFiDeviceJni::Register, className);
 }
 #endif
-static napi_value Init(napi_env env, napi_value exports)
-{
-    napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("isWifiActive", IsWifiActive),
-        DECLARE_NAPI_FUNCTION("getLinkedInfo", GetLinkedInfo),
-        DECLARE_NAPI_FUNCTION("on", On),
-        DECLARE_NAPI_FUNCTION("off", Off),
-        DECLARE_NAPI_FUNCTION("isConnected", IsConnected),
-    };
+static napi_value Init(napi_env env, napi_value exports) {
+  napi_property_descriptor desc[] = {
+      DECLARE_NAPI_FUNCTION("isWifiActive", IsWifiActive),
+      DECLARE_NAPI_FUNCTION("getLinkedInfo", GetLinkedInfo),
+      DECLARE_NAPI_FUNCTION("on", On),
+      DECLARE_NAPI_FUNCTION("off", Off),
+      DECLARE_NAPI_FUNCTION("isConnected", IsConnected),
+  };
 
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(napi_property_descriptor), desc));
-    return exports;
+  NAPI_CALL(env, napi_define_properties(
+                     env, exports,
+                     sizeof(desc) / sizeof(napi_property_descriptor), desc));
+  return exports;
 }
 
-static napi_module wifiJsModule = { .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = NULL,
-    .nm_register_func = Init,
-    .nm_modname = "wifiManager",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 } };
+static napi_module wifiJsModule = {.nm_version = 1,
+                                   .nm_flags = 0,
+                                   .nm_filename = NULL,
+                                   .nm_register_func = Init,
+                                   .nm_modname = "wifiManager",
+                                   .nm_priv = ((void *)0),
+                                   .reserved = {0}};
 
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
 #ifdef ANDROID_PLATFORM
-    WifiManagerPluginJniRegister();
+  WifiManagerPluginJniRegister();
 #endif
-    napi_module_register(&wifiJsModule);
+  napi_module_register(&wifiJsModule);
 }
 } // namespace OHOS::Plugin

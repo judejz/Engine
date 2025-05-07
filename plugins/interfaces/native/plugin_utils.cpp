@@ -24,30 +24,33 @@
 #ifdef ANDROID_PLATFORM
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 
-JNIEnv* ARKUI_X_Plugin_GetJniEnv()
-{
-    return OHOS::Ace::Platform::JniEnvironment::GetInstance().GetJniEnv(nullptr, false).get();
+JNIEnv *ARKUI_X_Plugin_GetJniEnv() {
+  return OHOS::Ace::Platform::JniEnvironment::GetInstance()
+      .GetJniEnv(nullptr, false)
+      .get();
 }
 
-void ARKUI_X_Plugin_RegisterJavaPlugin(bool (*func)(void*), const char* name)
-{
-    std::string className = name;
-    OHOS::Plugin::PluginUtilsInner::RegisterPlugin(func, className);
+void ARKUI_X_Plugin_RegisterJavaPlugin(bool (*func)(void *), const char *name) {
+  std::string className = name;
+  OHOS::Plugin::PluginUtilsInner::RegisterPlugin(func, className);
 }
 #endif
 
-void ARKUI_X_Plugin_RunAsyncTask(ARKUI_X_Plugin_Task task, ARKUI_X_Plugin_Thread_Mode mode)
-{
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
-    if (taskExecutor) {
-        if (mode == ARKUI_X_PLUGIN_PLATFORM_THREAD) {
-            taskExecutor->PostTask([task]() { task(); },
-                OHOS::Ace::TaskExecutor::TaskType::PLATFORM, "ArkUI-XPluginUtilsRunAsyncTaskPlatform");
-        } else if (mode == ARKUI_X_PLUGIN_JS_THREAD) {
-            taskExecutor->PostTask([task]() { task(); },
-                OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUI-XPluginUtilsRunAsyncTaskJs");
-        } else {
-            LOGE("The mode of thread is not support in the ARKUI_X_Plugin_RunAsyncTask method!");
-        }
+void ARKUI_X_Plugin_RunAsyncTask(ARKUI_X_Plugin_Task task,
+                                 ARKUI_X_Plugin_Thread_Mode mode) {
+  auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+  if (taskExecutor) {
+    if (mode == ARKUI_X_PLUGIN_PLATFORM_THREAD) {
+      taskExecutor->PostTask([task]() { task(); },
+                             OHOS::Ace::TaskExecutor::TaskType::PLATFORM,
+                             "ArkUI-XPluginUtilsRunAsyncTaskPlatform");
+    } else if (mode == ARKUI_X_PLUGIN_JS_THREAD) {
+      taskExecutor->PostTask([task]() { task(); },
+                             OHOS::Ace::TaskExecutor::TaskType::JS,
+                             "ArkUI-XPluginUtilsRunAsyncTaskJs");
+    } else {
+      LOGE("The mode of thread is not support in the "
+           "ARKUI_X_Plugin_RunAsyncTask method!");
     }
+  }
 }

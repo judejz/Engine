@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#import <Foundation/Foundation.h>
 #import "ios_document_select_options.h"
+#import <Foundation/Foundation.h>
 
-typedef void(^CallBack)(NSArray<NSString *> * _Nonnull results, int errorCode);
+typedef void (^CallBack)(NSArray<NSString *> *_Nonnull results, int errorCode);
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -24,7 +24,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (instancetype)shareManager;
 
-- (void)selectOptions:(ios_document_select_options *)selectOptions callBack:(CallBack)selectResult;
+- (void)selectOptions:(ios_document_select_options *)selectOptions
+             callBack:(CallBack)selectResult;
 
 @end
 

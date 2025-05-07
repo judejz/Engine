@@ -20,11 +20,12 @@
 namespace OHOS::Plugin {
 class UtilPluginImpl final : public Util {
 public:
-    UtilPluginImpl() = default;
-    ~UtilPluginImpl() override = default;
+  UtilPluginImpl() = default;
+  ~UtilPluginImpl() override = default;
 
-    std::string EncodeIntoChinese(std::string input, std::string encoding) override;
-    std::string Decode(std::string input, std::string encoding) override;
+  std::string EncodeIntoChinese(std::string input,
+                                std::string encoding) override;
+  std::string Decode(std::string input, std::string encoding) override;
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_UTIL_PLUGIN_IOS_UTIL_PLUGIN_IMPL_H

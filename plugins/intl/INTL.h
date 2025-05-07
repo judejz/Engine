@@ -21,13 +21,13 @@
 namespace OHOS::Plugin {
 class INTL {
 public:
-    INTL() = default;
-    virtual ~INTL() = default;
-    static std::unique_ptr<INTL> Create();
-    virtual bool Is24HourClock() = 0;
-    virtual std::string GetSystemLocale();
-    virtual std::string GetSystemTimezone();
-    virtual std::string GetDeviceType();
+  INTL() = default;
+  virtual ~INTL() = default;
+  static std::unique_ptr<INTL> Create();
+  virtual bool Is24HourClock() = 0;
+  virtual std::string GetSystemLocale();
+  virtual std::string GetSystemTimezone();
+  virtual std::string GetDeviceType();
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_INTL_PLUGIN_INTL_PLUGIN_H

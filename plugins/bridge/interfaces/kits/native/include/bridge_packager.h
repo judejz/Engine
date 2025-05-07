@@ -27,43 +27,61 @@
 namespace OHOS::Plugin::Bridge {
 class BridgePackager {
 public:
-    using UnMarshallFunc = std::function<CodecableValue(BridgeBinaryUnmarshaller*)>;
-    using UnMarshallFuncMap = std::map<CodecableIndex, UnMarshallFunc>;
-    using UnMarshallFuncValueType = std::map<CodecableIndex, UnMarshallFunc>::value_type;
-    const static UnMarshallFuncMap unMarshallFuncMap;
+  using UnMarshallFunc =
+      std::function<CodecableValue(BridgeBinaryUnmarshaller *)>;
+  using UnMarshallFuncMap = std::map<CodecableIndex, UnMarshallFunc>;
+  using UnMarshallFuncValueType =
+      std::map<CodecableIndex, UnMarshallFunc>::value_type;
+  const static UnMarshallFuncMap unMarshallFuncMap;
 
-    using MarshallFunc = std::function<void(const CodecableValue& value, BridgeBinaryMarshaller* buffer)>;
-    using MarshallFuncMap = std::map<CodecableType, MarshallFunc>;
-    using MarshallFuncValueType = std::map<CodecableType, MarshallFunc>::value_type;
-    const static MarshallFuncMap marshallFuncMap;
+  using MarshallFunc = std::function<void(const CodecableValue &value,
+                                          BridgeBinaryMarshaller *buffer)>;
+  using MarshallFuncMap = std::map<CodecableType, MarshallFunc>;
+  using MarshallFuncValueType =
+      std::map<CodecableType, MarshallFunc>::value_type;
+  const static MarshallFuncMap marshallFuncMap;
 
-    static CodecableIndex GetCodecableIndex(const CodecableValue& value);
+  static CodecableIndex GetCodecableIndex(const CodecableValue &value);
 
-    static CodecableValue UnMarshalling(BridgeBinaryUnmarshaller* pendingBuffer);
-    static void Marshalling(const CodecableValue& value, BridgeBinaryMarshaller* pendingBuffer);
+  static CodecableValue UnMarshalling(BridgeBinaryUnmarshaller *pendingBuffer);
+  static void Marshalling(const CodecableValue &value,
+                          BridgeBinaryMarshaller *pendingBuffer);
 
-    static size_t UnMarshallingSize(BridgeBinaryUnmarshaller* pendingBuffer);
-    static void MarshallingSize(size_t size, BridgeBinaryMarshaller* pendingBuffer);
+  static size_t UnMarshallingSize(BridgeBinaryUnmarshaller *pendingBuffer);
+  static void MarshallingSize(size_t size,
+                              BridgeBinaryMarshaller *pendingBuffer);
 
-    static CodecableValue UnMarshallingString(BridgeBinaryUnmarshaller* pendingBuffer);
-    static void MarshallingString(const std::string& str, BridgeBinaryMarshaller* pendingBuffer);
+  static CodecableValue
+  UnMarshallingString(BridgeBinaryUnmarshaller *pendingBuffer);
+  static void MarshallingString(const std::string &str,
+                                BridgeBinaryMarshaller *pendingBuffer);
 
-    static void MarshallingListBool(const std::vector<bool>& vector, BridgeBinaryMarshaller* pendingBuffer);
-    static CodecableValue UnMarshallingListBool(BridgeBinaryUnmarshaller* pendingBuffer);
+  static void MarshallingListBool(const std::vector<bool> &vector,
+                                  BridgeBinaryMarshaller *pendingBuffer);
+  static CodecableValue
+  UnMarshallingListBool(BridgeBinaryUnmarshaller *pendingBuffer);
 
-    static void MarshallingListString(const std::vector<std::string>& vector, BridgeBinaryMarshaller* pendingBuffer);
-    static CodecableValue UnMarshallingListString(BridgeBinaryUnmarshaller* pendingBuffer);
+  static void MarshallingListString(const std::vector<std::string> &vector,
+                                    BridgeBinaryMarshaller *pendingBuffer);
+  static CodecableValue
+  UnMarshallingListString(BridgeBinaryUnmarshaller *pendingBuffer);
 
-    static CodecableValue UnMarshallingMap(BridgeBinaryUnmarshaller* pendingBuffer);
-    static void MarshallingMap(const CodecableMap& map, BridgeBinaryMarshaller* pendingBuffer);
+  static CodecableValue
+  UnMarshallingMap(BridgeBinaryUnmarshaller *pendingBuffer);
+  static void MarshallingMap(const CodecableMap &map,
+                             BridgeBinaryMarshaller *pendingBuffer);
 
-    static CodecableValue UnMarshallingCompositeList(BridgeBinaryUnmarshaller* pendingBuffer);
-    static void MarshallingCompositeList(const CodecableList& value, BridgeBinaryMarshaller* pendingBuffer);
+  static CodecableValue
+  UnMarshallingCompositeList(BridgeBinaryUnmarshaller *pendingBuffer);
+  static void MarshallingCompositeList(const CodecableList &value,
+                                       BridgeBinaryMarshaller *pendingBuffer);
 
-    template <typename T>
-    static CodecableValue UnMarshallingVector(BridgeBinaryUnmarshaller* pendingBuffer);
-    template <typename T>
-    static void MarshallingVector(const std::vector<T>& vector, BridgeBinaryMarshaller* pendingBuffer);
+  template <typename T>
+  static CodecableValue
+  UnMarshallingVector(BridgeBinaryUnmarshaller *pendingBuffer);
+  template <typename T>
+  static void MarshallingVector(const std::vector<T> &vector,
+                                BridgeBinaryMarshaller *pendingBuffer);
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

@@ -22,14 +22,14 @@
 namespace OHOS::Plugin {
 class UtilPluginJni final {
 public:
-    UtilPluginJni() = delete;
-    ~UtilPluginJni() = delete;
-    static bool Register(void* env);
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    // Called by C++
-    static std::string EncodeIntoChinese(std::string input, std::string encoding);
-    static std::string Decode(std::string input, std::string encoding);
+  UtilPluginJni() = delete;
+  ~UtilPluginJni() = delete;
+  static bool Register(void *env);
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  // Called by C++
+  static std::string EncodeIntoChinese(std::string input, std::string encoding);
+  static std::string Decode(std::string input, std::string encoding);
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_INTL_PLUGIN_ANDROID_JAVA_JNI_UTIL_PLUGIN_JNI_H

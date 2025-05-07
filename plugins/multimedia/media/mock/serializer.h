@@ -25,33 +25,32 @@ extern "C" {
 #endif /* __cplusplus */
 
 typedef struct {
-    char *bufferBase;
-    size_t *offsetsBase;
-    char *bufferCur;
-    size_t *offsetsCur;
-    size_t bufferLeft;
-    size_t offsetsLeft;
-    uint32_t flag;
+  char *bufferBase;
+  size_t *offsetsBase;
+  char *bufferCur;
+  size_t *offsetsCur;
+  size_t bufferLeft;
+  size_t offsetsLeft;
+  uint32_t flag;
 } IpcIo;
 
 typedef struct {
-    int32_t handle;
-    uintptr_t token;
-    uintptr_t cookie;
+  int32_t handle;
+  uintptr_t token;
+  uintptr_t cookie;
 } SvcIdentity;
 
-typedef enum {
-    SERVICE_TYPE_ANONYMOUS,
-    SERVICE_TYPE_NORMAL
-} ServiceType;
+typedef enum { SERVICE_TYPE_ANONYMOUS, SERVICE_TYPE_NORMAL } ServiceType;
 
 #define IPC_INVALID_HANDLE (-1)
-#define IPC_IO_INITIALIZED 0x01 /* ipc flag indicates whether io is initialized */
-#define IPC_IO_OVERFLOW    0x02 /* ipc flag indicates whether io is running out of space */
+#define IPC_IO_INITIALIZED                                                     \
+  0x01 /* ipc flag indicates whether io is initialized */
+#define IPC_IO_OVERFLOW                                                        \
+  0x02 /* ipc flag indicates whether io is running out of space */
 #define MAX_IO_SIZE 8192UL
 #define MAX_OBJ_NUM 32UL
 
-void IpcIoInit(IpcIo* io, void* buffer, size_t bufferSize, size_t maxobjects);
+void IpcIoInit(IpcIo *io, void *buffer, size_t bufferSize, size_t maxobjects);
 bool IpcIoAppend(IpcIo *dst, IpcIo *src);
 
 bool WriteRemoteObject(IpcIo *io, const SvcIdentity *svc);

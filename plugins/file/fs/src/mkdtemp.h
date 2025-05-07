@@ -25,8 +25,8 @@ using namespace OHOS::FileManagement::LibN;
 
 class Mkdtemp final {
 public:
-    static napi_value Sync(napi_env env, napi_callback_info info);
-    static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
 };
 const std::string PROCEDURE_MKDTEMP_NAME = "FileIOMkdtemp";
 } // namespace ModuleFileIO

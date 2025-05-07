@@ -23,19 +23,23 @@
 #include "native_document_view_picker.h"
 
 namespace OHOS::Plugin {
-#define NAPI_CALL_CHECK(theCall)                                                                  \
-    do {                                                                                          \
-        napi_status status = (theCall);                                                           \
-        if (status != napi_ok) {                                                                  \
-            LOGE("NAPI_CALL error, status:%d, filename:%s, line:%d", status, __FILE__, __LINE__); \
-            return nullptr;                                                                       \
-        }                                                                                         \
-    } while (0)
+#define NAPI_CALL_CHECK(theCall)                                               \
+  do {                                                                         \
+    napi_status status = (theCall);                                            \
+    if (status != napi_ok) {                                                   \
+      LOGE("NAPI_CALL error, status:%d, filename:%s, line:%d", status,         \
+           __FILE__, __LINE__);                                                \
+      return nullptr;                                                          \
+    }                                                                          \
+  } while (0)
 
-bool IsArray(const napi_env& env, const napi_value& value);
-bool CheckType(const napi_env& env, const napi_value& value, const napi_valuetype& type);
-bool ParseString(const napi_env& env, const napi_value& value, std::string& result);
-bool ParseStringArray(const napi_env& env, const napi_value& value, std::vector<std::string>& result);
+bool IsArray(const napi_env &env, const napi_value &value);
+bool CheckType(const napi_env &env, const napi_value &value,
+               const napi_valuetype &type);
+bool ParseString(const napi_env &env, const napi_value &value,
+                 std::string &result);
+bool ParseStringArray(const napi_env &env, const napi_value &value,
+                      std::vector<std::string> &result);
 } // namespace OHOS::Plugin
 
 #endif // NAPI_COMMON_H

@@ -16,17 +16,16 @@
 #ifndef PLUGINS_REQUEST_IOS_OHREQUESTRESULT_H
 #define PLUGINS_REQUEST_IOS_OHREQUESTRESULT_H
 
-#import <Foundation/Foundation.h>
 #import "OHSessionManager.h"
+#import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
-
 @interface OHRequestResult : NSObject
 
-@property (nonatomic, copy) OHTaskCompletionBlock completionBlock;
+@property(nonatomic, copy) OHTaskCompletionBlock completionBlock;
 
-@property (nonatomic, weak) OHSessionManager *sessionManager;
+@property(nonatomic, weak) OHSessionManager *sessionManager;
 
 - (void)task:(NSURLSessionTask *)task didCompleteWithError:(NSError *)error;
 
@@ -36,33 +35,32 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-
 #pragma mark - Download
 @interface OHDownloadRequestResult : OHRequestResult
 
-@property (nonatomic, copy) OHDownloadDestination destination;
-@property (nonatomic, copy) OHTaskProgressBlock downloadProgressBlock;
+@property(nonatomic, copy) OHDownloadDestination destination;
+@property(nonatomic, copy) OHTaskProgressBlock downloadProgressBlock;
 
 - (instancetype)init;
 
 - (void)downloadFinished:(NSURLSessionDownloadTask *)task
-    toPath:(nullable NSURL *)path withError:(nullable NSError *)error;
+                  toPath:(nullable NSURL *)path
+               withError:(nullable NSError *)error;
 
 - (void)updateProgressWithBytesWritten:(int64_t)bytesWritten
-    totalBytesExpectedToWrite:(int64_t)totalBytesExpectedToWrite;
+             totalBytesExpectedToWrite:(int64_t)totalBytesExpectedToWrite;
 
 @end
-
 
 #pragma mark - Upload
 @interface OHUploadRequestResult : OHRequestResult
 
-@property (nonatomic, copy) OHTaskProgressBlock uploadProgressBlock;
+@property(nonatomic, copy) OHTaskProgressBlock uploadProgressBlock;
 
 - (instancetype)init;
 
 - (void)upadteProgressWithTotalBytesSent:(int64_t)totalBytesSent
-    totalBytesExpectedToSend:(int64_t)totalBytesExpectedToSend;
+                totalBytesExpectedToSend:(int64_t)totalBytesExpectedToSend;
 
 @end
 

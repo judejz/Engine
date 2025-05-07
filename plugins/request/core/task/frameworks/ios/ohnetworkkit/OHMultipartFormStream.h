@@ -20,12 +20,14 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface OHMultipartFormStream : NSInputStream<NSStreamDelegate>
+@interface OHMultipartFormStream : NSInputStream <NSStreamDelegate>
 
 + (NSMutableURLRequest *)requestWithURL:(NSURL *)url
                                  method:(NSString *)method
                              parameters:(NSDictionary *)parameters
-                    multipartFormStream:(void (^)(OHMultipartFormStream *multipartStream))multipartFormStream;
+                    multipartFormStream:
+                        (void (^)(OHMultipartFormStream *multipartStream))
+                            multipartFormStream;
 
 - (void)appendWithFilePath:(NSURL *)filePath
                   fileName:(NSString *)fileName

@@ -21,13 +21,13 @@
 
 typedef struct HcfBlob HcfBlob;
 struct HcfBlob {
-    uint8_t *data;
-    size_t len;
+  uint8_t *data;
+  size_t len;
 };
 
 enum EncodingFormat {
-    HCF_FORMAT_DER = 0,
-    HCF_FORMAT_PEM = 1,
+  HCF_FORMAT_DER = 0,
+  HCF_FORMAT_PEM = 1,
 };
 
 #ifdef __cplusplus

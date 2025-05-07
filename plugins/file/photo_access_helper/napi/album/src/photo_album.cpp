@@ -22,213 +22,130 @@ using namespace std;
 
 namespace OHOS {
 namespace Media {
-PhotoAlbum::PhotoAlbum()
-{
-    albumId_ = DEFAULT_ALBUM_ID;
-    type_ = USER;
-    subType_ = USER_GENERIC;
-    count_ = DEFAULT_COUNT;
+PhotoAlbum::PhotoAlbum() {
+  albumId_ = DEFAULT_ALBUM_ID;
+  type_ = USER;
+  subType_ = USER_GENERIC;
+  count_ = DEFAULT_COUNT;
 }
 
 PhotoAlbum::~PhotoAlbum() = default;
 
-void PhotoAlbum::SetAlbumId(const int32_t albumId)
-{
-    albumId_ = albumId;
+void PhotoAlbum::SetAlbumId(const int32_t albumId) { albumId_ = albumId; }
+
+int32_t PhotoAlbum::GetAlbumId() const { return albumId_; }
+
+void PhotoAlbum::SetPhotoAlbumType(const PhotoAlbumType type) { type_ = type; }
+
+PhotoAlbumType PhotoAlbum::GetPhotoAlbumType() const { return type_; }
+
+void PhotoAlbum::SetPhotoAlbumSubType(const PhotoAlbumSubType subType) {
+  subType_ = subType;
 }
 
-int32_t PhotoAlbum::GetAlbumId() const
-{
-    return albumId_;
+PhotoAlbumSubType PhotoAlbum::GetPhotoAlbumSubType() const { return subType_; }
+
+void PhotoAlbum::SetAlbumUri(const string &uri) { uri_ = uri; }
+
+const string &PhotoAlbum::GetAlbumUri() const { return uri_; }
+
+void PhotoAlbum::SetAlbumName(const string &albumName) {
+  albumName_ = albumName;
 }
 
-void PhotoAlbum::SetPhotoAlbumType(const PhotoAlbumType type)
-{
-    type_ = type;
+const string &PhotoAlbum::GetAlbumName() const { return albumName_; }
+
+void PhotoAlbum::SetCoverUri(const string &coverUri) { coverUri_ = coverUri; }
+
+const string &PhotoAlbum::GetCoverUri() const { return coverUri_; }
+
+void PhotoAlbum::SetDateModified(const int64_t dateModified) {
+  dateModified_ = dateModified;
 }
 
-PhotoAlbumType PhotoAlbum::GetPhotoAlbumType() const
-{
-    return type_;
+int64_t PhotoAlbum::GetDateModified() const { return dateModified_; }
+
+void PhotoAlbum::SetCount(const int32_t count) { count_ = count; }
+
+int32_t PhotoAlbum::GetCount() const { return count_; }
+
+void PhotoAlbum::SetImageCount(const int32_t count) { imageCount_ = count; }
+
+int32_t PhotoAlbum::GetImageCount() const { return imageCount_; }
+
+void PhotoAlbum::SetVideoCount(const int32_t count) { videoCount_ = count; }
+
+int32_t PhotoAlbum::GetVideoCount() const { return videoCount_; }
+
+void PhotoAlbum::SetLatitude(const double latitude) { latitude_ = latitude; }
+
+double PhotoAlbum::GetLatitude() const { return latitude_; }
+
+void PhotoAlbum::SetLongitude(const double longitude) {
+  longitude_ = longitude;
 }
 
-void PhotoAlbum::SetPhotoAlbumSubType(const PhotoAlbumSubType subType)
-{
-    subType_ = subType;
+double PhotoAlbum::GetLongitude() const { return longitude_; }
+
+void PhotoAlbum::SetRelativePath(const string &relativePath) {
+  relativePath_ = relativePath;
 }
 
-PhotoAlbumSubType PhotoAlbum::GetPhotoAlbumSubType() const
-{
-    return subType_;
+const string &PhotoAlbum::GetRelativePath() const { return relativePath_; }
+
+void PhotoAlbum::SetResultNapiType(const ResultNapiType resultNapiType) {
+  resultNapiType_ = resultNapiType;
 }
 
-void PhotoAlbum::SetAlbumUri(const string &uri)
-{
-    uri_ = uri;
+ResultNapiType PhotoAlbum::GetResultNapiType() const { return resultNapiType_; }
+
+void PhotoAlbum::SetHiddenOnly(const bool hiddenOnly) {
+  hiddenOnly_ = hiddenOnly;
 }
 
-const string& PhotoAlbum::GetAlbumUri() const
-{
-    return uri_;
+bool PhotoAlbum::GetHiddenOnly() const { return hiddenOnly_; }
+
+void PhotoAlbum::SetLocationOnly(const bool locationOnly) {
+  locationOnly_ = locationOnly;
 }
 
-void PhotoAlbum::SetAlbumName(const string &albumName)
-{
-    albumName_ = albumName;
+bool PhotoAlbum::GetLocationOnly() const { return locationOnly_; }
+
+void PhotoAlbum::SetDisplayLevel(const int32_t displayLevel) {
+  displayLevel_ = displayLevel;
 }
 
-const string& PhotoAlbum::GetAlbumName() const
-{
-    return albumName_;
+int32_t PhotoAlbum::GetDisplayLevel() const { return displayLevel_; }
+
+void PhotoAlbum::SetAlbumLocalIdentifier(const string &localIdentifier) {
+  localIdentifier_ = localIdentifier;
 }
 
-void PhotoAlbum::SetCoverUri(const string &coverUri)
-{
-    coverUri_ = coverUri;
+const string &PhotoAlbum::GetAlbumLocalIdentifier() const {
+  return localIdentifier_;
 }
 
-const string& PhotoAlbum::GetCoverUri() const
-{
-    return coverUri_;
+bool PhotoAlbum::IsUserPhotoAlbum(const PhotoAlbumType albumType,
+                                  const PhotoAlbumSubType albumSubType) {
+  return (albumType == PhotoAlbumType::USER) &&
+         (albumSubType == PhotoAlbumSubType::USER_GENERIC);
 }
 
-void PhotoAlbum::SetDateModified(const int64_t dateModified)
-{
-    dateModified_ = dateModified;
+bool PhotoAlbum::CheckPhotoAlbumType(const PhotoAlbumType albumType) {
+  return (albumType == PhotoAlbumType::USER) ||
+         (albumType == PhotoAlbumType::SYSTEM) ||
+         (albumType == PhotoAlbumType::SMART) ||
+         (albumType == PhotoAlbumType::SOURCE);
 }
 
-int64_t PhotoAlbum::GetDateModified() const
-{
-    return dateModified_;
+bool PhotoAlbum::CheckPhotoAlbumSubType(const PhotoAlbumSubType albumSubType) {
+  return (albumSubType == PhotoAlbumSubType::USER_GENERIC) ||
+         (albumSubType == PhotoAlbumSubType::ANY) ||
+         ((albumSubType >= PhotoAlbumSubType::SYSTEM_START) &&
+          (albumSubType <= PhotoAlbumSubType::SYSTEM_END)) ||
+         ((albumSubType >= PhotoAlbumSubType::ANALYSIS_START) &&
+          (albumSubType <= PhotoAlbumSubType::ANALYSIS_END)) ||
+         (albumSubType == PhotoAlbumSubType::SOURCE_GENERIC);
 }
-
-void PhotoAlbum::SetCount(const int32_t count)
-{
-    count_ = count;
-}
-
-int32_t PhotoAlbum::GetCount() const
-{
-    return count_;
-}
-
-void PhotoAlbum::SetImageCount(const int32_t count)
-{
-    imageCount_ = count;
-}
-
-int32_t PhotoAlbum::GetImageCount() const
-{
-    return imageCount_;
-}
-
-void PhotoAlbum::SetVideoCount(const int32_t count)
-{
-    videoCount_ = count;
-}
-
-int32_t PhotoAlbum::GetVideoCount() const
-{
-    return videoCount_;
-}
-
-void PhotoAlbum::SetLatitude(const double latitude)
-{
-    latitude_ = latitude;
-}
-
-double PhotoAlbum::GetLatitude() const
-{
-    return latitude_;
-}
-
-void PhotoAlbum::SetLongitude(const double longitude)
-{
-    longitude_ = longitude;
-}
-
-double PhotoAlbum::GetLongitude() const
-{
-    return longitude_;
-}
-
-void PhotoAlbum::SetRelativePath(const string &relativePath)
-{
-    relativePath_ = relativePath;
-}
-
-const string& PhotoAlbum::GetRelativePath() const
-{
-    return relativePath_;
-}
-
-void PhotoAlbum::SetResultNapiType(const ResultNapiType resultNapiType)
-{
-    resultNapiType_ = resultNapiType;
-}
-
-ResultNapiType PhotoAlbum::GetResultNapiType() const
-{
-    return resultNapiType_;
-}
-
-void PhotoAlbum::SetHiddenOnly(const bool hiddenOnly)
-{
-    hiddenOnly_ = hiddenOnly;
-}
-
-bool PhotoAlbum::GetHiddenOnly() const
-{
-    return hiddenOnly_;
-}
-
-void PhotoAlbum::SetLocationOnly(const bool locationOnly)
-{
-    locationOnly_ = locationOnly;
-}
-
-bool PhotoAlbum::GetLocationOnly() const
-{
-    return locationOnly_;
-}
-
-void PhotoAlbum::SetDisplayLevel(const int32_t displayLevel)
-{
-    displayLevel_ = displayLevel;
-}
-
-int32_t PhotoAlbum::GetDisplayLevel() const
-{
-    return displayLevel_;
-}
-
-void PhotoAlbum::SetAlbumLocalIdentifier(const string &localIdentifier)
-{
-    localIdentifier_ = localIdentifier;
-}
-
-const string& PhotoAlbum::GetAlbumLocalIdentifier() const
-{
-    return localIdentifier_;
-}
-
-bool PhotoAlbum::IsUserPhotoAlbum(const PhotoAlbumType albumType, const PhotoAlbumSubType albumSubType)
-{
-    return (albumType == PhotoAlbumType::USER) && (albumSubType == PhotoAlbumSubType::USER_GENERIC);
-}
-
-bool PhotoAlbum::CheckPhotoAlbumType(const PhotoAlbumType albumType)
-{
-    return (albumType == PhotoAlbumType::USER) || (albumType == PhotoAlbumType::SYSTEM) ||
-        (albumType == PhotoAlbumType::SMART) || (albumType == PhotoAlbumType::SOURCE);
-}
-
-bool PhotoAlbum::CheckPhotoAlbumSubType(const PhotoAlbumSubType albumSubType)
-{
-    return (albumSubType == PhotoAlbumSubType::USER_GENERIC) || (albumSubType == PhotoAlbumSubType::ANY) ||
-        ((albumSubType >= PhotoAlbumSubType::SYSTEM_START) && (albumSubType <= PhotoAlbumSubType::SYSTEM_END)) ||
-        ((albumSubType >= PhotoAlbumSubType::ANALYSIS_START) && (albumSubType <= PhotoAlbumSubType::ANALYSIS_END)) ||
-        (albumSubType == PhotoAlbumSubType::SOURCE_GENERIC);
-}
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

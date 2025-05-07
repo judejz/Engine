@@ -24,26 +24,26 @@ constexpr int MAX_NAME_LEN = 256;
 
 std::mutex PowerMgr::mutex_;
 std::shared_ptr<PowerMgr> PowerMgr::instance_ = nullptr;
-std::shared_ptr<PowerMgr> PowerMgr::GetInstance()
-{
+std::shared_ptr<PowerMgr> PowerMgr::GetInstance() {
+  if (instance_ == nullptr) {
+    std::lock_guard<std::mutex> lock_l(mutex_);
     if (instance_ == nullptr) {
-        std::lock_guard<std::mutex> lock_l(mutex_);
-        if (instance_ == nullptr) {
-            instance_ = std::make_shared<PowerMgr>();
-        }
+      instance_ = std::make_shared<PowerMgr>();
     }
-    return instance_;
+  }
+  return instance_;
 }
 
-std::shared_ptr<RunningLock> PowerMgr::CreateRunningLock(const std::string &name, RunningLockType type)
-{
-    uint32_t nameLen = (name.size() > MAX_NAME_LEN) ? MAX_NAME_LEN : name.size();
-    std::shared_ptr<RunningLock> runningLock = RunningLock::Create(name.substr(0, nameLen), type);
-    if (runningLock == nullptr) {
-        LOGE("Failed to create RunningLock record");
-        return nullptr;
-    }
-    LOGI("name: %{public}s, type = %{public}d", name.c_str(), type);
-    return runningLock;
+std::shared_ptr<RunningLock>
+PowerMgr::CreateRunningLock(const std::string &name, RunningLockType type) {
+  uint32_t nameLen = (name.size() > MAX_NAME_LEN) ? MAX_NAME_LEN : name.size();
+  std::shared_ptr<RunningLock> runningLock =
+      RunningLock::Create(name.substr(0, nameLen), type);
+  if (runningLock == nullptr) {
+    LOGE("Failed to create RunningLock record");
+    return nullptr;
+  }
+  LOGI("name: %{public}s, type = %{public}d", name.c_str(), type);
+  return runningLock;
 }
-}  // namespace OHOS::Plugin
+} // namespace OHOS::Plugin

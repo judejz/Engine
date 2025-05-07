@@ -24,9 +24,9 @@ namespace OHOS {
 namespace Plugin {
 class RunningLockReceiver {
 public:
-    static void ReceiveCallBack(RunningLockAsyncCallbackInfo *ptr);
+  static void ReceiveCallBack(RunningLockAsyncCallbackInfo *ptr);
 };
-}  // namespace Plugin
-}  // namespace OHOS
+} // namespace Plugin
+} // namespace OHOS
 
-#endif  // PLUGINS_RUNNINGLOCK_ANDROID_JAVA_JNI_RUNNINGLOCK_RECEIVE_H
+#endif // PLUGINS_RUNNINGLOCK_ANDROID_JAVA_JNI_RUNNINGLOCK_RECEIVE_H

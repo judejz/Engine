@@ -14,40 +14,36 @@
  */
 
 #include "mock/recorder_profiles_impl.h"
-#include "media_log.h"
 #include "media_errors.h"
+#include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "RecorderProfilesImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER,
+                                               "RecorderProfilesImpl"};
 }
 
 namespace OHOS {
 namespace Media {
-RecorderProfiles& RecorderProfilesFactory::CreateRecorderProfiles()
-{
-    return RecorderProfilesImpl::GetInstance();
+RecorderProfiles &RecorderProfilesFactory::CreateRecorderProfiles() {
+  return RecorderProfilesImpl::GetInstance();
 }
 
-RecorderProfiles& RecorderProfilesImpl::GetInstance()
-{
-    static RecorderProfilesImpl instance;
-    instance.Init();
-    return instance;
+RecorderProfiles &RecorderProfilesImpl::GetInstance() {
+  static RecorderProfilesImpl instance;
+  instance.Init();
+  return instance;
 }
 
-int32_t RecorderProfilesImpl::Init()
-{
-    return MSERR_OK;
+int32_t RecorderProfilesImpl::Init() { return MSERR_OK; }
+
+RecorderProfilesImpl::RecorderProfilesImpl() {
+  MEDIA_LOGD("RecorderProfilesImpl:0x%{public}06" PRIXPTR " Instances create",
+             FAKE_POINTER(this));
 }
 
-RecorderProfilesImpl::RecorderProfilesImpl()
-{
-    MEDIA_LOGD("RecorderProfilesImpl:0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
+RecorderProfilesImpl::~RecorderProfilesImpl() {
+  MEDIA_LOGD("RecorderProfilesImpl:0x%{public}06" PRIXPTR " Instances destroy",
+             FAKE_POINTER(this));
 }
-
-RecorderProfilesImpl::~RecorderProfilesImpl()
-{
-    MEDIA_LOGD("RecorderProfilesImpl:0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
-}
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

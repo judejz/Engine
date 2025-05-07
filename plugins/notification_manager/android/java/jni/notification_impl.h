@@ -21,50 +21,56 @@ namespace OHOS {
 namespace Notification {
 class NotificationImpl : public AnsNotification {
 public:
-    NotificationImpl() = default;
-    virtual ~NotificationImpl() = default;
-    void PublishNotification(const NotificationRequest& request, void* data, NotificationCallback callBack) override;
+  NotificationImpl() = default;
+  virtual ~NotificationImpl() = default;
+  void PublishNotification(const NotificationRequest &request, void *data,
+                           NotificationCallback callBack) override;
 
-    /**
-     * @brief Cancels a published notification.
-     *
-     * @param notificationId Indicates the unique notification ID in the application.
-     *                       The value must be the ID of a published notification.
-     *                       Otherwise, this method does not take effect.
-     * @return Returns cancel notification result.
-     */
-    ErrorCode CancelNotification(int32_t notificationId) override;
+  /**
+   * @brief Cancels a published notification.
+   *
+   * @param notificationId Indicates the unique notification ID in the
+   * application. The value must be the ID of a published notification.
+   *                       Otherwise, this method does not take effect.
+   * @return Returns cancel notification result.
+   */
+  ErrorCode CancelNotification(int32_t notificationId) override;
 
-    /**
-     * @brief Cancels all the published notifications.
-     * @note To cancel a specified notification, see CancelNotification(int_32).
-     *
-     * @return Returns cancel all notifications result.
-     */
-    ErrorCode CancelAllNotifications() override;
+  /**
+   * @brief Cancels all the published notifications.
+   * @note To cancel a specified notification, see CancelNotification(int_32).
+   *
+   * @return Returns cancel all notifications result.
+   */
+  ErrorCode CancelAllNotifications() override;
 
-    /**
-     * @brief Checks whether this application has permission to publish notifications.
-     *
-     * @param  allowed True if this application has the permission; returns false otherwise
-     * @return Returns is allowed notify result.
-     */
-    void IsAllowedNotifySelf(void* data, EnableNotificationCallback callBack) override;
+  /**
+   * @brief Checks whether this application has permission to publish
+   * notifications.
+   *
+   * @param  allowed True if this application has the permission; returns false
+   * otherwise
+   * @return Returns is allowed notify result.
+   */
+  void IsAllowedNotifySelf(void *data,
+                           EnableNotificationCallback callBack) override;
 
-    /**
-     * @brief Set badge number.
-     *
-     * @param badgeNumber The badge number.
-     * @return Returns set badge number result.
-     */
-    ErrorCode SetBadgeNumber(int32_t badgeNumber) override;
+  /**
+   * @brief Set badge number.
+   *
+   * @param badgeNumber The badge number.
+   * @return Returns set badge number result.
+   */
+  ErrorCode SetBadgeNumber(int32_t badgeNumber) override;
 
-    /**
-     * @brief Allow the current application to publish notifications on a specified device.
-     *
-     * @return Returns set notifications enabled for default bundle result.
-     */
-    void RequestEnableNotification(void* data, NotificationCallback callBack) override;
+  /**
+   * @brief Allow the current application to publish notifications on a
+   * specified device.
+   *
+   * @return Returns set notifications enabled for default bundle result.
+   */
+  void RequestEnableNotification(void *data,
+                                 NotificationCallback callBack) override;
 };
 } // namespace Notification
 } // namespace OHOS

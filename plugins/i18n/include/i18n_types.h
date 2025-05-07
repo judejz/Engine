@@ -20,19 +20,14 @@ namespace OHOS {
 namespace Global {
 namespace I18n {
 enum I18nErrorCode {
-    NO_PERMISSION = -3,
-    INVALID_PARAMETER = -2,
-    FAILED = -1,
-    SUCCESS = 0,
+  NO_PERMISSION = -3,
+  INVALID_PARAMETER = -2,
+  FAILED = -1,
+  SUCCESS = 0,
 };
 
-enum I18nNormalizerMode {
-    NFC = 1,
-    NFD,
-    NFKC,
-    NFKD
-};
-}
-}
-}
+enum I18nNormalizerMode { NFC = 1, NFD, NFKC, NFKD };
+} // namespace I18n
+} // namespace Global
+} // namespace OHOS
 #endif

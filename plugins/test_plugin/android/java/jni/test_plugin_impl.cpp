@@ -23,15 +23,13 @@
 
 namespace OHOS::Plugin {
 
-std::unique_ptr<TestPlugin> TestPlugin::Create()
-{
-    return std::make_unique<TestPluginImpl>();
+std::unique_ptr<TestPlugin> TestPlugin::Create() {
+  return std::make_unique<TestPluginImpl>();
 }
 
-void TestPluginImpl::Hello()
-{
-    LOGI("TestPluginImpl Hello called");
-    PluginUtilsInner::RunTaskOnPlatform([]() { TestPluginJni::Hello(); });
+void TestPluginImpl::Hello() {
+  LOGI("TestPluginImpl Hello called");
+  PluginUtilsInner::RunTaskOnPlatform([]() { TestPluginJni::Hello(); });
 }
 
 } // namespace OHOS::Plugin

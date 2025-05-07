@@ -18,36 +18,33 @@
 namespace OHOS::Plugin::Bridge {
 std::atomic<uint32_t> MethodID::id_(0);
 static constexpr const uint32_t MDETHOD_ID_MAX = 0xffffffff - 1;
-static constexpr const char* METHOD_ID_SEP = "$";
+static constexpr const char *METHOD_ID_SEP = "$";
 
-uint32_t MethodID::GetNextID(void)
-{
-    uint32_t id = id_;
-    id_++;
-    if (id_ > MDETHOD_ID_MAX) {
-        id_ = 0;
-    }
-    return id;
+uint32_t MethodID::GetNextID(void) {
+  uint32_t id = id_;
+  id_++;
+  if (id_ > MDETHOD_ID_MAX) {
+    id_ = 0;
+  }
+  return id;
 }
 
-std::string MethodID::MakeMethodNameID(const std::string& methodName)
-{
-    uint32_t methodID = GetNextID();
-    std::string methodNameWithID(methodName);
-    methodNameWithID.append(METHOD_ID_SEP);
-    methodNameWithID.append(std::to_string(methodID));
-    return methodNameWithID;
+std::string MethodID::MakeMethodNameID(const std::string &methodName) {
+  uint32_t methodID = GetNextID();
+  std::string methodNameWithID(methodName);
+  methodNameWithID.append(METHOD_ID_SEP);
+  methodNameWithID.append(std::to_string(methodID));
+  return methodNameWithID;
 }
 
-std::string MethodID::FetchMethodName(const std::string& methodNameWithID)
-{
-    std::string methodName;
-    int pos = methodNameWithID.find(METHOD_ID_SEP);
-    if (pos > 0) {
-        methodName = methodNameWithID.substr(0, pos);
-    } else {
-        methodName = methodNameWithID;
-    }
-    return methodName;
+std::string MethodID::FetchMethodName(const std::string &methodNameWithID) {
+  std::string methodName;
+  int pos = methodNameWithID.find(METHOD_ID_SEP);
+  if (pos > 0) {
+    methodName = methodNameWithID.substr(0, pos);
+  } else {
+    methodName = methodNameWithID;
+  }
+  return methodName;
 }
 } // namespace OHOS::Plugin::Bridge

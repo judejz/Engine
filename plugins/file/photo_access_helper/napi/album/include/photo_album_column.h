@@ -23,7 +23,7 @@
 #include "userfile_manager_types.h"
 
 namespace OHOS::Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 
 const std::string COVER_URI = "cover_uri";
 const std::string COUNT = "count";
@@ -48,7 +48,7 @@ const std::string IS_LOCAL = "is_local";
 
 const std::string SMARTALBUM_DB_ID = "album_id";
 
-const std::string FORM_MAP_TABLE  = "FormMap";
+const std::string FORM_MAP_TABLE = "FormMap";
 const std::string FORMMAP_FORM_ID = "form_id";
 const std::string FORMMAP_URI = "uri";
 
@@ -68,53 +68,53 @@ const std::string KNOWLEDG_INDEX = "knowledge_index";
 
 class PhotoAlbumColumns {
 public:
-    // columns only in PhotoAlbumTable
-    static const std::string ALBUM_ID EXPORT;
-    static const std::string ALBUM_TYPE EXPORT;
-    static const std::string ALBUM_SUBTYPE EXPORT;
-    static const std::string ALBUM_NAME EXPORT;
-    static const std::string ALBUM_COVER_URI EXPORT;
-    static const std::string ALBUM_COUNT EXPORT;
-    static const std::string ALBUM_DATE_MODIFIED EXPORT;
-    static const std::string ALBUM_DIRTY EXPORT;
-    static const std::string ALBUM_CLOUD_ID EXPORT;
-    static const std::string ALBUM_IMAGE_COUNT EXPORT;
-    static const std::string ALBUM_VIDEO_COUNT EXPORT;
-    static const std::string ALBUM_LATITUDE EXPORT;
-    static const std::string ALBUM_LONGITUDE EXPORT;
-    static const std::string ALBUM_BUNDLE_NAME EXPORT;
-    static const std::string ALBUM_LOCAL_LANGUAGE EXPORT;
-    static const std::string ALBUM_IS_LOCAL EXPORT;
+  // columns only in PhotoAlbumTable
+  static const std::string ALBUM_ID EXPORT;
+  static const std::string ALBUM_TYPE EXPORT;
+  static const std::string ALBUM_SUBTYPE EXPORT;
+  static const std::string ALBUM_NAME EXPORT;
+  static const std::string ALBUM_COVER_URI EXPORT;
+  static const std::string ALBUM_COUNT EXPORT;
+  static const std::string ALBUM_DATE_MODIFIED EXPORT;
+  static const std::string ALBUM_DIRTY EXPORT;
+  static const std::string ALBUM_CLOUD_ID EXPORT;
+  static const std::string ALBUM_IMAGE_COUNT EXPORT;
+  static const std::string ALBUM_VIDEO_COUNT EXPORT;
+  static const std::string ALBUM_LATITUDE EXPORT;
+  static const std::string ALBUM_LONGITUDE EXPORT;
+  static const std::string ALBUM_BUNDLE_NAME EXPORT;
+  static const std::string ALBUM_LOCAL_LANGUAGE EXPORT;
+  static const std::string ALBUM_IS_LOCAL EXPORT;
 
-    // For api9 compatibility
-    static const std::string ALBUM_RELATIVE_PATH EXPORT;
+  // For api9 compatibility
+  static const std::string ALBUM_RELATIVE_PATH EXPORT;
 
-    static const std::string CONTAINS_HIDDEN EXPORT;
-    static const std::string HIDDEN_COUNT EXPORT;
-    static const std::string HIDDEN_COVER EXPORT;
+  static const std::string CONTAINS_HIDDEN EXPORT;
+  static const std::string HIDDEN_COUNT EXPORT;
+  static const std::string HIDDEN_COVER EXPORT;
 
-    // For sorting albums
-    static const std::string ALBUM_ORDER EXPORT;
-    static const std::string REFERENCE_ALBUM_ID EXPORT;
+  // For sorting albums
+  static const std::string ALBUM_ORDER EXPORT;
+  static const std::string REFERENCE_ALBUM_ID EXPORT;
 
-    static const std::string ALBUM_LOCAL_IDENTIFIER EXPORT;
+  static const std::string ALBUM_LOCAL_IDENTIFIER EXPORT;
 
-    // default fetch columns
-    static const std::set<std::string> DEFAULT_FETCH_COLUMNS EXPORT;
+  // default fetch columns
+  static const std::set<std::string> DEFAULT_FETCH_COLUMNS EXPORT;
 
-    // table name
-    static const std::string TABLE EXPORT;
-    // create PhotoAlbumTable sql
-    static const std::string CREATE_TABLE EXPORT;
+  // table name
+  static const std::string TABLE EXPORT;
+  // create PhotoAlbumTable sql
+  static const std::string CREATE_TABLE EXPORT;
 
-    // util constants
-    static const std::string ALBUM_URI_PREFIX EXPORT;
-    static const std::string DEFAULT_PHOTO_ALBUM_URI EXPORT;
-    static const std::string HIDDEN_ALBUM_URI_PREFIX EXPORT;
-    static const std::string DEFAULT_HIDDEN_ALBUM_URI EXPORT;
-    static const std::string ANALYSIS_ALBUM_URI_PREFIX EXPORT;
+  // util constants
+  static const std::string ALBUM_URI_PREFIX EXPORT;
+  static const std::string DEFAULT_PHOTO_ALBUM_URI EXPORT;
+  static const std::string HIDDEN_ALBUM_URI_PREFIX EXPORT;
+  static const std::string DEFAULT_HIDDEN_ALBUM_URI EXPORT;
+  static const std::string ANALYSIS_ALBUM_URI_PREFIX EXPORT;
 
-    EXPORT static bool IsPhotoAlbumColumn(const std::string &columnName);
+  EXPORT static bool IsPhotoAlbumColumn(const std::string &columnName);
 };
 } // namespace OHOS::Media
 #endif // INTERFACES_INNERKITS_NATIVE_INCLUDE_PHOTO_ALBUM_COLUMN_H

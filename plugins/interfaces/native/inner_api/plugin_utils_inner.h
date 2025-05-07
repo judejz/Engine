@@ -30,42 +30,47 @@
 #endif
 #endif
 
-#define CHECK_NULL_VOID(ptr)                                            \
-    do {                                                                \
-        if (!(ptr)) {                                                   \
-            LOGW(#ptr " is null, return on line %{public}d", __LINE__); \
-            return;                                                     \
-        }                                                               \
-    } while (0)
+#define CHECK_NULL_VOID(ptr)                                                   \
+  do {                                                                         \
+    if (!(ptr)) {                                                              \
+      LOGW(#ptr " is null, return on line %{public}d", __LINE__);              \
+      return;                                                                  \
+    }                                                                          \
+  } while (0)
 
-#define CHECK_NULL_RETURN(ptr, ret)                                     \
-    do {                                                                \
-        if (!(ptr)) {                                                   \
-            LOGW(#ptr " is null, return on line %{public}d", __LINE__); \
-            return ret;                                                 \
-        }                                                               \
-    } while (0)
+#define CHECK_NULL_RETURN(ptr, ret)                                            \
+  do {                                                                         \
+    if (!(ptr)) {                                                              \
+      LOGW(#ptr " is null, return on line %{public}d", __LINE__);              \
+      return ret;                                                              \
+    }                                                                          \
+  } while (0)
 
 namespace OHOS::Plugin {
-using RegisterCallback = bool (*)(void*);
+using RegisterCallback = bool (*)(void *);
 using Task = std::function<void()>;
 using GrantResult =
-    std::function<void(const std::vector<std::string>& permissions, const std::vector<int>& grantResults)>;
+    std::function<void(const std::vector<std::string> &permissions,
+                       const std::vector<int> &grantResults)>;
 
 class PLUGIN_EXPORT PluginUtilsInner {
 public:
-    static void RegisterPlugin(RegisterCallback callback, const std::string& packageName);
-    static void RegisterPluginOnEvent(const Task& task);
-    static void RunTaskOnEvent(const Task& task, std::shared_ptr<OHOS::AppExecFwk::EventRunner> eventRunner);
-    static void RunTaskOnPlatform(const Task& task);
-    static void RunSyncTaskOnLocal(const Task& task, std::chrono::milliseconds timeout);
-    static void RunTaskOnJS(const Task& task);
-    static void RunSyncTaskOnJS(const Task& task);
-    static void JSRegisterGrantResult(GrantResult grantResult);
-    static int32_t GetInstanceId();
+  static void RegisterPlugin(RegisterCallback callback,
+                             const std::string &packageName);
+  static void RegisterPluginOnEvent(const Task &task);
+  static void
+  RunTaskOnEvent(const Task &task,
+                 std::shared_ptr<OHOS::AppExecFwk::EventRunner> eventRunner);
+  static void RunTaskOnPlatform(const Task &task);
+  static void RunSyncTaskOnLocal(const Task &task,
+                                 std::chrono::milliseconds timeout);
+  static void RunTaskOnJS(const Task &task);
+  static void RunSyncTaskOnJS(const Task &task);
+  static void JSRegisterGrantResult(GrantResult grantResult);
+  static int32_t GetInstanceId();
 
 private:
-    static std::shared_ptr<OHOS::AppExecFwk::EventHandler> eventHandler;
+  static std::shared_ptr<OHOS::AppExecFwk::EventHandler> eventHandler;
 };
 } // namespace OHOS::Plugin
 

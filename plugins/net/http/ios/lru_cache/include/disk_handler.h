@@ -22,20 +22,20 @@
 namespace OHOS::NetStack::Http {
 class DiskHandler final {
 public:
-    DiskHandler() = delete;
+  DiskHandler() = delete;
 
-    explicit DiskHandler(std::string fileName);
+  explicit DiskHandler(std::string fileName);
 
-    void Write(const std::string &str);
+  void Write(const std::string &str);
 
-    void Delete();
+  void Delete();
 
-    [[nodiscard]] std::string Read();
+  [[nodiscard]] std::string Read();
 
 private:
-    std::mutex mutex_;
+  std::mutex mutex_;
 
-    std::string fileName_;
+  std::string fileName_;
 };
 } // namespace OHOS::NetStack::Http
 #endif /* COMMUNICATIONNETSTACK_DISK_IOS_HANDLER_H */

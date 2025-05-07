@@ -25,52 +25,54 @@ namespace OHOS {
 namespace Notification {
 class NotificationBasicContent : public NotificationJsonConvertionBase {
 public:
-    virtual ~NotificationBasicContent();
+  virtual ~NotificationBasicContent();
 
-    /**
-     * @brief Sets the text to be included in a notification.
-     *
-     * @param text Indicates the text to be included.
-     */
-    virtual void SetText(const std::string &text);
+  /**
+   * @brief Sets the text to be included in a notification.
+   *
+   * @param text Indicates the text to be included.
+   */
+  virtual void SetText(const std::string &text);
 
-    /**
-     * @brief Obtains the text of a notification specified by calling setText(std::string).
-     *
-     * @return Returns the text of the notification.
-     */
-    virtual std::string GetText() const;
+  /**
+   * @brief Obtains the text of a notification specified by calling
+   * setText(std::string).
+   *
+   * @return Returns the text of the notification.
+   */
+  virtual std::string GetText() const;
 
-    /**
-     * @brief Sets the title of a notification.
-     *
-     * @param title Indicates the title of the notification.
-     */
-    virtual void SetTitle(const std::string &title);
+  /**
+   * @brief Sets the title of a notification.
+   *
+   * @param title Indicates the title of the notification.
+   */
+  virtual void SetTitle(const std::string &title);
 
-    /**
-     * @brief Obtains the title of a notification specified by calling the setTitle(std::string) method.
-     *
-     * @return Returns the title of the notification.
-     */
-    virtual std::string GetTitle() const;
+  /**
+   * @brief Obtains the title of a notification specified by calling the
+   * setTitle(std::string) method.
+   *
+   * @return Returns the title of the notification.
+   */
+  virtual std::string GetTitle() const;
 
-    /**
-     * @brief Converts a NotificationBasicContent object into a Json.
-     *
-     * @param jsonObject Indicates the Json object.
-     * @return Returns true if succeed; returns false otherwise.
-     */
-    virtual bool ToJson(nlohmann::json& jsonObject) const override;
+  /**
+   * @brief Converts a NotificationBasicContent object into a Json.
+   *
+   * @param jsonObject Indicates the Json object.
+   * @return Returns true if succeed; returns false otherwise.
+   */
+  virtual bool ToJson(nlohmann::json &jsonObject) const override;
 
 protected:
-    NotificationBasicContent() = default;
+  NotificationBasicContent() = default;
 
 protected:
-    std::string text_ {};
-    std::string title_ {};
+  std::string text_{};
+  std::string title_{};
 };
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_BASIC_CONTENT_H
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_BASIC_CONTENT_H

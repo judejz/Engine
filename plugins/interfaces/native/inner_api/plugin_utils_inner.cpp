@@ -24,109 +24,107 @@
 #endif
 
 namespace OHOS::Plugin {
-std::shared_ptr<OHOS::AppExecFwk::EventHandler> PluginUtilsInner::eventHandler = nullptr;
+std::shared_ptr<OHOS::AppExecFwk::EventHandler> PluginUtilsInner::eventHandler =
+    nullptr;
 
-void PluginUtilsInner::RegisterPlugin(RegisterCallback callback, const std::string& className)
-{
+void PluginUtilsInner::RegisterPlugin(RegisterCallback callback,
+                                      const std::string &className) {
 #ifdef ANDROID_PLATFORM
-    auto task = [callback, className]() {
-        OHOS::Ace::Platform::PluginManagerJni::RegisterPlugin(callback, className);
-    };
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
-    if (!taskExecutor) {
-        RegisterPluginOnEvent(task);
+  auto task = [callback, className]() {
+    OHOS::Ace::Platform::PluginManagerJni::RegisterPlugin(callback, className);
+  };
+  auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+  if (!taskExecutor) {
+    RegisterPluginOnEvent(task);
+  } else {
+    if (taskExecutor->WillRunOnCurrentThread(
+            OHOS::Ace::TaskExecutor::TaskType::PLATFORM)) {
+      task();
     } else {
-        if (taskExecutor->WillRunOnCurrentThread(OHOS::Ace::TaskExecutor::TaskType::PLATFORM)) {
-            task();
-        } else {
-            taskExecutor->PostTask(task,
-                OHOS::Ace::TaskExecutor::TaskType::PLATFORM, "ArkUI-XPluginUtilsInnerRegisterPlugin");
-        }
+      taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::PLATFORM,
+                             "ArkUI-XPluginUtilsInnerRegisterPlugin");
     }
+  }
 #endif
 }
 
-void PluginUtilsInner::RegisterPluginOnEvent(const Task& task)
-{
+void PluginUtilsInner::RegisterPluginOnEvent(const Task &task) {
 #ifdef ANDROID_PLATFORM
+  auto eventRunner = AppExecFwk::EventRunner::Current();
+  if (!eventRunner) {
+    LOGE("RegisterPluginOnEvent eventRunner is nullptr");
+    return;
+  }
+  if (eventRunner->IsCurrentRunnerThread()) {
+    task();
+  } else {
+    RunTaskOnEvent(task, eventRunner);
+  }
+#endif
+}
+
+void PluginUtilsInner::RunTaskOnEvent(
+    const Task &task,
+    std::shared_ptr<OHOS::AppExecFwk::EventRunner> eventRunner) {
+  eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+  if (!eventHandler) {
+    LOGE("RunTaskOnEvent eventHandler is nullptr");
+    return;
+  }
+  eventHandler->PostTask(task);
+}
+
+void PluginUtilsInner::RunTaskOnPlatform(const Task &task) {
+  auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+  if (taskExecutor) {
+    taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::PLATFORM,
+                           "ArkUI-XPluginUtilsInnerRunTaskOnPlatform");
+  } else {
     auto eventRunner = AppExecFwk::EventRunner::Current();
     if (!eventRunner) {
-        LOGE("RegisterPluginOnEvent eventRunner is nullptr");
-        return;
+      LOGE("RunTaskOnPlatform eventRunner is nullptr");
+      return;
     }
     if (eventRunner->IsCurrentRunnerThread()) {
-        task();
+      task();
     } else {
-        RunTaskOnEvent(task, eventRunner);
+      RunTaskOnEvent(task, eventRunner);
     }
-#endif
+  }
 }
 
-void PluginUtilsInner::RunTaskOnEvent(const Task& task, std::shared_ptr<OHOS::AppExecFwk::EventRunner> eventRunner)
-{
-    eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    if (!eventHandler) {
-        LOGE("RunTaskOnEvent eventHandler is nullptr");
-        return;
-    }
-    eventHandler->PostTask(task);
+void PluginUtilsInner::RunSyncTaskOnLocal(const Task &task,
+                                          std::chrono::milliseconds timeout) {
+  std::future<void> future = std::async(std::launch::async, task);
+  while (future.wait_for(timeout) == std::future_status::timeout) {
+    LOGE("RunSyncTaskOnLocal timeout ...");
+    return;
+  }
 }
 
-void PluginUtilsInner::RunTaskOnPlatform(const Task& task)
-{
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
-    if (taskExecutor) {
-        taskExecutor->PostTask(task,
-            OHOS::Ace::TaskExecutor::TaskType::PLATFORM, "ArkUI-XPluginUtilsInnerRunTaskOnPlatform");
-    } else {
-        auto eventRunner = AppExecFwk::EventRunner::Current();
-        if (!eventRunner) {
-            LOGE("RunTaskOnPlatform eventRunner is nullptr");
-            return;
-        }
-        if (eventRunner->IsCurrentRunnerThread()) {
-            task();
-        } else {
-            RunTaskOnEvent(task, eventRunner);
-        }
-    }
+void PluginUtilsInner::RunTaskOnJS(const Task &task) {
+  auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+  if (taskExecutor) {
+    taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::JS,
+                           "ArkUI-XPluginUtilsInnerRunTaskOnJS");
+  }
 }
 
-void PluginUtilsInner::RunSyncTaskOnLocal(const Task& task, std::chrono::milliseconds timeout)
-{
-    std::future<void> future = std::async(std::launch::async, task);
-    while (future.wait_for(timeout) == std::future_status::timeout) {
-        LOGE("RunSyncTaskOnLocal timeout ...");
-        return;
-    }
+void PluginUtilsInner::RunSyncTaskOnJS(const Task &task) {
+  auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+  if (taskExecutor) {
+    taskExecutor->PostSyncTask(task, OHOS::Ace::TaskExecutor::TaskType::JS,
+                               "ArkUI-XPluginUtilsInnerRunSyncTaskOnJS");
+  }
 }
 
-void PluginUtilsInner::RunTaskOnJS(const Task& task)
-{
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
-    if (taskExecutor) {
-        taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUI-XPluginUtilsInnerRunTaskOnJS");
-    }
-}
-
-void PluginUtilsInner::RunSyncTaskOnJS(const Task& task)
-{
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
-    if (taskExecutor) {
-        taskExecutor->PostSyncTask(task,
-            OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUI-XPluginUtilsInnerRunSyncTaskOnJS");
-    }
-}
-
-void PluginUtilsInner::JSRegisterGrantResult(GrantResult grantResult)
-{
+void PluginUtilsInner::JSRegisterGrantResult(GrantResult grantResult) {
 #ifdef ANDROID_PLATFORM
-    OHOS::Ace::Platform::GrantResultManager::JSRegisterGrantResult(grantResult);
+  OHOS::Ace::Platform::GrantResultManager::JSRegisterGrantResult(grantResult);
 #endif
 }
 
-int32_t PluginUtilsInner::GetInstanceId()
-{
-    return OHOS::Ace::Container::CurrentId();
+int32_t PluginUtilsInner::GetInstanceId() {
+  return OHOS::Ace::Container::CurrentId();
 }
 } // namespace OHOS::Plugin

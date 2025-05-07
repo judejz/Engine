@@ -15,22 +15,21 @@
 #ifndef MULTIMEDIA_AVPLAYER_IOS_PLAYER_ADAPTER_H
 #define MULTIMEDIA_AVPLAYER_IOS_PLAYER_ADAPTER_H
 
-#include "player.h"
 #include "format.h"
+#include "player.h"
 
 #import <AVFoundation/AVFoundation.h>
 #import <Foundation/Foundation.h>
 #import <UIKit/UIView.h>
 
-@interface PlayerAdapter: NSObject
-{
-    std::shared_ptr<OHOS::Media::PlayerCallback> playerCb_;
-    OHOS::Media::PlaybackRateMode avPlayerMode_;
-    OHOS::Media::PlayerStates playerState_;
-    UIView *surfaceView_;
-    float speed_;
-    bool isObserver_;
-    bool isObserverSurface_;
+@interface PlayerAdapter : NSObject {
+  std::shared_ptr<OHOS::Media::PlayerCallback> playerCb_;
+  OHOS::Media::PlaybackRateMode avPlayerMode_;
+  OHOS::Media::PlayerStates playerState_;
+  UIView *surfaceView_;
+  float speed_;
+  bool isObserver_;
+  bool isObserverSurface_;
 }
 
 #define MICROSECOND_CONVERSION_FLOAT 1000.0
@@ -40,16 +39,14 @@
 #define SPEED_FORWARD_1_25_F 1.25
 #define SPEED_FORWARD_1_75_F 1.75
 #define SPEED_FORWARD_2_00_F 2.00
-enum {
-    MICROSECOND_CONVERSION_INT = 1000
-};
+enum { MICROSECOND_CONVERSION_INT = 1000 };
 
-@property(nonatomic, strong)AVPlayer *avPlayer;
-@property(nonatomic, strong)AVPlayerLayer *avPlayerLayer;
-@property(nonatomic, strong)NSURL *url;
-@property(nonatomic)bool isLoop;
-@property(nonatomic, strong)id timeObserver;
-@property(nonatomic)CMTime seekTime;
+@property(nonatomic, strong) AVPlayer *avPlayer;
+@property(nonatomic, strong) AVPlayerLayer *avPlayerLayer;
+@property(nonatomic, strong) NSURL *url;
+@property(nonatomic) bool isLoop;
+@property(nonatomic, strong) id timeObserver;
+@property(nonatomic) CMTime seekTime;
 
 - (id)init;
 
@@ -74,7 +71,7 @@ enum {
 - (void)releasePlayer:(bool)isNotify;
 
 - (void)setVolume:(float)volume;
-- (void)setSpeed:(OHOS::Media::PlaybackRateMode &) mode;
+- (void)setSpeed:(OHOS::Media::PlaybackRateMode &)mode;
 
 - (void)seekTime:(int)time;
 - (void)getCurrentTime:(int32_t &)currentTime;
@@ -88,7 +85,8 @@ enum {
 - (void)getVideoTrackInfo:(std::vector<OHOS::Media::Format> &)videoTrack;
 - (void)getSubtitleTrackInfo:(std::vector<OHOS::Media::Format> &)subtitleTrack;
 
-- (void)setPlayerCallback:(const std::shared_ptr<OHOS::Media::PlayerCallback> &)callback;
+- (void)setPlayerCallback:
+    (const std::shared_ptr<OHOS::Media::PlayerCallback> &)callback;
 
 - (void)notifyStateChange:(id)isUser;
 - (void)notifyVolumeChange:(id)volume;
@@ -106,8 +104,10 @@ enum {
 - (void)addPeriodicTimeObserver;
 - (void)removePeriodicTimeObserver;
 
-- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object
-    change:(NSDictionary<NSKeyValueChangeKey, id> *)change context:(void *)context;
+- (void)observeValueForKeyPath:(NSString *)keyPath
+                      ofObject:(id)object
+                        change:(NSDictionary<NSKeyValueChangeKey, id> *)change
+                       context:(void *)context;
 - (void)addObserverWithSurfaceFrame;
 - (void)removeObserverWithSurfaceFrame;
 @end

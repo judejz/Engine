@@ -20,25 +20,24 @@
 
 #include "recorder.h"
 
-#import <AVFoundation/AVFoundation.h>
 #import "audio_recorder.h"
+#import <AVFoundation/AVFoundation.h>
 
-@interface RecorderAdapter: NSObject<AVCaptureFileOutputRecordingDelegate>
-{
-    std::shared_ptr<OHOS::Media::RecorderCallback> recorderCallbacks_;
-    AudioRecorder *audioRecorder_;
-    AVCaptureDeviceInput *audioDeviceInput_;
-    AVCaptureDeviceInput *videoDeviceInput_;
-    NSArray<AVCaptureDeviceType> *videoDeviceTypes_;
-    NSArray<AVCaptureDeviceType> *audioDeviceTypes_;
-    AVCaptureSession* avCaptureSession_;
-    AVCaptureMovieFileOutput* movieFileOutput_;
-    NSURL *outputURL_;
-    bool isRecordAudio_;
+@interface RecorderAdapter : NSObject <AVCaptureFileOutputRecordingDelegate> {
+  std::shared_ptr<OHOS::Media::RecorderCallback> recorderCallbacks_;
+  AudioRecorder *audioRecorder_;
+  AVCaptureDeviceInput *audioDeviceInput_;
+  AVCaptureDeviceInput *videoDeviceInput_;
+  NSArray<AVCaptureDeviceType> *videoDeviceTypes_;
+  NSArray<AVCaptureDeviceType> *audioDeviceTypes_;
+  AVCaptureSession *avCaptureSession_;
+  AVCaptureMovieFileOutput *movieFileOutput_;
+  NSURL *outputURL_;
+  bool isRecordAudio_;
 }
-@property (nonatomic) AVCaptureConnection *videoConnection;
-@property (nonatomic) NSMutableDictionary *videoSettings;
-@property (nonatomic) NSMutableDictionary *audioSettings;
+@property(nonatomic) AVCaptureConnection *videoConnection;
+@property(nonatomic) NSMutableDictionary *videoSettings;
+@property(nonatomic) NSMutableDictionary *audioSettings;
 
 @property(nonatomic) CGFloat videoRotationAngle;
 
@@ -89,6 +88,7 @@
 - (void)stopCapture;
 
 - (id)GetSurface;
-- (void)SetRecorderCallback:(const std::shared_ptr<OHOS::Media::RecorderCallback> &)callback;
+- (void)SetRecorderCallback:
+    (const std::shared_ptr<OHOS::Media::RecorderCallback> &)callback;
 @end
 #endif // PLUGINS_MULTIMEDIA_MEDIA_IOS_RECORDER_RECORDER_ADAPTER_H

@@ -22,34 +22,37 @@ namespace NotificationNapi {
 using namespace OHOS::Notification;
 
 struct IsEnableParams {
-    napi_ref callback = nullptr;
-    bool hasBundleOption = false;
-    int32_t userId = SUBSCRIBE_USER_INIT;
-    bool hasUserId = false;
-    bool allowToPop = false;
-    bool hasCallerToken = false;
+  napi_ref callback = nullptr;
+  bool hasBundleOption = false;
+  int32_t userId = SUBSCRIBE_USER_INIT;
+  bool hasUserId = false;
+  bool allowToPop = false;
+  bool hasCallerToken = false;
 };
 
 struct AsyncCallbackInfoIsEnable {
-    napi_env env = nullptr;
-    napi_async_work asyncWork = nullptr;
-    IsEnableParams params;
-    CallbackPromiseInfo info;
-    bool newInterface = false;
-    bool allowed = false;
+  napi_env env = nullptr;
+  napi_async_work asyncWork = nullptr;
+  IsEnableParams params;
+  CallbackPromiseInfo info;
+  bool newInterface = false;
+  bool allowed = false;
 };
 
 struct EnableParams {
-    bool enable = false;
-    napi_ref callback = nullptr;
+  bool enable = false;
+  napi_ref callback = nullptr;
 };
 
 napi_value NapiEnableNotification(napi_env env, napi_callback_info info);
 napi_value NapiIsNotificationEnabled(napi_env env, napi_callback_info info);
 napi_value NapiIsNotificationEnabledSelf(napi_env env, napi_callback_info info);
 napi_value NapiRequestEnableNotification(napi_env env, napi_callback_info info);
-napi_value NapiGetAllNotificationEnabledBundles(napi_env env, napi_callback_info info);
-napi_value ParseRequestEnableParameters(const napi_env &env, const napi_callback_info &info, IsEnableParams &params);
-}  // namespace NotificationNapi
-}  // namespace OHOS
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_FRAMEWORKS_JS_NAPI_ENABLE_NOTIFICATION_H
+napi_value NapiGetAllNotificationEnabledBundles(napi_env env,
+                                                napi_callback_info info);
+napi_value ParseRequestEnableParameters(const napi_env &env,
+                                        const napi_callback_info &info,
+                                        IsEnableParams &params);
+} // namespace NotificationNapi
+} // namespace OHOS
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_FRAMEWORKS_JS_NAPI_ENABLE_NOTIFICATION_H

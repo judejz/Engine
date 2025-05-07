@@ -26,38 +26,40 @@ namespace OHOS::Plugin::Bridge {
 using Json = nlohmann::json;
 
 struct NapiRawValue {
-    napi_env env = nullptr;
-    napi_value value = nullptr;
-    int argc = -1;
-    napi_value* argValue = nullptr;
-    int errorCode = -1;
-    std::string errorMessage {};
-    bool isForError = false;
+  napi_env env = nullptr;
+  napi_value value = nullptr;
+  int argc = -1;
+  napi_value *argValue = nullptr;
+  int errorCode = -1;
+  std::string errorMessage{};
+  bool isForError = false;
 };
 
 struct DecodeValue {
-    napi_env env = nullptr;
-    std::string value {};
+  napi_env env = nullptr;
+  std::string value{};
 };
 
-class BridgeJsonCodec final : public BridgeBaseCodec<NapiRawValue, DecodeValue> {
+class BridgeJsonCodec final
+    : public BridgeBaseCodec<NapiRawValue, DecodeValue> {
 public:
-    BridgeJsonCodec() = default;
-    ~BridgeJsonCodec() override = default;
+  BridgeJsonCodec() = default;
+  ~BridgeJsonCodec() override = default;
 
-    BridgeJsonCodec(BridgeJsonCodec const&) = delete;
-    BridgeJsonCodec& operator=(BridgeJsonCodec const&) = delete;
+  BridgeJsonCodec(BridgeJsonCodec const &) = delete;
+  BridgeJsonCodec &operator=(BridgeJsonCodec const &) = delete;
 
-    static const BridgeJsonCodec& GetInstance();
+  static const BridgeJsonCodec &GetInstance();
 
-    static std::string ParseNullParams(const std::string& data)
-    {
-        return Json::parse(data, nullptr, false).dump();
-    }
+  static std::string ParseNullParams(const std::string &data) {
+    return Json::parse(data, nullptr, false).dump();
+  }
 
 private:
-    virtual std::unique_ptr<DecodeValue> EncodeInner(const NapiRawValue& data) const override;
-    virtual std::unique_ptr<NapiRawValue> DecodeInner(const DecodeValue& data) const override;
+  virtual std::unique_ptr<DecodeValue>
+  EncodeInner(const NapiRawValue &data) const override;
+  virtual std::unique_ptr<NapiRawValue>
+  DecodeInner(const DecodeValue &data) const override;
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

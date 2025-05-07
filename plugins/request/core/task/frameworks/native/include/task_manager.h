@@ -16,32 +16,32 @@
 #ifndef PLUGINS_REQUEST_TASK_MANAGER_H
 #define PLUGINS_REQUEST_TASK_MANAGER_H
 
-#include <map>
-#include <memory>
-#include <mutex>
 #include "constant.h"
 #include "i_task.h"
 #include "i_task_manager_adp.h"
+#include <map>
+#include <memory>
+#include <mutex>
 
 namespace OHOS::Plugin::Request {
 class TaskManager {
 public:
-    static TaskManager& Get();
-    ITask *Create(const Config &config);
-    int32_t Remove(int64_t taskId);
-    int32_t GetTaskInfo(int64_t taskId, const std::string &token, TaskInfo &info);
-    int32_t Search(const Filter &filter, std::vector<std::string> &taskIdList);
-    int32_t GetDefaultStoragePath(std::string& path);
+  static TaskManager &Get();
+  ITask *Create(const Config &config);
+  int32_t Remove(int64_t taskId);
+  int32_t GetTaskInfo(int64_t taskId, const std::string &token, TaskInfo &info);
+  int32_t Search(const Filter &filter, std::vector<std::string> &taskIdList);
+  int32_t GetDefaultStoragePath(std::string &path);
 
 private:
-    TaskManager() = default;
-    ~TaskManager() = default;
-    TaskManager(const TaskManager&) = delete;
-    TaskManager& operator=(const TaskManager&) = delete;
+  TaskManager() = default;
+  ~TaskManager() = default;
+  TaskManager(const TaskManager &) = delete;
+  TaskManager &operator=(const TaskManager &) = delete;
 
 private:
-    std::recursive_mutex mutex_;
-    std::shared_ptr<ITaskManagerAdp> adapter_ = nullptr;
+  std::recursive_mutex mutex_;
+  std::shared_ptr<ITaskManagerAdp> adapter_ = nullptr;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_DOWNLOAD_MANAGER_H

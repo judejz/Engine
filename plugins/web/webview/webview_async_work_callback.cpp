@@ -18,18 +18,17 @@
 namespace OHOS::Plugin {
 AsyncWorkData::AsyncWorkData(napi_env napiEnv) : env(napiEnv) {}
 
-AsyncWorkData::~AsyncWorkData()
-{
-    if (!env) {
-        return;
-    }
-    if (callback) {
-        napi_delete_reference(env, callback);
-        callback = nullptr;
-    }
-    if (asyncWork) {
-        napi_delete_async_work(env, asyncWork);
-        asyncWork = nullptr;
-    }
+AsyncWorkData::~AsyncWorkData() {
+  if (!env) {
+    return;
+  }
+  if (callback) {
+    napi_delete_reference(env, callback);
+    callback = nullptr;
+  }
+  if (asyncWork) {
+    napi_delete_async_work(env, asyncWork);
+    asyncWork = nullptr;
+  }
 }
 } // namespace OHOS::Plugin

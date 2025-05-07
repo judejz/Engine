@@ -34,17 +34,17 @@ const int kZipBufSize = 8192;
 // Callback function for zlib that opens a file stream from a file descriptor.
 // Since we do not own the file descriptor, dup it so that we can fdopen/fclose
 // a file stream.
-void* FdOpenFileFunc(void* opaque, const char* filename, int mode);
+void *FdOpenFileFunc(void *opaque, const char *filename, int mode);
 
-int FdCloseFileFunc(void* opaque, void* stream);
+int FdCloseFileFunc(void *opaque, void *stream);
 
 // Fills |pzlib_filecunc_def| appropriately to handle the zip file
 // referred to by |fd|.
-void FillFdOpenFileFunc(zlib_filefunc_def* pzlibFilefuncDef, PlatformFile fd);
+void FillFdOpenFileFunc(zlib_filefunc_def *pzlibFilefuncDef, PlatformFile fd);
 
 unzFile OpenFdForUnzipping(PlatformFile zipFD);
 
-unzFile OpenForUnzipping(std::string& fileNameUtf8);
+unzFile OpenForUnzipping(std::string &fileNameUtf8);
 
 // Opens the file referred to by |zipFD| for unzipping.
 unzFile OpenFdForUnzipping(int zipFD);
@@ -52,18 +52,19 @@ unzFile OpenFdForUnzipping(int zipFD);
 // Creates a custom unzFile object which reads data from the specified string.
 // This custom unzFile object overrides the I/O API functions of zlib so it can
 // read data from the specified string.
-unzFile PrepareMemoryForUnzipping(const std::string& data);
+unzFile PrepareMemoryForUnzipping(const std::string &data);
 
 // Opens the given file name in UTF-8 for zipping, with some setup for
 // Windows. |append_flag| will be passed to zipOpen2().
-zipFile OpenForZipping(const std::string& fileNameUtf8, int appendFlag);
+zipFile OpenForZipping(const std::string &fileNameUtf8, int appendFlag);
 
 // Opens the file referred to by |zipFD| for zipping. |append_flag| will be
 // passed to zipOpen2().
 zipFile OpenFdForZipping(PlatformFile zipFd, int appendFlag);
 
-bool ZipOpenNewFileInZip(
-    zipFile zipFile, const std::string& strPath, const OPTIONS& options, const struct tm* lastModifiedTime);
+bool ZipOpenNewFileInZip(zipFile zipFile, const std::string &strPath,
+                         const OPTIONS &options,
+                         const struct tm *lastModifiedTime);
 
 } // namespace LIBZIP
 } // namespace AppExecFwk

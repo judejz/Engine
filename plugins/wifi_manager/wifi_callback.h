@@ -19,8 +19,8 @@
 #include <map>
 #include <memory>
 #include <mutex>
-#include <vector>
 #include <string>
+#include <vector>
 
 #include "inner_api/plugin_utils_napi.h"
 #include "wifi_msg.h"
@@ -29,28 +29,32 @@
 namespace OHOS::Plugin {
 class WifiCallback {
 public:
-    WifiCallback(const WifiCallback& commonEvent) = delete;
-    WifiCallback& operator=(const WifiCallback& commonEvent) = delete;
-    ~WifiCallback() = default;
-    static WifiCallback& GetInstance()
-    {
-        static WifiCallback instance;
-        return instance;
-    }
-    void SendCallback(const std::string& key, int code);
-    void RegisterCallback(const napi_env &env, napi_value callback, const std::string& name);
-    void UnRegisterCallback(const napi_env &env, napi_value callback, const std::string& name);
-    bool HasWifiRegister(const std::string& name);
+  WifiCallback(const WifiCallback &commonEvent) = delete;
+  WifiCallback &operator=(const WifiCallback &commonEvent) = delete;
+  ~WifiCallback() = default;
+  static WifiCallback &GetInstance() {
+    static WifiCallback instance;
+    return instance;
+  }
+  void SendCallback(const std::string &key, int code);
+  void RegisterCallback(const napi_env &env, napi_value callback,
+                        const std::string &name);
+  void UnRegisterCallback(const napi_env &env, napi_value callback,
+                          const std::string &name);
+  bool HasWifiRegister(const std::string &name);
 
 private:
-    WifiCallback();
-    bool HashExitCallback(const napi_env& env, napi_value callback, const std::vector<RegObj>& regObjs);
-    void DeleteRegisterObj(const napi_env& env, std::vector<RegObj>& vecRegObjs, napi_value& handler);
-    void DeleteAllRegisterObj(const napi_env& env, std::vector<RegObj>& vecRegObjs);
+  WifiCallback();
+  bool HashExitCallback(const napi_env &env, napi_value callback,
+                        const std::vector<RegObj> &regObjs);
+  void DeleteRegisterObj(const napi_env &env, std::vector<RegObj> &vecRegObjs,
+                         napi_value &handler);
+  void DeleteAllRegisterObj(const napi_env &env,
+                            std::vector<RegObj> &vecRegObjs);
 
 private:
-    std::map<std::string, std::vector<RegObj>> maps_;
-    std::mutex mutex_;
+  std::map<std::string, std::vector<RegObj>> maps_;
+  std::mutex mutex_;
 };
 } // namespace OHOS::Plugin
 
